@@ -1313,6 +1313,14 @@
         }
       }
     },
+    "bp-0010da73996fedad": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":74,"production":1,"technosphere":84},"identity":["treatment of leachate, SLF, hard coal ash, wastewater treatment","leachate, SLF, hard coal ash","GLO","cubic meter"],"inventory_sha256":"8dcaad67a757daafe7e5618b1f6ec2823694ec8242b9de0525321df82316420e","metadata_sha256":"7b23d4359b288d6d270b9b87fb31df8022dc08354996d8600dd98e79a1d7e577","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "1ff1e2d4b25bd1d7a250b88269eadbf76fa4322e04d942fa8eb48107ffd6b8f7",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, hard coal ash from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Hard sandstone, at mine, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":38,"production":1,"technosphere":3},"identity":["market for leachate, SLF, hard coal ash","leachate, SLF, hard coal ash","GLO","cubic meter"],"inventory_sha256":"fc6dd6a1df7580709f78e40b28b979713e0eb1c5f1e1291deb50d6c69827b0f0","metadata_sha256":"4de5d18fc2d67914aa175b3c8b700f426ced4a3cfd3f24e2e89e182e7e29505d","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":9,"production":1,"technosphere":14},"identity":["Hard sandstone, at mine","Hard sandstone, at mine","CH","cubic meter"],"inventory_sha256":"f19eacfd9b4635c23fd4e382eeba2e028a91c1518a400aa226a6b9bf2f12410d","metadata_sha256":"23a2c7b9870b13dcc578a8c4e65addd3e26cc896fbb7c0a47a065a2bf7304c23","reference_outputs":[[1.0,true]]}}
+    },
     "bp-0011da9202e829d4": {
       "confidence": "medium",
       "dependency_witnesses": [],
@@ -35497,6 +35505,14 @@
         }
       }
     },
+    "bp-100a1b9b7460698e": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":69,"production":1,"technosphere":34},"identity":["treatment of leachate, SLF, waste plastic, mixture, wastewater treatment","leachate, SLF, waste plastic, mixture","CH","cubic meter"],"inventory_sha256":"9964337176307414750097536ec01881d8dfbffd270e8e5eb6e753f4f4ece9a7","metadata_sha256":"dcef80bd736882fb58106be3e4f0b9e671c86944be83d5f911fdb2128c300024","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "2a9e240fdaef613946d49f9adba25191fd4812725e9b40d5bb851f8c3f99c68d",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, waste plastic, mixture from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Tower silo, plastic, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":34,"production":1,"technosphere":3},"identity":["market for leachate, SLF, waste plastic, mixture","leachate, SLF, waste plastic, mixture","CH","cubic meter"],"inventory_sha256":"3da04418fd169dd26976c42af622fe86383ab89ebf3a3040c6a6bbe5eb60e001","metadata_sha256":"62c139f2d12a2917626e6fe8df7e0e442087d623e12820c82ba8300280f518fb","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":20},"identity":["Tower silo, plastic","Tower silo, plastic","CH","cubic meter"],"inventory_sha256":"7249ae95285e1779f768835ad73049caa466107e39971f3fe798b44cf00ec0f8","metadata_sha256":"ebc8298db8a472af2b83c35d7bb647d4299cb34dc7924a69298dca2063cfb1cc","reference_outputs":[[1.0,true]]}}
+    },
     "bp-100a3f1cc0f81374": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 3},"identity": ["market for leachate, SLF, sludge from pulp and paper production","leachate, SLF, sludge from pulp and paper production","CH","cubic meter"],"inventory_sha256": "564a147be957372f6d78e78032e4c9a2443ab8b959a579fa6e02ee86fa4b1969","metadata_sha256": "ac92d62e156b3d32bf9afaa8435f12cc5b676d4b06d3d1b87f0fb53ceedd7ba9","reference_outputs": [[-1.0,true]],"role": "source"
@@ -63958,6 +63974,14 @@
         "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Titanium dioxide, production mix, at plant","Titanium dioxide, production mix, at plant","RER","kilogram"],"inventory_sha256": "bbb46d69f32dcaa591001e44994a6907e756b1847bc3c068eb92a455cc50e041","metadata_sha256": "87584812fcaf7138bf936c80c39f5caa4049477656efa39f04f3e3428585f8cb","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-1adce7f1b49812a6": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":62,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, wood ash mixture, pure, wastewater treatment","leachate, SLF, wood ash mixture, pure","CH","cubic meter"],"inventory_sha256":"ec8bfd9e2842807cc93e5d22e531d466ff4be4e4fbba655cd8dbf6a4990ec293","metadata_sha256":"fa899ef360bed91cf32432424f3ab685e8d5999afaa781a67b22b14528f5d6b4","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "c40bea5ecf86efef6a8101b0be78648608cf15397740b37921875803fd73196b",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, wood ash mixture, pure from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":28,"production":1,"technosphere":3},"identity":["market for leachate, SLF, wood ash mixture, pure","leachate, SLF, wood ash mixture, pure","CH","cubic meter"],"inventory_sha256":"e935322bd0911110d4fcf8c9141339796cfa0e1333296127856762f830021a78","metadata_sha256":"da59c30867c9388417d0ef4c7831815852db3916e0965c685cf6434c28dbdad4","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":8,"production":1,"technosphere":11},"identity":["Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256":"d3b0b15da350ecfc85bbfb99430f1a52baa66a4bdf4f9e89c57cfd4bad6c2ed0","metadata_sha256":"4c5b04a757a801078fa7396530089310e0b3fcca409542fa3c20557b94bfb665","reference_outputs":[[1.0,true]]}}
     },
     "bp-1adda574d9b1fa11": {
       "confidence": "medium",
@@ -96651,6 +96675,14 @@
         }
       }
     },
+    "bp-28fa44e2420b97e4": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":52,"production":1,"technosphere":87},"identity":["treatment of leachate, SLF, waste plastic plaster, wastewater treatment","leachate, SLF, waste plastic plaster","RoW","cubic meter"],"inventory_sha256":"d3a9431263ee7e80a51ebdc6a3edbf5964e8962e238411e190fe03b8590eb1f3","metadata_sha256":"e56db1ff413ba94b1c7c44597a55c3cf4d4803ba1abf106f6658b76d188062bb","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "d78aa9dbe7b29fe52778258611808f84f55fac8f55b4d79479f38ac3b5b63a2e",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, waste plastic plaster from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Tower silo, plastic, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":20,"production":1,"technosphere":3},"identity":["market for leachate, SLF, waste plastic plaster","leachate, SLF, waste plastic plaster","RoW","cubic meter"],"inventory_sha256":"a586c58ea32af55567dc0632d2ea4dc63700eaf0757e4217b17e0b51e580fe4d","metadata_sha256":"7b2e3dace308f79079fc27629ac260732282870428c334baa0656fa187728925","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":20},"identity":["Tower silo, plastic","Tower silo, plastic","CH","cubic meter"],"inventory_sha256":"7249ae95285e1779f768835ad73049caa466107e39971f3fe798b44cf00ec0f8","metadata_sha256":"ebc8298db8a472af2b83c35d7bb647d4299cb34dc7924a69298dca2063cfb1cc","reference_outputs":[[1.0,true]]}}
+    },
     "bp-28fac4b27cfbc84a": {
       "disposition": "reject",
       "family": "material-or-function",
@@ -113828,6 +113860,14 @@
         }
       }
     },
+    "bp-30a563ff0b696d88": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":48,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, refinery sludge, wastewater treatment","leachate, SLF, refinery sludge","CH","cubic meter"],"inventory_sha256":"f34231882ef7b04e790f2cfaeed059744eeca9167949643db8ffd038a56f9607","metadata_sha256":"c7bc5a52c80abc976bf9db2daee0a6b515d132afdc82f79727f11bec87b06477","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "dbb06a55a952ef273eb29c70d8b7642cb38479062e7afbfb42817e39376f1faa",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, refinery sludge from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Biogas, from sewage sludge, at storage, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":18,"production":1,"technosphere":3},"identity":["market for leachate, SLF, refinery sludge","leachate, SLF, refinery sludge","CH","cubic meter"],"inventory_sha256":"8c51e5da65f1384e9d7f6bfe9dfb8cadc99e6375c2e4a0b066a7a77736d90879","metadata_sha256":"47b4931efc07e7d7c35ad2e27ebf6639ba8e9a7b771741d66e62cf0bf58a9f4b","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":4},"identity":["Biogas, from sewage sludge, at storage","Biogas, from sewage sludge, at storage","CH","cubic meter"],"inventory_sha256":"cddcd40cf6efa345658df9e2bffe5edf01f76f6906d2eff124fef261c180927f","metadata_sha256":"fc7a865924e29551d38388d0d5f0877bf9fe35bcaea4dba94a922ef826fa1446","reference_outputs":[[1.0,true]]}}
+    },
     "bp-30a804e80126b6fe": {
       "disposition": "reject",
       "family": "harvested flax does not supply a finished insulation product",
@@ -130586,6 +130626,14 @@
         "target": {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 46},"identity": ["Cathode-ray tube, CRT screen, at plant","Cathode-ray tube, CRT screen, at plant","GLO","kilogram"],"inventory_sha256": "dc92da61cab079156d4a1a8b637e6631e5ade3c9ba846ef4ba9ea1945005a443","metadata_sha256": "36f564463468565286b9c163f3f11bc9510de790963485aa9274cfbf47a67491","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-3758aae293885996": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":74,"production":1,"technosphere":84},"identity":["treatment of leachate, SLF[W], waste plastic, consumer electronics, wastewater treatment","leachate, SLF[W], waste plastic, consumer electronics","GLO","cubic meter"],"inventory_sha256":"d94c214d1acb6ffbcfc5631b15fbe3bae6e3a9ba891601bde10edf29f2ce940e","metadata_sha256":"8b2485dffe10e74659270963fff24ffc072dc56f2aed8f37cc38327dfa24c956","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "745eceafb687ef9a7152a6da1069d654e79722f2cd4ec176ac89c01a76def0ea",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF[W], waste plastic, consumer electronics from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Tower silo, plastic, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":39,"production":1,"technosphere":3},"identity":["market for leachate, SLF[W], waste plastic, consumer electronics","leachate, SLF[W], waste plastic, consumer electronics","GLO","cubic meter"],"inventory_sha256":"c6e2bd31660cdf5166224fa76c22cb9667f1b233984872ad759ebcc2bfe94d07","metadata_sha256":"1a737efcf26c78a2c47cb3fb17ff5c5cc74d9bbf1cc276d823cf6ecd64955dbe","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":20},"identity":["Tower silo, plastic","Tower silo, plastic","CH","cubic meter"],"inventory_sha256":"7249ae95285e1779f768835ad73049caa466107e39971f3fe798b44cf00ec0f8","metadata_sha256":"ebc8298db8a472af2b83c35d7bb647d4299cb34dc7924a69298dca2063cfb1cc","reference_outputs":[[1.0,true]]}}
     },
     "bp-375da3f038852423": {
       "confidence": "medium",
@@ -150073,6 +150121,14 @@
         "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Brass, at plant","Brass, at plant","CH","kilogram"],"inventory_sha256": "7365ba4947a53fa15dce57dc04fa3a5b6afda0c85de6da70f97f774b631e5059","metadata_sha256": "3a572407505d33c57bb4c5486c779a6efff7945f6b93e008181e5499e1b8c9ad","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-3f7c542c57b541b2": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":49,"production":1,"technosphere":34},"identity":["treatment of leachate, SLF, waste plastic plaster, wastewater treatment","leachate, SLF, waste plastic plaster","CH","cubic meter"],"inventory_sha256":"5ff33f7657d91e0f63756b3ad41416f19f6102e2de96f616f2033c8a1fb43e07","metadata_sha256":"5ba1f46c03a867faf0acbac07a1f402016d1d1aab4a51be2183a4f47f694b4bf","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "ac1d4a066ada28f08963d4f6c83a1b720e1049cac42243c9daabc031518383e4",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, waste plastic plaster from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Tower silo, plastic, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":20,"production":1,"technosphere":3},"identity":["market for leachate, SLF, waste plastic plaster","leachate, SLF, waste plastic plaster","CH","cubic meter"],"inventory_sha256":"ef5e0068f750c3001eb485a63385e38379c4d919c41f90c9c049caabcec1a836","metadata_sha256":"5d93f756f4d1a3c26268466010de85b1feb5dea57ff1f2b309c13a60bb235a60","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":20},"identity":["Tower silo, plastic","Tower silo, plastic","CH","cubic meter"],"inventory_sha256":"7249ae95285e1779f768835ad73049caa466107e39971f3fe798b44cf00ec0f8","metadata_sha256":"ebc8298db8a472af2b83c35d7bb647d4299cb34dc7924a69298dca2063cfb1cc","reference_outputs":[[1.0,true]]}}
     },
     "bp-3f7dea77bfba681d": {
       "disposition": "reject",
@@ -172114,6 +172170,14 @@
         "target": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 1","Treatment, sewage, to wastewater treatment, class 1","CH","cubic meter"],"inventory_sha256": "325deffc585f7e9186114d29a52ef831e90c393a5246ccdba4d7b8fe699ba1e2","metadata_sha256": "9f594f4139d789ec83bb14819ba02dd891f77e2259a819508c2fa490a2f9da37","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-492625e5a376b278": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":68,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, sludge from pulp and paper production, wastewater treatment","leachate, SLF, sludge from pulp and paper production","CH","cubic meter"],"inventory_sha256":"c67e04219ad263e39e78b1a5feee6e470add837443198441bfb93a098819cb10","metadata_sha256":"a1358c09fa3d1603fac2b7429880eb626aff3653bb74825af925c551034b9d74","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "0d595378e46faa41851e83d9322ead43575f3b6211994966082837d244ae1cb8",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, sludge from pulp and paper production from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies xxx Methane, 96 vol-%, from sewage sludge, at purification, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":31,"production":1,"technosphere":3},"identity":["market for leachate, SLF, sludge from pulp and paper production","leachate, SLF, sludge from pulp and paper production","CH","cubic meter"],"inventory_sha256":"564a147be957372f6d78e78032e4c9a2443ab8b959a579fa6e02ee86fa4b1969","metadata_sha256":"ac92d62e156b3d32bf9afaa8435f12cc5b676d4b06d3d1b87f0fb53ceedd7ba9","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":2},"identity":["xxx Methane, 96 vol-%, from sewage sludge, at purification","xxx Methane, 96 vol-%, from sewage sludge, at purification","CH","cubic meter"],"inventory_sha256":"f90b9b401ed0b7acaff5de9e40edca14d4b034c95d1935de604ae2f217523cc4","metadata_sha256":"e27be043d535c8c5de90aa627a702142fba98dd576e9ae91698d2d67cf7b5ca2","reference_outputs":[[1.0,true]]}}
     },
     "bp-4927ebba44e058ee": {
       "dependency_witnesses": [
@@ -195779,6 +195843,14 @@
         "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["Aircraft, long haul","Aircraft, long haul","RER","unit"],"inventory_sha256": "325ddf5e007041784255f12e4a81c8a765762a03549d3eef3f966d1cac98c364","metadata_sha256": "fe4c3d9c6b398d1386323aa657e913497bb7cbd003d8539eae25a6c847381e17","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-53a3ba46187a29d4": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":74,"production":1,"technosphere":84},"identity":["treatment of leachate, SLF, lignite ash, wastewater treatment","leachate, SLF, lignite ash","GLO","cubic meter"],"inventory_sha256":"1ec33da14d604a390a7b20bb737af0b49e8d08faf88e9bf58392247334e2a4c8","metadata_sha256":"1553cc934492df245b22668c376ec41a8acca747908187656a8fb9f5288b200e","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "5f9e9d80c952ea5f6425163ecb6465d4056950ab2d0b71ee5bd112a107d27f01",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, lignite ash from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Natural gas, liquefied, production AE, at freight ship, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":38,"production":1,"technosphere":3},"identity":["market for leachate, SLF, lignite ash","leachate, SLF, lignite ash","GLO","cubic meter"],"inventory_sha256":"1594bed813b3a78f0527aa16faaf0c5a024da7c01947bd83c78f166efde4bc05","metadata_sha256":"1115a36bad2ea73c9ab19f50d77fa708112f4b025446003073bf4185c1f05f95","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":2},"identity":["Natural gas, liquefied, production AE, at freight ship","Natural gas, liquefied, production AE, at freight ship","GLO","cubic meter"],"inventory_sha256":"28b7ebc7351766e108dd9d3fc13d0ed811cc8252ca84ca7b27540b8fba9e477d","metadata_sha256":"3c9f2732ad2d0bc9c43412ee4ce0459be519b012dcdb19e3940c51557a09ae0d","reference_outputs":[[1.0,true]]}}
     },
     "bp-53a3f7c3b007be4a": {
       "disposition": "reject",
@@ -223392,6 +223464,13 @@
         }
       }
     },
+    "bp-5ed0729a511ceef4": {
+      "disposition": "reject",
+      "family": "wood board wastewater is not landfill leachate treatment",
+      "fingerprint": "2267be47ed37142a7dd97969273accec51b53884514ef21d27e0776603a618a0",
+      "reason": "The source is a cubic metre of gate-only wastewater treatment for leachate, SLF, cake from recycling of waste plastic, WEEE. The native candidate also treats liquid but is specific to wood-board plant effluent. The native wood-board model reports over four orders of magnitude less surface-water COD per cubic metre. This direct-release comparison does not establish treatment efficiency or substitute for the full pollutant profile. The candidate does not document treatment of the original landfill stream. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":53,"production":1,"technosphere":40},"identity":["treatment of leachate, SLF, cake from recycling of waste plastic, WEEE, wastewater treatment","leachate, SLF, cake from recycling of waste plastic, WEEE","RER","cubic meter"],"inventory_sha256":"784ef1f83f2a58fcc99755f6399004b3aa07c91025170056d68e68f21ee51e1c","metadata_sha256":"53be1a814d3fc01a900bdf130a6ab16104919ef358f0491acbd7390b58d71cc7","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":13,"production":1,"technosphere":16},"identity":["Treatment, particle board production effluent, to wastewater treatment, class 1","Treatment, particle board production effluent, to wastewater treatment, class 1","RER","cubic meter"],"inventory_sha256":"a793af6d89e7dae8550bd285a430f31e25e6a8a52508843dbb48d7a643b41d66","metadata_sha256":"4591ac35c8e59a6cf6b0787957f235fafb68aa9128682bde3e8b15a98105385f","reference_outputs":[[1.0,true]]}}
+    },
     "bp-5ed69ad76e1983b1": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -245343,6 +245422,14 @@
         }
       }
     },
+    "bp-67ec94b9ec9f55df": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":36,"production":1,"technosphere":40},"identity":["treatment of leachate, SLF, cake from sorting of waste plastic, wastewater treatment","leachate, SLF, cake from sorting of waste plastic","RER","cubic meter"],"inventory_sha256":"3b6013fadcd91dee8976bbc2ad058e7a5d9d033cbb9417383cfd364f129cea51","metadata_sha256":"e517db7611330e2f79c016df5346e11d4a274989b1b18dcd6a8cb58a13e2ba22","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "25369a000c74c08c2046646199b41d98e0dde9a3d1305d261ba81fe2d916c0b1",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, cake from sorting of waste plastic from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Tower silo, plastic, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":8,"production":1,"technosphere":3},"identity":["market for leachate, SLF, cake from sorting of waste plastic","leachate, SLF, cake from sorting of waste plastic","RER","cubic meter"],"inventory_sha256":"f0fb8bb04f2f3905eed144d985c8875515ccce4669059867a3e16a318bcc9151","metadata_sha256":"4aa4ac73533bbb033c840e33fa46c89fdc314e0d04809871aeca96d12b105a26","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":20},"identity":["Tower silo, plastic","Tower silo, plastic","CH","cubic meter"],"inventory_sha256":"7249ae95285e1779f768835ad73049caa466107e39971f3fe798b44cf00ec0f8","metadata_sha256":"ebc8298db8a472af2b83c35d7bb647d4299cb34dc7924a69298dca2063cfb1cc","reference_outputs":[[1.0,true]]}}
+    },
     "bp-67ed5dcfcf021840": {
       "disposition": "reject",
       "family": "chemical product",
@@ -260823,6 +260910,14 @@
         "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 20},"identity": ["Barge tanker","Barge tanker","RER","unit"],"inventory_sha256": "2e5f58d90a675da37932dbb6560e3c11a7fd380c46dc6d52677c1452420b5d8a","metadata_sha256": "a1220eca071865352dc81c1b634a8021209000d591d445911e2025231dd1eb26","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-6e12123fb488a361": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":65,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, waste wood, untreated, wastewater treatment","leachate, SLF, waste wood, untreated","CH","cubic meter"],"inventory_sha256":"82db6e299d1619d5e2bc214a75c7d51bec93669ad782604fa2fbd41e68d7f9c4","metadata_sha256":"45f86fb8f54f115afc3802fc29ea13e1d724037e8a8197ba184a96f408a76712","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "71522002980c0499a96ba6fa019992353b948f922a2781ecb60e898f9609fbd6",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, waste wood, untreated from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Horse dung and waste wood chips, at farm, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":29,"production":1,"technosphere":3},"identity":["market for leachate, SLF, waste wood, untreated","leachate, SLF, waste wood, untreated","CH","cubic meter"],"inventory_sha256":"7af57ecba0cf470d829a5deeb78caa6af52cf4b239191d4f1d73e932e324fcee","metadata_sha256":"649054c1995ab2d1305a5913b35979b4b18d5325506b4b2e7a4fa332f3b6e01c","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Horse dung and waste wood chips, at farm","Horse dung and waste wood chips, at farm","CH","cubic meter"],"inventory_sha256":"311f0233fc1f0f4fb05108d20b66b079b8c3bcaa2021f49a75173543f67972aa","metadata_sha256":"abec62e9d9b172d3dd6673bec7f1ae8c095471621fe93d0936395da5c26534fa","reference_outputs":[[1.0,true]]}}
     },
     "bp-6e1b1cb975699dc3": {
       "disposition": "reject",
@@ -291030,6 +291125,14 @@
         }
       }
     },
+    "bp-7a67fb91c411734f": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":48,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, refinery sludge, wastewater treatment","leachate, SLF, refinery sludge","Europe without Switzerland","cubic meter"],"inventory_sha256":"ce539692757c291b20e6defa1510c47f2f93014228b38ef3eaf2a38d2196dfad","metadata_sha256":"037ad4321863046855a5b89940dd5b995f93b4c177fe1aff40fcb70894a404f6","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "ee48475705b220e542a3c6889297ca0aed9c1034b7c48555c6ad506c3a2e7860",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, refinery sludge from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Biogas, from sewage sludge, at storage, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":18,"production":1,"technosphere":3},"identity":["market for leachate, SLF, refinery sludge","leachate, SLF, refinery sludge","Europe without Switzerland","cubic meter"],"inventory_sha256":"85198bfa78aec822ffb2cab69c4daa52d6447adbde116852a2db50ddf0379e79","metadata_sha256":"96f5817b80161da241fabf5d418b2720b43dbfbac24e03c9cb70aab5cae38a32","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":4},"identity":["Biogas, from sewage sludge, at storage","Biogas, from sewage sludge, at storage","CH","cubic meter"],"inventory_sha256":"cddcd40cf6efa345658df9e2bffe5edf01f76f6906d2eff124fef261c180927f","metadata_sha256":"fc7a865924e29551d38388d0d5f0877bf9fe35bcaea4dba94a922ef826fa1446","reference_outputs":[[1.0,true]]}}
+    },
     "bp-7a6c58e5ab4d22aa": {
       "disposition": "reject",
       "family": "chemical product",
@@ -296881,6 +296984,14 @@
         }
       }
     },
+    "bp-7d0e150c672f83b1": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":82,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, municipal solid waste, wastewater treatment","leachate, SLF, municipal solid waste","DE","cubic meter"],"inventory_sha256":"78ecda1ba1e2092bd7bd77392b3f9d67a28cbc73976e6d254d8182907b035692","metadata_sha256":"e8bcbfc633bfc3bfb115c899789824a0870a80e8516cfe9fe93b0480d9d96696","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "b8f803cbc1f93214f5c9abc62576a59fe3f4960cac4287a005bcad68e6e4684f",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, municipal solid waste from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Pulpwood, pine, sustainable forest management, measured as solid wood under bark, at forest road, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":43,"production":1,"technosphere":3},"identity":["market for leachate, SLF, municipal solid waste","leachate, SLF, municipal solid waste","DE","cubic meter"],"inventory_sha256":"5f86cebecaa265af846fcbd446fc6fda01fe78b5310b604021db2cead57a276e","metadata_sha256":"62b286c5d045238e7e093a78e58904a3d953ceb944971dd01f1e455ca556b6a8","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":9,"production":1,"technosphere":7},"identity":["Pulpwood, pine, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, pine, sustainable forest management, measured as solid wood under bark, at forest road","DE","cubic meter"],"inventory_sha256":"67441ce7dcf16837c3ceeed03e793bfc3d3b75b0c97672e03d20bdde1428a12d","metadata_sha256":"bf1cf86c92d530b5e0ce67fe3c3465407ac1ad669441371b4906018d17b4dd6e","reference_outputs":[[1.0,true]]}}
+    },
     "bp-7d140074748361c0": {
       "disposition": "reject",
       "family": "recovered nutrient versus waste treatment",
@@ -298710,6 +298821,13 @@
         "target": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 23},"identity": ["Treatment, pig iron production effluent, to wastewater treatment, class 3","Treatment, pig iron production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "03afd79ff04be4b68487e40a4ada4a9df539b75cd139da70328aaedab73c9e1a","metadata_sha256": "3788a44e5c15e8eaf874ce07a9c1b6290f181e41675ee7b96ca3c43ab4eaa386","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-7e3a246e58ac97f6": {
+      "disposition": "reject",
+      "family": "wood board wastewater is not landfill leachate treatment",
+      "fingerprint": "e549bd6c9872b9e48a47c8e8c5f7b9c6457a050505df05f1037459ab306167ca",
+      "reason": "The source is a cubic metre of gate-only wastewater treatment for leachate, SLF, hard coal ash. The native candidate also treats liquid but is specific to wood-board plant effluent. The native wood-board model reports over ten times as much surface-water COD per cubic metre. This direct-release comparison does not establish treatment efficiency or substitute for the full pollutant profile. The candidate does not document treatment of the original landfill stream. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":74,"production":1,"technosphere":84},"identity":["treatment of leachate, SLF, hard coal ash, wastewater treatment","leachate, SLF, hard coal ash","GLO","cubic meter"],"inventory_sha256":"8dcaad67a757daafe7e5618b1f6ec2823694ec8242b9de0525321df82316420e","metadata_sha256":"7b23d4359b288d6d270b9b87fb31df8022dc08354996d8600dd98e79a1d7e577","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":33,"production":1,"technosphere":24},"identity":["Treatment hard fibreboard production effluent, to wastewater treatment, class 1","Treatment hard fibreboard production effluent, to wastewater treatment, class 1","RER","cubic meter"],"inventory_sha256":"efd97d8f18d0b9384546816182e2dcb3b03a4b5acb48af4dceabac44f57a0a28","metadata_sha256":"fdc1e408f69a237f50b541db83c7c321b9f7737eb265c3400093dd63fef0dc61","reference_outputs":[[1.0,true]]}}
     },
     "bp-7e3d2c78fc45812c": {
       "dependency_witnesses": [
@@ -346769,6 +346887,14 @@
         }
       }
     },
+    "bp-938ed4703ab478bb": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":65,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, wood ash mixture, pure, wastewater treatment","leachate, SLF, wood ash mixture, pure","Europe without Switzerland","cubic meter"],"inventory_sha256":"465edb84c0993ab98c6f13e09e098bf784bc6d682373aa96799a5b497c23884f","metadata_sha256":"765d5dd808abe20602a5e37d622455de386df65a26caeea4ed3607729f438eaf","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "21b2ad91630282813ac207c7f9d1ab84374f4a16019e2d938b69daecd4c3f813",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, wood ash mixture, pure from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":28,"production":1,"technosphere":3},"identity":["market for leachate, SLF, wood ash mixture, pure","leachate, SLF, wood ash mixture, pure","Europe without Switzerland","cubic meter"],"inventory_sha256":"da42d4364f480e7e591cc27f40b814d8b433ca0b5dd189a11e542ef1119f1baf","metadata_sha256":"eada980f2a74e0aafc57777ebd5c7fb80e8814c685cd03ebd83f951e4fc0bc86","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":8,"production":1,"technosphere":11},"identity":["Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256":"d3b0b15da350ecfc85bbfb99430f1a52baa66a4bdf4f9e89c57cfd4bad6c2ed0","metadata_sha256":"4c5b04a757a801078fa7396530089310e0b3fcca409542fa3c20557b94bfb665","reference_outputs":[[1.0,true]]}}
+    },
     "bp-93923a5e9fed44d9": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["lath, hardwood, raw, kiln drying to u=10%","sawnwood, lath, hardwood, raw, dried (u=10%)","RoW","cubic meter"],"inventory_sha256": "01f9d3d2e21376544cc3e3e03b4878851121b5348b44efa858e48932eee17fb8","metadata_sha256": "20676889c92a2fcaa52a3e54a323fa94f860aaac5fca9588c378c9f7c0f0a657","reference_outputs": [[1.0,true]],"role": "source"
@@ -362730,6 +362856,14 @@
         }
       }
     },
+    "bp-9ae5727dd22a00dc": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":65,"production":1,"technosphere":75},"identity":["treatment of leachate, SLF, wood ash mixture, pure, wastewater treatment","leachate, SLF, wood ash mixture, pure","RoW","cubic meter"],"inventory_sha256":"17f769f5a547229f8cf4ff57f440ff67ae888587d3a42f5d55dff52a0b76cdc6","metadata_sha256":"1114cad0f5552f023d6da73cc9342dd0b3d90eb0f4414cb179849403d09e3264","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "c436a0b07d3aa586e15b3a01cd8a20c9476dcfabbbed319d46750021d6f98772",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, wood ash mixture, pure from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":28,"production":1,"technosphere":3},"identity":["market for leachate, SLF, wood ash mixture, pure","leachate, SLF, wood ash mixture, pure","RoW","cubic meter"],"inventory_sha256":"ace1a09fc99b3e666f37701bf177c0d4b8c89a9c12ede793154bab197d195291","metadata_sha256":"5286994a1afd8a7fd7c901ba4722dda21c1c031e8e55b8dae2af8784c4a77774","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":8,"production":1,"technosphere":11},"identity":["Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256":"d3b0b15da350ecfc85bbfb99430f1a52baa66a4bdf4f9e89c57cfd4bad6c2ed0","metadata_sha256":"4c5b04a757a801078fa7396530089310e0b3fcca409542fa3c20557b94bfb665","reference_outputs":[[1.0,true]]}}
+    },
     "bp-9ae60bf2d0ceedd2": {
       "disposition": "reject",
       "family": "organo-mineral fallback and regional carrier mix",
@@ -364598,6 +364732,14 @@
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 6},"identity": ["treatment of residues, MSWI-WWT, WW from soft fibreboard production, residual material landfill","residues, MSWI-WWT, WW from soft fibreboard production","GLO","kilogram"],"inventory_sha256": "c8745d28450c848224f26abed5822d6fc44aeb39d79c6ed8b704f92354524efd","metadata_sha256": "06dbaa076537cf350b887852199b3aed9cc370ab019e7bf35dfd3ce67a59306d","reference_outputs": [[-1.0,true]]
         }
       }
+    },
+    "bp-9ba3ad7242cf6f34": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":53,"production":1,"technosphere":40},"identity":["treatment of leachate, SLF, cake from recycling of waste plastic, WEEE, wastewater treatment","leachate, SLF, cake from recycling of waste plastic, WEEE","RER","cubic meter"],"inventory_sha256":"784ef1f83f2a58fcc99755f6399004b3aa07c91025170056d68e68f21ee51e1c","metadata_sha256":"53be1a814d3fc01a900bdf130a6ab16104919ef358f0491acbd7390b58d71cc7","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "b76490dbce6454dc3616b3e85e5e646ec0f07e0bb0d90f5b28f772f21759c6a0",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, cake from recycling of waste plastic, WEEE from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Waste wood chips, mixed, from industry, u=40%, at plant, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":20,"production":1,"technosphere":3},"identity":["market for leachate, SLF, cake from recycling of waste plastic, WEEE","leachate, SLF, cake from recycling of waste plastic, WEEE","RER","cubic meter"],"inventory_sha256":"f281a10c240be42b76cc25f04904537f4e9c8b9242220b0938cf059d780807aa","metadata_sha256":"4fc1122845795e4bff2509d6160db446d6002fedff2e5567b3cf14f346868cc5","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":1,"production":1,"technosphere":6},"identity":["Waste wood chips, mixed, from industry, u=40%, at plant","Waste wood chips, mixed, from industry, u=40%, at plant","CH","cubic meter"],"inventory_sha256":"dc52fb36072568bfa16bf75b35d840ebc7714182b3d8f3c65e5ba810774e29ba","metadata_sha256":"96f0aa1d9b2ff7a77aa66f8a45131d833a2cb394946337901f81e187acf01df1","reference_outputs":[[1.0,true]]}}
     },
     "bp-9babbcb889a0a765": {
       "disposition": "reject",
@@ -405887,6 +406029,14 @@
         }
       }
     },
+    "bp-ad7ab9e5ca64cb1b": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":82,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, municipal solid waste, wastewater treatment","leachate, SLF, municipal solid waste","SE","cubic meter"],"inventory_sha256":"207fa0d9bf32a159c734c8619f65497f9642b76c007d830e871eadb28b03f2f2","metadata_sha256":"b627b0eb2d1f4cbe8325990a45a8b4a0f6398c57d37ee28555cefba618bf38ea","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "60ef3307f91e6f695922be737d0ea0828d9d536cda6d97d6bc13336408c56948",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, municipal solid waste from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Pulpwood, pine, sustainable forest management, measured as solid wood under bark, at forest road, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":43,"production":1,"technosphere":3},"identity":["market for leachate, SLF, municipal solid waste","leachate, SLF, municipal solid waste","SE","cubic meter"],"inventory_sha256":"8ebb02cf4a36854a84b67691395439c07a1aa43586111e3609f1a4830b6c6c03","metadata_sha256":"6a24049c6a92a78ae61d699ed288252590e48a88738e01780958bc58490172e6","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":9,"production":1,"technosphere":8},"identity":["Pulpwood, pine, sustainable forest management, measured as solid wood under bark, at forest road","Pulpwood, pine, sustainable forest management, measured as solid wood under bark, at forest road","SE","cubic meter"],"inventory_sha256":"ef1c3b1ce5ed49ca66ae1fad79f9d00f749479349ed3911eb37fce8aa6b7e740","metadata_sha256":"d24f6ce92448d71abd26ec7360654b6f2b7cfca5fb7b7e943d8c69cf46b51601","reference_outputs":[[1.0,true]]}}
+    },
     "bp-ad7bccc2ff1dc899": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -415396,6 +415546,14 @@
         "target": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-b1a3a05feb2644a6": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":69,"production":1,"technosphere":87},"identity":["treatment of leachate, SLF, waste plastic, mixture, wastewater treatment","leachate, SLF, waste plastic, mixture","RoW","cubic meter"],"inventory_sha256":"23f7de421953e11bc75f55905beadf66faf069730bc2d2c0dff44c3116edb952","metadata_sha256":"53101b25b7a7726b942a27c24ed7c0865de027644859caa80a989f2a53e4c385","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "085c90419424350c2e03f98fd7e6ea4f7742a69100d0f3c324ac3b27d3bc8279",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, waste plastic, mixture from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Tower silo, plastic, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":34,"production":1,"technosphere":3},"identity":["market for leachate, SLF, waste plastic, mixture","leachate, SLF, waste plastic, mixture","RoW","cubic meter"],"inventory_sha256":"011540d92c20a09111c752d1c0ea4db3c6418c8a2e6798a3c79e9b1fe2efa863","metadata_sha256":"1cf5988a1558065b265261fe8c5275c612a45710e6d2d7dc311aa2490fac929a","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":20},"identity":["Tower silo, plastic","Tower silo, plastic","CH","cubic meter"],"inventory_sha256":"7249ae95285e1779f768835ad73049caa466107e39971f3fe798b44cf00ec0f8","metadata_sha256":"ebc8298db8a472af2b83c35d7bb647d4299cb34dc7924a69298dca2063cfb1cc","reference_outputs":[[1.0,true]]}}
     },
     "bp-b1a3b1866503cf53": {
       "disposition": "reject",
@@ -432384,6 +432542,14 @@
         }
       }
     },
+    "bp-b9601d1545a9d018": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":48,"production":1,"technosphere":75},"identity":["treatment of leachate, SLF, refinery sludge, wastewater treatment","leachate, SLF, refinery sludge","RoW","cubic meter"],"inventory_sha256":"3a0f36ea99ee65e8e3a68a73326c546d6ddea991e87b578c59c9b8f43310ce09","metadata_sha256":"f587e677803ecc1ca61cb7cec8c28633eed1fd4471833c3638ac769e8d92a50b","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "2d7ba187fb5ba69ac836253c239d6d279d0fc1083a0aa5d97a1fa91f5d130cc3",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, refinery sludge from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Biogas, from sewage sludge, at storage, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":18,"production":1,"technosphere":3},"identity":["market for leachate, SLF, refinery sludge","leachate, SLF, refinery sludge","RoW","cubic meter"],"inventory_sha256":"fa97b7e9152d392dcace839052d642eec90306d7c2f6794959d1b9c33bbc8c06","metadata_sha256":"f97893f0bb02bd1de097a36e92cd85057dd48547c526bdaf09878c8ba5510ffc","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":4},"identity":["Biogas, from sewage sludge, at storage","Biogas, from sewage sludge, at storage","CH","cubic meter"],"inventory_sha256":"cddcd40cf6efa345658df9e2bffe5edf01f76f6906d2eff124fef261c180927f","metadata_sha256":"fc7a865924e29551d38388d0d5f0877bf9fe35bcaea4dba94a922ef826fa1446","reference_outputs":[[1.0,true]]}}
+    },
     "bp-b9634a4918c8525b": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -441697,6 +441863,13 @@
         }
       }
     },
+    "bp-bd7e6f234c753003": {
+      "disposition": "reject",
+      "family": "wood board wastewater is not landfill leachate treatment",
+      "fingerprint": "8c1a857736670599d9374777d6118ce12aebe922a5bf4ce15819f7612e7789f8",
+      "reason": "The source is a cubic metre of gate-only wastewater treatment for leachate, SLF, inert waste. The native candidate also treats liquid but is specific to wood-board plant effluent. The native wood-board model reports over four orders of magnitude more surface-water COD per cubic metre. This direct-release comparison does not establish treatment efficiency or substitute for the full pollutant profile. The candidate does not document treatment of the original landfill stream. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":64,"production":1,"technosphere":42},"identity":["treatment of leachate, SLF, inert waste, wastewater treatment","leachate, SLF, inert waste","RER","cubic meter"],"inventory_sha256":"8a3cdd083713d713c9bbae0d17e1b1a3a5b09c338d9e93724ddade117dcb92ba","metadata_sha256":"da3327e091b513aade7e3369f9b5e639ddb26a64083a1c8e089ca9ff2da0e834","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":33,"production":1,"technosphere":24},"identity":["Treatment hard fibreboard production effluent, to wastewater treatment, class 1","Treatment hard fibreboard production effluent, to wastewater treatment, class 1","RER","cubic meter"],"inventory_sha256":"efd97d8f18d0b9384546816182e2dcb3b03a4b5acb48af4dceabac44f57a0a28","metadata_sha256":"fdc1e408f69a237f50b541db83c7c321b9f7737eb265c3400093dd63fef0dc61","reference_outputs":[[1.0,true]]}}
+    },
     "bp-bd7f16b6257ff934": {
       "disposition": "reject",
       "family": "different physical output",
@@ -449869,6 +450042,14 @@
         }
       }
     },
+    "bp-c07021199f11b1ff": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":57,"production":1,"technosphere":87},"identity":["treatment of leachate, SLF, residue from cooling tower, wastewater treatment","leachate, SLF, residue from cooling tower","RoW","cubic meter"],"inventory_sha256":"9b80ec3cd44f7814d5d1bb78fdde3ecd0f1def0fd45367592ce7a19ec8513ff0","metadata_sha256":"f5f6dc85f143b847c84c3bfeb172e561d0e6c9f8faa42deb34167c8212d22f53","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "b704e056fdfff59e536132b6e356d28729fad8c547535815ccea5ef7f031e339",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, residue from cooling tower from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies xxx Industrial residue wood, from planing, softwood, air dried, u=20%, at plant, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":24,"production":1,"technosphere":3},"identity":["market for leachate, SLF, residue from cooling tower","leachate, SLF, residue from cooling tower","RoW","cubic meter"],"inventory_sha256":"300664a4cca06df724718f9aa8f7f07cebc677737e8c56ec5e8c65f3ac0ceca2","metadata_sha256":"4e8fdac38dad80e6cbd61341c73811019d8c958e632a4bc7a6eff5a355b322bd","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":1,"production":1,"technosphere":4},"identity":["xxx Industrial residue wood, from planing, softwood, air dried, u=20%, at plant","xxx Industrial residue wood, from planing, softwood, air dried, u=20%, at plant","RER","cubic meter"],"inventory_sha256":"0cd10e9010697965a7bdd2f209ba507b79f60e8f60cf10144a18a70f588ed246","metadata_sha256":"90d34844b0d2e84d5b334499c32ccd66f2ecbf79ec37b02c0065b51d04770be8","reference_outputs":[[1.0,true]]}}
+    },
     "bp-c0764f1db1959804": {
       "disposition": "reject",
       "family": "sulfidic tailings leachate",
@@ -451732,6 +451913,13 @@
         "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","NO","kilowatt hour"],"inventory_sha256": "88d3c0e20349f5b1a5252a8c7d01ae7297473c8eef25c1d2777460f7d02bfa05","metadata_sha256": "e8e2a60d8d1f3ca76d844afecbde5f90523bc44d4a8d3e0cd89a6c6cb2ba49a2","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-c11ee24832ef61cd": {
+      "disposition": "reject",
+      "family": "wood board wastewater is not landfill leachate treatment",
+      "fingerprint": "8e62baa7612c5359e318dfbb7c9c1e72b580a45d3663d8b22dafff9c9de04903",
+      "reason": "The source is a cubic metre of gate-only wastewater treatment for leachate, SLF, cake from sorting of waste plastic. The native candidate also treats liquid but is specific to wood-board plant effluent. The native wood-board model reports over four orders of magnitude less surface-water COD per cubic metre. This direct-release comparison does not establish treatment efficiency or substitute for the full pollutant profile. The candidate does not document treatment of the original landfill stream. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":36,"production":1,"technosphere":40},"identity":["treatment of leachate, SLF, cake from sorting of waste plastic, wastewater treatment","leachate, SLF, cake from sorting of waste plastic","RER","cubic meter"],"inventory_sha256":"3b6013fadcd91dee8976bbc2ad058e7a5d9d033cbb9417383cfd364f129cea51","metadata_sha256":"e517db7611330e2f79c016df5346e11d4a274989b1b18dcd6a8cb58a13e2ba22","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":13,"production":1,"technosphere":16},"identity":["Treatment, particle board production effluent, to wastewater treatment, class 1","Treatment, particle board production effluent, to wastewater treatment, class 1","RER","cubic meter"],"inventory_sha256":"a793af6d89e7dae8550bd285a430f31e25e6a8a52508843dbb48d7a643b41d66","metadata_sha256":"4591ac35c8e59a6cf6b0787957f235fafb68aa9128682bde3e8b15a98105385f","reference_outputs":[[1.0,true]]}}
     },
     "bp-c122a102c0399c9d": {
       "disposition": "reject",
@@ -457328,6 +457516,14 @@
         "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["xx Milling, cast iron, small parts","xx Milling, cast iron, small parts","RER","kilogram"],"inventory_sha256": "a950154814ab379966d7c9b17f0ba1539a6f9f22faf99f523441c33bbe5dc558","metadata_sha256": "a7e1abc6f975c2e640915e47eb4ff4047f148957e9520457676909e1e3c76a36","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-c3b7239dbf25a26a": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":54,"production":1,"technosphere":34},"identity":["treatment of leachate, SLF, residue from cooling tower, wastewater treatment","leachate, SLF, residue from cooling tower","CH","cubic meter"],"inventory_sha256":"0ad768577cf5ca4606824611445c940bb1b691236e9061a382996a751410657d","metadata_sha256":"90c98c8c847596a9d5646bcab560ef76ed81ba52bc546afa5a8c49f26f74c3eb","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "5f85d8423326b0657512750372513bc144cae96322f35d213a63a5f8e31564ab",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, residue from cooling tower from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Tower silo, plastic, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":24,"production":1,"technosphere":3},"identity":["market for leachate, SLF, residue from cooling tower","leachate, SLF, residue from cooling tower","CH","cubic meter"],"inventory_sha256":"41d1044bb31ed7efdcae448bb86e57a4af7996496773e37e05bcaec7455341da","metadata_sha256":"c10e18aace75ac9ff150374a4cb4962c0c1769add3b531d03435512f9e4ea027","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":20},"identity":["Tower silo, plastic","Tower silo, plastic","CH","cubic meter"],"inventory_sha256":"7249ae95285e1779f768835ad73049caa466107e39971f3fe798b44cf00ec0f8","metadata_sha256":"ebc8298db8a472af2b83c35d7bb647d4299cb34dc7924a69298dca2063cfb1cc","reference_outputs":[[1.0,true]]}}
     },
     "bp-c3b8e13c9a8ce353": {
       "disposition": "reject",
@@ -480922,6 +481118,14 @@
         }
       }
     },
+    "bp-cdf065852e9089d7": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":65,"production":1,"technosphere":88},"identity":["treatment of leachate, SLF, waste wood, untreated, wastewater treatment","leachate, SLF, waste wood, untreated","RoW","cubic meter"],"inventory_sha256":"4e16356a860ce6ede5dd9167afe98ff198390884069666e8c5d4dfa40f2a92c2","metadata_sha256":"b547cc3040408b52ab583d5878857a59512592beec7b1f0bd247eea7edc70d8b","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "b1e1dfbb4a849a1e695c7738a45973828e9f2f73d137be3cf19d95fddba65bb6",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, waste wood, untreated from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies Horse dung and waste wood chips, at farm, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":30,"production":1,"technosphere":3},"identity":["market for leachate, SLF, waste wood, untreated","leachate, SLF, waste wood, untreated","RoW","cubic meter"],"inventory_sha256":"1889a1bf675fb9db4357231090f1789d01806de13b2cfdf26daf8c5f08798795","metadata_sha256":"4616d11b95ff8a648ab7ff36cdbba10d861253cafaeffb1ec6cb97acea342804","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Horse dung and waste wood chips, at farm","Horse dung and waste wood chips, at farm","CH","cubic meter"],"inventory_sha256":"311f0233fc1f0f4fb05108d20b66b079b8c3bcaa2021f49a75173543f67972aa","metadata_sha256":"abec62e9d9b172d3dd6673bec7f1ae8c095471621fe93d0936395da5c26534fa","reference_outputs":[[1.0,true]]}}
+    },
     "bp-cdf1c60b21108007": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 114},"identity": ["market for heavy fuel oil","heavy fuel oil","RoW","kilogram"],"inventory_sha256": "6cd45de645de73e2afc45248f05622d4ba2e9951066b058f745e2662f1049c01","metadata_sha256": "783c07949bc14bf706483ec640959069da84f6e625ebb361269b3c72be3857b7","reference_outputs": [[1.0,true]],"role": "source"
@@ -481965,6 +482169,14 @@
         "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["Transport, natural gas, offshore pipeline, long distance","Transport, natural gas, offshore pipeline, long distance","ID","ton kilometer"],"inventory_sha256": "a85b46256ff903d297dac8e7444f3a19525db4490f4e46c104e57263c76c764c","metadata_sha256": "1de79d6ae4a29e2b7d6a978ad92927b67b85e1dbd749db5cc25d2fa3bc272539","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-ce69a4756bd3b98d": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":68,"production":1,"technosphere":35},"identity":["treatment of leachate, SLF, sludge from pulp and paper production, wastewater treatment","leachate, SLF, sludge from pulp and paper production","Europe without Switzerland","cubic meter"],"inventory_sha256":"0215348d2274e2f25a759d6aab08c68a4e3a14dc8dc706b7a4b0b0304a47a6a6","metadata_sha256":"9e880c344ad2eddad7403ef575296a7be5a595716db48fc4efd1db2f68b7bfdc","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "1f212366bd495ebcb7afa099dedaa7b2f4de5e137de55a1380f9701bdf6d4758",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, sludge from pulp and paper production from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies xxx Methane, 96 vol-%, from sewage sludge, at purification, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":31,"production":1,"technosphere":3},"identity":["market for leachate, SLF, sludge from pulp and paper production","leachate, SLF, sludge from pulp and paper production","Europe without Switzerland","cubic meter"],"inventory_sha256":"fa725191e84689c54c9de1f79b8aa71bcdb43407910ba44366e3154d62bfe447","metadata_sha256":"1aa5abb8511030d078e1ea9b0e281308a1729946d3afebd690e30ff68fc41e42","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":2},"identity":["xxx Methane, 96 vol-%, from sewage sludge, at purification","xxx Methane, 96 vol-%, from sewage sludge, at purification","CH","cubic meter"],"inventory_sha256":"f90b9b401ed0b7acaff5de9e40edca14d4b034c95d1935de604ae2f217523cc4","metadata_sha256":"e27be043d535c8c5de90aa627a702142fba98dd576e9ae91698d2d67cf7b5ca2","reference_outputs":[[1.0,true]]}}
     },
     "bp-ce6f53267eb9afad": {
       "disposition": "reject",
@@ -549883,6 +550095,14 @@
         "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 8},"identity": ["Strawberry seedling, for planting, in unheated greenhouse","Strawberry seedling, for planting, in unheated greenhouse","RER","unit"],"inventory_sha256": "7a789cf4e2e3e6fbbc64bc765d0e65bce9ae0a888a226211f6ac86716784a2c9","metadata_sha256": "6b4070a9140df95bb31a6d4dab477e9f2b617b93b65d9f4b2ff6fc44f443552b","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-ed0afcdcaed83444": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":68,"production":1,"technosphere":75},"identity":["treatment of leachate, SLF, sludge from pulp and paper production, wastewater treatment","leachate, SLF, sludge from pulp and paper production","RoW","cubic meter"],"inventory_sha256":"00f7e3fb9aa06cd548dc81cafff09be67e629b67b79123b2e153465015f14810","metadata_sha256":"5337e2dd02e91fd88626ffec3c24fb2bebb1e7c53798de7f92aff337de6fca07","reference_outputs":[[-1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "landfill leachate market is not a product supply",
+      "fingerprint": "f55da7d522c706d89d0fbff183722efdd4177ed75b9c3524606a4c7d0b43c1c9",
+      "reason": "The exact negative cubic-metre reference handles leachate, SLF, sludge from pulp and paper production from the specified sanitary landfill. It models sewer conveyance and sends a share of the leachate to its composition-specific wastewater treatment. The candidate supplies xxx Methane, 96 vol-%, from sewage sludge, at purification, not the collection or treatment of this liquid. A sign change alone does not replace either service. The native catalogue has no named equivalent for this leachate. Evidence: exact local source and native references and https://www.doka.ch/13_III_Landfills.pdf#page=60 (section 6.4, treatment is dependent on the leachate composition).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":31,"production":1,"technosphere":3},"identity":["market for leachate, SLF, sludge from pulp and paper production","leachate, SLF, sludge from pulp and paper production","RoW","cubic meter"],"inventory_sha256":"bc73768d6838bc2d5e853822a98ca46de2935eaafd2a9a101e0310d08eacfac3","metadata_sha256":"bc58528d4e910388bb82506ca8ae0c14e9957a2516e7464ba20e7102490d9be2","reference_outputs":[[-1.0,true]]},"target":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":2},"identity":["xxx Methane, 96 vol-%, from sewage sludge, at purification","xxx Methane, 96 vol-%, from sewage sludge, at purification","CH","cubic meter"],"inventory_sha256":"f90b9b401ed0b7acaff5de9e40edca14d4b034c95d1935de604ae2f217523cc4","metadata_sha256":"e27be043d535c8c5de90aa627a702142fba98dd576e9ae91698d2d67cf7b5ca2","reference_outputs":[[1.0,true]]}}
     },
     "bp-ed0de2001e9e5807": {
       "disposition": "reject",

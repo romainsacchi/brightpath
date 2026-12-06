@@ -2829,6 +2829,58 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for leachate, SLF, refinery sludge",
+        "leachate, SLF, refinery sludge",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Jiang Table 1 records two solid residues in kilograms from leaching and purification and from carbonation. The workbook assigns the two corresponding amounts to cubic metres of refinery-sludge landfill leachate. The study reports sale of the solids for use in building materials. Do not relink them to wastewater or convert the archived volume by an assumed density. The study allocates burdens economically to saleable outputs. A corrected foreground must check how that allocation was applied and retain the actual solid outputs. Do not assume a substitution credit.",
+      "links": [
+        {
+          "consumer_id": 4654,
+          "consumer_publication": 6855,
+          "exchange_index": 21,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0330",
+            "identity": [
+              "lithium carbonate production, battery grade, zhangjiagang plant",
+              "lithium carbonate, battery grade",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.01289
+        },
+        {
+          "consumer_id": 4654,
+          "consumer_publication": 6855,
+          "exchange_index": 22,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0330",
+            "identity": [
+              "lithium carbonate production, battery grade, zhangjiagang plant",
+              "lithium carbonate, battery grade",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00015
+        }
+      ],
+      "evidence": [
+        "https://n1info.rs/wp-content/uploads/2024/01/26/1706278376-23000.pdf#page=3 (Jiang et al., Table 1, two solid streams)",
+        "https://doi.org/10.1016/j.jenvman.2020.110253 (section 3.1, sale to building materials)",
+        "https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx (PR6_Li2CO3_CN_Zha, rows 30 and 31)",
+        "https://zenodo.org/records/24278693 (CLIC publication 6855)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for uranium ore, as U",
         "uranium ore, as U",
         "GLO",

@@ -10944,8 +10944,12 @@ impact totals give no physical inventory for those operations. The study
 gives a hydrogen peroxide mass without specifying the concentration.
 It reports two solid residues in kilograms at the quantities carried into
 the workbook as landfill leachate in cubic metres. Both the study and
-the site plan report sale of the residues for building materials. These
-links remain open, along with the wastewater treatment links. The
+the site plan report sale of the residues for building materials. The
+study treats the residues as saleable outputs with economic allocation.
+The two archived exchanges are now explicitly blocked. Fixing them
+requires a foreground correction and confirmation that the study's
+allocation was carried over, not a switch to another wastewater supplier
+or a new substitution credit. Actual wastewater links remain open. The
 study's wastewater inventory records organic and nutrient releases
 alongside the measured volumes. The site plan describes a later
 sewer handoff. The treatment and discharge boundary of the earlier
@@ -10954,6 +10958,17 @@ figures needs to be reconciled before adding a UVEK wastewater service.
 `RAWCLIC lithium workbook, Zhangjiagang rows 25–35 <https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx>`_,
 `Tianqi plant plan, section 2.2.7 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`_,
 `LB Minerals filter diatomaceous earth declaration <https://www.environdec.com/library/epd24843>`_.
+
+Twenty-four leachate markets also reject their proposed product matches.
+The markets handle liquid released by specific wastes in sanitary
+landfills. Their UVEK candidates supply unrelated solids or fuels.
+Four other links point to wood-board wastewater treatment. That is a
+treatment service, but its effluent is a different stream. In the exact
+inventory comparisons, the reported chemical oxygen demand released to
+surface water differs by more than four orders of magnitude in three
+cases and by more than a factor of ten in the fourth. A cubic metre
+and a sign change are not enough to match the services.
+`Doka, sanitary landfill leachate treatment model, section 6.4 <https://www.doka.ch/13_III_Landfills.pdf#page=60>`_.
 
 Twenty-four mineral supply inventories buy generic lubricating oil by
 kilogram. The existing European UVEK plant uses its own feedstock,

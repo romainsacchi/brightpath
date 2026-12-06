@@ -1450,17 +1450,28 @@ def test_delivered_heating_oil_preserves_the_mass_without_adding_combustion():
     assert doc.data == original
 
 
-def test_factory_gate_acid_and_changed_fuel_routes_do_not_cover_delivered_markets():
+def test_reviewed_market_candidates_that_change_the_service_remain_blocked():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     families = {
         "delivered nitric acid has material customer freight": 7,
         "delivered mineral loses material freight": 3,
+        "landfill leachate market is not a product supply": 24,
+        "wood board wastewater is not landfill leachate treatment": 4,
         "fossil diesel is not an implicit biodiesel blend": 3,
         "heavy fuel oil market includes coal-derived fuel": 1,
     }
     blocked = {key for key, row in decisions.items() if row.get("family") in families}
     assert {family: sum(decisions[key]["family"] == family for key in blocked) for family in families} == families
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in sorted(blocked)))
+    doc = foreground(
+        *(
+            {
+                **rule(key)["source"],
+                "type": "technosphere",
+                "amount": 2 * decisions[key]["witnesses"]["source"]["reference_outputs"][0][0],
+            }
+            for key in sorted(blocked)
+        )
+    )
     original = deepcopy(doc.data)
     result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is doc and not result.report.changes
