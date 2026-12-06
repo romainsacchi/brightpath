@@ -476,6 +476,40 @@ def test_monoethyl_glycol_ether_uses_the_documented_native_product():
     assert doc.data[0]["exchanges"][1:] == demands
 
 
+def test_leach_residue_and_restricted_refinery_coproducts_fail_closed():
+    keys = (
+        "bp-5e3c505147beec75",
+        "bp-c0e284029ae2e2a2",
+        "bp-0ed57169b1edb620",
+        "bp-f285bdb80737903f",
+        "bp-b5e51fd521311300",
+    )
+    amounts = (-2, -3, 4, 5, 6)
+    inputs = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount}
+        for key, amount in zip(keys, amounts, strict=True)
+    ]
+    russian_copper = {**rule("bp-fbfa9944071bfce6")["source"], "type": "technosphere", "amount": 6}
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    kept = execute_background_migration(foreground(russian_copper), TARGET, provider, policy)
+    assert kept.succeeded, kept.report.to_json()
+    (converted,) = kept.value.data
+    exchange = converted["exchanges"][1]
+    assert (exchange["location"], exchange["unit"], exchange["amount"]) == ("RU", "kilogram", 6)
+
+    doc = foreground(russian_copper, *inputs)
+    before = deepcopy(doc.data)
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    assert blocked.value.data == before
+    assert {
+        i.details["rule_id"]
+        for i in blocked.report.issues
+        if i.code == "migration.uvek_supplier_quality_blocked" and i.details["disposition"] == "reject"
+    } == set(keys)
+
+
 def test_candidate_filter_keeps_profile_deletions_and_same_identity_ambiguity():
     source = {"name": "Supplier", "reference product": "Material", "location": "GLO", "unit": "kg"}
     requested = ("Supplier", "Material", "GLO", "kilogram")
