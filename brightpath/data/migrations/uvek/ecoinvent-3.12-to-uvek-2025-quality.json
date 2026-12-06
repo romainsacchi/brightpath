@@ -39027,23 +39027,16 @@
       }
     },
     "bp-0f9ee5b4b2da23d7": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "end-of-scutching flax fibre",
-      "fingerprint": "a61e2678bf59a851b9c7af1ca6c15b673dd8fe1b8d49a3056b66e028a779113e",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/8250228 (2050 PEMFC-bat and SOFC-bat Base workbooks, Airframe rows 44 and 56–57)",
-        "https://doi.org/10.1016/j.jmapro.2023.01.068 (flax reinforcement and the distinct stages of fibre preparation)",
-        "https://allianceflaxlinenhemp.eu/fr/document_resources/13/telecharger (long scutched fibre supply stage)",
-        "Exact ecoinvent 3.12 cut-off market and producer boundary check and native UVEK 2025 French flax inventory"
-      ],
-      "foregrounds": [
-        {"code": "46b3591a3f8f6a7e3508458869ae56cb","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","airframe structure, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","RER","unit"]
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax straw","Flax culture, flax straw","FR","kilogram"],"inventory_sha256": "f41bbd77727086cf4a0162768843c59a66d8df1dbb689ebbbefb582503a40ee5","metadata_sha256": "23d1107d17e16210d63a0ebcc378a92fbab033ee7e0be7e2f0c78431cc938934","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "bb0db534e02aaf7faf973b9bba9cc9dc","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","airframe structure, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","RER","unit"]
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax seeds","Flax culture, flax seeds","FR","kilogram"],"inventory_sha256": "2817e262982fc2d15137b4ee3a4c9fa42a9724f2f36fb8beadba01ebacf05a2f","metadata_sha256": "a170e92751556d3f5f7301a69ff95f2ce9aaba60f1cd316064a9d2e62b30a37c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "reason": "The two GENESIS 2050 biofibre recipes purchase generic flax fibre by mass before composite manufacture. The source producers stop at fibre extraction from retted straw. The native French inventory supplies long scutched flax fibre as the bulk reinforcement proxy on the same kilogram basis. It uses different cultivation, fibre separation and co-product modelling. Keep the positive fibre quantities and separate resins and manufacturing exchanges. The native supply ends at scutching and has no specified finished fibre delivery, yarn or fabric. In the 16-category EF 3.1 screen of matched positive airframe background inputs, the replacement changed the climate score by about -1%, land use by -5% and water use by -39% in the two reviewed airframes. This is a check of the reinforcement proxy, not a complete airframe footprint, validation of the native cultivation model or approval for procurement with a specified moisture basis.",
+      "disposition": "reject",
+      "family": "native flax or hemp model does not account for the documented cultivated area",
+      "fingerprint": "a61e2678bf59a851b9c7af1ca6c15b673dd8fe1b8d49a3056b66e028a779113e",
+      "reason": "Withdraw the previous plant-gate reinforcement proxy for GENESIS CLIC records 4296 and 4309. The material remains a genuine flax fibre purchase and its foreground amount is unchanged. The earlier matched-input score screen did not verify agricultural coverage. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 23 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for fibre, flax","fibre, flax","GLO","kilogram"],"inventory_sha256": "05c71669f51ed8c7852da5d8904ec9c3fbb2fdca6ab49e98b1fa29bddde29b8d","metadata_sha256": "48640230fa5c6c6b8f6de097aa2e5e56dff1fca0bd9699e903fca2e3e5cff612","reference_outputs": [[1.0,true]]
         },
@@ -166963,12 +166956,16 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["fibre production, flax, scutching","fibre, flax, long, scutched","RER","kilogram"],"inventory_sha256": "99f2650fab7ef91c170a1e12b993e75964acc0be1bd96a5ef5a20690eb7d5a78","metadata_sha256": "4573b7e696bff33b67473c87041b685e89b17d50f3fb31745797af0247cdec21","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax straw","Flax culture, flax straw","FR","kilogram"],"inventory_sha256": "f41bbd77727086cf4a0162768843c59a66d8df1dbb689ebbbefb582503a40ee5","metadata_sha256": "23d1107d17e16210d63a0ebcc378a92fbab033ee7e0be7e2f0c78431cc938934","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax seeds","Flax culture, flax seeds","FR","kilogram"],"inventory_sha256": "2817e262982fc2d15137b4ee3a4c9fa42a9724f2f36fb8beadba01ebacf05a2f","metadata_sha256": "a170e92751556d3f5f7301a69ff95f2ce9aaba60f1cd316064a9d2e62b30a37c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "delivered crop-derived product mapped to a production inventory",
+      "disposition": "reject",
+      "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "666938791cb582508308cebc1e2670677b8bb45427fed87db53aaf79637065fc",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open. Finished-product freight accounts for about 2.6% of source climate change and up to 5.9% across the 16 screened EF 3.1 scores (human toxicity: carcinogenic). The native candidate is an aggregate for which the recorded elementary crop-occupation exchanges are small, and the exact model does not identify cultivation allocation. The EF 3.1 land-use result is far smaller than the source score. The score alone does not establish missing land occupation or a unit error. The functional unit is 12% moisture in the source. Verify the native scutched fibre reference and cultivation model before a general approval. The two existing GENESIS reinforcement approvals are separate. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023 (scutching stages and resulting products).",
+      "reason": "The source market supplies long scutched flax and includes a separate delivery leg, which the native production inventory does not identify. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 23 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for fibre, flax, long, scutched","fibre, flax, long, scutched","RER","kilogram"],"inventory_sha256": "a2fb6bb955d54591d8463e64e4d34bc244c2326f70bd6d3e8646e2e410180f09","metadata_sha256": "938ebb3e0843da7a2f207fc162f1ef1b60880103953bb48013c6cd545336c1c4","reference_outputs": [[1.0,true]]
         },
@@ -224845,10 +224842,16 @@
       }
     },
     "bp-5c5d1c2a13d1cc20": {
-      "disposition": "pending",
-      "family": "flax or hemp coproduct boundary hidden in the native inventory",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax straw","Flax culture, flax straw","FR","kilogram"],"inventory_sha256": "f41bbd77727086cf4a0162768843c59a66d8df1dbb689ebbbefb582503a40ee5","metadata_sha256": "23d1107d17e16210d63a0ebcc378a92fbab033ee7e0be7e2f0c78431cc938934","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax seeds","Flax culture, flax seeds","FR","kilogram"],"inventory_sha256": "2817e262982fc2d15137b4ee3a4c9fa42a9724f2f36fb8beadba01ebacf05a2f","metadata_sha256": "a170e92751556d3f5f7301a69ff95f2ce9aaba60f1cd316064a9d2e62b30a37c","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "d9862798c538dcabc40d159b81e0e9b3c9977b2e9e2c8c03051e0329e1d8826c",
-      "reason": "The source specifies the fibre or woody coproduct and its moisture after mechanical processing. The native aggregated inventory has no process description that establishes the grade, moisture or allocation of cultivation and fibre separation.",
+      "reason": "Both references identify unspun long flax fibre after scutching. The source states a moisture basis; the native aggregate does not. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 23 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["fibre production, flax, scutching","fibre, flax, long, scutched","RER","kilogram"],"inventory_sha256": "99f2650fab7ef91c170a1e12b993e75964acc0be1bd96a5ef5a20690eb7d5a78","metadata_sha256": "4573b7e696bff33b67473c87041b685e89b17d50f3fb31745797af0247cdec21","reference_outputs": [[1.0,true]]
         },
@@ -271374,12 +271377,14 @@
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 19},"identity": ["hemp stem production, dew-retted","hemp stem, dew-retted","FR","kilogram"],"inventory_sha256": "fa45fcd07f4b1e341d3f4a94aa99cade4df2d4c0e621981566aa9f4d16a69a95","metadata_sha256": "321a3e7b30ba9bf98d66de4f81df7da9239526147b3080200f5a6171ca5538c6","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Hemp culture, hemp seeds","Hemp culture, hemp seeds","FR","kilogram"],"inventory_sha256": "4801e9956fdf4813e79b4b3aaafa14ae1c59acaa905c31e08fb7f5f3526b56c5","metadata_sha256": "70f145056cc69d4634071f4ed7dd62c9871deff9926987af31da0e765a115581","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "delivered crop-derived product mapped to a production inventory",
+      "disposition": "reject",
+      "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "a17d90621d51697a8f9ca0431f9680af599552f173e3f504d6cd5aa435668229",
-      "reason": "The source includes separately measured delivery of the specified product. The native candidate describes production. Evidence for the product grade and corresponding product delivery remains open. Finished-product freight accounts for about 1.5% of source climate change and up to 3.4% across the 16 screened EF 3.1 scores (ozone depletion). The native candidate is an aggregate for which the recorded elementary crop-occupation exchanges are small, and the exact model does not identify cultivation allocation. The EF 3.1 land-use result is far smaller than the source score. The score alone does not establish missing land occupation or a unit error. The two hemp stem references agree on 15% moisture. Confirm that the native farm output already includes dew-retting, independently of the small contribution from transport. Evidence: Exact ecoinvent 3.12 cut-off and UVEK 2025 read-only references and a 16-category EF 3.1 freight screen. | https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023 (scutching stages and resulting products).",
+      "reason": "The source market buys dew-retted stems and adds transport. The proposed farm output does not establish the retting step or customer delivery. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 32 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for hemp stem, dew-retted","hemp stem, dew-retted","FR","kilogram"],"inventory_sha256": "80053044fc15dbb2c17986b718d9076ef1f5ab1dfbb2b03ced9d4d7e8ae0691a","metadata_sha256": "3aabc06da6b0203dcd615f07dfcbb9168af9197e2e10eb32bcebb8b7a7933003","reference_outputs": [[1.0,true]]
         },
@@ -390109,10 +390114,14 @@
       }
     },
     "bp-a2c340794abfd5c8": {
-      "disposition": "pending",
-      "family": "hemp cultivation with unconfirmed dew-retting scope",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Hemp culture, hemp seeds","Hemp culture, hemp seeds","FR","kilogram"],"inventory_sha256": "4801e9956fdf4813e79b4b3aaafa14ae1c59acaa905c31e08fb7f5f3526b56c5","metadata_sha256": "70f145056cc69d4634071f4ed7dd62c9871deff9926987af31da0e765a115581","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "0a4cf9bbff64241ba0392261dcd29442863860e737b4a640eed176e6d03cdc9f",
-      "reason": "The hemp mass reference agrees at 15% moisture. The source includes dew-retting. The aggregated UVEK inventory describes hemp straw at farm and does not establish whether it includes that stage.",
+      "reason": "The source explicitly supplies dew-retted stems. The proposed native farm output documents cultivation of straw and seed but does not establish field retting. Matching moisture alone is not enough. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 32 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 19},"identity": ["hemp stem production, dew-retted","hemp stem, dew-retted","FR","kilogram"],"inventory_sha256": "fa45fcd07f4b1e341d3f4a94aa99cade4df2d4c0e621981566aa9f4d16a69a95","metadata_sha256": "321a3e7b30ba9bf98d66de4f81df7da9239526147b3080200f5a6171ca5538c6","reference_outputs": [[1.0,true]]
         },
@@ -480306,10 +480315,16 @@
       }
     },
     "bp-c91a8f6500aaecb3": {
-      "disposition": "pending",
-      "family": "flax or hemp coproduct boundary hidden in the native inventory",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Hemp culture, hemp straw","Hemp culture, hemp straw","FR","kilogram"],"inventory_sha256": "40f37ffb0e46aa5162036be1a23e32f3bce3162e6b86b019cde5267a866e772a","metadata_sha256": "0ca445ec7215c987b7567c8d6210ffbc0d8b07dcff194314ee05ca1529e3767a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Hemp culture, hemp seeds","Hemp culture, hemp seeds","FR","kilogram"],"inventory_sha256": "4801e9956fdf4813e79b4b3aaafa14ae1c59acaa905c31e08fb7f5f3526b56c5","metadata_sha256": "70f145056cc69d4634071f4ed7dd62c9871deff9926987af31da0e765a115581","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "2369acdf73641b318e94d33aded3f76cdf5a95c1345fe372eb603c2e14beaeb1",
-      "reason": "The source specifies the fibre or woody coproduct and its moisture after mechanical processing. The native aggregated inventory has no process description that establishes the grade, moisture or allocation of cultivation and fibre separation.",
+      "reason": "Both references identify woody hemp hurds after fibre separation. The source is near dry, but the native aggregate does not state the moisture or its retting boundary. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 32 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 4},"identity": ["decorticated fibre production, hemp","hemp hurd","FR","kilogram"],"inventory_sha256": "49e8d734cad1db0a11ca218beaf0e66af81b4384e8983f44e38020a97b882aca","metadata_sha256": "3cbf78e3e821418f017316de516ea512cb71ded6bc888f2be6148d9b296e8fd3","reference_outputs": [[1.0,true]]
         },
@@ -573400,10 +573415,16 @@
       }
     },
     "bp-f1b44442332b9d13": {
-      "disposition": "pending",
-      "family": "flax or hemp coproduct boundary hidden in the native inventory",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax straw","Flax culture, flax straw","FR","kilogram"],"inventory_sha256": "f41bbd77727086cf4a0162768843c59a66d8df1dbb689ebbbefb582503a40ee5","metadata_sha256": "23d1107d17e16210d63a0ebcc378a92fbab033ee7e0be7e2f0c78431cc938934","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax seeds","Flax culture, flax seeds","FR","kilogram"],"inventory_sha256": "2817e262982fc2d15137b4ee3a4c9fa42a9724f2f36fb8beadba01ebacf05a2f","metadata_sha256": "a170e92751556d3f5f7301a69ff95f2ce9aaba60f1cd316064a9d2e62b30a37c","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "c262dde45f582e5589e52d879f68ac71bf46f0d9a45103e727f70ea4dd0c7bfa",
-      "reason": "The source specifies the fibre or woody coproduct and its moisture after mechanical processing. The native aggregated inventory has no process description that establishes the grade, moisture or allocation of cultivation and fibre separation.",
+      "reason": "Both references are woody flax shives at the mill. Do not infer the shive moisture or how the same field impacts were allocated to seed, shives and fibres from the process name. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 23 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["fibre production, flax, scutching","flax shive","RER","kilogram"],"inventory_sha256": "f5215eaa597b4adcc763f7ddd2300fc2ec511c549c7e47041db3c1a0cfde4d86","metadata_sha256": "50b3ae74fdef9d1eccd3048ea62e31b9df6958c244611e488513f169be19d045","reference_outputs": [[1.0,true]]
         },

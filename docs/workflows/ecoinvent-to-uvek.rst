@@ -13088,17 +13088,14 @@ still block all seven airframes. Two of the seven have additional gaps.
 `GENESIS assembled Airframe worksheets, 2030 to 2050 Base scenarios <https://zenodo.org/records/8250228>`_.
 
 The two 2050 hydrogen-hybrid airframes list four further material
-purchases in the same biofibre-composite recipe. Both use the native
-nylon 66, amorphous PET granulate and tetrafluoroethylene supplies. They
-also use native long scutched flax fibre from France for the modelled
-flax input. Both flax inventories supply unspun fibre after extraction.
-The French production proxy uses its own cultivation and co-product
-modelling. The plant-gate links keep the workbook quantities. Yarn
-production described in the underlying study belongs to a later stage.
-In a screen of the matched positive background inputs, this flax link
-changes the climate score by about -1%, land use by -5% and water use
-by -39% in both airframes. This is not a full comparison of the airframes
-or a validation of the native cultivation model.
+purchases in the same biofibre-composite recipe. The native nylon 66,
+amorphous PET granulate and tetrafluoroethylene approvals are unchanged.
+The former French long-flax proxy for the fourth purchase is withdrawn.
+Both flax inventories supply unspun reinforcement, and yarn production
+belongs to a later stage. The earlier matched-input comparison changed
+climate by about -1%, land use by -5% and water use by -39% for the
+airframes, but it did not validate the native cultivation data. BrightPath
+keeps the archived fibre quantity and leaves that exchange blocked.
 The engineering workbooks identify the remaining composite inputs.
 The carbon-fibre row combines structural material and a reusable mould.
 The polyurethane line represents a Ureol tooling board, not the
@@ -13116,11 +13113,19 @@ hurds, loose straw and palm kernel meal are rejected. They would omit
 finished-product delivery, and some also change or leave unclear the
 material's moisture and handling basis. Delivery alone accounts for
 about 59% of the flax shives climate score. The native flax straw
-reference states 15% moisture instead of the source's 10%. The general
-long scutched flax and hemp stem links remain open pending confirmation
-of the native fibre moisture and the hemp retting step, respectively.
-This does not change the two generic reinforcement approvals above.
-`Alliance scutching stages and resulting products <https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023>`_.
+reference states 15% moisture instead of the source's 10%. The French
+flax and hemp farm inventories describe straw and seed output from one
+hectare each. Recombining the coproducts accounts for only about 23 and
+32 square metre-years, respectively, even when counting all positive
+area-time flows. A hectare occupied for 100 days would be about 2,740
+square metre-years. The workbook already carries the small values.
+The aggregate does not establish the missing farm occupation, how it
+should be split across scutching coproducts, or the retting basis for
+hemp straw. The affected native producer and market proxies stay
+blocked without a guessed correction.
+`Alliance scutching stages and resulting products <https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023>`_,
+`Alliance, flax growing cycle <https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger>`_,
+`ecobau, Bâti-Tech background documentation <https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond>`_.
 
 The Malaysian and rest-of-world oil-mill producer links now use native
 solid palm kernel meal, not palm kernel oil. The native and source

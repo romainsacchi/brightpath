@@ -25,6 +25,13 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # Previously reviewed foreground uses that need a different supplier or better evidence.
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
+    **dict.fromkeys(
+        (("bp-0f9ee5b4b2da23d7", rid) for rid in (4296, 4309)),
+        "The workbook still buys flax reinforcement. The native flax straw and seed inventories "
+        "together account for only a small fraction of the area-time of their documented hectare "
+        "of cultivation. Do not reuse the former aggregate fibre proxy until the farm occupation "
+        "and its allocation are reconciled.",
+    ),
     ("bp-b415c79ef3395000", 4983): (
         "RAWCLIC W_LCIs_BW_Final_v2, PR1_WC_CN row 53, and CLIC record 4983 both list 0.06041 kg "
         "of ammonium sulfate per kilogram of tungsten carbide. Furberg Table S18, Chinese "
@@ -2861,24 +2868,6 @@ def reviewed_clic_endpoints():
                 "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m LP:Resistor process file)",
                 "https://www.aramis.admin.ch/Default?DocumentID=63911&Load=true (German borosilicate glass tube)",
                 "Exact UVEK 2025 German glass-tube production reference",
-            ],
-        },
-        "bp-0f9ee5b4b2da23d7": {
-            "target": _native("Flax straw scutching, long fibers", "FR", "kilogram"),
-            "factor": 1,
-            "reason": (
-                "The two GENESIS 2050 biofibre recipes purchase generic flax fibre by mass before composite "
-                "manufacture. The source producers stop at fibre extraction from retted straw. The native French "
-                "inventory supplies long scutched flax fibre as the bulk reinforcement proxy on the same "
-                "kilogram basis. It uses different cultivation, fibre separation and co-product modelling. "
-                "Keep the positive fibre quantities and separate resins and manufacturing exchanges. The native "
-                "supply ends at scutching and has no specified finished fibre delivery, yarn or fabric."
-            ),
-            "evidence": [
-                "https://zenodo.org/records/8250228 (2050 PEMFC-bat and SOFC-bat Base workbooks, Airframe rows 44 and 56–57)",
-                "https://doi.org/10.1016/j.jmapro.2023.01.068 (flax reinforcement and the distinct stages of fibre preparation)",
-                "https://allianceflaxlinenhemp.eu/fr/document_resources/13/telecharger (long scutched fibre supply stage)",
-                "Exact ecoinvent 3.12 cut-off market and producer boundary check and native UVEK 2025 French flax inventory",
             ],
         },
         "bp-27e0e016d220f97f": {
