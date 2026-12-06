@@ -9139,6 +9139,13 @@ utilities and residues for an integrated secondary recovery plant, not
 for primary carbonate finishing. Neither supplies a complete standalone
 helper. A helper still needs a documented cobalt feed form and its
 precipitation utilities, wastewater and solid residues.
+Swartz et al. separate heated precipitation, thickening and filtration
+from the drying and bagging needed for a shipped carbonate product.
+The flowsheet confirms where the purchased product boundary lies. It
+does not supply a product-specific utility and effluent inventory for
+those operations. A cobalt acetate recipe that forms carbonate in
+solution also cannot supply the missing merchant-grade carbonate
+inventory.
 The 2026 Zhuhai plant assessment confirms industrial precipitation from
 cobalt sulfate using ammonium bicarbonate. It separates the carbonate
 intermediate from later oxide calcination and sends the saline
@@ -9152,6 +9159,9 @@ exchange calculated as the difference between the five material inputs
 and the product mass. The workbook does not identify a solvent or justify
 its treatment. Reusing either inventory would change the baseline
 supplier and bring in an unresolved waste model.
+
+`Swartz et al., cobalt carbonate precipitation, p. 390 <https://www.saimm.co.za/Conferences/Hydro2009/385-400_Swartz.pdf#page=7>`_,
+`Life Cycle Assessment of Different Sorbents at Early Stage, Appendix, cobalt acetate route <https://www.researchgate.net/publication/359907329_Life_Cycle_Assessment_of_Different_Sorbents_at_Early_Stage>`_.
 
 The Jinchuan assessment documents a separate industrial precipitation
 line. Its specification gives 49.1–50.3% cobalt, close to the 49.55%
@@ -12661,9 +12671,19 @@ and the burden shared with hafnium. Using the ingot would also add a
 melting step before the alloy-making steps already in CLIC. Keep the
 mapping blocked until the missing operations can be represented and
 reviewed on the sponge basis.
+Framatome's Jarrie process description independently confirms that this
+is a sponge product, before alloying. Andra documents two distinct
+radioactive residue streams from chlorination and chloride purification.
+Its public inventory reports conditioned stock, including legacy waste,
+and a feed change from zircon to fused zirconia in 2011. A stock volume
+cannot be divided by current plant output to obtain a waste quantity
+per kilogram of sponge. That still leaves product-specific utilities,
+residue treatment and the allocation to hafnium open.
 `Published CLIC cladding inventory <https://clic.psi.ch/datasets/zirconium-cladding-alloy-production-epr-m5-type/versions/1.0.0/>`_,
 `Nuss and Eckelman, supporting information, Zirconium and Tables S18–S19 <https://doi.org/10.1371/journal.pone.0101298.s001>`_,
-`Lundberg, Environmental analysis of zirconium alloy production, sections 1.4.1 and 5.1 <https://www.diva-portal.org/smash/get/diva2%3A475527/FULLTEXT01.pdf>`_.
+`Lundberg, Environmental analysis of zirconium alloy production, sections 1.4.1 and 5.1 <https://www.diva-portal.org/smash/get/diva2%3A475527/FULLTEXT01.pdf>`_,
+`Framatome, Jarrie plant <https://www.framatome.com/en/implantations/jarrie/>`_,
+`Andra, Jarrie site inventory and residue family <https://inventaire.andra.fr/families/colis-de-dechets-radiferes-framatome>`_.
 
 The SHIFT6m rear camera, front-camera proxy and light-emitting diode
 inventories (4063, 4064 and 4114) reuse the native regional molybdenum
