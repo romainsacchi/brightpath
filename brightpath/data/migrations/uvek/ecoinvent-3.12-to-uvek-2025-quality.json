@@ -49846,10 +49846,22 @@
       }
     },
     "bp-1375bd3fff2b6460": {
-      "disposition": "pending",
-      "family": "bark-chip production mix",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, hardwood, wet, measured as dry mass, at sawmill","Bark chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "329a8a2d2877292ae4b10779a8f910e1b1dd38f3bb483c5ef9de45c1662b23a8","metadata_sha256": "9387ddc79b9f00540aa2664c3035b1e7ccddbc16d7726fdfafeeb8853fa7b651","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, softwood, wet, measured as dry mass, at sawmill","Bark chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "1576285bffe8fd566a5ba4a00a6565314c4412b86aad4e7f67182966db8d9401","metadata_sha256": "b9c5ae6a76c184dcba31c670c6ae6f82e7dc9ffc59467b2c39d0ba2e774dc193","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 186,"production": 1,"technosphere": 175},"identity": ["sulfate pulp production, from hardwood, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "f8ed2a6b8f4fc55d36cb7933f4a4284d99bf3526b8a07291be8b70676f6742f6","metadata_sha256": "0d4fa98cd3e97ae5b893125a8981997556a3bb6da22c7cf7b025e05ad5abd277","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 124},"identity": ["sulfate pulp production, from eucalyptus, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "389e6da076df11c8c4e5b075709d84b97010d9bc2fca1da6dbed70127f29f7b8","metadata_sha256": "e002ab2b5033c431d263819c901006fa56520d4e6ebcecdf6ae5c358181341d2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 148},"identity": ["sulfate pulp production, from softwood, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "002a1d31e22803d1679202b6c33504beab4c8c1604d3f9e5b70a20892aab61d0","metadata_sha256": "ac4332e5186d756ddb301548c07365063de98a1c0062d356f77ed539cb980167","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "paper-mill bark has allocated processing not represented by the native mix",
       "fingerprint": "eb377c764b27d15dbd3f8a55903d29325e083a6d813ac6577897c34072429d20",
-      "reason": "The source reference is wet bark chips allocated within a paper or carton facility. UVEK is a production mix dominated by sawmills. The same product description supports considering a proxy, but the bark stream and its production allocation need evidence before using the sawmill mix.",
+      "reason": "Both references supply wet bark chips measured as one dry kilogram. The allocated source contains contributions from integrated kraft papermaking, including different bleached pulps, green-liquor residue treatment and tall-oil refining. The native Swiss candidate combines only hardwood and softwood sawmill bark, with no kraft paper inventory. A renewable bark reference does not make those burden boundaries equivalent. In the standalone EF 3.1 screen, the native candidate was about 47% lower for climate change and 95% lower for freshwater eutrophication. The difference is not an error to fix by rescaling the bark mass. Reject this mill-to-sawmill or mill-to-mix substitution without changing the separately reviewed softwood kraft pulp and wood-panel links. Evidence: exact local source and UVEK 2025 inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49 (sections 3.2.1–3.2.2, sawmill structure and allocation); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=182 (section 14.2); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/23637 (kraft paper coproduct).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 116,"production": 1,"technosphere": 142},"identity": ["kraft paper production","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "bbba44a1d4d9a87b8c60201b67d7d8df5be67a47915162c2bf1a3de5c8454cda","metadata_sha256": "1b9b27800afb737a2e602bb5673dc5c71425cae376565ce3ae3b5b7a138564ba","reference_outputs": [[1.0,true]]
         },
@@ -109501,10 +109513,30 @@
       }
     },
     "bp-2c469dce12e687b5": {
-      "disposition": "pending",
-      "family": "bark-chip production mix",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, hardwood, wet, measured as dry mass, at sawmill","Bark chips, hardwood, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "f53c461120ea92c7363498a945a7afe339eab74f9b9243ddf2dec27b3eab148f","metadata_sha256": "3100f8f7e722a7e80ef4cc99433f9c09b0eebc45597ded9fd4cd1c85a200cefd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, softwood, wet, measured as dry mass, at sawmill","Bark chips, softwood, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "fcf938f2320adbbf78398d6826cdf08bcb29900774333383bc6cccad0a473993","metadata_sha256": "ae17a49ba00e083fba6a4badee03294ab61b87837e0050f5e21c97bb50842f16","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 31},"identity": ["Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","Bark chips, wet, from hard fibreboard production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "df2e0bba90731f0473ae3d7e197cac35f53707ed452356286dd74f7628ce9ee5","metadata_sha256": "96b37b993e8dd101de2883b8b742a0297e281b7443682edd9455d7bb14a83c7e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 26},"identity": ["Bark chips, wet, from oriented strand board production, measured as dry mass, at plant","Bark chips, wet, from oriented strand board production, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "5cdcd3ba76b88507c87a84df446d1acdfda87953011022c9b4f964c34410e76b","metadata_sha256": "59190d29a45bae04cfbd0c0a402d4742537d2089c01f9f945c0298525c43a62b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 46,"production": 1,"technosphere": 40},"identity": ["Bark chips, wet, from particle board production, uncoated, average glue mix, measured as dry mass, at plant","Bark chips, wet, from particle board production, uncoated, average glue mix, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "c3b84b946c98890d7979a41ff01d1bd4d3d48af2fb46f4ab6b96eacb28fbca44","metadata_sha256": "a68512cbf4acdf032b1a6978ee21837f355fe84b8199dd429b32fce03f210fe2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 38},"identity": ["Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","Bark chips, wet, from soft fibreboard production, from wet & dry processes, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "bdd16153430f76ad62e522480dad03ab567c67ffae35668e09431f62f3ba09f9","metadata_sha256": "52993150c76c37992353c5dab9fd5e9ce14d4ff670a45c4ae3a905be7402576f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 47},"identity": ["sulfate pulp production, from eucalyptus, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "99db84db4337172427869ee939f3e6bed63f22b937f5f9fc2a5b560c60e551c6","metadata_sha256": "56a045a4c84db2a648dfeeca24114e38e96bcf25646f402f7d3379c87d52e28c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 106,"production": 1,"technosphere": 58},"identity": ["sulfate pulp production, from hardwood, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "06e2a04e9b85825ec42f050b73f79403f9c6170b027a73e75234a583b0c58fc4","metadata_sha256": "f01ecae03ae4b183e37da7c352680770d9a6181b27db98e1c5e885b7f336b5a3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 63},"identity": ["sulfate pulp production, from softwood, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "cb6f97a892c033923720d6667c87bd14a6c5e838ff4b463e9c0baa15e92eceab","metadata_sha256": "eb08917583668313b34ad7d58b7fef786b5502bfb0fdd03a2f79829ec3609588","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "paper-mill bark has allocated processing not represented by the native mix",
       "fingerprint": "e89ced1dd1e6ede3dd15eca9aeea3fa0b38eda37c48ff82089bd7d6b0ad03645",
-      "reason": "The source reference is wet bark chips allocated within a paper or carton facility. UVEK is a production mix dominated by sawmills. The same product description supports considering a proxy, but the bark stream and its production allocation need evidence before using the sawmill mix.",
+      "reason": "Both references supply wet bark chips measured as one dry kilogram. The allocated source contains contributions from integrated kraft papermaking, including different bleached pulps, green-liquor residue treatment and tall-oil refining. The native European candidate combines sawmill and panel-mill bark, with no kraft paper inventory. A renewable bark reference does not make those burden boundaries equivalent. In the standalone EF 3.1 screen, the native candidate was about 20% lower for climate change and 86% lower for freshwater eutrophication. The difference is not an error to fix by rescaling the bark mass. Reject this mill-to-sawmill or mill-to-mix substitution without changing the separately reviewed softwood kraft pulp and wood-panel links. Evidence: exact local source and UVEK 2025 inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49 (sections 3.2.1–3.2.2, sawmill structure and allocation); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=182 (section 14.2); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/23637 (kraft paper coproduct).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 116,"production": 1,"technosphere": 58},"identity": ["kraft paper production","bark chips, green, measured as dry mass","RER","kilogram"],"inventory_sha256": "dbabb29029006cead15d68f07f8c6a2d978caed873bdca1a2ebfc84731424a90","metadata_sha256": "33d0057ea5ffc85b22ba278badcc7f433c5e4588f543d14c3f38c8346fd1ddd8","reference_outputs": [[1.0,true]]
         },
@@ -111683,10 +111715,24 @@
       }
     },
     "bp-2d83e354f299d1c0": {
-      "disposition": "pending",
-      "family": "bark-chip production mix",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, hardwood, wet, measured as dry mass, at sawmill","Bark chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "329a8a2d2877292ae4b10779a8f910e1b1dd38f3bb483c5ef9de45c1662b23a8","metadata_sha256": "9387ddc79b9f00540aa2664c3035b1e7ccddbc16d7726fdfafeeb8853fa7b651","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Bark chips, softwood, wet, measured as dry mass, at sawmill","Bark chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "1576285bffe8fd566a5ba4a00a6565314c4412b86aad4e7f67182966db8d9401","metadata_sha256": "b9c5ae6a76c184dcba31c670c6ae6f82e7dc9ffc59467b2c39d0ba2e774dc193","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for pulpwood, hardwood, with bark, green, measured as green volume under bark","pulpwood, hardwood, with bark, green, measured as green volume under bark","RoW","cubic meter"],"inventory_sha256": "8887880c7dd5c0dc8a5da57c3c8978b617ef88d416f83467e40335ecae8b5361","metadata_sha256": "4358641f14a6e05b56ac13dc2935cfd6ecdbdf6aae1e02a92ccf82b716e5f3f0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for pulpwood, softwood, with bark, green, measured as green volume under bark","pulpwood, softwood, with bark, green, measured as green volume under bark","RoW","cubic meter"],"inventory_sha256": "cbf5cb5af074dc697dc8ce996f02b34103e4b7c0f235cbde5c6c624af820515f","metadata_sha256": "080c5b94f4d61dbd2bd46bf3fa3a959c0ceb26ab9281d6dd4a5d6a73b9b7e4ae","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["market for sulfate pulp, bleached","sulfate pulp, bleached","RoW","kilogram"],"inventory_sha256": "4fad55003dfeec72ef4c965d8d39b090393b686bf0a9dbede33f282ec03ac29c","metadata_sha256": "4ec499d61648ac25a4628a7c84aa61be383be3c29609639291576e0f9eefc01d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sulfite pulp, bleached","sulfite pulp, bleached","GLO","kilogram"],"inventory_sha256": "14004e6d9f4a741c79db36268603f1206b2f94f85d238e9ff3122ffdc069f65a","metadata_sha256": "12d6d971f33ed9e279ee52ecbc5a89bfdedc19b5b84c82ed6ee16fd616347470","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "paper-mill bark has allocated processing not represented by the native mix",
       "fingerprint": "3ea13dd9367bf7690c716ba5fe9aff922f03a39c52473acd75d2e23f7ca24697",
-      "reason": "The source reference is wet bark chips allocated within a paper or carton facility. UVEK is a production mix dominated by sawmills. The same product description supports considering a proxy, but the bark stream and its production allocation need evidence before using the sawmill mix.",
+      "reason": "Both references supply wet bark chips measured as one dry kilogram. The source allocates pulping, board manufacture and converting to the bark co-output and uses both softwood and hardwood. The native candidate mixes Swiss sawmill bark rather than representing the carton plant allocation. The source does not document the precise bark species mix at the carton gate. In the standalone EF 3.1 screen, the native candidate was about 78% lower for climate change and 90% lower for freshwater eutrophication. The difference is not an error to fix by rescaling the bark mass. Reject this mill-to-sawmill or mill-to-mix substitution without changing the separately reviewed softwood kraft pulp and wood-panel links. Evidence: exact local source and UVEK 2025 inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49 (sections 3.2.1–3.2.2, sawmill structure and allocation); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/23018 (folding boxboard and bark coproduct).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 134},"identity": ["folding boxboard carton production","bark chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "02944c43937346034caa4bd0c61ca39c1708e86294a71b0f26d88f3676595cdc","metadata_sha256": "84cbdc44ce00ce679aa382ff3169df7700c44e0c8959a12536d489994c02ccb3","reference_outputs": [[1.0,true]]
         },
@@ -539380,10 +539426,26 @@
       }
     },
     "bp-e3c182b5a3fd83bd": {
-      "disposition": "pending",
-      "family": "sawmill bark chips",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Bark, hardwood, after debarking, at sawmill","Bark, hardwood, after debarking, at sawmill","RER","kilogram"],"inventory_sha256": "f25d10e120cb01bd8b52fcf82a7114d04986f7043fbff227d4defc85511d79ab","metadata_sha256": "dcd02f96d6539868ad7d64919148e41775377c7a5e45053899e5fa520bc34af7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for pulpwood, hardwood, with bark, green, measured as green volume under bark","pulpwood, hardwood, with bark, green, measured as green volume under bark","Europe without Switzerland","cubic meter"],"inventory_sha256": "68c9a506db63fe8f2371bb465c2add1416d3e93b376d61ba4c87576b1b59bf0d","metadata_sha256": "70fd49a701b84d990b93073691a7c1214034a18f3a811a25f24a0755dd0a2d21","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for pulpwood, hardwood, with bark, green, measured as green volume under bark","pulpwood, hardwood, with bark, green, measured as green volume under bark","CH","cubic meter"],"inventory_sha256": "056b3cf6c14f7d0aa390d3f2bf04b11f55face4b2c6451fcb838995d81a9dec0","metadata_sha256": "7812c46f9540043b1dd246fa2f8033046a54312f6aed1e93598957ffb8a32184","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for pulpwood, softwood, with bark, green, measured as green volume under bark","pulpwood, softwood, with bark, green, measured as green volume under bark","Europe without Switzerland","cubic meter"],"inventory_sha256": "399877694457bde27609fdaedea2ef4a14b3acf1f1a649210d1283e1291a6ee5","metadata_sha256": "480b627581ef427f5ade569ab7fdaec972c4259d90b0d9e773494c70bb8cb2a3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for pulpwood, softwood, with bark, green, measured as green volume under bark","pulpwood, softwood, with bark, green, measured as green volume under bark","CH","cubic meter"],"inventory_sha256": "0fe5dd334a4ad32eda5b1b0b0ca286e8b9c40f44cb97d49ab0a9acf443e9d25c","metadata_sha256": "0bc998074995d5454638adb5b8c986a3a359f335498269e25eb8010b567d84a1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sulfate pulp, bleached","sulfate pulp, bleached","RER","kilogram"],"inventory_sha256": "8eda9ec5aae479f8f954c7a4958638e402282a062fdfccab8d0cdf0633185cb8","metadata_sha256": "c1e834b433e84358c23b2576a8a7fadde6e70bfb96eb29824be01af272469505","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sulfite pulp, bleached","sulfite pulp, bleached","GLO","kilogram"],"inventory_sha256": "14004e6d9f4a741c79db36268603f1206b2f94f85d238e9ff3122ffdc069f65a","metadata_sha256": "12d6d971f33ed9e279ee52ecbc5a89bfdedc19b5b84c82ed6ee16fd616347470","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "paper-mill bark has allocated processing not represented by the native mix",
       "fingerprint": "be3ac6833be12b90e0833980c647f8adf40623333ad085174802fc110701a199",
-      "reason": "The source reports wet bark chips as a co-product of pulp or board manufacture. The proposed UVEK producer supplies a species-specific sawmill bark stream. The chip composition and whether that sawmill process is a representative proxy for the industrial co-product remain open.",
+      "reason": "Both references supply wet bark chips measured as one dry kilogram. The source allocates pulping, board manufacture and converting to the bark co-output and uses both softwood and hardwood. The native candidate chips only hardwood bark from sawmill debarking. The source does not document the precise bark species mix at the carton gate. In the standalone EF 3.1 screen, the native candidate was about 71% lower for climate change and 82% lower for freshwater eutrophication. The difference is not an error to fix by rescaling the bark mass. Reject this mill-to-sawmill or mill-to-mix substitution without changing the separately reviewed softwood kraft pulp and wood-panel links. Evidence: exact local source and UVEK 2025 inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49 (sections 3.2.1–3.2.2, sawmill structure and allocation); https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/23018 (folding boxboard and bark coproduct).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 55},"identity": ["folding boxboard carton production","bark chips, green, measured as dry mass","RER","kilogram"],"inventory_sha256": "59ef96f63cb6fdefc6e338359547117989e34d3e8a754cc607cad2c9557f541e","metadata_sha256": "c0063e242c7f6a0916fc89417584c0dfefb369a9a2e788288ec9552a9239cd3d","reference_outputs": [[1.0,true]]
         },

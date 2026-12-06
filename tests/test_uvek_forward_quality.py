@@ -857,12 +857,15 @@ def test_raw_sawmill_links_keep_dry_coproduct_mass_and_green_timber_volume():
     assert doc.data == original
 
 
-@pytest.mark.parametrize("rule_id", ("bp-2d83e354f299d1c0", "bp-e3c182b5a3fd83bd"))
-def test_carton_bark_does_not_use_a_sawmill_proxy(rule_id):
+@pytest.mark.parametrize(
+    "rule_id", ("bp-1375bd3fff2b6460", "bp-2c469dce12e687b5", "bp-2d83e354f299d1c0", "bp-e3c182b5a3fd83bd")
+)
+def test_paper_mill_bark_does_not_use_a_sawmill_or_panel_mill_proxy(rule_id):
     doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
     result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is doc
-    assert any(issue.code == "migration.uvek_supplier_quality_blocked" for issue in result.report.issues)
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
@@ -6624,7 +6627,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-417260ee2d49fd3f", "reject", id="ip-core-videoconference-to-subscriber-access"),
         pytest.param("bp-6b879a30ee5b18ee", "reject", id="nonoverlapping-short-haul-distance-bands"),
         pytest.param("bp-df523400a2378de6", "reject", id="dedicated-cargo-to-belly-freight"),
-        pytest.param("bp-25ba567c5cfa1540", "pending", id="mixed-cargo-aircraft-market"),
+        pytest.param("bp-25ba567c5cfa1540", "reject", id="mixed-cargo-aircraft-market"),
         pytest.param("bp-cc07691346d6fb0b", "reject", id="airport-construction-omits-lifetime-services"),
         pytest.param("bp-0f4ea044d8ad1b29", "reject", id="low-voltage-cogeneration-to-utility-busbar"),
         pytest.param("bp-5e7c6b4a20944271", "reject", id="subzero-cooling-to-chilled-water"),
@@ -8588,7 +8591,8 @@ def test_plastic_conversion_uses_the_same_material_boundary(rule_id, amount, dis
 @pytest.mark.parametrize(
     "rule_id,disposition,reason",
     [
-        ("bp-0e46da927a5b2e42", "pending", "also applies mineral nitrogen"),
+        ("bp-0e46da927a5b2e42", "reject", "no direct mineral fertiliser"),
+        ("bp-d2eed8d56fc802f9", "reject", "assigns 20% water by wet mass"),
         ("bp-c197bb54869c8cb4", "reject", "one coordinated carrier split for both nutrients"),
         ("bp-8efd79139149417d", "reject", "a paired nitrogen and phosphorus balance"),
         ("bp-3d5ec01310f44efd", "reject", "does not supply the named reagent"),
@@ -8612,7 +8616,6 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
         ("bp-e34a0a81f4b9a854", "counts active NaOCl"),
         ("bp-d1a63bc971f930f2", "unit-process description says gaseous"),
         ("bp-a1a3d337aa03c0c5", "Confirm the intended source waste"),
-        ("bp-d2eed8d56fc802f9", "assigns 20 percent water to the reference product"),
         ("bp-7b25ba9a5d7952c4", "Verify the cubic metre basis"),
     ],
 )

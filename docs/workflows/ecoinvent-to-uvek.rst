@@ -22823,8 +22823,13 @@ green softwood bark chips by dry kilogram. The native European and
 Swiss datasets chip softwood bark after debarking. They supply the same
 material at the production gate, with their own sawmill allocation,
 electricity and wood sourcing. No drying, energy conversion or delivery
-is added. The carton coproduct stays blocked because its mill uses
-both hardwood and softwood, and the bark blend is unspecified.
+is added. These approvals do not cover bark from the later kraft paper
+and folding boxboard carton inventories. Their bark is also measured
+as dry mass, but carries allocated pulp, paper or carton processing.
+The sawmill and panel-mill targets do not preserve that boundary.
+Across the four rejected links, the native candidates gave 20–78% lower
+climate scores and 82–95% lower freshwater eutrophication scores in
+standalone EF 3.1 comparisons.
 `Swiss wood inventories, Annex A.5, bark chips <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=126>`_,
 `Ecoinvent 3.12 change report, Table 2, bark chip reference name <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=12>`_.
 
