@@ -152,6 +152,37 @@ def test_board_bark_uses_matching_production_line_and_preserves_dry_mass():
     assert doc.data == original
 
 
+def test_raw_sawmill_links_keep_dry_coproduct_mass_and_green_timber_volume():
+    hardwood = "Slab and siding, hardwood, wet, measured as dry mass, at sawmill"
+    cases = {
+        "bp-011078af6dc51412": (hardwood, "RER", "kilogram"),
+        "bp-501f30bc2df53a3f": (hardwood, "CH", "kilogram"),
+        "bp-4f0e2f5a759dd98a": ("Sawnwood, softwood, raw, at saw", "CH", "cubic meter"),
+        "bp-9b53f6f21de52eca": ("Saw dust, loose, softwood, wet, measured as dry mass, at saw", "CH", "kilogram"),
+        "bp-e715b51b2f9e7ef4": ("Slab and siding, softwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"),
+    }
+    doc = foreground(
+        *(
+            {**rule(key)["source"], "type": "technosphere", "amount": amount, "formula": "wood"}
+            for key, amount in product(cases, (-2, 2))
+        )
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    for exchange, (key, amount) in zip(converted["exchanges"][1:], product(cases, (-2, 2)), strict=True):
+        name, location, unit = cases[key]
+        assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+            name,
+            name,
+            location,
+            unit,
+        )
+        assert exchange["amount"] == amount and exchange["formula"] == "wood"
+    assert doc.data == original
+
+
 @pytest.mark.parametrize("rule_id", ("bp-2d83e354f299d1c0", "bp-e3c182b5a3fd83bd"))
 def test_carton_bark_does_not_use_a_sawmill_proxy(rule_id):
     doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})

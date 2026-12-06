@@ -23759,14 +23759,19 @@ accounting. Forestry-related impacts can change with the geography.
 
 The reviewed sawmill production mixes retain 10 percent moisture and
 the raw or planed grade. The native shape proportions can differ.
-The raw sawmill and chip mappings preserve the wood type, processing
-stage and reference quantity, with Swiss forest and electricity
-suppliers. Quebec softwood sawing and its direct coproducts remain
-open because the source mill uses substantially more fossil fuel.
-The hardwood slab and siding inventories allocate materially different
-wood and energy inputs to the coproduct. The 20 percent production mixes
-remain open because the drying shares or total wood inputs differ
-substantially.
+The raw sawmill mappings preserve rough green softwood by volume and
+loose sawdust and slabs or sidings by dry mass. The European hardwood
+slab link now uses the native European mill. The rest-of-world source
+uses a Swiss mill template but different log sourcing and freight.
+The Québec softwood mills also end before drying, planing, suction and
+chipping. Their incoming wood is hauled to the mill in both models,
+but they use substantially more fossil fuel and record dust differently.
+The Swiss proxy does not preserve those regional burdens or allocation.
+None of these links supplies finished-product delivery. The 20 percent
+production mixes remain open because the drying shares or total wood
+inputs differ substantially.
+`Ecoinvent sawmill update, section 10.2.1 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/report_of_changes_v3_2-1.pdf#page=73>`_,
+`Swiss wood inventories, Chapter 3 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49>`_.
 
 The paper-industry infrastructure links use native European
 construction for the same paper machine, integrated or non-integrated
