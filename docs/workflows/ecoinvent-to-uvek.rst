@@ -27698,3 +27698,16 @@ suppliers support rejecting this candidate, but cannot establish a
 correction factor. The same-country approvals are unchanged.
 `IAEA, cooling withdrawal and return <https://www-pub.iaea.org/MTCD/Publications/PDF/P1569_web.pdf#page=34>`_,
 `Pfister et al., water flows in ecoinvent <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/103122/Pfister_2015_Waterinecoinvent3_reprint.pdf?sequence=5>`_.
+
+For construction, the native US inventories retain US electricity
+and the intended foundation volumes for both reactor types. The
+rest-of-world boiling-water construction and its global market use the
+native UCTE construction model. The same historical plant design
+underlies the variants, but the Swiss site needed unusually extensive
+excavation. The European variant represents ordinary site preparation.
+The change preserves a unit of construction and non-contaminated
+dismantling, not a kilowatt-hour of generation. The generic market
+still uses European background inputs in place of a global mixture.
+The higher toxicity score mainly comes from UVEK steel suppliers,
+not from an increase in the structural steel quantities.
+`Dones et al., plant construction, Table 7.8 <https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=86>`_.

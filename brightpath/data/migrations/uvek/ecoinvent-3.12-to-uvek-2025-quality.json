@@ -26954,6 +26954,7 @@
       }
     },
     "bp-0a0e73f7d21ab754": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","RNA","cubic meter"],"inventory_sha256": "7ea416de3a6b786b94a849b80bc4bcf6d6c9dd219cc59b46a2a7752ec88ebfde","metadata_sha256": "a351104e55e4aa43352c37f16ff13b5b2f22eff8942aadc1e4c154fa09686265","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -26970,16 +26971,22 @@
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Reinforcing steel, at plant","Reinforcing steel, at plant","RER","kilogram"],"inventory_sha256": "48e0394f251bd7f722f881e3511912981122746ef854c92e53c25c610677b5fc","metadata_sha256": "59db1034d28606a907cf5b95c2f50c29ebd81daf0c95ebed91fb2eccd4696c97","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["Nuclear power plant, pressure water reactor 1000MW","Nuclear power plant, pressure water reactor 1000MW","CH","unit"],"inventory_sha256": "67d8596ba6c6fcd0b98816656c37bdcf569fe4a0edd6b20e8e3ace592f285b4a","metadata_sha256": "3620f6773b8d336ffd99b81099872b93fec2880c9d64451c210fff00a80dea7c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","US","kilowatt hour"],"inventory_sha256": "90a1ac7270dca9ee92d59db3d50ab6a427cb30faeb189381651b8e4d7d0d05d0","metadata_sha256": "ba9f6876a3b5f094866e1925b28f8e10b4b4d61f1c951ea6239ad00c8761c578","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","US","kilowatt hour"],"inventory_sha256": "944d5e640411549c2ebf38865054ca9a77e1c978990a51e22082bded917e1bee","metadata_sha256": "a0e524d681b74e553559b771debda526aca58f644af06a3b4f7dedd72b17961b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "US nuclear construction localization unresolved",
-      "fingerprint": "3f68e5351b3193dfa0db1638aa75c3415fedaab7a8d9fcfea2ab835381f1c4b7",
-      "reason": "The models share the nominal reactor design and the principal construction materials. The native inventory substitutes Swiss site and electricity provisions. Its representativeness for the US site inventory needs verification.",
+      "disposition": "keep",
+      "family": "matching civil plant model with reviewed site and electricity",
+      "fingerprint": "d28fc48a30acd6992f622a7c88e6941d55bddda87f7ee714c7a1773e73b5f1b5",
+      "reason": "Both are US-localized versions of the same historical civil construction model, not measurements of current US sites. Retain the positive station unit with the same reactor class, conventional excavation volume, main materials and inert dismantling mass. The actual construction electricity is US in both inventories at essentially the same quantity. Some descriptions name China, but both exact electricity exchanges point to the United States. The accepted reference covers construction and non-contaminated dismantling, not generation, fuel, or grid delivery. Differences in building diesel, freight, waste treatment and material suppliers are retained. The reviewed EF 3.1 construction results give 83% of source climate change, 84% of source land use and 519% of source carcinogenic toxicity. The higher toxicity is predominantly carried by native steel suppliers, not additional steel in the construction model. Evidence: exact local source and native construction inventory and demand, provider-specific EF 3.1 contribution check; Dones et al., Table 7.8 (https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=86).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["nuclear power plant construction, pressure water reactor, 1000MW","nuclear power plant, pressure water reactor, 1000MW","US","unit"],"inventory_sha256": "50ef36187f334229a9c7f07dfca7a61bbba91714cb1726083463931eb5383bc5","metadata_sha256": "2b479a476c8bdc4863360f0591b7987287f130afe946108cc8ec43cc2e21ec08","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["Nuclear power plant, pressure water reactor 1000MW","Nuclear power plant, pressure water reactor 1000MW","CH","unit"],"inventory_sha256": "67d8596ba6c6fcd0b98816656c37bdcf569fe4a0edd6b20e8e3ace592f285b4a","metadata_sha256": "3620f6773b8d336ffd99b81099872b93fec2880c9d64451c210fff00a80dea7c","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 17},"identity": ["xx Nuclear power plant, pressure water reactor 1000MW","xx Nuclear power plant, pressure water reactor 1000MW","US","unit"],"inventory_sha256": "b93d5c89694415f53924716d0d08b0b104739b38f97fb88f4f1905c2de957967","metadata_sha256": "eab54a4b8fceb309960660702986414eed1c2970a89a21ff985b82776c821673","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -240789,16 +240796,20 @@
         {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Reinforcing steel, at plant","Reinforcing steel, at plant","RER","kilogram"],"inventory_sha256": "48e0394f251bd7f722f881e3511912981122746ef854c92e53c25c610677b5fc","metadata_sha256": "59db1034d28606a907cf5b95c2f50c29ebd81daf0c95ebed91fb2eccd4696c97","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["Nuclear power plant, boiling water reactor 1000MW","Nuclear power plant, boiling water reactor 1000MW","CH","unit"],"inventory_sha256": "8be04d2b7cced96cdb701459d337240d25ad4cf03692130bd3bc309095399063","metadata_sha256": "95b5a62750784e04a881cb35ce0609fbb0768aadb228441f7fe97a7bf2176458","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "keep",
-      "family": "nuclear-generating-station-infrastructure",
-      "fingerprint": "78c1150616bb49d6d19ff991e59e36158dcaa7d9eea6ec3c1eff7f1deb32c548",
-      "reason": "Both represent the same nominal 1,000 MW boiling-water station construction scope, including non-contaminated dismantling waste. The original Swiss inventory underlies the source plant variants. Excavation, regional energy and classified waste routing differ by site.",
+      "family": "matching civil plant model with reviewed site and electricity",
+      "fingerprint": "2e2b2d3156e5c5a775744f236d58d52eec4b4dfcb76e8b3b62a4319b075c26c0",
+      "reason": "The global market consists only of the German, US and rest-of-world variants of the same nominal boiling-water plant design. There is no separate delivery service. All three use ordinary site preparation, not the unusually deep Swiss excavation. Use the native regional UCTE construction as a proxy for the common civil inventory. Its electricity and upstream suppliers do not reproduce the global mix. The accepted reference covers construction and non-contaminated dismantling, not generation, fuel, or grid delivery. Differences in building diesel, freight, waste treatment and material suppliers are retained. The reviewed EF 3.1 construction results give 57% of source climate change, 98% of source land use and 481% of source carcinogenic toxicity. The higher toxicity is predominantly carried by native steel suppliers, not additional steel in the construction model. Evidence: exact local source and native construction inventory and demand, provider-specific EF 3.1 contribution check; Dones et al., Table 7.8 (https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=86).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for nuclear power plant, boiling water reactor 1000MW","nuclear power plant, boiling water reactor 1000MW","GLO","unit"],"inventory_sha256": "f81766eafc8fcfcfde04ab59a05cf2d89742cc9679ca4af816c455ebf4ad2fac","metadata_sha256": "514ab3117ddf834e1d82d7c80e3b7416395c7e4f2b6f8ccfa232362f61aac963","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["Nuclear power plant, boiling water reactor 1000MW","Nuclear power plant, boiling water reactor 1000MW","CH","unit"],"inventory_sha256": "8be04d2b7cced96cdb701459d337240d25ad4cf03692130bd3bc309095399063","metadata_sha256": "95b5a62750784e04a881cb35ce0609fbb0768aadb228441f7fe97a7bf2176458","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Nuclear power plant, boiling water reactor 1000MW","Nuclear power plant, boiling water reactor 1000MW","UCTE","unit"],"inventory_sha256": "28518dde28e1ce611106bdc4664dd862b917e25574e34d421ec2bf013b87cfa1","metadata_sha256": "9ee05a452dc437393577f240cddaf16de9eb3b19ac659ba13d0ea8e9a5b83f9b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -242042,6 +242053,7 @@
       }
     },
     "bp-643da2aa418ac51e": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","AT","cubic meter"],"inventory_sha256": "1635d5affd083b15d64a80d6be386c5c582117236c953ddf424f304884eac6f1","metadata_sha256": "a8d1677612e1414d4eabfdf7216faa4de7148626ad1024b5f153d0f49f77c2f0","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -242070,16 +242082,20 @@
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Reinforcing steel, at plant","Reinforcing steel, at plant","RER","kilogram"],"inventory_sha256": "48e0394f251bd7f722f881e3511912981122746ef854c92e53c25c610677b5fc","metadata_sha256": "59db1034d28606a907cf5b95c2f50c29ebd81daf0c95ebed91fb2eccd4696c97","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["Nuclear power plant, boiling water reactor 1000MW","Nuclear power plant, boiling water reactor 1000MW","CH","unit"],"inventory_sha256": "8be04d2b7cced96cdb701459d337240d25ad4cf03692130bd3bc309095399063","metadata_sha256": "95b5a62750784e04a881cb35ce0609fbb0768aadb228441f7fe97a7bf2176458","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "regional boiling-water reactor site works unresolved",
-      "fingerprint": "9ee2d3223001f6b083b628be00766c95c6bf752848d56b8c82f9cdfe9ca8320b",
-      "reason": "The principal construction materials and design match. The source combines regional site preparation, and the native model uses the larger excavation specific to the Swiss site. Verify which site works are representative.",
+      "disposition": "keep",
+      "family": "matching civil plant model with reviewed site and electricity",
+      "fingerprint": "3f771add8051bd3c34d08f481e61ad0b3f9bce3334b51ce259048a20d5ac4c2c",
+      "reason": "The source deliberately excludes the exceptional Leibstadt excavation and represents the same boiling-water construction and inert dismantling model with generic site works. The native UCTE variant uses ordinary foundation excavation, while the original mapping to the Swiss site would use nearly eight times the source excavation. The native European construction electricity replaces an international supplier mix, not a measured rest-of-world fleet. The accepted reference covers construction and non-contaminated dismantling, not generation, fuel, or grid delivery. Differences in building diesel, freight, waste treatment and material suppliers are retained. The reviewed EF 3.1 construction results give 55% of source climate change, 97% of source land use and 476% of source carcinogenic toxicity. The higher toxicity is predominantly carried by native steel suppliers, not additional steel in the construction model. Evidence: exact local source and native construction inventory and demand, provider-specific EF 3.1 contribution check; Dones et al., Table 7.8 (https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=86).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 67},"identity": ["nuclear power plant construction, boiling water reactor 1000MW","nuclear power plant, boiling water reactor 1000MW","RoW","unit"],"inventory_sha256": "c4849fbe4e86a8ac177613f303cbe85e42fd771b2b91c5d63c1c7724711f7ee3","metadata_sha256": "ba3e2b5b251fb431f1805c6c8a0c7b5170d09f36bce13f89664c674943bce698","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["Nuclear power plant, boiling water reactor 1000MW","Nuclear power plant, boiling water reactor 1000MW","CH","unit"],"inventory_sha256": "8be04d2b7cced96cdb701459d337240d25ad4cf03692130bd3bc309095399063","metadata_sha256": "95b5a62750784e04a881cb35ce0609fbb0768aadb228441f7fe97a7bf2176458","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Nuclear power plant, boiling water reactor 1000MW","Nuclear power plant, boiling water reactor 1000MW","UCTE","unit"],"inventory_sha256": "28518dde28e1ce611106bdc4664dd862b917e25574e34d421ec2bf013b87cfa1","metadata_sha256": "9ee05a452dc437393577f240cddaf16de9eb3b19ac659ba13d0ea8e9a5b83f9b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -272140,6 +272156,7 @@
       }
     },
     "bp-6f9cc53751d86acb": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for concrete, normal strength","concrete, normal strength","RNA","cubic meter"],"inventory_sha256": "7ea416de3a6b786b94a849b80bc4bcf6d6c9dd219cc59b46a2a7752ec88ebfde","metadata_sha256": "a351104e55e4aa43352c37f16ff13b5b2f22eff8942aadc1e4c154fa09686265","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -272156,16 +272173,22 @@
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Reinforcing steel, at plant","Reinforcing steel, at plant","RER","kilogram"],"inventory_sha256": "48e0394f251bd7f722f881e3511912981122746ef854c92e53c25c610677b5fc","metadata_sha256": "59db1034d28606a907cf5b95c2f50c29ebd81daf0c95ebed91fb2eccd4696c97","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["Nuclear power plant, boiling water reactor 1000MW","Nuclear power plant, boiling water reactor 1000MW","CH","unit"],"inventory_sha256": "8be04d2b7cced96cdb701459d337240d25ad4cf03692130bd3bc309095399063","metadata_sha256": "95b5a62750784e04a881cb35ce0609fbb0768aadb228441f7fe97a7bf2176458","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","US","kilowatt hour"],"inventory_sha256": "90a1ac7270dca9ee92d59db3d50ab6a427cb30faeb189381651b8e4d7d0d05d0","metadata_sha256": "ba9f6876a3b5f094866e1925b28f8e10b4b4d61f1c951ea6239ad00c8761c578","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","US","kilowatt hour"],"inventory_sha256": "944d5e640411549c2ebf38865054ca9a77e1c978990a51e22082bded917e1bee","metadata_sha256": "a0e524d681b74e553559b771debda526aca58f644af06a3b4f7dedd72b17961b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "US nuclear construction localization unresolved",
-      "fingerprint": "921f6cfb617917162d3300562b5daef461d79a13afc1d7c71a1c22ad7a3a05b7",
-      "reason": "The models share the nominal reactor design and the principal construction materials. The native inventory substitutes Swiss site and electricity provisions. Its representativeness for the US site inventory needs verification.",
+      "disposition": "keep",
+      "family": "matching civil plant model with reviewed site and electricity",
+      "fingerprint": "61824d85ce9aa2d04a669959d61fc906ffe11b2a4f8561c11b88a16c1f900e76",
+      "reason": "Both are US-localized versions of the same historical civil construction model, not measurements of current US sites. Retain the positive station unit with the same reactor class, conventional excavation volume, main materials and inert dismantling mass. The actual construction electricity is US in both inventories at essentially the same quantity. Use the US-specific inventory rather than the unusually deep Swiss site. The accepted reference covers construction and non-contaminated dismantling, not generation, fuel, or grid delivery. Differences in building diesel, freight, waste treatment and material suppliers are retained. The reviewed EF 3.1 construction results give 83% of source climate change, 88% of source land use and 478% of source carcinogenic toxicity. The higher toxicity is predominantly carried by native steel suppliers, not additional steel in the construction model. Evidence: exact local source and native construction inventory and demand, provider-specific EF 3.1 contribution check; Dones et al., Table 7.8 (https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=86).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["nuclear power plant construction, boiling water reactor 1000MW","nuclear power plant, boiling water reactor 1000MW","US","unit"],"inventory_sha256": "b2ff22b6e294a088bd3773b9cf8d1c4a1ae652c98a93d018c33cb92cc61ad496","metadata_sha256": "9d59fbbe941288ce339e4e84887a1f73a12c2be6ce84db1a2ffab2163dd96177","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 18},"identity": ["Nuclear power plant, boiling water reactor 1000MW","Nuclear power plant, boiling water reactor 1000MW","CH","unit"],"inventory_sha256": "8be04d2b7cced96cdb701459d337240d25ad4cf03692130bd3bc309095399063","metadata_sha256": "95b5a62750784e04a881cb35ce0609fbb0768aadb228441f7fe97a7bf2176458","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 17},"identity": ["xx Nuclear power plant, boiling water reactor 1000MW","xx Nuclear power plant, boiling water reactor 1000MW","US","unit"],"inventory_sha256": "d1cd1b1f1ef51de3227298663bc3eda48621a8b0c23c0ed234ca79581d9a9d3f","metadata_sha256": "1fa25925d8af45913756511f927c44610379f3488ade21d88eb455544df77da7","reference_outputs": [[1.0,true]]
         }
       }
     },

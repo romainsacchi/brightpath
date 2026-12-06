@@ -16237,3 +16237,29 @@ def test_regional_pressure_water_plants_cannot_use_the_german_inventory():
     assert approved.succeeded, approved.report.to_json()
     _, exchange = approved.value.data[0]["exchanges"]
     assert (exchange["location"], exchange["unit"], exchange["amount"]) == ("DE", "kilowatt hour", 2.5)
+
+
+@pytest.mark.parametrize(
+    "target",
+    [TARGET, BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))],
+)
+def test_reactor_construction_preserves_plant_units_and_chooses_the_native_site_model(target):
+    pairs = {
+        "bp-643da2aa418ac51e": ("Nuclear power plant, boiling water reactor 1000MW", "UCTE"),
+        "bp-638ea2eabf4317aa": ("Nuclear power plant, boiling water reactor 1000MW", "UCTE"),
+        "bp-6f9cc53751d86acb": ("xx Nuclear power plant, boiling water reactor 1000MW", "US"),
+        "bp-0a0e73f7d21ab754": ("xx Nuclear power plant, pressure water reactor 1000MW", "US"),
+        "bp-6a5cccc8ea96db18": ("Nuclear power plant, boiling water reactor 1000MW", "CH"),
+    }
+    document = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in pairs))
+    before = deepcopy(document.data)
+    result = execute_background_migration(
+        document, target, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, result.report.to_json()
+    assert document.data == before
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        (*pair, "unit", 2.5) for pair in pairs.values()
+    ]
