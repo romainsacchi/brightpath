@@ -25225,6 +25225,12 @@ The electronics review preserves the desktop and laptop optical-drive
 designs and the distinct front and rear metallization pastes. The Swiss
 low-voltage distribution network is also retained. The Québec candidate
 includes medium-voltage lines and equipment beyond the native scope.
+Québec's medium-voltage reference also describes a combined distribution
+network. Its high-voltage reference includes different substation
+equipment and overhead line corridors. The Swiss inventories do not
+provide these same services per kilometre. The global high-voltage
+market is also blocked because its larger share comes from Québec.
+The matching Swiss infrastructure links remain in use.
 The electricity links distinguish contractual attributes and the chosen
 generation technology from a general physical grid mix.
 `UVEK ICT inventory report

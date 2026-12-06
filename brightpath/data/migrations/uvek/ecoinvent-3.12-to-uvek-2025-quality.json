@@ -191908,10 +191908,13 @@
       }
     },
     "bp-4ebcbae6a887e7ad": {
-      "disposition": "pending",
-      "family": "regional comparability of transmission network infrastructure",
+      "dependency_witnesses": [
+
+      ],
+      "disposition": "reject",
+      "family": "Quebec grid corridor or voltage scope not represented",
       "fingerprint": "057de8ac0bb59fae3caaf13a8fe5d0b788a3429dd689d64bde5336b7420c2cc6",
-      "reason": "Both suppliers represent high-voltage grid infrastructure per kilometre. The source describes the Quebec network and UVEK the Swiss network. The relative scope of substations and the regional line-build profiles need confirmation.",
+      "reason": "Both references count a positive kilometre. The Quebec high-voltage inventory covers the Hydro-Québec grid and associated substations, including the long overhead-line occupation over its lifetime. The Swiss reference covers a different mix of buried and aerial lines and places voltage conversion at the receiving, lower voltage tiers. The exact native reference contains no equivalent corridor occupation. This changes both physical corridor and substation scope, not just the country. Retain the separate Swiss-to-Swiss approval, not this Quebec substitution. Evidence: Exact read-only 3.12 cut-off network references and UVEK 2025 Swiss inventories, including the global market suppliers and linked line and station equipment. | https://www.dflca.ch/inventories/Hintergrund/Itten_2014-electricity_mix_v1.3.pdf#page=195 (section 4, Swiss grid inventories and station boundaries) | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/10560/documentation (Quebec high-voltage reference) and https://ecoquery.ecoinvent.org/3.11/consequential/dataset/10999 (public description of overlapping Quebec distribution scope)",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 22},"identity": ["transmission network construction, electricity, high voltage","transmission network, electricity, high voltage","CA-QC","kilometer"],"inventory_sha256": "bc3db592311f1ac11c89b8eeeeb710cc5ed672bc5388c8c039f712370a3f5b74","metadata_sha256": "7b17887380ab5cc9d98d953c74cef8e6fb38e1cb0c4adecf040f0fe58b29052b","reference_outputs": [[1.0,true]]
         },
@@ -375014,10 +375017,26 @@
       }
     },
     "bp-9c5ed19a27019c82": {
-      "disposition": "pending",
-      "family": "regional comparability of transmission network infrastructure",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for building, hall, steel construction","building, hall, steel construction","GLO","square meter"],"inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7","metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 23},"identity": ["market for copper, cathode","copper, cathode","GLO","kilogram"],"inventory_sha256": "d975fe76648f33d9ff210ab5e9920ecff9fa8750d31fee519a3d1f4971dfe6d8","metadata_sha256": "04370149325a5078fa3d150f04f2522ea2511e2ee988d9036c14726028933ad4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste copper","waste copper","RoW","kilogram"],"inventory_sha256": "0418f415f1e92d513a30857fa55073f6d394ed0364322c809d53db27a2f627e4","metadata_sha256": "966ae52c5c17dab8b3c9d20bddf7097a0cf0ec9a44298917ae1b12874a02a23c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste wood pole, chrome preserved","waste wood pole, chrome preserved","RoW","kilogram"],"inventory_sha256": "a614fcad10e701c34451b35ab443c95206696f59030ccfa40fba5a05fb5113ba","metadata_sha256": "45782a7fa509b304d8dca8e66fe7344c1479c22e5799284729c1ab2954f2e956","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 23},"identity": ["Building, hall, steel construction","Building, hall, steel construction","CH","square meter"],"inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f","metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["Copper, at regional storage","Copper, at regional storage","RER","kilogram"],"inventory_sha256": "eafb13c7e3440f34635bd611daf28d6b8bb28e6eb6fde633439fd2c99d4ccd51","metadata_sha256": "b8dc2538619b2e8d6c2bb4bd0e702b5a18813cade31335ecd5bdfd6729ce3806","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 93,"production": 1,"technosphere": 20},"identity": ["Disposal, wood pole, chrome preserved, 20% water, to municipal incineration","Disposal, wood pole, chrome preserved, 20% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "c241ec25ab8e901c355c0eb001bcb8ff50e9d08cbf16104298742fde50624806","metadata_sha256": "d6155be65b19b397d0d6f203f0ab26f15d13ba2bc165160fda15b5b611d56eb0","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Quebec grid corridor or voltage scope not represented",
       "fingerprint": "9eb84e616df503a5d6c5e11f7c527ad1d9e940bd01630651310e5fd7b1a34260",
-      "reason": "Both suppliers represent medium-voltage grid infrastructure per kilometre. The source describes the Quebec network and UVEK the Swiss network. The relative scope of substations and the regional line-build profiles need confirmation.",
+      "reason": "The Quebec medium-voltage inventory describes distribution spanning medium and low voltages, with associated substations and treated wood poles. The Swiss inventory counts a kilometre of its specifically medium-voltage network. The exact models use different conductor quantities and operational and end-of-life assumptions, but it is the unseparated voltage and equipment scope that prevents the direct replacement. The shared kilometre unit does not identify the length or equipment that belongs to each tier. Do not combine the Swiss medium- and low-voltage inventories without a Quebec split and a check for double-counted substations. Evidence: Exact read-only 3.12 cut-off network references and UVEK 2025 Swiss inventories, including the global market suppliers and linked line and station equipment. | https://www.dflca.ch/inventories/Hintergrund/Itten_2014-electricity_mix_v1.3.pdf#page=195 (section 4, Swiss grid inventories and station boundaries) | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/10560/documentation (Quebec high-voltage reference) and https://ecoquery.ecoinvent.org/3.11/consequential/dataset/10999 (public description of overlapping Quebec distribution scope)",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 19},"identity": ["transmission network construction, electricity, medium voltage","transmission network, electricity, medium voltage","CA-QC","kilometer"],"inventory_sha256": "6e1beb3695f63c2e562982f946ac4dcf35bb97c8f7d68b07a2c0cfdcc69de1d9","metadata_sha256": "d15df6282017cfebcc25867ad1c3478ac945bb7562e21e5d402abff868d5bd5b","reference_outputs": [[1.0,true]]
         },
@@ -597132,10 +597151,10 @@
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 22},"identity": ["transmission network construction, electricity, high voltage","transmission network, electricity, high voltage","CA-QC","kilometer"],"inventory_sha256": "bc3db592311f1ac11c89b8eeeeb710cc5ed672bc5388c8c039f712370a3f5b74","metadata_sha256": "7b17887380ab5cc9d98d953c74cef8e6fb38e1cb0c4adecf040f0fe58b29052b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional comparability of transmission network infrastructure",
+      "disposition": "reject",
+      "family": "Quebec grid corridor or voltage scope not represented",
       "fingerprint": "41e400d4f4b48a9bf28a533b250a89cb83e12951f6c0dbb5d61400e4a0451aec",
-      "reason": "The source market blends Swiss and Quebec high-voltage grid construction. The UVEK record represents only the Swiss design. Evidence is needed that it represents the market's larger Quebec share.",
+      "reason": "The global market is one kilometre of blended infrastructure and has no separate freight in the exact inventory. Quebec is the larger share, with the remainder from Switzerland. Only the Swiss supplier has a like-for-like native link. Using it for the entire market would remove the Quebec line corridor and change where voltage-transforming substations are counted. A helper cannot rebuild the blend without a verified Quebec component. Evidence: Exact read-only 3.12 cut-off network references and UVEK 2025 Swiss inventories, including the global market suppliers and linked line and station equipment. | https://www.dflca.ch/inventories/Hintergrund/Itten_2014-electricity_mix_v1.3.pdf#page=195 (section 4, Swiss grid inventories and station boundaries) | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/10560/documentation (Quebec high-voltage reference) and https://ecoquery.ecoinvent.org/3.11/consequential/dataset/10999 (public description of overlapping Quebec distribution scope)",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transmission network, electricity, high voltage","transmission network, electricity, high voltage","GLO","kilometer"],"inventory_sha256": "ca9e8746d3821fca2f35460fb83ef469a87864b39650c56a0c4d26efe92bd200","metadata_sha256": "fda978ed16f002164c8ce27fd581f763c33f7c335aed4bbcf70b0bf17e1501d8","reference_outputs": [[1.0,true]]
         },

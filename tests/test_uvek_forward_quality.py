@@ -922,6 +922,20 @@ def test_network_access_kits_do_not_lose_populated_circuit_boards(rule_id):
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize(
+    "rule_id",
+    ("bp-4ebcbae6a887e7ad", "bp-9c5ed19a27019c82", "bp-fce12244829f7127"),
+    ids=("quebec-high-voltage", "quebec-medium-voltage", "global-high-voltage-market"),
+)
+def test_quebec_grid_infrastructure_cannot_use_swiss_network_per_kilometre(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
