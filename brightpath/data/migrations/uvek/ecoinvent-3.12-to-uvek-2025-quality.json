@@ -1,5 +1,315 @@
 {
   "decisions": {
+    "bp-191b150320471adf": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1
+          },
+          "identity": [
+            "treatment of garden biowaste, home composting in heaps",
+            "biowaste, garden waste",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "4dc84d6800f74319ae4e83b22171f4bacdb6aafe50db5e094868390b8810fa82",
+          "metadata_sha256": "cd7204450b530493d9f770052c3838aa7d057b96bc2ea5c21d12413275014fef",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "allocated compost handover",
+      "fingerprint": "de0dc120dd30b514b41e6efce204009805aacea0c82a531931357bc8d59e520a",
+      "reason": "Each approved 3.12 compost reference is one positive kilogram of recovered fresh compost and has only its self-production exchange. The matching activity with a negative waste reference carries nonzero treatment exchanges. Preserve the documented allocated compost handover with an input-free stock on the fixed reference basis, not a dynamic yield model. Do not transfer treatment burdens to this output, model active composting as burden-free, add transport, invent nutrient credits or change the fresh-mass basis. This rule covers only the exact ecoinvent 3.12 cut-off compost outputs, not a delivered compost market, a waste-treatment demand or another release. Evidence: Exact read-only ecoinvent 3.12 cut-off compost outputs and separately checked waste-treatment references.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "treatment of garden biowaste, home composting in heaps",
+            "compost",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "d158ac1504c17eb93e1df8a6c0849736d826eff3c9713a55a4e3e15bc45aa3dc",
+          "metadata_sha256": "39bab700ec6f5d2da84d65ca3367006868b2bf103e5f705691ef6be5b98f66ec",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-60a28575909e9afb": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 8,
+            "production": 1,
+            "technosphere": 48
+          },
+          "identity": [
+            "treatment of kitchen and garden biowaste, home composting in heaps and containers",
+            "biowaste, kitchen and garden waste",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "d012b14c08ce1e6780b454684dc343b4c4c08ab036169072de206a787d1cc06c",
+          "metadata_sha256": "6fbca304f563733029bec7b01fd5c443db2003c379d6930883fae419f2c3fa27",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "allocated compost handover",
+      "fingerprint": "f8e4c6a2bbb2dbe73aa81626332e6b45a20560710343abff86e5bbd80e916224",
+      "reason": "Each approved 3.12 compost reference is one positive kilogram of recovered fresh compost and has only its self-production exchange. The matching activity with a negative waste reference carries nonzero treatment exchanges. Preserve the documented allocated compost handover with an input-free stock on the fixed reference basis, not a dynamic yield model. Do not transfer treatment burdens to this output, model active composting as burden-free, add transport, invent nutrient credits or change the fresh-mass basis. This rule covers only the exact ecoinvent 3.12 cut-off compost outputs, not a delivered compost market, a waste-treatment demand or another release. Evidence: Exact read-only ecoinvent 3.12 cut-off compost outputs and separately checked waste-treatment references.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "treatment of kitchen and garden biowaste, home composting in heaps and containers",
+            "compost",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "c74ae0759f339ab1e9a1575e718ee7c4a78151af6ecb44dcb52444b8603765e0",
+          "metadata_sha256": "f91fd9d8090aa06f50e480c2533db8b64801e0d93830e2044986b8674339df1f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-61a17c0b60c266a2": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 7,
+            "production": 1,
+            "technosphere": 24
+          },
+          "identity": [
+            "treatment of biowaste, industrial composting",
+            "biowaste",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "393510e7612c9072bb3c4f58cb3c7d1032d4fd373162584b3b2e1b7e402d9802",
+          "metadata_sha256": "2c2afcbf2867fb3839dfe0ee098411b4d5d9a0e65c9cfd5ae5a7061a6d579809",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "allocated compost handover",
+      "fingerprint": "0c8dedaf48c85bcf22fd9e207bda426731489905e56aa53be4dffc9d737f73d9",
+      "reason": "Each approved 3.12 compost reference is one positive kilogram of recovered fresh compost and has only its self-production exchange. The matching activity with a negative waste reference carries nonzero treatment exchanges. Preserve the documented allocated compost handover with an input-free stock on the fixed reference basis, not a dynamic yield model. Do not transfer treatment burdens to this output, model active composting as burden-free, add transport, invent nutrient credits or change the fresh-mass basis. This rule covers only the exact ecoinvent 3.12 cut-off compost outputs, not a delivered compost market, a waste-treatment demand or another release. Evidence: Exact read-only ecoinvent 3.12 cut-off compost outputs and separately checked waste-treatment references.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "treatment of biowaste, industrial composting",
+            "compost",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "e0599cfe7c23fe0e7baefa6829682c4188d375229f25b61e6441b0560b9fc8cc",
+          "metadata_sha256": "7ddaa948c4e68f0c2648594179121e28d5691a8de7eeb2d82e0682bb487c28c9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-e01a85ed707656f0": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1
+          },
+          "identity": [
+            "treatment of garden biowaste, home composting in heaps",
+            "biowaste, garden waste",
+            "FR",
+            "kilogram"
+          ],
+          "inventory_sha256": "365eb4139e4ff7d5f452c923abfd4edb2268dfa934b52b66330dbc8a4dd1d6bc",
+          "metadata_sha256": "9c79069534020f0c033b63f9864444cc4edc7195682e0c618791108ff1a0c7f9",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "allocated compost handover",
+      "fingerprint": "73e6c47321a208d445784e6addf09d693d76bbded994bfab0bea6d5f8b0341c6",
+      "reason": "Each approved 3.12 compost reference is one positive kilogram of recovered fresh compost and has only its self-production exchange. The matching activity with a negative waste reference carries nonzero treatment exchanges. Preserve the documented allocated compost handover with an input-free stock on the fixed reference basis, not a dynamic yield model. Do not transfer treatment burdens to this output, model active composting as burden-free, add transport, invent nutrient credits or change the fresh-mass basis. This rule covers only the exact ecoinvent 3.12 cut-off compost outputs, not a delivered compost market, a waste-treatment demand or another release. Evidence: Exact read-only ecoinvent 3.12 cut-off compost outputs and separately checked waste-treatment references.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "treatment of garden biowaste, home composting in heaps",
+            "compost",
+            "FR",
+            "kilogram"
+          ],
+          "inventory_sha256": "6739678dd42e382effb5b76ed4f507980980c8ac42958d2d8838694d9b697a5e",
+          "metadata_sha256": "0839f70cf2e38b0c9f211a385b1ec583f04a25124f0740f830513f0b075793ac",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-e3270a5a31626b97": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 8,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "treatment of kitchen and garden biowaste, home composting in heaps and containers",
+            "biowaste, kitchen and garden waste",
+            "FR",
+            "kilogram"
+          ],
+          "inventory_sha256": "92d611d8b7be59438d2e80aa34b1ed97d4cf387f9e286942666a5ac9ee64b722",
+          "metadata_sha256": "89e6d04bc1b1cf7c114b0c6e599b24656fa3b8eb8be34c16f5782dc937dde08e",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "allocated compost handover",
+      "fingerprint": "a7a9d056ca411a8747ed5e9680d779effe5fe70f148078dabd351fc1bc50e09a",
+      "reason": "Each approved 3.12 compost reference is one positive kilogram of recovered fresh compost and has only its self-production exchange. The matching activity with a negative waste reference carries nonzero treatment exchanges. Preserve the documented allocated compost handover with an input-free stock on the fixed reference basis, not a dynamic yield model. Do not transfer treatment burdens to this output, model active composting as burden-free, add transport, invent nutrient credits or change the fresh-mass basis. This rule covers only the exact ecoinvent 3.12 cut-off compost outputs, not a delivered compost market, a waste-treatment demand or another release. Evidence: Exact read-only ecoinvent 3.12 cut-off compost outputs and separately checked waste-treatment references.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "treatment of kitchen and garden biowaste, home composting in heaps and containers",
+            "compost",
+            "FR",
+            "kilogram"
+          ],
+          "inventory_sha256": "d083694ecaa50699633c86bcc61d2e09d0a56a24693ab32066dd17e83d1e7036",
+          "metadata_sha256": "6393340604f99cdab91b5e8281c43a7b90c19e307b97fc44eab1b249a4846548",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-f0615fd3a629306c": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 7,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "treatment of biowaste, industrial composting",
+            "biowaste",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "52fc521747174280004db9bc0fccbc64d9174e04bf51a08d39a4b84d2ce79a67",
+          "metadata_sha256": "6f19a8163e662116819de2d863cef90f7d3340bb1841ea1c65f202e55dcb61dc",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "allocated compost handover",
+      "fingerprint": "f811c0f7c2372de17d84db963f199741f3e97cd593f8dee2d74f1a08dde87ea0",
+      "reason": "Each approved 3.12 compost reference is one positive kilogram of recovered fresh compost and has only its self-production exchange. The matching activity with a negative waste reference carries nonzero treatment exchanges. Preserve the documented allocated compost handover with an input-free stock on the fixed reference basis, not a dynamic yield model. Do not transfer treatment burdens to this output, model active composting as burden-free, add transport, invent nutrient credits or change the fresh-mass basis. This rule covers only the exact ecoinvent 3.12 cut-off compost outputs, not a delivered compost market, a waste-treatment demand or another release. Evidence: Exact read-only ecoinvent 3.12 cut-off compost outputs and separately checked waste-treatment references.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "treatment of biowaste, industrial composting",
+            "compost",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "7c625273c66abc2444a33172f225658698c470f308e7a71248e1d605ca1529f7",
+          "metadata_sha256": "56139a46d509cead6b21565b17ee3d7dbe32f66c11beb7bc1d748c87eb131d1c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-258dc65ea1d5be21": {
       "confidence": "medium",
       "dependency_witnesses": [

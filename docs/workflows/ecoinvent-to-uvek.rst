@@ -25471,6 +25471,15 @@ empty process has no burdens. Missing suppliers cannot inherit a zero-burden
 approval. Material-specific, geographic, moisture and process approximations
 remain visible in information-loss reports.
 
+Six ecoinvent 3.12 compost outputs share one input-free stock helper.
+Each exact record supplies a positive kilogram of fresh compost and has
+only its production exchange. Its paired waste-treatment record carries
+the composting inputs and emissions. The helper preserves that allocation
+and does not model actual composting, collection, delivery or nutrient
+credits. It is not a replacement for the separate waste treatment,
+the purchased compost market, or a dynamic compost yield model.
+`Ecoinvent cut-off by classification <https://support.ecoinvent.org/system-models>`_.
+
 Steel-residue markets and recovery handoffs
 -------------------------------------------
 
