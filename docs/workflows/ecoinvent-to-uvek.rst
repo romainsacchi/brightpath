@@ -13127,21 +13127,30 @@ blocked without a guessed correction.
 `Alliance, flax growing cycle <https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger>`_,
 `ecobau, Bâti-Tech background documentation <https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond>`_.
 
-Almería greenhouse tomatoes use one helper for the missing site
-occupation. The original study attributes it to the plastic tunnel,
-but neither the native tomato nor the tunnel contains that elementary
-flow. The helper retains the native supplier and adds its recorded
-tunnel area-time as greenhouse land occupation. It adds no second
-tunnel, irrigation water or land transformation. The UVEK 2026
-biosphere does not distinguish greenhouse occupation and reports
-irrigated annual crop as a proxy. The native Malaysian oil-palm
-inventory, by contrast, already records its occupation under the
-historical intensive-forest category. The Swiss straw mixes carry
-occupation in their upstream farms. Neither case is a missing land
-exchange. The rest-of-world greenhouse tomato case does not inherit
-the Spanish approval because its irrigation supply spans many regions
-rather than using Almería's local water system.
-`FOEN tomato inventory, section 2.4.5 and Figures 6 and 32 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/report_tomatoes_and_beans.pdf.download.pdf/report_tomatoes_and_beans.pdf>`_,
+The Almería land-occupation helper is retained as evidence, but the
+tomato mapping no longer runs. The native crop and tunnel omit the
+site occupation that the study assigns to the tunnel. The helper
+restores only that area-time. The native crop also buys 10,000 times
+fewer seedlings than Figure 32 reports. Fixing only the land would
+leave the nursery burden largely omitted. Adding the published nursery
+quantity needs a separate review because the nursery uses industrial
+natural gas and buys the same Almería tomato. The rest-of-world
+unheated crop also uses a different irrigation supply.
+
+The Dutch and rest-of-world heated crops cannot use the native Swiss
+late-harvest tomato. Its glass greenhouse does include agricultural
+occupation, but the nursery amount in Figure 34 is about 10,000 times
+below the amount implied by the study's planting density and yield.
+Separately, the global seedling market is mostly unheated, unlike the
+proposed nursery. The global glass greenhouse market is equally split
+between metal and plastic frames, so it cannot use the metal frame
+alone. The two reviewed metal-frame construction links are unchanged.
+`FOEN tomato inventory, Table 6 and Figures 2, 17–18, 32 and 34 <https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf>`_.
+
+The native Malaysian oil-palm inventory already records its occupation
+under the historical intensive-forest category. The Swiss straw mixes
+carry occupation in their upstream farms. Neither is a missing land
+exchange.
 `Jungbluth et al., Malaysian oil palm, section 6.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf#page=116>`_.
 
 The Malaysian and rest-of-world oil-mill producer links now use native

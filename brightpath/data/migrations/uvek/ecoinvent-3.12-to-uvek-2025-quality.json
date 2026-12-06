@@ -27066,10 +27066,26 @@
       }
     },
     "bp-0a2682ef650b2b26": {
-      "disposition": "pending",
-      "family": "propagation seedlings and greenhouse stage",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["tomato seedling production, in heated greenhouse, for planting","tomato seedling, for planting","RoW","unit"],"inventory_sha256": "9ee5ed52d6a19504e20267ca3ff5d9b178ebc7b5a71a2ba5fda822f2ff505b09","metadata_sha256": "e110a971dd427635d1e7a4733e3a3da7c7b55292e6a353012cfe7968c0a65475","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["tomato seedling production, in unheated greenhouse, for planting","tomato seedling, for planting","IT","unit"],"inventory_sha256": "68902dca99517b3ad1f889eae270902f8f15c6954fd90f8ee93c83eac1fc456e","metadata_sha256": "e6ad4c68f64eb92d94b1d333b62c72a367ac9934ab2f7335045eef59a085195b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["tomato seedling production, in unheated greenhouse, for planting","tomato seedling, for planting","RoW","unit"],"inventory_sha256": "93c3aa3629b15a083c37b1a22df39369888d39b2e427ea552c25baf3b0c0df56","metadata_sha256": "731b093b4d75df5683d02dd68987ec4b701d746d98f1b9fec65ba1101cf778c7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["tomato seedling production, in unheated greenhouse, for planting","tomato seedling, for planting","ES","unit"],"inventory_sha256": "1f343334578ed56f4ba2da6c8ef201f3cef0de744cc3c35d31e9390c858bb5ae","metadata_sha256": "29e3bce10d967879fcdb4aee446295ac87efb02f7e249dc6bd1a480095cfc44d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 3},"identity": ["tomato seedling production, in unheated greenhouse, for planting","tomato seedling, for planting","MX","unit"],"inventory_sha256": "97a5756ce937577247fc4351d8a318923f067a290c7dfa783be329bed0c75822","metadata_sha256": "8b174c433e282125cc705cdd6555262147e87e7728d4b82fc30b045510d51b29","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["tomato seedling production, in heated greenhouse, for planting","tomato seedling, for planting","NL","unit"],"inventory_sha256": "b385c5f9a1197d2f8fd7b4f12ec642f3be69f59343a3298a0efbfaabdf0d315d","metadata_sha256": "aaeb8c8f980bc25c512a262f76dba167009eb334a1933dcf5dcb27ead4d90fcd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MW","Natural gas, burned in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f","metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "predominantly unheated tomato seedling market is not the heated European nursery",
       "fingerprint": "b927a44d0345eb9555c994fa69fcd21b284476b3e78b65709570d65a12b4b1b0",
-      "reason": "The source delivers seedlings from a regional producer mix. The proposed UVEK producer specifies a particular cultivation system. Producer scope, seedling grade and delivery still need evidence.",
+      "reason": "Both references count plantable seedlings, but the global delivered supply comes overwhelmingly from unheated nurseries. The proposed European nursery uses a glass greenhouse with industrial natural gas combustion and adds Dutch electricity, rock wool and air freight. Transport in its nursery model does not establish equivalence to the global market delivery. The nursery cannot substitute for the mixed production and delivery service. Evidence: exact local source market and six growers, native nursery and combustion supplier, and FOEN nursery inventory (Figures 17–18, https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf#page=48).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for tomato seedling, for planting","tomato seedling, for planting","GLO","unit"],"inventory_sha256": "4dd27e6770c125c05a0933e40ffb312de8e990b2e80206d5ad73dbc07780eecd","metadata_sha256": "ecc80f89f25a33b58c6b5f47f93009bc51c722f8b60a505c547fe9ae5140a5f3","reference_outputs": [[1.0,true]]
         },
@@ -311387,10 +311403,16 @@
       }
     },
     "bp-8041245621683ed0": {
-      "disposition": "pending",
-      "family": "fresh tomato greenhouse and substrate",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 22},"identity": ["Tomato, seedling, conventional, soilless production, at production site","Tomato, seedling, conventional, soilless production, at production site","RER","unit"],"inventory_sha256": "b20d1662958dc6de4236526403407a94f495829c531740211c0d9f23636949f0","metadata_sha256": "fadec55c6269883ba03c1d17399cd83b662ddcfa26f3d6600c9874bb62ae87bd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 77},"identity": ["Greenhouse, glass walls and roof, metal tubes","Greenhouse, glass walls and roof, metal tubes","CH","square meter-year"],"inventory_sha256": "9ecdeabf0044db8f51847bb4f5705cb265ac0e20043a76c95a7f1216172a2a63","metadata_sha256": "dad2fcd3879f44e1922e0cbea6660d2588011225bda4944255ca111644d40293","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "heated Swiss greenhouse has an unreconciled nursery coefficient",
       "fingerprint": "5e0faab74b9eab7076c19ddedfc33e1ad19067f1c3a0b9d8fec9142ee17703c3",
-      "reason": "Both references grow fresh tomatoes in heated greenhouses. The source supplies a distinct regional process. The native Swiss substrate, heat and late-harvest model needs evidence before it can represent the source.",
+      "reason": "The rest-of-world source uses regional electricity and irrigation mixes that the single Swiss late-season greenhouse does not represent. Both candidates provide fresh tomatoes by the positive kilogram, and the UVEK crop already carries agricultural land occupation through its glass greenhouse. The independent blocker is nursery scaling. The Swiss late-harvest inventory records about 0.00000483 seedlings per kilogram, but the same study gives 15,000 plants per hectare and 310 tonnes of tomatoes per hectare, implying about 0.0484 seedlings per kilogram. Do not approve the candidate, add more land, or assume the nursery correction alone establishes regional equivalence. Evidence: exact native crop, nursery and glass greenhouse; FOEN Table 6, Figures 2, 17 and 34 (https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf#page=60).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 245},"identity": ["tomato production, fresh grade, in heated greenhouse","tomato, fresh grade","RoW","kilogram"],"inventory_sha256": "1c44a0e452b1b8176ca321740b0b4f9207d0ae4551b076b58a23eddfb48ede61","metadata_sha256": "632fceffda3eb1602cfaccbc14af65569617e48a2b601118c99b6236a2d4cce8","reference_outputs": [[1.0,true]]
         },
@@ -372585,17 +372607,18 @@
       }
     },
     "bp-9b3a9fa82c2d7fc2": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 20},"identity": ["Tomatoes conventional, hors-sol, at greenhouse","Tomatoes conventional, hors-sol, at greenhouse","ES","kilogram"],"inventory_sha256": "732f4e8b73c30276a5ffcaccbec576083dafbc2eeff1d9e47d97216709b615de","metadata_sha256": "cb4ea5f45a81663e26bdb2a3ba5d9d86a1119d61a2fd6309b51508924ba973d8","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["Plastic tunnel, type almeria","Plastic tunnel, type almeria","ES","square meter-year"],"inventory_sha256": "139e2deac6678a122c675f658c0772c2e9d4fd6a71255affde85c896060aa298","metadata_sha256": "7559f1ca80c4b65e315ed2e55db9b205312c5dcfc5dd4f8a6385d4600a33c762","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 22},"identity": ["Tomato, seedling, conventional, soilless production, at production site","Tomato, seedling, conventional, soilless production, at production site","RER","unit"],"inventory_sha256": "b20d1662958dc6de4236526403407a94f495829c531740211c0d9f23636949f0","metadata_sha256": "fadec55c6269883ba03c1d17399cd83b662ddcfa26f3d6600c9874bb62ae87bd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "Almeria tomatoes with documented greenhouse land occupation",
+      "disposition": "reject",
+      "family": "Almeria crop inventory omits nearly all reported nursery input",
       "fingerprint": "9229cc6237e4dd017053887d114f8c613282ef61b27eeb3a8170bb132333e88f",
-      "reason": "Supplies a positive kilogram of fresh tomatoes from unheated soilless greenhouses in Almeria. Keep the UVEK tomato supplier, including the existing tunnel infrastructure, irrigation and electricity. The original study assigns the direct site occupation to the tunnel, but neither the exact native tomato nor its exact tunnel inventory records that elementary flow. Restore the field occupation at one square metre-year per square metre-year of greenhouse service consumed per kilogram, using the native tunnel coefficient as corroborated by Figure 32. Use the distinct greenhouse occupation flow in the 2025 biosphere. UVEK 2026 uses irrigated annual crop as a reported proxy because the greenhouse flow is absent. This adds no irrigation water, transformation or second tunnel. The underlying dataset is unchanged. The Spanish native yield, water and infrastructure differ from ecoinvent. Do not extend it to other greenhouse regions. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/report_tomatoes_and_beans.pdf.download.pdf/report_tomatoes_and_beans.pdf (Kägi et al., section 2.4.5, Figures 5–6 and 32). | Exact separate and complete UVEK 2025 reference, tomato and tunnel exchange checks, and ecoinvent 3.12 cut-off source identity.",
+      "reason": "The positive kilogram represents the intended unheated Almeria tomato, and the separately reviewed helper correctly restores the omitted site occupation. That helper does not repair a second native issue: the exact UVEK crop buys one ten-thousandth of the seedling count implied by the same study. Figure 32 reports about 0.115 seedlings per kilogram, consistent with its 130 tonnes per hectare and nursery density of 15,000 plants per hectare. Increasing the nursery input also requires reviewing its heated European production, freight and purchase of the same Spanish tomato. Keep the land correction as evidence, but do not approve the combined supplier until the nursery chain is resolved. Evidence: exact native crop and nursery, FOEN Table 6 and Figures 17, 18 and 32 (https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf#page=58).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 41},"identity": ["tomato production, fresh grade, in unheated greenhouse","tomato, fresh grade","ES","kilogram"],"inventory_sha256": "7327fcae7de6ebdb7ef8845de9dac841722e1f4a47b5aa4e2d051b1efdd0e0a1","metadata_sha256": "c7f6ced3384124f53e6ed0557a795acb4e7489c7efd4658e0416be255f701184","reference_outputs": [[1.0,true]]
         },
@@ -540767,10 +540790,16 @@
       }
     },
     "bp-e403bdd501d7da0c": {
-      "disposition": "pending",
-      "family": "fresh tomato greenhouse and substrate",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 22},"identity": ["Tomato, seedling, conventional, soilless production, at production site","Tomato, seedling, conventional, soilless production, at production site","RER","unit"],"inventory_sha256": "b20d1662958dc6de4236526403407a94f495829c531740211c0d9f23636949f0","metadata_sha256": "fadec55c6269883ba03c1d17399cd83b662ddcfa26f3d6600c9874bb62ae87bd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 77},"identity": ["Greenhouse, glass walls and roof, metal tubes","Greenhouse, glass walls and roof, metal tubes","CH","square meter-year"],"inventory_sha256": "9ecdeabf0044db8f51847bb4f5705cb265ac0e20043a76c95a7f1216172a2a63","metadata_sha256": "dad2fcd3879f44e1922e0cbea6660d2588011225bda4944255ca111644d40293","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "heated Swiss greenhouse has an unreconciled nursery coefficient",
       "fingerprint": "c56c7df94c7159127051672ccaf68b41a7baab11bc2aa11b78ba35bfe0c4ee3c",
-      "reason": "Both references grow fresh tomatoes in heated greenhouses. The source supplies a distinct regional process. The native Swiss substrate, heat and late-harvest model needs evidence before it can represent the source.",
+      "reason": "The Dutch source explicitly describes fresh tomatoes for the Netherlands export market. Both candidates provide fresh tomatoes by the positive kilogram, and the UVEK crop already carries agricultural land occupation through its glass greenhouse. The independent blocker is nursery scaling. The Swiss late-harvest inventory records about 0.00000483 seedlings per kilogram, but the same study gives 15,000 plants per hectare and 310 tonnes of tomatoes per hectare, implying about 0.0484 seedlings per kilogram. Do not approve the candidate, add more land, or assume the nursery correction alone establishes regional equivalence. Evidence: exact native crop, nursery and glass greenhouse; FOEN Table 6, Figures 2, 17 and 34 (https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf#page=60).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 30},"identity": ["tomato production, fresh grade, in heated greenhouse","tomato, fresh grade","NL","kilogram"],"inventory_sha256": "990b7b21b06bb801b0736af9faac0fc4259907e71acc82ac19316dabe36e62f8","metadata_sha256": "9c9e2d13fbc2cebdfbda869c71517be1bbf97822080893be191476eddc8008ea","reference_outputs": [[1.0,true]]
         },
@@ -549288,10 +549317,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 175},"identity": ["greenhouse construction, glass walls and roof, plastic tubes","greenhouse, glass walls and roof","RoW","square meter-year"],"inventory_sha256": "d664733aed62870969e767f1ac21966e4307733d06debee29fdd4f66ff2dcfba","metadata_sha256": "5b74805f1669de4747bb4552766ab88f0167a99fe69a3640a9e3a2e05fa2e9ac","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "greenhouse frame material market mix",
+      "disposition": "reject",
+      "family": "glass greenhouse market is half plastic-framed",
       "fingerprint": "6dec891fb79e0597e54b17e8d93bec2e87bce3e28c7fbcd10b9541cc0d9cf1df",
-      "reason": "The source combines plastic and metal tube designs. The native uses only the metal structure. The representativeness of the metal design for the whole market needs evidence.",
+      "reason": "The global market provides glass-covered greenhouse area over time, but supplies plastic and metal frames in equal shares. The native model is glass over steel and carries its own metal and coating burdens. Substituting a single frame changes half the market; the separate metal-frame construction approvals remain applicable only to those designs. Evidence: exact local market, four producers and native reference; FOEN metal-frame inventory (Figure 2, https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf#page=35).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for greenhouse, glass walls and roof","greenhouse, glass walls and roof","GLO","square meter-year"],"inventory_sha256": "6e1a555d7e0ceb2bb29bfcabd431ac884bd6fa9dbbc094f1eed1dfb1534dff80","metadata_sha256": "971c6cb661f36c42f9df49073f51b048b6badbb7763239d026119b34ba092885","reference_outputs": [[1.0,true]]
         },
