@@ -88229,14 +88229,16 @@
     },
     "bp-222d3477b15715aa": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 70,"production": 1},"identity": ["Disposal, tailings from hard coal milling, in impoundment","Disposal, tailings from hard coal milling, in impoundment","GLO","kilogram"],"inventory_sha256": "03753427d2d65856b058850dc9bdb2285983bc920a9475ef524df975a403d9db","metadata_sha256": "20ddcef6b787108a66112f8c6de2470fb9f3f058da99a41ee40af8d7e987fe3d","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
       "family": "coal-slurry impoundment",
-      "fingerprint": "658ca798e8525330dc5b0ff6cbb0d92777134457334c8059ee1b3643743a5d38",
-      "reason": "Both global inventories treat one kilogram of coal milling slurry in an impoundment. The native record identifies coal slurry as its feed. All 70 physical elementary exchanges match by amount, unit and compartment within the inventories’ rounding. Neither includes freight or other linked inputs. The source additionally reports one hazardous waste disposal indicator, which is absent in UVEK.",
+      "fingerprint": "bd36d536e22a0eaf88f8094027372a1314a3e6cf92df65cd70f7bf8dced7f06c",
+      "reason": "This is the impoundment treatment at the facility, not transport or a coal purchase. Treat one kilogram of coal-milling slurry in the reviewed native impoundment. The source market passes the same treatment through unchanged with no collection freight. The exact inventories have the same 70 physical elementary flows, consistent to reported rounding. Keep the nonphysical hazardous-waste disposal indicator for the treated kilogram where the selected biosphere supports it. Its classification is the published inventory convention for this source treatment, not a new waste classification or material release. Do not add a second treatment, a credit, transport or inferred emissions. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=125 (table 42, reporting classification of the named slurry treatment). | https://support.ecoinvent.org/hubfs/Comms/2025%20v3.12%20Release/ecoinvent%20Introduction%20to%20version%203.12%20Webinar%20Q%26A.pdf#page=27 (waste disposed is a counter for the treated mass, not a material flow or physical emission). | Exact local ecoinvent 3.12 cut-off market and treatment, and UVEK 2025 hard-coal milling slurry impoundment.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 71,"production": 1},"identity": ["treatment of coal slurry, impoundment","coal slurry","GLO","kilogram"],"inventory_sha256": "66b41c7d595c1da45c519d2795e21fb3151cbe153e416b56d418aa4a07989768","metadata_sha256": "395114e3d8518846d98e91c5f9fb06bbaf227926d61a06653404fd22706dc736","reference_outputs": [[-1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 70,"production": 1},"identity": ["Disposal, tailings from hard coal milling, in impoundment","Disposal, tailings from hard coal milling, in impoundment","GLO","kilogram"],"inventory_sha256": "03753427d2d65856b058850dc9bdb2285983bc920a9475ef524df975a403d9db","metadata_sha256": "20ddcef6b787108a66112f8c6de2470fb9f3f058da99a41ee40af8d7e987fe3d","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -254126,8 +254128,8 @@
       ],
       "disposition": "keep",
       "family": "coal-slurry treatment market",
-      "fingerprint": "6ca94f93e519289eb36c794c1b86d5cb561753110f6209516b5fb410d909c137",
-      "reason": "The global coal slurry market contains one kilogram of impoundment treatment and no freight or other inputs. The helper preserves the treatment quantity and applies the reviewed sign change. All physical exchanges of the treatment are preserved. The native inventory omits the source’s hazardous waste disposal reporting indicator.",
+      "fingerprint": "caa82754f360441bd921839a526f32681f78d93012674cb08061c1740a55e7d5",
+      "reason": "The exact market has one treatment supplier and no transport. Treat one kilogram of coal-milling slurry in the reviewed native impoundment. The source market passes the same treatment through unchanged with no collection freight. The exact inventories have the same 70 physical elementary flows, consistent to reported rounding. Keep the nonphysical hazardous-waste disposal indicator for the treated kilogram where the selected biosphere supports it. Its classification is the published inventory convention for this source treatment, not a new waste classification or material release. Do not add a second treatment, a credit, transport or inferred emissions. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=125 (table 42, reporting classification of the named slurry treatment). | https://support.ecoinvent.org/hubfs/Comms/2025%20v3.12%20Release/ecoinvent%20Introduction%20to%20version%203.12%20Webinar%20Q%26A.pdf#page=27 (waste disposed is a counter for the treated mass, not a material flow or physical emission). | Exact local ecoinvent 3.12 cut-off market and treatment, and UVEK 2025 hard-coal milling slurry impoundment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for coal slurry","coal slurry","GLO","kilogram"],"inventory_sha256": "7257e6af585b8618403937147e4bda05529f7e0e4fd7c8db5ec36f61b2b7ba06","metadata_sha256": "5bb9adce99cafd1603810d02c8124bcb2b8bc7b2193d5821cc4fc1d36e7369f0","reference_outputs": [[-1.0,true]]
         }

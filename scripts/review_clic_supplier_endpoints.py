@@ -551,9 +551,11 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     **dict.fromkeys(
         (("bp-b5bf651194b1a5a3", rid) for rid in (4125, 4126)),
         "The existing mixed-municipal-waste helper is based on documented wet airport waste, its EU treatment "
-        "shares and a regional collection journey. These foregrounds are upstream polymer production. Their "
-        "negative waste-market links do not establish the same wet-mass basis, composition or collection route. "
-        "Keep them outside the airport approval until the original production workbooks verify those details.",
+        "shares and a regional collection journey. These foregrounds are upstream polymer production. The "
+        "original SHIFT6m OpenLCA records confirm a discarded kilogram flow and a European municipal-waste "
+        "provider, but the exchange notes retain a Swiss location. The original records do not establish the "
+        "same wet-mass basis, composition or collection route. Keep these exchanges outside the airport approval. "
+        "Evidence: https://data.mendeley.com/datasets/w3gyzc4x5s/1 (original PC and PMMA supply processes).",
     ),
     ("bp-0d8a6f1f99941aa5", 4590): (
         "RAWCLIC iron workbook PR4_CrudeSteel_CN, row 103, confirms the coal purchase. "

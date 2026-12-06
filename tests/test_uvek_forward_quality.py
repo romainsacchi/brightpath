@@ -7106,28 +7106,68 @@ def test_reviewed_steel_residue_market_keeps_the_landfill_share_and_freight():
 def test_reviewed_tailings_preserve_the_treatment_and_signed_quantity():
     coal_market = rule("bp-688a3e2e64af8792")["source"]
     offsite_market = rule("bp-6ebc0285d15772a7")["source"]
+    coal_gate = rule("bp-222d3477b15715aa")["source"]
     original = foreground(
         {**coal_market, "type": "technosphere", "amount": -3},
         {**offsite_market, "type": "technosphere", "amount": -2},
+        {**coal_gate, "type": "technosphere", "amount": -1.5},
     )
-    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
     assert result.succeeded, result.report.to_json()
     parent, helper = result.value.data
-    _, coal, offsite = parent["exchanges"]
+    _, coal, offsite, gate = parent["exchanges"]
     assert (coal["name"], coal["amount"], coal["unit"]) == (helper["name"], 3, "kilogram")
+    assert (gate["input"], gate["amount"], gate["unit"]) == (coal["input"], 1.5, "kilogram")
     assert (offsite["name"], offsite["amount"], offsite["unit"]) == (
         "Disposal, non-sulfidic tailings, off-site",
         2,
         "kilogram",
     )
+    _, impoundment, indicator = helper["exchanges"]
+    assert (impoundment["name"], impoundment["amount"], impoundment["unit"]) == (
+        "Disposal, tailings from hard coal milling, in impoundment",
+        1,
+        "kilogram",
+    )
+    assert (indicator["name"], tuple(indicator["categories"]), indicator["unit"], indicator["amount"]) == (
+        "Hazardous waste disposed",
+        ("inventory indicator", "waste"),
+        "kilogram",
+        1,
+    )
+    assert not {loss.code for loss in result.report.losses} - {"migration.heuristic_mapping"}
+    assert [exchange["amount"] for exchange in original.data[0]["exchanges"][1:]] == [-3, -2, -1.5]
+
+
+def test_coal_slurry_warns_when_only_its_reporting_counter_is_unavailable():
+    class WithoutDisposalCounter(PackageCatalogProvider):
+        def load_biosphere(self, profile):
+            catalog = super().load_biosphere(profile)
+            identities = {identity for identity in catalog.identities if identity[0] != "Hazardous waste disposed"}
+            return replace(
+                catalog,
+                identities=identities,
+                references={key: value for key, value in catalog.references.items() if key in identities},
+                digest="",
+            )
+
+    source = rule("bp-688a3e2e64af8792")["source"]
+    original = foreground({**source, "type": "technosphere", "amount": -2})
+    result = execute_background_migration(original, TARGET, WithoutDisposalCounter(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert parent["exchanges"][1]["amount"] == 2
     _, impoundment = helper["exchanges"]
     assert (impoundment["name"], impoundment["amount"], impoundment["unit"]) == (
         "Disposal, tailings from hard coal milling, in impoundment",
         1,
         "kilogram",
     )
-    assert [exchange["amount"] for exchange in original.data[0]["exchanges"][1:]] == [-3, -2]
+    (omission,) = [loss for loss in result.report.losses if loss.code != "migration.heuristic_mapping"]
+    assert omission.code == "migration.recipe_input_omission"
+    assert omission.details["source_exchange"]["name"] == "Hazardous waste disposed"
+    assert original.data[0]["exchanges"][1]["amount"] == -2
 
 
 @pytest.mark.parametrize("rule_id", ["bp-b0496dbb6ecc1442", "bp-15878bf2f6151f5c"], ids=["market", "producer"])

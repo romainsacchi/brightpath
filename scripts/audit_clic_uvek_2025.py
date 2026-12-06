@@ -91,6 +91,15 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "coal-slurry-impoundment-with-disposal-indicator": "f5aed0be95745b74082ce3fadef5e1b0a416244d0c4bee6ea339846f3105e9c4",
+    "collected-dry-nickel-smelter-slag-residual-landfill-ch": "e9835102f6d83f79a65614ec106a25ac92313a0e1f38545d3d8cc1d91712e4f3",
+    "collected-swiss-residual-landfill-0493280bc8381938": "bc59fa194c446658c7794cacb9f8e207d73057a03d5d5a460abf309e363d570c",
+    "collected-swiss-residual-landfill-275fb6b590d57893": "b71e5b599c38a0340aa347904bc0f7f4bdd848fb62b236eef88036c1bc0a6cda",
+    "collected-swiss-residual-landfill-3d722e5bec5aacaf": "d8b2ebc106af6857a4d02e1f5dc767214e9bd3f662ea06b028187e1b885d7c00",
+    "collected-swiss-residual-landfill-5f62f68fb445bf91": "a0c33c384009991b60bfb2718f83c37bfd9f4def60da7de1072fc5532de9d346",
+    "collected-swiss-residual-landfill-b3d0883187b67679": "44443d4b216fbffca2b8e415f90a8ed689f103f5d5cd5e366bcdb0270a458f5e",
+    "collected-swiss-residual-landfill-de309cf26e006494": "ef5c9f97cabc623a12090e38fb6263db2da120006d8c69f66f525bdeb73139c3",
+    "collected-swiss-residual-landfill-e1f9beee71423e42": "fea6d66feb2c3489d485777c07f714bfabae1f10a20052909256dbf28781d074",
     "uvek-swiss-feed-delivery-maize": "2b5e828827d47ebc9482fc3010bd82fcab328955dbd31972878e5b862c466cc5",
     "uvek-swiss-feed-delivery-protein-peas": "91cf938bcd5121b096200dc10dedf6d618004d7dec41f43a6120e48bbc167a18",
     "uvek-swiss-feed-delivery-wheat": "78a0702f8c9ce4f431e578d05ed980ed44d66858a40686d8171c927fe64edc02",
