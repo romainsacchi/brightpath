@@ -7905,6 +7905,74 @@
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro)",
         "https://zenodo.org/records/24278693 (CLIC 4504, publication 6705)"
       ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -6.170752324598478,
+      "basis": "The source study reports deionized wash water as liquid aqueous waste on a kilogram basis and separately specifies an average wastewater treatment plant. The exported worksheet copies the deionized-water input mass onto a cubic-metre wastewater row without changing the number. The US ecoinvent solvent-extraction comparator treats 0.024385 m³ of total APT-specific effluent per kilogram of product; this one archived row alone demands more than 250 times that comparison volume. Confirm the mass-to-volume conversion and the wash-water stream before relinking. Do not correct the published amount or treat the numeric mass as cubic metres.",
+      "links": [
+        {
+          "consumer_id": 4987,
+          "consumer_publication": 7188,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "clic-d54fafd27fac4513a384d12e401e0a61",
+            "identity": [
+              "ammonium paratungstate production",
+              "ammonium paratungstate",
+              "US",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, rows 42 and 53)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Table S2 and the hydrometallurgy inventory, mass-based aqueous waste and average plant treatment)",
+        "Read-only exact ecoinvent 3.12 cut-off US APT solvent-extraction comparator; comparison volume, not an amount correction."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.1775147928994083,
+      "basis": "The second wastewater row in the US APT workbook is separate from the deionized wash-water row. Its recorded volume is ten times the volume represented by the listed tap-water mass at 1,000 kilograms per cubic metre. The source study lists separate wash-water and sulfate-bearing aqueous outputs. The worksheet does not show which outputs were aggregated here or how they were normalized. The US ecoinvent solvent-extraction comparator models total APT effluent at 0.024385 m³ per kilogram, far below the archived total. Confirm this row’s composition, normalization and relationship to the other wastewater row. Do not infer an adjusted volume or combine the rows.",
+      "links": [
+        {
+          "consumer_id": 4987,
+          "consumer_publication": 7188,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "clic-d54fafd27fac4513a384d12e401e0a61",
+            "identity": [
+              "ammonium paratungstate production",
+              "ammonium paratungstate",
+              "US",
+              "kilogram"
+            ]
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, rows 50 and 58)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Table S2 and the hydrometallurgy inventory, mass-based aqueous waste and average plant treatment)",
+        "Read-only exact ecoinvent 3.12 cut-off US APT solvent-extraction comparator; comparison volume, not an amount correction."
+      ]
     }
   ],
   "reviewed_supplier_intent_notes": [

@@ -14706,6 +14706,23 @@ there is a defensible supply inventory rather than a substitution.
 `ecoinvent public process description <https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/5295>`_,
 `Genesis Energy, refinery sulfur recovery route <https://www.genesisenergy.com/index.php/operations/sulfur-services-tdc/sodium-hydrosulfide-nahs>`_.
 
+The US ammonium paratungstate inventory has two separate wastewater
+quantity issues. The first copies the deionized wash-water mass in
+kilograms into a treatment demand in cubic metres without changing the
+number. The original study lists wash water and sulfate-bearing aqueous
+waste separately. The workbook's second demand is ten times the volume
+implied by its tap-water input at a density of one kilogram per litre,
+but it does not identify which streams it includes. The ecoinvent US
+solvent-extraction comparator treats about 24 litres of APT effluent per
+kilogram of product, compared with more than 6,000 litres from the first
+archived exchange alone. That comparison is not a replacement amount.
+BrightPath keeps both exchanges blocked at their published values until
+their volumes and treatment basis are confirmed.
+`RAWCLIC tungsten workbook, PR2_WC_US rows 42, 50, 53 and 58
+<https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
+`Furberg et al., supporting inventory, wastewater treatment and aqueous outputs
+<https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
+
 The native sodium cyanide producer is approved for three further positive purchases:
 the Qinghai gold inventory (4521), the Canadian tungsten concentrate
 inventory (4986), and BAT4EVER sulfide ore beneficiation (3861).
