@@ -13266,6 +13266,24 @@ or the original division of the surfactant demand.
 `GENESIS 2050 PEMFC-bat workbook, production of battery Li-S, rows 17–20 and 56–87 <https://zenodo.org/records/8250228>`_,
 `ERASM, petrochemical and oleochemical AE7 grades <https://doi.org/10.1007/s11367-017-1384-x>`_.
 
+Four more links in the same pack are now scoped to the published
+purchases. The tetraethyl orthosilicate recipe uses native German
+silicon tetrachloride. It is the same compound but comes from silicon
+purification rather than the source market's mix of routes. The
+nanotube branch uses the Swiss class 2 sewage proxy identified in
+Wang's standalone inventory, not the unpolluted class 3 service.
+This keeps the wastewater volume and the separate hazardous and inert
+waste treatments, but not the regional untreated share or water
+balance of the source market. Petrochemical AE3 represents the AE3
+purchase only. The native European mill represents the separate
+anode rolling service without changing the rolled mass or the casing
+inputs. Its power mix, replacement metal and scrap fate differ.
+The pack still needs a supplier for the AE>20 grade. Neither AE3
+nor AE11 is a substitute for that longer-chain ethoxylate.
+`GENESIS 2050 PEMFC-bat workbook, production of battery Li-S, rows 19, 28, 55 and 86 <https://zenodo.org/records/8250228>`_,
+`Wang et al., nanotube treatment proxy, Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S095965262031386X-mmc2.docx>`_,
+`ERASM, C16–C18 AE>20 grade <https://www.erasm.org/wp-content/uploads/2022/07/14-ERASM-Environmental-fact-Sheet-C16-18-AE20.pdf>`_.
+
 Four inputs to the graphene-sulfur composite repeat the published
 quantities of graphene oxide, sodium thiosulfate, polyvinylpyrrolidone
 and hydrochloric acid in Deng et al. The GENESIS workbooks link those

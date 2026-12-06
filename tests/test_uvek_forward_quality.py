@@ -6213,7 +6213,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param(
             "bp-a0ab98820bad5589", "outside_foreground_scope", id="radioactive-waste-market-loses-treatment-routes"
         ),
-        pytest.param("bp-3b97f3203fd133fc", "reject", id="delivered-ae3-mix-to-coconut-only-at-gate"),
+        pytest.param("bp-3b97f3203fd133fc", "outside_foreground_scope", id="delivered-ae3-market-stays-scoped"),
         pytest.param("bp-d9aed37a6d25789d", "reject", id="ae-over-20-to-ae3"),
         pytest.param("bp-3b242b7a01d7508e", "reject", id="quebec-network-loses-medium-voltage"),
         pytest.param("bp-2b66618ff0c10885", "reject", id="photovoltaic-import-to-generic-grid-import"),
@@ -14648,10 +14648,14 @@ def test_whole_wastewater_markets_without_a_reviewed_water_return_block_conversi
     } == dict.fromkeys(rejected, "reject")
 
 
-def test_lithium_air_pack_uses_reviewed_ethanol_and_ae7_without_widening_the_market_scope():
+def test_lithium_air_pack_uses_reviewed_suppliers_without_widening_the_market_scope():
     suppliers = {
         "bp-02ad72c78509d9d0": "Ethanol from ethylene, at plant",
         "bp-ec88710374651f3c": "Ethoxylated alcohols (AE7), petrochemical, at plant",
+        "bp-325c741dcd89c1fa": "Silicon tetrachloride, at plant",
+        "bp-3c10f9aaee8ffe42": "Treatment, sewage, to wastewater treatment, class 2",
+        "bp-3b97f3203fd133fc": "Ethoxylated alcohols (AE3), petrochemical, at plant",
+        "bp-10933fd2fb8219d9": "Sheet rolling, aluminium",
     }
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     owner = decisions["bp-02ad72c78509d9d0"]["foregrounds"][0]
@@ -14659,7 +14663,7 @@ def test_lithium_air_pack_uses_reviewed_ethanol_and_ae7_without_widening_the_mar
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     exchanges = [
         {**rule(k)["source"], "type": "technosphere", "amount": amount}
-        for k, amount in zip(suppliers, (1.25, 2.5), strict=True)
+        for k, amount in zip(suppliers, (1.25, 2.5, 3.25, -0.375, 4.5, 5.25), strict=True)
     ]
     original = foreground().replace(
         data=[
@@ -14678,10 +14682,14 @@ def test_lithium_air_pack_uses_reviewed_ethanol_and_ae7_without_widening_the_mar
 
     assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
     (pack,) = result.value.data
-    assert [(x["name"], x["location"], x["unit"], x["amount"]) for x in pack["exchanges"][1:]] == [
-        (target, "RER", "kilogram", source["amount"])
-        for target, source in zip(suppliers.values(), exchanges, strict=True)
-    ]
+    assert {x["name"]: (x["location"], x["unit"], x["amount"]) for x in pack["exchanges"][1:]} == {
+        "Ethanol from ethylene, at plant": ("RER", "kilogram", 1.25),
+        "Ethoxylated alcohols (AE7), petrochemical, at plant": ("RER", "kilogram", 2.5),
+        "Silicon tetrachloride, at plant": ("DE", "kilogram", 3.25),
+        "Treatment, sewage, to wastewater treatment, class 2": ("CH", "cubic meter", 0.375),
+        "Ethoxylated alcohols (AE3), petrochemical, at plant": ("RER", "kilogram", 4.5),
+        "Sheet rolling, aluminium": ("RER", "kilogram", 5.25),
+    }
     assert original.data == before
 
     outside = original.replace(data=[{**before[0], "code": "unreviewed-solvent-buyer"}])
@@ -14692,3 +14700,20 @@ def test_lithium_air_pack_uses_reviewed_ethanol_and_ae7_without_widening_the_mar
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(suppliers, "outside_foreground_scope")
+
+    grade = "bp-d9aed37a6d25789d"
+    pack_with_long_chain = original.replace(
+        data=[
+            {
+                **before[0],
+                "exchanges": [*before[0]["exchanges"], {**rule(grade)["source"], "type": "technosphere", "amount": 1}],
+            }
+        ]
+    )
+    blocked = execute_background_migration(pack_with_long_chain, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is pack_with_long_chain
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == {grade: "reject"}
