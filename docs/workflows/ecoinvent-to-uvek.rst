@@ -22771,6 +22771,18 @@ and wastewater treatment. The generic native solvent plants are not
 used for these route-specific outputs. Other market links remain
 pending where the UVEK plant's freight may represent incoming
 materials only.
+
+The US, Indian and East Asian records for the same four solvent
+coproducts use the same plant-level quantities and direct emissions as
+the reviewed European source models. Their feed and utility suppliers
+differ. All twelve links use the corresponding native UVEK butane
+oxidation output rather than a generic solvent or another synthesis
+route. The conversion preserves the positive kilograms at the plant
+gate. The native results are lower in the supplier screen, with climate
+scores about 38 to 76 percent lower than the original. This is a route
+proxy, not local production data or a match for delivery or a specified
+solvent grade.
+`Ecoinvent 3.11 change report, section 7.7.3 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=106>`_.
 `Sutter's petrochemical solvent inventories, section 6.5 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_,
 `UVEK plastics inventory report, table 2.1 <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf>`_.
 

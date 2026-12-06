@@ -42,6 +42,30 @@ def foreground(*exchanges):
     )
 
 
+def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
+    approved = {
+        "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
+        "Ethyl acetate from butane, at plant": ("bp-a4b1f9e1eeb35379", "bp-b94891ecf1c1797a", "bp-cbe6f3ebe9e6559f"),
+        "Methyl acetate, at plant": ("bp-50a8e76516297e65", "bp-657efbeb15043d50", "bp-f0d7d9ec81f2ee02"),
+        "Methyl ethyl ketone from butane, at plant": (
+            "bp-346e59d2eaa6a83a",
+            "bp-7c5a1c6e388fe5ae",
+            "bp-ee58b75035daaca7",
+        ),
+    }
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 3.5} for keys in approved.values() for key in keys)
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        (target, "RER", "kilogram", 3.5) for target, keys in approved.items() for _ in keys
+    ]
+    assert doc.data == original
+
+
 def test_cryogenic_liquid_nitrogen_proxy_keeps_venting_and_quebec_separate():
     approved = ("bp-0743ef540a6475a1", "bp-936b530ada0211fc")
     pending = (

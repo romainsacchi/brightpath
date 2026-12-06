@@ -66291,18 +66291,20 @@
     },
     "bp-1c3bae8a054a132f": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","US","kilogram"],"inventory_sha256": "0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256": "271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs": [[1.0,true]],"role": "source"
-        }
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for butane","butane","US","kilogram"],"inventory_sha256":"0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256":"271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":137,"production":1,"technosphere":8},"identity":["Acetone, liquid, at plant","Acetone, liquid, at plant","RER","kilogram"],"inventory_sha256":"f4e51b3208376d69f18f5cf9721818c4c1248be6cea02770d65a041a519eb2ff","metadata_sha256":"74e4166f6534d879c0a66161561160269be91123c81a4e7ebb90605997eb3563","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","acetone, liquid","RER","kilogram"],"inventory_sha256":"29ac77283d40fca95d60a9249014848b36e288816b903ed5f048caa4f69a1afe","metadata_sha256":"3281713bdad8af34cc4d3366313cd3c5612e3cab2c1b5be4227e2c738f5e4d55","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "277247ff4fca8104443a6e3ae9a58abd6fc56046b77a20117137e06d52dd718e",
-      "reason": "The source allocates acetone to an oxidation coproduct. UVEK supplies a European aggregate acetone inventory. The source documentation does not establish the grade of the separated coproduct or the representativeness of the aggregate production route.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "604a4e0b1e3333c9411349af581944540fb5c07656efa085d47526a2df62deae",
+      "reason": "The US ecoinvent record supplies a positive plant-gate kilogram of pure acetone, liquid as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 38% lower climate change, 70% lower particulate matter formation and 92% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","acetone, liquid","US","kilogram"],"inventory_sha256": "ad75c2318a435a6b73f43294ddb4c971c99fc491052c81540ea7719b5643838b","metadata_sha256": "15efff4196dc67228b5e8ea676777dcedda5136ad3eb91b7b37e22ff61d038cb","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Acetone, liquid, at plant","Acetone, liquid, at plant","RER","kilogram"],"inventory_sha256": "f4e51b3208376d69f18f5cf9721818c4c1248be6cea02770d65a041a519eb2ff","metadata_sha256": "74e4166f6534d879c0a66161561160269be91123c81a4e7ebb90605997eb3563","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["xx Acetone from butane, at plant","xx Acetone from butane, at plant","RER","kilogram"],"inventory_sha256":"ac01aea8ed53c70e8960d60843b27728c58159485036443c2a77273b37c42784","metadata_sha256":"f97dd25e6046e7b5ce220953f28e52822a1d55f937de53dfecdf67d9a951bbd7","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-1c3c02746398021f": {
@@ -121771,20 +121773,21 @@
     },
     "bp-346e59d2eaa6a83a": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","US","kilogram"],"inventory_sha256": "0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256": "271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Butene, mixed, at plant","Butene, mixed, at plant","RER","kilogram"],"inventory_sha256": "a9d2cc53fb8333b5be3dabe121125563e7406cf535bbd57a926b11606eb91efc","metadata_sha256": "a2db615913491a9a5a89bec5bb0200b3cc7fba74a0f5b7adcbf7600b9f1fcf0c","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for butane","butane","US","kilogram"],"inventory_sha256":"0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256":"271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":137,"production":1,"technosphere":8},"identity":["Butene, mixed, at plant","Butene, mixed, at plant","RER","kilogram"],"inventory_sha256":"a9d2cc53fb8333b5be3dabe121125563e7406cf535bbd57a926b11606eb91efc","metadata_sha256":"a2db615913491a9a5a89bec5bb0200b3cc7fba74a0f5b7adcbf7600b9f1fcf0c","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":13,"production":1,"technosphere":6},"identity":["Methyl ethyl ketone, at plant","Methyl ethyl ketone, at plant","RER","kilogram"],"inventory_sha256":"3c2568fb33f2d34bce76bc62828af1d44bf03745793acf4d5a15a9c47dd3dff4","metadata_sha256":"b167343e9bf2a849eacd6016cdd0af8221e1c48173fc65b07c1afb0b1560adaf","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","methyl ethyl ketone","RER","kilogram"],"inventory_sha256":"e40cf82b0667a119dac9e883e56c9cceaaa5ace5973923a7dcc67220dadcddbf","metadata_sha256":"7d4b121cecee5b487c9d2ef404d31913c1f25c0256aa1a59208806419f6fb593","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "d5d16bc582b1ac3828e921850e664296a8d496c0fbf46181fd3800db07426ffd",
-      "reason": "The source allocates methyl ethyl ketone to a butane-oxidation coproduct. UVEK models it from mixed butenes. Evidence of the separated coproduct's grade is needed to establish whether both supply the expected material.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "e5b225851f693c3cc0ebce045722fc694bd051ed3d1a38778c13beb77e02350e",
+      "reason": "The US ecoinvent record supplies a positive plant-gate kilogram of pure methyl ethyl ketone as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 66% lower climate change, 83% lower particulate matter formation and 51% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","methyl ethyl ketone","US","kilogram"],"inventory_sha256": "2e54b6a7e1ec214c45a7bf2e730754843493988cfae2f4e768ef8e9035e50c48","metadata_sha256": "4e73783b9dbda8c9a956cacb931f964909a58e2529ba3b155a51f39cd1d82e1f","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 6},"identity": ["Methyl ethyl ketone, at plant","Methyl ethyl ketone, at plant","RER","kilogram"],"inventory_sha256": "3c2568fb33f2d34bce76bc62828af1d44bf03745793acf4d5a15a9c47dd3dff4","metadata_sha256": "b167343e9bf2a849eacd6016cdd0af8221e1c48173fc65b07c1afb0b1560adaf","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Methyl ethyl ketone from butane, at plant","Methyl ethyl ketone from butane, at plant","RER","kilogram"],"inventory_sha256":"c1b78a3017ce688378d7e13ed13766c1972c62116ca4c88bbd3b24842aabeff3","metadata_sha256":"8c5a683cb2de465cc5273a3d57825e64e1db7fd1d4a796848130863a9dfde25c","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-3473fb2d87fd83c0": {
@@ -188685,20 +188688,19 @@
     },
     "bp-50a8e76516297e65": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","US","kilogram"],"inventory_sha256": "0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256": "271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for butane","butane","US","kilogram"],"inventory_sha256":"0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256":"271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","methyl acetate","RER","kilogram"],"inventory_sha256":"33923bd845808fce38165b3d21cc72ed22d70b0fae39667c490a7ffafc821db2","metadata_sha256":"ad071f3c48f7387e55ee6572e918e7aafc8cc8aee9995dd0ec5b2148ff30d5de","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "c18519bc795c9561697fa83d9b59e20a84bb98c6e35f55fbc3170f35c1766a64",
-      "reason": "Both inventories identify methyl acetate from butane oxidation. UVEK models this coproduct using a propane-butane feed and European background. Verify that this narrower model represents the source region's feed and solvent supply.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "6879a0483deafc19f63c645d16aaa2edbb678b565485dffd8c6e8f70ae24427f",
+      "reason": "The US ecoinvent record supplies a positive plant-gate kilogram of pure methyl acetate as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 48% lower climate change, 75% lower particulate matter formation and 76% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","methyl acetate","US","kilogram"],"inventory_sha256": "ad75ab9c8eeba4ddf0b83aff0f7d8c84d964bc8180d5b4ff5ab57d32ceefe3ec","metadata_sha256": "64dffca3670d2cdb6a21894006eaafea7c32899dc502e24eb238ab7c213456c6","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Methyl acetate, at plant","Methyl acetate, at plant","RER","kilogram"],"inventory_sha256": "471432792707c1736618a5c21d6049f1d008da264d2c5d9c1bd09796bebb6343","metadata_sha256": "8c276c2ddf5af49ea8bc8f9290040449cca09ee3769a24a5225d46320a576a74","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Methyl acetate, at plant","Methyl acetate, at plant","RER","kilogram"],"inventory_sha256":"471432792707c1736618a5c21d6049f1d008da264d2c5d9c1bd09796bebb6343","metadata_sha256":"8c276c2ddf5af49ea8bc8f9290040449cca09ee3769a24a5225d46320a576a74","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-50a9bee1ebac35af": {
@@ -237529,20 +237531,19 @@
     },
     "bp-657efbeb15043d50": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":12},"identity":["market for butane","butane","RoW","kilogram"],"inventory_sha256":"68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256":"c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","methyl acetate","RER","kilogram"],"inventory_sha256":"33923bd845808fce38165b3d21cc72ed22d70b0fae39667c490a7ffafc821db2","metadata_sha256":"ad071f3c48f7387e55ee6572e918e7aafc8cc8aee9995dd0ec5b2148ff30d5de","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "65834cd03cc3f0b762cd97ba204edea148fff0c58629af25c387bfe6f3d23bbc",
-      "reason": "Both inventories identify methyl acetate from butane oxidation. UVEK models this coproduct using a propane-butane feed and European background. Verify that this narrower model represents the source region's feed and solvent supply.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "ee6a8b8d78999b35f8361f4b09b61561af248fa6c6daab1aaa654e2df22e80bb",
+      "reason": "The UN-EASIA ecoinvent record supplies a positive plant-gate kilogram of pure methyl acetate as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 59% lower climate change, 85% lower particulate matter formation and 72% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from n-butane oxidation","methyl acetate","UN-EASIA","kilogram"],"inventory_sha256": "28fe4ff8d4890c24f2e5819756ed21844bfcc22d9ec888b42bc41bd504a1895d","metadata_sha256": "667cb79427115140872a055304299f0ba34a82bc4fba39f3e83676585d84fee6","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Methyl acetate, at plant","Methyl acetate, at plant","RER","kilogram"],"inventory_sha256": "471432792707c1736618a5c21d6049f1d008da264d2c5d9c1bd09796bebb6343","metadata_sha256": "8c276c2ddf5af49ea8bc8f9290040449cca09ee3769a24a5225d46320a576a74","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Methyl acetate, at plant","Methyl acetate, at plant","RER","kilogram"],"inventory_sha256":"471432792707c1736618a5c21d6049f1d008da264d2c5d9c1bd09796bebb6343","metadata_sha256":"8c276c2ddf5af49ea8bc8f9290040449cca09ee3769a24a5225d46320a576a74","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-657f6ad4eabd8846": {
@@ -285253,18 +285254,20 @@
     },
     "bp-788cdab19546201d": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
-        }
+        {"exchange_counts":{"production":1,"technosphere":12},"identity":["market for butane","butane","RoW","kilogram"],"inventory_sha256":"68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256":"c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":137,"production":1,"technosphere":8},"identity":["Acetone, liquid, at plant","Acetone, liquid, at plant","RER","kilogram"],"inventory_sha256":"f4e51b3208376d69f18f5cf9721818c4c1248be6cea02770d65a041a519eb2ff","metadata_sha256":"74e4166f6534d879c0a66161561160269be91123c81a4e7ebb90605997eb3563","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","acetone, liquid","RER","kilogram"],"inventory_sha256":"29ac77283d40fca95d60a9249014848b36e288816b903ed5f048caa4f69a1afe","metadata_sha256":"3281713bdad8af34cc4d3366313cd3c5612e3cab2c1b5be4227e2c738f5e4d55","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "cf5639077dbe14e2f6faa2d60f42688eb0860cbe4bd7958383e6afafb9462c58",
-      "reason": "The source allocates acetone to an oxidation coproduct. UVEK supplies a European aggregate acetone inventory. The source documentation does not establish the grade of the separated coproduct or the representativeness of the aggregate production route.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "ee714366bc9dfbdc1a018603ca5fabb03a4a78c11c54db920efa57a745838c94",
+      "reason": "The UN-EASIA ecoinvent record supplies a positive plant-gate kilogram of pure acetone, liquid as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 51% lower climate change, 82% lower particulate matter formation and 86% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from n-butane oxidation","acetone, liquid","UN-EASIA","kilogram"],"inventory_sha256": "f9e61b2e8d54df7e1adeff27971aca78d11db3fa29e67a10fbce060be2b97a46","metadata_sha256": "a7a49cd1393bc872f2c1e989a9522c69561423fca5f4453218d5ff4c8f4a592d","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Acetone, liquid, at plant","Acetone, liquid, at plant","RER","kilogram"],"inventory_sha256": "f4e51b3208376d69f18f5cf9721818c4c1248be6cea02770d65a041a519eb2ff","metadata_sha256": "74e4166f6534d879c0a66161561160269be91123c81a4e7ebb90605997eb3563","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["xx Acetone from butane, at plant","xx Acetone from butane, at plant","RER","kilogram"],"inventory_sha256":"ac01aea8ed53c70e8960d60843b27728c58159485036443c2a77273b37c42784","metadata_sha256":"f97dd25e6046e7b5ce220953f28e52822a1d55f937de53dfecdf67d9a951bbd7","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-788f8c780510252d": {
@@ -294364,20 +294367,21 @@
     },
     "bp-7c5a1c6e388fe5ae": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Butene, mixed, at plant","Butene, mixed, at plant","RER","kilogram"],"inventory_sha256": "a9d2cc53fb8333b5be3dabe121125563e7406cf535bbd57a926b11606eb91efc","metadata_sha256": "a2db615913491a9a5a89bec5bb0200b3cc7fba74a0f5b7adcbf7600b9f1fcf0c","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":12},"identity":["market for butane","butane","RoW","kilogram"],"inventory_sha256":"68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256":"c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":137,"production":1,"technosphere":8},"identity":["Butene, mixed, at plant","Butene, mixed, at plant","RER","kilogram"],"inventory_sha256":"a9d2cc53fb8333b5be3dabe121125563e7406cf535bbd57a926b11606eb91efc","metadata_sha256":"a2db615913491a9a5a89bec5bb0200b3cc7fba74a0f5b7adcbf7600b9f1fcf0c","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":13,"production":1,"technosphere":6},"identity":["Methyl ethyl ketone, at plant","Methyl ethyl ketone, at plant","RER","kilogram"],"inventory_sha256":"3c2568fb33f2d34bce76bc62828af1d44bf03745793acf4d5a15a9c47dd3dff4","metadata_sha256":"b167343e9bf2a849eacd6016cdd0af8221e1c48173fc65b07c1afb0b1560adaf","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","methyl ethyl ketone","RER","kilogram"],"inventory_sha256":"e40cf82b0667a119dac9e883e56c9cceaaa5ace5973923a7dcc67220dadcddbf","metadata_sha256":"7d4b121cecee5b487c9d2ef404d31913c1f25c0256aa1a59208806419f6fb593","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "c77eeaf257d4cabc54b83ff3d04273fa51909f58e924499843fc6733405f76d8",
-      "reason": "The source allocates methyl ethyl ketone to a butane-oxidation coproduct. UVEK models it from mixed butenes. Evidence of the separated coproduct's grade is needed to establish whether both supply the expected material.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "6fded47df5eacc0a23af600919a7a80e0faf03c2de395549788a2fe4f82ee0e1",
+      "reason": "The UN-EASIA ecoinvent record supplies a positive plant-gate kilogram of pure methyl ethyl ketone as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 73% lower climate change, 90% lower particulate matter formation and 48% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from n-butane oxidation","methyl ethyl ketone","UN-EASIA","kilogram"],"inventory_sha256": "31b4db0c2efe8bd9793a89a6aa1b91fb92c92063280f6d553b5cca374fb8c4d6","metadata_sha256": "1ccf8ad3173045745c79826c41ac5f2c04610538ca6f10b894ad1549eae0d149","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 6},"identity": ["Methyl ethyl ketone, at plant","Methyl ethyl ketone, at plant","RER","kilogram"],"inventory_sha256": "3c2568fb33f2d34bce76bc62828af1d44bf03745793acf4d5a15a9c47dd3dff4","metadata_sha256": "b167343e9bf2a849eacd6016cdd0af8221e1c48173fc65b07c1afb0b1560adaf","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Methyl ethyl ketone from butane, at plant","Methyl ethyl ketone from butane, at plant","RER","kilogram"],"inventory_sha256":"c1b78a3017ce688378d7e13ed13766c1972c62116ca4c88bbd3b24842aabeff3","metadata_sha256":"8c5a683cb2de465cc5273a3d57825e64e1db7fd1d4a796848130863a9dfde25c","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-7c5a5307c426f986": {
@@ -384466,22 +384470,22 @@
     },
     "bp-a4b1f9e1eeb35379": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","US","kilogram"],"inventory_sha256": "0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256": "271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["Ethanol from ethylene, at plant","Ethanol from ethylene, at plant","RER","kilogram"],"inventory_sha256": "9f20597f68c4f399c7e3dc6a089ef1512c89cec8e1ea15493eb8e1fbbdc08110","metadata_sha256": "a2e8a85b933b81e3d4f1c2ba5233f9af7913c76680af2b4983fe662d0bc4ae32","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for butane","butane","US","kilogram"],"inventory_sha256":"0468819c0ece3ce0d6a4042926298363276c0eb3a3d8d9df0e7a0b42849243e9","metadata_sha256":"271870aea59b64ff4a91ed5a3536a97148e43a872af1907e221fc443c5fb733a","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":9,"production":1,"technosphere":9},"identity":["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256":"d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256":"e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":12},"identity":["Ethanol from ethylene, at plant","Ethanol from ethylene, at plant","RER","kilogram"],"inventory_sha256":"9f20597f68c4f399c7e3dc6a089ef1512c89cec8e1ea15493eb8e1fbbdc08110","metadata_sha256":"a2e8a85b933b81e3d4f1c2ba5233f9af7913c76680af2b4983fe662d0bc4ae32","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":13,"production":1,"technosphere":8},"identity":["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256":"c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256":"5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","ethyl acetate","RER","kilogram"],"inventory_sha256":"66a93656909aaf06d1b25d2e0bcd57ab4dff7d6bfb279c37567b948aeeca53c6","metadata_sha256":"02770785889d3f84aa16cd6338ec2dc419ff2b2c9941f3f41ccab3687329359c","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "dca0c72fce353deced4dfdd15bfd8c897796288f6ee5c54c909bb4659043a71d",
-      "reason": "UVEK supplies ethyl acetate from ethanol and acetic acid, while the source recovers it from butane oxidation. The source does not specify the recovered ester grade. The candidate's copied identifier also conflicts with its ethyl acetate formula.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "a9a84dc72cda8149734c0b947fde77bed745749e70b9eb4827c81224241257da",
+      "reason": "The US ecoinvent record supplies a positive plant-gate kilogram of pure ethyl acetate as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 58% lower climate change, 80% lower particulate matter formation and 62% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","ethyl acetate","US","kilogram"],"inventory_sha256": "d9330f76385aba404fc7c3a0c5756ff4e9a4df023d2cf31818406ff2e99391d4","metadata_sha256": "4f8f4b73382fbf6c52de6f7055570d425beb3e3fd82cfe7664425009b041a415","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Ethyl acetate from butane, at plant","Ethyl acetate from butane, at plant","RER","kilogram"],"inventory_sha256":"1daa5bd7ae0110816be81338901aa5641f9869209261f700b83f29b910cbbe84","metadata_sha256":"a3d9c9ccf84e32b55489b90fe9859282895bb92542c487a0d98d42c3d9e02cb2","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-a4b33256a71567fd": {
@@ -430839,22 +430843,22 @@
     },
     "bp-b94891ecf1c1797a": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["Ethanol from ethylene, at plant","Ethanol from ethylene, at plant","RER","kilogram"],"inventory_sha256": "9f20597f68c4f399c7e3dc6a089ef1512c89cec8e1ea15493eb8e1fbbdc08110","metadata_sha256": "a2e8a85b933b81e3d4f1c2ba5233f9af7913c76680af2b4983fe662d0bc4ae32","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":12},"identity":["market for butane","butane","RoW","kilogram"],"inventory_sha256":"68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256":"c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":9,"production":1,"technosphere":9},"identity":["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256":"d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256":"e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":12},"identity":["Ethanol from ethylene, at plant","Ethanol from ethylene, at plant","RER","kilogram"],"inventory_sha256":"9f20597f68c4f399c7e3dc6a089ef1512c89cec8e1ea15493eb8e1fbbdc08110","metadata_sha256":"a2e8a85b933b81e3d4f1c2ba5233f9af7913c76680af2b4983fe662d0bc4ae32","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":13,"production":1,"technosphere":8},"identity":["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256":"c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256":"5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","ethyl acetate","RER","kilogram"],"inventory_sha256":"66a93656909aaf06d1b25d2e0bcd57ab4dff7d6bfb279c37567b948aeeca53c6","metadata_sha256":"02770785889d3f84aa16cd6338ec2dc419ff2b2c9941f3f41ccab3687329359c","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "fe25651e1b455c74f18c891c9203d8d49a72913af8e84935d74b29d0c39b5929",
-      "reason": "UVEK supplies ethyl acetate from ethanol and acetic acid, while the source recovers it from butane oxidation. The source does not specify the recovered ester grade. The candidate's copied identifier also conflicts with its ethyl acetate formula.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "849a1cde7189e0ce7153bb8be1a46353158d4c899df8a50e53619193ef62460c",
+      "reason": "The UN-EASIA ecoinvent record supplies a positive plant-gate kilogram of pure ethyl acetate as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 67% lower climate change, 88% lower particulate matter formation and 58% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["acetic acid production, from n-butane oxidation","ethyl acetate","UN-EASIA","kilogram"],"inventory_sha256": "f7fafb2812459cd5163a47e5d1f1e81b01983740f4d167a4057b0027f435f246","metadata_sha256": "2759b13f70a1803eb48acdb55cba8aa662766aa9f33782d0fbfef43d50a126e8","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Ethyl acetate from butane, at plant","Ethyl acetate from butane, at plant","RER","kilogram"],"inventory_sha256":"1daa5bd7ae0110816be81338901aa5641f9869209261f700b83f29b910cbbe84","metadata_sha256":"a3d9c9ccf84e32b55489b90fe9859282895bb92542c487a0d98d42c3d9e02cb2","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-b949b06c368b23b5": {
@@ -439408,18 +439412,20 @@
     },
     "bp-bcef837d3baadf6a": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","IN","kilogram"],"inventory_sha256": "700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256": "8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs": [[1.0,true]],"role": "source"
-        }
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for butane","butane","IN","kilogram"],"inventory_sha256":"700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256":"8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":137,"production":1,"technosphere":8},"identity":["Acetone, liquid, at plant","Acetone, liquid, at plant","RER","kilogram"],"inventory_sha256":"f4e51b3208376d69f18f5cf9721818c4c1248be6cea02770d65a041a519eb2ff","metadata_sha256":"74e4166f6534d879c0a66161561160269be91123c81a4e7ebb90605997eb3563","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","acetone, liquid","RER","kilogram"],"inventory_sha256":"29ac77283d40fca95d60a9249014848b36e288816b903ed5f048caa4f69a1afe","metadata_sha256":"3281713bdad8af34cc4d3366313cd3c5612e3cab2c1b5be4227e2c738f5e4d55","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "92c995d25ee14f4c2a0b5ea59674f1dec41d4bb43bbd8d8185b79af3915912c9",
-      "reason": "The source allocates acetone to an oxidation coproduct. UVEK supplies a European aggregate acetone inventory. The source documentation does not establish the grade of the separated coproduct or the representativeness of the aggregate production route.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "aeee6d8d74c32bc0fb603133dde85b8f44afd04146337b8d092c5d306b5fe73b",
+      "reason": "The IN ecoinvent record supplies a positive plant-gate kilogram of pure acetone, liquid as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 56% lower climate change, 74% lower particulate matter formation and 82% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","acetone, liquid","IN","kilogram"],"inventory_sha256": "cffe3dd5e7722f82fbf87eecc701327b59106fea1b776c853cc8c7754ba16073","metadata_sha256": "23504dee709545144cc4aa6dc2141c9700652525e6cb25453832db98138fc963","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Acetone, liquid, at plant","Acetone, liquid, at plant","RER","kilogram"],"inventory_sha256": "f4e51b3208376d69f18f5cf9721818c4c1248be6cea02770d65a041a519eb2ff","metadata_sha256": "74e4166f6534d879c0a66161561160269be91123c81a4e7ebb90605997eb3563","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["xx Acetone from butane, at plant","xx Acetone from butane, at plant","RER","kilogram"],"inventory_sha256":"ac01aea8ed53c70e8960d60843b27728c58159485036443c2a77273b37c42784","metadata_sha256":"f97dd25e6046e7b5ce220953f28e52822a1d55f937de53dfecdf67d9a951bbd7","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-bcf2510666a7f61d": {
@@ -474715,22 +474721,22 @@
     },
     "bp-cbe6f3ebe9e6559f": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","IN","kilogram"],"inventory_sha256": "700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256": "8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256": "d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256": "e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 12},"identity": ["Ethanol from ethylene, at plant","Ethanol from ethylene, at plant","RER","kilogram"],"inventory_sha256": "9f20597f68c4f399c7e3dc6a089ef1512c89cec8e1ea15493eb8e1fbbdc08110","metadata_sha256": "a2e8a85b933b81e3d4f1c2ba5233f9af7913c76680af2b4983fe662d0bc4ae32","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for butane","butane","IN","kilogram"],"inventory_sha256":"700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256":"8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":9,"production":1,"technosphere":9},"identity":["Acetic acid, 98% in H2O, at plant","Acetic acid, 98% in H2O, at plant","RER","kilogram"],"inventory_sha256":"d50ba7e2f531e71cc26eca6261354d8d608472b6f6948d1a3343a85692a7373c","metadata_sha256":"e08f20e15341938abf628ee1d75d01436a9962f316616dcf3461d98a1b0721f4","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":12},"identity":["Ethanol from ethylene, at plant","Ethanol from ethylene, at plant","RER","kilogram"],"inventory_sha256":"9f20597f68c4f399c7e3dc6a089ef1512c89cec8e1ea15493eb8e1fbbdc08110","metadata_sha256":"a2e8a85b933b81e3d4f1c2ba5233f9af7913c76680af2b4983fe662d0bc4ae32","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":13,"production":1,"technosphere":8},"identity":["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256":"c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256":"5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","ethyl acetate","RER","kilogram"],"inventory_sha256":"66a93656909aaf06d1b25d2e0bcd57ab4dff7d6bfb279c37567b948aeeca53c6","metadata_sha256":"02770785889d3f84aa16cd6338ec2dc419ff2b2c9941f3f41ccab3687329359c","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "7a7ca4eb124a7a81b990a5d161fe07eb168a7204fd2bf047c7e28d26c2211fa4",
-      "reason": "UVEK supplies ethyl acetate from ethanol and acetic acid, while the source recovers it from butane oxidation. The source does not specify the recovered ester grade. The candidate's copied identifier also conflicts with its ethyl acetate formula.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "1a8bc427407f2d50883c67a9b972fce8f8820f0b2711cde458bb317293df4410",
+      "reason": "The IN ecoinvent record supplies a positive plant-gate kilogram of pure ethyl acetate as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 70% lower climate change, 82% lower particulate matter formation and 56% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","ethyl acetate","IN","kilogram"],"inventory_sha256": "8267d6c35d99f154d53df40b34beecb80dc24053847356f9dda3baec1fa952fd","metadata_sha256": "d08407eccdf051be914b5f4622fc1fc0f141c5987966219f4e7403cf7632b592","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256": "c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256": "5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Ethyl acetate from butane, at plant","Ethyl acetate from butane, at plant","RER","kilogram"],"inventory_sha256":"1daa5bd7ae0110816be81338901aa5641f9869209261f700b83f29b910cbbe84","metadata_sha256":"a3d9c9ccf84e32b55489b90fe9859282895bb92542c487a0d98d42c3d9e02cb2","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-cbe7c3271d9e4941": {
@@ -551605,20 +551611,21 @@
     },
     "bp-ee58b75035daaca7": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","IN","kilogram"],"inventory_sha256": "700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256": "8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Butene, mixed, at plant","Butene, mixed, at plant","RER","kilogram"],"inventory_sha256": "a9d2cc53fb8333b5be3dabe121125563e7406cf535bbd57a926b11606eb91efc","metadata_sha256": "a2db615913491a9a5a89bec5bb0200b3cc7fba74a0f5b7adcbf7600b9f1fcf0c","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for butane","butane","IN","kilogram"],"inventory_sha256":"700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256":"8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":137,"production":1,"technosphere":8},"identity":["Butene, mixed, at plant","Butene, mixed, at plant","RER","kilogram"],"inventory_sha256":"a9d2cc53fb8333b5be3dabe121125563e7406cf535bbd57a926b11606eb91efc","metadata_sha256":"a2db615913491a9a5a89bec5bb0200b3cc7fba74a0f5b7adcbf7600b9f1fcf0c","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":13,"production":1,"technosphere":6},"identity":["Methyl ethyl ketone, at plant","Methyl ethyl ketone, at plant","RER","kilogram"],"inventory_sha256":"3c2568fb33f2d34bce76bc62828af1d44bf03745793acf4d5a15a9c47dd3dff4","metadata_sha256":"b167343e9bf2a849eacd6016cdd0af8221e1c48173fc65b07c1afb0b1560adaf","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","methyl ethyl ketone","RER","kilogram"],"inventory_sha256":"e40cf82b0667a119dac9e883e56c9cceaaa5ace5973923a7dcc67220dadcddbf","metadata_sha256":"7d4b121cecee5b487c9d2ef404d31913c1f25c0256aa1a59208806419f6fb593","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "1b81ba657c9b8eef22e1a3298bb6687ed6f81c63ac5f6ad10cf8b820dab532e8",
-      "reason": "The source allocates methyl ethyl ketone to a butane-oxidation coproduct. UVEK models it from mixed butenes. Evidence of the separated coproduct's grade is needed to establish whether both supply the expected material.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "1a04716ac7783e5d89f7d717f1231460a6e91004452dc1573c53b7d80cc3a9ad",
+      "reason": "The IN ecoinvent record supplies a positive plant-gate kilogram of pure methyl ethyl ketone as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 76% lower climate change, 86% lower particulate matter formation and 46% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","methyl ethyl ketone","IN","kilogram"],"inventory_sha256": "c762a24e1ab77e658e7cfa5b5bb886579b4e281db7d5a4abaf960318fd347460","metadata_sha256": "d130c5cdb42712bc8f0aefccc9afebe4cc0463be34d352c323ed17e11444b1fd","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 6},"identity": ["Methyl ethyl ketone, at plant","Methyl ethyl ketone, at plant","RER","kilogram"],"inventory_sha256": "3c2568fb33f2d34bce76bc62828af1d44bf03745793acf4d5a15a9c47dd3dff4","metadata_sha256": "b167343e9bf2a849eacd6016cdd0af8221e1c48173fc65b07c1afb0b1560adaf","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Methyl ethyl ketone from butane, at plant","Methyl ethyl ketone from butane, at plant","RER","kilogram"],"inventory_sha256":"c1b78a3017ce688378d7e13ed13766c1972c62116ca4c88bbd3b24842aabeff3","metadata_sha256":"8c5a683cb2de465cc5273a3d57825e64e1db7fd1d4a796848130863a9dfde25c","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-ee5aeb8419d25910": {
@@ -558611,20 +558618,19 @@
     },
     "bp-f0d7d9ec81f2ee02": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for butane","butane","IN","kilogram"],"inventory_sha256": "700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256": "8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 33},"identity": ["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256": "7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256": "0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for butane","butane","IN","kilogram"],"inventory_sha256":"700dc49a4a14486d3e7039da076fe6bb7205f74d18b1d4d56fe24cf9c05864a7","metadata_sha256":"8340e7acd4688ad43f4d551236e301a9f1b2079433a65b449f20668f5b8e38f3","reference_outputs":[[1.0,true]],"role":"source"},
+        {"exchange_counts":{"biosphere":72,"production":1,"technosphere":33},"identity":["Propane, butane, at refinery","Propane, butane, at refinery","CH","kilogram"],"inventory_sha256":"7219db2a98c704d5615d71bd5ba48275c45c61284419564a5ed6c242ead48264","metadata_sha256":"0587de5e79419f45ee2f5e037c2ca9bcaf7b19a8c1e3e1060c9c62252fc3e06f","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":23,"production":1,"technosphere":7},"identity":["acetic acid production, from n-butane oxidation","methyl acetate","RER","kilogram"],"inventory_sha256":"33923bd845808fce38165b3d21cc72ed22d70b0fae39667c490a7ffafc821db2","metadata_sha256":"ad071f3c48f7387e55ee6572e918e7aafc8cc8aee9995dd0ec5b2148ff30d5de","reference_outputs":[[1.0,true]],"role":"source"}
       ],
-      "disposition": "pending",
-      "family": "solvent coproduct of butane oxidation",
-      "fingerprint": "3d35d8ef85bcfe6385b408661c1c6c6f60d79f1fdb1ce0ae634716b8cc2b6eeb",
-      "reason": "Both inventories identify methyl acetate from butane oxidation. UVEK models this coproduct using a propane-butane feed and European background. Verify that this narrower model represents the source region's feed and solvent supply.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional n-butane oxidation solvent coproduct proxy",
+      "fingerprint": "c4e1b70f6f0b732486984d7924aa495a500b768228de47c94d7a6145e0fef39f",
+      "reason": "The IN ecoinvent record supplies a positive plant-gate kilogram of pure methyl acetate as a recovered n-butane oxidation coproduct. The source uses the same plant-level butane, electricity, steam and wastewater quantities and direct emissions as the reviewed European ecoinvent variant. Its suppliers for feed and utilities are regionalized rather than evidence for a distinct plant design. Reuse the specific European UVEK butane oxidation inventory for this same coproduct rather than a generic solvent or a different synthesis route. The native refinery propane-butane feed, utilities, allocation and wastewater model differ. The supplier-only EF 3.1 screen gives 63% lower climate change, 78% lower particulate matter formation and 69% of the source water-use score. This is a proxy for the named process and output, not a match for local production or delivery, a blend, or an independently specified solvent grade. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf?hsLang=en#page=106 (organic chemicals modelling and regionalized process inventories) | https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/94103 (regulated product basis for one of the coproduct references); exact 3.12 output properties checked independently. | https://data.probas.umweltbundesamt.de/datasetdetail/process.xhtml?lang=de&uuid=8de6905a-2aa1-59f1-8c65-54e48faa07c1 (documented legacy oxidation coproduct lineage) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 references and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 5},"identity": ["acetic acid production, from n-butane oxidation","methyl acetate","IN","kilogram"],"inventory_sha256": "a4de89339046134ca48ce5c29bbeadd9d75fbf45e45d67c95abcf2e534898890","metadata_sha256": "cbd0d9efc55c01054b310017fe369d6375cdff2b6abd0fde9d39208c3a622232","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["Methyl acetate, at plant","Methyl acetate, at plant","RER","kilogram"],"inventory_sha256": "471432792707c1736618a5c21d6049f1d008da264d2c5d9c1bd09796bebb6343","metadata_sha256": "8c276c2ddf5af49ea8bc8f9290040449cca09ee3769a24a5225d46320a576a74","reference_outputs": [[1.0,true]]
-        }
+        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":7},"identity":["Methyl acetate, at plant","Methyl acetate, at plant","RER","kilogram"],"inventory_sha256":"471432792707c1736618a5c21d6049f1d008da264d2c5d9c1bd09796bebb6343","metadata_sha256":"8c276c2ddf5af49ea8bc8f9290040449cca09ee3769a24a5225d46320a576a74","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-f0db6849b878fc7a": {
