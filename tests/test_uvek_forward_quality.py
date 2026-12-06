@@ -932,8 +932,10 @@ def test_verified_low_sulfur_fuel_preserves_mass_without_replacing_alternative_r
         "bp-9ddb3329ade6f19a": "Petrol, at refinery",
         "bp-b6fbc8bff14dcf87": "Petrol, at refinery",
     }
-    rejected = ("bp-039846aa4a34edf3", "bp-cee7d23ae60ccf86", "bp-f3ffd1d0fd9fa963")
-    pending = (
+    rejected = (
+        "bp-039846aa4a34edf3",
+        "bp-cee7d23ae60ccf86",
+        "bp-f3ffd1d0fd9fa963",
         "bp-166b8dabb85402d7",
         "bp-425e83aab0494a65",
         "bp-7a20ec1da7edcd62",
@@ -951,14 +953,42 @@ def test_verified_low_sulfur_fuel_preserves_mass_without_replacing_alternative_r
     ]
     assert doc.data == original
 
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in rejected + pending))
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in rejected))
     result = execute_background_migration(doc, TARGET, provider, policy)
     assert not result.succeeded and result.value is doc and not result.report.changes
     assert {
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(rejected, "reject") | dict.fromkeys(pending, "pending")
+    } == dict.fromkeys(rejected, "reject")
+
+
+def test_regional_fuel_oil_preserves_generic_distillate_and_residual_supply_by_mass():
+    light = (
+        "bp-26546e6d27170445",
+        "bp-513ec530c2c9c612",
+        "bp-b16dd2375d57c765",
+        "bp-b1aa5507e1e5c1fc",
+        "bp-bd36118219f39afe",
+    )
+    heavy = (
+        "bp-21737a1fd5ac36fd",
+        "bp-594c9dd7c1953512",
+        "bp-914ad248cd4d897a",
+        "bp-b219c6ef756bdb8e",
+        "bp-c8beb1c6385abf10",
+    )
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": i} for i, key in enumerate(light + heavy, 1))
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == original and len(result.value.data) == 1
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (f"{'Light' if i <= len(light) else 'Heavy'} fuel oil, at refinery", "CH", "kilogram", i)
+        for i in range(1, len(light + heavy) + 1)
+    ]
 
 
 def test_potassium_carrier_mix_preserves_k2o_without_approving_distinct_compound_mixtures():
@@ -5728,7 +5758,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
                 ("bp-d53353ba05132b55", "br"),
             )
         ],
-        pytest.param("bp-425e83aab0494a65", "pending", id="peruvian-low-sulfur-diesel-grade"),
+        pytest.param("bp-425e83aab0494a65", "reject", id="peruvian-low-sulfur-diesel-grade"),
         pytest.param("bp-0585e34adb93af3f", "pending", id="us-boiling-water-reactor-needs-plant-scope"),
         pytest.param("bp-51f22b672bf6a6ff", "pending", id="chinese-pressure-water-reactor-needs-cooling-scope"),
         *[

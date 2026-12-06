@@ -51957,10 +51957,10 @@
         {"exchange_counts":{"biosphere":92,"production":1,"technosphere":19},"identity":["diesel production, petroleum refinery operation","diesel","ZA","kilogram"],"inventory_sha256":"0b9663d3c822557af3d23f108f02016bdfe7e7177f9ae427ef524d756fc0417d","metadata_sha256":"aa3986d4a5d26714d0f3145026f9abcba949ec595902d67fd6b94da1edb958da","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional low-sulfur refinery diesel lacks finished grade evidence",
+      "disposition": "reject",
+      "family": "regional low-sulfur diesel does not document the Cressier sulfur grade",
       "fingerprint": "a603ceff7c68c6860aae2ba66fe0cb68580de72c4038435d20ca792002dedeac",
-      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 96% of the source EF 3.1 climate result and 19.2 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs). The original ifeu model divides 2015 gas and diesel oil production into conventional diesel, low-sulfur diesel and light fuel oil using expert judgement. Its production split is not a finished-diesel assay or a contractual sulfur grade. The report records postponement of the then-planned South African 10 ppm transition; the later validity range does not establish that specification for the modelled output. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=30 (ifeu Table 11, calculated production split); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=21 (ESU Tables 3.2–3.3 and Cressier case).",
+      "reason": "The native Cressier model represents road diesel with a documented 10 ppm sulfur specification. The named source is the low-sulfur cut of this country’s refinery model, not generic undifferentiated diesel. The source splits low-sulfur and regular product volumes, but the numerical sulfur content reported with crude API is an input property. It does not establish the finished diesel sulfur grade or equivalent treatment. Reject the default candidate without inferring that the source is high-sulfur or that current fuel regulations describe this inventory. A verified exact grade or an explicitly generic foreground use can be reviewed separately. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","ZA","kilogram"],"inventory_sha256": "e8b6064b89a83dcbadcd8ced4a10eb8f489c740efeeb5c0da63cf3b03b4dc213","metadata_sha256": "be7df0397542d2cfae953aaa3b9e24a1ecae491ec4c471c6a279684fddece0a6","reference_outputs": [[1.0,true]]
         },
@@ -81160,10 +81160,11 @@
       }
     },
     "bp-21737a1fd5ac36fd": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "3f3d2d357376cb81c9168278f8bab8d9113dd3c500508dfe3c8b793f2c372342",
-      "reason": "Both inventories supply heavy fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the sulfur and residual fuel grade and regional supply.",
+      "reason": "Both records supply conventional residual heavy fuel oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["heavy fuel oil production, petroleum refinery operation","heavy fuel oil","ZA","kilogram"],"inventory_sha256": "8a458ae421d63dc886432c2b44b8f8954be8d91ea7fd7cbddd1efa9070a484b4","metadata_sha256": "1db35b73a263f5c173dc8ee30222ef205b5cd372b9fc402c987f26e334b019d1","reference_outputs": [[1.0,true]]
         },
@@ -91621,10 +91622,11 @@
       }
     },
     "bp-26546e6d27170445": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "c86adf73d4d7511f9ad55fc32cd04e5bf403834f4718a8d6857a949f1e6314fd",
-      "reason": "Both inventories supply light fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the distillate and sulfur grade and regional supply.",
+      "reason": "Both records supply conventional distillate heating oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["light fuel oil production, petroleum refinery operation","light fuel oil","BR","kilogram"],"inventory_sha256": "14832dbbb6e80f6aa44e86172eb4452b61bd5d3c644b0edf1a405b066664866f","metadata_sha256": "20a3f07cbf8dba7d544d65a25802d0a4ea02344ba01a73aee9ec25bfbb3a2018","reference_outputs": [[1.0,true]]
         },
@@ -156633,10 +156635,10 @@
         {"exchange_counts":{"biosphere":92,"production":1,"technosphere":19},"identity":["diesel production, petroleum refinery operation","diesel","PE","kilogram"],"inventory_sha256":"35938ccefe02b05dc92ebb256898f26563a52f128cb125350c438c19287d1c22","metadata_sha256":"35c2a7cff2b5fd9af5f0db78ff6b72fad95add57baa4bc9a8c22fba107567492","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional low-sulfur refinery diesel lacks finished grade evidence",
+      "disposition": "reject",
+      "family": "regional low-sulfur diesel does not document the Cressier sulfur grade",
       "fingerprint": "19e8a8d80000b204043f5c8ad410b10397da4e3c9d19db9251ec12e8a20ed89b",
-      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 101% of the source EF 3.1 climate result and 16.1 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs). The original ifeu model divides 2015 gas and diesel oil production into conventional diesel, low-sulfur diesel and light fuel oil using expert judgement. Its production split is not a finished-diesel assay or a contractual sulfur grade. The report describes a Peruvian upgrade aimed at less than 50 ppm; that target does not establish a 10 ppm plant output in the inventory period. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=30 (ifeu Table 11, calculated production split); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=21 (ESU Tables 3.2–3.3 and Cressier case).",
+      "reason": "The native Cressier model represents road diesel with a documented 10 ppm sulfur specification. The named source is the low-sulfur cut of this country’s refinery model, not generic undifferentiated diesel. The source splits low-sulfur and regular product volumes, but the numerical sulfur content reported with crude API is an input property. It does not establish the finished diesel sulfur grade or equivalent treatment. Reject the default candidate without inferring that the source is high-sulfur or that current fuel regulations describe this inventory. A verified exact grade or an explicitly generic foreground use can be reviewed separately. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","PE","kilogram"],"inventory_sha256": "975d72f9908d6d467b5995662258027176a8321aca0c0e23fdea3ab1d07d825b","metadata_sha256": "241dc9ab688ddb8d9900b7a95a53e79ca6a1b7993e0863e96666de100cb8c43e","reference_outputs": [[1.0,true]]
         },
@@ -191064,10 +191066,11 @@
       }
     },
     "bp-513ec530c2c9c612": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "374db57a2aa53515a1a1cfc8fd4a123d766a616a8806d3d1088f71d00ac8e09f",
-      "reason": "Both inventories supply light fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the distillate and sulfur grade and regional supply.",
+      "reason": "Both records supply conventional distillate heating oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["light fuel oil production, petroleum refinery operation","light fuel oil","PE","kilogram"],"inventory_sha256": "d316aece72e88a6abfd324d6415f07762097f62e93049520e5f671ca1022a4f9","metadata_sha256": "d92c440c6c877ec712f1085363bab0bcb17aa9a290425aac02e15eb96fdc84df","reference_outputs": [[1.0,true]]
         },
@@ -209944,10 +209947,11 @@
       }
     },
     "bp-594c9dd7c1953512": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "9cfc83a7e35d859d34e44d1cee876d3b86ec8dc6087e465fc7fa0e5bbd82af1d",
-      "reason": "Both inventories supply heavy fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the sulfur and residual fuel grade and regional supply.",
+      "reason": "Both records supply conventional residual heavy fuel oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["heavy fuel oil production, petroleum refinery operation","heavy fuel oil","IN","kilogram"],"inventory_sha256": "83cfa57e0769ce75ef56d9239b31d274763de9bd3cdc46cc3836699f757a934f","metadata_sha256": "196ac22d4c61acf994181209d3a4746c34427ac5540b8458b84c7c863cb9f539","reference_outputs": [[1.0,true]]
         },
@@ -290656,10 +290660,10 @@
         {"exchange_counts":{"biosphere":92,"production":1,"technosphere":19},"identity":["diesel production, petroleum refinery operation","diesel","BR","kilogram"],"inventory_sha256":"95ab34d033d07cb67fc2c0cf0d247f0bf12b155e72f10cffd161f4bc20713c40","metadata_sha256":"44c42cdfb685167bef35560382268d416310a412c7d225031d179fac592525b8","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional low-sulfur refinery diesel lacks finished grade evidence",
+      "disposition": "reject",
+      "family": "regional low-sulfur diesel does not document the Cressier sulfur grade",
       "fingerprint": "a284554c191eae036865c7fcf7cef339f8b694de88b3b155757b57a552ad2282",
-      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 135% of the source EF 3.1 climate result and 27.8 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs). The original ifeu model divides 2015 gas and diesel oil production into conventional diesel, low-sulfur diesel and light fuel oil using expert judgement. Its production split is not a finished-diesel assay or a contractual sulfur grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=30 (ifeu Table 11, calculated production split); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=21 (ESU Tables 3.2–3.3 and Cressier case).",
+      "reason": "The native Cressier model represents road diesel with a documented 10 ppm sulfur specification. The named source is the low-sulfur cut of this country’s refinery model, not generic undifferentiated diesel. The source splits low-sulfur and regular product volumes, but the numerical sulfur content reported with crude API is an input property. It does not establish the finished diesel sulfur grade or equivalent treatment. Reject the default candidate without inferring that the source is high-sulfur or that current fuel regulations describe this inventory. A verified exact grade or an explicitly generic foreground use can be reviewed separately. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","BR","kilogram"],"inventory_sha256": "bfec87d11505148995b0f295eb6021fe1d083dd899439b87243fd11ab3cdf1d5","metadata_sha256": "9d25901e9763145b3bf4e1a24cac8565c25bfc0503092ffc1f3bae32ec592eff","reference_outputs": [[1.0,true]]
         },
@@ -319220,10 +319224,10 @@
         {"exchange_counts":{"biosphere":94,"production":1,"technosphere":20},"identity":["diesel production, petroleum refinery operation","diesel","CO","kilogram"],"inventory_sha256":"ff1d2cc5ad9ea576012d077c03539c275fa15d53ac69dbc097ab0bbaf9a28df5","metadata_sha256":"0033f1b2af91e3eb933aa5130e581d3789657d58f92ef30a9cdf43ab25f55fbb","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional low-sulfur refinery diesel lacks finished grade evidence",
+      "disposition": "reject",
+      "family": "regional low-sulfur diesel does not document the Cressier sulfur grade",
       "fingerprint": "91f6534a78ffad402bd80576637ed06e651a674bb4439833ae9afb3e0465363c",
-      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 127% of the source EF 3.1 climate result and 20.7 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs). The original ifeu model divides 2015 gas and diesel oil production into conventional diesel, low-sulfur diesel and light fuel oil using expert judgement. Its production split is not a finished-diesel assay or a contractual sulfur grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=30 (ifeu Table 11, calculated production split); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=21 (ESU Tables 3.2–3.3 and Cressier case).",
+      "reason": "The native Cressier model represents road diesel with a documented 10 ppm sulfur specification. The named source is the low-sulfur cut of this country’s refinery model, not generic undifferentiated diesel. The source splits low-sulfur and regular product volumes, but the numerical sulfur content reported with crude API is an input property. It does not establish the finished diesel sulfur grade or equivalent treatment. Reject the default candidate without inferring that the source is high-sulfur or that current fuel regulations describe this inventory. A verified exact grade or an explicitly generic foreground use can be reviewed separately. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","CO","kilogram"],"inventory_sha256": "bc702c24a97885989343c1b9e8ee869552ef0d6d7fa47e6cecaa980654716e5a","metadata_sha256": "0ae4190ef1f9922ad23daa98b92b5291b5aeecbac50f44f335ac780814b1c43d","reference_outputs": [[1.0,true]]
         },
@@ -342620,10 +342624,11 @@
       }
     },
     "bp-914ad248cd4d897a": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "f4469008139584bb22b41182f8ebeff4b4712a137f46a2ebb61e604cc436c2d5",
-      "reason": "Both inventories supply heavy fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the sulfur and residual fuel grade and regional supply.",
+      "reason": "Both records supply conventional residual heavy fuel oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["heavy fuel oil production, petroleum refinery operation","heavy fuel oil","PE","kilogram"],"inventory_sha256": "0a58b5fd4fb831ceb59026ab2bde172e773dab501bb84190a151bc745f9b8766","metadata_sha256": "fb9368899d0ae407a886961435d485a349460f5c4e08b9b997abea1661c4d439","reference_outputs": [[1.0,true]]
         },
@@ -344657,10 +344662,10 @@
         {"exchange_counts":{"biosphere":94,"production":1,"technosphere":20},"identity":["diesel production, petroleum refinery operation","diesel","IN","kilogram"],"inventory_sha256":"211c0cfa6975077a993e325e628da8a79e2bb06cc746ec078d7346b2ef79fcbe","metadata_sha256":"b54585e7a87ffcee180438e6377f65ad11481fc52dff4cf1031bb539b85e7dcc","reference_outputs":[[1.0,true]],"role":"source"
         }
       ],
-      "disposition": "pending",
-      "family": "regional low-sulfur refinery diesel lacks finished grade evidence",
+      "disposition": "reject",
+      "family": "regional low-sulfur diesel does not document the Cressier sulfur grade",
       "fingerprint": "05e7512ae5ea9e723998720ed634abf375b97c1a50a4cd30521be57b7ccba5e7",
-      "reason": "UVEK Cressier refinery diesel is a verified 10 ppm product, not an unverified conventional sulfur grade. The ecoinvent reference is the named regional low-sulfur diesel coproduct at the refinery gate. Its metadata describes the sulfur in the input crude, not the sulfur specification of the finished diesel. A European road-grade proxy must not be applied to these regional refinery models until finished-fuel grade and geographic representativeness are supported. The native supplier scores 77% of the source EF 3.1 climate result and 19.4 times its water-use result. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventory inspection and supplier-only EF 3.1 screen. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 3.2 and 3.3, chapter 16 and Appendix Table A.1 for the Cressier refinery, matched against the allocated target inputs). The original ifeu model divides 2015 gas and diesel oil production into conventional diesel, low-sulfur diesel and light fuel oil using expert judgement. Its production split is not a finished-diesel assay or a contractual sulfur grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory witnesses; https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=30 (ifeu Table 11, calculated production split); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=21 (ESU Tables 3.2–3.3 and Cressier case).",
+      "reason": "The native Cressier model represents road diesel with a documented 10 ppm sulfur specification. The named source is the low-sulfur cut of this country’s refinery model, not generic undifferentiated diesel. The source splits low-sulfur and regular product volumes, but the numerical sulfur content reported with crude API is an input property. It does not establish the finished diesel sulfur grade or equivalent treatment. Reject the default candidate without inferring that the source is high-sulfur or that current fuel regulations describe this inventory. A verified exact grade or an explicitly generic foreground use can be reviewed separately. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["diesel production, low-sulfur, petroleum refinery operation","diesel, low-sulfur","IN","kilogram"],"inventory_sha256": "1db3b806c0cb7550377ed6962eb066f4a1cd593d54b63a8582b75971969bcf20","metadata_sha256": "73b19f36ec4b8c641d3a65519c88bbee53152b9a7eae785ab0a8b7cc4f73e8cb","reference_outputs": [[1.0,true]]
         },
@@ -415312,10 +415317,11 @@
       }
     },
     "bp-b16dd2375d57c765": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "36d8bdd6f1feef9bb6619f216187f652bb114e1946236084adc8ac7c1c256138",
-      "reason": "Both inventories supply light fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the distillate and sulfur grade and regional supply.",
+      "reason": "Both records supply conventional distillate heating oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["light fuel oil production, petroleum refinery operation","light fuel oil","ZA","kilogram"],"inventory_sha256": "d6833942743d09d2d2d438864c16068742656c1c75e07a24b0ff90aeda9449de","metadata_sha256": "8a70a78110e0172595842e07a89e72833a30db2ee81e76570a20e46c609e7acc","reference_outputs": [[1.0,true]]
         },
@@ -415923,10 +415929,11 @@
       }
     },
     "bp-b1aa5507e1e5c1fc": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "f40dab5d444a79f8560b239f141bdf291566897e946f6441681793386528c524",
-      "reason": "Both inventories supply light fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the distillate and sulfur grade and regional supply.",
+      "reason": "Both records supply conventional distillate heating oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["light fuel oil production, petroleum refinery operation","light fuel oil","CO","kilogram"],"inventory_sha256": "bd1402184364b27f2361f7919c19c63b22f399c97afd6b19eb9f13fd0aa491b3","metadata_sha256": "a55d7fc71351a629788cd7c27b9c392e8c2858fa9b8335f662a371753395d0b6","reference_outputs": [[1.0,true]]
         },
@@ -417100,10 +417107,11 @@
       }
     },
     "bp-b219c6ef756bdb8e": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "1e76039ba027d4c0e2858287b235d1705a3966a8f01d9511f962015244db4f18",
-      "reason": "Both inventories supply heavy fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the sulfur and residual fuel grade and regional supply.",
+      "reason": "Both records supply conventional residual heavy fuel oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["heavy fuel oil production, petroleum refinery operation","heavy fuel oil","CO","kilogram"],"inventory_sha256": "014e70f0976de0a249a124f31c94fc71edab48500dccb5e73e156181bec0f3fc","metadata_sha256": "1b1ec0b5b953bf7735fcfccdb14c82cf22069b1b3222968473cc3d6796f8db72","reference_outputs": [[1.0,true]]
         },
@@ -441465,10 +441473,11 @@
       }
     },
     "bp-bd36118219f39afe": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "53b31749ba4b0411886f0ac3cc9911c3e387fc7558f5b198b563705de3d55a37",
-      "reason": "Both inventories supply light fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the distillate and sulfur grade and regional supply.",
+      "reason": "Both records supply conventional distillate heating oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["light fuel oil production, petroleum refinery operation","light fuel oil","IN","kilogram"],"inventory_sha256": "caa9227e342b95bd09a49f60d73edc3d62ae73f7468a944a5bc4a6c64662098f","metadata_sha256": "78af60cde4db23dcf5569a8ffa87696387496b09afaf70baa3f163517e608906","reference_outputs": [[1.0,true]]
         },
@@ -470016,10 +470025,11 @@
       }
     },
     "bp-c8beb1c6385abf10": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic regional fuel oil at the refinery gate",
       "fingerprint": "1fb213cc46dc619f49656a25a97e8493400c323afb8b0b54447b6c88543c83f5",
-      "reason": "Both inventories supply heavy fuel oil at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the sulfur and residual fuel grade and regional supply.",
+      "reason": "Both records supply conventional residual heavy fuel oil as a positive kilogram at the refinery gate. The reported net heating values agree within one percent. The modelled source is a country-specific petroleum refinery output. Cressier is a Swiss production proxy with its own crude slate, refinery configuration, energy and coproduct allocation. Use for generic fuel oil supply by mass only. The match does not establish identical sulfur, viscosity or local sourcing, does not approve a specified marine or low-sulfur grade, and does not include delivery or combustion. Do not change any separate fuel-use emissions. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 refinery references; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=97 (regional refinery model); https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Jungbluth et al., sections 3.3, 3.5 and 3.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["heavy fuel oil production, petroleum refinery operation","heavy fuel oil","BR","kilogram"],"inventory_sha256": "d012572efb976dad8383d3efb8b788656ce1e92a942a5ec7e4621c6def4ce2f5","metadata_sha256": "662ca90bd89b8df34ed3cb1d88d4bb8341eda9a4458f5b531124db0727d3cac6","reference_outputs": [[1.0,true]]
         },
