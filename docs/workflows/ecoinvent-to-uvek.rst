@@ -19951,6 +19951,26 @@ the separate silver entry is not changed.
 `Published CLIC archive, records 342, 1362, 2246, 2247, 2977 and 3914 <https://zenodo.org/records/24278693>`_.
 `BAT4EVER workbook, 3.Anode materials rows 221–223 <https://zenodo.org/records/12724733>`_.
 
+Seven other regional nitric acid markets also count active acid.
+Their direct mappings to the native plant are rejected because the
+plant does not provide the finished-product delivery. In the
+source-only EF 3.1 screen, that delivery contributes around 2% of
+climate change but 20–26% in the most affected category. This
+does not replace or broaden the existing foreground-specific approvals.
+
+Nine regional heavy and light fuel oil markets can use the European
+storage suppliers for generic petroleum fuel purchases. Both inventories
+include refinery supply, storage and transport to consumers. The
+conversion retains the kilograms and does not add combustion. The
+European supply uses different crude, refineries and freight. Its
+water-use score is about six to sixteen times the source in the 16-category
+screen, driven mainly by its upstream crude supply. This is not an
+impact-equivalence or specific fuel-grade claim. The South African
+heavy fuel oil market remains blocked because it includes coal-derived
+fuel. Three fossil diesel markets remain blocked because the proposed
+native diesel contains a separate biodiesel share.
+`ESU-services, distribution of mineral oil products and Table 12.1 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf>`_.
+
 Nine electrolyte and battery inventories use native ethylene carbonate.
 The target models production using Chinese electricity and European
 material inputs. It represents the global market with one factory-gate

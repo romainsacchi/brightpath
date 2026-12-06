@@ -1424,6 +1424,53 @@ def test_clic_chrysotile_reuses_the_plant_only_for_the_two_published_aluminium_e
             assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_delivered_heating_oil_preserves_the_mass_without_adding_combustion():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    family = "delivered petroleum heating oil"
+    approved = {key: rule(key) for key, row in decisions.items() if row.get("family") == family}
+    assert len(approved) == 9
+    assert all(decisions[key]["confidence"] == "medium" for key in approved)
+    assert {row["source"]["location"] for row in approved.values()} == {"BR", "CO", "IN", "PE", "ZA"}
+    provider = PackageCatalogProvider()
+    amounts = [0.75 + i for i in range(len(approved))]
+    doc = foreground(
+        *(
+            {**row["source"], "type": "technosphere", "amount": amount, "custom": "keep"}
+            for row, amount in zip(approved.values(), amounts, strict=True)
+        )
+    )
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    assert [(e["name"], e["location"], e["amount"], e["custom"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (row["target"]["name"], "RER", amount, "keep")
+        for row, amount in zip(approved.values(), amounts, strict=True)
+    ]
+    assert doc.data == original
+
+
+def test_factory_gate_acid_and_changed_fuel_routes_do_not_cover_delivered_markets():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    families = {
+        "delivered nitric acid has material customer freight": 7,
+        "fossil diesel is not an implicit biodiesel blend": 3,
+        "heavy fuel oil market includes coal-derived fuel": 1,
+    }
+    blocked = {key for key, row in decisions.items() if row.get("family") in families}
+    assert {family: sum(decisions[key]["family"] == family for key in blocked) for family in families} == families
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in sorted(blocked)))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(blocked, "reject")
+    assert doc.data == original
+
+
 def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     approved = {

@@ -16241,6 +16241,14 @@
         }
       }
     },
+    "bp-07782013a4cecabf": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":7,"production":1,"technosphere":6},"identity":["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RLA","kilogram"],"inventory_sha256":"053b483e0444b41b264b86dcaf3b03b6cefbfc8c96d8c0a9a52643030c30eb6b","metadata_sha256":"b3b09aef0deceb86cd615360635eb3187a246a5c52dc5effb79fa0b39ca63fe2","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "delivered nitric acid has material customer freight",
+      "fingerprint": "073ad652d489a976a0b110d889fc7fde45897687a4d8a714ff512cecc8644dce",
+      "reason": "The market and the native plant each count one positive kilogram of active nitric acid in a commercial 50% solution. The approved ammonia-oxidation producer covers the chemical function but not final delivery. The source market adds multimodal distribution, including sea freight. That distribution contributes 2.01% of climate change and up to 25.50% across the 16 screened EF 3.1 categories (land use). The native plant freight is not the customer delivery leg. Do not reuse the bare plant for this delivered market. Existing approvals for specific low-dose or separate-freight uses are not extended. Evidence: exact local source market and producer, native plant and read-only freight-only EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":5},"identity":["market for nitric acid, without water, in 50% solution state","nitric acid, without water, in 50% solution state","RLA","kilogram"],"inventory_sha256":"10a6ab613c30a5554671a60e46bec3b547d677933e2bad654e9609829572506d","metadata_sha256":"2a1987a516c53078512490aab826fb8e3c1d7cd9323a848ee9c427f8b898e1cd","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256":"f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256":"3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs":[[1.0,true]]}}
+    },
     "bp-077ca3b242a36513": {
       "confidence": "medium",
       "disposition": "keep",
@@ -18110,6 +18118,13 @@
         "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-08657b6288bd400c": {
+      "disposition": "reject",
+      "family": "fossil diesel is not an implicit biodiesel blend",
+      "fingerprint": "e9ad4316f92bc7af3a1020b0d763ef536048d8c9013efd6a772e100ad0f4cef2",
+      "reason": "The source market supplies unblended fossil diesel on its documented fossil-carbon basis. The native delivered diesel puts a separate biogenic methyl-ester share into its product. This is not just a different haul, refinery or storage model. Substitution would change the modelled carbon input while leaving the foreground combustion or other carbon accounting untouched. The refinery-only diesel does not cover distribution. Do not use this candidate without an independently reviewed scope or an unblended delivered supply. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":14},"identity":["market for diesel","diesel","BR","kilogram"],"inventory_sha256":"a35d4f8bfe02ff74896615b0b9abb14b05bcfea52a59953b3af17ec1fa7b2e3c","metadata_sha256":"07a1ff3de9579f07e27bf6f2fc87b3fd21303161d9812e81c1af52f51202c1a1","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Diesel, at regional storage","Diesel, at regional storage","RER","kilogram"],"inventory_sha256":"f8c9d27404f9cfc654d66bf4eae7f60f36346cba61ae0060e78836ae37930325","metadata_sha256":"8eda5190e1d47b751c75697a0883e051595d3da2cca104bf4cc05b7194ed0d0a","reference_outputs":[[1.0,true]]}}
     },
     "bp-08676f79e638ecb2": {
       "dependency_witnesses": [
@@ -23391,6 +23406,14 @@
         "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, natural gas, at combined cycle plant, best technology","Electricity, natural gas, at combined cycle plant, best technology","RER","kilowatt hour"],"inventory_sha256": "529b74a48acd68b94efd9f1ce0879c44effff29ae24d0c43b77e7e3d894c64da","metadata_sha256": "2be98cd96f4d142752ced8e2b27d5564e323f74e9539d400bb9ff5e551fada2a","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-0aa11aba72175a51": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "e00b42cf5ed9c7d2f2b77b1076d94db12ac80d494f297923d4e9df8196c38f67",
+      "reason": "Both references supply one kilogram of unburned petroleum light fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 42.6 and 42.9 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 1.03 and 5.70 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for light fuel oil","light fuel oil","PE","kilogram"],"inventory_sha256":"1ffd44c84ecfd1e70e1d6fe262485be9cca46131eb40180fcd732077c524550a","metadata_sha256":"7722b4c91bd04d6dab718554e0f32bdc95e59de93d06d34e865401f3889f996e","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Light fuel oil, at regional storage","Light fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"4b102f1a80fe07bc3b5a67a73ad228c1632db72ee57615091597f3598146af65","metadata_sha256":"2edd016941388c75df8a900e48cf67990a1a9a1206f0b523ed0a11edb477c182","reference_outputs":[[1.0,true]]}}
     },
     "bp-0aa1ebcd0e516a1a": {
       "disposition": "reject",
@@ -72373,6 +72396,14 @@
         }
       }
     },
+    "bp-1db7752ea4cc167a": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "71a66f52d51dd459c8bcad85b77f09d641fa8e27a22097ab32f56ed358cea76f",
+      "reason": "Both references supply one kilogram of unburned petroleum heavy fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 41.2 and 41.2 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 0.88 and 9.96 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for heavy fuel oil","heavy fuel oil","IN","kilogram"],"inventory_sha256":"4c96d44f72e1e05c745ac58563fb5fc3bba35b0667d73cc81a8d64d21fc0e0df","metadata_sha256":"1039eb90daa238473584be8ad3558cef1098e03c2a1faa3d8f6a417cf6a631f0","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Heavy fuel oil, at regional storage","Heavy fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"8646789b2915f6c1f1b00baad995893358d4beccbb50ca78b3209b3b86bb96a0","metadata_sha256":"d19afc8224f5f5e4920178150e818543fd47ddb17743fc4136e5ef5329169dc3","reference_outputs":[[1.0,true]]}}
+    },
     "bp-1db7a5dd86faf681": {
       "disposition": "reject",
       "fingerprint": "56e7298712d763ce5a4b5e807d7fa451276da471947a8a07790f9cbf4ec3f9c8",
@@ -89354,6 +89385,14 @@
         }
       }
     },
+    "bp-2539786b11c1bd6d": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "9d1468fc5b3c3f7260db397a6d1ad46ae0be5d7be59751ede347f7a6f43ed484",
+      "reason": "Both references supply one kilogram of unburned petroleum light fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 42.6 and 42.9 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 1.00 and 8.99 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for light fuel oil","light fuel oil","ZA","kilogram"],"inventory_sha256":"4fea038eacd123f61b135ec5fe9eafaf6c9e4373af6be86b209b23f77892d6f5","metadata_sha256":"c094d6960157960dd3354b00dbede4124f04f6d1270683dbd043ea340ffdfe31","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Light fuel oil, at regional storage","Light fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"4b102f1a80fe07bc3b5a67a73ad228c1632db72ee57615091597f3598146af65","metadata_sha256":"2edd016941388c75df8a900e48cf67990a1a9a1206f0b523ed0a11edb477c182","reference_outputs":[[1.0,true]]}}
+    },
     "bp-253b5192b2e80e5e": {
       "disposition": "reject",
       "family": "land use",
@@ -103968,6 +104007,14 @@
         }
       }
     },
+    "bp-2c5ff1a10340d4b6": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":7,"production":1,"technosphere":9},"identity":["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","SAS","kilogram"],"inventory_sha256":"8f29b5710d3ca1af95aefbdd5ca1a0e1da9837ddb57de537875669b27bdfda11","metadata_sha256":"3e7643bc49db60cb999bde2167fb26d8bc2b5e4566e908cdb6e2ed7abaad47cd","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "delivered nitric acid has material customer freight",
+      "fingerprint": "23ea107786c3b22e2228d69edd549ff4ca00b269c18b688e81a1f1f32d444b8b",
+      "reason": "The market and the native plant each count one positive kilogram of active nitric acid in a commercial 50% solution. The approved ammonia-oxidation producer covers the chemical function but not final delivery. The source market adds multimodal distribution, including sea freight. That distribution contributes 2.08% of climate change and up to 20.05% across the 16 screened EF 3.1 categories (land use). The native plant freight is not the customer delivery leg. Do not reuse the bare plant for this delivered market. Existing approvals for specific low-dose or separate-freight uses are not extended. Evidence: exact local source market and producer, native plant and read-only freight-only EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":5},"identity":["market for nitric acid, without water, in 50% solution state","nitric acid, without water, in 50% solution state","SAS","kilogram"],"inventory_sha256":"029ef0a1a4eb4b715c9c091b76cae8ffa9b16e52c2c3817743d95f503fe147c2","metadata_sha256":"684367d78a0881c1c57d8d03d8ce25769a1574290c1572906297bfd60401b12d","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256":"f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256":"3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs":[[1.0,true]]}}
+    },
     "bp-2c60f07b32e27d0d": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -112258,6 +112305,14 @@
         "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 13},"identity": ["Green manure IP, until march","Green manure IP, until march","CH","hectare"],"inventory_sha256": "423ea60a9d5dd8f8fb614bbb1bc4bd2dadc0b8f297b7e8e905b1afb8cf27d381","metadata_sha256": "33cf1899ef4e7cff9dd88875f2aa41fff7b57cc69d42843d0b85065ebc9e5753","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-304c49a322b22984": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":7,"production":1,"technosphere":12},"identity":["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","UN-SEASIA","kilogram"],"inventory_sha256":"956b7b1f5977229157f74f32039b70a4f5f8dabd483bf009c4696d6cf93de33e","metadata_sha256":"27d2bb96ef0e621d2295b81f5fe3eea12ff58da7d3d5bcb502c1c08b98f0e694","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "delivered nitric acid has material customer freight",
+      "fingerprint": "8db515beff02334efdd709ee48228adbb19c4b929fead1b96e6a639917ebbef2",
+      "reason": "The market and the native plant each count one positive kilogram of active nitric acid in a commercial 50% solution. The approved ammonia-oxidation producer covers the chemical function but not final delivery. The source market adds multimodal distribution, including sea freight. That distribution contributes 2.05% of climate change and up to 22.68% across the 16 screened EF 3.1 categories (land use). The native plant freight is not the customer delivery leg. Do not reuse the bare plant for this delivered market. Existing approvals for specific low-dose or separate-freight uses are not extended. Evidence: exact local source market and producer, native plant and read-only freight-only EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":5},"identity":["market for nitric acid, without water, in 50% solution state","nitric acid, without water, in 50% solution state","UN-SEASIA","kilogram"],"inventory_sha256":"1a14dcbc34cb70bb564d51f78911bd32748a48eb0b7cff9893369ce40d28f199","metadata_sha256":"99346f9ce062596c1f0acc34e1b99b5c82c50242429699c2aefb67cc7cc3e0ca","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256":"f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256":"3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs":[[1.0,true]]}}
     },
     "bp-304d5a6f466b37cd": {
       "dependency_witnesses": [
@@ -142580,6 +142635,14 @@
         "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 3},"identity": ["Sawnwood, lath, hardwood, dried (u=10%), planed, at sawmill","Sawnwood, lath, hardwood, dried (u=10%), planed, at sawmill","CH","cubic meter"],"inventory_sha256": "3fa4f9c9f66b1d5c9b165c152e20532518390a9e8b8edc8c10448b12916ababc","metadata_sha256": "60b6ccb05c25e20aafb270a65322fb77ebf7af61f87afe4ac6d8edd569ce97d0","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-3c198517e7a2b069": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "e334d544861125d5a38cec4424dffd464efd5247fc141135f24f5e81df075add",
+      "reason": "Both references supply one kilogram of unburned petroleum light fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 42.6 and 42.9 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 0.91 and 9.63 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for light fuel oil","light fuel oil","IN","kilogram"],"inventory_sha256":"f74c6db2a5126e3e7b8699d5cb8b85da7dc308160789b00db72014061ac6e326","metadata_sha256":"3659f61c269d9ba43659d67bfdd8dbcfa002aee5d95c05169a1ca1bb7a23c856","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Light fuel oil, at regional storage","Light fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"4b102f1a80fe07bc3b5a67a73ad228c1632db72ee57615091597f3598146af65","metadata_sha256":"2edd016941388c75df8a900e48cf67990a1a9a1206f0b523ed0a11edb477c182","reference_outputs":[[1.0,true]]}}
     },
     "bp-3c1a9bab43f5c2bf": {
       "dependency_witnesses": [
@@ -187619,6 +187682,14 @@
         }
       }
     },
+    "bp-4fd79dc05e902fab": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RNA","kilogram"],"inventory_sha256":"25cec58f5c19d818231b64edf97687d74654deec0c885c66e68131f3eeddc390","metadata_sha256":"5eeba51cd09e2a9e935b3cf726472d412e21b259449c2f3528f13c91fcb32f2c","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "delivered nitric acid has material customer freight",
+      "fingerprint": "35e6382947aaf243e5b9ab45a1e2b5ba5705f08ce402cc630f15c5bf608b79f7",
+      "reason": "The market and the native plant each count one positive kilogram of active nitric acid in a commercial 50% solution. The approved ammonia-oxidation producer covers the chemical function but not final delivery. The source market adds multimodal distribution, including sea freight. That distribution contributes 2.34% of climate change and up to 22.35% across the 16 screened EF 3.1 categories (photochemical oxidant formation: human health). The native plant freight is not the customer delivery leg. Do not reuse the bare plant for this delivered market. Existing approvals for specific low-dose or separate-freight uses are not extended. Evidence: exact local source market and producer, native plant and read-only freight-only EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":5},"identity":["market for nitric acid, without water, in 50% solution state","nitric acid, without water, in 50% solution state","RNA","kilogram"],"inventory_sha256":"862c40304effc112f7bca160096f6c8e62e80ec9342259b6990fe875faaa2d19","metadata_sha256":"1b4f5aaf2375b7f9764321faf07b337e0d516c1bce59c7e8dcc6bf35ba4c4359","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256":"f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256":"3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs":[[1.0,true]]}}
+    },
     "bp-4fd882396f980397": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -200385,6 +200456,14 @@
         "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, bitumen sheet, to municipal waste incineration","Disposal, bitumen sheet, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "d1999277451e08fcea2f5ec5705e98abbdea2e15ed86e7c78742c7ab92021d28","metadata_sha256": "63b72e3d597c91e9deb9f8f241b87b60d971848e438bb861b64c76122247aa13","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-557dd0b983512034": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "8fefa593edc5f5a2e3ec09a0e05b247d5796999821fe64effc9878c7db5a82be",
+      "reason": "Both references supply one kilogram of unburned petroleum heavy fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 41.2 and 41.2 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 1.49 and 13.21 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for heavy fuel oil","heavy fuel oil","CO","kilogram"],"inventory_sha256":"fa22a8abf8cee4facb917ad7863640c2fba8461bf951ded3f94e877bf0357e6a","metadata_sha256":"70942a99ab1d210b8b0dba2d5c78f794dcdba48429ad885d2b18cba75f876e19","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Heavy fuel oil, at regional storage","Heavy fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"8646789b2915f6c1f1b00baad995893358d4beccbb50ca78b3209b3b86bb96a0","metadata_sha256":"d19afc8224f5f5e4920178150e818543fd47ddb17743fc4136e5ef5329169dc3","reference_outputs":[[1.0,true]]}}
     },
     "bp-5590a8a1c45b0b17": {
       "dependency_witnesses": [
@@ -249941,6 +250020,14 @@
         }
       }
     },
+    "bp-69c6422be04b781e": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":7,"production":1,"technosphere":5},"identity":["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","UN-OCEANIA","kilogram"],"inventory_sha256":"5eba653a5001507f39d368ff0191b0d05d80632393b6560c864e44bd83e7c944","metadata_sha256":"3b1051d980cae9ffca76832619d9875213fff969651b2b21f2c3c63791523e56","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "delivered nitric acid has material customer freight",
+      "fingerprint": "f1adf87614d20ff624c6313d9be285187dc693db671fc6e175f4e21262e1c54c",
+      "reason": "The market and the native plant each count one positive kilogram of active nitric acid in a commercial 50% solution. The approved ammonia-oxidation producer covers the chemical function but not final delivery. The source market adds multimodal distribution, including sea freight. That distribution contributes 2.36% of climate change and up to 23.61% across the 16 screened EF 3.1 categories (photochemical oxidant formation: human health). The native plant freight is not the customer delivery leg. Do not reuse the bare plant for this delivered market. Existing approvals for specific low-dose or separate-freight uses are not extended. Evidence: exact local source market and producer, native plant and read-only freight-only EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":5},"identity":["market for nitric acid, without water, in 50% solution state","nitric acid, without water, in 50% solution state","UN-OCEANIA","kilogram"],"inventory_sha256":"76b9813bfbd0a00726dd449363eeac2000b291e7fb5de75b0af6aa54e9855c1e","metadata_sha256":"98f8c9dc27334a147fe2eca70e2554fbd36c9723d85058b9ddaf30f5bb7c60f3","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256":"f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256":"3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs":[[1.0,true]]}}
+    },
     "bp-69c933a1e40b8958": {
       "disposition": "reject",
       "family": "electricity transformation",
@@ -255480,6 +255567,13 @@
         "target": {"exchange_counts": {"biosphere": 44,"production": 1,"technosphere": 21},"identity": ["Rape seed, at farm","Rape seed, at farm","US","kilogram"],"inventory_sha256": "8e71c872d4817fd445c0b4b181222f6ecdd0e49485579afc69ac518bb23c3761","metadata_sha256": "abcd7ec6b654c5dfcebbf4111f23e1de663f4ef427d3a45ffbf45fabfaaed4c7","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-6c1bfc3c83c0152f": {
+      "disposition": "reject",
+      "family": "heavy fuel oil market includes coal-derived fuel",
+      "fingerprint": "0dd0f595f552307e42966862e1a1ac18ab0c94dba264b6278aa5ea70192924bd",
+      "reason": "The source market supplies delivered heavy fuel oil with an explicit one-quarter coal-to-liquids supply branch. The native European delivery endpoint uses petroleum refinery supply instead. The location and delivery assumptions can differ, but this would remove a material production route. Keep this commodity-market match blocked. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":16},"identity":["market for heavy fuel oil","heavy fuel oil","ZA","kilogram"],"inventory_sha256":"c571fc144c414fc7867dfb81b06cb70a989d9fc220d2d17e560a1d9d5f52c9b8","metadata_sha256":"8424e1dad7bdd55ce35f548cdf4fd4f41874aaa1ed4580a81091f977cec2f1b7","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Heavy fuel oil, at regional storage","Heavy fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"8646789b2915f6c1f1b00baad995893358d4beccbb50ca78b3209b3b86bb96a0","metadata_sha256":"d19afc8224f5f5e4920178150e818543fd47ddb17743fc4136e5ef5329169dc3","reference_outputs":[[1.0,true]]}}
     },
     "bp-6c1d491b271696ef": {
       "disposition": "reject",
@@ -281469,6 +281563,14 @@
         }
       }
     },
+    "bp-767c46c6eb385e1c": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "91c85d8042e32ededf1cc19eaf38679fac4e99fc7f0e5a886cc101e598585eaa",
+      "reason": "Both references supply one kilogram of unburned petroleum heavy fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 41.2 and 41.2 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 1.20 and 6.66 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":14},"identity":["market for heavy fuel oil","heavy fuel oil","PE","kilogram"],"inventory_sha256":"5a0962bebbe30ac2e62a571eb002305fac9c84220fd6894a70e8c0b527835f94","metadata_sha256":"56329179c95cfdab7c09880f89f93ee8730e2a35475c9cfda735dfdd9a8d98d6","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Heavy fuel oil, at regional storage","Heavy fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"8646789b2915f6c1f1b00baad995893358d4beccbb50ca78b3209b3b86bb96a0","metadata_sha256":"d19afc8224f5f5e4920178150e818543fd47ddb17743fc4136e5ef5329169dc3","reference_outputs":[[1.0,true]]}}
+    },
     "bp-767e890d390d9d8d": {
       "disposition": "reject",
       "family": "land use",
@@ -298124,6 +298226,13 @@
         "target": {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 26},"identity": ["Heavy fuel oil, at refinery","Heavy fuel oil, at refinery","CH","kilogram"],"inventory_sha256": "47c9e814a2488a39808ec77391023d8a8bb53e58535e26a9ca9c6d6b43523e18","metadata_sha256": "de9f29b13230b70cdf520ea2ef318a86d25c3193aec70b870bb9adfc05bddfdc","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-7dd0c7a082858fd6": {
+      "disposition": "reject",
+      "family": "fossil diesel is not an implicit biodiesel blend",
+      "fingerprint": "7c8ab90525eef73972acf077ef53b287b177bc1f583c65d7c296a402887f1803",
+      "reason": "The source market supplies unblended fossil diesel on its documented fossil-carbon basis. The native delivered diesel puts a separate biogenic methyl-ester share into its product. This is not just a different haul, refinery or storage model. Substitution would change the modelled carbon input while leaving the foreground combustion or other carbon accounting untouched. The refinery-only diesel does not cover distribution. Do not use this candidate without an independently reviewed scope or an unblended delivered supply. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for diesel","diesel","PE","kilogram"],"inventory_sha256":"e28a36f063a4098eb0f5f6b7597538a60448581dda896499bea1812f18ffd956","metadata_sha256":"02e955a7f8054cd27bfa787ffa3089f134a019350305a0865e79710dc41a2f79","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Diesel, at regional storage","Diesel, at regional storage","RER","kilogram"],"inventory_sha256":"f8c9d27404f9cfc654d66bf4eae7f60f36346cba61ae0060e78836ae37930325","metadata_sha256":"8eda5190e1d47b751c75697a0883e051595d3da2cca104bf4cc05b7194ed0d0a","reference_outputs":[[1.0,true]]}}
     },
     "bp-7dd6b6497336da23": {
       "confidence": "medium",
@@ -417424,6 +417533,14 @@
         }
       }
     },
+    "bp-b296f8237a9aedaa": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "05142fd97aad8830b07c8bb6f2327367b5b6f626f41c56057d6000b5e36aadfb",
+      "reason": "Both references supply one kilogram of unburned petroleum light fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 42.6 and 42.9 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 1.37 and 11.20 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for light fuel oil","light fuel oil","BR","kilogram"],"inventory_sha256":"303ddae3263cb9e9fc0c1ffcf7d39e45d818a2489ca29e7c81f2f8ad2352251b","metadata_sha256":"34741b45449c1c7796905457d4ede2a8ef8f4939bbc2d3932cac5c02cec18e16","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Light fuel oil, at regional storage","Light fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"4b102f1a80fe07bc3b5a67a73ad228c1632db72ee57615091597f3598146af65","metadata_sha256":"2edd016941388c75df8a900e48cf67990a1a9a1206f0b523ed0a11edb477c182","reference_outputs":[[1.0,true]]}}
+    },
     "bp-b29756b197fdff01": {
       "disposition": "reject",
       "fingerprint": "76d87edcdb2cf1f9fe6130848c00e6a63006ed8ca757a99990fb2d3aaf5d6d3d",
@@ -444208,6 +444325,13 @@
         "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Cell container","Cell container","GLO","kilogram"],"inventory_sha256": "608498dc2fa15a096fefb766279c297f2e303eb81ed62e7fd3fc7ef0f2e4eb40","metadata_sha256": "7abe6b0c0241b98b2efeef6f87d934b56c0943a49c1348f9def4ca1d9f92d5fa","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-be538eaafde166cc": {
+      "disposition": "reject",
+      "family": "fossil diesel is not an implicit biodiesel blend",
+      "fingerprint": "0ce64e609f069b4bc1699f36615b195593b9af83c07772ed70570cc0fa347042",
+      "reason": "The source market supplies unblended fossil diesel on its documented fossil-carbon basis. The native delivered diesel puts a separate biogenic methyl-ester share into its product. This is not just a different haul, refinery or storage model. Substitution would change the modelled carbon input while leaving the foreground combustion or other carbon accounting untouched. The refinery-only diesel does not cover distribution. Do not use this candidate without an independently reviewed scope or an unblended delivered supply. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for diesel","diesel","CO","kilogram"],"inventory_sha256":"4725f02f25d1635a6b24ed9b483a732380f944dfee9692f56e86f8b84a148098","metadata_sha256":"d625614ffc730054aa1d933bc0d19e44a5bf945fea3a5d23f29af217dcdcd94d","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":4,"production":1,"technosphere":15},"identity":["Diesel, at regional storage","Diesel, at regional storage","RER","kilogram"],"inventory_sha256":"f8c9d27404f9cfc654d66bf4eae7f60f36346cba61ae0060e78836ae37930325","metadata_sha256":"8eda5190e1d47b751c75697a0883e051595d3da2cca104bf4cc05b7194ed0d0a","reference_outputs":[[1.0,true]]}}
     },
     "bp-be550142af468567": {
       "disposition": "reject",
@@ -494469,6 +494593,14 @@
         }
       }
     },
+    "bp-d49763b3c29edf0c": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RAF","kilogram"],"inventory_sha256":"0c9a7dcce77bff2dbabfa7352c46848dd0ef4e622f519c477f91f12fb3a8d2cf","metadata_sha256":"d07c681c1dc3a72a1f04a0d0bc124a7447f407a9ce9767b39dad14936be175b0","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "delivered nitric acid has material customer freight",
+      "fingerprint": "c6a922dffcad10f1dbe9f51a0e85c9a026b8c46fcc10852865aedd280674976c",
+      "reason": "The market and the native plant each count one positive kilogram of active nitric acid in a commercial 50% solution. The approved ammonia-oxidation producer covers the chemical function but not final delivery. The source market adds multimodal distribution, including sea freight. That distribution contributes 1.95% of climate change and up to 24.07% across the 16 screened EF 3.1 categories (land use). The native plant freight is not the customer delivery leg. Do not reuse the bare plant for this delivered market. Existing approvals for specific low-dose or separate-freight uses are not extended. Evidence: exact local source market and producer, native plant and read-only freight-only EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":5},"identity":["market for nitric acid, without water, in 50% solution state","nitric acid, without water, in 50% solution state","RAF","kilogram"],"inventory_sha256":"00527a1de33059754c1d11d09d097e96bb24b43cf943ff286a924d564cc8237e","metadata_sha256":"bff8226866a1a4aa1a5471301582db02a7b7be7e7d10ddf13b07420b8b3f9817","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256":"f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256":"3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs":[[1.0,true]]}}
+    },
     "bp-d4999e923693a0e8": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for cement, unspecified","cement, unspecified","Europe without Switzerland","kilogram"],"inventory_sha256": "5fe8317f914ecc959c617353bd1b77b8e8b6400245d101bb9a2d90d5ea9f0859","metadata_sha256": "878c6e5d7b700d2773c5b67bd2c8ef6cb3e246194b49ca09656cfcf5dd276a02","reference_outputs": [[1.0,true]],"role": "source"
@@ -509822,6 +509954,14 @@
         }
       }
     },
+    "bp-db36ad46555a7aa3": {
+      "dependency_witnesses": [{"exchange_counts":{"biosphere":7,"production":1,"technosphere":5},"identity":["nitric acid production, product in 50% solution state","nitric acid, without water, in 50% solution state","RU","kilogram"],"inventory_sha256":"572e077f727f0cea17aa0e559a406dff55d7de60b890e656f90a08b0600d5eea","metadata_sha256":"d14a419157b56d3f3628c31b0a5c1145cec387573f992bf035aa4feddc8e0a04","reference_outputs":[[1.0,true]],"role":"source"}],
+      "disposition": "reject",
+      "family": "delivered nitric acid has material customer freight",
+      "fingerprint": "c64570e5b825900f48f6c71807c22efdb4613e20436c1d8235e9977b09d5d925",
+      "reason": "The market and the native plant each count one positive kilogram of active nitric acid in a commercial 50% solution. The approved ammonia-oxidation producer covers the chemical function but not final delivery. The source market adds multimodal distribution, including sea freight. That distribution contributes 2.08% of climate change and up to 23.66% across the 16 screened EF 3.1 categories (land use). The native plant freight is not the customer delivery leg. Do not reuse the bare plant for this delivered market. Existing approvals for specific low-dose or separate-freight uses are not extended. Evidence: exact local source market and producer, native plant and read-only freight-only EF 3.1 comparison.",
+      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":7},"identity":["market for nitric acid, without water, in 50% solution state","nitric acid, without water, in 50% solution state","RU","kilogram"],"inventory_sha256":"833a521ef85f5e1a5656c0acba36db66fcd3ed513a6a3998cfea96e582c7bf74","metadata_sha256":"02ec24885338efd31bc14f3d9c699ba363116c2274f70e3ca95d8b75fe5d4bf2","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":7,"production":1,"technosphere":4},"identity":["Nitric acid, 50% in H2O, at plant","Nitric acid, 50% in H2O, at plant","RER","kilogram"],"inventory_sha256":"f75eada5f730df847ce03fa2eb32d9161cce1290b04fcf8c384122c77e6a5144","metadata_sha256":"3927fdbda6586e19057001a195993bed34a4b12005402c3d510cc79f611b613f","reference_outputs":[[1.0,true]]}}
+    },
     "bp-db378a3c15d309de": {
       "dependency_witnesses": [
         {"exchange_counts":{"biosphere":76,"production":1,"technosphere":45},"identity":["paper production, newsprint, recycled","paper, newsprint","CH","kilogram"],"inventory_sha256":"8a150981a1a4e700f97b1689b48aaa3caa033147e08f6ab4f37490762be86a6a","metadata_sha256":"8809e4abf0e04cf7d4c2fb5dd821f19b89f9b254fcb9ca2be6b6060b103b92cf","reference_outputs":[[1.0,true]],"role":"source"},
@@ -512902,6 +513042,14 @@
         "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["3kWp facade installation, multi-Si, panel, mounted, at building","3kWp facade installation, multi-Si, panel, mounted, at building","CH","unit"],"inventory_sha256": "9febd7f66228ba55b829b8fa63c3a2a78b23be7239a7a786656e9da807cc2221","metadata_sha256": "ab5350b8af30c83453fc86d10e1e2e03d576d249fe02f8d974ab504522357d0f","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-dcbc772b28f1e7ba": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "39ee9a10c0243df9497da99a46d253865e45ba9a63d18d23abfb4c271f6f42aa",
+      "reason": "Both references supply one kilogram of unburned petroleum light fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 42.6 and 42.9 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 1.30 and 10.00 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for light fuel oil","light fuel oil","CO","kilogram"],"inventory_sha256":"154dae0613097569cb341a9f177f76bb270db8e2c6693798fce98056e0e85d37","metadata_sha256":"6019bd64e6362697f73f1ecfbc3c050f5e2e53e191273ccf29bbc5b65c14ffc6","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Light fuel oil, at regional storage","Light fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"4b102f1a80fe07bc3b5a67a73ad228c1632db72ee57615091597f3598146af65","metadata_sha256":"2edd016941388c75df8a900e48cf67990a1a9a1206f0b523ed0a11edb477c182","reference_outputs":[[1.0,true]]}}
     },
     "bp-dcbc91660559ce5b": {
       "disposition": "reject",
@@ -522950,6 +523098,14 @@
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["cottonseed to generic market for energy feed","protein feed, 100% crude","IN","kilogram"],"inventory_sha256": "b58ea6e300891a61834a5126af4d042102693aa455a6d6030c3f1d34d8bc9051","metadata_sha256": "3b731df28572f78d41cce3390ed80e8c7c302fb00b027063191d1c2b5a4f59b0","reference_outputs": [[1.0,true]]
         }
       }
+    },
+    "bp-e0e407d5da65d77c": {
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum heating oil",
+      "fingerprint": "cfa395a788491fa92205961f06941f6433d545922bee42da57289c8ed7a70a11",
+      "reason": "Both references supply one kilogram of unburned petroleum heavy fuel oil to the consumer, including refinery supply, storage and distribution. The source and published native lower heating values are 41.2 and 41.2 MJ per kilogram, respectively. Use the unscaled kilogram and keep separate combustion and direct emissions. The European supply substitutes its own crude and refinery sourcing, allocation, freight and terminal assumptions for the regional market. It does not preserve a regional fuel specification or delivery route. The native supplier-only EF 3.1 climate and water-use scores are 1.69 and 15.78 times the source, respectively. Most of the native water score comes from its upstream crude supply, not the terminal. These are inventory-model differences, not equivalence of impact scores. Do not use this as a fuel-grade or sulphur-specific claim. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 market, refinery, distribution and reference inspection. | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=29 (storage model and distribution inputs) | https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018%20LCI%20of%20storage%20and%20distribution%20for%20oil%20products.pdf#page=37 (Table 12.1, lower heating values).",
+      "witnesses": {"source":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["market for heavy fuel oil","heavy fuel oil","BR","kilogram"],"inventory_sha256":"d531135cfa6f9e0489e4abfbb3e29440b9b5162aadab4845eba77c03e3193441","metadata_sha256":"2425be85e40d76e5da53dbb44b6be3d91ec93e2d2da8bcd9d4516afdf47b1f2a","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":2,"production":1,"technosphere":12},"identity":["Heavy fuel oil, at regional storage","Heavy fuel oil, at regional storage","RER","kilogram"],"inventory_sha256":"8646789b2915f6c1f1b00baad995893358d4beccbb50ca78b3209b3b86bb96a0","metadata_sha256":"d19afc8224f5f5e4920178150e818543fd47ddb17743fc4136e5ef5329169dc3","reference_outputs":[[1.0,true]]}}
     },
     "bp-e0e6ea3439725742": {
       "confidence": "medium",
