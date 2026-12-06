@@ -369,6 +369,29 @@ def test_crude_rapeseed_oil_keeps_mill_and_delivered_boundaries_distinct(key, na
     assert document.data == before
 
 
+def test_generic_dried_paddy_does_not_replace_regional_farming_or_basmati():
+    key = "bp-be79185e17e98463"
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    generic = foreground({**rule(key)["source"], "type": "technosphere", "amount": 3.5})
+    original = deepcopy(generic.data)
+    converted = execute_background_migration(generic, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    assert generic.data == original
+    _, rice = converted.value.data[0]["exchanges"]
+    assert (rice["name"], rice["location"], rice["unit"], rice["amount"]) == ("Rice, at farm", "US", "kilogram", 3.5)
+
+    rejected = ("bp-9c6bca26611b2b7d", "bp-a69bc90f1510d177", "bp-4c9a14d6a3e8a879", "bp-cf7bd2391493dcef")
+    regional = foreground(*({**rule(rid)["source"], "type": "technosphere", "amount": 3.5} for rid in rejected))
+    blocked = execute_background_migration(regional, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is regional and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]
+        for issue in blocked.report.issues
+        if issue.details.get("disposition") == "reject"
+    } == set(rejected)
+
+
 def test_reviewed_heat_references_keep_useful_megajoules_without_another_profile_fallback():
     keys = ("bp-258dc65ea1d5be21", "bp-beb4404bd4a00452")
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 3.5} for key in keys))

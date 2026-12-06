@@ -379067,10 +379067,10 @@
       }
     },
     "bp-9c6bca26611b2b7d": {
-      "disposition": "pending",
-      "family": "paddy rice variety and moisture",
+      "disposition": "reject",
+      "family": "Hunan double-crop paddy is not the generic dried US crop",
       "fingerprint": "96a1453a8a006ede3bd00112ad29f62efe1d6e93de97e7d5a453fbd6e931c7c6",
-      "reason": "Both references supply harvested non-basmati rice. The source uses a different regional paddy system. Irrigation, field emissions and grain handling need evidence for the US proxy.",
+      "reason": "The source covers two flooded rice crops in Hunan with a distinct field methane model, crop-cycle average and residue burning. It ends at harvest without grain drying. UVEK supplies a dried US farm crop with different irrigation, land and harvest operations and substantially higher direct methane. Matching the nominal moisture and crop name does not preserve this regional cultivation system. No native regional analogue was verified. Evidence: Read-only comparison of the exact ecoinvent 3.12 cut-off and UVEK 2025 grain references, direct methane, irrigation and drying. | https://doi.org/10.1007/s11367-015-1025-1 (rice case study, regional farm and water assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 20},"identity": ["rice production, non-basmati","rice, non-basmati","CN","kilogram"],"inventory_sha256": "be76aed9f50cc89cc41ee9b7dad9b1091e0dbe300521d45c60a95c9ff21e0d66","metadata_sha256": "da94ead47f3b8bd6feaf9e80899c9c383cf24cb3f7d19823dfd09114fb8ad8ef","reference_outputs": [[1.0,true]]
         },
@@ -403834,10 +403834,10 @@
       }
     },
     "bp-a69bc90f1510d177": {
-      "disposition": "pending",
-      "family": "paddy rice variety and moisture",
+      "disposition": "reject",
+      "family": "Punjab farm-specific paddy is not the generic dried US crop",
       "fingerprint": "dd7449e6b1176b164411bf45db12092f3b5a73f2d999663e29073d9de9ba5001",
-      "reason": "Both references supply harvested non-basmati rice. The source uses a different regional paddy system. Irrigation, field emissions and grain handling need evidence for the US proxy.",
+      "reason": "The source models the observed Punjab rice season, including groundwater irrigation with diesel and electric pumps, local field releases and crop operations. It ends at harvest. UVEK supplies dried US rice and has materially different field methane and land use in addition to the different irrigation system. An equal kilogram preserves the crop label but not the locally specified farm and water basis. No native regional analogue was verified. Evidence: Read-only comparison of the exact ecoinvent 3.12 cut-off and UVEK 2025 grain references, direct methane, irrigation and drying. | https://doi.org/10.1007/s11367-015-1025-1 (rice case study, regional farm and water assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["rice production, non-basmati","rice, non-basmati","IN","kilogram"],"inventory_sha256": "fd6ad777bd2b629e0c4ad29fcf83b2b47b88e79b63b9e4bfaa04bf0e8c973c82","metadata_sha256": "91c6d2de6450e0c0d9026bffe224ef603968a16f4977bb90f0cf0793b5a09444","reference_outputs": [[1.0,true]]
         },
@@ -457722,10 +457722,11 @@
       }
     },
     "bp-be79185e17e98463": {
-      "disposition": "pending",
-      "family": "paddy rice variety and moisture",
-      "fingerprint": "3564b0737cfc5783ae2827fe2c33156dca1005fa855aff7748a90d00b3648451",
-      "reason": "Both references supply harvested non-basmati rice. The source uses a different regional paddy system. Irrigation, field emissions and grain handling need evidence for the US proxy.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic irrigated non-basmati paddy dried at farm",
+      "fingerprint": "58b97cecb2c366cc6918b075ac9fb3d6e5c982f96b767e4b8b8381943b7cf38f",
+      "reason": "Both inventories supply unprocessed non-basmati paddy grain after farm drying at 13% moisture. The rest-of-world producer uses the same legacy US farm-system lineage as the reviewed native model. Its recorded field methane and drying load are close to the separately reviewed US source. Reuse the UVEK farm product as a generic proxy at the same positive kilogram. The native model uses US irrigation and different pumping, agrochemical, drying and freight suppliers, not the source geographically mixed irrigation. A supplier-only EF 3.1 screen shows substantially lower water-use impact and higher fossil-energy impact. This is not a representation of a named producing country or of delivered or milled rice. Evidence: Read-only comparison of the exact ecoinvent 3.12 cut-off and UVEK 2025 grain references, direct methane, irrigation and drying. | https://doi.org/10.1007/s11367-015-1025-1 (rice case study, regional farm and water assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 62,"production": 1,"technosphere": 103},"identity": ["rice production, non-basmati","rice, non-basmati","RoW","kilogram"],"inventory_sha256": "bcc6f5af8c9fe5386df962c856a052ed9c390464dccbfeea8c842185bdc3ad1e","metadata_sha256": "7d06b790f67942d6988d7d89ac72de1d13bfb436c7d9e2fd1a574bccf9e9a067","reference_outputs": [[1.0,true]]
         },
