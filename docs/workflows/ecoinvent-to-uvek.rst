@@ -24382,14 +24382,15 @@ heat-only and cogeneration plants. It keeps the useful megajoule and
 does not add delivery losses. Native gas sourcing, technology shares,
 efficiencies and coproduct allocation are not copied from ecoinvent.
 
-The global ethyl acetate market remains blocked for CLIC 342 (perovskite
-cell deposition) and 3925 (laboratory ionic liquid). The four exchanges
-buy positive kilograms of the same solvent. The laboratory workbook
-calculates the mass from the solvent volume and density. The UVEK
-European esterification product name, formula and reactants identify
-ethyl acetate, even though its inventory note lists the identifier for
-n-butyl acetate. The existing European plant-gate approval is not an
-approval for the global market.
+Four ethyl acetate purchases in CLIC 342 (perovskite cell deposition)
+and 3925 (laboratory ionic-liquid isolation) use the native European
+esterification plant. Neither model specifies a supplier technology.
+The laboratory workbook calculates the solvent mass from volume and
+density. BrightPath preserves each positive kilogram and keeps the
+three perovskite rows separate. The native product name, formula and
+reactants identify ethyl acetate despite a legacy inventory note
+listing the identifier for n-butyl acetate. The approvals are limited
+to these uses and make no change to the foreground emissions.
 
 The global market mainly buys ethanol-route material from outside
 Europe and also buys ethyl acetate made as a coproduct of butane
@@ -24399,13 +24400,17 @@ minimum for a kilogram of neat ethyl acetate. The inventory note does
 not explain whether another input, a different output basis, or an
 inventory error accounts for the gap. Freight represents about 1.4% of
 the market's EF 3.1 climate score, 6.2% of land use, and less than 1% of
-freshwater ecotoxicity and water use. Replacing the delivered market with
-the native European plant reduces the four indicators by roughly
-14–30% in the supplier-only screen. Adding freight alone would not close
-the production gap. Keep the historical 3.9 helper separate and do not
-extend it without a reviewed production basis for the 3.12 market.
+freshwater ecotoxicity and water use. In the matched positive-input
+screen, replacing the solvent changes the perovskite results by less
+than 1.77% and the laboratory results by less than 5.53% across 16
+EF 3.1 categories. These are not full foreground results. The native
+plant omits final delivery and the source market's minority butane
+oxidation share. Adding freight alone would not close the production
+gap. The 3.9 helper stays separate, and the global market remains
+blocked for unreviewed uses.
 `CLIC perovskite solvent inventory <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`_,
 `CLIC Zenodo archive, records 342 and 3925 <https://zenodo.org/records/24278693>`_,
+`BAT4EVER source workbook, 6.Electrolyte B25 <https://zenodo.org/records/12724733>`_,
 `NIST ethyl acetate <https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786>`_,
 and `NIST n-butyl acetate <https://webbook.nist.gov/cgi/cbook.cgi?ID=C123864>`_.
 

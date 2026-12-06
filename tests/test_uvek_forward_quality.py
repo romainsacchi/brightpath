@@ -14738,3 +14738,44 @@ def test_hydraulic_sand_cannot_fall_back_to_the_swiss_joint_quarry():
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(rejected, "reject")
+
+
+@pytest.mark.parametrize("version, scope_index, doses", [("3.10", 0, (0.0001, 0.0002, 0.0003)), ("3.12", 1, (0.65,))])
+def test_scoped_global_ethyl_acetate_purchases_keep_each_solvent_dose(version, scope_index, doses):
+    key = "bp-0d337819eb8b4ccb"
+    scope = uvek_quality.load_uvek_quality_review()["decisions"][key]["foregrounds"][scope_index]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", version, "cutoff"), BIOSPHERE)
+    original = foreground().replace(
+        context=InventoryContext(FormatProfile("brightway_excel"), source),
+        data=[
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    *({**rule(key)["source"], "type": "technosphere", "amount": dose} for dose in doses),
+                ],
+            }
+        ],
+    )
+    before = deepcopy(original.data)
+    catalog = PackageCatalogProvider()
+    result = execute_background_migration(
+        original, TARGET, catalog, MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("Ethyl acetate, at plant", "RER", "kilogram", dose) for dose in doses
+    ]
+    assert original.data == before
+
+    outside = original.replace(data=[{**before[0], "code": "unreviewed-ethyl-acetate-buyer"}])
+    blocked = execute_background_migration(outside, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
+    assert any(
+        issue.details.get("rule_id") == key and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
