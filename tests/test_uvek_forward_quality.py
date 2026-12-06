@@ -85,6 +85,37 @@ def test_softwood_pulp_bark_preserves_dry_mass_without_approving_mixed_fibre_bar
     assert not blocked.succeeded and blocked.value is mixed
 
 
+def test_european_carbon_monoxide_proxy_does_not_authorize_non_european_producers():
+    european = ("bp-8297ed8e23e953c6", "bp-6369856abbba50e8")
+    other = ("bp-f661c15b3c83dace", "bp-b7cef2289f941a59", "bp-c3d69ac9b7745a89", "bp-61092681042ce38a")
+
+    def inventory(ids):
+        return foreground(
+            *({**rule(key)["source"], "type": "technosphere", "amount": amount} for amount, key in enumerate(ids, 1))
+        )
+
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(inventory(european), TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert [(e["name"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Carbon monoxide, CO, at plant", 1),
+        ("Carbon monoxide, CO, at plant", 2),
+    ]
+
+    original = inventory(european + other)
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    rejected = {
+        issue.details["rule_id"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
+    }
+    assert rejected == set(other)
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")
