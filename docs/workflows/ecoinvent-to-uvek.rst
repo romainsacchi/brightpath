@@ -10911,6 +10911,16 @@ confirmation of the intended oil and its role.
 `BAT4EVER nickel workbook, rows 235, 302 and 350 <https://zenodo.org/records/12724733>`_,
 `SHIFT6m original cardboard packaging process <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
 
+Selective sputter coating (1695) also buys generic lubricant, explicitly
+separate from fuel oil. Use the same native plant for the new oil only.
+The archived record gives the spent oil the same positive sign as the
+purchase, whereas its ecoinvent treatment reference is negative. Keep
+that treatment blocked for the exact record until the sign is confirmed.
+The vanadium-bearing pellet inventory's oil input likewise stays blocked
+for that record because its exchange comment refers to waste oil burned
+as fuel rather than an ordinary lubricant purchase.
+`Published CLIC archive, records 1411 and 1695 <https://zenodo.org/records/24278693>`_.
+
 Thirty-two other CLIC records use the European lubricating oil market for
 positive purchases by kilogram. They include power plants, industrial
 equipment, mining, packaging and aircraft parts. The exchanges specify no

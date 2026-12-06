@@ -281141,13 +281141,15 @@
       "fingerprint": "0c368b580496f349b150f85825f273bbc5faeb1185d0d3d76797638330453562",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (CLIC record 4860)",
-        "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR4_REO_AU-MY_MtWeld_Monazite, row 11)"
+        "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR4_REO_AU-MY_MtWeld_Monazite, row 11)",
+        "https://zenodo.org/records/24278693 (CLIC record 1695, selective coating, paired oil input and waste rows)",
+        "https://doi.org/10.1007/s11367-015-0986-4 (study linked by the archived sputtering inventory)"
       ],
       "foregrounds": [
-        {"code": "rawclic-reviewed-0536","identity": ["mining of monazite ore","monazite ore","AU","kilogram"]
-        }
+        {"code": "rawclic-reviewed-0536","identity": ["mining of monazite ore","monazite ore","AU","kilogram"]},
+        {"code": "075d7c21e2b31e77b311f3a7b253da97", "identity": ["selective coating, sputtering", "Selective coating, sputtering", "GLO", "square meter"]}
       ],
-      "reason": "The mining model purchases generic lubricating oil, with oil replacement and hazardous incineration of the spent oil recorded separately. The native European output is the same generic lubricant on a kilogram basis. Its refinery feedstock, formulation and additives are modelled differently. No specific viscosity, additive package or grade is required by the foreground.",
+      "reason": "The mining model purchases generic lubricating oil, with oil replacement and hazardous incineration of the spent oil recorded separately. The native European output is the same generic lubricant on a kilogram basis. Its refinery feedstock, formulation and additives are modelled differently. No specific viscosity, additive package or grade is required by the foreground. The selective sputtering foreground books a positive fresh lubricant purchase and a separate spent-oil exchange of the same mass. It lists light fuel oil separately. The archived chemical grade is not specified, so use the native generic lubricating oil at the plant for the purchase only, preserving its amount. The oil feedstock, additives, electricity, heat and regional production differ. This approval does not change the spent-oil exchange, its sign or the separate fuel.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 27},"identity": ["lubricating oil production","lubricating oil","RoW","kilogram"],"inventory_sha256": "8aff09f1ee7a3aa18966ed6ac0a04cbb48d742d3c629882789527601dbb36033","metadata_sha256": "9029ed9e2e43f071dce823fcb92047be32d5820ef973800f471b279dd816e0c1","reference_outputs": [[1.0,true]]
         },

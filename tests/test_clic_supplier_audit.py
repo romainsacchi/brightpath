@@ -2057,6 +2057,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4010, 6211, [21], ["spent carbon reactivation service"]),
         (4011, 6212, [17], ["spent carbon reactivation service"]),
         (4013, 6214, [19], ["spent carbon reactivation service"]),
+        (1411, 4477, [34], ["waste oil burned as a beneficiation fuel"]),
+        (1695, 4748, [16], ["cut-off reference is negative"]),
         (4014, 6215, [13], ["spent carbon reactivation service"]),
         (4015, 6216, [13], ["spent carbon reactivation service"]),
         (4296, 6497, [2, 10, 12], ["carbon-fibre mould", "Ureol polyurethane tooling", "mould-release agent"]),

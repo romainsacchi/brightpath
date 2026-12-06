@@ -2770,6 +2770,72 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for lubricating oil",
+        "lubricating oil",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 1.6678e-05,
+      "archived_amount_sign": 1,
+      "basis": "The pellet inventory estimates the nominal lubricant line using waste oil burned as a beneficiation fuel. Confirm whether this models a fresh lubricant purchase, recovered fuel or waste treatment. Do not replace it with ordinary lubricating oil on the label alone.",
+      "links": [
+        {
+          "consumer_id": 1411,
+          "consumer_publication": 4477,
+          "exchange_index": 34,
+          "archived_database": null,
+          "runtime_owner": {
+            "code": "76c19edecd2582605e51725653117dbe",
+            "identity": [
+              "vanadium pentoxide bearing iron pellet production",
+              "vanadium pentoxide bearing iron pellet",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1411, exchange comment)",
+        "https://doi.org/10.1016/j.resconrec.2023.107362 (study linked by the archived pellet inventory)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "treatment of waste mineral oil, hazardous waste incineration",
+        "waste mineral oil",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0.000773,
+      "archived_amount_sign": 1,
+      "basis": "The archived spent lubricant is a positive exchange against a treatment route whose cut-off reference is negative. It is not a second fresh lubricant purchase. Confirm the foreground sign before conversion to the positive native UVEK treatment demand.",
+      "links": [
+        {
+          "consumer_id": 1695,
+          "consumer_publication": 4748,
+          "exchange_index": 16,
+          "archived_database": "lci-buses",
+          "runtime_owner": {
+            "code": "075d7c21e2b31e77b311f3a7b253da97",
+            "identity": [
+              "selective coating, sputtering",
+              "Selective coating, sputtering",
+              "GLO",
+              "square meter"
+            ],
+            "source_version": "3.8"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC record 1695, selective coating, paired oil input and waste rows)",
+        "https://doi.org/10.1007/s11367-015-0986-4 (study linked by the archived sputtering inventory)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for chemical, inorganic",
         "chemical, inorganic",
         "GLO",
