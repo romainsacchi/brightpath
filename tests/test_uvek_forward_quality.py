@@ -1867,6 +1867,49 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
     } == blocked_cases
 
 
+def test_crude_refinery_supply_and_swiss_delivered_fuels_keep_their_product_and_stage():
+    crude_name = "Crude oil, market mix, at long distance transport"
+    cases = {
+        "bp-140dcdea92b21319": ("BR", crude_name),
+        "bp-2224b3819f0949b1": ("IN", crude_name),
+        "bp-7301376d9400ca16": ("CO", crude_name),
+        "bp-7513c82bccd4017b": ("RNA", crude_name),
+        "bp-7955ffa9db8ab9c7": ("CH", crude_name),
+        "bp-7d2332a118299cc1": ("CN", crude_name),
+        "bp-dffa9f73da127486": ("JP", crude_name),
+        "bp-54d76695aff89ad6": ("CH", "Diesel, fossil, at regional storage"),
+        "bp-7dcb70227d0f36f6": ("CH", "Heavy fuel oil, at regional storage"),
+        "bp-1bafaa0255174e66": ("CH", "Light fuel oil, at regional storage"),
+        "bp-1b83f56994805f6e": ("CH", "Kerosene, at regional storage"),
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(decisions[key]["confidence"] == "medium" for key in cases)
+    amounts = tuple(n / 4 for n in range(1, len(cases) + 1))
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, amount in zip(cases, amounts))
+    )
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (out,) = result.value.data
+    assert [
+        (e["name"], e["reference product"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]
+    ] == [(name, name, location, "kilogram", amount) for (location, name), amount in zip(cases.values(), amounts)]
+    assert doc.data == before
+
+    # Unmatched crude geography and low-sulfur fuel are separate products or supplies.
+    unmatched = ("bp-8634ad4588d66882", "bp-6cf3dd248a0a6a4c", "bp-f769a0cd396f7df7")
+    distinct = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in unmatched))
+    blocked = execute_background_migration(distinct, TARGET, provider, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is distinct and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(unmatched, "reject")
+
+
 def test_bilateral_natural_gas_imports_preserve_origin_destination_and_net_energy():
     families = {
         f"origin-specific natural gas import by {mode}": count
@@ -6446,7 +6489,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-7085ee0670b7d3ea", "reject", id="nitrotoluene-to-toluene"),
         pytest.param("bp-12b23b4822d314ef", "reject", id="fishing-vessel-to-stationary-generator"),
         pytest.param("bp-c3bb30501743d935", "pending", id="conflicting-ether-identity"),
-        pytest.param("bp-1b83f56994805f6e", "reject", id="delivered-kerosene-to-refinery"),
+        pytest.param("bp-db280c2ea7e24d9a", "reject", id="brazilian-delivered-kerosene-to-refinery"),
         pytest.param("bp-1b6dd6da296fc949", "reject", id="diesel-market-group-to-refinery"),
         pytest.param("bp-c980781e54b85738", "reject", id="ridge-planting-to-conventional"),
         pytest.param("bp-881629da969a1724", "reject", id="ridge-planting-market-to-conventional"),
@@ -6536,7 +6579,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-f213645e93d8945d", "reject", id="foreign-gas-cogeneration-to-swiss-power-plant"),
         pytest.param("bp-c6fff7eac5f8eadc", "reject", id="liquefied-gas-target-omits-tanker-freight"),
         pytest.param("bp-bd6915c9bdfd9628", "pending", id="algerian-liquefied-gas-volume-basis"),
-        pytest.param("bp-7dcb70227d0f36f6", "reject", id="heavy-fuel-oil-market-delivery"),
+        pytest.param("bp-6c1bfc3c83c0152f", "reject", id="south-african-heavy-fuel-oil-coal-route"),
         pytest.param("bp-333cf74abb0d212c", "pending", id="lubricating-oil-additive-grade"),
         pytest.param("bp-c8a821585aba5f93", "reject", id="spent-cartridge-to-printed-toner"),
         pytest.param("bp-3e43100f56430f0c", "outside_foreground_scope", id="paperboard-treatment-unreviewed-use"),
