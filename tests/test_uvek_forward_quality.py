@@ -42,6 +42,30 @@ def foreground(*exchanges):
     )
 
 
+def test_wet_bauxite_is_not_replaced_by_a_kilogram_of_unverified_ore():
+    wet_moisture_by_rule = {
+        "bp-0561c4faf14bd459": "12%",
+        "bp-5cf4db04cd38a26c": "12%",
+        "bp-95da34175abc025e": "12%",
+        "bp-ac793ba5a0fd5d92": "12%",
+        "bp-bff882b129c16b8c": "10%",
+        "bp-c48ac00ab3bea98b": "12%",
+        "bp-e83b6976800f4dd9": "15%",
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in wet_moisture_by_rule))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    findings = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert findings.keys() == wet_moisture_by_rule.keys()
+    for key, moisture in wet_moisture_by_rule.items():
+        assert findings[key].details["disposition"] == "pending"
+        assert f"{moisture} free moisture" in findings[key].message
+
+
 def test_generic_european_cogeneration_supply_preserves_plant_gate_hard_coal_heat():
     approved = ("bp-d07c1276d4e6b9c6", "bp-dc26396b393e0cea", "bp-e20dbe82e1da3e77")
     pending = ("bp-8218d1df0cecce9c", "bp-b9b40b8b10d0061b", "bp-0bdaab2bdba46647", "bp-8148c7904bd19f0f")

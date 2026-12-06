@@ -23066,12 +23066,18 @@ outside the supplied reference.
 `FOEN plastics inventory report <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf>`_,
 `PlasticsEurope polystyrene eco-profile <https://www.styrenics.info/wp-content/uploads/2022/12/221107_Eco-profile_PS.pdf>`_.
 
-The bauxite mining links remain open. The industry report behind the
-native mine-gate inventory describes the preparation stage without
-specifying the moisture basis of the reported tonne. The source
-inventories specify wet mass. The conversion needs the native moisture
-basis to preserve the amount of dry ore.
-`European Aluminium environmental profile, section 3.2.1 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf>`_.
+The seven bauxite mining links remain open. Both databases supply
+prepared bauxite before transport to the alumina plant. The source
+reference outputs are wet kilograms at 10, 12 or 15 percent moisture.
+The Oceania description gives two values, but its output properties give
+10 percent. The native survey does not specify the moisture basis. The
+UVEK inventory also records about 45 percent more aluminium extracted
+from the ground per kilogram of bauxite than the source. This flow comes
+from a legacy inventory and is not a measured ore assay. The reported
+alumina yield depends on refining and does not establish the mine-gate
+product's moisture or grade. Neither quantity supports a conversion factor.
+`European Aluminium environmental profile, Tables 3-2 and 3-3 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=23>`_,
+`Swiss aluminium inventory, Tables 3.1 and 3.2 <https://www.dflca.ch/inventories/Hintergrund/Stolz_Frischknecht_2016-Oekobilanz-Aluminium-Bauprodukte_v1.0-Web.pdf#page=12>`_.
 
 The metals review retains primary aluminium ingots at the factory and
 chloride-process titanium dioxide pigment. The native pigment inventory
