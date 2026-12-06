@@ -13127,6 +13127,23 @@ blocked without a guessed correction.
 `Alliance, flax growing cycle <https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger>`_,
 `ecobau, Bâti-Tech background documentation <https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond>`_.
 
+Almería greenhouse tomatoes use one helper for the missing site
+occupation. The original study attributes it to the plastic tunnel,
+but neither the native tomato nor the tunnel contains that elementary
+flow. The helper retains the native supplier and adds its recorded
+tunnel area-time as greenhouse land occupation. It adds no second
+tunnel, irrigation water or land transformation. The UVEK 2026
+biosphere does not distinguish greenhouse occupation and reports
+irrigated annual crop as a proxy. The native Malaysian oil-palm
+inventory, by contrast, already records its occupation under the
+historical intensive-forest category. The Swiss straw mixes carry
+occupation in their upstream farms. Neither case is a missing land
+exchange. The rest-of-world greenhouse tomato case does not inherit
+the Spanish approval because its irrigation supply spans many regions
+rather than using Almería's local water system.
+`FOEN tomato inventory, section 2.4.5 and Figures 6 and 32 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/report_tomatoes_and_beans.pdf.download.pdf/report_tomatoes_and_beans.pdf>`_,
+`Jungbluth et al., Malaysian oil palm, section 6.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf#page=116>`_.
+
 The Malaysian and rest-of-world oil-mill producer links now use native
 solid palm kernel meal, not palm kernel oil. The native and source
 inventories use the same underlying mill process and different

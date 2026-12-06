@@ -16026,3 +16026,59 @@ def test_german_block_lineage_does_not_approve_the_other_regional_recipes():
         for issue in refused.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == {(key, "reject") for key in keys}
+
+
+@pytest.mark.parametrize(
+    ("target", "occupation", "categories"),
+    [
+        (TARGET, "Occupation, annual crop, greenhouse", ("natural resource", "land")),
+        (
+            BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026")),
+            "Occupation, annual crop, irrigated",
+            ("resources", "unspecified"),
+        ),
+    ],
+)
+def test_almeria_tomato_helper_adds_site_area_not_a_second_greenhouse(target, occupation, categories):
+    from scripts.audit_clic_uvek_2025 import reviewed_helper_provenance
+
+    document = foreground({**rule("bp-9b3a9fa82c2d7fc2")["source"], "type": "technosphere", "amount": 2.5})
+    before = deepcopy(document.data)
+    result = execute_background_migration(
+        document, target, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    recipe_id = helper["brightpath_conversion"]["recipe_id"]
+    assert recipe_id == "uvek-almeria-tomato-greenhouse-land"
+    assert reviewed_helper_provenance(load_uvek_technosphere_resource())[recipe_id] == "uvek_or_public"
+    assert (parent["exchanges"][1]["input"][1], parent["exchanges"][1]["amount"]) == (helper["code"], 2.5)
+    production, tomatoes, area = helper["exchanges"]
+    assert (production["type"], production["amount"], production["unit"]) == ("production", 1, "kilogram")
+    assert (tomatoes["type"], tomatoes["name"], tomatoes["location"], tomatoes["amount"]) == (
+        "technosphere",
+        "Tomatoes conventional, hors-sol, at greenhouse",
+        "ES",
+        1,
+    )
+    assert (area["type"], area["name"], tuple(area["categories"]), area["unit"]) == (
+        "biosphere",
+        occupation,
+        categories,
+        "square meter-year",
+    )
+    assert area["amount"] == pytest.approx(0.076923)
+    assert any(issue.code == "migration.recipe_biosphere_approximation" for issue in result.report.issues) == (
+        target != TARGET
+    )
+    assert document.data == before
+
+
+def test_almeria_tomato_approval_does_not_substitute_the_global_irrigation_mix():
+    key = "bp-511c85ec6337b19f"
+    document = foreground({**rule(key)["source"], "type": "technosphere", "amount": 2.5})
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is document and not result.report.changes
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (key, "reject")

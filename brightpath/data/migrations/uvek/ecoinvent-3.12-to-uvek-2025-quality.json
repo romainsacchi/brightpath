@@ -197448,10 +197448,46 @@
       }
     },
     "bp-511c85ec6337b19f": {
-      "disposition": "pending",
-      "family": "fresh tomato greenhouse and substrate",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","PE","cubic meter"],"inventory_sha256": "fd5947c33ab7b4e13c6cb1efe543612a7a854439a4e6842153e30b1613681d89","metadata_sha256": "b61dd9812b1157d270dd3cb5db4ec022d58e068b6732cb5e3d443654cac6f36a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","PH","cubic meter"],"inventory_sha256": "27842fba47b5bb6327556ad1e7f1c93de264d70ac7cc36da4439a94b95a088ce","metadata_sha256": "0b3545a78fe6bfafd7f576bf22bf79e91e97542ffe23fc939311c7ef16ae949f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","TN","cubic meter"],"inventory_sha256": "9c5742c8106421b5597bbc23ea50aee5a8a549bd424b6360dedc964ca929a2cb","metadata_sha256": "99240ee999c0886ad724e85c9251788a2d19234c4472f369ab186692bfbda173","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","CO","cubic meter"],"inventory_sha256": "df744015717abf14eed14c0b8b44c13e298adac8ddee8fbb862aa9deb4e430b1","metadata_sha256": "688f44d97679914db9eb287afe48fa3dbf85b2461a6ebe1e87033a38eef6d00b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for irrigation","irrigation","MY","cubic meter"],"inventory_sha256": "a4c1bb0933a35ba6327962f550ce6c17b2d537cc6dcaa5f904a03d26bf66214b","metadata_sha256": "9b6902793ef88f92061880de078a79410c60ebe5da422e33e43bb623b5d0fe19","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","US","cubic meter"],"inventory_sha256": "1eb3c0557cf5606848fa1d7596c76ddbfede776bb88055302760452ce294b694","metadata_sha256": "4180b60bc17024617930675efe5d45c992f34051b1dc0d969127b128499fa192","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","MA","cubic meter"],"inventory_sha256": "bc4e82cbb71269fa2d8a13974e718f08226717581053edc67953982b1c0e7ab9","metadata_sha256": "b0216663716e9561206db7306cdd31ddaa62b5e43bdf181debb9f2a5c67b9320","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","BR","cubic meter"],"inventory_sha256": "c2990a9bc6d07965209a2119019ec69af00c1f6e1c25bdff5e01db7eaa5f772a","metadata_sha256": "dd7f3761de1e3593062bfda6bcdf74a30659d88ba5bdfc3768341d9e9e560d01","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","FR","cubic meter"],"inventory_sha256": "1714ab37ea282f6b87cd768e9e07d1ed6ddf90a6d21c695de9efa463f83e1a48","metadata_sha256": "d2a6a230f3cbf6ae3cc1f88356c9c9eac0cfe32c0fe936a3620a46763f9c1a1e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for irrigation","irrigation","DE","cubic meter"],"inventory_sha256": "91b7c86adc3ef2eb9290c2c265aa48b94d207fb416e4308ed431a2b63344238b","metadata_sha256": "57e98a20fda27d1bd1990ef69da937c436d3c4bd821564af525f4e6cdb0a9f6b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","RoW","cubic meter"],"inventory_sha256": "043d959ae2e545dddd74f091b89c6d26dd351b13f5cfc807cbb78f042f4422db","metadata_sha256": "d1b542447f2485510d11bce1cf074f343e0e0d6bacd588f6e47d45f14b18af64","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","CA-QC","cubic meter"],"inventory_sha256": "cf8300f8f3b0d9523dcd851d2a96b442ddf92c991f4c5566ed6840ae0b999de2","metadata_sha256": "ed35cfe63582acc75562b286005d32a2d9ac84beb83d2b3dd46a72e0c9f1474e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","CH","cubic meter"],"inventory_sha256": "21b9ee529e07054eb33c740e26011a47438444e906e62a4c9d517f8f4f0ee193","metadata_sha256": "7511f92e7f78527637cc726d315a7567fc9f633fe0eb37f1bbc1f10f31665eca","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","ZA","cubic meter"],"inventory_sha256": "5dfe2ef3748b0ea518bb9368955cb8558a3ffd6a25db99b3b3000abe28cac370","metadata_sha256": "ef8f6117b361ea79765c3af9b3435ecc5f28498b28cf210f699d84517f9bd8d1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","IN","cubic meter"],"inventory_sha256": "1693406adf3046f9641af9227a3a34552a14254158b3c567b83358fbda96c2b5","metadata_sha256": "7e3bf6f5fd9d5e19e5af4101abc11e19e7887c6eafd2d32db4ca92f5c90b5553","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for irrigation","irrigation","CN","cubic meter"],"inventory_sha256": "bf8376b7993655b03999af9517b41569c9da1ae55aee2fc1bfdf707d78601c07","metadata_sha256": "8ab576972836bcc8cca2150000b855bce5e2d6051bd63d3115ea23924590d1e4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 31},"identity": ["Tap water, desalinated sea water, at user","Tap water, desalinated sea water, at user","ES","kilogram"],"inventory_sha256": "a9c832c456ce2e07e0112773e705836cdb61ae770f1c8af47b936d93f424c4f0","metadata_sha256": "6ec6a325534725f87cba1fd75d6b621aaeb89ddc4df7d30106093261c53ce0ee","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "rest-of-world greenhouse irrigation is not the Almeria water supply",
       "fingerprint": "66b11af8ed9c0f3871aacf575a2620ded314a1edf7630db7c166adeb13ad2503",
-      "reason": "Both references grow tomatoes in an unheated greenhouse. The Spanish soilless substrate and desalinated-water model need evidence as a proxy for the separate region.",
+      "reason": "The rest-of-world greenhouse inventory starts from the Spanish cultivation method, but the actual irrigation purchases cover many regions and do not buy the Spanish irrigation supply. The native candidate takes natural water separately and purchases Spanish desalinated water. This material change to water sourcing is independent of the repaired greenhouse occupation and is not a simple region relabel. Do not replace the multi-region mix with this single local water system. The separate Spanish mapping uses the land correction and is unchanged. Evidence: exact read-only ecoinvent 3.12 cut-off crop and irrigation links; UVEK 2025 tomato and desalination link; FOEN tomato inventory section 2.4.3 and Figure 32.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 410},"identity": ["tomato production, fresh grade, in unheated greenhouse","tomato, fresh grade","RoW","kilogram"],"inventory_sha256": "f7252a08b88f2fd5b8c045afcdde9ed60c942093d9f6c637a83f1505a7caa4b4","metadata_sha256": "3cc6fea2901407d6b78dfe6cfc66efda7d56aed61d51bb942202d074d6e93f88","reference_outputs": [[1.0,true]]
         },
@@ -372550,10 +372586,16 @@
     },
     "bp-9b3a9fa82c2d7fc2": {
       "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 20},"identity": ["Tomatoes conventional, hors-sol, at greenhouse","Tomatoes conventional, hors-sol, at greenhouse","ES","kilogram"],"inventory_sha256": "732f4e8b73c30276a5ffcaccbec576083dafbc2eeff1d9e47d97216709b615de","metadata_sha256": "cb4ea5f45a81663e26bdb2a3ba5d9d86a1119d61a2fd6309b51508924ba973d8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["Plastic tunnel, type almeria","Plastic tunnel, type almeria","ES","square meter-year"],"inventory_sha256": "139e2deac6678a122c675f658c0772c2e9d4fd6a71255affde85c896060aa298","metadata_sha256": "7559f1ca80c4b65e315ed2e55db9b205312c5dcfc5dd4f8a6385d4600a33c762","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
       "disposition": "keep",
-      "family": "fresh tomato greenhouse and substrate",
-      "fingerprint": "d83664895e31c899bfc7c05542a65f0a173f2de2610a8a83b33a07c072646049",
-      "reason": "Both references supply fresh tomatoes from unheated, soilless greenhouses in Almeria. The UVEK model uses different water supply, greenhouse infrastructure and auxiliary energy.",
+      "family": "Almeria tomatoes with documented greenhouse land occupation",
+      "fingerprint": "9229cc6237e4dd017053887d114f8c613282ef61b27eeb3a8170bb132333e88f",
+      "reason": "Supplies a positive kilogram of fresh tomatoes from unheated soilless greenhouses in Almeria. Keep the UVEK tomato supplier, including the existing tunnel infrastructure, irrigation and electricity. The original study assigns the direct site occupation to the tunnel, but neither the exact native tomato nor its exact tunnel inventory records that elementary flow. Restore the field occupation at one square metre-year per square metre-year of greenhouse service consumed per kilogram, using the native tunnel coefficient as corroborated by Figure 32. Use the distinct greenhouse occupation flow in the 2025 biosphere. UVEK 2026 uses irrigated annual crop as a reported proxy because the greenhouse flow is absent. This adds no irrigation water, transformation or second tunnel. The underlying dataset is unchanged. The Spanish native yield, water and infrastructure differ from ecoinvent. Do not extend it to other greenhouse regions. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/report_tomatoes_and_beans.pdf.download.pdf/report_tomatoes_and_beans.pdf (Kägi et al., section 2.4.5, Figures 5–6 and 32). | Exact separate and complete UVEK 2025 reference, tomato and tunnel exchange checks, and ecoinvent 3.12 cut-off source identity.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 41},"identity": ["tomato production, fresh grade, in unheated greenhouse","tomato, fresh grade","ES","kilogram"],"inventory_sha256": "7327fcae7de6ebdb7ef8845de9dac841722e1f4a47b5aa4e2d051b1efdd0e0a1","metadata_sha256": "c7f6ced3384124f53e6ed0557a795acb4e7489c7efd4658e0416be255f701184","reference_outputs": [[1.0,true]]
         },
@@ -481884,7 +481926,7 @@
       "disposition": "keep",
       "family": "same fresh Malaysian palm fruit at the farm gate",
       "fingerprint": "e71066249773c7110070ef38075d3b12af2b30badb846f2e9bb74497a23f1184",
-      "reason": "Both supply the same fresh bunches at matching moisture and crop yield after field-to-farm transport. Native UVEK models input freight and some farm operations differently. The ecoinvent update uses a different land-use change model and emissions for the same Malaysian cultivation function.",
+      "reason": "Both supply the same fresh bunches at matching moisture and crop yield after field-to-farm transport. Native UVEK models input freight and some farm operations differently. The ecoinvent update uses a different land-use change model and emissions for the same Malaysian cultivation function. The native crop area is not missing. The original oil-palm inventory records plantation occupation as intensive short-cycle forest, whereas ecoinvent 3.12 records permanent crop. The quantities are similar but methods may assign different impacts to those categories. This is not an approval for forest clearing or an adjustment to the native land-use changes. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf#page=116 (section 6.8, legacy modelling convention).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 19},"identity": ["palm fruit bunch production","palm fruit bunch","MY","kilogram"],"inventory_sha256": "a8c23d20bb3e865c84b0c39118c8fbae2ac7bd15b742258c438d78b6501a88a1","metadata_sha256": "833d657afb38abf54ae5b7541b9d92ebb519ded8e86f3d0b43c0a4cc8e82b337","reference_outputs": [[1.0,true]]
         },
