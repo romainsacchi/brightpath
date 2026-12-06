@@ -7343,6 +7343,20 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_cumenesulfonate_does_not_map_to_inorganic_salts():
+    rejected = ("bp-b754156ec9e348cf", "bp-88c1df5f9a354646", "bp-f51f76c3f274816c")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.0002} for key in rejected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == original
+    blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == dict.fromkeys(
+        rejected, "reject"
+    )
+    assert all("different inorganic salt" in issue.message for issue in blocked)
+
+
 def test_south_china_lead_adhesive_approval_is_limited_to_the_archived_purchase():
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()

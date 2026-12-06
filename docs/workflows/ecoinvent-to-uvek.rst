@@ -10752,9 +10752,21 @@ metal. The scoped match uses the same filled epoxy at the German UVEK
 factory gate and preserves the exact archived mass. Omitted finished
 delivery accounted for about 2% of the adhesive market's climate score
 and at most 5.7% across the EF 3.1 screen. The native adhesive itself has
-a higher particulate-matter formation score. The separate hydrotrope
-remains unlinked.
+a higher particulate-matter formation score. This approval reproduces
+the material named in the RAWCLIC workbook, not a measured grade at the
+original site. The separate sodium cumenesulfonate link remains blocked.
+RAWCLIC traces the route to Gao et al. Other lead-refining studies make
+lignosulfonate and animal glue plausible in this electrolyte, but do not
+establish the two additives or their concentrations at this site. The
+Polish shaft-furnace study, by contrast, explicitly names sodium
+lignosulfonate. Do not reuse that interpretation for the Chinese plant.
+For a confirmed cumenesulfonate purchase, the public ERASM inventory is
+a cradle-to-gate benchmark, not a set of foreground inputs that can be
+linked to UVEK without also including its background inventory.
 `RAWCLIC lead workbook, PR2_Pb_CN_South row 37 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC source trace, supplement 3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
+`Gao et al., South China lead smelter <https://doi.org/10.1016/j.jclepro.2023.137796>`_,
+`ERASM sodium cumenesulfonate inventory package <https://www.erasm.org/publication/erasm-sle-project-ilcd-compliant-dataset-2/>`_.
 
 The Jiangxi lead-concentration inventory (4618) uses the native
 European aniline plant for the study's phenylamine reagent and the

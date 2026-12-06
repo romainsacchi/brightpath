@@ -330887,10 +330887,14 @@
       }
     },
     "bp-88c1df5f9a354646": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cumene","cumene","RER","kilogram"],"inventory_sha256": "e715e60d6eed00c878aa31951753f651e02e37875866d57481a37e2fe7d54ecb","metadata_sha256": "9512ec6c9861573b14d2e72cb45ecdc9a4ac4e8a49ec8ed404a0b218ba0070ac","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "reject",
-      "family": "different industrial chemical reference",
+      "family": "organic hydrotrope is not an inorganic sodium salt",
       "fingerprint": "53d1ce9ff3db82c396b61d7971bb0be0cce355a1bec5a7c6ee89ae2a0a370284",
-      "reason": "The positive source reference supplies sodium cumenesulfonate, and the target supplies sodium sulphate, powder, production mix. The chemicals have distinct identities and cannot be substituted per kilogram.",
+      "reason": "The source supplies the organic hydrotrope sodium cumenesulfonate per positive kilogram; the native candidate is a different inorganic salt. The independently published ERASM reference is a European factory-gate LCI result per active mass, with energy, wastewater and upstream production already aggregated. It is useful as a benchmark, but it does not isolate plant feeds, utilities and treatment for a compact helper with UVEK supply links. An unverified stoichiometric model using native cumene would not establish those boundaries. Supply evidence: exact local source and native inventories; https://www.erasm.org/wp-content/uploads/2022/07/30-ERASM-Environmental-Fact-Sheet-Sodium-Cumene-Sulphonate.pdf#page=2; https://www.erasm.org/publication/erasm-sle-project-ilcd-compliant-dataset-2/ (ILCD process 5330ac75-bdd3-4be0-9910-aca2ce116954).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 9},"identity": ["sodium cumenesulfonate production","sodium cumenesulfonate","RER","kilogram"],"inventory_sha256": "481a9996056a5c75a45f6c2463df4a383a6122b9a8ee2772fc3e324066fff858","metadata_sha256": "77eaec5639a703573c86673ea074a41c52dfa20158b870202d0fd10d569c2108","reference_outputs": [[1.0,true]]
         },
@@ -436949,10 +436953,24 @@
       }
     },
     "bp-b754156ec9e348cf": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 9},"identity": ["sodium cumenesulfonate production","sodium cumenesulfonate","RER","kilogram"],"inventory_sha256": "481a9996056a5c75a45f6c2463df4a383a6122b9a8ee2772fc3e324066fff858","metadata_sha256": "77eaec5639a703573c86673ea074a41c52dfa20158b870202d0fd10d569c2108","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 17},"identity": ["sodium cumenesulfonate production","sodium cumenesulfonate","RoW","kilogram"],"inventory_sha256": "35ba9a6b0371d1fc72f97e1b9befd3c171b8549a5f5058541b2ea46e6a917c5b","metadata_sha256": "b54663c0488008aad1e036281af1a60a99f3191c871c49a13e7a1a23db92e50f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "reject",
-      "family": "sodium cumenesulfonate replaced by sodium persulfate",
+      "family": "organic hydrotrope is not an inorganic sodium salt",
       "fingerprint": "dc0aeb74f4f097c7f272a5172fb6734ad9150f5a0169599b6b742d8c57000368",
-      "reason": "The source supplies an aryl sulfonate. The native target supplies a different inorganic salt and does not preserve its chemical function.",
+      "reason": "The source supplies the organic hydrotrope sodium cumenesulfonate per positive kilogram; the native candidate is a different inorganic salt. The independently published ERASM reference is a European factory-gate LCI result per active mass, with energy, wastewater and upstream production already aggregated. It is useful as a benchmark, but it does not isolate plant feeds, utilities and treatment for a compact helper with UVEK supply links. An unverified stoichiometric model using native cumene would not establish those boundaries. The global market adds multiple freight modes to the two inspected plants. Resolve original foreground intent before selecting a supplier. CLIC 4507 uses this link as a proxy for the sodium lignosulfonate specified by the Polish shaft-furnace study. This would not be corrected by an actual cumenesulfonate supply. CLIC 4622 uses the same archive link at a much smaller dose beside fluosilicic acid and a separate adhesive proxy. The RAWCLIC supplement traces the route to Gao et al.; other lead electrorefining studies make lignosulfonate and animal glue plausible, but they do not identify the substance, salt or concentration at this site. Do not transplant the confirmed Polish correction or assume that the lead workbook identifies the original plant additive. Foreground evidence: https://zenodo.org/records/24278693 (4507 and 4622), https://media.springernature.com/original/springer-static/esm/art:10.1111%2Fjiec.12369/MediaObjects/44498_2016_2002009_MOESM1_ESM.pdf (Table S3), https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (References_FullList row 368 and LCI_Review&Analysis_Details row 480), https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR2_Pb_CN_South rows 36 to 38), https://doi.org/10.1016/j.jclepro.2023.137796, https://castjournals.cast.org.cn/joweb/kygczz/EN/1236334637220418330 and https://patents.google.com/patent/CN116623232A/en (independent comparisons only). Supply evidence: exact local source and native inventories; https://www.erasm.org/wp-content/uploads/2022/07/30-ERASM-Environmental-Fact-Sheet-Sodium-Cumene-Sulphonate.pdf#page=2; https://www.erasm.org/publication/erasm-sle-project-ilcd-compliant-dataset-2/ (ILCD process 5330ac75-bdd3-4be0-9910-aca2ce116954).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sodium cumenesulfonate","sodium cumenesulfonate","GLO","kilogram"],"inventory_sha256": "030e9016dd4474033edd88c661ff33329d7c0615331c3713c911a5223ecb6cb8","metadata_sha256": "7c3b48cca4e03aac78d5e46c46e86239b3ab6d8745ea4e78ec38f1bc24e67ebc","reference_outputs": [[1.0,true]]
         },
@@ -580330,10 +580348,14 @@
       }
     },
     "bp-f51f76c3f274816c": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for cumene","cumene","RoW","kilogram"],"inventory_sha256": "247ea44c7c31b209e36e5adb18975c9e285b947744227b8d17f89f316781dd80","metadata_sha256": "ccab53bd0142e26a6992794b35ac7178b4cb70045ad599ad6e64a03585fdb6cd","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "reject",
-      "family": "sodium cumenesulfonate replaced by sodium persulfate",
+      "family": "organic hydrotrope is not an inorganic sodium salt",
       "fingerprint": "e29b319d66d3d49c2f817c84f295ed15cf15bd4550db7c18d8d90e687a9e766c",
-      "reason": "The source supplies an aryl sulfonate. The native target supplies a different inorganic salt and does not preserve its chemical function.",
+      "reason": "The source supplies the organic hydrotrope sodium cumenesulfonate per positive kilogram; the native candidate is a different inorganic salt. The independently published ERASM reference is a European factory-gate LCI result per active mass, with energy, wastewater and upstream production already aggregated. It is useful as a benchmark, but it does not isolate plant feeds, utilities and treatment for a compact helper with UVEK supply links. An unverified stoichiometric model using native cumene would not establish those boundaries. Supply evidence: exact local source and native inventories; https://www.erasm.org/wp-content/uploads/2022/07/30-ERASM-Environmental-Fact-Sheet-Sodium-Cumene-Sulphonate.pdf#page=2; https://www.erasm.org/publication/erasm-sle-project-ilcd-compliant-dataset-2/ (ILCD process 5330ac75-bdd3-4be0-9910-aca2ce116954).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 17},"identity": ["sodium cumenesulfonate production","sodium cumenesulfonate","RoW","kilogram"],"inventory_sha256": "35ba9a6b0371d1fc72f97e1b9befd3c171b8549a5f5058541b2ea46e6a917c5b","metadata_sha256": "b54663c0488008aad1e036281af1a60a99f3191c871c49a13e7a1a23db92e50f","reference_outputs": [[1.0,true]]
         },
