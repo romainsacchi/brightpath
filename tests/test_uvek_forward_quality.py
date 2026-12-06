@@ -13485,6 +13485,48 @@ def test_paint_waste_preserves_reviewed_collection_and_plant_services():
 
 
 @pytest.mark.parametrize(
+    "rule_id",
+    [
+        "bp-140ec11a2249df32",
+        "bp-51adc5c6e5d5b0e1",
+        "bp-6f79ff8bef49a0d2",
+        "bp-b4d73203212ff378",
+        "bp-cd57bbd32a0407b9",
+        "bp-ced701233b64696a",
+    ],
+)
+def test_legacy_generic_municipal_incineration_preserves_wet_mass(rule_id):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2.25})
+    before = deepcopy(original.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
+
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    exchange = dataset["exchanges"][1]
+    target = "Disposal, municipal solid waste, 22.9% water, to municipal incineration"
+    assert (exchange["name"], exchange["reference product"], exchange["location"], exchange["unit"]) == (
+        target,
+        target,
+        "CH",
+        "kilogram",
+    )
+    assert exchange["amount"] == 2.25 and original.data == before
+
+
+def test_municipal_incineration_proxy_does_not_apply_to_a_country_specific_waste_mix():
+    rule_id = "bp-0cffc82bfb1bb536"
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2.25})
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "reject"
+        for issue in result.report.issues
+    )
+
+
+@pytest.mark.parametrize(
     "rule_id,target_name,location,unit",
     [
         ("bp-cd714cd64a0028f4", "Textile, woven cotton, at plant", "GLO", "kilogram"),

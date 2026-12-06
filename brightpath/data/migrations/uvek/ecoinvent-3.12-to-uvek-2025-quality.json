@@ -46444,6 +46444,7 @@
       }
     },
     "bp-140ec11a2249df32": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for bottom ash, MSWI, municipal solid waste","bottom ash, MSWI, municipal solid waste","TR","kilogram"],"inventory_sha256": "b42b92a42a4479128e98859ebc4ccd28353bd17737b5b3f873b3619c27601837","metadata_sha256": "5e1e9bf12a522770418b560eff403fca1c32fe840210a5e07afcd7d8a3e39da6","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -46454,12 +46455,22 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["aluminium scrap, post-consumer, prepared for melting, Recycled Content cut-off","aluminium scrap, post-consumer, prepared for melting","GLO","kilogram"],"inventory_sha256": "b7782e89edbd48c5bef123c52aa02d2239d5572337dadb8b44831d81ae16f6f8","metadata_sha256": "f06a166a9fcba4263762ade43cfc7e5f8d4ba0aee39553828abf43c2062ff4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["copper scrap, sorted, pressed, Recycled Content cut-off","copper scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "17222451acc0c4d9b51dd25a37a0dfbeb6aaa036883de2964096d1e88c467c4a","metadata_sha256": "43b20092831dea12d9ae4445aa363038da246fabb002cd5fd0249c8dbd792b28","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["iron scrap, sorted, pressed, Recycled Content cut-off","iron scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "f5907964b9bbc9c3d9e44621f7cc7b616c06b2f52d4469c827a2f8115babf9f7","metadata_sha256": "86a3cd2221821a1342bc33f25059771dd69a3c88be284331f9d0c78b9adc3952","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 2},"identity": ["treatment of bottom ash, MSWI, municipal solid waste, slag compartment","bottom ash, MSWI, municipal solid waste","TR","kilogram"],"inventory_sha256": "526170563cfb099e8df0e559f63c9e43f3a769b4c625089acbf73a8c89f7d77f","metadata_sha256": "8dede549cf108e9e659e9e858558128e383eeedbd69c605b1ff4e3f63b314462","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 4},"identity": ["treatment of residues, MSWI, municipal solid waste, residual material landfill","residues, MSWI, municipal solid waste","TR","kilogram"],"inventory_sha256": "35d4f5d88bb546dfcbd52343902e95ebe48f93632e5437c6fcf9ad0dfaef2ec1","metadata_sha256": "553aa522f9196274f6cfdd93b2bf2f98c414f2112ef5dfd69b25842390d4e188","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy municipal incineration residue paths under review",
+      "disposition": "keep",
+      "family": "legacy generic municipal incineration with controlled residue disposal",
       "fingerprint": "99c839c58ec517289e84a02f0e45d2b01127d8d421b3874677713f88e6a06d59",
-      "reason": "Both use an average municipal waste composition with about 23% water. The source applies a generic incineration technology model but routes bottom ash and filter residues through its regional markets. Equivalence of those routes to the Swiss UVEK treatment still needs evidence.",
+      "reason": "The source uses the legacy generic model for mixed municipal waste, not a measured national waste composition or plant. The UVEK Swiss proxy also accepts one wet kilogram of mixed municipal waste at about 23% water, at the incinerator gate without incoming waste collection. Both treat bottom ash in a slag compartment and send fly ash and scrubber residues to controlled residual landfill with cement stabilization. UVEK combines those branches into the disposal inventory, with different ash masses, residue freight, stabilization, flue-gas inputs and Swiss background suppliers. The source lists recovered metal scrap as exchanges to burden-free cut-off nodes, not products to transfer to the foreground. Neither waste reference supplies useful heat or electricity to the caller. Supplier-level EF 3.1 climate scores are close, but the UVEK proxy scores materially lower in water use and higher in ionising radiation. These differences are not corrected by the mapping. Keep the unchanged wet mass with a reference sign reversal at medium confidence. This proxy does not apply to country-specific waste composition or hazardous incineration. Evidence: exact read-only supplier and downstream reference checks, direct fossil and biogenic carbon dioxide and EF 3.1 screening. https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (wet-waste, slag and residual landfill boundaries) and https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=81 (separation of incineration residue treatments).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 17},"identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","TR","kilogram"],"inventory_sha256": "07f494ce3c7a0d2f4bf1af18c2a37d746cd1b59d31b84273e4d752fd597f3bf5","metadata_sha256": "cc11141eb74a640da390167b424de1ca9d23d695012428861adc14eaaa3fc314","reference_outputs": [[-1.0,true]]
         },
@@ -192160,6 +192171,7 @@
       }
     },
     "bp-51adc5c6e5d5b0e1": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for bottom ash, MSWI, municipal solid waste","bottom ash, MSWI, municipal solid waste","CA","kilogram"],"inventory_sha256": "ec8a9479b5edb1fa7ca3b507b534d85e0fcffe6aeb6b4be11c8e4a3bb1eac4e1","metadata_sha256": "968917f501638913397ffa0d66ad6bafa6ca7b2f8c235bbe4ac9362ed41b1999","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -192170,12 +192182,22 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["aluminium scrap, post-consumer, prepared for melting, Recycled Content cut-off","aluminium scrap, post-consumer, prepared for melting","GLO","kilogram"],"inventory_sha256": "b7782e89edbd48c5bef123c52aa02d2239d5572337dadb8b44831d81ae16f6f8","metadata_sha256": "f06a166a9fcba4263762ade43cfc7e5f8d4ba0aee39553828abf43c2062ff4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["copper scrap, sorted, pressed, Recycled Content cut-off","copper scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "17222451acc0c4d9b51dd25a37a0dfbeb6aaa036883de2964096d1e88c467c4a","metadata_sha256": "43b20092831dea12d9ae4445aa363038da246fabb002cd5fd0249c8dbd792b28","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["iron scrap, sorted, pressed, Recycled Content cut-off","iron scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "f5907964b9bbc9c3d9e44621f7cc7b616c06b2f52d4469c827a2f8115babf9f7","metadata_sha256": "86a3cd2221821a1342bc33f25059771dd69a3c88be284331f9d0c78b9adc3952","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 2},"identity": ["treatment of bottom ash, MSWI, municipal solid waste, slag compartment","bottom ash, MSWI, municipal solid waste","CA","kilogram"],"inventory_sha256": "3f4562b08ecc03f6eb326750bde924150199b22978ab45d7edf6091ae786180b","metadata_sha256": "3e7d2501da840a914ec78c514b142f5e943b3801ef5931e7ef12fd408348f315","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 4},"identity": ["treatment of residues, MSWI, municipal solid waste, residual material landfill","residues, MSWI, municipal solid waste","CA","kilogram"],"inventory_sha256": "1abf9bdaeda951e3a785164131a282021b9a6c258b0152ce80a3147e17b87f3d","metadata_sha256": "6f082b753de7d1b2cd1e5fb3ac23e320e69fc65a7cfddcb0291d7ff6b0a3a08d","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy municipal incineration residue paths under review",
+      "disposition": "keep",
+      "family": "legacy generic municipal incineration with controlled residue disposal",
       "fingerprint": "f78f8b2223d5db2d6661b9f2bfb77457663accf16a71f72a2bd9c7621bdca952",
-      "reason": "Both use an average municipal waste composition with about 23% water. The source applies a generic incineration technology model but routes bottom ash and filter residues through its regional markets. Equivalence of those routes to the Swiss UVEK treatment still needs evidence.",
+      "reason": "The source uses the legacy generic model for mixed municipal waste, not a measured national waste composition or plant. The UVEK Swiss proxy also accepts one wet kilogram of mixed municipal waste at about 23% water, at the incinerator gate without incoming waste collection. Both treat bottom ash in a slag compartment and send fly ash and scrubber residues to controlled residual landfill with cement stabilization. UVEK combines those branches into the disposal inventory, with different ash masses, residue freight, stabilization, flue-gas inputs and Swiss background suppliers. The source lists recovered metal scrap as exchanges to burden-free cut-off nodes, not products to transfer to the foreground. Neither waste reference supplies useful heat or electricity to the caller. Supplier-level EF 3.1 climate scores are close, but the UVEK proxy scores materially lower in water use and higher in ionising radiation. These differences are not corrected by the mapping. Keep the unchanged wet mass with a reference sign reversal at medium confidence. This proxy does not apply to country-specific waste composition or hazardous incineration. The source residual-landfill stabilization uses Canadian cement. Evidence: exact read-only supplier and downstream reference checks, direct fossil and biogenic carbon dioxide and EF 3.1 screening. https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (wet-waste, slag and residual landfill boundaries) and https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=81 (separation of incineration residue treatments).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 17},"identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","CA","kilogram"],"inventory_sha256": "63d2045684502d0e1f8db47178b1eda68288d933dfee94f2a3260cb3be4ddb13","metadata_sha256": "29c4e224be5eb276656109987e62b2d8f72699e2dd642b2910ad39bf9a79de8f","reference_outputs": [[-1.0,true]]
         },
@@ -264570,6 +264592,7 @@
       }
     },
     "bp-6f79ff8bef49a0d2": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for bottom ash, MSWI, municipal solid waste","bottom ash, MSWI, municipal solid waste","TW","kilogram"],"inventory_sha256": "cbfe9f7f9e1314c04d450004505cd70983e8f45e2bf497be9869e913117660f9","metadata_sha256": "0adad15d4f7e5f6aa7266f20aab91a00f6055f45ebda6f62bb801d820c35f16a","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -264580,12 +264603,22 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["aluminium scrap, post-consumer, prepared for melting, Recycled Content cut-off","aluminium scrap, post-consumer, prepared for melting","GLO","kilogram"],"inventory_sha256": "b7782e89edbd48c5bef123c52aa02d2239d5572337dadb8b44831d81ae16f6f8","metadata_sha256": "f06a166a9fcba4263762ade43cfc7e5f8d4ba0aee39553828abf43c2062ff4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["copper scrap, sorted, pressed, Recycled Content cut-off","copper scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "17222451acc0c4d9b51dd25a37a0dfbeb6aaa036883de2964096d1e88c467c4a","metadata_sha256": "43b20092831dea12d9ae4445aa363038da246fabb002cd5fd0249c8dbd792b28","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["iron scrap, sorted, pressed, Recycled Content cut-off","iron scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "f5907964b9bbc9c3d9e44621f7cc7b616c06b2f52d4469c827a2f8115babf9f7","metadata_sha256": "86a3cd2221821a1342bc33f25059771dd69a3c88be284331f9d0c78b9adc3952","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 2},"identity": ["treatment of bottom ash, MSWI, municipal solid waste, slag compartment","bottom ash, MSWI, municipal solid waste","TW","kilogram"],"inventory_sha256": "13c5407a481b10204aab7ad7840e12938290e5f7932787f8004c3ffe0be8c458","metadata_sha256": "941ac52514ce16603f796f3f27bd820936752ea9e629a87f46c0b7f4efa3523e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 4},"identity": ["treatment of residues, MSWI, municipal solid waste, residual material landfill","residues, MSWI, municipal solid waste","TW","kilogram"],"inventory_sha256": "d412e97ab24a6e759d6b565b0c73d05fb2616b11f6e3dac855e9b537c09e2a3b","metadata_sha256": "7f2022db09b61291279ce4088d010e15bcc01a0bdcc8973632261db9c80d2934","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy municipal incineration residue paths under review",
+      "disposition": "keep",
+      "family": "legacy generic municipal incineration with controlled residue disposal",
       "fingerprint": "e5f7dfffa1b6ecef3d11a0829e1e2f6be262d1ada1715c40a3e79fc2d7c1a890",
-      "reason": "Both use an average municipal waste composition with about 23% water. The source applies a generic incineration technology model but routes bottom ash and filter residues through its regional markets. Equivalence of those routes to the Swiss UVEK treatment still needs evidence.",
+      "reason": "The source uses the legacy generic model for mixed municipal waste, not a measured national waste composition or plant. The UVEK Swiss proxy also accepts one wet kilogram of mixed municipal waste at about 23% water, at the incinerator gate without incoming waste collection. Both treat bottom ash in a slag compartment and send fly ash and scrubber residues to controlled residual landfill with cement stabilization. UVEK combines those branches into the disposal inventory, with different ash masses, residue freight, stabilization, flue-gas inputs and Swiss background suppliers. The source lists recovered metal scrap as exchanges to burden-free cut-off nodes, not products to transfer to the foreground. Neither waste reference supplies useful heat or electricity to the caller. Supplier-level EF 3.1 climate scores are close, but the UVEK proxy scores materially lower in water use and higher in ionising radiation. These differences are not corrected by the mapping. Keep the unchanged wet mass with a reference sign reversal at medium confidence. This proxy does not apply to country-specific waste composition or hazardous incineration. Evidence: exact read-only supplier and downstream reference checks, direct fossil and biogenic carbon dioxide and EF 3.1 screening. https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (wet-waste, slag and residual landfill boundaries) and https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=81 (separation of incineration residue treatments).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 17},"identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","TW","kilogram"],"inventory_sha256": "e235e1fb62d441a0db486711206053fa00d3f65dc48ce6801e4cf7a60d96662d","metadata_sha256": "537c6ba9e7acfe8bd1bd83436d0e2d0d84acf7aaefd81f6bea39d741cfd8f0d4","reference_outputs": [[-1.0,true]]
         },
@@ -422395,6 +422428,7 @@
       }
     },
     "bp-b4d73203212ff378": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for bottom ash, MSWI, municipal solid waste","bottom ash, MSWI, municipal solid waste","KR","kilogram"],"inventory_sha256": "36524fb39e35bd34b7045eccc87bfc9eb24e5d120b0658d1cb4b6e4ba779ec61","metadata_sha256": "4bd0f5df6a6811ea524206104f1f19878e45d1eff2c8b9fb41e599bfda57ed68","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -422405,12 +422439,22 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["aluminium scrap, post-consumer, prepared for melting, Recycled Content cut-off","aluminium scrap, post-consumer, prepared for melting","GLO","kilogram"],"inventory_sha256": "b7782e89edbd48c5bef123c52aa02d2239d5572337dadb8b44831d81ae16f6f8","metadata_sha256": "f06a166a9fcba4263762ade43cfc7e5f8d4ba0aee39553828abf43c2062ff4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["copper scrap, sorted, pressed, Recycled Content cut-off","copper scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "17222451acc0c4d9b51dd25a37a0dfbeb6aaa036883de2964096d1e88c467c4a","metadata_sha256": "43b20092831dea12d9ae4445aa363038da246fabb002cd5fd0249c8dbd792b28","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["iron scrap, sorted, pressed, Recycled Content cut-off","iron scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "f5907964b9bbc9c3d9e44621f7cc7b616c06b2f52d4469c827a2f8115babf9f7","metadata_sha256": "86a3cd2221821a1342bc33f25059771dd69a3c88be284331f9d0c78b9adc3952","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 2},"identity": ["treatment of bottom ash, MSWI, municipal solid waste, slag compartment","bottom ash, MSWI, municipal solid waste","KR","kilogram"],"inventory_sha256": "e98a70179f8dd146980d90e4f9dcaf226e4063ce558ac05e398d9f400beedb11","metadata_sha256": "127ab49484a50a5e76d4de0e89e41209a55292e959224bdf5a8eb71c3d27158b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 4},"identity": ["treatment of residues, MSWI, municipal solid waste, residual material landfill","residues, MSWI, municipal solid waste","KR","kilogram"],"inventory_sha256": "a3f2bfc8dbed516e997234030c4f345f7f514604545f893296caa2b585302dec","metadata_sha256": "a011088a267ae0572b4d8bef3c603e64dbc2f6879d74e35ce153bce078391389","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy municipal incineration residue paths under review",
+      "disposition": "keep",
+      "family": "legacy generic municipal incineration with controlled residue disposal",
       "fingerprint": "46090c20896ade5b06c841cb84129db8698be64063c06ecbea8cb882e8412e6f",
-      "reason": "Both use an average municipal waste composition with about 23% water. The source applies a generic incineration technology model but routes bottom ash and filter residues through its regional markets. Equivalence of those routes to the Swiss UVEK treatment still needs evidence.",
+      "reason": "The source uses the legacy generic model for mixed municipal waste, not a measured national waste composition or plant. The UVEK Swiss proxy also accepts one wet kilogram of mixed municipal waste at about 23% water, at the incinerator gate without incoming waste collection. Both treat bottom ash in a slag compartment and send fly ash and scrubber residues to controlled residual landfill with cement stabilization. UVEK combines those branches into the disposal inventory, with different ash masses, residue freight, stabilization, flue-gas inputs and Swiss background suppliers. The source lists recovered metal scrap as exchanges to burden-free cut-off nodes, not products to transfer to the foreground. Neither waste reference supplies useful heat or electricity to the caller. Supplier-level EF 3.1 climate scores are close, but the UVEK proxy scores materially lower in water use and higher in ionising radiation. These differences are not corrected by the mapping. Keep the unchanged wet mass with a reference sign reversal at medium confidence. This proxy does not apply to country-specific waste composition or hazardous incineration. Evidence: exact read-only supplier and downstream reference checks, direct fossil and biogenic carbon dioxide and EF 3.1 screening. https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (wet-waste, slag and residual landfill boundaries) and https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=81 (separation of incineration residue treatments).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 17},"identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","KR","kilogram"],"inventory_sha256": "f48bb3cedeba6a0bb03cd5a88a5ae7268bc709c03b3b6890bd5128aa69b30ff1","metadata_sha256": "f84fcd90356d210ee8bcc45f287cfee4ae427662584b6231a92b7f5c1cd83e08","reference_outputs": [[-1.0,true]]
         },
@@ -480724,6 +480768,7 @@
       }
     },
     "bp-cd57bbd32a0407b9": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for bottom ash, MSWI, municipal solid waste","bottom ash, MSWI, municipal solid waste","RU","kilogram"],"inventory_sha256": "f347e7222c95966cc00d7a0a0cb0d782b980b65cca439321988707c2dab5bd1b","metadata_sha256": "9fcbc02d18f014d8ed8d4d7beff14f7090762afab04c86ad06a083ee561adfee","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -480734,12 +480779,22 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["aluminium scrap, post-consumer, prepared for melting, Recycled Content cut-off","aluminium scrap, post-consumer, prepared for melting","GLO","kilogram"],"inventory_sha256": "b7782e89edbd48c5bef123c52aa02d2239d5572337dadb8b44831d81ae16f6f8","metadata_sha256": "f06a166a9fcba4263762ade43cfc7e5f8d4ba0aee39553828abf43c2062ff4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["copper scrap, sorted, pressed, Recycled Content cut-off","copper scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "17222451acc0c4d9b51dd25a37a0dfbeb6aaa036883de2964096d1e88c467c4a","metadata_sha256": "43b20092831dea12d9ae4445aa363038da246fabb002cd5fd0249c8dbd792b28","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["iron scrap, sorted, pressed, Recycled Content cut-off","iron scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "f5907964b9bbc9c3d9e44621f7cc7b616c06b2f52d4469c827a2f8115babf9f7","metadata_sha256": "86a3cd2221821a1342bc33f25059771dd69a3c88be284331f9d0c78b9adc3952","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 3},"identity": ["treatment of bottom ash, MSWI, municipal solid waste, slag compartment","bottom ash, MSWI, municipal solid waste","RU","kilogram"],"inventory_sha256": "9d661e6ae9fe3d292851667906d34397709437af7ce7fe2455872c0e75c5ccfc","metadata_sha256": "9b4ed18d5e87f1bb11409ef028d87b28b6d5ca1dbf4cad11df90d33ff4672223","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 6},"identity": ["treatment of residues, MSWI, municipal solid waste, residual material landfill","residues, MSWI, municipal solid waste","RU","kilogram"],"inventory_sha256": "4dfc3d2b5b245a5a42a15d8ddd454bef7677023f4622bf2ca5d04afae3d22544","metadata_sha256": "ab2cca400fd7eec9c14cda8b499343d6022b7e54ce4dc6c7320ebf365f5e7156","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy municipal incineration residue paths under review",
+      "disposition": "keep",
+      "family": "legacy generic municipal incineration with controlled residue disposal",
       "fingerprint": "c256666bf288213aa4dc8150aa95efa6573b25d03209d7de9179bfc12be0be57",
-      "reason": "Both use an average municipal waste composition with about 23% water. The source applies a generic incineration technology model but routes bottom ash and filter residues through its regional markets. Equivalence of those routes to the Swiss UVEK treatment still needs evidence.",
+      "reason": "The source uses the legacy generic model for mixed municipal waste, not a measured national waste composition or plant. The UVEK Swiss proxy also accepts one wet kilogram of mixed municipal waste at about 23% water, at the incinerator gate without incoming waste collection. Both treat bottom ash in a slag compartment and send fly ash and scrubber residues to controlled residual landfill with cement stabilization. UVEK combines those branches into the disposal inventory, with different ash masses, residue freight, stabilization, flue-gas inputs and Swiss background suppliers. The source lists recovered metal scrap as exchanges to burden-free cut-off nodes, not products to transfer to the foreground. Neither waste reference supplies useful heat or electricity to the caller. Supplier-level EF 3.1 climate scores are close, but the UVEK proxy scores materially lower in water use and higher in ionising radiation. These differences are not corrected by the mapping. Keep the unchanged wet mass with a reference sign reversal at medium confidence. This proxy does not apply to country-specific waste composition or hazardous incineration. The source residue treatment mixes European and rest-of-world backgrounds. Evidence: exact read-only supplier and downstream reference checks, direct fossil and biogenic carbon dioxide and EF 3.1 screening. https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (wet-waste, slag and residual landfill boundaries) and https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=81 (separation of incineration residue treatments).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 23},"identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","RU","kilogram"],"inventory_sha256": "1f693bfb2d5c4853ed7986ec322c4f42069cc8faf764af212aa409a647d064d2","metadata_sha256": "fea9b92dab91e6c0031dd6a4bb7634446e91eb1d6919c481d33dfc0f3bfeaa96","reference_outputs": [[-1.0,true]]
         },
@@ -483440,6 +483495,7 @@
       }
     },
     "bp-ced701233b64696a": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for bottom ash, MSWI, municipal solid waste","bottom ash, MSWI, municipal solid waste","JP","kilogram"],"inventory_sha256": "ffd80faf40911ae0051cf7f9279c5dc51ab1824cf0a02bff104a2b68fcc85830","metadata_sha256": "9d7e02f328a29df42ed768b07a31b556ea7d73c707545ade2e1339024e48744e","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -483450,12 +483506,22 @@
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, slag compartment","Process-specific burdens, slag compartment","CH","kilogram"],"inventory_sha256": "902b3e26981739c2a7f190d9b834abbf88322d8f1d69d9842fa57dbbb679a9fc","metadata_sha256": "69802cb0071506330b1f9faeb773c0ab93b0c49a9c85c95f44c1de80e5a32ef7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["aluminium scrap, post-consumer, prepared for melting, Recycled Content cut-off","aluminium scrap, post-consumer, prepared for melting","GLO","kilogram"],"inventory_sha256": "b7782e89edbd48c5bef123c52aa02d2239d5572337dadb8b44831d81ae16f6f8","metadata_sha256": "f06a166a9fcba4263762ade43cfc7e5f8d4ba0aee39553828abf43c2062ff4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["copper scrap, sorted, pressed, Recycled Content cut-off","copper scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "17222451acc0c4d9b51dd25a37a0dfbeb6aaa036883de2964096d1e88c467c4a","metadata_sha256": "43b20092831dea12d9ae4445aa363038da246fabb002cd5fd0249c8dbd792b28","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["iron scrap, sorted, pressed, Recycled Content cut-off","iron scrap, sorted, pressed","GLO","kilogram"],"inventory_sha256": "f5907964b9bbc9c3d9e44621f7cc7b616c06b2f52d4469c827a2f8115babf9f7","metadata_sha256": "86a3cd2221821a1342bc33f25059771dd69a3c88be284331f9d0c78b9adc3952","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 2},"identity": ["treatment of bottom ash, MSWI, municipal solid waste, slag compartment","bottom ash, MSWI, municipal solid waste","JP","kilogram"],"inventory_sha256": "7dd39a8bb8add8ffcfa7c592adfddcccd7b1d64508cd0d0c074b3cb6f14f73a4","metadata_sha256": "650b44a62c5ead02a461eb59a469178d4b7554fd56a26ef9da238f01f4c93b63","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 75,"production": 1,"technosphere": 4},"identity": ["treatment of residues, MSWI, municipal solid waste, residual material landfill","residues, MSWI, municipal solid waste","JP","kilogram"],"inventory_sha256": "c9de339c755cc7806b338ac86b46ebfd388fb396984a81e9e64cac81271d5ef3","metadata_sha256": "1d97e052d6d74fa7cc3722ea4ed423b51801ab6e2e2a06aa8c34ad045f28fe62","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "legacy municipal incineration residue paths under review",
+      "disposition": "keep",
+      "family": "legacy generic municipal incineration with controlled residue disposal",
       "fingerprint": "718f4b187b6ad1a0105bad354d4b01a1e372df89a3c57cc569261c06f0b0d700",
-      "reason": "Both use an average municipal waste composition with about 23% water. The source applies a generic incineration technology model but routes bottom ash and filter residues through its regional markets. Equivalence of those routes to the Swiss UVEK treatment still needs evidence.",
+      "reason": "The source uses the legacy generic model for mixed municipal waste, not a measured national waste composition or plant. The UVEK Swiss proxy also accepts one wet kilogram of mixed municipal waste at about 23% water, at the incinerator gate without incoming waste collection. Both treat bottom ash in a slag compartment and send fly ash and scrubber residues to controlled residual landfill with cement stabilization. UVEK combines those branches into the disposal inventory, with different ash masses, residue freight, stabilization, flue-gas inputs and Swiss background suppliers. The source lists recovered metal scrap as exchanges to burden-free cut-off nodes, not products to transfer to the foreground. Neither waste reference supplies useful heat or electricity to the caller. Supplier-level EF 3.1 climate scores are close, but the UVEK proxy scores materially lower in water use and higher in ionising radiation. These differences are not corrected by the mapping. Keep the unchanged wet mass with a reference sign reversal at medium confidence. This proxy does not apply to country-specific waste composition or hazardous incineration. Evidence: exact read-only supplier and downstream reference checks, direct fossil and biogenic carbon dioxide and EF 3.1 screening. https://www.doka.ch/13_II_WasteIncineration.pdf#page=17 (wet-waste, slag and residual landfill boundaries) and https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=81 (separation of incineration residue treatments).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 90,"production": 1,"technosphere": 17},"identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","JP","kilogram"],"inventory_sha256": "29ee6e02f48d31381efb6d0a45a9d00aab99e814c0a4b41379bdba0836a406dd","metadata_sha256": "1cfe785c8b011edfbfb094bfe2a034e153deba5f1be8bb514f7e1af86c1f720c","reference_outputs": [[-1.0,true]]
         },

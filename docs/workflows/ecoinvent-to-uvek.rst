@@ -22185,6 +22185,22 @@ plant treatments are unchanged.
 `Doka, Building material disposal, tables 3.21 and 3.22
 <https://www.doka.ch/13_V_building_material_disposal.pdf#page=36>`_
 
+The six legacy municipal incineration datasets labelled Canada, Japan,
+Russia, South Korea, Taiwan and Türkiye use a generic mixed-waste model,
+not a measured national waste mix. The Swiss UVEK proxy handles the same
+wet kilogram at the plant, without adding collection. Both inventories
+include bottom ash sent to a slag landfill and stabilized fly ash and
+scrubber residues sent to a residual landfill. The Swiss model has
+different auxiliary inputs, ash quantities and freight. Its modeled water
+use and ionising radiation can differ substantially even when climate
+scores are close. This is a medium-confidence match for the treatment
+service, not for those scores or for national waste mixes with different
+composition.
+`Doka, Waste incineration, section 2.2.1
+<https://www.doka.ch/13_II_WasteIncineration.pdf#page=15>`_,
+`ecoinvent v3.10 change report, section 6.1
+<https://ecoinvent.org/wp-content/uploads/2023/11/Change-Report-v3.10.pdf#page=81>`_
+
 The retained fibreboard links match the finished, factory-gate product and
 distinguish latex-bonded, adhesive-free and uncoated medium-density board.
 The recorded wood inputs and energy can differ. For sawdust, the retained
