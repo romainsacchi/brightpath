@@ -222740,20 +222740,99 @@
       }
     },
     "bp-5ec1f9f7a6103c98": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 3},"identity": ["market for leachate, SLF, inert waste","leachate, SLF, inert waste","RoW","cubic meter"],"inventory_sha256": "883a2759392e87c5e7ed0fd008a234b02052bc60deefbe6fb27f234e56a4f68d","metadata_sha256": "8ac02429bf73cfb21f979790b1ca8539d0db76a67ab520c9e6bfd6a78d8c5302","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 28,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for leachate, SLF, inert waste",
+            "leachate, SLF, inert waste",
+            "RoW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "883a2759392e87c5e7ed0fd008a234b02052bc60deefbe6fb27f234e56a4f68d",
+          "metadata_sha256": "8ac02429bf73cfb21f979790b1ca8539d0db76a67ab520c9e6bfd6a78d8c5302",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 64,"production": 1,"technosphere": 75},"identity": ["treatment of leachate, SLF, inert waste, wastewater treatment","leachate, SLF, inert waste","RoW","cubic meter"],"inventory_sha256": "c38d086b458363ce2c5284fffab0828744808601d7852118617ed8d39a8f3edd","metadata_sha256": "eb16aa69832018de9454bd08e6dd23a80c03d046b976fa7c95fc15d5523d238b","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 64,
+            "production": 1,
+            "technosphere": 75
+          },
+          "identity": [
+            "treatment of leachate, SLF, inert waste, wastewater treatment",
+            "leachate, SLF, inert waste",
+            "RoW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "c38d086b458363ce2c5284fffab0828744808601d7852118617ed8d39a8f3edd",
+          "metadata_sha256": "eb16aa69832018de9454bd08e6dd23a80c03d046b976fa7c95fc15d5523d238b",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "reject",
-      "family": "landfill-class",
-      "fingerprint": "c8ee3f51140511efae81c0cc1f124e5d6ee50f8bc39230cc1f562a17abd99dfa",
-      "reason": "The source treats inert material within a sanitary landfill with communal waste and treatment of collected leachate. The target is a dedicated construction waste landfill. Its operating and emission model describes a different landfill class.",
+      "disposition": "keep",
+      "family": "Cement-like inert material at sanitary landfill gate",
+      "fingerprint": "5c2b93fac66ab0b489ce0afb1edaba849dab053a5f6182e1d4da5a1e9d746507",
+      "reason": "The original construction-waste landfill was rejected because it does not provide the same treatment class. The replacement Swiss sanitary-landfill model treats the same cement-like inert material at the gate, includes collected leachate treatment and reports long-term groundwater releases. Its freight is for leachate sludge treatment, not collection of the incoming waste. Preserve the recorded kilograms and flip the sign once to express the positive treatment service. The native model uses Swiss utilities, site and leachate assumptions and nominal dry waste. The supplier-only EF 3.1 comparison gives about 20% higher climate change and 14% higher water use, 77% lower freshwater ecotoxicity and about 12 times the ionising radiation result. This is a treatment-function proxy, not an impact-equivalence claim or approval for landfill collection, mixed waste, battery waste or industrial residues of unspecified composition. Evidence: https://www.doka.ch/13_V_building_material_disposal.pdf#page=43 (Table 4.3, sanitary landfill versus other landfill classes) | Exact ecoinvent 3.12 cut-off and UVEK 2025 treatment reference, leachate and freight boundaries; read-only EF 3.1 supplier screen",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 50},"identity": ["treatment of inert waste, sanitary landfill","inert waste","RoW","kilogram"],"inventory_sha256": "a0e27d2e2e500b0d9fbbd2a775d790484490dc58127c0e6bd973f55a4fc2baa0","metadata_sha256": "10da1c3c7c6a4f62f164b7e189f49cbe02f7700b95c2c693ddaeaf9975ec1fe9","reference_outputs": [[-1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 71,
+            "production": 1,
+            "technosphere": 50
+          },
+          "identity": [
+            "treatment of inert waste, sanitary landfill",
+            "inert waste",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "a0e27d2e2e500b0d9fbbd2a775d790484490dc58127c0e6bd973f55a4fc2baa0",
+          "metadata_sha256": "10da1c3c7c6a4f62f164b7e189f49cbe02f7700b95c2c693ddaeaf9975ec1fe9",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 23,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Disposal, inert material, 0% water, to sanitary landfill",
+            "Disposal, inert material, 0% water, to sanitary landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "8a13e79cbc717ae3d7c39400f3174b3aacf8938a7a83520b2961c733fb0b0879",
+          "metadata_sha256": "6aa80235d48fd0c05808fdbe37cce4db2c2d04b5cb894602d8783d150bf398c8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

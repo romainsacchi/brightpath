@@ -2108,7 +2108,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4382, 6583, [11, 14], ["dross recycling", "non-aluminium metal scrap"]),
         (4406, 6607, [1, 5], ["nonionic polyacrylamide", "boron-bearing residues"]),
         (4409, 6610, [1, 4], ["nonionic polyacrylamide", "boron-bearing residues"]),
-        (4447, 6648, [7, 11, 21], ["28% solution", "natural gas by mass", "butyl xanthate"]),
+        (
+            4447,
+            6648,
+            [7, 11, 21, 30],
+            ["28% solution", "natural gas by mass", "butyl xanthate", "municipal solid waste deposition"],
+        ),
         *[
             (
                 consumer_id,

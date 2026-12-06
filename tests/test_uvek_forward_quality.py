@@ -66,6 +66,25 @@ def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rul
     )
 
 
+def test_inert_sanitary_landfill_keeps_treatment_mass_without_approving_collection():
+    key = "bp-5ec1f9f7a6103c98"
+    catalog = PackageCatalogProvider()
+    doc = foreground({**rule(key)["source"], "type": "technosphere", "amount": -2.5})
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, catalog, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == original
+    assert len(result.value.data) == 1
+    (_, exchange) = result.value.data[0]["exchanges"]
+    assert exchange["name"] == "Disposal, inert material, 0% water, to sanitary landfill"
+    assert exchange["unit"] == "kilogram" and exchange["amount"] == 2.5
+
+    waste_market = {**rule(key)["source"], "name": "market for inert waste"}
+    market_doc = foreground({**waste_market, "type": "technosphere", "amount": -2.5})
+    blocked = execute_background_migration(market_doc, TARGET, catalog, MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is market_doc
+
+
 def test_historical_zambian_tailings_approval_cannot_bypass_current_foreground_scope():
     from brightpath import DATA_DIR
 

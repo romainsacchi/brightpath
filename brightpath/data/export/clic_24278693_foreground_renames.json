@@ -2770,6 +2770,40 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "treatment of inert waste, sanitary landfill",
+        "inert waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The RAWCLIC workbook selects cement-like inert-waste treatment. Zhang et al. report only solid waste sent to sanitary landfill, and the TianGong baseline reconstruction labels the matching archived quantity municipal solid waste deposition. Neither establishes a cement-like or otherwise inert waste composition. Keep the recorded mass and the separate incineration exchange. Confirm the waste composition and applicable landfill service before assigning this exchange to a native supplier.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 30,
+          "archived_amount": -0.00439,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11367-021-01925-x (supplementary Table S4, generic solid waste landfill pathway)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (municipal solid waste deposition at the baseline amount)",
+        "https://zenodo.org/records/15075067 (RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 39)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for sulfur dioxide, liquid",
         "sulfur dioxide, liquid",
         "RER",

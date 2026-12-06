@@ -19131,6 +19131,13 @@ dependencies. The brine market gained a general match, but its two
 recorded CLIC uses stayed blocked on the foreground quantity basis. The
 same archive and original workbooks were used.
 
+The pinned replay at ``2d456da`` passed 4,391 records individually and
+3,706 with their foreground dependencies. It retained exactly the same
+passing IDs as ``e875c0c`` in both categories. The archive and both
+workbook evidence sets were unchanged. The mapping manifest and the
+foreground supplier evidence changed. Later supplier approvals are not
+included in this replay.
+
 The pinned replay at ``4c8b134`` tested all 4,731 published records with
 the same archive and vehicle and Premise workbook evidence. Exactly the
 same 4,390 records passed individually and the same 3,706 passed with
@@ -24836,6 +24843,26 @@ building-waste inventory.
 <https://www.doka.ch/13_V_building_material_disposal.pdf>`_,
 `Doka landfill models, section 3
 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf>`_.
+
+The rest-of-world sanitary landfill treatment for cement-like inert
+material now uses the matching Swiss treatment at the gate. Both
+models capture and treat short-term leachate and include long-term
+groundwater releases. Native freight covers leachate sludge treatment,
+not incoming waste collection. The conversion keeps the kilograms
+and flips the sign once. The Swiss model has different local utilities,
+leaching assumptions and moisture. Its supplier-only EF 3.1 result is
+about 20% higher for climate change and 77% lower for freshwater
+ecotoxicity. No market or different type of waste inherits approval.
+
+The Xinjiang cobalt sulfate inventory (4447) stays blocked on this
+exchange. Its archived supplier describes cement-like inert material,
+but the original study identifies only solid waste sent to sanitary
+landfill. TianGong labels the matching archived baseline quantity
+municipal solid waste deposition. Neither establishes that the waste
+is inert. Both the archived mass and the separate incineration link
+are unchanged.
+`Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
+`TianGong cobalt sulfate inventory, output table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_.
 
 The exact rest-of-world inert-waste market has no crosswalk rule. The
 local ecoinvent inventory combines sanitary landfill for cement-like inert
