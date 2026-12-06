@@ -13181,6 +13181,20 @@ and finished-product distribution.
 `Swiss newsprint inventory and deinking process <https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/>`_,
 `Perlen Papier, recycling and deinking <https://www.perlen.ch/en/sustainability/recycling-cycle/>`_.
 
+Do not use the native European liquid packaging board for markets
+that explicitly require uncoated stock. Both inventories describe
+board before carton conversion, but that does not rule out a mineral
+finish applied at the mill. The native board uses kaolin, and an older
+BUWAL inventory with similar pulping and bleaching inputs describes
+surface coating. The KBOB update confirms the continuity of the wood
+inputs, not the exact finish or moisture content. The ecoinvent mill
+references remain pending until their grade and kilogram basis can be
+compared with the native board. The two markets add no delivery, so
+freight is not the reason to reject these substitutions.
+`Werner, historical KBOB wood inventory update, p. 112 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=112>`_,
+`Ökobilanz Papier, section 3.2.5, summarizing the BUWAL inventory <https://doczz.net/doc/5769061/%C3%B6kobilanz-papier>`_,
+`ACE beverage carton guidelines, section 6.3 <https://www.beveragecarton.eu/wp-content/uploads/2022/10/ACE-DesignForRecyclabilityGUIDELINES-25102022-2.pdf#page=30>`_.
+
 Four Rest-of-World woodfree paper producers copy their corresponding
 European formulations. Keep coated and uncoated grades separate, and
 preserve whether the mill makes pulp on site or buys it. The exact

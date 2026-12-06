@@ -1166,6 +1166,25 @@ def test_recycled_newsprint_matches_at_mill_gate_without_approving_delivered_mar
     } == markets
 
 
+def test_liquid_board_does_not_substitute_an_unverified_mill_finish():
+    cases = {
+        "bp-72a3e49fc5a9d8c7": "pending",
+        "bp-a1e3d581e80c4066": "pending",
+        "bp-ccaf010404d79768": "reject",
+        "bp-3486ee89b4065047": "reject",
+    }
+    source = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.5} for key in cases))
+    before = deepcopy(source.data)
+    blocked = execute_background_migration(source, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is source and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == cases
+    assert source.data == before
+
+
 def test_generic_suppliers_do_not_replace_recycled_paper_or_styrene_route_toluene():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     keys = {"bp-3873ccb2d814eea8", "bp-9268829344340d0d", "bp-a66e75548a7e148b"}
