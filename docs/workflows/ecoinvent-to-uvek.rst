@@ -23338,6 +23338,24 @@ stated drying endpoint. Transport to the buyer remains part of the crop
 market. The feed mill links remain open while the native scope of freight
 is established.
 
+Swiss wheat, protein peas and maize also have harvest-stage references
+that exclude drying. The nearest Swiss UVEK crop records include it.
+For wheat and protein peas, the linked drying amounts are consistent
+with the difference in water content after matching dry matter; a
+harvest-stage helper could reverse that one service if the cultivation
+proxy is supported. The generic native models do not establish
+equivalence for plain, hill or mountain cultivation, and wheat also
+needs its season and grain/straw allocation checked. Those ten links
+remain open.
+
+The proposed Swiss maize link is rejected. Its drying service is
+described for whole-plant pellets and is about seventeen times the
+water removal implied by the moisture difference between the two
+grain references. Matching dry matter alone would carry that drying
+burden forward. A maize helper needs an independently established
+harvest-stage grain basis rather than a generic drying adjustment.
+`Agroscope, Swiss field crop inventories and cultivation regions <https://www.agroscope.admin.ch/en/lcas-for-the-swiss-agricultural-sector>`_.
+
 Matching uncoated oriented strand board and average-glue particleboard
 retain their factory-gate links. The native inventories include input
 freight and model post-consumer wood and biogenic resources differently.
