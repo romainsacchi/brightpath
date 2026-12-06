@@ -10747,6 +10747,15 @@ model lowered freshwater ecotoxicity by at least 10% and less than
 `Swiss Federal Office for the Environment, blast-furnace treatment inventory, Table 8 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=28>`_,
 `Published CLIC archive, records 4619, 4621, 4622, 4629, 4675, 4723, 4731 and 5029 <https://zenodo.org/records/24278693>`_.
 
+The South China lead-refining workbook (4622) buys generic adhesive for
+metal. The scoped match uses the same filled epoxy at the German UVEK
+factory gate and preserves the exact archived mass. Omitted finished
+delivery accounted for about 2% of the adhesive market's climate score
+and at most 5.7% across the EF 3.1 screen. The native adhesive itself has
+a higher particulate-matter formation score. The separate hydrotrope
+remains unlinked.
+`RAWCLIC lead workbook, PR2_Pb_CN_South row 37 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_.
+
 The Jiangxi lead-concentration inventory (4618) uses the native
 European aniline plant for the study's phenylamine reagent and the
 native German potato-starch plant for its recorded starch purchase.

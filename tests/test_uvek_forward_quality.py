@@ -7343,6 +7343,44 @@ def test_swiss_bicycle_disposal_does_not_replace_unmanaged_plastic_waste_fates()
     assert all("open dumping and open burning" in issue.message for issue in blocked)
 
 
+def test_south_china_lead_adhesive_approval_is_limited_to_the_archived_purchase():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    rule_id = "bp-991fb6828df58d00"
+    identity = {
+        "name": "lead production and refining, in south china",
+        "reference product": "lead, refined",
+        "location": "CN",
+        "unit": "kilogram",
+    }
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.0004}
+    owner = {
+        **identity,
+        "code": "rawclic-reviewed-0298",
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    doc = foreground().replace(data=[owner])
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    assert doc.data == original
+    (converted,) = result.value.data
+    _, exchange = converted["exchanges"]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "Adhesive for metals, at plant",
+        "DE",
+        "kilogram",
+        0.0004,
+    )
+
+    changed_dose = {**owner, "exchanges": [owner["exchanges"][0], {**purchase, "amount": 0.0005}]}
+    for unreviewed in ({**owner, "code": "other-consumer"}, changed_dose):
+        blocked_doc = doc.replace(data=[unreviewed])
+        blocked = execute_background_migration(blocked_doc, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is blocked_doc and not blocked.report.changes
+        assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
 def test_integrated_catch_crop_does_not_gain_a_mineral_nitrogen_application():
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
