@@ -1512,10 +1512,14 @@
       }
     },
     "bp-00b78df8be4123f1": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "2af2d540831965b7a9dcbca2190a82cde1f4cb18f23845a98c43d3872403cad0",
-      "reason": "Both inventories supply naphtha at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the boiling range and feedstock grade and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["naphtha production, petroleum refinery operation","naphtha","Europe without Switzerland","kilogram"],"inventory_sha256":"3783d3584615de466f8ab7affd5c0251c5b914fef81695f6a46e113cf2c2b34a","metadata_sha256":"1f4a23f2f6a6e45c7e8ffec4452fc168aa8e2ed0e67206e75ce0dcf0cb8a29bd","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "fb910207c56b6d1d8048ff18d6e26e46dcc8ab360f2d4ff6b52da20d854a9d49",
+      "reason": "The exact CO ifeu output and the existing Swiss Cressier supplier both model ordinary petrochemical feedstock naphtha, with a net heating value of 45 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 58% higher and the water-use result is 32 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.8, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-dcf7f779a5b2059f and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["naphtha production, petroleum refinery operation","naphtha","CO","kilogram"],"inventory_sha256": "c71fe931a3c0c5dda6937f38f8cd220d47f87da35a15cfd9dfa489c8c1a43a3e","metadata_sha256": "d700a7fdebe5c2a71e716e11e9b530a9962fcad5a6d3679a7716157c238c085c","reference_outputs": [[1.0,true]]
         },
@@ -39461,10 +39465,14 @@
       }
     },
     "bp-11c6b674f45855b4": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "e826173efb89fda62c3da75830b2c5d574baa8c580b1a3d84ddca0ed4bbf4267",
-      "reason": "Both inventories supply naphtha at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the boiling range and feedstock grade and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["naphtha production, petroleum refinery operation","naphtha","Europe without Switzerland","kilogram"],"inventory_sha256":"3783d3584615de466f8ab7affd5c0251c5b914fef81695f6a46e113cf2c2b34a","metadata_sha256":"1f4a23f2f6a6e45c7e8ffec4452fc168aa8e2ed0e67206e75ce0dcf0cb8a29bd","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "9ac332a1f0cee4526ef904da5e1da12991f0b7f496bb43623baa58566069658b",
+      "reason": "The exact ZA ifeu output and the existing Swiss Cressier supplier both model ordinary petrochemical feedstock naphtha, with a net heating value of 45 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 20% higher and the water-use result is 32 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.8, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-dcf7f779a5b2059f and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["naphtha production, petroleum refinery operation","naphtha","ZA","kilogram"],"inventory_sha256": "76e6821512f35a3d4591932e50e75ae7ea9c7cf6fb8abadb594b063863a2ac11","metadata_sha256": "ece504444fb82b4fbceb65c83938a396855420d866ce65e0db4a7ec263402f01","reference_outputs": [[1.0,true]]
         },
@@ -50609,10 +50617,14 @@
       }
     },
     "bp-166fbf85ab687d9f": {
-      "disposition": "pending",
-      "family": "refinery fuels",
-      "fingerprint": "e47b164956733594c100193aa52a0eb2c2f5ed5812b76b7aa979223b424e95a8",
-      "reason": "Both inventories supply this fuel at the refinery. The source adapts the refinery and crude-supply inventory to its own region. Using the Swiss reference requires evidence that its refinery configuration and crude slate represent that region’s production.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["kerosene production, petroleum refinery operation","kerosene","Europe without Switzerland","kilogram"],"inventory_sha256":"8b571f874c6c15400a4c745bffca24aa03def4eeed0575045484e31dc77ece63","metadata_sha256":"5d00c5a8d364329dbec6debd3691a14770d30d93c5fbcd4d3eb6b9e69ea59bfa","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "72173df9859eccd02ff41c351aed28db30c87ee31ce91efabc1ef4c4d0a14244",
+      "reason": "The exact CO ifeu output and the existing Swiss Cressier supplier both model a generic turbine-fuel kerosene cut, approximately 43 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 48% higher and the water-use result is 24 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.6, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-49a97ddbc6706fdd and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["kerosene production, petroleum refinery operation","kerosene","CO","kilogram"],"inventory_sha256": "3e41ca646dc9e51db571fb7fc6802ac75b0a59f429fbd4920fd3857dcaf950be","metadata_sha256": "5cbf04b0917c54436d43e14250e3a38758e940405850a84ffe0e566a60a5dc3c","reference_outputs": [[1.0,true]]
         },
@@ -91266,10 +91278,14 @@
       }
     },
     "bp-26f669cd126fb5a0": {
-      "disposition": "pending",
-      "family": "refinery fuels",
-      "fingerprint": "50a489babb9ca1bb57e858fd4ee5a95b063a4761b0ac804850a55c91638a0fbb",
-      "reason": "Both inventories supply this fuel at the refinery. The source adapts the refinery and crude-supply inventory to its own region. Using the Swiss reference requires evidence that its refinery configuration and crude slate represent that region’s production.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["kerosene production, petroleum refinery operation","kerosene","Europe without Switzerland","kilogram"],"inventory_sha256":"8b571f874c6c15400a4c745bffca24aa03def4eeed0575045484e31dc77ece63","metadata_sha256":"5d00c5a8d364329dbec6debd3691a14770d30d93c5fbcd4d3eb6b9e69ea59bfa","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "d8993d4a5c5cc599e06cdd20fd5934eeee3f020c5bad0b28314e119968c061e0",
+      "reason": "The exact ZA ifeu output and the existing Swiss Cressier supplier both model a generic turbine-fuel kerosene cut, approximately 43 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 6% higher and the water-use result is 22 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.6, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-49a97ddbc6706fdd and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["kerosene production, petroleum refinery operation","kerosene","ZA","kilogram"],"inventory_sha256": "a93a05bbc125dda2567c2677b059541883fa73c2f3327aeeeff437fa65731775","metadata_sha256": "e7c822a30e8881f4260774c64ba583b064676ba805b96ee0d6db1f10c0934f99","reference_outputs": [[1.0,true]]
         },
@@ -124274,10 +124290,14 @@
       }
     },
     "bp-35633d0decaeb8fe": {
-      "disposition": "pending",
-      "family": "refinery fuels",
-      "fingerprint": "f9cac7f128f20d0a1b3098fec430b97b08ff0a6154c3dc7ccc0133ca37b1afd0",
-      "reason": "Both inventories supply this fuel at the refinery. The source adapts the refinery and crude-supply inventory to its own region. Using the Swiss reference requires evidence that its refinery configuration and crude slate represent that region’s production.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["kerosene production, petroleum refinery operation","kerosene","Europe without Switzerland","kilogram"],"inventory_sha256":"8b571f874c6c15400a4c745bffca24aa03def4eeed0575045484e31dc77ece63","metadata_sha256":"5d00c5a8d364329dbec6debd3691a14770d30d93c5fbcd4d3eb6b9e69ea59bfa","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "0e433a88d75fb97f483b160e46a04229cab597a9bd6ca06a757db3d10606d493",
+      "reason": "The exact BR ifeu output and the existing Swiss Cressier supplier both model a generic turbine-fuel kerosene cut, approximately 43 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 53% higher and the water-use result is 33 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.6, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-49a97ddbc6706fdd and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["kerosene production, petroleum refinery operation","kerosene","BR","kilogram"],"inventory_sha256": "910d3769869e9588d75a9fdd84499a36155676afb1b0027ad5006993e59146ec","metadata_sha256": "2f4c357ecd529fbae44348406cc7804f10c7c9ef4f8e7dd1a80d165ade986f23","reference_outputs": [[1.0,true]]
         },
@@ -199031,10 +199051,14 @@
       }
     },
     "bp-55491d5c01db2c69": {
-      "disposition": "pending",
-      "family": "refinery fuels",
-      "fingerprint": "11dae026f671fb1e36f4db0781bccd17cce1d22668c1468b3e89c48bd6a4197e",
-      "reason": "Both inventories supply this fuel at the refinery. The source adapts the refinery and crude-supply inventory to its own region. Using the Swiss reference requires evidence that its refinery configuration and crude slate represent that region’s production.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["kerosene production, petroleum refinery operation","kerosene","Europe without Switzerland","kilogram"],"inventory_sha256":"8b571f874c6c15400a4c745bffca24aa03def4eeed0575045484e31dc77ece63","metadata_sha256":"5d00c5a8d364329dbec6debd3691a14770d30d93c5fbcd4d3eb6b9e69ea59bfa","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "3242b93fa678ef5f60e763d121fdddd597fc156714f11534eb6e5de24d36715a",
+      "reason": "The exact PE ifeu output and the existing Swiss Cressier supplier both model a generic turbine-fuel kerosene cut, approximately 43 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 12% higher and the water-use result is 18 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.6, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-49a97ddbc6706fdd and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["kerosene production, petroleum refinery operation","kerosene","PE","kilogram"],"inventory_sha256": "38db876266533b1be4df3de3557ef4905dce53fa84970c748d39c102b0ff8b90","metadata_sha256": "e8bf1063e982207c1ccaf1e1febd139a04652a802bc326eb17a30e45322f097e","reference_outputs": [[1.0,true]]
         },
@@ -217697,10 +217721,14 @@
       }
     },
     "bp-5cc87ebd031dcfde": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "b8def8fd051b7dc8b0a408cc8ef90eabed844740ba31f4332a210a8384927bd0",
-      "reason": "Both inventories supply naphtha at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the boiling range and feedstock grade and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["naphtha production, petroleum refinery operation","naphtha","Europe without Switzerland","kilogram"],"inventory_sha256":"3783d3584615de466f8ab7affd5c0251c5b914fef81695f6a46e113cf2c2b34a","metadata_sha256":"1f4a23f2f6a6e45c7e8ffec4452fc168aa8e2ed0e67206e75ce0dcf0cb8a29bd","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "3feba65b2619c9d9e104b6e077410ce8895959f39f3fa89a76f849deddd70eee",
+      "reason": "The exact PE ifeu output and the existing Swiss Cressier supplier both model ordinary petrochemical feedstock naphtha, with a net heating value of 45 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 29% higher and the water-use result is 24 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.8, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-dcf7f779a5b2059f and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["naphtha production, petroleum refinery operation","naphtha","PE","kilogram"],"inventory_sha256": "f00be8a144108a26c4d577d606293a373693903c894826fe4d44f558518c68c1","metadata_sha256": "99bf9aa38e666f2ff8c9bc5570b0a898dcd92ee509a050258c5fe7a5b54ee8fa","reference_outputs": [[1.0,true]]
         },
@@ -317138,10 +317166,14 @@
       }
     },
     "bp-86bed05959f302ad": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "bc0e5b4d8d2e29e0c32add7a83b84e043a87a10b69eb40a2cfc4d98a11a3b6e3",
-      "reason": "Both inventories supply naphtha at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the boiling range and feedstock grade and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["naphtha production, petroleum refinery operation","naphtha","Europe without Switzerland","kilogram"],"inventory_sha256":"3783d3584615de466f8ab7affd5c0251c5b914fef81695f6a46e113cf2c2b34a","metadata_sha256":"1f4a23f2f6a6e45c7e8ffec4452fc168aa8e2ed0e67206e75ce0dcf0cb8a29bd","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "388b0035b2d6a2e39966b6a552b36d27b4002691449c1fe35a40dd3b41e34540",
+      "reason": "The exact IN ifeu output and the existing Swiss Cressier supplier both model ordinary petrochemical feedstock naphtha, with a net heating value of 45 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 3% lower and the water-use result is 23 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.8, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-dcf7f779a5b2059f and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["naphtha production, petroleum refinery operation","naphtha","IN","kilogram"],"inventory_sha256": "059dda5e28ae41f75fb338c00901ed0c113fa69049926aa8f443d3f226fff04c","metadata_sha256": "0fae990b9fced514bce6ac5a1d9d713c3b05c133cedc50e2497fd3348cb83967","reference_outputs": [[1.0,true]]
         },
@@ -407405,10 +407437,14 @@
       }
     },
     "bp-aea8f09900697b95": {
-      "disposition": "pending",
-      "family": "refinery fuels",
-      "fingerprint": "927e4d256a6c46696eb0a33a786f2f85218c9fc62cc722f013f33abc4182e7d2",
-      "reason": "Both inventories supply this fuel at the refinery. The source adapts the refinery and crude-supply inventory to its own region. Using the Swiss reference requires evidence that its refinery configuration and crude slate represent that region’s production.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["kerosene production, petroleum refinery operation","kerosene","Europe without Switzerland","kilogram"],"inventory_sha256":"8b571f874c6c15400a4c745bffca24aa03def4eeed0575045484e31dc77ece63","metadata_sha256":"5d00c5a8d364329dbec6debd3691a14770d30d93c5fbcd4d3eb6b9e69ea59bfa","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "84c2b2e358d8af8fa9f97486ae1d688bb828de674d2c592c6837516fe8a4d5aa",
+      "reason": "The exact IN ifeu output and the existing Swiss Cressier supplier both model a generic turbine-fuel kerosene cut, approximately 43 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 5% lower and the water-use result is 22 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.6, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-49a97ddbc6706fdd and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 94,"production": 1,"technosphere": 20},"identity": ["kerosene production, petroleum refinery operation","kerosene","IN","kilogram"],"inventory_sha256": "ab855fbfdf6f75197faa71ec218b2f9c2cc9b1e3c84a80aca79c637622cc98a8","metadata_sha256": "3009e61839a3da0fd644fe71be877d23c662e103c9c24b0dd9bb794711464cb6","reference_outputs": [[1.0,true]]
         },
@@ -529767,10 +529803,14 @@
       }
     },
     "bp-e496a5715bebda80": {
-      "disposition": "pending",
-      "family": "refinery output grade and delivery",
-      "fingerprint": "d67bde8128a3ea209d6fbc2bf6b1be7a05896ec1a769807db73ee5c6019d9c84",
-      "reason": "Both inventories supply naphtha at the refinery. The source uses a regional refinery and crude slate. The Swiss proxy needs evidence for the boiling range and feedstock grade and regional supply.",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":90,"production":1,"technosphere":20},"identity":["naphtha production, petroleum refinery operation","naphtha","Europe without Switzerland","kilogram"],"inventory_sha256":"3783d3584615de466f8ab7affd5c0251c5b914fef81695f6a46e113cf2c2b34a","metadata_sha256":"1f4a23f2f6a6e45c7e8ffec4452fc168aa8e2ed0e67206e75ce0dcf0cb8a29bd","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "regional refinery-gate kerosene and naphtha proxies",
+      "fingerprint": "26c9d903c849416966fbeecf860f472a785ea43ecea05ff27e03bfb591fd5037",
+      "reason": "The exact BR ifeu output and the existing Swiss Cressier supplier both model ordinary petrochemical feedstock naphtha, with a net heating value of 45 MJ per kilogram in both models. This is a positive dry kilogram of the refinery cut at the refinery gate. The published product family and exact inventories support the same supplied function, not the same crude slate, refinery configuration, yield, emissions or geography. The native plant uses its own energy, coproduct allocation, water balance and input freight. In the supplier-only EF 3.1 screen, climate change is 89% higher and the water-use result is 57 times the source. Do not use this general proxy as a site-specific emissions or water model. It does not carry finished-product distribution, a certified grade, a blend, a specific naphtha cut, or fuel combustion. Evidence: https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf (Tables 2.1 and 3.8, product properties and Cressier refinery provenance) | https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf (Tables 4 and 11, refinery outputs and regionalization) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 records, approved European control bp-dcf7f779a5b2059f and read-only EF 3.1 supplier comparison.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 19},"identity": ["naphtha production, petroleum refinery operation","naphtha","BR","kilogram"],"inventory_sha256": "a93aef5299b2544294bd5b09285bffcabffc7f29761662e2856abb2a16060b0e","metadata_sha256": "ae2ad2cd9f8c8d28e304e083c83bc8de08eb347a2d6c2dbba923ba202c73a051","reference_outputs": [[1.0,true]]
         },

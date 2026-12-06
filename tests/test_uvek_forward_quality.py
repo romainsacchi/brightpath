@@ -583,6 +583,26 @@ def test_crop_links_cannot_drop_irrigation_or_add_postharvest_drying():
     assert original.data == before
 
 
+def test_regional_refinery_distillates_keep_the_named_cut_at_the_refinery_gate():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    family = "regional refinery-gate kerosene and naphtha proxies"
+    cases = {key: rule(key) for key, entry in decisions.items() if entry.get("family") == family}
+    products = {"naphtha": "Naphtha, at refinery", "kerosene": "Kerosene, at refinery"}
+    assert {(row["source"]["reference product"], row["source"]["location"]) for row in cases.values()} == set(
+        product(products, ("BR", "CO", "IN", "PE", "ZA"))
+    )
+    assert len(cases) == 10
+    assert all(decisions[key]["confidence"] == "medium" for key in cases)
+    doc = foreground(*({**row["source"], "type": "technosphere", "amount": 3.1} for row in cases.values()))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (products[row["source"]["reference product"]], "CH", "kilogram", 3.1) for row in cases.values()
+    ]
+    assert doc.data == original
+
+
 def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gate():
     primary = {
         "bp-7a8d1d732a3557de": "Sodium chloride, powder, at plant",

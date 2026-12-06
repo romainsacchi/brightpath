@@ -22061,6 +22061,22 @@ Delivered fuels and separately specified sulfur grades have their own
 mapping decisions.
 `ESU refinery inventory, chapters 3 and 6 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf>`_.
 
+Five regional naphtha and five regional kerosene producers can use
+the corresponding Swiss refinery-gate records. The ifeu and ESU
+reports identify the generic cuts as petrochemical feedstock and
+turbine-fuel kerosene, respectively. The models use 45 MJ/kg for
+naphtha and about 43 MJ/kg for kerosene. The conversion keeps each dry
+kilogram. It changes the refinery configuration, crude mix, utility
+supply and allocation. In the supplier-only EF 3.1 screen, native
+climate scores range from 5% lower to 89% higher, and water-use
+scores are about 18 to 57 times higher. In four checked comparisons,
+the native characterized water-use score comes from the upstream
+chain rather than direct refinery flows. These links are not
+appropriate for site-specific water analysis, a certified aviation
+grade, a specified naphtha boiling cut, or delivered fuel.
+`ESU refinery inventory, Tables 2.1, 3.6 and 3.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=25>`_,
+`ifeu refinery model, Tables 4 and 11 <https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=20>`_.
+
 The Swiss UVEK refinery inputs for crude oil, electricity and furnace fuel
 match the allocated Cressier inventory. Its report models diesel and petrol
 with 10 ppm sulfur. Five links from Swiss or European refinery models,
