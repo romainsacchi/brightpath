@@ -327826,14 +327826,27 @@
       }
     },
     "bp-873d116feee7c892": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["Wood chips, burned in cogen 1MWth","Wood chips, burned in cogen 1MWth","CH","megajoule"],"inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa","metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","RER","kilogram"],"inventory_sha256": "51a968d9c39b15d3501e88519fb24743be8461a960c759eedaea72142d1ad93b","metadata_sha256": "5987327d81d6aba95727ecb1c50cf63962da9ef2ced5e27f326a72a35dcef603","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c","metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b","metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","Europe without Switzerland","kilogram"],"inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a","metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat and power co-generation unit, organic Rankine cycle, 200kW electrical","heat and power co-generation unit, organic Rankine cycle, 200kW electrical","GLO","unit"],"inventory_sha256": "ceb942929d5a3c1333bde6eee728d20cc54dadf3df2cbee66f2d4f412be721da","metadata_sha256": "5089757af42090853e7a8f0301f42198d1d0f39b6ed68bf14913222a6954a91d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat and power co-generation, wood chips, 2000 kW","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "71ea198cccb4e19b27bb1771b14993c517259e475778fedb53499d61075c737a","metadata_sha256": "b7109bfa5d750eee306e803353562127c3db93078e98df7556aa50bfdce66327","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "wood chip cogeneration electricity or regional supply",
+      "disposition": "keep",
+      "family": "wood-chip cogeneration at the plant, separated from grid and heat delivery",
       "fingerprint": "2986a739dc926e319d09971aca30da08df67f050d856ee273fa31dc2e1a7fecd",
-      "reason": "Both describe the same plant class and use wood chips. The native has a Swiss forest/sawmill fuel mix and the suitability for the regionalised source fuel mix remains open.",
+      "reason": "The rest-of-world reference uses the same Swiss wood-chip ORC plant class and supplies positive useful heat at the plant in megajoules. It regionalizes the forest and sawmill chip supply and auxiliary inputs but retains the physical heat output, wood fuel basis and facility capacity used in the Swiss source. The native heat is already approved for that Swiss source, and uses the same 1 MW thermal output class and an exergy allocation. The native supply approximates the regionalized feedstock with a European wood-chip mix and has different electrical and heat efficiencies, ash routing and direct emissions. This is a medium-confidence heat-production proxy, not equivalent environmental performance. No district heating network or finished heat freight is added. Evidence: exact local read-only ecoinvent 3.12 cut-off and UVEK 2025 generator, heat, burner, fuel and grid references | https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (sections 2.6.3–2.6.5, plant efficiencies and exergy allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 47},"identity": ["heat and power co-generation, wood chips, 2000 kW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "1ccb1354e7e53a68744d6bed786b48b7aee3d217491fc56a7773170486ab7c72","metadata_sha256": "505470b6f09660633fa4ec571c4ac4fd78a33c4d96b54d4106e6640888557da9","reference_outputs": [[1.0,true]]
         },
@@ -508966,14 +508979,25 @@
       }
     },
     "bp-d677ebddd5112dc7": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["Wood chips, burned in cogen 1MWth","Wood chips, burned in cogen 1MWth","CH","megajoule"],"inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa","metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","RER","kilogram"],"inventory_sha256": "51a968d9c39b15d3501e88519fb24743be8461a960c759eedaea72142d1ad93b","metadata_sha256": "5987327d81d6aba95727ecb1c50cf63962da9ef2ced5e27f326a72a35dcef603","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","CH","kilogram"],"inventory_sha256": "c3e5d57e85b4e8fd7bd15697146bed2fb86e02f1a4cdebf8bb66afaa274e5a85","metadata_sha256": "6f1f12d5c2ee5bb218545fde19eb0a9e95a1a3b798cf6b294342ca2fc056ef1a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat and power co-generation unit, organic Rankine cycle, 200kW electrical","heat and power co-generation unit, organic Rankine cycle, 200kW electrical","GLO","unit"],"inventory_sha256": "ceb942929d5a3c1333bde6eee728d20cc54dadf3df2cbee66f2d4f412be721da","metadata_sha256": "5089757af42090853e7a8f0301f42198d1d0f39b6ed68bf14913222a6954a91d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, production from CHP wood, at grid","Electricity, high voltage, production from CHP wood, at grid","CH","kilowatt hour"],"inventory_sha256": "baf6156de375b1b2cf7c347c69545c0c82504df5e3175048cebe683571bbccc0","metadata_sha256": "94a6c5c29e141aec05b6ced8944e11c2b3c28fee5e0f0375c0c4cf8bffa27ae4","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Transmission network, electricity, high voltage","Transmission network, electricity, high voltage","CH","kilometer"],"inventory_sha256": "71b999742f16db4daa124e84e59c4ffab9249516e64bdf0ce8ef70a4f51f1c54","metadata_sha256": "96107144f4d634910526dba7136235a05ce558d800709861877de21cd3aa0a1f","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "wood chip cogeneration electricity or regional supply",
+      "disposition": "keep",
+      "family": "wood-chip cogeneration at the plant, separated from grid and heat delivery",
       "fingerprint": "d96fdd4f9f4ee89a9c065f65287c27c056b17ca2b13833fc6989e52a4ac8a469",
-      "reason": "Both describe the same plant class and use wood chips. The reference is high-voltage electricity and the native voltage or transformer boundary needs verification.",
+      "reason": "Both references represent one positive kilowatt-hour of wood-chip cogeneration at the plant. The native high-voltage CHP wood grid inventory directly consumes this exact generator output, then accounts for network infrastructure and losses in a separate step. Use the generator rather than the grid inventory. This confirms the modelled high-voltage supply boundary, not a measured plant terminal voltage. The legacy source has an explicit ORC plant and the native burner uses ORC infrastructure with a modern generic wood-cogeneration efficiency. The native electrical efficiency, exergy allocation, stack profile, fuel supply and ash routing differ. The same output is represented, not the same per-kilowatt-hour impacts. The provisional heat wording in the native metadata does not override its positive kilowatt-hour electricity reference. This decision does not extend to the separately specified 2014 air-emission-control variant. Evidence: exact local read-only ecoinvent 3.12 cut-off and UVEK 2025 generator, heat, burner, fuel and grid references | https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (sections 2.6.3–2.6.5, plant efficiencies and exergy allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 13},"identity": ["heat and power co-generation, wood chips, 2000 kW","electricity, high voltage","CH","kilowatt hour"],"inventory_sha256": "45358bf9c8c9b28a42f95117be5d9b5c1c0a309eb3164b194d3ba3d4b5509c5d","metadata_sha256": "1e23de1c83eb7e0099508db4d1e77e988ed9e8e3768ec26ccd09f5d625dd4a30","reference_outputs": [[1.0,true]]
         },
@@ -542516,14 +542540,29 @@
       }
     },
     "bp-e4e2358cd1cad76e": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["Wood chips, burned in cogen 1MWth","Wood chips, burned in cogen 1MWth","CH","megajoule"],"inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa","metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","RER","kilogram"],"inventory_sha256": "51a968d9c39b15d3501e88519fb24743be8461a960c759eedaea72142d1ad93b","metadata_sha256": "5987327d81d6aba95727ecb1c50cf63962da9ef2ced5e27f326a72a35dcef603","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c","metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "5afb1784a420f3c61611721d0885dcf95986fc6766bcf4e7b40907c7d653693b","metadata_sha256": "a83089f95a84959d37cdadc5f122697866799f4620f6223c98469e0c579a09e4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","Europe without Switzerland","kilogram"],"inventory_sha256": "b0d3649bbf42aee91a0dafc5a084bc3bbdfee41fd68482a2b168c839fd51ce6a","metadata_sha256": "8855863ccfee35097cb17918f04fa8797697521566af67b28f39155f3e102311","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat and power co-generation unit, organic Rankine cycle, 200kW electrical","heat and power co-generation unit, organic Rankine cycle, 200kW electrical","GLO","unit"],"inventory_sha256": "ceb942929d5a3c1333bde6eee728d20cc54dadf3df2cbee66f2d4f412be721da","metadata_sha256": "5089757af42090853e7a8f0301f42198d1d0f39b6ed68bf14913222a6954a91d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, production from CHP wood, at grid","Electricity, high voltage, production from CHP wood, at grid","CH","kilowatt hour"],"inventory_sha256": "baf6156de375b1b2cf7c347c69545c0c82504df5e3175048cebe683571bbccc0","metadata_sha256": "94a6c5c29e141aec05b6ced8944e11c2b3c28fee5e0f0375c0c4cf8bffa27ae4","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Transmission network, electricity, high voltage","Transmission network, electricity, high voltage","CH","kilometer"],"inventory_sha256": "71b999742f16db4daa124e84e59c4ffab9249516e64bdf0ce8ef70a4f51f1c54","metadata_sha256": "96107144f4d634910526dba7136235a05ce558d800709861877de21cd3aa0a1f","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "wood chip cogeneration electricity or regional supply",
+      "disposition": "keep",
+      "family": "wood-chip cogeneration at the plant, separated from grid and heat delivery",
       "fingerprint": "00c8f6b8570a1ec1e5226e0bd53831921f8576f6f22b9480312edd70e99c9527",
-      "reason": "Both describe the same plant class and use wood chips. The reference is high-voltage electricity and the native voltage or transformer boundary needs verification.",
+      "reason": "Both references represent one positive kilowatt-hour of wood-chip cogeneration at the plant. The native high-voltage CHP wood grid inventory directly consumes this exact generator output, then accounts for network infrastructure and losses in a separate step. Use the generator rather than the grid inventory. This confirms the modelled high-voltage supply boundary, not a measured plant terminal voltage. The legacy source has an explicit ORC plant and the native burner uses ORC infrastructure with a modern generic wood-cogeneration efficiency. The native electrical efficiency, exergy allocation, stack profile, fuel supply and ash routing differ. The same output is represented, not the same per-kilowatt-hour impacts. The provisional heat wording in the native metadata does not override its positive kilowatt-hour electricity reference. This decision does not extend to the separately specified 2014 air-emission-control variant. The Swiss combustion inventory also replaces the regionalized rest-of-world fuel and upstream supply. Evidence: exact local read-only ecoinvent 3.12 cut-off and UVEK 2025 generator, heat, burner, fuel and grid references | https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (sections 2.6.3–2.6.5, plant efficiencies and exergy allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 47},"identity": ["heat and power co-generation, wood chips, 2000 kW","electricity, high voltage","RoW","kilowatt hour"],"inventory_sha256": "1b273190d155753dd56ac31a924bcd4a1c34a0dfe0851df9a7e492be2ae56d6f","metadata_sha256": "0dde3863eb51555729a1f0e84fd168aed3b20b46124064785dc355603ab6dec8","reference_outputs": [[1.0,true]]
         },

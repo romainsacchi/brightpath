@@ -991,6 +991,27 @@ def test_glass_links_cannot_change_delivery_or_landfill_service(rule_id, amount)
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize(
+    "rule_id, name, unit",
+    [
+        ("bp-873d116feee7c892", "Heat, at cogen 1MWth, wood chips, allocation exergy", "megajoule"),
+        ("bp-d677ebddd5112dc7", "Electricity, at cogen 1MWth, wood chips, allocation exergy", "kilowatt hour"),
+        ("bp-e4e2358cd1cad76e", "Electricity, at cogen 1MWth, wood chips, allocation exergy", "kilowatt hour"),
+    ],
+    ids=("rest-of-world-heat", "swiss-power", "rest-of-world-power"),
+)
+def test_wood_chip_cogeneration_preserves_output_without_delivery(rule_id, name, unit):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    original = deepcopy(doc.data)
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    (_, output) = result.value.data[0]["exchanges"]
+    assert (output["name"], output["location"], output["unit"], output["amount"]) == (name, "CH", unit, 2)
+    assert doc.data == original
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),

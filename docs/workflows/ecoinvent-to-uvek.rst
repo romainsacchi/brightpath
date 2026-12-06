@@ -23982,6 +23982,14 @@ are not changed by this review.
 `UVEK heating inventory, Table 45 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf#page=161>`_,
 `Ecoinvent forestry and wood inventory references <https://support.ecoinvent.org/forestry-and-wood>`_.
 
+For the ordinary wood-chip cogeneration plant with 2 MW of fuel input,
+the rest-of-world heat link uses the reviewed Swiss plant-gate heat
+record. The Swiss and rest-of-world electricity links use the generator
+at the plant. The native high-voltage grid record buys from that exact
+generator before adding network infrastructure and losses. Neither
+mapping adds another delivery step. Fuel origins, efficiency and the
+allocation between heat and electricity differ between the databases.
+
 For the controlled wood-chip cogeneration plant with 2 MW of fuel input,
 the source documentation specifically identifies the older 1.4 MW ORC
 inventory with emissions controls as the basis for supporting exchanges.
