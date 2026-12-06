@@ -524,6 +524,23 @@ rest-of-world suppliers. No helper is needed.
 <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6459/documentation>`_,
 `FOEN, packaging glass collection and recycling <https://www.bafu.admin.ch/en/packaging-glass>`_.
 
+The Swiss and rest-of-world factory links remain pending for different
+reasons. The Swiss source documents the Vetropack mix, but the corresponding
+native Swiss inventories are aggregates with no clear production mix or
+cullet share. A local supplier-level EF 3.1 screen found that climate scores
+are within about 11%, but the native water-use scores are below 1% of the
+source scores. Water released to air drives the water result in both
+databases. Different halons dominate the ozone depletion results. These
+aggregates do not reveal which upstream processes caused the difference.
+The rest-of-world inventories start from a European design but model
+non-European electricity and material supply. Reusing the native European
+plants would replace that regional background, not just the glass factory.
+For the three approved European links, climate scores are within about 5%,
+but the native water-use scores are about 2.2–2.8 times the source. Treat
+the links as matches for the supplied material, not equivalent impact scores.
+`Swiss green-glass source documentation <https://ecoquery.ecoinvent.org/3.9.1/cutoff/dataset/10028/documentation>`_,
+`Waste-management inventory, Swiss green glass model, section 3.3.4 <https://pmc.ncbi.nlm.nih.gov/articles/PMC6139467/#sec0021>`_.
+
 To check the recorded evidence against the exact local inventories, run the
 same command with ``--brightway-root /path/to/Brightway3``. The audit opens
 both databases read-only and checks the inventory and metadata fingerprints,

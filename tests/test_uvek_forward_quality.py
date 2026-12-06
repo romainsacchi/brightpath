@@ -1623,6 +1623,9 @@ def test_european_colored_packaging_glass_uses_the_native_factory(rule_id, color
         unrelated = foreground({**exchange, "location": location})
         blocked = execute_background_migration(unrelated, TARGET, provider, MigrationPolicy.permissive())
         assert not blocked.succeeded and blocked.value is unrelated
+        (finding,) = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+        assert finding.details["disposition"] == "pending"
+        assert ("Vetropack" if location == "CH" else "non-European power") in finding.message
 
 
 def test_packaged_quality_witnesses_are_complete_and_consistent():
