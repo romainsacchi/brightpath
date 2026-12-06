@@ -53511,12 +53511,26 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for hazardous waste, for underground deposit","hazardous waste, for underground deposit","RER","kilogram"],"inventory_sha256": "d9ab0f325f18512ce41422ef2f0b80318fb4f5f177fd780c1aa1c3aa93857179","metadata_sha256": "e3c4426d1ec5f9bb38a9cbcb6a10e888e7049e5e078196e7141465adb0abbee8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for hazardous waste, for underground deposit","hazardous waste, for underground deposit","RoW","kilogram"],"inventory_sha256": "169425ed60086bab034304eaa4267412a0604b493202d7db0769f215647de990","metadata_sha256": "ae4ca8bdfe9115eefb078263badb3ef660c29a35116f0c6fed9fbebc7f844aa7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for used fluorescent lamp","used fluorescent lamp","GLO","kilogram"],"inventory_sha256": "d9967c0557ca5668f5c95c8a9a662fb21674ee2d206d20078500edc1b5ae5afa","metadata_sha256": "aee2f48e2703846c424af351b797960422f21bd4923d603399725af74f7350e4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["treatment of used fluorescent lamp","used fluorescent lamp","GLO","kilogram"],"inventory_sha256": "0ef45eb1a00dd30f40d7b6f78b1a9095b719f1511fbc9c3469d531a285961c57","metadata_sha256": "69e4d92a27c36feaa165cf53986e0e0aa5b79033af6ec8d5fb7cde24fb04e9b3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Disposal, fluorescent lamps","Disposal, fluorescent lamps","GLO","kilogram"],"inventory_sha256": "1e790f08d84bb0528fad7400ba61bdf2478d0e0334ab05a20a299be46cc7ba79","metadata_sha256": "a0bfef6e31a971398660165ea5c19279012a6a7390047a8eb18f781006e4e80a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["Rare-earth activated phosphors, from fluorescent lamps treatment, at plant","Rare-earth activated phosphors, from fluorescent lamps treatment, at plant","GLO","kilogram"],"inventory_sha256": "dbf1152c55715c134ff3e961397dc13c411516d1d280c9336c1da76d9b80906c","metadata_sha256": "bfaa43ad5797d5eacb9b942ddb5d23363646ccb0189d0f005a41b67299a76cfc","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 4},"identity": ["Shredding, electrical and electronic scrap","Shredding, electrical and electronic scrap","CH","kilogram"],"inventory_sha256": "4ab56e6aeec0d02306bde65f1bd929870eb2a2d820feb83895f76557cbcfae52","metadata_sha256": "e6a456e941ef5a2f10639ccfe025fdb321c56481810f0cf3d9746993bfc832a3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "helper treatment or internal freight scope under review",
+      "disposition": "reject",
+      "family": "LCD treatment mix omits a hazardous residue route and repeats collection",
       "fingerprint": "8c765c25eaf65a705609e276a4d776a5f69f3957e2177f73a4b3c1ddc111b8c4",
-      "reason": "The helper preserves the split between manual and mechanical dismantling of LCD displays. Native manual dismantling and shredding include fleet transport. The scope of collection and downstream handling in those linked services needs confirmation.",
+      "reason": "The global market receives one kilogram of used LCD displays. It includes collection by road, rail, inland waterway and ship as well as manual and mechanical treatment. The helper retains collection and both branches, but the native branches also include the Swiss WEEE collection assumptions, directly or through shredding. Both source branches send removed lamps to the same lamp path, which sends a separate phosphor fraction to underground disposal. The native lamp process models dust treatment, not that branch. UVEK lists recovered phosphors as a separate product with only a reference exchange, not an equivalent disposal service or a known mass to add. The recipe cannot resolve the hazardous fraction or safely count both sets of collection transport. Reject the default helper. This does not affect already separated LCD modules. Evidence: https://api.globalewaste.org/publications/file/226/Guidelines-on-Environmentally-Sound-Material-Recovery-and-Recycling-of-End-of-Life-Computing-Equipment.pdf#page=44 (mercury-bearing backlights); https://www.academia.edu/21260461/Does_WEEE_recycling_make_sense_from_an_environmental_perspective (Table 2, WEEE collection); exact local treatment and freight witness checks.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for used liquid crystal display","used liquid crystal display","GLO","kilogram"],"inventory_sha256": "2fb160240c7185ae81141b49f3bb6d9da05b6c692b30d5c83eac0eda6c10edc4","metadata_sha256": "1d4488848178ed8b39562ae286d513481db7179693b75eec9d60bc1e5d416afa","reference_outputs": [[-1.0,true]]
         }
@@ -150849,12 +150863,18 @@
     "bp-3fb6e65d23f53d00": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of used ventilation control and wiring, central unit","used ventilation control and wiring central unit","CH","unit"],"inventory_sha256": "cace54153506cade507407159f974e325cda6cd010f7585a5cb29a4729313c01","metadata_sha256": "bbecfafc63b1de5332171a956244ecba526ecb52679491b0870ccd629cd8c469","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste electric wiring","waste electric wiring","CH","kilogram"],"inventory_sha256": "c300def70a469edc4731031fa40f6e1e496181f277a4e78cd06b10cae22c4ae3","metadata_sha256": "ccdc1ce1aa6ee873451cf31a77bdfa447032fd216ff1386564a115557e8b9ab7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Disposal, building, electric wiring, to final disposal","Disposal, building, electric wiring, to final disposal","CH","kilogram"],"inventory_sha256": "23e39886fb6a6493eb564620021c6c714bcdd3a91f5f40c4dcef04c08f9a2e57","metadata_sha256": "0238f3ad06a3da8f6e884efb95ad259b0ef5fdc668f7a1e0ccf7eaa25f47ce81","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Disposal, electronics for control units","Disposal, electronics for control units","RER","kilogram"],"inventory_sha256": "56f23f75c853f64972bb6c4be0f5f5effeb101cbc476457c7e0bd2bb6b917af0","metadata_sha256": "1300a9cf0f1b6c105fcfe927c9ab383d09c514d84b43734ad5a2080cf048b939","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "waste market collection boundary",
+      "disposition": "reject",
+      "family": "whole ventilation control market versus treatment freight for separated materials",
       "fingerprint": "14060426e9a16fe5ab91be1bf919b751b7913870037f94677de00fafa74a867c",
-      "reason": "The target has a matching treatment stage, with local road transport. The source market also includes outbound rail collection. It remains unclear whether the native road stage serves the same route from waste generator to treatment.",
+      "reason": "The named native treatment accepts one Swiss ventilation control and wiring unit and handles the same cable and electronics masses. The source market adds a distinct road and rail collection service for the whole retired assembly, before the waste fractions are sent to their own treatments. The native parent road leg scales with separated cable mass rather than the whole unit. The child cable and electronics records already contain their own transport. The parent leg cannot be relied on to cover the original whole-unit collection, or supplemented without identifying the overlapping legs. Reject the delivered-market candidate without changing the separately reviewed unit-treatment link. Evidence: exact local market, treatment and freight supplier checks.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for used ventilation control and wiring central unit","used ventilation control and wiring central unit","CH","unit"],"inventory_sha256": "c2e5ee98078e77ec9f1c0682da5b73484cec1398e772a6ccdec4a316ea8087cf","metadata_sha256": "b7f03618b41eb49bdbee85c090472098cf52739ccb8fadf58a807d4970cba812","reference_outputs": [[-1.0,true]]
         },
@@ -240209,12 +240229,14 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 89,"production": 1,"technosphere": 18},"identity": ["treatment of waste plastic, consumer electronics, municipal incineration FAE","waste plastic, consumer electronics","CH","kilogram"],"inventory_sha256": "d7955cb9c9e64592a71b1f45ff61d1d0b9c2e140b0b2d6cbcf19adfa3fa6fc36","metadata_sha256": "749b41f061ed552c416eddeb583c05434e9fe2925a3a1ae5fc5e4b0a26e2ed8d","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "Swiss laser printer manual dismantling freight and ash handling need confirmation",
+      "disposition": "reject",
+      "family": "manual printer dismantling versus service with upstream WEEE collection",
       "fingerprint": "e5020e66ea18e8387cfe24fb08ceecdf38d031c79b9e69e822ba19e4bff17e4b",
-      "reason": "Both dismantle a kilogram and split plastics, boards and cables in the same proportions. The native model lists the original Swiss WEEE freight and uses conventional incineration. Confirm how the native freight relates to the source at-plant boundary and whether the source ash recovery is represented elsewhere.",
+      "reason": "Both dismantle a kilogram of used laser printer manually and separate the same masses. The native has a road and rail leg matching the published Swiss whole-device WEEE collection distance. The exact source dismantling process has no whole-device collection exchange. Its freight is in the markets for the separated material fractions, after dismantling. The native also uses conventional incineration instead of the source plastic branch with fly-ash extraction, and sends all polystyrene to incineration instead of the source mix with a small unmanaged fraction. Reject the default dismantling link. Removing only the native collection would not verify the remaining treatment boundary. Evidence: https://www.academia.edu/21260461/Does_WEEE_recycling_make_sense_from_an_environmental_perspective (Table 2, collection); https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=431 (dismantling and downstream treatment); exact local supplier checks.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["treatment of used printer, laser, manual dismantling","used printer, laser","CH","kilogram"],"inventory_sha256": "bec441ff6eb0b7a88ac953bab816302b3b9ecd77c30236c34d611b4feeb65212","metadata_sha256": "b4e9f3fa8d53372932e3fecb2b973c6cd4277ff4c2ca0c1fde68f3b21937bb42","reference_outputs": [[-1.0,true]]
         },
@@ -467346,12 +467368,18 @@
     "bp-c77c27d0d2b113d2": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of used ventilation control and wiring, decentralized unit","used ventilation control and wiring decentralized unit","CH","unit"],"inventory_sha256": "4f79c6a78fb52af1488e20994481b5e4f5e4e85ec24835b86e5ce325214d930d","metadata_sha256": "0df36ab5b33a732dc726ee9d0071e6453b97299b099aaab05f19a121c26b8a9f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste electric wiring","waste electric wiring","CH","kilogram"],"inventory_sha256": "c300def70a469edc4731031fa40f6e1e496181f277a4e78cd06b10cae22c4ae3","metadata_sha256": "ccdc1ce1aa6ee873451cf31a77bdfa447032fd216ff1386564a115557e8b9ab7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Disposal, building, electric wiring, to final disposal","Disposal, building, electric wiring, to final disposal","CH","kilogram"],"inventory_sha256": "23e39886fb6a6493eb564620021c6c714bcdd3a91f5f40c4dcef04c08f9a2e57","metadata_sha256": "0238f3ad06a3da8f6e884efb95ad259b0ef5fdc668f7a1e0ccf7eaa25f47ce81","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Disposal, electronics for control units","Disposal, electronics for control units","RER","kilogram"],"inventory_sha256": "56f23f75c853f64972bb6c4be0f5f5effeb101cbc476457c7e0bd2bb6b917af0","metadata_sha256": "1300a9cf0f1b6c105fcfe927c9ab383d09c514d84b43734ad5a2080cf048b939","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "waste market collection boundary",
+      "disposition": "reject",
+      "family": "whole ventilation control market versus treatment freight for separated materials",
       "fingerprint": "dc1884acec1d30071448c6b3b75060f59af6e7967465cd3cfdf261092afaea7b",
-      "reason": "The target has a matching treatment stage, with local road transport. The source market also includes outbound rail collection. It remains unclear whether the native road stage serves the same route from waste generator to treatment.",
+      "reason": "The named native treatment accepts one Swiss ventilation control and wiring unit and handles the same cable and electronics masses. The source market adds a distinct road and rail collection service for the whole retired assembly, before the waste fractions are sent to their own treatments. The native parent road leg scales with separated cable mass rather than the whole unit. The child cable and electronics records already contain their own transport. The parent leg cannot be relied on to cover the original whole-unit collection, or supplemented without identifying the overlapping legs. Reject the delivered-market candidate without changing the separately reviewed unit-treatment link. Evidence: exact local market, treatment and freight supplier checks.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for used ventilation control and wiring decentralized unit","used ventilation control and wiring decentralized unit","CH","unit"],"inventory_sha256": "ac7fb277a213f4504f0cb4af1af58af8543c85f11c62501675f6b1fa8df73ec3","metadata_sha256": "edb4267d389c697097d9fdcaaf49e3c2e7971518c91b6c150127a6419437ef53","reference_outputs": [[-1.0,true]]
         },

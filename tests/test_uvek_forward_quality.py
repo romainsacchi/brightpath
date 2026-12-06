@@ -13566,6 +13566,43 @@ def test_swiss_ventilation_disposal_does_not_authorize_other_recycling_or_market
     )
 
 
+def test_electronics_waste_does_not_add_or_omit_collection_and_residue_handling():
+    rejected = {
+        "bp-16f9910ae1967f6d": -1.5,  # Whole LCD market, not an already separated module
+        "bp-65f7d966b559c9de": -2.0,  # Laser printer dismantling after collection
+        "bp-3fb6e65d23f53d00": -1.0,  # Central ventilation control and wiring market
+        "bp-c77c27d0d2b113d2": -1.0,  # Decentralized ventilation control and wiring market
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, amount in rejected.items())
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original and original.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
+def test_electronics_waste_keeps_reviewed_separate_treatment_services():
+    approved = {
+        "bp-7189d06f1ba75fe7": "Disposal, control and wiring, central unit",
+        "bp-18fb0bf13ca866e3": "Disposal, control and wiring, decentralized unit",
+        "bp-7b484c8113457ef2": "Disposal, LCD module,  to municipal waste incineration",
+    }
+    document = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -1.5} for key in approved))
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (dataset,) = result.value.data
+    assert [(row["name"], row["amount"]) for row in dataset["exchanges"][1:]] == [
+        (name, 1.5) for name in approved.values()
+    ]
+
+
 @pytest.mark.parametrize(
     "rule_id,target_name,location,unit",
     [

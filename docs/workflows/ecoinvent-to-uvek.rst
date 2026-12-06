@@ -25323,6 +25323,22 @@ remain blocked where the extraction step is absent.
 `ecoinvent 3.5 change report, section 10.2.2
 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_5_20180823.pdf>`_.
 
+The global market for whole LCD displays stays blocked too. Its proposed
+helper combines the two dismantling methods but repeats collection and
+does not restore underground disposal of lamp phosphors. Separate LCD
+module treatment is not affected. The Swiss laser-printer dismantling
+candidate adds the native road and rail collection of the whole printer,
+while the source dismantling inventory includes freight only for the
+separated fractions. It also changes some downstream plastic treatments.
+The two Swiss ventilation control and wiring markets stay blocked because
+native freight for the separated materials does not preserve collection of
+the complete control unit. The already reviewed unit-treatment links stay
+available.
+`Hischier et al., Swiss WEEE collection, Table 2
+<https://www.academia.edu/21260461/Does_WEEE_recycling_make_sense_from_an_environmental_perspective>`_,
+`UVEK ICT inventory, section 8.8
+<https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=431>`_
+
 The infrastructure review retains the matching pump station, sanitary and
 residual landfill construction, internal company road, rock crushing
 and scrap preparation plant. Their market links remain available where
