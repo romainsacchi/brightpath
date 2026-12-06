@@ -26163,3 +26163,22 @@ The conversion preserves cubic metres. Energy, wood sourcing, inbound
 transport and waste treatment still differ.
 `Rüter and Diederichs, section 3.2.14 <https://literatur.thuenen.de/digbib_extern/dn050490.pdf#page=227>`_,
 `Werner, complementary wood inventories, Tables 15-1 through 15-4 <https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/Werner_2020_LCI_complementary_wood_products_KBOB.pdf#page=94>`_.
+
+The joint vanadium pentoxide and steel inventory (1406) buys ammonium
+sulfate by compound mass. A separate reproduction of the cited Chen
+inventory confirms the reagent identity. BrightPath keeps the recorded
+purchase and allocation and applies the existing UVEK supplier's 21%
+nitrogen basis. The European storehouse inventory does not reproduce
+Chinese production or delivery.
+`CLIC, joint vanadium pentoxide and steel production <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.0/>`_,
+`California Energy Commission, Chen-based inventory, Table B-1 <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=111>`_.
+
+The Chinese tungsten carbide workbook (4983) lists 0.06041 kg of
+ammonium sulfate in row 53. The published comparison with the Ma
+inventory lists 0.060 kg of 17% ammonium sulfide solution at the same
+stage and has matching adjacent reagent doses to the reported precision.
+These are different chemicals. The exact UVEK 2025 catalogue has no
+ammonium sulfide supplier. Keep the original exchange blocked until
+its intent is confirmed.
+`RAWCLIC tungsten workbook, PR1_WC_CN row 53 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
+`Furberg et al., Table S18, Chinese hydrometallurgy <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.

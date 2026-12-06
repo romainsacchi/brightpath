@@ -418504,7 +418504,9 @@
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel, row 74)",
         "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf (Table B-1, sourced from Chen et al.)",
         "https://zenodo.org/records/24278693 (records 1405)",
-        "https://doi.org/10.1021/acs.est.8b02073"
+        "https://doi.org/10.1021/acs.est.8b02073",
+        "https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.0/ (positive compound-mass purchase)",
+        "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=111 (Chen-based Table B-1, compound identity)"
       ],
       "foregrounds": [
         {"code": "rawclic-reviewed-0136","identity": ["mining, concentration, production and refining of cobalt","cobalt","AU","kilogram"]
@@ -418518,7 +418520,8 @@
         {"code": "rawclic-reviewed-0687","identity": ["vanadium pentoxide production, through pansteel route in china","vanadium pentoxide","CN","kilogram"]
         },
         {"code": "dbcbc19a776cf5c97481432ec1c45831","identity": ["vanadium pentoxide production","vanadium pentoxide","ZA","kilogram"]
-        }
+        },
+        {"code": "debeef010e9940d31f52d931a7ecb6b2", "identity": ["vanadium pentoxide and unalloyed steel production", "vanadium pentoxide and unalloyed steel", "CN", "unit"]}
       ],
       "mass_basis": {
         "evidence": ["Published Australian high-pressure leach workbooks, ammonium sulfate substitution by mass","UVEK 2025 regional storehouse reference, 21.0% nitrogen by mass and output in kg N"
@@ -418527,7 +418530,7 @@
         "source_mass_fraction": 0.21,
         "target_mass_fraction": 1
       },
-      "reason": "The two Australian high-pressure acid leaching inventories credit the same co-produced ammonium sulfate by mass after allocation between nickel and cobalt. The workbook uses a generic ammonium sulfate market for the displaced product. Match its nominal 21% fertiliser grade to the native storehouse supplier in kilograms of nitrogen. Keep the negative credit and the published allocation. The European supplier models its own production portfolio and distribution. Zhang et al., Table S4 lists the positive precipitation reagent by ammonium sulfate compound mass. Use the existing native regional storehouse supply and its nominal 21 percent nitrogen basis. The source gives no assay, named supplier or solution concentration. The native model uses its own European supply mix and distribution. The calcium-roasting and Pangang vanadium workbooks also buy ammonium sulfate by compound mass. Zhang et al. report the calcium-roasting dose, and the Pangang purchase reproduces Chen et al.'s ammonium sulfate dose to the published precision after the workbook's roughly 48% allocation. Retain those positive demands and use the same native nominal 21% nitrogen basis. The native storehouse uses its own European supply and delivery. The vanadium pentoxide inventory buys ammonium sulfate by dry compound mass. Reuse the positive reagent approval and convert the compound mass to kilograms of nitrogen using the native nominal 21 percent grade.",
+      "reason": "The two Australian high-pressure acid leaching inventories credit the same co-produced ammonium sulfate by mass after allocation between nickel and cobalt. The workbook uses a generic ammonium sulfate market for the displaced product. Match its nominal 21% fertiliser grade to the native storehouse supplier in kilograms of nitrogen. Keep the negative credit and the published allocation. The European supplier models its own production portfolio and distribution. Zhang et al., Table S4 lists the positive precipitation reagent by ammonium sulfate compound mass. Use the existing native regional storehouse supply and its nominal 21 percent nitrogen basis. The source gives no assay, named supplier or solution concentration. The native model uses its own European supply mix and distribution. The calcium-roasting and Pangang vanadium workbooks also buy ammonium sulfate by compound mass. Zhang et al. report the calcium-roasting dose, and the Pangang purchase reproduces Chen et al.'s ammonium sulfate dose to the published precision after the workbook's roughly 48% allocation. Retain those positive demands and use the same native nominal 21% nitrogen basis. The native storehouse uses its own European supply and delivery. The vanadium pentoxide inventory buys ammonium sulfate by dry compound mass. Reuse the positive reagent approval and convert the compound mass to kilograms of nitrogen using the native nominal 21 percent grade. The Chinese joint vanadium pentoxide and steel inventory explicitly buys ammonium sulfate by compound mass. The published Chen-based Vanadium Pentoxide Table B-1 confirms ammonium sulfate as a reagent for this route. Keep the archived purchase and the foreground allocation unchanged. Use 0.21 kg N per kilogram of the nominal compound instead of equating compound mass to nitrogen mass. No supplier-specific assay is available. Native production and regional distribution represent Europe, not Chinese procurement.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for ammonium sulfate","ammonium sulfate","RoW","kilogram"],"inventory_sha256": "08fa5f9a2762657a3343a8659f6df8108b5f07fc53cff9d7b3ae36c6d6cdfb67","metadata_sha256": "66ee38ae9588a00425e69a79b5a839f7b6cc32d9217fcc581b9d316ae16a0412","reference_outputs": [[1.0,true]]
         },

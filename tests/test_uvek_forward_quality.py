@@ -3161,6 +3161,43 @@ def test_nickel_hydrogen_sulfide_reuses_the_helper_only_for_reviewed_purchases()
     )
 
 
+def test_joint_vanadium_uses_ammonium_sulfate_without_approving_tungsten():
+    rule_id = "bp-b415c79ef3395000"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    owner = next(item for item in decision["foregrounds"] if item["code"] == "debeef010e9940d31f52d931a7ecb6b2")
+    fields = ("name", "reference product", "location", "unit")
+    supplier = {**rule(rule_id)["source"], "amount": 0.001868, "type": "technosphere"}
+    base = foreground(supplier)
+
+    def document(code, values):
+        identity = dict(zip(fields, values, strict=True))
+        return base.replace(
+            data=[{**identity, "code": code, "exchanges": [{**identity, "amount": 1, "type": "production"}, supplier]}]
+        )
+
+    reviewed = document(owner["code"], owner["identity"])
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    converted = execute_background_migration(reviewed, TARGET, catalog, policy)
+    assert converted.succeeded, converted.report.to_json()
+    (mapped,) = [item for item in converted.value.data[0]["exchanges"] if item["type"] == "technosphere"]
+    assert mapped["name"] == "Ammonium sulphate, as N, at regional storehouse"
+    assert mapped["amount"] == pytest.approx(0.001868 * 0.21)
+    assert reviewed.data[0]["exchanges"][1]["amount"] == 0.001868
+
+    tungsten = document(
+        "rawclic-reviewed-0659",
+        ("tungsten carbide production and refining, powder", "tungsten carbide powder", "CN", "kilogram"),
+    )
+    blocked = execute_background_migration(tungsten, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is tungsten
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
+
+
 def test_shehong_steam_purchase_and_sulfate_credit_preserve_signed_amounts():
     steam, sulfate = "bp-05200779ee64a17f", "bp-11409c785a2bd0a7"
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]

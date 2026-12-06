@@ -132,6 +132,10 @@ def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
     methyl_chloride = exclusions[("bp-a008009b852d2901", 3928)]
     assert "row 95 treats methyl chloride as a purchase" in methyl_chloride
     assert "same mass as a methyl chloride release to air" in methyl_chloride
+    tungsten = exclusions[("bp-b415c79ef3395000", 4983)]
+    assert "PR1_WC_CN row 53" in tungsten and "0.06041 kg" in tungsten
+    assert "0.060 kg of 17% ammonium sulfide" in tungsten
+    assert ("bp-b415c79ef3395000", 1406) not in exclusions
 
 
 def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path, monkeypatch):

@@ -25,6 +25,14 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # Previously reviewed foreground uses that need a different supplier or better evidence.
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
+    ("bp-b415c79ef3395000", 4983): (
+        "RAWCLIC W_LCIs_BW_Final_v2, PR1_WC_CN row 53, and CLIC record 4983 both list 0.06041 kg "
+        "of ammonium sulfate per kilogram of tungsten carbide. Furberg Table S18, Chinese "
+        "hydrometallurgy column citing Ma et al., instead lists 0.060 kg of 17% ammonium sulfide. "
+        "The adjacent ammonium chloride and calcium carbonate quantities also match to published "
+        "precision. Confirm whether sulfate was an intentional proxy or a foreground error. "
+        "The nitrogen-basis sulfate mapping cannot represent sulfide solution. Preserve the published row."
+    ),
     **dict.fromkeys(
         ((rule_id, 3970) for rule_id in ("bp-a9d3eaa7a7b04898", "bp-c18af03acca016b9", "bp-8fa6bb43a07f3b4e")),
         "BAT4EVER 11.EoL rows 22–27 credit named recovered products on a per-kilogram battery basis. "
