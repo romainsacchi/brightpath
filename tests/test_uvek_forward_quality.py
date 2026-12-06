@@ -1124,6 +1124,32 @@ def test_acrylic_varnish_uses_the_same_wet_kilogram_at_factory_gate():
     assert doc.data == original
 
 
+@pytest.mark.parametrize(
+    "rule_id",
+    [
+        "bp-0913809d7e68b550",
+        "bp-1fc8452c01bb0c28",
+        "bp-52047bb64084ca5f",
+        "bp-55981d125c4b2976",
+        "bp-606381d130986627",
+        "bp-7f07b20fd52dc276",
+        "bp-90e38302415b586e",
+        "bp-a2ec320a3e66f717",
+        "bp-a51c3a3b268bebc8",
+        "bp-bf053b366144986f",
+        "bp-db51cb1ad7f58064",
+        "bp-ed28daaac74a7bdb",
+    ],
+)
+def test_water_mass_balance_failures_block_previously_reviewed_suppliers(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == before
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),
@@ -6143,8 +6169,8 @@ def test_pan_migration_preserves_methyl_acrylate_branch_quantities():
             None,
         ),
         (
-            "Battery cathode active materials",
-            (("bp-921ecbe325b3a82b", 0.2), ("bp-a51c3a3b268bebc8", 0.1)),
+            "Lithium iron phosphate cathode active materials",
+            (("bp-921ecbe325b3a82b", 0.2), ("bp-225791e954b03903", 0.1)),
             None,
         ),
         (
@@ -9597,7 +9623,6 @@ def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id
                         "bp-448fb062f59d7876",
                     ),
                 ),
-                ("Polystyrene, expandable, at plant", ("bp-db51cb1ad7f58064",)),
                 ("Polystyrene, general purpose, GPPS, at plant", ("bp-e2e3cc3d0b434ab0",)),
                 ("Polystyrene, high impact, HIPS, at plant", ("bp-54fb1939365f600c",)),
             )

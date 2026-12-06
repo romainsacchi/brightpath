@@ -24345,11 +24345,10 @@
       }
     },
     "bp-0913809d7e68b550": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "same metalworking operating services per kg final product",
+      "disposition": "reject",
+      "family": "metal working water vapour kilograms imported as cubic metres",
       "fingerprint": "27c0e28108caa1a62d1e0268d64f3d0ce05b13fad121f7a704e27c71175b9eb5",
-      "reason": "Both cover machine process heat, compressed air and electricity per kilogram of final product. Both correspond to the same named heat fuel. The native inventory accounts for gross fuel energy separately from the ecoinvent useful heat input. The native conversion uses a European supply chain for the same process design.",
+      "reason": "The native activity and ecoinvent share the original metalworking-machine study and process heat fuel. The native excerpt uses the exact number from that study’s water-vapour row but records it in cubic metres instead of kilograms. Ecoinvent applies the mass-to-volume conversion. This is a thousandfold error in the emitted volume, not a different feedstock or an operating assumption. Do not approve the native supplier simply because the operation, heat fuel and reference mass agree. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner (water vapour per kilogram of metal product and table 2.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 12},"identity": ["energy and auxilliary inputs, metal working machine, with process heat from light fuel oil","energy and auxilliary inputs, metal working machine","RoW","kilogram"],"inventory_sha256": "540202886d5bd909a83495aa7c20f1a27b6365e84314fca2556d1ff3ea94902b","metadata_sha256": "3fe6a9c54f3eec1a0e828f0e79cedba0528dd409f665ceb323b6783ea7e8dce1","reference_outputs": [[1.0,true]]
         },
@@ -82244,11 +82243,10 @@
       }
     },
     "bp-1fc8452c01bb0c28": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "same metalworking operating services per kg final product",
+      "disposition": "reject",
+      "family": "metal working water vapour kilograms imported as cubic metres",
       "fingerprint": "965110ec12689a619adfc80d6633b93b23ccbb4b1258aa5d00ff9756342f23a7",
-      "reason": "Both cover machine process heat, compressed air and electricity per kilogram of final product. Both correspond to the same named heat fuel. The native inventory accounts for gross fuel energy separately from the ecoinvent useful heat input.",
+      "reason": "The native activity and ecoinvent share the original metalworking-machine study and process heat fuel. The native excerpt uses the exact number from that study’s water-vapour row but records it in cubic metres instead of kilograms. Ecoinvent applies the mass-to-volume conversion. This is a thousandfold error in the emitted volume, not a different feedstock or an operating assumption. Do not approve the native supplier simply because the operation, heat fuel and reference mass agree. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner (water vapour per kilogram of metal product and table 2.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["energy and auxilliary inputs, metal working machine, with process heat from natural gas","energy and auxilliary inputs, metal working machine","RER","kilogram"],"inventory_sha256": "5ec24818189345c71a58bc69c272b2298cea8a59bc439a6d78ec74f156164fa9","metadata_sha256": "93a4e65eefa2619e35ce92760603852597c0a5ff9216f96c14731e28fa1a22ea","reference_outputs": [[1.0,true]]
         },
@@ -199470,11 +199468,10 @@
       }
     },
     "bp-52047bb64084ca5f": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "same metalworking operating services per kg final product",
+      "disposition": "reject",
+      "family": "metal working water vapour kilograms imported as cubic metres",
       "fingerprint": "7c49c2fd25f87ac633d89a3c4cc0663a92e4c97071bb95b47dc7bc15207fed93",
-      "reason": "Both cover machine process heat, compressed air and electricity per kilogram of final product. Both correspond to the same named heat fuel. The native inventory accounts for gross fuel energy separately from the ecoinvent useful heat input. The native conversion uses a European supply chain for the same process design.",
+      "reason": "The native activity and ecoinvent share the original metalworking-machine study and process heat fuel. The native excerpt uses the exact number from that study’s water-vapour row but records it in cubic metres instead of kilograms. Ecoinvent applies the mass-to-volume conversion. This is a thousandfold error in the emitted volume, not a different feedstock or an operating assumption. Do not approve the native supplier simply because the operation, heat fuel and reference mass agree. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner (water vapour per kilogram of metal product and table 2.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 12},"identity": ["energy and auxilliary inputs, metal working machine, with process heat from heavy fuel oil","energy and auxilliary inputs, metal working machine","RoW","kilogram"],"inventory_sha256": "acb2f907dae5ee1acf82590efab8e2c35f3394303d509e393e4a943018a8fb2b","metadata_sha256": "29ba8ed02dc0f020faa25de84914037766ece69b7686e2bcb9d248567cd8cc4c","reference_outputs": [[1.0,true]]
         },
@@ -207424,11 +207421,10 @@
       }
     },
     "bp-55981d125c4b2976": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "same metalworking operating services per kg final product",
+      "disposition": "reject",
+      "family": "metal working water vapour kilograms imported as cubic metres",
       "fingerprint": "1edb26e898d257345c0506eb2fb05605461465f9aad272996245f7f31fddd6aa",
-      "reason": "Both cover machine process heat, compressed air and electricity per kilogram of final product. Both correspond to the same named heat fuel. The native inventory accounts for gross fuel energy separately from the ecoinvent useful heat input.",
+      "reason": "The native activity and ecoinvent share the original metalworking-machine study and process heat fuel. The native excerpt uses the exact number from that study’s water-vapour row but records it in cubic metres instead of kilograms. Ecoinvent applies the mass-to-volume conversion. This is a thousandfold error in the emitted volume, not a different feedstock or an operating assumption. Do not approve the native supplier simply because the operation, heat fuel and reference mass agree. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner (water vapour per kilogram of metal product and table 2.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["energy and auxilliary inputs, metal working machine, with process heat from heavy fuel oil","energy and auxilliary inputs, metal working machine","RER","kilogram"],"inventory_sha256": "dfd4ddfa79f84af3e1b97f823d1734e187fcb29a827d32bcde08e8e7cf4ef2fa","metadata_sha256": "27f3eb206900ccbe3c4643babb245de3ae59ced7ae9ea8d6cfe447faad085c07","reference_outputs": [[1.0,true]]
         },
@@ -233813,11 +233809,10 @@
       }
     },
     "bp-606381d130986627": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "same metalworking operating services per kg final product",
+      "disposition": "reject",
+      "family": "metal working water vapour kilograms imported as cubic metres",
       "fingerprint": "bab474a3ce3b2a27304c44b918773e7f90fe7e49b694384f8ad5bd0a401e3c2b",
-      "reason": "Both cover machine process heat, compressed air and electricity per kilogram of final product. Both correspond to the same named heat fuel. The native inventory accounts for gross fuel energy separately from the ecoinvent useful heat input.",
+      "reason": "The native activity and ecoinvent share the original metalworking-machine study and process heat fuel. The native excerpt uses the exact number from that study’s water-vapour row but records it in cubic metres instead of kilograms. Ecoinvent applies the mass-to-volume conversion. This is a thousandfold error in the emitted volume, not a different feedstock or an operating assumption. Do not approve the native supplier simply because the operation, heat fuel and reference mass agree. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner (water vapour per kilogram of metal product and table 2.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["energy and auxilliary inputs, metal working machine, with process heat from hard coal","energy and auxilliary inputs, metal working machine","RER","kilogram"],"inventory_sha256": "cb346093b932600caf746652c0495ebbf785c37c0c7e4546cc031efd739032d3","metadata_sha256": "4edcb393b975c53fc8adec225a315c8c69a7d47e63fe5b2c78ea92cf7a4be5ba","reference_outputs": [[1.0,true]]
         },
@@ -309009,11 +309004,10 @@
       }
     },
     "bp-7f07b20fd52dc276": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "same metalworking operating services per kg final product",
+      "disposition": "reject",
+      "family": "metal working water vapour kilograms imported as cubic metres",
       "fingerprint": "ef7f2b4aac0667d4a8f9e1a542eab7460b5a6707ef7790889a8b3b2164e48a50",
-      "reason": "Both cover machine process heat, compressed air and electricity per kilogram of final product. Both correspond to the same named heat fuel. The native inventory accounts for gross fuel energy separately from the ecoinvent useful heat input.",
+      "reason": "The native activity and ecoinvent share the original metalworking-machine study and process heat fuel. The native excerpt uses the exact number from that study’s water-vapour row but records it in cubic metres instead of kilograms. Ecoinvent applies the mass-to-volume conversion. This is a thousandfold error in the emitted volume, not a different feedstock or an operating assumption. Do not approve the native supplier simply because the operation, heat fuel and reference mass agree. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner (water vapour per kilogram of metal product and table 2.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["energy and auxilliary inputs, metal working machine, with process heat from light fuel oil","energy and auxilliary inputs, metal working machine","RER","kilogram"],"inventory_sha256": "c9b7a02645864c9393c89ef4228203e8abe4e82c434b02d376421db86083de78","metadata_sha256": "f94d190a1607b6198bd8ef6e338768a4cc6a64ee9666d361773c4066eca0e462","reference_outputs": [[1.0,true]]
         },
@@ -350170,11 +350164,10 @@
       }
     },
     "bp-90e38302415b586e": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "same metalworking operating services per kg final product",
+      "disposition": "reject",
+      "family": "metal working water vapour kilograms imported as cubic metres",
       "fingerprint": "40c5ebde06b48de43adf016ba03c183efd321a907dd7f7f4b05f945749d9e070",
-      "reason": "Both cover machine process heat, compressed air and electricity per kilogram of final product. Both correspond to the same named heat fuel. The native inventory accounts for gross fuel energy separately from the ecoinvent useful heat input. The native conversion uses a European supply chain for the same process design.",
+      "reason": "The native activity and ecoinvent share the original metalworking-machine study and process heat fuel. The native excerpt uses the exact number from that study’s water-vapour row but records it in cubic metres instead of kilograms. Ecoinvent applies the mass-to-volume conversion. This is a thousandfold error in the emitted volume, not a different feedstock or an operating assumption. Do not approve the native supplier simply because the operation, heat fuel and reference mass agree. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner (water vapour per kilogram of metal product and table 2.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 12},"identity": ["energy and auxilliary inputs, metal working machine, with process heat from natural gas","energy and auxilliary inputs, metal working machine","RoW","kilogram"],"inventory_sha256": "d4e94f7821183338218e7901c4e2322829ede8a79b43883fabbd34f877648854","metadata_sha256": "eaa50742b9b4d787f467d85b1421e49eb659fb804c28a2670a1d5822b579ca88","reference_outputs": [[1.0,true]]
         },
@@ -390355,11 +390348,10 @@
       }
     },
     "bp-a2ec320a3e66f717": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "same metalworking operating services per kg final product",
+      "disposition": "reject",
+      "family": "metal working water vapour kilograms imported as cubic metres",
       "fingerprint": "f667288fa73e96d12eb6c59736436f0b3f8436916cc3e120fa52cd15576c3705",
-      "reason": "Both cover machine process heat, compressed air and electricity per kilogram of final product. Both correspond to the same named heat fuel. The native inventory accounts for gross fuel energy separately from the ecoinvent useful heat input. The native conversion uses a European supply chain for the same process design.",
+      "reason": "The native activity and ecoinvent share the original metalworking-machine study and process heat fuel. The native excerpt uses the exact number from that study’s water-vapour row but records it in cubic metres instead of kilograms. Ecoinvent applies the mass-to-volume conversion. This is a thousandfold error in the emitted volume, not a different feedstock or an operating assumption. Do not approve the native supplier simply because the operation, heat fuel and reference mass agree. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.scribd.com/document/1070780615/2007-LCI-Metal-Proc-and-Comp-Air-Supply-Steiner (water vapour per kilogram of metal product and table 2.7).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 12},"identity": ["energy and auxilliary inputs, metal working machine, with process heat from hard coal","energy and auxilliary inputs, metal working machine","RoW","kilogram"],"inventory_sha256": "4ae8b5a6d19a652b755fc0e0e13d1583dffa647563b25ca3962b9a3036985f04","metadata_sha256": "7518c551f3a640c4460a884484cf312fac29cdb8fecc263f82206ad2b041e2ef","reference_outputs": [[1.0,true]]
         },
@@ -396038,7 +396030,6 @@
       "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste plastic, mixture, sanitary landfill", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "a43a38adfc0a8a1a47df3b9b77414c60c225245d9d8dc718e95a3ada8cb9199d", "metadata_sha256": "1199b200c039b535a9405b7980713418660e6f7549d6aaaea98091b75f5ec499", "reference_outputs": [[1.0, true]]}}
     },
     "bp-a51c3a3b268bebc8": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 23},"identity": ["lithium carbonate production, from concentrated brine","lithium carbonate","GLO","kilogram"],"inventory_sha256": "e479e78da764765455830599e967a40b21e9d2ea1159cd8a24ce81b880b44c53","metadata_sha256": "a4e377a9bbae4228b3236e8814924946a840bbb3205966ca87633beb5606a55f","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -396097,10 +396088,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, deionised, at plant","Water, deionised, at plant","CH","kilogram"],"inventory_sha256": "bd7bbc1dab9ed071b021b11d8f27fdf5f8ce3dcc69ce2923c6d4844ac9142191","metadata_sha256": "f7243056c2b914cac1744fc5c6d8218047608c12caf8d3880df34f936467d944","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "same lithium manganese spinel oxide at the factory",
+      "disposition": "reject",
+      "family": "lithium manganese oxide evaporation kilograms imported as cubic metres",
       "fingerprint": "c1f81870895d4f5d7326bcc5ad3f55cf0b3fd4861d03650073352f2d5f0b4bf9",
-      "reason": "The native plant uses the same lithium manganese spinel composition and sintering route, with matching carbonate and manganese oxide inputs. The source market links the same production facility without additional delivery. Native raw material freight and treatment of process residues differ.",
+      "reason": "The native process and source producer describe the same sintered cathode material. The original study reports about 3.4 kilograms of water for the suspension. UVEK acquires that water by kilogram, but records the same number as cubic metres emitted to air. The equivalent ecoinvent evaporation is one thousandth of the native volume. The error affects the production link and the market link that reuses it. A match on chemistry and the kilogram of cathode material does not correct the native water unit. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://pstorage-acs-6854636.s3.amazonaws.com/4414579/es903729a_si_001.pdf#page=13 (original cathode inventory, suspension water in kilograms).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 22},"identity": ["lithium manganese oxide production","lithium manganese oxide","GLO","kilogram"],"inventory_sha256": "31ab31cc349e176719023e4aabbd06f0f633e8eb096f5ee9942041ab90c7a519","metadata_sha256": "b500deaef6049eb382b624bff2c413784642b07db042185781f58ee8de98f0ef","reference_outputs": [[1.0,true]]
         },
@@ -455469,7 +455460,6 @@
       }
     },
     "bp-bf053b366144986f": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 22},"identity": ["lithium manganese oxide production","lithium manganese oxide","GLO","kilogram"],"inventory_sha256": "31ab31cc349e176719023e4aabbd06f0f633e8eb096f5ee9942041ab90c7a519","metadata_sha256": "b500deaef6049eb382b624bff2c413784642b07db042185781f58ee8de98f0ef","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -455508,10 +455498,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, deionised, at plant","Water, deionised, at plant","CH","kilogram"],"inventory_sha256": "bd7bbc1dab9ed071b021b11d8f27fdf5f8ce3dcc69ce2923c6d4844ac9142191","metadata_sha256": "f7243056c2b914cac1744fc5c6d8218047608c12caf8d3880df34f936467d944","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "same lithium manganese spinel oxide at the factory",
+      "disposition": "reject",
+      "family": "lithium manganese oxide evaporation kilograms imported as cubic metres",
       "fingerprint": "a7b199efa8978b69dc839a3a09143cc790c262fbe5d68fc9847fbf2165608f2b",
-      "reason": "The native plant uses the same lithium manganese spinel composition and sintering route, with matching carbonate and manganese oxide inputs. The source market links the same production facility without additional delivery. Native raw material freight and treatment of process residues differ.",
+      "reason": "The native process and source producer describe the same sintered cathode material. The original study reports about 3.4 kilograms of water for the suspension. UVEK acquires that water by kilogram, but records the same number as cubic metres emitted to air. The equivalent ecoinvent evaporation is one thousandth of the native volume. The error affects the production link and the market link that reuses it. A match on chemistry and the kilogram of cathode material does not correct the native water unit. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://pstorage-acs-6854636.s3.amazonaws.com/4414579/es903729a_si_001.pdf#page=13 (original cathode inventory, suspension water in kilograms).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for lithium manganese oxide","lithium manganese oxide","GLO","kilogram"],"inventory_sha256": "b8e72c481ac2ce69064c18b790c2e627c74ac6d967d1ca20ffbdd1476aa2291d","metadata_sha256": "b7734b4e4e4a84fe0ef10f5c10837910ad3627034807c38ca4f11ae6e63bd88e","reference_outputs": [[1.0,true]]
         },
@@ -520540,18 +520530,23 @@
     },
     "bp-db51cb1ad7f58064": {
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1, "technosphere": 23}, "identity": ["market for pentane", "pentane", "GLO", "kilogram"], "inventory_sha256": "1e9c39b72cf43aecdad8d3e8b00e0ceb83202fd227fc520a5f1c4a068b0c5187", "metadata_sha256": "33095289decf682801dc7cdddfbeb9e72e9c0567587caff4be2330d89094b570", "reference_outputs": [[1.0, true]], "role": "source"},
-        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "CN", "kilogram"], "inventory_sha256": "beb3c520f8c277ae3eb44dd20ef255d7c1dd6f65912711c3fe2f4a0207132426", "metadata_sha256": "641e33218d3d078edd701ba22ee5c68c8a0b8531868480e8d5efa6ae7e67e9a3", "reference_outputs": [[1.0, true]], "role": "source"},
-        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "JP", "kilogram"], "inventory_sha256": "1edca8121b1470a56b7a3115da2bdaf8b063ed000e8a60c20ec2cd8875869b5f", "metadata_sha256": "faf2af491064145a4991f2893d58423ec2cc3c66bf38e0e2304d4bade267e077", "reference_outputs": [[1.0, true]], "role": "source"},
-        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "KR", "kilogram"], "inventory_sha256": "db27c126bc534b3fab37972f34e0a4c8871203fa259eb7608cc22779add17b9c", "metadata_sha256": "9c7272ef9238ed1ffc7f4f8b1513b7c70e41b6d4bea8fefd7b69f8eb4891683c", "reference_outputs": [[1.0, true]], "role": "source"},
-        {"exchange_counts": {"production": 1, "technosphere": 9}, "identity": ["market for styrene", "styrene", "RoW", "kilogram"], "inventory_sha256": "b247e47c2a443afd6c007366722fd3ccf9650e672e4c60ddf4bc48a9e1429ef6", "metadata_sha256": "2abb3b9e7508631945acff03717e9a8c7344fdba164fb56865514323d5173902", "reference_outputs": [[1.0, true]], "role": "source"},
-        {"exchange_counts": {"production": 1, "technosphere": 5}, "identity": ["market for styrene", "styrene", "US", "kilogram"], "inventory_sha256": "1a2f2c9b221dd5b926f6ed8fef557e0b828676007f3ba298a9a7fe3d7c35b7a3", "metadata_sha256": "dc41f5556d581f7b0d251a1377a46a2fab8af9b77f5e95d67408a5ac225a8204", "reference_outputs": [[1.0, true]], "role": "source"}
+        {"exchange_counts": {"production": 1,"technosphere": 23},"identity": ["market for pentane","pentane","GLO","kilogram"],"inventory_sha256": "1e9c39b72cf43aecdad8d3e8b00e0ceb83202fd227fc520a5f1c4a068b0c5187","metadata_sha256": "33095289decf682801dc7cdddfbeb9e72e9c0567587caff4be2330d89094b570","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","CN","kilogram"],"inventory_sha256": "beb3c520f8c277ae3eb44dd20ef255d7c1dd6f65912711c3fe2f4a0207132426","metadata_sha256": "641e33218d3d078edd701ba22ee5c68c8a0b8531868480e8d5efa6ae7e67e9a3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","JP","kilogram"],"inventory_sha256": "1edca8121b1470a56b7a3115da2bdaf8b063ed000e8a60c20ec2cd8875869b5f","metadata_sha256": "faf2af491064145a4991f2893d58423ec2cc3c66bf38e0e2304d4bade267e077","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","KR","kilogram"],"inventory_sha256": "db27c126bc534b3fab37972f34e0a4c8871203fa259eb7608cc22779add17b9c","metadata_sha256": "9c7272ef9238ed1ffc7f4f8b1513b7c70e41b6d4bea8fefd7b69f8eb4891683c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for styrene","styrene","RoW","kilogram"],"inventory_sha256": "b247e47c2a443afd6c007366722fd3ccf9650e672e4c60ddf4bc48a9e1429ef6","metadata_sha256": "2abb3b9e7508631945acff03717e9a8c7344fdba164fb56865514323d5173902","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","US","kilogram"],"inventory_sha256": "1a2f2c9b221dd5b926f6ed8fef557e0b828676007f3ba298a9a7fe3d7c35b7a3","metadata_sha256": "dc41f5556d581f7b0d251a1377a46a2fab8af9b77f5e95d67408a5ac225a8204","reference_outputs": [[1.0,true]],"role": "source"
+        }
       ],
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "primary polymer production",
+      "disposition": "reject",
+      "family": "expandable polystyrene native system fails water balance",
       "fingerprint": "f9f820ae7b16a62316dc63f4d9186e1351ed522dfd3d45ea5e718f1c6782f077",
-      "reason": "The RoW process and the European UVEK inventory supply primary expandable polystyrene beads at the factory gate by mass. Both cover making styrene beads with a blowing agent, prior to expansion and moulding. The native European industry profile replaces the source region's upstream feedstock, heat, electricity and waste assumptions and can aggregate upstream processes into the inventory. Keep the kilograms of the specified resin. Finished-product distribution and converting the resin into articles are outside this link.",
+      "reason": "Both producers supply expandable polystyrene beads, not expanded foam. The exact UVEK dataset identifies the 2013 PlasticsEurope survey. That profile reports site and cradle-to-gate water in kilograms. The native system reports over sixteen cubic metres of water released to air per kilogram of beads, which exceeds its recorded withdrawals and is larger than even the original profile’s total cradle-to-gate intake. The site-level profile is not a row-for-row reconstruction of the native aggregate, so do not guess which rows to divide or reclassify. Block the native candidate until the water balance is reconciled. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and water emissions sections of the matching survey).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 23},"identity": ["polystyrene production, expandable","polystyrene, expandable","RoW","kilogram"],"inventory_sha256": "1dd0a78bcff716a30f39f514a365ce6a34d2a9580f429fea71df327fece8d9a3","metadata_sha256": "0f9f910f3256f9ba7431fd354185ad178d409b143981f0d395eb56dd6f5f46bd","reference_outputs": [[1.0,true]]
         },
@@ -560970,17 +560965,16 @@
       }
     },
     "bp-ed28daaac74a7bdb": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 23},"identity": ["market for pentane","pentane","GLO","kilogram"],"inventory_sha256": "1e9c39b72cf43aecdad8d3e8b00e0ceb83202fd227fc520a5f1c4a068b0c5187","metadata_sha256": "33095289decf682801dc7cdddfbeb9e72e9c0567587caff4be2330d89094b570","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for styrene","styrene","RER","kilogram"],"inventory_sha256": "78608c5c0211d6f6c807e585fe2995c0bd54a8162684a4ea3069479f1baab13b","metadata_sha256": "954722dac94f61cb827de011615e9d229e0b4592af813ceea5efcd5c6ebd7d21","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "keep",
-      "family": "European primary chemical production",
+      "disposition": "reject",
+      "family": "expandable polystyrene native system fails water balance",
       "fingerprint": "86b9932031b9f825cb171ca5e4db9aa22a84629dbc3ea430a44e8b094be80d1b",
-      "reason": "Both inventories represent the European manufacture of one kilogram of expandable polystyrene beads at the plant gate and cover the main feedstock and utility supply. The native Eco-profile aggregates upstream processes and uses a different survey period. Producer shares, emissions inventories and linked regional feedstock and energy assumptions can differ.",
+      "reason": "Both producers supply expandable polystyrene beads, not expanded foam. The exact UVEK dataset identifies the 2013 PlasticsEurope survey. That profile reports site and cradle-to-gate water in kilograms. The native system reports over sixteen cubic metres of water released to air per kilogram of beads, which exceeds its recorded withdrawals and is larger than even the original profile’s total cradle-to-gate intake. The site-level profile is not a row-for-row reconstruction of the native aggregate, so do not guess which rows to divide or reclassify. Block the native candidate until the water balance is reconciled. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 water checks | https://www.aipe.biz/mondo-eps/wp-content/uploads/sites/2/2015/10/PlasticsEurope_Eco-profile_EPS_2015-02.pdf (water use and water emissions sections of the matching survey).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 9},"identity": ["polystyrene production, expandable","polystyrene, expandable","RER","kilogram"],"inventory_sha256": "14a0a4ab0b7d51dacc0c698ae51cbc62ec7f49b22793e52e2f523f854f906185","metadata_sha256": "acf4cabca40851f8f7beb7d8a19d9a1e5fe8f97915d60328c029cb53e9042649","reference_outputs": [[1.0,true]]
         },
