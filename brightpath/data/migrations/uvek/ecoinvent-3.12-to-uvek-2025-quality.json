@@ -219111,12 +219111,18 @@
     "bp-5920efd4e10aa362": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for used tram","used tram","GLO","unit"],"inventory_sha256": "11fd6fd3b60bb8129f46d7485baf44cd3eb69a7d47617fd122226ddc26e11f87","metadata_sha256": "b6073828c6c3e4b986063a3679b7cc7107c1f8bd7d9c24d7363a248bd879e9ef","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["Tram, electric, 2020","Tram, electric, 2020","CH","unit"],"inventory_sha256": "32db8ac4cdff2d0524d638d90081aa5e83d816f2f1be9372b7c48f97c74caaa5","metadata_sha256": "a104aa56af03b192102f0ab9103fed5fba630fee8b4e91f8f4e59804d43c0bb8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Disposal, tram","Disposal, tram","CH","unit"],"inventory_sha256": "417921b674c26a730ed67080d32f02113298fa863b5f457166ee09db1d55eeae","metadata_sha256": "af98f79ba219c9ca031152ef3e9c689d9701560ad8eaaadfa7460bddae565e38","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 18},"identity": ["treatment of used tram","used tram","RoW","unit"],"inventory_sha256": "1aa5492f9b5701aa805fc48a1c22d80edd34f1ede8606070dfab647cc46ef942","metadata_sha256": "5f1e31d4bbd871bb779a498840b4709e1622492d0ce8f66981656473bf77311c","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
       "disposition": "reject",
       "family": "tram-lifecycle-boundary",
       "fingerprint": "edf75d2c6e2d61cf782a9c7157fb5b9fcadc8735a2fa2a4823fb32425bd58c37",
-      "reason": "The source models manufacture of the average tram and includes the waste-treatment market for the used tram. The selected native manufacturing dataset stops before treatment of the used tram. The source market does not remove the disposal stage from its suppliers.",
+      "reason": "The source models manufacture of the average tram and includes the waste-treatment market for the used tram. The selected native manufacturing dataset stops before treatment of the used tram. The source market does not remove the disposal stage from its suppliers. All three archived tram body and powertrain fractions use this same bundled supplier and no separate vehicle retirement entry. The paired UVEK inventory does not include a separate vehicle retirement entry either. The native Swiss disposal stock exists, but uses Swiss incineration for paint, glass and mixed plastics, whereas the exact source market is predominantly rest-of-world treatment. The archived model does not identify how to localise the vehicle retirement. Do not silently drop it or add the Swiss treatment as a global default. Evidence: https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv | https://zenodo.org/records/24278693 (trams 3140 and 3141) | https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=68 (manufacture and vehicle retirement are separate references).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["tram production","tram","RER","unit"],"inventory_sha256": "d12ee40ccf995c89592c7cd2bf7126c23cda56db151efc452ddaf940f85b64bf","metadata_sha256": "726738af884ef53de1145e90297b8689d6714d259b39f76f35036fd9764c3a7d","reference_outputs": [[1.0,true]]
         },
@@ -468251,16 +468257,26 @@
       }
     },
     "bp-c2a34c50c9124a25": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for decommissioned tram track","decommissioned tram track","CH","meter-year"],"inventory_sha256": "e9107e79bf99b3be7c64938c226fb5c304891db046533c1250143ca5d253ca52","metadata_sha256": "9b0689b414f3da65455e97fe3dc92d33ecd69878160f9bb9ed555f3e8c36f470","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["treatment of decommissioned tram track","decommissioned tram track","CH","meter-year"],"inventory_sha256": "7c46f8e4bfb40aa6cf5fed301257a8a14fccab61c3025ecc1bbc953b7ce05eef","metadata_sha256": "35b939e2bef26fe3468be10f9b77ef6103b80289da44da6045f3b7cb22890d2c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["Tram, electric, 2020","Tram, electric, 2020","CH","unit"],"inventory_sha256": "32db8ac4cdff2d0524d638d90081aa5e83d816f2f1be9372b7c48f97c74caaa5","metadata_sha256": "a104aa56af03b192102f0ab9103fed5fba630fee8b4e91f8f4e59804d43c0bb8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Disposal, tram track","Disposal, tram track","CH","meter-year"],"inventory_sha256": "b43cb88a8aeffe9fd192d68116b4355227ae733c43b07b2bccff0dd9bf68b874","metadata_sha256": "44618f79d89b5e8fd51d18b988057a7fb5d999b38668e64777244b49bf9172db","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 1},"identity": ["Operation, tram track","Operation, tram track","CH","meter-year"],"inventory_sha256": "91d30f78b937547cb1bb0956639fa9d347b7f179ce6ac6116b8feaab24371d9b","metadata_sha256": "563fcc8b436f31b4ba0ca89be3562396c2e64b228b32b6bef0208812b2a1bb85","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 9},"identity": ["Tram track","Tram track","CH","meter-year"],"inventory_sha256": "b999e1f3b1babd9920b344cc182fa80a70808be11d86ffc3c58f2f97cd28b5e2","metadata_sha256": "81280b96e5d8fcc4e4988a48ee6b18d8d5b7e06f188424bf3eff62a243b74d64","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "track-lifecycle-boundary",
-      "fingerprint": "2cc57e465b544f3955c68a88453aa5a70f7bc4cee2e452add3d11b43a7e728a8",
-      "reason": "Both cover the same double-track construction design. The ecoinvent construction links include a separate market for decommissioned track. The UVEK asset supplies construction without the separate track treatment. The source market mixes the full-life track variants.",
+      "disposition": "keep",
+      "family": "Swiss double-track construction with separately requested removal",
+      "fingerprint": "97662888e5cf3d088dc100883c7b6f9432ba68d6c7de147cbc056a504ad76ff4",
+      "reason": "The Swiss tram requests equal metre-years of track construction and decommissioning on separate exchanges. The native concrete double-track construction uses its own materials and includes overhead copper. Unlike the exact source construction, the native track places its direct land exchanges in a separate operation dataset. Add the three published land exchanges to the native construction without importing its separately modelled signal electricity or waste heat. Keep the archived track construction demand and do not replace the separate treatment. This approval applies to that exact tram exchange only.",
+      "recipe_alternative": {"evidence":["https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv (separate Tram track and Disposal, tram track in the Tram, electric, 2020 rows)","https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=68 (construction includes overhead copper and reports disposal separately)","https://zenodo.org/records/24278693 (trams 3140 and 3141)","https://www.scribd.com/document/630839442/lca-transportation-pdf (Spielmann et al., section 5.13, Table 5-112, annual land flows independently reported and kept with the CLIC demand)","Exact read-only Swiss UVEK construction and operation inventories and ecoinvent 3.12 track references"],"exchange_match":{"amount":0.00456,"comment":"Road/track use [m*year/vkm or pkm]"},"fingerprint":"73a4f8308412239c5fbd77af2cfc4727bf39f9b5cf827fd7b1d2c024981d6b58","foregrounds":[{"code":"6ab0d42bb55fbff1ef8642088b03aaf4","identity":["tram, electric","Tram, electric","CH","unit"]}],"reason":"The Swiss tram requests equal metre-years of track construction and decommissioning on separate exchanges. The native concrete double-track construction uses its own materials and includes overhead copper. Unlike the exact source construction, the native track places its direct land exchanges in a separate operation dataset. Add the three published land exchanges to the native construction without importing its separately modelled signal electricity or waste heat. Keep the archived track construction demand and do not replace the separate treatment. This approval applies to that exact tram exchange only.","recipe_id":"clic-swiss-tram-track-construction-with-land"},
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 9},"identity": ["tram track construction","tram track","CH","meter-year"],"inventory_sha256": "cbeb54cff9ba50455f5c5709bfa858e2a8ddef1f8ff2abe9c94ad68a427ccae5","metadata_sha256": "a7b581e21826a27184f631ac36d83447b2cefe33d97dc87ff75fb4146aba396a","reference_outputs": [[1.0,true]]
         },
@@ -518028,12 +518044,20 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Disposal, building, concrete gravel, to final disposal","Disposal, building, concrete gravel, to final disposal","CH","kilogram"],"inventory_sha256": "c28889554cfdee9422f149fa2fffacb6868c4f35243179f7c4c0a3b9a37dfb01","metadata_sha256": "60595e67b627855a322e3af11e4dbd87f36df7fb037be1891f577c8653d58137","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["Disposal, building, concrete gravel, at sorting plant, to recycling","Disposal, building, concrete gravel, at sorting plant, to recycling","CH","kilogram"],"inventory_sha256": "db9178410f85fe2026bb4407dbc6f8e4db3a3fb7b7dd20e01d983fcc546676b3","metadata_sha256": "a0d66ca486b8b0cc2b0cd989dfda67903cdd0e7da74d8dcc16b211cc422d02d6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 6},"identity": ["Disposal, building, concrete gravel, to sorting plant","Disposal, building, concrete gravel, to sorting plant","CH","kilogram"],"inventory_sha256": "f843267d43d412dce612aaf2d24c4f67bf3d833500f2e1967cce3fd6a5c2570c","metadata_sha256": "d2b76a1dcbcb11afa6c03163fb78360ef474bec79ba365b50f7752d0c4de48f7","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 1},"identity": ["Disposal, building, concrete gravel, to recycling","Disposal, building, concrete gravel, to recycling","CH","kilogram"],"inventory_sha256": "9e7d21b63d3901c8773b220417315e1eb5e739fc24947c83831220b2865a6a0b","metadata_sha256": "09f96f42412a64c45ddfbbcd3539bafec10ccd21eb1ae3e2b50e5cdd38fe3c90","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Disposal, tram track","Disposal, tram track","CH","meter-year"],"inventory_sha256": "b43cb88a8aeffe9fd192d68116b4355227ae733c43b07b2bccff0dd9bf68b874","metadata_sha256": "44618f79d89b5e8fd51d18b988057a7fb5d999b38668e64777244b49bf9172db","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
       "disposition": "reject",
       "family": "tram-track concrete recycling and sorting removed",
       "fingerprint": "dc3346a7758c23e8d8bbbf3fad906fe17f58e03504d6264a2143ff27a8a02fa9",
-      "reason": "The tram-track treatment helper sends the entire concrete fraction to final disposal. The source separately recycles, sorts and collects that fraction for final disposal.",
+      "reason": "The tram-track treatment helper sends the entire concrete fraction to final disposal. The source separately recycles, sorts and collects that fraction for final disposal. The companion workbook uses a historical Swiss tram-track retirement dataset that assumes reuse or recycling after a haul and models no excavation or plant operation. The exact ecoinvent 3.12 treatment includes excavation, separately recovered rail steel and mixed concrete handling. Native concrete treatment options for recycling and sorting exist, but a reviewed replacement needs independently documented per-metre-year removal amounts and a supported treatment split. Neither an all-landfill recipe nor the older transport-only process preserves that boundary. Evidence: https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv | https://www.scribd.com/document/630839442/lca-transportation-pdf (Spielmann et al., section 5.13 and Table 5-113) | https://www.doka.ch/13_V_building_material_disposal.pdf#page=28 (distinct native concrete treatment boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["treatment of decommissioned tram track","decommissioned tram track","CH","meter-year"],"inventory_sha256": "7c46f8e4bfb40aa6cf5fed301257a8a14fccab61c3025ecc1bbc953b7ce05eef","metadata_sha256": "35b939e2bef26fe3468be10f9b77ef6103b80289da44da6045f3b7cb22890d2c","reference_outputs": [[-1.0,true]]
         }

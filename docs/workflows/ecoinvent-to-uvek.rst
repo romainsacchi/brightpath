@@ -2769,6 +2769,22 @@ producer are rejected for the same missing retirement service.
 `Leuenberger and Frischknecht, section 1.7.3 and Tables 1.13 and 1.19 <https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf>`_,
 `Sacchi and Bauer, original UVEK workbook <https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv>`_.
 
+The Swiss electric tram (3140) keeps its separate construction and
+decommissioning exchanges. The construction link uses the matching
+Swiss concrete double track, including its overhead copper. A small
+helper restores the published land occupation and transformation that
+UVEK stores in a separate operation dataset. It does not bring over
+that dataset's signal electricity or waste heat. This approval does
+not extend to other uses of the bundled ecoinvent track.
+The original workbook's UVEK retirement model includes a haul but
+not excavation or operation of the concrete recycling and sorting
+plants. The proposed all-landfill helper is also unsuitable. The
+vehicle manufacturing link still needs a model for retiring the used
+tram. As a result, the tram and its linked transport activity (3141)
+remain incomplete.
+`Stolz et al., section 4.10.4 and Table 4.32 <https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=68>`_,
+`Spielmann et al., section 5.13 and Table 5-113 <https://www.scribd.com/document/630839442/lca-transportation-pdf>`_.
+
 The photovoltaic polymer inventories specify European 8 bar compressed
 air, a plant-gate organic chemical proxy and Swiss treatment of
 unpolluted process water. The polyvinyl alcohol inventory specifies

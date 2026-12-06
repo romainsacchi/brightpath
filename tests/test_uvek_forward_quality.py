@@ -8061,6 +8061,60 @@ def test_bicycle_manufacturing_helper_preserves_the_scooters_separate_retirement
         } == expected
 
 
+def test_clic_tram_construction_does_not_authorize_bundled_retirement():
+    key = "bp-c2a34c50c9124a25"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    alternative = decisions[key]["recipe_alternative"]
+    track = {**rule(key)["source"], "type": "technosphere", **alternative["exchange_match"]}
+    (owner,) = alternative["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    assert identity["name"] == "tram, electric"
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+
+    def document(*exchanges):
+        return foreground().replace(
+            data=[
+                {
+                    **identity,
+                    "code": owner["code"],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges],
+                }
+            ]
+        )
+
+    result = execute_background_migration(document(track), TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    migrated, helper = result.value.data
+    e = migrated["exchanges"][1]
+    assert (e["name"], e["location"], e["unit"], e["amount"]) == (helper["name"], "CH", "meter-year", 0.00456)
+    assert [(e["name"], e["amount"]) for e in helper["exchanges"] if e["type"] == "technosphere"] == [("Tram track", 1)]
+    assert [(e["name"], e["unit"], e["amount"]) for e in helper["exchanges"] if e["type"] == "biosphere"] == [
+        ("Occupation, traffic area, road network", "square meter-year", 6.5),
+        ("Transformation, from unspecified", "square meter", 0.0065),
+        ("Transformation, to traffic area, road network", "square meter", 0.0065),
+    ]
+
+    unknown = execute_background_migration(foreground(track), TARGET, provider, policy)
+    assert not unknown.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in unknown.report.issues)
+    changed = execute_background_migration(document({**track, "amount": 0.005}), TARGET, provider, policy)
+    assert not changed.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in changed.report.issues)
+
+    end = {"bp-5920efd4e10aa362": 2.06, "bp-d8a8e649a6b280a0": -0.00456}
+    original = document(track, *({**rule(k)["source"], "type": "technosphere", "amount": a} for k, a in end.items()))
+    before = deepcopy(original.data)
+    blocked = execute_background_migration(original, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
+    assert original.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(end, "reject")
+
+
 def test_swiss_videoconference_hours_keep_ordinary_and_certified_electricity_separate():
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
