@@ -535,17 +535,19 @@ rest-of-world suppliers. No helper is needed.
 <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6459/documentation>`_,
 `FOEN, packaging glass collection and recycling <https://www.bafu.admin.ch/en/packaging-glass>`_.
 
-The Swiss and rest-of-world factory links remain pending for different
-reasons. The Swiss source documents the Vetropack mix, but the corresponding
-native Swiss inventories are aggregates with no clear production mix or
-cullet share. A local supplier-level EF 3.1 screen found that climate scores
-are within about 11%, but the native water-use scores are below 1% of the
+The historical Swiss factory links are approved at medium confidence, with
+the colours kept separate. Both databases show the same pattern of mineral
+use across the three colours. The Swiss source documents the Vetropack mix,
+but the corresponding native Swiss inventories are aggregates with no clear
+production mix or cullet share. A local supplier-level EF 3.1 screen found
+that climate scores are within about 11%, but the native water-use scores are below 1% of the
 source scores. Water released to air drives the water result in both
 databases. Different halons dominate the ozone depletion results. These
 aggregates do not reveal which upstream processes caused the difference.
 The rest-of-world inventories start from a European design but model
-non-European electricity and material supply. Reusing the native European
-plants would replace that regional background, not just the glass factory.
+non-European electricity and material supply. The Swiss candidates are
+rejected because replacing the factory would also replace that regional
+background.
 For the three approved European links, climate scores are within about 5%,
 but the native water-use scores are about 2.2–2.8 times the source. Treat
 the links as matches for the supplied material, not equivalent impact scores.
@@ -23340,6 +23342,18 @@ The African regional links remain pending while the representativeness of
 the eight-grid sample is checked. Icelandic links are rejected where the
 native mix omits geothermal generation and the traced electricity supply
 falls short of the reference output.
+
+Twenty-two country-level medium-voltage links are rejected rather than sent
+to the same global UVEK average. The source markets use their local
+high-to-medium-voltage transformation and upstream national electricity,
+whereas the target starts from a six-region world mix. CLIC record 2681
+weights country grids separately, so repeating the world average would
+preserve the number of kilowatt-hours but erase the differences between
+those twenty-two suppliers.
+The mapping from Canada without Quebec to all-Canada supply is blocked
+separately, because the national UVEK mix cannot preserve that exclusion.
+`Ecoinvent 3.12 electricity update <https://support.ecoinvent.org/ecoinvent-version-3.12>`_,
+`CLIC electric rail freight, rest-of-world case <https://clic.psi.ch/datasets/transport-freight-train-electric-6/>`_.
 
 Twenty-two alpine reservoir links retain the same generation service. The
 ecoinvent inventories already use Swiss dam data, and the underlying gravel,

@@ -5521,19 +5521,15 @@ def test_recovered_technical_hydrochloric_acid_links_preserve_active_mass_and_si
     ]
 
 
-def test_finished_acid_does_not_replace_titanium_chlorination_or_unreviewed_chlor_alkali_acid():
-    rejected = ("bp-61eeb7e02a1e37d3", "bp-96b8f4c1359e89b0", "bp-f4b3e25a04c5cb89")
-    pending = "bp-cc501fc4fdbc0940"
-    original = foreground(
-        *({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in (*rejected, pending))
-    )
+def test_finished_acid_does_not_replace_titanium_chlorination_or_chlor_alkali_coproducts():
+    rejected = ("bp-61eeb7e02a1e37d3", "bp-96b8f4c1359e89b0", "bp-f4b3e25a04c5cb89", "bp-cc501fc4fdbc0940")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in rejected))
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is original and not result.report.changes
     findings = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in findings} == {
-        **dict.fromkeys(rejected, "reject"),
-        pending: "pending",
-    }
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in findings} == dict.fromkeys(
+        rejected, "reject"
+    )
 
 
 def test_acrylic_acid_preserves_mass_and_requires_a_comparable_propylene_route():
@@ -6011,6 +6007,31 @@ def test_exact_rejections_report_why_no_reference_sign_can_make_the_pair_usable(
     assert "lacks geothermal generation" in findings["bp-13e01da40d1788b2"].message
     assert "national generation mix" in findings["bp-a421df50d034f3d3"].message
     assert doc.data == original
+
+
+def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    national = {
+        key
+        for key, decision in decisions.items()
+        if decision.get("family") == "national medium-voltage grid is not a global average"
+    }
+    canada = "bp-2421dac185e1c9c1"
+    assert len(national) == 22
+    keys = national | {canada}
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in sorted(keys)))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original and not result.report.changes
+    findings = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert set(findings) == keys
+    assert all(finding.details["disposition"] == "reject" for finding in findings.values())
+    assert "excludes the Quebec market" in findings[canada].message
+    assert all("global electricity mix" in findings[key].message for key in national)
 
 
 @pytest.mark.parametrize("altered", [{"fingerprint": "0" * 64}, {"disposition": "keep"}])

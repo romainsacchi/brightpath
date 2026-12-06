@@ -7055,6 +7055,16 @@
         }
       }
     },
+    "bp-02ead287df03be41": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "f0790aa78f8a54bfeb86bf9c45f2556f3fb4c5a95337ccd2da992cdc29086e2d",
+      "reason": "The source supplies the MN medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","MN","kilowatt hour"],"inventory_sha256":"96c489517002bcbb7477ce28d61d950a4cbcebf847753d3f507724e4c660ff83","metadata_sha256":"5a110800d1f0f379b5a375f9ac0e0f65105aa103583820b1c6dae41e5e62c706","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-02eeb3eadf48a8c7": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -87441,6 +87451,16 @@
         }
       }
     },
+    "bp-2421dac185e1c9c1": {
+      "disposition": "reject",
+      "family": "Canadian grid does not preserve the exclusion of Quebec",
+      "fingerprint": "1ac08043a4869580cec1400d2065677777ae0a06cb3bb218082964c538e1af93",
+      "reason": "The source pools twelve provincial and territorial medium-voltage markets and excludes the Quebec market. The native Canadian grid uses a country-level domestic production and import mix, then applies native network and voltage services. The installed UVEK chain does not offer a supply split that preserves the excluded province and the other grid shares. Both references supply a positive kilowatt-hour. Reject this Canadian national average as the default for the specific non-Quebec supplier. This does not rule out a separately reviewed country-average use in a foreground that does not require the exclusion. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (Canada update).",
+      "witnesses": {
+        "source": {"identity":["market group for electricity, medium voltage","electricity, medium voltage","Canada without Quebec","kilowatt hour"],"inventory_sha256":"c871f31e367133d49cc509e7b32fea0507a6777e9b096936b27adb5987b1898c","metadata_sha256":"d7e3962e6368c1734e558619106c68a1fa63a927e745c0e5fb7a09af85df5e1d","exchange_counts":{"production":1,"technosphere":12},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CA","kilowatt hour"],"inventory_sha256":"ce356341630ec0cfe945cf1bbfc344dbaf2e939a24abd29ff2cb05dbf86f42ed","metadata_sha256":"347e34a11174a24cf1f7955cdb46efb39b661f0c31e309372a633e9f0536319a","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-242eaac9cdde02c8": {
       "disposition": "reject",
       "family": "electrical steel coil versus reinforcing steel",
@@ -89324,6 +89344,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 120,"production": 1,"technosphere": 20},"identity": ["Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration","Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "ae472d4c28fe66bafcdb81386fd35cb67ac0fe16d0da458acff74a333b56401c","metadata_sha256": "4a0a2ef7ab6e07b25caf8faf3396205f5a7967e768af0a273f4b806a69a4648c","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-252ec999ee1fc358": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "c2b4a773c6299c53ec937aabfe0072c7d41dd8102385121b98beeb8a2de8d584",
+      "reason": "The source supplies the AM medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","AM","kilowatt hour"],"inventory_sha256":"58cfcd5229571ea6757e3d1ba2f84802874a309ca377b14978dcf327f25b7007","metadata_sha256":"64983a596b841d98ed67bcacb2e607dc067e65ce97ae59b9ecff1286a26c98a0","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-25329a0ecece9fec": {
@@ -92302,6 +92332,16 @@
       "foreground_scope_evidence": ["https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A, rows 6, 52 and 53)","https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro, rows 15 and 16)"],
       "reason": "The global market supplies one positive kilogram of sodium chloride contained in solution-mined brine, not a kilogram of the diluted solution. It blends the reviewed European and rest-of-world producers with no freight, product loss or blending inputs. Both producer models have a medium-confidence link to the same native European solution-mining product. The native process keeps the active-salt reference without drying or delivery and has its own heat, electricity, incoming freight and waste assumptions. It represents the global supply with European conditions, not an unchanged geographic mix. Preserve the original signed active-salt amount and do not estimate water content. Known CLIC purchases whose amounts may represent wet solution are blocked separately. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/6930/documentation (NaCl mass basis and solution-mining boundary) | https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Althaus et al., Tables 74.5 and 74.6) | Read-only exact ecoinvent 3.12 cut-off market, both producers and the UVEK 2025 plant.",
       "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for sodium chloride, brine solution","sodium chloride, brine solution","GLO","kilogram"],"inventory_sha256":"921944c8ed9bc9821e7afa3c13efc6b15fc5b58811b1452cad64669e6a4fb93d","metadata_sha256":"48939d5e0a15b4a803c30972665e8e52b690dd127be802337f5fedf6592cd725","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":3,"production":1,"technosphere":4},"identity":["Sodium chloride, brine solution, at plant","Sodium chloride, brine solution, at plant","RER","kilogram"],"inventory_sha256":"981b1adc083d444f0d52cda18e8db997885d7b59e1f2fb52cd575a61c859512d","metadata_sha256":"8e1aeb32c50b42d24ce9b54d39f62e22a55b36494598cd93e41e1df31baea31b","reference_outputs":[[1.0,true]]}}
+    },
+    "bp-26c82ca4b6476fbf": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "de7326ad9ebedb3718de13fe356a97fd911d91e259246b020ecbb53117864146",
+      "reason": "The source supplies the TM medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","TM","kilowatt hour"],"inventory_sha256":"9f482f8ff57be9e36d62b7528856669c47d9c67acb0a99e67d4b7587ec04d4fd","metadata_sha256":"f3d099ea841858f43b52bf923e9113d0911f7d29046a6bc916c4d8d3a3ddbc80","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
     },
     "bp-26c9619208b7e5f4": {
       "dependency_witnesses": [
@@ -99537,6 +99577,16 @@
         }
       }
     },
+    "bp-2a1d57517c1c9c50": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "b42a2065964571f0e5612c5b3817fd220756ed23a65beccabe73a59cd4b291af",
+      "reason": "The source supplies the KH medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","KH","kilowatt hour"],"inventory_sha256":"34cb90e597179ce6e3a05ba5af6575936c7373108e218ff5c92c5c926512b7aa","metadata_sha256":"c415dc88e90cabcf5206956282d199e1751a18679e920f7c9233bc46d3d73bf8","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-2a20e2c59176a128": {
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]],"role": "target"
@@ -106339,6 +106389,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["xx Light mortar, at plant","xx Light mortar, at plant","CH","kilogram"],"inventory_sha256": "859c00839bafda60723a8288f86963130f722ae9e863312c73484ac0fb0ec522","metadata_sha256": "b2a1efab18fdf229ea6f09b94da4e00a4754a576f12a05fd4db14246e4088fe6","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-2da44aa49b59c390": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "6ee3b64a08c47ff1ed07808e94bd158c716fb2828c122bcf20e3f54cc283e424",
+      "reason": "The source supplies the LK medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","LK","kilowatt hour"],"inventory_sha256":"c1ac28efe7c0b8aaa4108a5ba9179855b70dfb30844c6d2cf84e74c30823fca6","metadata_sha256":"d5e8e54b909b762dfc63025754acb9d45e05e5b3985e7392a0bfaa7f63aec1e8","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-2da48215e0162ab8": {
@@ -174858,6 +174918,16 @@
         }
       }
     },
+    "bp-4a3ed40ec98ff91d": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "27a26abe17eb67a1cfa7b0d32b0acb2783df562124e42e767383edd2027aead2",
+      "reason": "The source supplies the GE medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","GE","kilowatt hour"],"inventory_sha256":"bfc4c956068cc6ba09a359798efac259c611667529c2b5eda67fe07aa0fbf210","metadata_sha256":"3fb66c98be15f3ab62a2b9fc1742a7b10966b12776c4c99656a23a8fd9737c37","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-4a3ee4e4ba5a1859": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -176705,6 +176775,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","PL","kilowatt hour"],"inventory_sha256": "4eccb676d12779bfd1cb97244fc297924895fd416d2cfd3242ea9ad8806856e9","metadata_sha256": "92ffe1a5cc3f9dcee485f18cad946eabb9e05da7aa9351ceea3793eaf94b8d9b","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-4ad69c2f62e90f0c": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "527dbafc715f50c4ca4d9c15d865682aef4f1bf9a3702ec2cb15230f8378b49e",
+      "reason": "The source supplies the MM medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","MM","kilowatt hour"],"inventory_sha256":"bc2452dc30431d00440f8a6878e4e6258ab08305c477d4e06be5083e404cd585","metadata_sha256":"ccdb656ab0eed2e7d9357479a72e7a3817deb87cec244060765bb89e59171afd","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-4ad9eefda0660d73": {
@@ -195630,6 +195710,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RO","kilowatt hour"],"inventory_sha256": "05fed30713b32fa5a94cacf446a90165ca66fc0225cb9b6088bf4ab4f25da28a","metadata_sha256": "6b4bcce38ae0a6bdac245bec86b61674e312ca5f3517e79018e4dd1ff298e74e","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-536e79a61db3df53": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "43c265dfdc3d51140e6a36d159c5bf84ab247230d2f2c071279fa0919381445c",
+      "reason": "The source supplies the LB medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","LB","kilowatt hour"],"inventory_sha256":"eaac5da23308a6e649f017cbecb7a829ce2e9277df572bbefa8e3c5dd6b243b2","metadata_sha256":"bba3b75eba8613a0154758de446ed3e0a556c672ac155219e1d1014a2028d4d3","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-53741c8a7a159aad": {
@@ -225512,6 +225602,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, pure hydrocarbon plastics as building waste, to final disposal type E","Disposal, pure hydrocarbon plastics as building waste, to final disposal type E","CH","kilogram"],"inventory_sha256": "b5ddebb311c7e821201c5d9d4936f8c207b6aa2b7039c4fbb3069b42df110d84","metadata_sha256": "1f57f47c1592cfd3d6aa1837f4672b66b1d258b33a399e29a0636aee93245280","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-5fe15d7b5531ffd6": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "354495f3e1637148644f6187d367f6cb087dda2757e1ee54b55d37c6cc2b5e28",
+      "reason": "The source supplies the KG medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","KG","kilowatt hour"],"inventory_sha256":"ef002abc88bf681bfd678637ef6eb2c5bcde8bcfd0cb5704a991892d12d8c6a0","metadata_sha256":"576ae5296992a75d4a94e07eba67571ae67f0d415cfe2f7e164a74108becef64","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-5fe909be80d04a0e": {
@@ -282237,6 +282337,16 @@
         }
       }
     },
+    "bp-76a93ba6f52c0e8f": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "4f84d49289c97101df9f60a4d26ad4cfb45115b5fef52439f2cf45f0efb85441",
+      "reason": "The source supplies the JO medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","JO","kilowatt hour"],"inventory_sha256":"60256f8d54b214f2da27d74b2993760ef1ec4950a5132dcd0ca81e5fa28b035a","metadata_sha256":"d476c9ac7c1eb320d47ce2e7837da2118d0f10c891fb1f0db4c5f034ac81e9c3","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-76ad756f367db4db": {
       "disposition": "reject",
       "family": "sulfidic tailings leachate",
@@ -298061,6 +298171,16 @@
         }
       }
     },
+    "bp-7da13dbcf5478734": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "d6ad34336bad5ffa07dceca0f8efacf11f8fdf9aa7bf8144cc49aeac5bf856ac",
+      "reason": "The source supplies the TJ medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","TJ","kilowatt hour"],"inventory_sha256":"f3d7d4b749fb4bc0a025ce54326aa9714e26e785fc1971a487e4315a23f85c8c","metadata_sha256":"d5b262e461be7ce3d25036b279aff37bb519e8f6ca35001f01ef70a155a9d4a0","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-7da3a02beee805f9": {
       "disposition": "reject",
       "family": "generation versus grid delivery",
@@ -304548,6 +304668,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 11},"identity": ["Transport, freight, lorry, diesel, 18t gross weight, 2010, EURO-V, long haul","Transport, freight, lorry, diesel, 18t gross weight, 2010, EURO-V, long haul","CH","ton kilometer"],"inventory_sha256": "1cc19fce5f35e79e2b8da806b1f5080e5e8c65ce9e753a73331e757fe5cd41df","metadata_sha256": "a5e4d66b3fd6d589b8e60ac7987737586a3f159dd3fa17b053e600d77974f375","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-80aa08a836e8caf6": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "ad45aab6a1f46f5cb0113ee498497ea326fda7a995331e73ce75af002de16254",
+      "reason": "The source supplies the BH medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","BH","kilowatt hour"],"inventory_sha256":"250d1d0774fd53480402dfc1df118246e843375881f9622c8c1460c819c00d36","metadata_sha256":"afc5fa9bee73e65a7102da416322bdf6d21bfaaaba62d5b4a5c92cd11f0856e6","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-80ac86215b6b5377": {
@@ -317088,6 +317218,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals inorganic, at plant","Chemicals inorganic, at plant","GLO","kilogram"],"inventory_sha256": "41fc1997b287260e46ef25fcc7a99946879c88dcdba2a5b86232bc430290c0c0","metadata_sha256": "44ff515992b033456c41d0835db3695e8d2f87dbf9a9a2c15d920df0fdd1823d","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-861c31642b2bf0b4": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "5691ce5dcc74ba74d8cd4122cdef7afae4d0d51df27228bd9e1af6b89f069023",
+      "reason": "The source supplies the BN medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","BN","kilowatt hour"],"inventory_sha256":"5edd8f47b08454dd4d67654101f580096e2007563d6a50c0c396bebbeb14fc31","metadata_sha256":"6ff8116c9bd82c368f3ceefda474664ac8ea627af2711c57ec5fb5883457d084","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-861c80b9f98bd9f6": {
@@ -339887,6 +340027,16 @@
         }
       }
     },
+    "bp-905f2bdaa88e6266": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "187f833e152dd51ae5c187f260007d6b4aff231d80809f312ef4e00907c77ab4",
+      "reason": "The source supplies the NP medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","NP","kilowatt hour"],"inventory_sha256":"01271dff2b86caa72ff54d42fe976d744f7b72e48588743f0c49dcefcc31745c","metadata_sha256":"0c68b6cbba1e81f38f4dea5c2908a1c3376f26fc7616acc25fa27bc6b1438328","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-905f6ed3eb76b43c": {
       "confidence": "high",
       "dependency_witnesses": [{"exchange_counts": {"biosphere": 77, "production": 1, "technosphere": 56}, "identity": ["treatment of waste wood, untreated, sanitary landfill", "waste wood, untreated", "RoW", "kilogram"], "inventory_sha256": "dd7efcc6d6c9a8038374fe5760e43c4b3c5b2b1ed7a66fcf82f72673b3decca5", "metadata_sha256": "ef201680e979d4004ebff4e485b503cef2a926a4d8b44d1c321f0f5f9e82e38e", "reference_outputs": [[-1.0, true]], "role": "source"}],
@@ -350572,6 +350722,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 3},"identity": ["Process-specific burdens, residual material landfill","Process-specific burdens, residual material landfill","CH","kilogram"],"inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd","metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-955d8965ef81b908": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "6d9b76ab56b12a52dc9f6c1741a61085fd7ac7e6e320d6d5124dac7d0706c278",
+      "reason": "The source supplies the OM medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","OM","kilowatt hour"],"inventory_sha256":"9b2b642b278caa72d1c824140f29c62d06970c7fef62c209e38bd1ecb8dbf6f2","metadata_sha256":"6af1860f9262efadbb7ed4841cfdbdb7e0dc30f6185842efa4fb2ee88ca47748","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-9560c80ce4b7a86f": {
@@ -381194,6 +381354,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-a2e521d9e65f4ff0": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "688bd1ada5c1c9b2164a2f2ebb78cef27455bade8b94e4afb39eb89c5bdbf430",
+      "reason": "The source supplies the HK medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","HK","kilowatt hour"],"inventory_sha256":"b2c7f71902b11a0a40c88cacbdc5d272e8350a3c6948df098ced8de15faa764c","metadata_sha256":"93e008fabc79702afa4403260597558de57e58bbbfd15129929ff012f7d171d6","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-a2e5fdf336ac71c9": {
@@ -426161,6 +426331,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, thermal insulation, 30mm, 40kg/m3, stainless steel cladding","Disposal, thermal insulation, 30mm, 40kg/m3, stainless steel cladding","CH","square meter"],"inventory_sha256": "e367764fc942251e2534ca33b69dc759777e661edfdcacca4492fe798eaa6c23","metadata_sha256": "a679f4dd113b834072cd899595af2d37e23b95705d0517cb9db09f0d6cdcc760","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-b68f333b0eb9e6d6": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "3e2779578ea19a5ea5df86d0d6df5b484e979a5811c3616786c3e005d0a14572",
+      "reason": "The source supplies the SY medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","SY","kilowatt hour"],"inventory_sha256":"19c0602c80db4e4d5de7eaf3cd8fbd9df67d4397f8b193c1a0d0c5d4719222d3","metadata_sha256":"2c196397472592aa919222036e31bf33653510bd1874b8e6a2f93eea6463a6e4","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-b69cce634e2b2765": {
@@ -481493,6 +481673,16 @@
         }
       }
     },
+    "bp-ce118b23c8f8cd5c": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "e21b88db28c932f6ab2f5ab3e40ef5c7bfbad73e1a75d1c809beb6727d470ee4",
+      "reason": "The source supplies the AZ medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","AZ","kilowatt hour"],"inventory_sha256":"654713498355a910d342c698d9b045e36d1e9ec0af4b8653ac3c4157d83df90c","metadata_sha256":"385b25d178b0c525e124cd735fea9f8890d07cebf7a4c1df5844f64fb391c37c","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+      }
+    },
     "bp-ce11da4b7122fa87": {
       "disposition": "reject",
       "family": "waste treatment",
@@ -485967,6 +486157,16 @@
         },
         "target": {"exchange_counts": {"production": 1,"technosphere": 16},"identity": ["Installation for drip irrigation","Installation for drip irrigation","CH","cubic meter"],"inventory_sha256": "c227bf0dec096049723382cd2e3b29438f41f989dcf6f75dbc3a224ed897ca99","metadata_sha256": "81ce1496fff3eff8f496d2a772b62397e7a4ef19348a7282dc9e846a6a287e36","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-d04eb50285426fed": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "af9a664be0d2f0599e05dcf90dbe7f7e1d791b13f96562acb17a25c8d5c79fcd",
+      "reason": "The source supplies the CY medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","CY","kilowatt hour"],"inventory_sha256":"50b7c8e19a5963d998b945c6979afa9e68cb0f5c1ec77fed46a4f64f7d67a4d5","metadata_sha256":"194ff1ff0fc06a9f57bc472fb55065214c7e13c6b8b9d7722b7da4876cb34381","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-d05397c7df4c1eeb": {
@@ -494559,6 +494759,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 1","Treatment, sewage, to wastewater treatment, class 1","CH","cubic meter"],"inventory_sha256": "325deffc585f7e9186114d29a52ef831e90c393a5246ccdba4d7b8fe699ba1e2","metadata_sha256": "9f594f4139d789ec83bb14819ba02dd891f77e2259a819508c2fa490a2f9da37","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-d473095afebaa05b": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "c19fb3d754645f10917e15ee1c4f544035999175d117e89ffcd715a05d1d269d",
+      "reason": "The source supplies the UZ medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","UZ","kilowatt hour"],"inventory_sha256":"c52e3b9b950a7566421e0ba844489519f023d4272b8f37425ab72e0f8908c622","metadata_sha256":"30673965a64746391cf3cde7d08852b76e56877ebbafa70a4aa5f66d457b6625","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-d47a66997df4ef21": {
@@ -520137,6 +520347,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, production from wind power, at grid","Electricity, high voltage, production from wind power, at grid","CH","kilowatt hour"],"inventory_sha256": "1fed981dfbdf0cb3f4bc6ad01e89d4541edf751e1cf6e15b55f68c03b95b1714","metadata_sha256": "782ac2639275a2c0e7d7ac2b2d728acd3b95bfa16d75efdafdbcfdb6492e6792","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-df766535b7bad5b9": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "e77b2b4f0c0c836e1d7bfdc01118c2ad0ddb24437d8f81ba286cb9ce77671340",
+      "reason": "The source supplies the KP medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","KP","kilowatt hour"],"inventory_sha256":"950d30d09a1cb53a2a71a387112670b0cc58e0e0d4d6588821dd9bf7d4f0d47a","metadata_sha256":"be31213f734abab7f4c620c835ab89d1e3a8b8117de47ce6a3b5bc80b40f39b8","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-df7e0de2378acdb0": {
@@ -562743,6 +562963,16 @@
         },
         "target": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 12},"identity": ["Fatty acids, from vegetarian oil, at plant","Fatty acids, from vegetarian oil, at plant","RER","kilogram"],"inventory_sha256": "bdbcdd5e4e937931f2c843fb0cd7d401e7eff6a18241b7cc351bfc383b0e449c","metadata_sha256": "fac3816de4b556925c259a81b7080e4ee6c97964f642e6dfac6b20168bec46a2","reference_outputs": [[1.0,true]]
         }
+      }
+    },
+    "bp-f1c7b653d5a7f72c": {
+      "disposition": "reject",
+      "family": "national medium-voltage grid is not a global average",
+      "fingerprint": "ab159403895b71fb2bfed9d27f175c8f0b0c9d0b79d4c3b6610d95b167769cc3",
+      "reason": "The source supplies the YE medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "witnesses": {
+        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","YE","kilowatt hour"],"inventory_sha256":"39d7970beedd7d198f00882be3c9d49b373b8008f5e6eff052c6c47e98dfe82d","metadata_sha256":"0497869f3ea5ddb65c38b777ea1aabc6ae7c4fdf46355111d3703b7425babebf","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
+        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
       }
     },
     "bp-f1ce015348386e56": {
