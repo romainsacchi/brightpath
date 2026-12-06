@@ -24722,11 +24722,20 @@ question unanswered.
 `Ecoinvent 3.12 change report, Finnish chips from logging residues <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136>`_,
 `Werner, Swedish forestry and energy wood, section 2.6 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=41>`_.
 
+The Swedish bundles are not substitutes for the three Finnish
+young-stand products. Both sides supply unchipped, bundled wood on a dry
+mass basis, but Finland models young-stand wood separately from fuelwood
+and logging residues. The Swedish bundle inventory represents tops and
+branches from the broader harvest. A helper that only changes moisture,
+bundling or delivery cannot restore the original feedstock.
+`Ecoinvent 3.12 change report, Finnish forestry <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136>`_,
+`Werner, Swedish harvesting and bundling, section 2.6.4 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=39>`_.
+
 Matching uncoated oriented strand board and average-glue particleboard
 retain their factory-gate links. The native inventories include input
 freight and model post-consumer wood and biogenic resources differently.
 The ecoinvent panel markets include separate transport of finished boards.
-Swedish bundled energy wood keeps the species and dry-mass basis, and
+The retained Swedish-to-Swedish bundled energy wood links keep the species and dry-mass basis, and
 Brazilian Paraná pine residue retains the same kiln-dried sawmill product.
 The wood wool residue links remain open while the reference volumes at
 different moisture contents are checked. The dry wood ash links retain

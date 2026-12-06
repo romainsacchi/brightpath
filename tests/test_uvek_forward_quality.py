@@ -868,6 +868,19 @@ def test_paper_mill_bark_does_not_use_a_sawmill_or_panel_mill_proxy(rule_id):
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
 
 
+@pytest.mark.parametrize(
+    "rule_id",
+    ("bp-1a49b89443446670", "bp-48904fd30d22e167", "bp-f3d28b04d89cf366"),
+    ids=("spruce", "pine", "birch"),
+)
+def test_finnish_young_stand_energy_wood_does_not_use_swedish_slash(rule_id):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 2})
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+
+
 def test_regional_butane_oxidation_solvents_use_the_named_coproducts_at_the_plant_gate():
     approved = {
         "xx Acetone from butane, at plant": ("bp-1c3bae8a054a132f", "bp-788cdab19546201d", "bp-bcef837d3baadf6a"),

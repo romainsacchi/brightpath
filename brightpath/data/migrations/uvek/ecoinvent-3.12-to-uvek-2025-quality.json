@@ -67193,10 +67193,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 9},"identity": ["Tree seedling, from unheated greenhouse, 1000 units, at tree nursery","Tree seedling, from unheated greenhouse, 1000 units, at tree nursery","RER","unit"],"inventory_sha256": "1a38d1254fd9551cde5d7f31036e7eccd6a1d4c5894253b560b00067d5d09368","metadata_sha256": "ebf6bb90986ab74d8d026bbb9065e2fc0f02190ba0c81a9ea1da648e4551e23a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "young-stand energy wood assortment needs confirmation",
+      "disposition": "reject",
+      "family": "young-stand energy wood versus harvest slash",
       "fingerprint": "c59e2d8b5a6d44eeaeb71c88b1c2384fc059f9bc5074d1ed5b473fb8d9e747c9",
-      "reason": "The same tree species, dry-mass unit and harvesting and forwarding stages are represented. The Finnish output specifies wood from young stands. The Swedish report describes bundling slash and gives a broader energy-wood assortment. Confirm the fraction of early thinning wood represented by each reference.",
+      "reason": "The Finnish and Swedish spruce references deliver a positive dry kilogram of unchipped energy wood near the forest road, and both include bundling and forwarding. The Finnish reference is a dedicated young-stand product, separate from fuelwood and chips from logging residues. The Swedish inventory instead bundles tops and branches from the broader harvest and allocates forestry operations over a full rotation. Replacing young-stand wood with Swedish slash changes the feedstock and its assigned forestry operations, not just the country or the numerical result. No native young-stand supply was established. A change to moisture, transport or bundling would not restore the feedstock. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference outputs and linked machinery | ecoinvent 3.12 change report, sections 11.1.1–11.1.3, https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 | Werner (2017), Swedish forestry sections 2.6.4–2.6.5 and Appendix A2, pp. 39–42 and 135–137, https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=39.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["softwood forestry, spruce, sustainable forest management","energy wood, green, from young stand, measured as dry mass","FI","kilogram"],"inventory_sha256": "f68dc7bc5e29033c131cbd2faf24bf1bd31cb9420694a50e26c96280ca3e6c37","metadata_sha256": "dfb4d3ab180ea070c1d5620806f3116a714b78af11300865d5e84099d9593eb8","reference_outputs": [[1.0,true]]
         },
@@ -177185,10 +177185,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 9},"identity": ["Tree seedling, from unheated greenhouse, 1000 units, at tree nursery","Tree seedling, from unheated greenhouse, 1000 units, at tree nursery","RER","unit"],"inventory_sha256": "1a38d1254fd9551cde5d7f31036e7eccd6a1d4c5894253b560b00067d5d09368","metadata_sha256": "ebf6bb90986ab74d8d026bbb9065e2fc0f02190ba0c81a9ea1da648e4551e23a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "young-stand energy wood assortment needs confirmation",
+      "disposition": "reject",
+      "family": "young-stand energy wood versus harvest slash",
       "fingerprint": "177f6157a11e17aea07a669037c689c8c231be991c7fd1cfed3777b7691f7f39",
-      "reason": "The same tree species, dry-mass unit and harvesting and forwarding stages are represented. The Finnish output specifies wood from young stands. The Swedish report describes bundling slash and gives a broader energy-wood assortment. Confirm the fraction of early thinning wood represented by each reference.",
+      "reason": "The Finnish and Swedish pine references deliver a positive dry kilogram of unchipped energy wood near the forest road, and both include bundling and forwarding. The Finnish reference is a dedicated young-stand product, separate from fuelwood and chips from logging residues. The Swedish inventory instead bundles tops and branches from the broader harvest and allocates forestry operations over a full rotation. Replacing young-stand wood with Swedish slash changes the feedstock and its assigned forestry operations, not just the country or the numerical result. No native young-stand supply was established. A change to moisture, transport or bundling would not restore the feedstock. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference outputs and linked machinery | ecoinvent 3.12 change report, sections 11.1.1–11.1.3, https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 | Werner (2017), Swedish forestry sections 2.6.4–2.6.5 and Appendix A2, pp. 39–42 and 135–137, https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=39.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["softwood forestry, pine, sustainable forest management","energy wood, green, from young stand, measured as dry mass","FI","kilogram"],"inventory_sha256": "2ed83d601b00750eaeb9f7b29464ae3ad79c5107917a41c4a47b32230017f726","metadata_sha256": "5f36ef3d88837c86b805ce1efb92293a1680248a5b5cc455d639c6e5e96e7e26","reference_outputs": [[1.0,true]]
         },
@@ -577127,10 +577127,10 @@
         {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 6},"identity": ["Harvesting, forestry harvester","Harvesting, forestry harvester","RER","year"],"inventory_sha256": "8137650965606d5b812c6b7978196f4edce3ff59de71b0b316936a939b668a04","metadata_sha256": "23aefc90be410ff2b1919872019b2e7dd9406bab2858e7fab460bc496a420b73","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "young-stand energy wood assortment needs confirmation",
+      "disposition": "reject",
+      "family": "young-stand energy wood versus harvest slash",
       "fingerprint": "928c278ec02a2d8fd11d78dd01a288e7f4b62ba60360374ffb72da4585b1338d",
-      "reason": "The same tree species, dry-mass unit and harvesting and forwarding stages are represented. The Finnish output specifies wood from young stands. The Swedish report describes bundling slash and gives a broader energy-wood assortment. Confirm the fraction of early thinning wood represented by each reference.",
+      "reason": "The Finnish and Swedish birch references deliver a positive dry kilogram of unchipped energy wood near the forest road, and both include bundling and forwarding. The Finnish reference is a dedicated young-stand product, separate from fuelwood and chips from logging residues. The Swedish inventory instead bundles tops and branches from the broader harvest and allocates forestry operations over a full rotation. Replacing young-stand wood with Swedish slash changes the feedstock and its assigned forestry operations, not just the country or the numerical result. No native young-stand supply was established. A change to moisture, transport or bundling would not restore the feedstock. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 reference outputs and linked machinery | ecoinvent 3.12 change report, sections 11.1.1–11.1.3, https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=136 | Werner (2017), Swedish forestry sections 2.6.4–2.6.5 and Appendix A2, pp. 39–42 and 135–137, https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=39.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["hardwood forestry, birch, sustainable forest management","energy wood, green, from young stand, measured as dry mass","FI","kilogram"],"inventory_sha256": "2cdba5bd4d8058cce2a67b5c7caa94c6df239bac64b38a57de7e3992882be36d","metadata_sha256": "4b13dcbc6e05853b9ded6855290fded8461be590efdd9842237a6232a31d022f","reference_outputs": [[1.0,true]]
         },
