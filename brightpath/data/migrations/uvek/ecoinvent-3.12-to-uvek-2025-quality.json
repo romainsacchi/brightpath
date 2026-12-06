@@ -154433,6 +154433,7 @@
       }
     },
     "bp-3d67524204abd6ab": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for hydrochloric acid, without water, in 30% solution state","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "d100bd29bf6e33ed64dfca521037df5758afc09fcffea6774d85101eb108720b","metadata_sha256": "d1d45b77e27817dc9239ebbc147fc6a1cf843ba82c51b8e2d12d16129ab8d635","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -154457,10 +154458,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "lithium chloride acid-mass basis needs verification",
-      "fingerprint": "384e2a83c9c7b43696d718b82ceae74ecaac86acc262e82bccfc98703858eb99",
-      "reason": "Both references specify pure lithium chloride from lithium carbonate and hydrochloric acid. The native acid is labelled on a solution-mass basis, while its dose is close to the active acid needed for the product and to the source active-mass entry. Verify that the historic acid coefficient is attributed consistently to the dry salt before substitution.",
+      "disposition": "keep",
+      "family": "dry lithium chloride from lithium carbonate and hydrochloric acid",
+      "fingerprint": "b0fe81f0099773bfc0c0117153122c1fc4388cb4c0ae8ea87bea31a2f8a46e12",
+      "reason": "Both production endpoints supply one positive kilogram of dry, pure lithium chloride, CAS 7447-41-8. The legacy Sutter inventory explicitly models lithium carbonate and hydrochloric acid and excludes finished salt storage and shipping, despite the short UVEK summary referring to chlorine. The native acid coefficient matches the assumed yield on an active HCl mass basis, not on a wet solution basis. The legacy naming convention describes the supplied concentration without changing the mass reference to solution. Use the UVEK producer at one to one without multiplying the foreground amount or the native acid by the concentration. UVEK uses its own brine-derived carbonate supply, European acid blend and electricity, estimated cooling water, and its own estimates of inbound transport and emissions. This does not approve the lithium chloride coproduct from a different process or widen any market-supply permissions. Evidence: Sutter (2007), Life Cycle Inventories of Highly Pure Chemicals, ecoinvent report 19, sections 15.2–15.6 and Table 15.2: https://www.scribd.com/document/1070780302/2007-LCI-Highly-Pure-Chemicals-Sutter | ecoinvent v2.0 Code of Practice, section 5.1.11 reports the active-acid convention for the exact named 30% reference: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/code%20of%20practice_ecoinvent%20version%202.pdf#page=25 | Exact read-only 3.12 cut-off and UVEK 2025 reference production, parent process and acid supplier checks.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 9},"identity": ["lithium chloride production, from lithium carbonate and hydrochloric acid","lithium chloride","GLO","kilogram"],"inventory_sha256": "075ef9646d5ee709059cc1cd08aa388db4af8638ec1ce0559e99a29e9801270d","metadata_sha256": "a2d7103cca19ce0013e1687979635806a2dddca585a8796685ec169e278f24c9","reference_outputs": [[1.0,true]]
         },
@@ -410410,10 +410411,14 @@
       }
     },
     "bp-a9f98495be0f0d5f": {
-      "disposition": "pending",
-      "family": "conflicting chemical documentation",
-      "fingerprint": "fd2bce8ce3a52e7cbdaf000a6dca0cb89e27e1ed4c3afa6fdd1b7b93b67b6a0a",
-      "reason": "The UVEK reference label and its ethanol and ethylene oxide inputs support monoethyl ether. Its process description names dimethyl ether. The reference identity needs confirmation from the publisher documentation before using the link.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+
+      ],
+      "disposition": "keep",
+      "family": "monoethyl glycol ether confirmed by CAS and original inventory",
+      "fingerprint": "93349a05cc7e5896ede07753138ca9d0b8d20fd8094cdd490b117eaab6faf7ac",
+      "reason": "Both inventories supply a positive kilogram of pure ethylene glycol monoethyl ether (2-ethoxyethanol, CAS 110-80-5) at production. The original report explicitly identifies the monoethyl product and gives the same ethanol and ethylene oxide quantities and inbound transport model as the native inventory. The line that calls it dimethyl ether is a documentation error: the output label, CAS, reactants, and original table all identify the monoethyl product. No rescaling or helper is needed. The replacement retains the native heat, electricity, cooling, wastewater and incoming freight assumptions rather than the source utilities and market suppliers. It is not the dimethyl ether isomer, an acetate, a diluted solution or a delivered market supply. The rest-of-world source extrapolates the same European production inventory but buys inputs from regional markets. Use the native European process as a generic plant proxy, not a rest-of-world feedstock mix. Evidence: Sutter (2007), Life Cycle Inventories of Petrochemical Solvents, ecoinvent report 22, chapter 25, Tables 25.2–25.7: https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter | US EPA, 40 CFR Part 60 Subpart VV, names and separate CAS identities: https://www.govinfo.gov/content/pkg/CFR-2024-title40-vol7/pdf/CFR-2024-title40-vol7-part60-subpartVV.pdf#page=23 | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, reference masses, reactants and production boundary.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 23},"identity": ["ethylene glycol monoethyl ether production","ethylene glycol monoethyl ether","RoW","kilogram"],"inventory_sha256": "200171ed840d1f4d155eb587d4d3141f7d871e4fd3490ce769bf982668a83fc2","metadata_sha256": "e2e55557fe3afb82d225a10b0b349c2be01598dd78752a13f653802d58cb872e","reference_outputs": [[1.0,true]]
         },
@@ -445187,10 +445192,15 @@
       }
     },
     "bp-b931d52314dd4c33": {
-      "disposition": "pending",
-      "family": "adipic acid",
-      "fingerprint": "db65b38f6b8316a85b6c60bc4a6755908390741d244f14fcffc97a688045e0ea",
-      "reason": "Both references supply adipic acid. The European precursor and nitrous-oxide treatment assumptions need evidence as a proxy for the separate region.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 13},"identity": ["adipic acid production","adipic acid","RER","kilogram"],"inventory_sha256": "507df9f90f26300d241fc21e120a77d6305189b61dc63a924a0e0211e61584d7","metadata_sha256": "7c3d9fe6cfae3304c3faf5d0500aa4e634c4897cd9b54f9c3e1443d12d562d45","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "dry adipic acid from the conventional oxidation route",
+      "fingerprint": "aca934697972250b932987ec41a86a170ab340a82f8fe3b089b332f1dcb08034",
+      "reason": "Both processes supply a positive dry kilogram of adipic acid at the manufacturing gate, CAS 124-04-9. The source uses nitric-acid oxidation of a cyclohexanone and cyclohexanol mixture. Its European and rest-of-world versions use the same reaction model, product allocation, process heat calculation and regenerative thermal oxidation assumption, with different regional supply links. The native European inventory uses the conventional oxidation route but buys cyclohexanol rather than representing the same precursor blend. Its direct nitrous oxide release is over four times the allocated source release, and it does not contain the same explicit regenerative thermal oxidation service. Use it as a generic production proxy with these documented differences in precursors, abatement, additives, energy, freight and geography. It does not preserve the source model’s greenhouse-gas result, a named region’s abatement rate, or the succinic-acid coproduct. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 release, reference-output, allocation, supplier and emissions comparisons, reusing the independently reviewed European version. | Althaus et al. (2007), Life Cycle Inventories of Chemicals, adipic acid process assumptions: https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals | IPCC EFDB, adipic acid emission factors and separate thermal-abatement factors: https://www.ipcc-nggip.iges.or.jp/EFDB/find_ef.php?ipcc_code=2.B.3&ipcc_level=2",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 39},"identity": ["adipic acid production","adipic acid","RoW","kilogram"],"inventory_sha256": "500e2fa385aa818742623f95463bc70c7f6e31fdecd6f49832edbea7d47f4d18","metadata_sha256": "cd9115dbd22b0b7b17b9d324a3124a4cc136c42de5518aac77886ba923cd07bf","reference_outputs": [[1.0,true]]
         },
@@ -470633,10 +470643,14 @@
       }
     },
     "bp-c3bb30501743d935": {
-      "disposition": "pending",
-      "family": "conflicting chemical documentation",
-      "fingerprint": "eb8250051736e00558a56b5f282c2c1b8468b704fe3cfb11a3168573a6278e81",
-      "reason": "The UVEK reference label and its ethanol and ethylene oxide inputs support monoethyl ether. Its process description names dimethyl ether. The reference identity needs confirmation from the publisher documentation before using the link.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+
+      ],
+      "disposition": "keep",
+      "family": "monoethyl glycol ether confirmed by CAS and original inventory",
+      "fingerprint": "5d3575990606ac0e52dec8e8cd672337b0c6382f8926919aef9edfeecade3d65",
+      "reason": "Both inventories supply a positive kilogram of pure ethylene glycol monoethyl ether (2-ethoxyethanol, CAS 110-80-5) at production. The original report explicitly identifies the monoethyl product and gives the same ethanol and ethylene oxide quantities and inbound transport model as the native inventory. The line that calls it dimethyl ether is a documentation error: the output label, CAS, reactants, and original table all identify the monoethyl product. No rescaling or helper is needed. The replacement retains the native heat, electricity, cooling, wastewater and incoming freight assumptions rather than the source utilities and market suppliers. It is not the dimethyl ether isomer, an acetate, a diluted solution or a delivered market supply. The source and target both represent European production. Evidence: Sutter (2007), Life Cycle Inventories of Petrochemical Solvents, ecoinvent report 22, chapter 25, Tables 25.2–25.7: https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter | US EPA, 40 CFR Part 60 Subpart VV, names and separate CAS identities: https://www.govinfo.gov/content/pkg/CFR-2024-title40-vol7/pdf/CFR-2024-title40-vol7-part60-subpartVV.pdf#page=23 | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, reference masses, reactants and production boundary.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["ethylene glycol monoethyl ether production","ethylene glycol monoethyl ether","RER","kilogram"],"inventory_sha256": "8f670b847742c3987cfb24e8ad6c2116b2e246d49587e2b0feae5a97193e8e7a","metadata_sha256": "2b4e87547549f2e5ed5718d03dd7528abe373d8e8dcac210ef1ec1aa81d31bed","reference_outputs": [[1.0,true]]
         },

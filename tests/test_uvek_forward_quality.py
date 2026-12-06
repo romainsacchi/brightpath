@@ -439,6 +439,43 @@ def test_raw_bentonite_quarry_preserves_mass_without_activating_clay():
     ]
 
 
+def test_lithium_chloride_and_adipic_acid_keep_dry_mass_without_approving_coproducts():
+    approved = ("bp-3d67524204abd6ab", "bp-b931d52314dd4c33")
+    inputs = [{**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in approved]
+    doc = foreground(*inputs)
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    (converted,) = result.value.data
+    assert [(e["name"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("Lithium chloride, at plant", "kilogram", 2.5),
+        ("Adipic acid, at plant", "kilogram", 2.5),
+    ]
+    coproducts = ("bp-6132f4beab2f2b86", "bp-78b7ebba0e5b7c2a")
+    mixed = foreground(*inputs, *({**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in coproducts))
+    blocked = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is mixed and not blocked.report.changes
+    assert {i.details["rule_id"] for i in blocked.report.issues if i.details.get("disposition") == "reject"} == set(
+        coproducts
+    )
+
+
+def test_monoethyl_glycol_ether_uses_the_documented_native_product():
+    keys = ("bp-c3bb30501743d935", "bp-a9f98495be0f0d5f")
+    demands = [{**rule(key)["source"], "type": "technosphere", "amount": 2} for key in keys]
+    doc = foreground(*demands)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["location"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("Ethylene glycol monoethyl ether, at plant", "RER", 2),
+    ] * 2
+    assert doc.data[0]["exchanges"][1:] == demands
+
+
 def test_candidate_filter_keeps_profile_deletions_and_same_identity_ambiguity():
     source = {"name": "Supplier", "reference product": "Material", "location": "GLO", "unit": "kg"}
     requested = ("Supplier", "Material", "GLO", "kilogram")
@@ -7050,7 +7087,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-830dabe2a370d5c9", "pending", id="swiss-lorry-for-brazilian-freight"),
         pytest.param("bp-7085ee0670b7d3ea", "reject", id="nitrotoluene-to-toluene"),
         pytest.param("bp-12b23b4822d314ef", "reject", id="fishing-vessel-to-stationary-generator"),
-        pytest.param("bp-c3bb30501743d935", "pending", id="conflicting-ether-identity"),
         pytest.param("bp-db280c2ea7e24d9a", "reject", id="brazilian-delivered-kerosene-to-refinery"),
         pytest.param("bp-1b6dd6da296fc949", "reject", id="diesel-market-group-to-refinery"),
         pytest.param("bp-c980781e54b85738", "reject", id="ridge-planting-to-conventional"),
@@ -7170,7 +7206,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-f37adcd3a1c722fa", "reject", id="facade-mounting-to-circuit-board-soldering"),
         pytest.param("bp-689361c6ede9febf", "reject", id="candu-to-1000-mw-light-water-reactor"),
         pytest.param("bp-b4314d883d63964b", "reject", id="reactor-fuel-market-omits-delivery"),
-        pytest.param("bp-3d67524204abd6ab", "pending", id="lithium-chloride-acid-basis"),
         pytest.param("bp-9280fe7d05b4d0e6", "reject", id="virgin-dimethyl-sulfoxide-to-solvent-recovery"),
         pytest.param("bp-0855fe43ba88e1af", "reject", id="sodium-hydrosulfide-to-sodium-arsenide"),
         pytest.param("bp-a8da93328b311e8a", "reject", id="nuclear-grade-zirconium-sponge-to-gallium"),
