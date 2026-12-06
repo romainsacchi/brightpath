@@ -181750,10 +181750,10 @@
       }
     },
     "bp-4db920c873b5258f": {
-      "disposition": "pending",
-      "family": "propagation seedlings and greenhouse stage",
+      "disposition": "reject",
+      "family": "strawberry mixed delivered market is not unheated nursery",
       "fingerprint": "1a55f9ead04df00a37e466fa2cccce2d4cb80b750c2697caab7eef97f9b2bf7f",
-      "reason": "The source delivers seedlings from a regional producer mix. The proposed UVEK producer specifies a particular cultivation system. Producer scope, seedling grade and delivery still need evidence.",
+      "reason": "The global market combines heated and unheated nursery production and includes delivery by lorry. The native candidate represents a European unheated nursery and has no equivalent delivery. Adding lorry freight to this candidate alone would still omit the heated part of the production mix. Do not use a helper unless its heated and unheated suppliers can both be supported. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (section 2.4.1.1 and Figure 2) and the exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for strawberry seedling, for planting","strawberry seedling, for planting","GLO","unit"],"inventory_sha256": "226905d167bb3d56d1bd54b11b7b65dee44eda83ebc35e9473f2593ceffe1b16","metadata_sha256": "3ccbab0b518d249482df4dea889f6479f33a8adc4360d6e46df7c1c216ddfa7a","reference_outputs": [[1.0,true]]
         },
@@ -252476,10 +252476,10 @@
       }
     },
     "bp-6b40aa10eebc78ab": {
-      "disposition": "pending",
-      "family": "propagation seedlings and greenhouse stage",
+      "disposition": "reject",
+      "family": "asparagus delivered proxy does not preserve nursery gate",
       "fingerprint": "780f66bb7a2032383852b99953aeacd04d8243bb660be88e885ca65c7fdc0faf",
-      "reason": "Both references supply individual seedlings for planting. The native substrate or field system and geography need to be checked against the source propagation model.",
+      "reason": "Both inventories model one planting unit. The ecoinvent reference is a one-year crown at the nursery and its direct freight is on-farm tractor transport. Despite its title, the UVEK inventory includes transport to the farm and directly accounts for long-haul aircraft and ocean shipping. Do not use this delivered model at the nursery gate. It includes a delivery stage that a foreground may already model. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=35 (Figures 5–6) and the exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 30},"identity": ["asparagus seedling production, for planting","asparagus seedling, for planting","FR","unit"],"inventory_sha256": "62497500760bf13872e47814f7dc9d90b845f6449b756b064dbad23089047571","metadata_sha256": "ebf858168607ab0ba2bfb81b52ebeca5d41670abad1c616c91a3bf821bad3143","reference_outputs": [[1.0,true]]
         },
@@ -518598,9 +518598,9 @@
     },
     "bp-dfbe906dab680ed5": {
       "disposition": "pending",
-      "family": "propagation seedlings and greenhouse stage",
+      "family": "asparagus market crown and delivery review",
       "fingerprint": "1bdc7739172e7730341768b68245a9c7dedc957dd369a568c2a35cb63d2ab1c3",
-      "reason": "The source delivers seedlings from a regional producer mix. The proposed UVEK producer specifies a particular cultivation system. Producer scope, seedling grade and delivery still need evidence.",
+      "reason": "Both models cover a planting unit with delivery. The source market combines French and rest-of-world crown production and allocates delivery to road, train and inland barge. UVEK models a global open-field seedling and transport to the farm using a different set of modes, including aircraft and ocean shipping. Do not assume the two delivery models are interchangeable. Verify the importance and role of the native freight and check that the output is a comparable transplantable crown before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=35 (Figures 5–6) and the exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for asparagus seedling, for planting","asparagus seedling, for planting","GLO","unit"],"inventory_sha256": "a813a1c25ff9f48fc762bf8959e0a8ff4a36e36b7b55745414e1e1409f7a3f99","metadata_sha256": "1aab94221d930f8129cabc2003d2055acc1fa6ee27e6c6d3086af4bff2f58756","reference_outputs": [[1.0,true]]
         },
@@ -531122,10 +531122,10 @@
       }
     },
     "bp-e552415a15dda2e9": {
-      "disposition": "pending",
-      "family": "propagation seedlings and greenhouse stage",
+      "disposition": "reject",
+      "family": "asparagus delivered proxy does not preserve nursery gate",
       "fingerprint": "e3ccd3d384303a2757da000e2123a327410504d295a46ae5714c2b779b03adbc",
-      "reason": "Both references supply individual seedlings for planting. The native substrate or field system and geography need to be checked against the source propagation model.",
+      "reason": "Both inventories model one planting unit. The ecoinvent reference is a one-year crown at the nursery and its direct freight is on-farm tractor transport. Despite its title, the UVEK inventory includes transport to the farm and directly accounts for long-haul aircraft and ocean shipping. Do not use this delivered model at the nursery gate. It includes a delivery stage that a foreground may already model. The rest-of-world nursery uses the French propagation model with regionalized suppliers. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=35 (Figures 5–6) and the exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 172},"identity": ["asparagus seedling production, for planting","asparagus seedling, for planting","RoW","unit"],"inventory_sha256": "4c478ef34f512289f822866ed6b96b3a7b1cf29815ef3e8f12bf73201ee03eae","metadata_sha256": "a2286f2ebc22adc25b4cf9df6279c7a638c02549aa9ae389e8ff1fcb763b690e","reference_outputs": [[1.0,true]]
         },

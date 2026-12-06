@@ -23086,6 +23086,13 @@ field service is modelled, so the hectare amount is unchanged. Six links for
 ridge and no-till planting are rejected because generic planting does not
 reproduce those field operations.
 
+The two asparagus nursery links are rejected because the UVEK model includes
+delivery to the farm despite its name. The global asparagus market link stays
+open while the type of planting stock and differences in delivery are checked.
+The global strawberry seedling market is not mapped to the European unheated
+nursery. That would remove the heated share of the supply and drop delivery.
+See the `FOEN strawberry and asparagus inventory report <https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=35>`_.
+
 The aviation review retains passenger and belly-freight services where the
 UVEK representative distance fits the ecoinvent class. In particular, UVEK
 short haul corresponds to ecoinvent very short haul, which covers flights
