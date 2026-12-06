@@ -23663,6 +23663,18 @@ The UVEK suppliers retain their own regional materials, utilities,
 freight and treatment assumptions. These decisions do not extend to
 delivered markets or add any helper inventories.
 
+Five other regional links preserve the specific supplied product rather
+than the local background model. The corrugated fibre-cement slab retains
+the same roof-slate design, forming and packing stages. Sorted and pressed
+ferrous scrap stays a positive material output, not a waste treatment
+service. The Swiss scrap-yard model uses different collection and freight
+and does not separately model the sorting residue. The US and Latin
+American reformers supply the same kilogram of gaseous hydrogen at 25 bar
+at the plant outlet, while the native model uses Swiss gas and its own
+water and emission assumptions. The two-stroke petrol blend retains its
+blend formulation and uses Swiss fuel supply and local storage freight.
+None of these links adds a helper or authorizes a different product grade.
+
 The global ethyl acetate market remains blocked for CLIC 342 (perovskite
 cell deposition) and 3925 (laboratory ionic liquid). The four exchanges
 buy positive kilograms of the same solvent. The laboratory workbook

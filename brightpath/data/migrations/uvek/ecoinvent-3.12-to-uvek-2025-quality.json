@@ -44581,10 +44581,11 @@
       }
     },
     "bp-13d44f81bad36f82": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "two-stroke engine petrol blend",
       "fingerprint": "2aaf51eb5347b0aed22d5d8909a8a80aacd4ba19f4e6544ceb3391f9318020e2",
-      "reason": "Both references use the same two-stroke blend proportions. The source represents non-European petrol and lubricating oil markets. The Swiss fuel supply still needs evidence as a proxy for those regional inputs.",
+      "reason": "The RoW variant retains the reviewed Swiss two-stroke blend recipe and the same product kilogram. The native storage profile uses Swiss petrol and European lubricant, includes a local freight leg, and does not model mixing energy or exhaust. It represents the stated blend only, not an arbitrary oil ratio, neat petrol or an engine-use service. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-d11945e419796876.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["petrol blending for two-stroke engines","petrol, two-stroke blend","RoW","kilogram"],"inventory_sha256": "381b5984601054ed0ae4db4a337871f7e9ddbf542155e575118d57b6a6aec387","metadata_sha256": "ab6710239c2344d2a09921c35d2f0477ab90be818ed4dcca041bf9d6bcfd08ca","reference_outputs": [[1.0,true]]
         },
@@ -187355,10 +187356,11 @@
         {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for ferrous metal, in mixed metal scrap","ferrous metal, in mixed metal scrap","RoW","kilogram"],"inventory_sha256": "61f610ef191cab936c380302dee3c24149948dce60a096d8cc7723f7d6381f94","metadata_sha256": "9e4053981a483914a0b08314c50cc85eddc717982c97df8a53198cdaaf25c55b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "iron scrap preparation and grade",
       "fingerprint": "812b88982ca417871b137c689e744f57937bbb8d54fd6dff31ce565a3e6c2f87",
-      "reason": "The source sorts, presses and removes contaminants from a separately collected ferrous stream. The target models generic scrap preparation with transport. Whether it supplies the same sorted and pressed grade needs confirmation.",
+      "reason": "The RoW sorting variant retains the European model for one positive dry kilogram of sorted, pressed ferrous scrap, not a negative disposal service. The native Swiss scrap-yard inventory represents the same prepared material grade, with different source scrap, inbound freight, electricity and no separate sorting residue. The match does not cover unsorted mixed waste, a required tinplate provenance, an aluminium fraction or a discarded scrap credit. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-327d0c866d27be98.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 18},"identity": ["treatment of metal scrap, mixed, for recycling, unsorted, sorting","iron scrap, sorted, pressed","RoW","kilogram"],"inventory_sha256": "368fdb0954bf5b4e411120670c3bc02fad4e4d8238b9935d2ed19aacaa62be0e","metadata_sha256": "e39aa8fab90214ab0bd56076f25e284e5b0f1500c7327e42a0cd4d39bed54749","reference_outputs": [[1.0,true]]
         },
@@ -213988,10 +213990,11 @@
       }
     },
     "bp-5b5966483046df79": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "gaseous hydrogen pressure and delivery",
       "fingerprint": "b3cc5e6ffed0aaffd0f34606f7fdd69dd9ad3ad6c234c153336c06a5d60c83a5",
-      "reason": "Both references supply gaseous hydrogen at 25 bar after steam methane reforming. Verify that the Swiss natural gas supply and associated emissions represent the named source region.",
+      "reason": "The US model retains the reviewed European reformer design and grouped inventories per kilogram of gaseous hydrogen delivered at the plant outlet at 25 bar. UVEK uses Swiss natural gas rather than US upstream supply, and uses its own process water, freight, infrastructure and releases. This does not cover carbon capture, further compression, liquefaction or hydrogen delivery. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-cfb19d8a48e3b922.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 14},"identity": ["hydrogen production, steam methane reforming","hydrogen, gaseous, low pressure","US","kilogram"],"inventory_sha256": "9d566a99725ac7f652a30097bb52f021af2ffde27187f996f5d4bc3bd94e2278","metadata_sha256": "38877925ca13754a7a2f0fa16c8f43af26316b96cbbea757e9e3c158079780f7","reference_outputs": [[1.0,true]]
         },
@@ -283124,10 +283127,11 @@
       }
     },
     "bp-77d881096280e917": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "gaseous hydrogen pressure and delivery",
       "fingerprint": "506bc3b9863f49e9a7da8068fad858cb93209cb8da93f943d4deee60aa43658d",
-      "reason": "Both references supply gaseous hydrogen at 25 bar after steam methane reforming. Verify that the Swiss natural gas supply and associated emissions represent the named source region.",
+      "reason": "The Latin American model retains the reviewed European reformer design and grouped inventories per kilogram of gaseous hydrogen delivered at the plant outlet at 25 bar. UVEK uses Swiss natural gas rather than the source regional gas mix, and uses its own process water, freight, infrastructure and releases. This does not cover carbon capture, further compression, liquefaction or hydrogen delivery. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-cfb19d8a48e3b922.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 22},"identity": ["hydrogen production, steam methane reforming","hydrogen, gaseous, low pressure","RLA","kilogram"],"inventory_sha256": "8d2f844fa00ace321391956b59870e4df3ed7209e78430b02b8b2a78e48c3921","metadata_sha256": "4488ec937d9dc39507bfa371ccde368a24a658a3ac28da51da3403a905dc95ee","reference_outputs": [[1.0,true]]
         },
@@ -362338,10 +362342,11 @@
       }
     },
     "bp-9b5b4fc9206c7f21": {
-      "disposition": "pending",
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "corrugated building component",
       "fingerprint": "9a435c1f0c5cc82de6125ca7dd3ad917d0a530d34712cbd5056cd9edb0acce6f",
-      "reason": "Both references supply the named corrugated building component. The materials, transport and power for the different source region need evidence before applying the UVEK regional inventory.",
+      "reason": "The RoW reference retains the Swiss corrugated fibre-cement roof-slate design and grouped material, forming and packing inputs per kilogram at the plant. The native model uses Swiss power, its own calcareous cement, pulp and varnish supplies, and different freight and process waste assumptions. The match is for the finished corrugated slab, not loose cement, flat board or a claim about a local plant. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories, matched elementary flows and commodity groups, and existing regional decision bp-53761f8fe73f5fd1.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 40},"identity": ["fibre cement corrugated slab production","fibre cement corrugated slab","RoW","kilogram"],"inventory_sha256": "aff6ae88c6c648ffb71dea173239ac7be31af75dffff1140a9b1ad6ea8057a63","metadata_sha256": "f2f78f2f8086ee4271869810736a5a66bd8a00f60f7207df0b9e6147d71aed97","reference_outputs": [[1.0,true]]
         },
