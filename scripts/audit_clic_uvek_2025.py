@@ -111,6 +111,7 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "uvek-lng-storage-dz-row": "b81350b10258f3a7610350db704ab0ae0f187ea8705444f587035a3d901d2bde",
     "uvek-lng-storage-pe-row": "1dc9397735db6be93921b852119ffc89e4d750921b7868646c947a85b2719a27",
     "uvek-ferrochromium-68-chromium-speciation-correction": "6735a66cc4cf3b3997e713ffd78b9fad0a79b1ef0c3cdfc11bdc125e38cb99ce",
+    "uvek-passenger-car-glider-water-unit": "b8f22b0eea4e5c28852fd8fbb31b822310261374e438c4b93a02840c48f6d9dc",
     "clic-southern-china-medium-voltage-electricity": "b2633d8b22826aed5f908b302354ff9ef59566e8ecd9ce158199a6c1866c95fd",
     "clic-offset-ink-without-diluent": "97c5032c933f057f17d20da43f5b91334dcfa4e2b9224575fa142e4a1c3a76e3",
     "clic-carma-syngas-coarse-olivine": "7c66967b6cd78f699436ac1d219af95c0b975e2301251b28b0f4ac9a17e1c504",

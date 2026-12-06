@@ -15947,3 +15947,42 @@ def test_shandong_manganese_oxide_uses_native_mn2o3_without_changing_the_dose():
         issue.details.get("rule_id") == key and issue.details.get("disposition") == "outside_foreground_scope"
         for issue in blocked.report.issues
     )
+
+
+def test_passenger_car_glider_producer_and_market_share_one_water_unit_correction():
+    from scripts.audit_clic_uvek_2025 import reviewed_helper_provenance
+
+    keys = ("bp-ce8dd2fb1e3e8b21", "bp-5c972a6c76ece968")
+    exchanges = [
+        {**rule(key)["source"], "type": "technosphere", "amount": amount}
+        for key, amount in zip(keys, (2.25, 4.5), strict=True)
+    ]
+    document = foreground(*exchanges)
+    before = deepcopy(document.data)
+    result = execute_background_migration(
+        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    recipe_id = helper["brightpath_conversion"]["recipe_id"]
+    assert recipe_id == "uvek-passenger-car-glider-water-unit"
+    assert reviewed_helper_provenance(load_uvek_technosphere_resource())[recipe_id] == "uvek_or_public"
+    assert [(edge["input"][1], edge["amount"]) for edge in parent["exchanges"][1:]] == [
+        (helper["code"], 2.25),
+        (helper["code"], 4.5),
+    ]
+    production, *inputs = helper["exchanges"]
+    assert (production["type"], production["amount"], production["unit"]) == ("production", 1, "kilogram")
+    assert sum(edge["type"] == "technosphere" for edge in inputs) == 37
+    assert sum(edge["type"] == "biosphere" for edge in inputs) == 7
+    (tap_water,) = (edge for edge in inputs if edge["name"] == "Tap water, at user")
+    (evaporation,) = (edge for edge in inputs if edge["type"] == "biosphere" and edge["name"] == "Water")
+    assert tap_water["unit"] == "kilogram"
+    assert tuple(evaporation["categories"]) == ("air",)
+    assert evaporation["unit"] == "cubic meter"
+    assert evaporation["amount"] == pytest.approx(tap_water["amount"] * 0.15 / 1000)
+    assert evaporation["uncertainty type"] == 2
+    assert evaporation["loc"] == pytest.approx(-7.693346749933362)
+    assert evaporation["scale"] == pytest.approx(0.3033587262807789)
+    assert document.data == before
