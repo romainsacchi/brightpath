@@ -11147,8 +11147,9 @@ def test_clic_supplier_approval_respects_the_reviewed_exchange():
 def test_stationary_battery_cable_preserves_mass_on_the_native_length_basis(scope_index):
     rule_id = "bp-9a89a1def5ba6bba"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    assert len(decision["foregrounds"]) == 19
-    owner = decision["foregrounds"][scope_index]
+    (prior_approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    assert len(prior_approval["foregrounds"]) == 19
+    owner = prior_approval["foregrounds"][scope_index]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.08}
     reviewed = {
@@ -16153,3 +16154,56 @@ def test_regional_seed_and_reagent_approvals_do_not_cover_whole_irrigated_crop_c
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == {(key, "reject") for key in keys}
+
+
+@pytest.mark.parametrize("year", ("2040", "2050"))
+def test_genesis_pem_load_cable_and_polyamide_preserve_reviewed_components(year):
+    cable = "bp-9a89a1def5ba6bba"
+    nylon = "bp-e6188c164a47bc97"
+    compressor = "bp-efce8280e8655065"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    owners = [owner for owner in decisions[cable]["foregrounds"] if f"{year} technology" in owner["identity"][0]]
+    assert owners
+    provider = PackageCatalogProvider()
+    for owner in owners:
+        keys = (cable, nylon, compressor) if year == "2050" else (cable, nylon)
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        exchanges = [{**rule(key)["source"], "type": "technosphere", "amount": 2.5} for key in keys]
+        if year == "2050":
+            exchanges[-1].update(amount=0.1428571428571428, comment="Input to air system manufacture.")
+        production = {**identity, "type": "production", "amount": 1}
+        document = foreground(*exchanges).replace(
+            data=[{**identity, "code": owner["code"], "exchanges": [production, *exchanges]}]
+        )
+        before = deepcopy(document.data)
+        result = execute_background_migration(document, TARGET, provider, MigrationPolicy.permissive())
+        assert result.succeeded, result.report.to_json()
+        act, helper = result.value.data
+        assert helper["brightpath_conversion"]["recipe_id"] == "clic-genesis-pem-load-cable"
+        assert act["exchanges"][1]["input"][1] == helper["code"]
+        assert act["exchanges"][1]["amount"] == 2.5
+        components = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+        assert components["Copper, primary, at refinery"] == pytest.approx(0.75)
+        assert components["Polyethylene, HDPE, granulate, at plant"] == pytest.approx(0.25)
+        assert components["Wire drawing, copper"] == pytest.approx(0.75)
+        assert components["Extrusion, plastic pipes"] == pytest.approx(0.25)
+        assert act["exchanges"][2]["name"] == "Nylon 66, at plant"
+        assert act["exchanges"][2]["amount"] == 2.5
+        if year == "2050":
+            assert act["exchanges"][3]["name"] == "Air compressor, screw-type compressor, 4 kW, at plant"
+            assert act["exchanges"][3]["amount"] == pytest.approx(20 / 140)
+        extra = {
+            **rule(compressor)["source"],
+            "type": "technosphere",
+            "amount": 2.5,
+            "comment": "Input to air system manufacture.",
+        }
+        outside = document.replace(data=[{**before[0], "exchanges": [production, *exchanges[:2], extra]}])
+        rejected = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
+        assert not rejected.succeeded and rejected.value is outside
+        assert any(
+            issue.details.get("rule_id") == compressor
+            and issue.details.get("disposition") == uvek_quality.OUTSIDE_FOREGROUND_SCOPE
+            for issue in rejected.report.issues
+        )
+        assert document.data == before

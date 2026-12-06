@@ -27664,3 +27664,23 @@ with itself on moisture, so no dry-mass adjustment was introduced.
 `Swiss farm-gate and planting stock boundaries, ESU Table 2.1 <https://esu-services.ch/fileadmin/download/jungbluth-2007-Del_5-2-2_07-07-30_ESU.pdf#page=17>`_,
 `Potato starch processing description <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/6167/lci>`_,
 `Legacy Swiss barley conditioning, Schmidt Table 8.2 <https://homes.plan.aau.dk/jannick/publications/thesis_part3.pdf#page=130>`_.
+
+The 2040 and 2050 GENESIS PEM fuel-cell inventories specify load cable
+with 75% copper and 25% insulation by mass. The generic UVEK cable is
+about 47% copper, so these two CLIC records use a cable helper instead.
+It uses the original material split, UVEK wire drawing and extrusion,
+and UVEK plant infrastructure and inbound freight. Polyethylene
+represents the unspecified insulation. The helper preserves the
+recorded kilograms and does not change the previously approved
+generic cable links. The two inventories also reuse the existing PA66
+resin supplier, with forming left separate.
+
+The archived 2050 compressor share corresponds to 20 kg, matching two
+assemblies with 10 kg each. It uses the existing equipment proxy,
+without modelling compressor work or aircraft performance. The 2040
+record books a share of the same reference compressor corresponding
+to 1,600 kg. The workbook gives 10 kg per air system, so that link
+remains blocked until the amount is reconciled. Neither archived
+record is edited.
+`GENESIS PEM fuel-cell workbooks <https://doi.org/10.5281/zenodo.8155003>`_,
+`CLIC archive, records 4283 and 4301 <https://zenodo.org/records/24278693>`_.
