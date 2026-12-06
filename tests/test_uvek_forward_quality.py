@@ -14717,3 +14717,24 @@ def test_lithium_air_pack_uses_reviewed_suppliers_without_widening_the_market_sc
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == {grade: "reject"}
+
+
+def test_hydraulic_sand_cannot_fall_back_to_the_swiss_joint_quarry():
+    rejected = (
+        "bp-56a42eaa19babe2c",
+        "bp-73fbd17cc5f2988e",
+        "bp-d9a82f7d7db92faf",
+        "bp-bf3c2382cef8dd4b",
+        "bp-7c1a7985c9812410",
+    )
+    original = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in rejected))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+
+    assert not result.succeeded and result.value is original and original.data == before
+    assert not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")

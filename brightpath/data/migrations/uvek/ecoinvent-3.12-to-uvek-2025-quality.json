@@ -1,5 +1,37 @@
 {
   "decisions": {
+    "bp-7c1a7985c9812410": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["sand quarry operation, extraction from river bed","sand","BR","kilogram"],"inventory_sha256": "c74b9c90d33a02da7c19fbe96da9f5631f976f19aba6a45daa3fe6e64a4f2a70","metadata_sha256": "23c3dc1fe51b96a150d6ad4ca4714e82ea0f89945124dc0324d3f01ce62ab596","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 7},"identity": ["sand quarry operation, open pit mine","sand","BR","kilogram"],"inventory_sha256": "7229d93a33c2c8e0b22fa9f587e2dead8f185ef7d32c49da7d355c36dd94f487","metadata_sha256": "7613a8ca1be30268653c07fb44b1e96af81724431d7d1ec6409d4140589f0930","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 3","transport, freight, lorry, 16-32 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "c6471bba0965e629dc52a55e91506b2a1b894f947cf3b603cc30890a445fbb07","metadata_sha256": "d52e65699120fe818608139eeb3ea0947b3053c1b389ef455eaee48e411bac6e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 3.5-7.5 metric ton, diesel, EURO 3","transport, freight, lorry, 3.5-7.5 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "279fdf0db8cfd0ed660026d8eb6a6f248fd52eedc50619587c8f25bbd7c5ac59","metadata_sha256": "98cc31b765566a1bcace79b1e3e908160daf9ea3384d04c4742db07dc8543487","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 7.5-16 metric ton, diesel, EURO 3","transport, freight, lorry, 7.5-16 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "2bb88894aee42c39718cf1eb74deb5ff20f2ceb997fcceb341e3fe60f9568fcb","metadata_sha256": "4ede4f6b76b3517e0b8f896fcada98c7ba17d566f1b5bf371d9f79db22faddef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, >32 metric ton, diesel, EURO 3","transport, freight, lorry, >32 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "2ad2aeb29b29dcfc3f60323da2e7cc594f14ae4d9737b5af32e28a02911d189e","metadata_sha256": "a0cec853b77bdac37f6e79717fc818f65a88a9e0e3160e50a4ea5e5f61f42077","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Sand, at mine","Sand, at mine","CH","kilogram"],"inventory_sha256": "dd8151bb714e44875ebcdab45a35e055463c28a74ba1d9c7759c044572983699","metadata_sha256": "48c5f452b29f5d7fe763948c877463541385c9a6f10c4230f10ecd0c6c9e4429","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage","Sand, market mix, at regional storage","CH","kilogram"],"inventory_sha256": "9a4ea3818b23ace1af77ab3dfae21ed801babb0144b7452512b41fcda6957aa1","metadata_sha256": "7f58039f74971e97464dbbf84d40d2f1338d03e480de7275d10cd01f06ff9beb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage, with resource correction","Sand, market mix, at regional storage, with resource correction","CH","kilogram"],"inventory_sha256": "89ff307e6976ada592dabfea2c9eae9c640b42be33a48c94a1b84612823269d3","metadata_sha256": "b574a85a1beb238e1de19d7d056867694384483877e6eae698f78c9035fa4fcf","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Brazilian sand market loses hydraulic supply routes",
+      "fingerprint": "c9528eee3eac20774ab40a20a17d335e7375e1a4f0aba1f3eb396a7abbd1a9d2",
+      "reason": "The exact Brazilian market combines riverbed and hydraulic open-pit sand and adds customer road delivery. The old recipe substitutes the same Swiss joint sand-and-gravel mine for both hydraulic routes. It preserves the road freight workload but applies Swiss vehicle inventories. It does not establish river dredging, movement to the loading port or wet-pit classification. The native Swiss storage alternatives add regional handling but still use the Swiss mine and do not represent Brazil. Matching a kilogram and adding freight to the mine does not restore the extraction stages. Reject the older recipe for the exact 3.12 market without changing the recorded CLIC 4576 purchase. Evidence: exact local inventories and https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20 (Brazilian cement and construction materials inventories, Sand chapter). https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=50 (distinct riverbed and open-pit activities). https://smi.uq.edu.au/files/83107/FinalReport_OreSand_v1.pdf#page=75 (Brazilian sand supply boundaries and alternatives).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sand","sand","BR","kilogram"],"inventory_sha256": "9557441d71b5ea0147cfbb704a977ca4d2a686dc91c7bde847d710a79e0140fa","metadata_sha256": "a80ea40f6153dd476afa952b24b76c81caf54e83ac37a099c3809e3c6259c0eb","reference_outputs": [[1.0,true]]
+        }
+      }
+    },
     "bp-02ad72c78509d9d0": {
       "confidence": "medium",
       "dependency_witnesses": [
@@ -207350,12 +207382,20 @@
         {"exchange_counts": {"biosphere": 127,"production": 1,"technosphere": 20},"identity": ["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["Disposal, used mineral oil, 10% water, to hazardous waste incineration","Disposal, used mineral oil, 10% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "b1f2f2c7d03328078a257ead7aea2818a816bfa1d55c56b7fbeb8a1e5357efe2","metadata_sha256": "01dd4a524b3cd0a5e326e2e02ac1308701221e245ec1059e50dae67b872c438a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for diesel, burned in building machine","diesel, burned in building machine","GLO","megajoule"],"inventory_sha256": "69ac1fdb749b2de0bd9f296c41de38e7a918e7a4d04035d8eafdeb88857cee91","metadata_sha256": "4fe81fbfb914c9a1a8a407b36514badd15f92c557446cdd07cbe3d9fc92667d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage","Sand, market mix, at regional storage","CH","kilogram"],"inventory_sha256": "9a4ea3818b23ace1af77ab3dfae21ed801babb0144b7452512b41fcda6957aa1","metadata_sha256": "7f58039f74971e97464dbbf84d40d2f1338d03e480de7275d10cd01f06ff9beb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage, with resource correction","Sand, market mix, at regional storage, with resource correction","CH","kilogram"],"inventory_sha256": "89ff307e6976ada592dabfea2c9eae9c640b42be33a48c94a1b84612823269d3","metadata_sha256": "b574a85a1beb238e1de19d7d056867694384483877e6eae698f78c9035fa4fcf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hydraulic sand extraction and loading scope",
+      "disposition": "reject",
+      "family": "Riverbed dredged sand replaced by a joint quarry",
       "fingerprint": "5422ad580dfda11d808aedaeddf5dab60fe76cba00739566026ed5a6bed4b833",
-      "reason": "The source explicitly covers hydraulic extraction and processing of sand, including the loading point. The UVEK inventory models the Swiss joint sand and gravel quarry. The corresponding extraction and loading stages need confirmation.",
+      "reason": "The exact riverbed inventory dredges slurry, sends separated sand by vessel to a loading port, washes it and keeps the port handling within the extraction reference. Fines return to the river instead of being sold. The Swiss candidate is a joint sand and gravel mine. Its model includes local machinery and conveyors, identifies no river-dredging or loading-port route, and accounts for a saleable gravel coproduct. Adding generic delivery would not replace these extraction and handling stages. Reject this candidate for the exact riverbed sand reference. Evidence: exact local inventories and https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20 (Brazilian cement and construction materials inventories, Sand chapter). https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=50 (distinct riverbed and open-pit activities).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["sand quarry operation, extraction from river bed","sand","BR","kilogram"],"inventory_sha256": "c74b9c90d33a02da7c19fbe96da9f5631f976f19aba6a45daa3fe6e64a4f2a70","metadata_sha256": "23c3dc1fe51b96a150d6ad4ca4714e82ea0f89945124dc0324d3f01ce62ab596","reference_outputs": [[1.0,true]]
         },
@@ -278309,12 +278349,20 @@
         {"exchange_counts": {"biosphere": 127,"production": 1,"technosphere": 20},"identity": ["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["Disposal, used mineral oil, 10% water, to hazardous waste incineration","Disposal, used mineral oil, 10% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "b1f2f2c7d03328078a257ead7aea2818a816bfa1d55c56b7fbeb8a1e5357efe2","metadata_sha256": "01dd4a524b3cd0a5e326e2e02ac1308701221e245ec1059e50dae67b872c438a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for diesel, burned in building machine","diesel, burned in building machine","GLO","megajoule"],"inventory_sha256": "69ac1fdb749b2de0bd9f296c41de38e7a918e7a4d04035d8eafdeb88857cee91","metadata_sha256": "4fe81fbfb914c9a1a8a407b36514badd15f92c557446cdd07cbe3d9fc92667d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage","Sand, market mix, at regional storage","CH","kilogram"],"inventory_sha256": "9a4ea3818b23ace1af77ab3dfae21ed801babb0144b7452512b41fcda6957aa1","metadata_sha256": "7f58039f74971e97464dbbf84d40d2f1338d03e480de7275d10cd01f06ff9beb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage, with resource correction","Sand, market mix, at regional storage, with resource correction","CH","kilogram"],"inventory_sha256": "89ff307e6976ada592dabfea2c9eae9c640b42be33a48c94a1b84612823269d3","metadata_sha256": "b574a85a1beb238e1de19d7d056867694384483877e6eae698f78c9035fa4fcf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hydraulic sand extraction and loading scope",
+      "disposition": "reject",
+      "family": "Riverbed dredged sand replaced by a joint quarry",
       "fingerprint": "1bd00cb5869ea6960346ec0875ef54db67c98ae2f7a865d1c3823e9c38ea4081",
-      "reason": "The source explicitly covers hydraulic extraction and processing of sand, including the loading point. The UVEK inventory models the Swiss joint sand and gravel quarry. The corresponding extraction and loading stages need confirmation.",
+      "reason": "The exact riverbed inventory dredges slurry, sends separated sand by vessel to a loading port, washes it and keeps the port handling within the extraction reference. Fines return to the river instead of being sold. The Swiss candidate is a joint sand and gravel mine. Its model includes local machinery and conveyors, identifies no river-dredging or loading-port route, and accounts for a saleable gravel coproduct. Adding generic delivery would not replace these extraction and handling stages. Reject this candidate for the exact riverbed sand reference. Evidence: exact local inventories and https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20 (Brazilian cement and construction materials inventories, Sand chapter). https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=50 (distinct riverbed and open-pit activities).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["sand quarry operation, extraction from river bed","sand","IN","kilogram"],"inventory_sha256": "45f874309bac90747b1bcafab945fe28696fc51ce03ff79ffa5432112318e356","metadata_sha256": "db3005d7bd02644c9f8f1055c86467065e7f742a45d86c6ad83b5d77aef8d0d9","reference_outputs": [[1.0,true]]
         },
@@ -451109,12 +451157,20 @@
         {"exchange_counts": {"biosphere": 127,"production": 1,"technosphere": 20},"identity": ["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["Disposal, used mineral oil, 10% water, to hazardous waste incineration","Disposal, used mineral oil, 10% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "b1f2f2c7d03328078a257ead7aea2818a816bfa1d55c56b7fbeb8a1e5357efe2","metadata_sha256": "01dd4a524b3cd0a5e326e2e02ac1308701221e245ec1059e50dae67b872c438a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for diesel, burned in building machine","diesel, burned in building machine","GLO","megajoule"],"inventory_sha256": "69ac1fdb749b2de0bd9f296c41de38e7a918e7a4d04035d8eafdeb88857cee91","metadata_sha256": "4fe81fbfb914c9a1a8a407b36514badd15f92c557446cdd07cbe3d9fc92667d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage","Sand, market mix, at regional storage","CH","kilogram"],"inventory_sha256": "9a4ea3818b23ace1af77ab3dfae21ed801babb0144b7452512b41fcda6957aa1","metadata_sha256": "7f58039f74971e97464dbbf84d40d2f1338d03e480de7275d10cd01f06ff9beb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage, with resource correction","Sand, market mix, at regional storage, with resource correction","CH","kilogram"],"inventory_sha256": "89ff307e6976ada592dabfea2c9eae9c640b42be33a48c94a1b84612823269d3","metadata_sha256": "b574a85a1beb238e1de19d7d056867694384483877e6eae698f78c9035fa4fcf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hydraulic sand extraction and loading scope",
+      "disposition": "reject",
+      "family": "Hydraulic open-pit sand replaced by a joint quarry",
       "fingerprint": "54948b5577a030d68596a384adec704d4205ee1d71f24354d78b4251f67597e8",
-      "reason": "The source explicitly covers hydraulic extraction and processing of sand, including the loading point. The UVEK inventory models the Swiss joint sand and gravel quarry. The corresponding extraction and loading stages need confirmation.",
+      "reason": "The exact Brazilian pit model hydraulically breaks down slopes, pumps slurry through pipes and uses a cyclone to classify sand before loading. The Swiss model allocates a joint sand and gravel mine and includes conveyor infrastructure rather than establishing a hydraulic circuit. It has no reviewed match for the wet classification and loading boundary. Reject the proposed direct replacement, not generic sand references already reviewed separately. Evidence: exact local inventories and https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20 (Brazilian cement and construction materials inventories, Sand chapter). https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=50 (distinct riverbed and open-pit activities).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 7},"identity": ["sand quarry operation, open pit mine","sand","BR","kilogram"],"inventory_sha256": "7229d93a33c2c8e0b22fa9f587e2dead8f185ef7d32c49da7d355c36dd94f487","metadata_sha256": "7613a8ca1be30268653c07fb44b1e96af81724431d7d1ec6409d4140589f0930","reference_outputs": [[1.0,true]]
         },
@@ -510801,12 +510857,20 @@
         {"exchange_counts": {"biosphere": 127,"production": 1,"technosphere": 20},"identity": ["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 15},"identity": ["Disposal, used mineral oil, 10% water, to hazardous waste incineration","Disposal, used mineral oil, 10% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "b1f2f2c7d03328078a257ead7aea2818a816bfa1d55c56b7fbeb8a1e5357efe2","metadata_sha256": "01dd4a524b3cd0a5e326e2e02ac1308701221e245ec1059e50dae67b872c438a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for diesel, burned in building machine","diesel, burned in building machine","GLO","megajoule"],"inventory_sha256": "69ac1fdb749b2de0bd9f296c41de38e7a918e7a4d04035d8eafdeb88857cee91","metadata_sha256": "4fe81fbfb914c9a1a8a407b36514badd15f92c557446cdd07cbe3d9fc92667d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage","Sand, market mix, at regional storage","CH","kilogram"],"inventory_sha256": "9a4ea3818b23ace1af77ab3dfae21ed801babb0144b7452512b41fcda6957aa1","metadata_sha256": "7f58039f74971e97464dbbf84d40d2f1338d03e480de7275d10cd01f06ff9beb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage, with resource correction","Sand, market mix, at regional storage, with resource correction","CH","kilogram"],"inventory_sha256": "89ff307e6976ada592dabfea2c9eae9c640b42be33a48c94a1b84612823269d3","metadata_sha256": "b574a85a1beb238e1de19d7d056867694384483877e6eae698f78c9035fa4fcf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hydraulic sand extraction and loading scope",
+      "disposition": "reject",
+      "family": "Riverbed dredged sand replaced by a joint quarry",
       "fingerprint": "d36fde19d1f3bde4efe44b91f2a4319b1a1219bd503d85b96a9d2dd666ea4915",
-      "reason": "The source explicitly covers hydraulic extraction and processing of sand, including the loading point. The UVEK inventory models the Swiss joint sand and gravel quarry. The corresponding extraction and loading stages need confirmation.",
+      "reason": "The exact riverbed inventory dredges slurry, sends separated sand by vessel to a loading port, washes it and keeps the port handling within the extraction reference. Fines return to the river instead of being sold. The Swiss candidate is a joint sand and gravel mine. Its model includes local machinery and conveyors, identifies no river-dredging or loading-port route, and accounts for a saleable gravel coproduct. Adding generic delivery would not replace these extraction and handling stages. Reject this candidate for the exact riverbed sand reference. Evidence: exact local inventories and https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20 (Brazilian cement and construction materials inventories, Sand chapter). https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=50 (distinct riverbed and open-pit activities).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 79},"identity": ["sand quarry operation, extraction from river bed","sand","RoW","kilogram"],"inventory_sha256": "38143b76a9cc9513d8713521bf7a0588e6272f2323b2c8b3317cbd2c4215649a","metadata_sha256": "4e55967afae284c8f2b1a5512e4914c7557ebfeab7092eaa73d333c074138772","reference_outputs": [[1.0,true]]
         },

@@ -1669,14 +1669,21 @@ supplies. Its clay, basalt and ilmenite markets include customer freight.
 That freight accounts for roughly 27%, 49% and 57% of their respective
 source supplier climate scores. The native mine or plant datasets omit
 it, and the ilmenite candidate also uses a different mining route.
-An older sand helper is not approved for 3.12. It substitutes a Swiss
-joint sand-and-gravel mine for both Brazilian hydraulic extraction routes,
-including river dredging and movement to a loading port. Finally, the
-workbook records a uranium ore purchase but the source documentation
+The older sand helper is rejected for 3.12. It substitutes a Swiss
+joint sand-and-gravel mine for both Brazilian hydraulic extraction routes.
+The riverbed model includes dredging, vessel movement to a loading port,
+washing and loading. The wet open pit uses slurry transport in pipes
+and cyclone classification. Neither the Swiss mine nor its regional
+storage mixes establish these operations. The same review rejects the
+standalone Brazilian, Indian and RoW riverbed candidates and the
+Brazilian wet open-pit candidate. The Brazilian customer delivery is
+separate from these extraction stages. No sand purchase is removed.
+The workbook also records a uranium ore purchase, but the source documentation
 does not establish what it represents in this process. The conversion
 blocks that exact exchange without deleting it or turning it into an
 electricity purchase.
 `RAWCLIC iron workbook, PR1_CrudeSteel_BR, rows 54–69 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Brazilian construction materials inventories, Sand chapter <https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20>`_,
 `Lai et al., supporting information, ProductionRoutes_Details, row 55 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
 
 The 200 kW depot charger and 5 kW inverter send polyethylene packaging
@@ -13280,9 +13287,15 @@ anode rolling service without changing the rolled mass or the casing
 inputs. Its power mix, replacement metal and scrap fate differ.
 The pack still needs a supplier for the AE>20 grade. Neither AE3
 nor AE11 is a substitute for that longer-chain ethoxylate.
+ERASM describes the corresponding C16–C18 grade and publishes an
+aggregate European footprint. Those figures cannot be used to
+separate the plant's feeds, utilities and releases for a UVEK-linked
+helper. The historical candidate remains rejected until there is
+adequate inventory evidence for producing the correct grade.
 `GENESIS 2050 PEMFC-bat workbook, production of battery Li-S, rows 19, 28, 55 and 86 <https://zenodo.org/records/8250228>`_,
 `Wang et al., nanotube treatment proxy, Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S095965262031386X-mmc2.docx>`_,
-`ERASM, C16–C18 AE>20 grade <https://www.erasm.org/wp-content/uploads/2022/07/14-ERASM-Environmental-fact-Sheet-C16-18-AE20.pdf>`_.
+`ERASM, C16–C18 AE>20 grade <https://www.erasm.org/wp-content/uploads/2022/07/14-ERASM-Environmental-fact-Sheet-C16-18-AE20.pdf>`_,
+`Schowanek et al., corrected aggregate results, Table 4 <https://doi.org/10.1007/s11367-018-1437-9>`_.
 
 Four inputs to the graphene-sulfur composite repeat the published
 quantities of graphene oxide, sodium thiosulfate, polyvinylpyrrolidone
