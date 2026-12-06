@@ -18600,6 +18600,15 @@ against the full archive and labels the report as a selection.
 
    python -m scripts.audit_clic_uvek_2025 path/to/archive-directory --dry-runs --dataset-id 3758
 
+Compare full dry runs of the same archive by inventory ID. This reports
+newly passing and newly failing inventories separately, both individually
+and with dependencies. It reports changes in the audit evidence and exits
+with status 1 if any previous pass is lost.
+
+.. code-block:: console
+
+   python -m scripts.compare_clic_uvek_coverage before.json after.json
+
 For a mapping change limited to identified foregrounds, replay those
 foregrounds and their dependencies. Merge their new audit results into
 the previous archive audit and recalculate downstream coverage from the
@@ -18620,6 +18629,11 @@ workbook dependencies. Using both sets of original workbooks, the
 replay took 20 minutes and 47 seconds. At this revision, barium
 carbonate was the only observed mapping blocker for 58 chains and
 the enzyme supply for 32 chains.
+
+The full replay at ``c818511`` passed 4,389 inventories individually and
+3,704 with their dependencies. Both sets contain the same published
+records as the full replay at ``f95adfe``. No previously passing
+inventory was lost between those two revisions.
 
 The next reuse batch reviewed three supplier identities and cleared eleven
 exchanges. The Swiss dry-aluminium incinerator completed CLIC 1840 and its

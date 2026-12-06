@@ -2000,6 +2000,7 @@ def main(
         raise ValueError("The packaged migration manifest changed during the CLIC audit.")
     output = {
         "scope": scope,
+        "dry_runs_requested": verify_calls,
         "migration_target": asdict(TARGET),
         "archive_sha256": archive_sha256,
         "migration_manifest_sha256": manifest_digest,

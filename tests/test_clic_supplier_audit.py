@@ -11,6 +11,53 @@ from brightpath.background.catalogs import BiosphereCatalog, InMemoryCatalogProv
 from brightpath.background.uvek_quality import native_alternative_factor
 from scripts import audit_clic_uvek_2025 as audit
 from scripts.audit_clic_uvek_2025 import archive_indices, dependency_coverage, inventory_fingerprint, locate_foreground
+from scripts.compare_clic_uvek_coverage import compare_coverage
+
+
+def coverage_report(individual, complete):
+    return {
+        "scope": "all",
+        "archive_sha256": "pinned-release",
+        "migration_target": {"technosphere": "uvek-2025"},
+        "dry_runs_requested": True,
+        "profiles": {},
+        "coverage": {"verified_individually": len(individual), "verified_with_dependencies": len(complete)},
+        "datasets": {
+            str(key): {
+                "dry_run": {"status": "migrated"} if key in individual else None,
+                "dependency_coverage": {"passed": key in complete},
+            }
+            for key in (1, 2, 10, 11)
+        },
+    }
+
+
+def test_compare_coverage_detects_losses_hidden_by_unchanged_totals():
+    before = coverage_report({1, 2, 11}, {1, 2})
+    before.pop("dry_runs_requested")
+    before["profiles"] = {"3.12": {"dry_runs": {"migrated": 3}}}
+    after = coverage_report({1, 2, 10}, {2, 10})
+    after["premise_workbook_evidence_sha256"] = "updated-evidence"
+    comparison = compare_coverage(before, after)
+    assert comparison["individual"] == {"before": 3, "after": 3, "gained_ids": [10], "lost_ids": [11]}
+    assert comparison["with_dependencies"] == {"before": 2, "after": 2, "gained_ids": [10], "lost_ids": [1]}
+    assert comparison["changed_evidence_inputs"] == ["premise_workbook_evidence_sha256"]
+
+
+@pytest.mark.parametrize(
+    "changes, error",
+    [
+        ({"scope": "selected"}, "full archive"),
+        ({"archive_sha256": "another-release"}, "archive_sha256"),
+        ({"dry_runs_requested": False}, "dry runs"),
+        ({"datasets": {}}, "inventory IDs"),
+        ({"coverage": {"verified_individually": 99}}, "inventory-level"),
+    ],
+)
+def test_compare_coverage_rejects_noncomparable_or_inconsistent_reports(changes, error):
+    report = coverage_report({1, 2}, {1})
+    with pytest.raises(ValueError, match=error):
+        compare_coverage(report, {**report, **changes})
 
 
 def test_archive_migration_uses_published_code_only_when_the_snapshot_has_no_code():
