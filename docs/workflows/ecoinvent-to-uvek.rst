@@ -24455,6 +24455,11 @@ The regression suite converts representative foregrounds through the
 Brightway workbook interface, including timber, PET packaging and industrial
 materials. It checks the exported target links, the route's biosphere change,
 the original input amounts and the sign of waste-treatment demands.
+Exchange-specific supplier approvals also recognize the exact 16-significant-
+digit representation written by BrightPath's Excel exporter. This keeps the
+grade-430 enclosure steel's ferrochromium approval intact after reopening
+the workbook. A different sign, quantity beyond that representation, comment
+or duplicate purchase still fails the approval check.
 
 Across the original cut-off source profiles, the resource records 30,732
 source identities: 30,475 replacement rules and 257 standalone omission rules.

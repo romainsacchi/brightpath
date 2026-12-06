@@ -172,11 +172,20 @@ def _matches_unique_exchange(exchange, match, exchanges):
     return sum(_identity(candidate) == identity and _matches_exchange(candidate, match) for candidate in exchanges) == 1
 
 
+def _workbook_amount(amount):
+    return float(format(amount, ".16g"))
+
+
 def _matches_exchange(exchange, match):
+    amount = exchange.get("amount")
+    reviewed_amount = match["amount"]
     return (
         exchange.get("type") == "technosphere"
-        and type(exchange.get("amount")) in (int, float)
-        and all(exchange.get(key) == value for key, value in match.items())
+        and type(amount) in (int, float)
+        # The Brightway Excel writer serializes numeric cells with 16 significant digits.
+        # Match that one alternate representation, not a range of nearby quantities.
+        and (amount == reviewed_amount or amount == _workbook_amount(reviewed_amount))
+        and exchange.get("comment") == match["comment"]
     )
 
 
@@ -202,7 +211,7 @@ def _valid_native_alternative(decision):
         scopes[owner["code"], tuple(owner["identity"])].append(None)
     for entry in alternatives:
         match = entry.get("exchange_match")
-        key = (match["comment"], match["amount"]) if match is not None else None
+        key = (match["comment"], _workbook_amount(match["amount"])) if match is not None else None
         for owner in entry["foregrounds"]:
             scopes[owner["code"], tuple(owner["identity"])].append(key)
     match_kinds = {"exchange_match" in entry for entry in alternatives}

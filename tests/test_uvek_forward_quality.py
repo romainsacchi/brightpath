@@ -11123,6 +11123,49 @@ def test_reviewed_supplier_keeps_location_and_quantity(rule_id, target_name, loc
     )
 
 
+def test_exact_ferrochromium_approval_survives_workbook_precision(tmp_path):
+    rule_id = "bp-20d6cc6fceb46d84"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    approval = next(row for row in decision["recipe_alternative"] if row["exchange_match"]["comment"] is None)
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    demand = {**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere"}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "comment": "Grade-430 steel workbook precision probe.",
+        "exchanges": [production, demand],
+    }
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    path = BrightwayInventory.from_data([dataset], context=context).write_excel(tmp_path / "steel.xlsx")
+    original = path.read_bytes()
+    provider = PackageCatalogProvider()
+    imported = BrightwayInventory.from_excel(path)
+    rounded = imported.data[0]["exchanges"][1]["amount"]
+    assert rounded != demand["amount"]
+
+    migrated = imported.migrate_background(TARGET, catalog_provider=provider, policy=MigrationPolicy.permissive())
+    parent, helper = migrated.data
+    assert parent["exchanges"][1]["amount"] == rounded
+    assert helper["brightpath_conversion"]["recipe_id"] == approval["recipe_id"]
+    assert path.read_bytes() == original
+
+    for demands in (
+        [{**demand, "amount": rounded * 1.0001}],
+        [{**demand, "amount": -rounded}],
+        [{**demand, "amount": rounded, "comment": "different exchange"}],
+        [demand, {**demand, "amount": rounded}],
+    ):
+        unreviewed = InventoryDocument(data=[{**dataset, "exchanges": [production, *demands]}], context=context)
+        blocked = execute_background_migration(unreviewed, TARGET, provider, MigrationPolicy.permissive())
+        assert not blocked.succeeded and blocked.value is unreviewed
+        assert any(
+            issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+            for issue in blocked.report.issues
+        )
+
+
 def test_swiss_silage_foreground_round_trips_through_excel(tmp_path):
     operations = {
         "bp-a24f8d50d87027d0": 0.8,  # mowing
