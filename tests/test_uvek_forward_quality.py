@@ -1275,8 +1275,9 @@ def test_crop_links_cannot_drop_irrigation_or_add_postharvest_drying():
     }
     family = "Swiss harvested grain versus dried UVEK supply"
     drying = {key for key, entry in decisions.items() if entry.get("family") == family}
-    assert len(drying) == 11
-    expected = dict.fromkeys(rejected, "reject") | dict.fromkeys(drying, "pending")
+    assert len(drying) == 10
+    assert all("equal dry-matter basis" in decisions[key]["reason"] for key in drying)
+    expected = dict.fromkeys(rejected | drying | {"bp-2d674fadd2e2f6ad"}, "reject")
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in sorted(expected)))
     before = deepcopy(original.data)
     blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
@@ -5396,8 +5397,8 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-97cc52e2e3c43911", "reject", id="indonesian-coal-not-australian"),
         pytest.param("bp-9b58eae7dce87c71", "reject", id="norwegian-coal-not-australian"),
         pytest.param("bp-2d674fadd2e2f6ad", "reject", id="maize-at-harvest-not-dried-grain"),
-        pytest.param("bp-8ab1f5d522098eca", "pending", id="organic-pea-harvest-helper-needs-farm-proxy"),
-        pytest.param("bp-142d89709609798a", "pending", id="spring-wheat-harvest-helper-needs-farm-proxy"),
+        pytest.param("bp-8ab1f5d522098eca", "reject", id="organic-pea-harvest-not-national-dried-crop"),
+        pytest.param("bp-142d89709609798a", "reject", id="spring-wheat-harvest-not-national-dried-crop"),
         pytest.param("bp-65a0ab4bcd82b8da", "pending", id="row-epichlorohydrin-calcium-chloride-geography"),
         pytest.param("bp-41b36451d9fa0f9d", "reject", id="row-deicer-branch-needs-delivery"),
         pytest.param("bp-8a7cb1408b6bb4e2", "reject", id="european-deicer-branch-needs-delivery"),

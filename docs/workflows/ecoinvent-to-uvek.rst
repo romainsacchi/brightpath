@@ -23401,12 +23401,19 @@ crop links lose the rotation and growing schedule even when both references
 are on a dry-matter basis. The South African alfalfa-grass producer also uses
 a fresh-mass reference, unlike the native dry-matter reference.
 It blocks links that replace sweet corn with mature grain or add milling
-to a raw crop. Eleven Swiss wheat, maize and organic feed-pea links
-remain pending. Their source supplies harvested grain at 16% moisture
-without storage or drying. The native suppliers include a drying service
-and deliver at 15%, 14% or 13% moisture. A dry-mass conversion by itself
-would add a service outside the source boundary. The wheat candidates
-also pool growing regions and seasons that the newer source separates.
+to a raw crop. Ten proposed Swiss wheat and organic feed-pea mappings
+are rejected after comparing the exact inventories on an equal
+dry-matter basis. The source supplies harvested grain at 16% moisture
+before drying, whereas UVEK supplies dried grain from a broader
+cultivation model. The native wheat candidates also pool growing
+seasons and regions. Even without drying, several of the wheat pairs
+differ by about two to five times in direct nitrate releases to water.
+For the pea pairs, the national UVEK inventory records about 29–42%
+of the source land occupation and about 4.5–5.9 times its direct
+nitrous oxide emissions. These are comparisons of modelled direct
+exchanges, not cradle-to-gate scores. A helper that removes drying
+cannot restore the source cultivation. The separate maize harvest link
+also remains rejected.
 `Agroscope, regional Swiss crop inventories <https://ira.agroscope.ch/it-CH/Page/Publikation?einzelpublikationId=63950>`_.
 
 The older German, French and Spanish pea records have closer native
