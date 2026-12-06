@@ -7335,6 +7335,66 @@ def test_recovered_magnesium_chloride_market_and_stock_use_one_supplier():
     assert [(exchange["type"], exchange["amount"]) for exchange in stock["exchanges"]] == [("production", 1)]
 
 
+def test_steel_recovery_handoffs_keep_stock_credits_without_adding_treatment():
+    handoffs = {
+        "bp-be4841ca7aea2cc2": "bp-507c61ffb6a45ba6",
+        "bp-f30d412c1215c5b3": "bp-f623c9c4db0777e1",
+        "bp-26d9a4e5919fbd2f": "bp-6a6398caff238605",
+        "bp-5c217771c04f21c3": "bp-0490e886de501914",
+        "bp-e3787b71e999dd66": "bp-0490e886de501914",
+        "bp-6357875a5812fc1b": "bp-ae142c39fbffd038",
+        "bp-f0326ff94722ab2f": "bp-ce5b1ca2e7af1028",
+    }
+    stocks = tuple(dict.fromkeys(handoffs.values()))
+    doc = foreground(
+        *({**rule(k)["source"], "type": "technosphere", "amount": -2.5, "formula": "-mass"} for k in handoffs),
+        *({**rule(k)["source"], "type": "technosphere", "amount": 3.5, "formula": "stock"} for k in stocks),
+    )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, [(i.code, i.message) for i in result.report.issues]
+    parent, *helpers = result.value.data
+    by_recipe = {d["brightpath_conversion"]["recipe_id"]: d for d in helpers}
+    assert len(by_recipe) == len(helpers) == 13
+
+    for demand, (handoff_id, stock_id) in zip(parent["exchanges"][1 : 1 + len(handoffs)], handoffs.items(), strict=True):
+        handoff = by_recipe["steel-312-recovery-handoff-" + handoff_id.removeprefix("bp-")]
+        stock = by_recipe["steel-312-recovery-stock-" + stock_id.removeprefix("bp-")]
+        assert (demand["input"][1], demand["unit"], demand["amount"], demand["formula"]) == (
+            handoff["code"],
+            "kilogram",
+            2.5,
+            "(-mass) * (-1.0)",
+        )
+        production, credit = handoff["exchanges"]
+        assert (production["type"], production["amount"]) == ("production", 1)
+        assert tuple(credit[key] for key in ("name", "reference product", "location", "unit")) == tuple(
+            stock[key] for key in ("name", "reference product", "location", "unit")
+        )
+        assert (credit["type"], credit["unit"], credit["amount"]) == (
+            "technosphere",
+            "kilogram",
+            -1,
+        )
+    for demand, stock_id in zip(parent["exchanges"][1 + len(handoffs) :], stocks, strict=True):
+        stock = by_recipe["steel-312-recovery-stock-" + stock_id.removeprefix("bp-")]
+        assert (demand["input"][1], demand["amount"], demand["formula"]) == (stock["code"], 3.5, "stock")
+        assert stock["brightpath_conversion"]["zero_burden"] is True
+        assert [(x["type"], x["amount"]) for x in stock["exchanges"]] == [("production", 1)]
+    assert doc.data == before
+    resource = load_uvek_technosphere_resource()
+    other = TechnosphereProfile("ecoinvent", "3.11", "cutoff")
+    other_rules = uvek_quality.reviewed_candidates(resource, other)
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    for key in (*handoffs, *stocks):
+        decision = decisions[key]
+        assert (decision["confidence"], decision["disposition"]) == ("high", "keep")
+        identity = tuple(decision["witnesses"]["source"]["identity"])
+        assert uvek_quality.supplier_review(resource, other_rules[identity], decisions, other, UVEK_IMPORT_TARGET)[0] == (
+            "unresolved"
+        )
+
+
 def test_cutoff_compost_uses_one_stock_without_moving_the_waste_treatment_burden():
     keys = (
         "bp-e01a85ed707656f0",

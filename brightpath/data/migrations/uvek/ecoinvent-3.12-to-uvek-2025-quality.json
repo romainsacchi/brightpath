@@ -1,5 +1,530 @@
 {
   "decisions": {
+    "bp-0490e886de501914": {
+      "confidence": "high",
+      "disposition": "keep",
+      "family": "production-only steel residue recovery stock",
+      "fingerprint": "fc4b67b13addbd69bf6cdbfce5077b71edcff0f5837e936175892a20bb94a588",
+      "reason": "This exact 3.12 cut-off inventory has one positive, self-linked kilogram of recovered steelmaking residue and no other exchanges. Keep it as a production-only allocation stock. It is not a treated waste, shipped material or processed metal. Do not add furnace production, collection, sorting, disposal, or recycling burdens to this stock. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "blast furnace dust, for recovery, Recycled Content cut-off",
+            "blast furnace dust, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "d563952d7e655a1ab53792503f32ba8eda5b74818c9fcfe30e6dcbe6687ddfd2",
+          "metadata_sha256": "b370654198ff3e3d88df7bc8fc477f0cf54605d843ab3b4494f5c1572fac111c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-26d9a4e5919fbd2f": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "basic oxygen furnace sludge, for recovery, Recycled Content cut-off",
+            "basic oxygen furnace sludge, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "0fd469aeaf07b76fa661ae5de6e8a8a84fb92580d3894ed3928b896b5209cdee",
+          "metadata_sha256": "e257f1534e90a1ccab2117b006228f827eeab105e0344a612e5701534e5ed869",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "steel residue recovery handoff with explicit stock credit",
+      "fingerprint": "1b2cb326fb2229dbcc3641a9ea3e7debcea117a3dcfd9fb045c2de92e9b69de8",
+      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "basic oxygen furnace sludge to market for basic oxygen furnace sludge, for recovery",
+            "basic oxygen furnace sludge",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "3ea44d201eafedad0bb042c2051b3208dafccd7db36738c5352510dc1a05127d",
+          "metadata_sha256": "7b2ebb3f5717b3462b2eac9e3828e78f1515eb4bd69b5750fd834575ede01bbc",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-507c61ffb6a45ba6": {
+      "confidence": "high",
+      "disposition": "keep",
+      "family": "production-only steel residue recovery stock",
+      "fingerprint": "0573cc7bfe5c97e8f357c887a8c367d3dc394257e84fb88358d2bffcf349205b",
+      "reason": "This exact 3.12 cut-off inventory has one positive, self-linked kilogram of recovered steelmaking residue and no other exchanges. Keep it as a production-only allocation stock. It is not a treated waste, shipped material or processed metal. Do not add furnace production, collection, sorting, disposal, or recycling burdens to this stock. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "basic oxygen furnace dust, for recovery, Recycled Content cut-off",
+            "basic oxygen furnace dust, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "44a95593341cdc4012f7a9fb82ed0bcf804bd2518a1974ecf217e88d98f92de7",
+          "metadata_sha256": "a10d09abc85beb61f1a4b7468e1f685108e7e580bc85f6a31d113a00e3162e17",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-5c217771c04f21c3": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "blast furnace dust, for recovery, Recycled Content cut-off",
+            "blast furnace dust, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "d563952d7e655a1ab53792503f32ba8eda5b74818c9fcfe30e6dcbe6687ddfd2",
+          "metadata_sha256": "b370654198ff3e3d88df7bc8fc477f0cf54605d843ab3b4494f5c1572fac111c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "steel residue recovery handoff with explicit stock credit",
+      "fingerprint": "919b7eeff6c7718d22c00a3ea7014a6d00ddb21b6b446881136592eeb555a13e",
+      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "blast furnace dust to market for blast furnace dust, for recovery",
+            "blast furnace dust",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "b1caa2a941c682e0f34e4d79fa002b64fa77a10947692557d23fa0dd81abe07e",
+          "metadata_sha256": "b5847c0d2209ab5dbe60fd4fe7464b21d94f6609a880082c10fda8986c2cacf7",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-6357875a5812fc1b": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "blast furnace sludge, for recovery, Recycled Content cut-off",
+            "blast furnace sludge, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "e65328454867e4c4aa60d0a2393a10fa2d8fd299c8571f869fe18fba61bd5dbc",
+          "metadata_sha256": "facca950bea256ddcad6f11847967af958343ac19968be747bf1bd5a8dfeefc8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "steel residue recovery handoff with explicit stock credit",
+      "fingerprint": "3482c7b1666686922eff119bf3b7f97615c72ee8dd77c9738cfc5d40c34f14eb",
+      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "blast furnace sludge to market for blast furnace sludge, for recovery",
+            "blast furnace sludge",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "bb97710afa9b25ffec5d9684d57544ad253308aa9581d0dabd77bcf37cfe8d1e",
+          "metadata_sha256": "6f5ad35be9247ecbdb3ece8ab266db94ec9e0f1cb4bf8d4e30dc5275fe92ec02",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-6a6398caff238605": {
+      "confidence": "high",
+      "disposition": "keep",
+      "family": "production-only steel residue recovery stock",
+      "fingerprint": "8000c23e6c84a2f64de5044a1ec34d38462baf03d29bfbe446ebe4e7a4b3bacf",
+      "reason": "This exact 3.12 cut-off inventory has one positive, self-linked kilogram of recovered steelmaking residue and no other exchanges. Keep it as a production-only allocation stock. It is not a treated waste, shipped material or processed metal. Do not add furnace production, collection, sorting, disposal, or recycling burdens to this stock. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "basic oxygen furnace sludge, for recovery, Recycled Content cut-off",
+            "basic oxygen furnace sludge, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "0fd469aeaf07b76fa661ae5de6e8a8a84fb92580d3894ed3928b896b5209cdee",
+          "metadata_sha256": "e257f1534e90a1ccab2117b006228f827eeab105e0344a612e5701534e5ed869",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-ae142c39fbffd038": {
+      "confidence": "high",
+      "disposition": "keep",
+      "family": "production-only steel residue recovery stock",
+      "fingerprint": "d182d8887930c63b0ac0f1841f3b07e3cc03885e9d0ee66745ea3d7820915e2c",
+      "reason": "This exact 3.12 cut-off inventory has one positive, self-linked kilogram of recovered steelmaking residue and no other exchanges. Keep it as a production-only allocation stock. It is not a treated waste, shipped material or processed metal. Do not add furnace production, collection, sorting, disposal, or recycling burdens to this stock. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "blast furnace sludge, for recovery, Recycled Content cut-off",
+            "blast furnace sludge, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "e65328454867e4c4aa60d0a2393a10fa2d8fd299c8571f869fe18fba61bd5dbc",
+          "metadata_sha256": "facca950bea256ddcad6f11847967af958343ac19968be747bf1bd5a8dfeefc8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-be4841ca7aea2cc2": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "basic oxygen furnace dust, for recovery, Recycled Content cut-off",
+            "basic oxygen furnace dust, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "44a95593341cdc4012f7a9fb82ed0bcf804bd2518a1974ecf217e88d98f92de7",
+          "metadata_sha256": "a10d09abc85beb61f1a4b7468e1f685108e7e580bc85f6a31d113a00e3162e17",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "steel residue recovery handoff with explicit stock credit",
+      "fingerprint": "355454ad543cb6ef44a99a408fc4891adc6f6c2bef21bf6a21b20d09225a9483",
+      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "basic oxygen furnace dust to market for basic oxygen furnace dust, for recovery",
+            "basic oxygen furnace dust",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "906ecf2a1256b44e78e2552280a271eb8486f22175bc95dcb442f26fd187b12d",
+          "metadata_sha256": "eb26655d1a3c338ecc535375d4f4c3503d51b3baa6426aa2511756a88f8b8590",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-ce5b1ca2e7af1028": {
+      "confidence": "high",
+      "disposition": "keep",
+      "family": "production-only steel residue recovery stock",
+      "fingerprint": "214ab6aea28c1786cb8cb578530f2267ce5eb15699d9fc3d89c0e7c1b839b252",
+      "reason": "This exact 3.12 cut-off inventory has one positive, self-linked kilogram of recovered steelmaking residue and no other exchanges. Keep it as a production-only allocation stock. It is not a treated waste, shipped material or processed metal. Do not add furnace production, collection, sorting, disposal, or recycling burdens to this stock. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "electric arc furnace slag, for recovery, Recycled Content cut-off",
+            "electric arc furnace slag, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "0108b1402e775dcfd7c55dc940bccef666ec06500d06851045f30dc19b42489c",
+          "metadata_sha256": "30cf55a4d47d76275313a1428c820142de9977140955edff615b61e910974eb1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-e3787b71e999dd66": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "blast furnace dust, for recovery, Recycled Content cut-off",
+            "blast furnace dust, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "d563952d7e655a1ab53792503f32ba8eda5b74818c9fcfe30e6dcbe6687ddfd2",
+          "metadata_sha256": "b370654198ff3e3d88df7bc8fc477f0cf54605d843ab3b4494f5c1572fac111c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "steel residue recovery handoff with explicit stock credit",
+      "fingerprint": "59a881cdb84e51ca587808d0a81aa69f291481aad7e91edb0b908b9735b96393",
+      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "blast furnace dust to market for blast furnace dust, for recovery",
+            "blast furnace dust",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "6aab54af9215814d011cf5605dd71742625c7622dce9d39937bf6618332d861b",
+          "metadata_sha256": "7d622ebd429cffaad7fda4cd6584c143b2f36d820059e05d751821c3ee3cd4be",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-f0326ff94722ab2f": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "electric arc furnace slag, for recovery, Recycled Content cut-off",
+            "electric arc furnace slag, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "0108b1402e775dcfd7c55dc940bccef666ec06500d06851045f30dc19b42489c",
+          "metadata_sha256": "30cf55a4d47d76275313a1428c820142de9977140955edff615b61e910974eb1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "steel residue recovery handoff with explicit stock credit",
+      "fingerprint": "8c95923e34116788e91249eb72d21d4cbf25feb3e09e63e1cd3937c17a8b0fdc",
+      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "electric arc furnace slag to market for electric arc furnace slag, for recovery",
+            "electric arc furnace slag",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "17356612a6914fe57ddc261995903f439e05592c7800ea1144886744a124f0dc",
+          "metadata_sha256": "bc92b49ab6f478d4a894bd1b6e8d53e4e3a946628da07103ff811fc303755104",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-f30d412c1215c5b3": {
+      "confidence": "high",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "basic oxygen furnace slag, for recovery, Recycled Content cut-off",
+            "basic oxygen furnace slag, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "38bdff3ae142d722a95c002cbb79c231f7e584f755c89d1c80decfd7cc2d2c52",
+          "metadata_sha256": "b3045ce63b3e4fdbb7652386dac98f2f7e03fa09758040d5eef5a6fd685513f8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "steel residue recovery handoff with explicit stock credit",
+      "fingerprint": "f26f7222f6144a294614721f110675f581d007013b7e95ba558eed60290617d5",
+      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "basic oxygen furnace slag to market for basic oxygen furnace slag, for recovery",
+            "basic oxygen furnace slag",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "9552c5ecb71f2a8f7d7c275ab9463f3f5da44d25e630cd7c43d92a0e99767d46",
+          "metadata_sha256": "c84c91b2e9b1ab8b8e6ff2d84e3ed655c95fb661c13f9978ec32376cabfab9fd",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-f623c9c4db0777e1": {
+      "confidence": "high",
+      "disposition": "keep",
+      "family": "production-only steel residue recovery stock",
+      "fingerprint": "041898814530957d8dd1cfc9deb6dc31feece54472ff1b617d28880dbcf199a5",
+      "reason": "This exact 3.12 cut-off inventory has one positive, self-linked kilogram of recovered steelmaking residue and no other exchanges. Keep it as a production-only allocation stock. It is not a treated waste, shipped material or processed metal. Do not add furnace production, collection, sorting, disposal, or recycling burdens to this stock. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "basic oxygen furnace slag, for recovery, Recycled Content cut-off",
+            "basic oxygen furnace slag, for recovery",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "38bdff3ae142d722a95c002cbb79c231f7e584f755c89d1c80decfd7cc2d2c52",
+          "metadata_sha256": "b3045ce63b3e4fdbb7652386dac98f2f7e03fa09758040d5eef5a6fd685513f8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-ac88c7527c854826": {
       "confidence": "high",
       "dependency_witnesses": [{"exchange_counts": {"production": 1, "technosphere": 10}, "identity": ["cement production, CEM II/B", "cement, CEM II/B", "CH", "kilogram"], "inventory_sha256": "c37b4f8ef461da6548f2448fdb47d14e5437e71831ea9778edd9d17cb5b7eac2", "metadata_sha256": "c0df5388bf5fbad2cd6628a61daac7f424ad57bd7327402b62d80c3b08992f9f", "reference_outputs": [[1.0, true]], "role": "source"}],

@@ -26853,6 +26853,26 @@ negative empty treatment stages and recovered-energy allocation cannot inherit
 this decision. Native preparation suppliers do not acquire an inferred reverse
 mapping to an empty stock.
 
+Steelmaking residue stocks and recovery handoffs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Six ecoinvent 3.12 cut-off stocks for furnace dust, sludge and slag
+contain only the production of one kilogram of the specified material.
+They remain input-free allocation stocks. Seven separate handoff
+processes reclassify these residues for recovery. Each links to the
+matching stock with a negative kilogram and has no actual recovery
+operation. BrightPath keeps that internal stock link and changes the
+foreground treatment sign once, without changing the mass.
+
+The handoff and stock links do not represent sorting, transport, landfill
+or metal recycling. They add neither those burdens nor avoided production
+credits. Actual recovery processes and delivered material markets still
+need their own review. These approvals use the exact 3.12 cut-off
+inventories and do not extend the archived 3.9 helper approvals.
+`Ecoinvent cut-off system model <https://support.ecoinvent.org/system-models>`_,
+`Ecoinvent v3.7 change report, steelmaking by-products
+<https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60>`_
+
 Exact source-input omissions in a reviewed recipe
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
