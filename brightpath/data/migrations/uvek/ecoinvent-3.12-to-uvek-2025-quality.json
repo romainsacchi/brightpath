@@ -90972,19 +90972,14 @@
       }
     },
     "bp-26c60dcd45adc6ba": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "sodium chloride by supplied form",
+      "disposition": "pending",
+      "family": "Aitik brine solution mass versus active salt",
       "fingerprint": "0f4995092ae33f752c73c65f77293090482e1f33f69a038001a76846544da43c",
       "foreground_scope_evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A, rows 6, 52 and 53)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro, rows 15 and 16)"
       ],
-      "foregrounds": [
-        {"code": "rawclic-reviewed-0180","identity": ["mining and concentration of copper concentrate","copper concentrate","SE","kilogram"]
-        }
-      ],
-      "reason": "The Aitik source table reports salt solution separately from solid road salt. Match the published solution quantity to the native European sodium chloride brine by commercial solution mass. Keep the separate road salt purchase and the recorded quantity. The study does not specify brine strength, supplier or delivery route. The UVEK plant-gate model uses its own extraction and production assumptions and excludes finished-brine distribution.",
+      "reason": "The prior Aitik-only match assumed that the UVEK brine kiln-free extraction inventory uses a commercial solution kilogram. The original report and exact production inventory instead normalize it to a kilogram of contained NaCl. The ecoinvent market is on that active basis as well. The Aitik supplement labels its measured material salt solution, reports the mass in kg, and gives no NaCl fraction or active-mass convention. It uses a rock-salt proxy in the original model and a brine market in the ecoinvent adaptation. A one-to-one solution-mass mapping is not justified. Confirm the concentration or that the recorded mass is already an active NaCl dose. Keep the separate solid road salt unaffected. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (Tables 74.5 and 74.6); https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A, rows 6, 52 and 53).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sodium chloride, brine solution","sodium chloride, brine solution","GLO","kilogram"],"inventory_sha256": "921944c8ed9bc9821e7afa3c13efc6b15fc5b58811b1452cad64669e6a4fb93d","metadata_sha256": "48939d5e0a15b4a803c30972665e8e52b690dd127be802337f5fedf6592cd725","reference_outputs": [[1.0,true]]
         },
@@ -158933,7 +158928,7 @@
       "disposition": "pending",
       "family": "sodium chloride by supplied form",
       "fingerprint": "dd2d7802845decd4e0fb035d15db26074876709ec1be7be802115c2ee58fc2e4",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production.",
+      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 21},"identity": ["1-methylcyclopropene production","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "afb43ff7c43cdd21094eb9fd5b9678bee6f2993f12ed3de62d991ba566769a25","metadata_sha256": "3facfac3e2b0818cedcccc9900f6e990f3c88bf06ab464501b6a1039f3e8a843","reference_outputs": [[1.0,true]]
         },
@@ -290304,10 +290299,12 @@
       }
     },
     "bp-7a8d1d732a3557de": {
-      "disposition": "pending",
-      "family": "sodium chloride by supplied form",
-      "fingerprint": "2eead5f8db04675247bf9ccec7121de7836e691e06bc51344cb020f727d98443",
-      "reason": "Both references supply the same sodium chloride form. The source is a separate regional producer or market. The relevant geography and delivery must be compared with European production.",
+      "confidence": "medium",
+      "dependency_witnesses": [{"role":"source","identity":["sodium chloride production, powder","sodium chloride, powder","RER","kilogram"],"inventory_sha256":"97f4cc3f6116485b7bb05575c19fd4a3bcca593bb00b78071d6a528d56cc4b09","metadata_sha256":"870706b10fcbe19468433d79776b4a17c34052823a6df491d9429eb8061a745a","exchange_counts":{"production":1,"technosphere":9,"biosphere":5},"reference_outputs":[[1.0,true]]}],
+      "disposition": "keep",
+      "family": "rest-of-world primary salt with verified NaCl mass basis",
+      "fingerprint": "f8f387ec9826de7adf8cd28737c47216c9fd0d1aed04a6741760b9a19582274b",
+      "reason": "Both sources and the native plant supply a positive kilogram of dry bulk sodium chloride powder at the plant gate. The rest-of-world source reuses the European production model with the same factory, electricity and heat quantities but different utility suppliers. The native plant has the same electricity and heat totals and includes its own process wastewater, solid-waste and incoming freight assumptions. It does not replace packaged salt, a delivered market, or a recovered chemical coproduct. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (chapter 74 and Tables 74.4 to 74.6, dry salt and salt in brine at the plant gate) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 production outputs and European ecoinvent control bp-7128907317fe7019.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 16},"identity": ["sodium chloride production, powder","sodium chloride, powder","RoW","kilogram"],"inventory_sha256": "f0f2cf73c41f3f47c8057ac5440330eb6df0fa1fbe9e637c64246e127aec1569","metadata_sha256": "0492c1a1505ee933acaa175d16d1f598db6f801fd0825e7343b074f247a46dde","reference_outputs": [[1.0,true]]
         },
@@ -371567,7 +371564,7 @@
       "disposition": "pending",
       "family": "sodium chloride by supplied form",
       "fingerprint": "6b629c22e0ea05b4465510f35b6a81f172abac1bb66cc505ad7013a791541f0d",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production.",
+      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 8},"identity": ["chloroprene production, from butadiene chlorination","sodium chloride, powder","JP","kilogram"],"inventory_sha256": "d6c2f8a034856219265e54cbc3cd992b0898c1fb556ddec517756b7126c7b84b","metadata_sha256": "accaefa85b948bef38b5614b174e03cbfbd1bc904ee87891e53539dbe1da30ce","reference_outputs": [[1.0,true]]
         },
@@ -403717,7 +403714,7 @@
       "disposition": "pending",
       "family": "sodium chloride by supplied form",
       "fingerprint": "9227c53271a9f06562f24d6b6b6324c17522c4e6ffa8291cca457407bbe3548a",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production.",
+      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 9},"identity": ["chloroprene production, from butadiene chlorination","sodium chloride, powder","US-LA","kilogram"],"inventory_sha256": "b35d9c50e085831c141d59848ec285989f35221bb7462cffa12b6f7d53c9e8be","metadata_sha256": "59d5f3d34343be52b3261af6174a8d98c208b17831e76f83cfa240e0ac212c77","reference_outputs": [[1.0,true]]
         },
@@ -500682,7 +500679,7 @@
       "disposition": "pending",
       "family": "sodium chloride by supplied form",
       "fingerprint": "265a14e8a1d75ac33b8d5e4696dbdfa6b374d69a42e375ba4993b01d02ef0cbb",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production.",
+      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 8},"identity": ["chloroprene production, from butadiene chlorination","sodium chloride, powder","DE","kilogram"],"inventory_sha256": "217bfcc593f9c301d9db296e8d6f653a58e5579cdbc638eadefb8f5a4ecca388","metadata_sha256": "873d10ee2b77c291231100edb33d3babfaf60e52872e4ef4478d7cdbd54387d0","reference_outputs": [[1.0,true]]
         },
@@ -506740,7 +506737,7 @@
       "disposition": "pending",
       "family": "sodium chloride by supplied form",
       "fingerprint": "0ed4cdcbacfea03b87f47207fab8d9210f7529cd4d39d4b862ee3dafcffb65a5",
-      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production.",
+      "reason": "The source reports sodium chloride as a chemical-process coproduct. Evidence is needed that its recovered salt quality, availability and allocation are represented by primary powder production. Exact local references confirm the ecoinvent mass is dry NaCl, but the native plant extracts primary salt and has no recovery or allocation for this coproduct. Do not extend the primary salt supplier approval to this source based on mass basis alone.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 13},"identity": ["vinylidene chloride production, 1,1,2-trichloroethane dehydrochlorination","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "4ed128dd76756798354fbe30c750b4296fc78deba088474e756633f75ffd188a","metadata_sha256": "6ef63647328d4f2789b21b01c85c751ac37ffb9e55e4d3c83e9bc0fd5a934254","reference_outputs": [[1.0,true]]
         },
@@ -587173,10 +587170,12 @@
       }
     },
     "bp-fddd5ca9f3f3f30f": {
-      "disposition": "pending",
-      "family": "sodium chloride by supplied form",
-      "fingerprint": "903ba809997f669df35a97a232d9c7565d5dbc8bc0f0b52f0ea8856fc3b01c5a",
-      "reason": "Both references supply the same sodium chloride form. The source is a separate regional producer or market. The relevant geography and delivery must be compared with European production.",
+      "confidence": "medium",
+      "dependency_witnesses": [{"role":"source","identity":["sodium chloride production, brine solution","sodium chloride, brine solution","RER","kilogram"],"inventory_sha256":"c8b8297d585b2f8585501b5f4174346bd7fb7b4255e7378a150352bb27e0e568","metadata_sha256":"c8ecaf93c2c3bfc2eae31a3f56849de3311201b60272d45f7f2d8d8b47206e21","exchange_counts":{"production":1,"technosphere":4,"biosphere":5},"reference_outputs":[[1.0,true]]}],
+      "disposition": "keep",
+      "family": "rest-of-world primary salt with verified NaCl mass basis",
+      "fingerprint": "c3cf5a2ee1b7fc3469730ecb4c00447524afd7969f9007cd690e0901c901f568",
+      "reason": "Both exact sources and the native plant supply solution-mined salt on a positive one-kilogram NaCl-content basis. The source exchange records dry mass and no carrier water on the reference. The original brine inventory in Tables 74.5 and 74.6 normalizes to one kilogram of NaCl, and the native extraction and utility inputs match that basis. The rest-of-world source reuses the European process with different supply geography, cooling and water reporting. Neither candidate is a finished-brine delivery service or a kilogram of wet solution. No dilution factor applies to these reference kilograms. Evidence: https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93 (chapter 74 and Tables 74.4 to 74.6, dry salt and salt in brine at the plant gate) | Exact local signed ecoinvent 3.12 cut-off and UVEK 2025 production outputs and European ecoinvent control bp-e27652124a03666d.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 12},"identity": ["sodium chloride production, brine solution","sodium chloride, brine solution","RoW","kilogram"],"inventory_sha256": "e2111096c605c1230758e90d3ccdc46221ace277c3035f5950c9684365de2c3d","metadata_sha256": "217b3c7a6511d8a12210b71b969641b551c5094fadb9929d054f60c6fcb215ef","reference_outputs": [[1.0,true]]
         },

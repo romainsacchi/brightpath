@@ -14807,16 +14807,29 @@ remain open pending an alloy-additive supply on that mass basis.
 The original Aitik copper study identifies lump quicklime and lists
 salt solution separately from solid road salt. Both amounts match the
 RAWCLIC workbook on the concentrate reference mass. The CLIC mapping
-uses native loose lump quicklime for the reagent and European brine at
-the plant gate for the solution. Both retain the recorded positive
-kilograms and exclude finished-product delivery. The study leaves
-brine strength unspecified. The archived aluminium hydroxide proxy
+still uses native loose lump quicklime and retains the recorded amount.
+The previous brine approval was withdrawn. The study calls the purchase
+a salt solution and gives no concentration or active-mass convention.
+The ecoinvent and native UVEK brine inventories represent a kilogram
+of NaCl contained in brine, not a kilogram of solution. Keep the
+separate road salt exchange unchanged. The archived aluminium hydroxide proxy
 represents a polyaluminium chloride hydroxide coagulant sold as PAX.
 The audit flags that exchange for confirmation of the coagulant grade
 and a compatible supply.
 `Sanjuan-Delmás et al., Aitik primary inventory, SM-A rows 6, 40–41 and 51–54 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `RAWCLIC copper workbook, PR13_Cu_SE_Pyro rows 9–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Boliden Aitik environmental report, section 8.1.3 <https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf>`_.
+
+The rest-of-world primary sodium chloride powder and brine producers
+can use their corresponding native European plant-gate suppliers.
+Their source models share the same electricity and heat totals with
+the reviewed European producers. Regional utilities, water reporting,
+and the native solid-waste and incoming freight assumptions differ.
+The powder keeps a dry bulk kilogram. The brine keeps a kilogram of
+contained sodium chloride and does not add drying or finished-brine
+freight. Neither approval covers recovered salt from another chemical
+process, retail packaging, or a reported wet solution mass.
+`Althaus et al., chemical inventories report 8, Tables 74.4–74.6 <https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93>`_.
 
 The Aitik mine and concentrator use the same native 50 kW boiler for
 their two local pellet heat purchases. Its capacity falls within the

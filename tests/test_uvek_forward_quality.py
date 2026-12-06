@@ -583,6 +583,33 @@ def test_crop_links_cannot_drop_irrigation_or_add_postharvest_drying():
     assert original.data == before
 
 
+def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gate():
+    primary = {
+        "bp-7a8d1d732a3557de": "Sodium chloride, powder, at plant",
+        "bp-fddd5ca9f3f3f30f": "Sodium chloride, brine solution, at plant",
+    }
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.3} for key in primary))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        (name, "RER", "kilogram", 2.3) for name in primary.values()
+    ]
+    assert doc.data == original
+
+    uncertain = ("bp-26c60dcd45adc6ba", "bp-43b6a9f0234e9538", "bp-9f6f2adde1016674")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.3} for key in uncertain))
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(uncertain, "pending")
+
+
 def test_withdrawn_thiocyanate_market_scope_cannot_execute_after_312_normalization():
     exchange = {**rule("bp-42956ad6e6ba88f9")["source"], "type": "technosphere", "amount": 0.000075}
     identity = {
