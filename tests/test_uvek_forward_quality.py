@@ -3676,13 +3676,13 @@ def test_packaged_quality_witnesses_are_complete_and_consistent():
 
 
 @pytest.mark.parametrize("rule_id", ["bp-8c2627408e6921e1", "bp-49c7a052957b9b07", "bp-0c5054d0212f9eaa"])
-def test_strawberry_seedlings_with_an_open_peat_basis_remain_blocked(rule_id):
+def test_strawberry_seedlings_with_incompatible_peat_supply_are_rejected(rule_id):
     original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 3})
     blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
     (finding,) = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "pending")
-    assert "peat moss by volume" in finding.message and "kilograms of peat" in finding.message
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+    assert "cubic-metre purchase" in finding.message and "coefficient in kilograms" in finding.message
 
 
 @pytest.mark.parametrize(
