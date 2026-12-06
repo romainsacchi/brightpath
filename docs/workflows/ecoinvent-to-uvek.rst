@@ -24088,6 +24088,22 @@ remain blocked because their selected targets omit end-of-life treatment.
 `Electric scooter inventory
 <https://ikaoe.unibe.ch/forschung/e-scooter/Anhang_zu_Schlussbericht_E-Scooter_2013.pdf>`_.
 
+The old European Airbus manufacturing models do not replace the newer
+global medium- and long-haul aircraft inventories. The source models
+distinguish passenger and belly-freight aircraft and explicitly account
+for composites, titanium and fuel for testing. The native models have
+no corresponding explicit inputs. The long-haul weight references also
+differ substantially. Each global market simply passes through one
+producer without adding delivery, so the same decision applies at the
+market and factory gate. In a local one-aircraft EF 3.1 screen, the
+native candidates had about 68–80% lower non-renewable energy resource
+scores and 4.8–8.5 times the water-use scores. A weight or seat-count
+adjustment would not recover the missing construction detail. This
+decision does not change passenger- or freight-transport mappings.
+`Swiss air transport inventories, aircraft manufacture in section 4.1
+<https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf#page=12>`_,
+`Ecoinvent medium-haul passenger aircraft <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation>`_.
+
 The waste review retains matching reinforced concrete sorting, sanitary
 landfill of specific materials and ordinary incineration of spent
 drinking-water resins. UVEK includes the effects of short-term leachate

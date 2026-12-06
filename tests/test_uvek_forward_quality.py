@@ -1646,6 +1646,28 @@ def test_strawberry_seedlings_with_an_open_peat_basis_remain_blocked(rule_id):
 
 
 @pytest.mark.parametrize(
+    "rule_id",
+    [
+        "bp-1f9004d93e5dbf28",
+        "bp-47561834c1fd075f",
+        "bp-fec0a2562680d754",
+        "bp-4a2951eb5533e0d1",
+        "bp-5666991300182c9c",
+        "bp-35c85209e47c711c",
+        "bp-fa5a877ee317e33f",
+        "bp-fcd0fb477b9da335",
+    ],
+)
+def test_aircraft_class_label_does_not_approve_the_legacy_manufacturing_model(rule_id):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 1})
+    blocked = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is original and not blocked.report.changes
+    (finding,) = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+    assert "fleet-weighted" in finding.message and "aircraft-testing fuel" in finding.message
+
+
+@pytest.mark.parametrize(
     "variant,code,sensitiser,sensitiser_amount,target_sensitiser",
     [
         (

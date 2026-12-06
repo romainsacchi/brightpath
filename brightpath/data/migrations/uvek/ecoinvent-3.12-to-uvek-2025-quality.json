@@ -75216,10 +75216,10 @@
       }
     },
     "bp-1f9004d93e5dbf28": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "aircraft production class and capacity",
       "fingerprint": "5c084da4710bce320a5343d235130e52811875176d245989467d942c6a7234ba",
-      "reason": "The source models a global fleet-weighted aircraft with testing fuel and composite materials. The UVEK production reference represents 61 tonnes and 150 seats using a simplified structure. The capacity and manufacture basis need evidence before substitution on a per-aircraft basis.",
+      "reason": "One aircraft is the signed unit in both databases, but the older European inventory is a generic Airbus model and does not preserve the fleet-specific construction inventory. The ecoinvent aircraft is a global fleet-weighted model with explicit carbon-fibre composites, titanium and separate aircraft-testing fuel. The native record lacks those explicit inputs. The local one-aircraft EF 3.1 screen gives 77% lower non-renewable energy resources and about 5.7 times the water-use score for the native model. Those differences do not establish which model is better for a particular aircraft. Do not apply a mass or seat-count multiplier to fill the gap. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf (section 4.1), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["aircraft production, passenger aircraft, medium haul","aircraft, passenger, medium haul","GLO","unit"],"inventory_sha256": "e768cb91777c25db8f25aacfe585144ab5feb5dcceec51cbd8f2f7aa4105542e","metadata_sha256": "bc98b1dffc0453c91af5a4235218f2640db71c5bdb4fee9147ff1a798e79b91a","reference_outputs": [[1.0,true]]
         },
@@ -125463,10 +125463,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["aircraft production, passenger aircraft, long haul","aircraft, passenger, long haul","GLO","unit"],"inventory_sha256": "e0a5cc67506eef4fb7bb05649039b77ad2c44e11a08e98859eff77ad7fc8aea2","metadata_sha256": "8801c1fc2b8039a35c6b95ed13571a6ca019f4d3ce88269582869cca91fe306b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "aircraft production class and capacity",
       "fingerprint": "f5b2cbe71e9934fdfba44930b2aa53e07eca5afd7fe02d5254a89bf28e087c6a",
-      "reason": "The source models a global fleet-weighted aircraft with testing fuel and composite materials. The UVEK production reference represents 240 tonnes and 380 seats using a simplified structure. The capacity and manufacture basis need evidence before substitution on a per-aircraft basis.",
+      "reason": "One aircraft is the signed unit in both databases, but the older European inventory is a generic Airbus model and does not preserve the fleet-specific construction inventory. The ecoinvent aircraft is a global fleet-weighted model with explicit carbon-fibre composites, titanium and separate aircraft-testing fuel. The native record lacks those explicit inputs. The published net weight of the native long-haul aircraft is also substantially above the source fleet empty-weight reference. The source market has one producer and no finished-aircraft freight, so routing through the market does not remove the construction mismatch. The local one-aircraft EF 3.1 screen gives 68% lower non-renewable energy resources and about 8.5 times the water-use score for the native model. Those differences do not establish which model is better for a particular aircraft. Do not apply a mass or seat-count multiplier to fill the gap. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf (section 4.1), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for aircraft, passenger, long haul","aircraft, passenger, long haul","GLO","unit"],"inventory_sha256": "cf7e7fc5a20a105c5748ee396370450b2e10848bc0c75bd3dd3860b4de519b42","metadata_sha256": "727c45f524bcc08310cef817bc3b24cd6b65f423b5b4d1c1f318300f82869aee","reference_outputs": [[1.0,true]]
         },
@@ -166957,10 +166957,10 @@
       }
     },
     "bp-47561834c1fd075f": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "aircraft production class and capacity",
       "fingerprint": "c0a52f9a2301f83b7861a121faeba28e842a059736c3ee5b3ecce23883cb2fc4",
-      "reason": "The source models a global fleet-weighted aircraft with testing fuel and composite materials. The UVEK production reference represents 240 tonnes and 380 seats using a simplified structure. The capacity and manufacture basis need evidence before substitution on a per-aircraft basis.",
+      "reason": "One aircraft is the signed unit in both databases, but the older European inventory is a generic Airbus model and does not preserve the fleet-specific construction inventory. The ecoinvent aircraft is a global fleet-weighted model with explicit carbon-fibre composites, titanium and separate aircraft-testing fuel. The native record lacks those explicit inputs. The published net weight of the native long-haul aircraft is also substantially above the source fleet empty-weight reference. The local one-aircraft EF 3.1 screen gives 68% lower non-renewable energy resources and about 8.5 times the water-use score for the native model. Those differences do not establish which model is better for a particular aircraft. Do not apply a mass or seat-count multiplier to fill the gap. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf (section 4.1), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["aircraft production, passenger aircraft, long haul","aircraft, passenger, long haul","GLO","unit"],"inventory_sha256": "e0a5cc67506eef4fb7bb05649039b77ad2c44e11a08e98859eff77ad7fc8aea2","metadata_sha256": "8801c1fc2b8039a35c6b95ed13571a6ca019f4d3ce88269582869cca91fe306b","reference_outputs": [[1.0,true]]
         },
@@ -173631,10 +173631,10 @@
       }
     },
     "bp-4a2951eb5533e0d1": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "aircraft production class and capacity",
       "fingerprint": "98f55890c3499c3f6caa9b5db0390f2f064048bcce4c557d15ea9db41d856149",
-      "reason": "The source models a global fleet-weighted aircraft with testing fuel and composite materials. The UVEK production reference represents 240 tonnes and 380 seats using a simplified structure. The capacity and manufacture basis need evidence before substitution on a per-aircraft basis.",
+      "reason": "One aircraft is the signed unit in both databases, but the older European inventory is a generic Airbus model and does not preserve the fleet-specific construction inventory. The ecoinvent aircraft is a global fleet-weighted model with explicit carbon-fibre composites, titanium and separate aircraft-testing fuel. The native record lacks those explicit inputs. The published net weight of the native long-haul aircraft is also substantially above the source fleet empty-weight reference. The target does not distinguish the source belly-freight aircraft from the passenger model. The local one-aircraft EF 3.1 screen gives 70% lower non-renewable energy resources and about 8.1 times the water-use score for the native model. Those differences do not establish which model is better for a particular aircraft. Do not apply a mass or seat-count multiplier to fill the gap. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf (section 4.1), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["aircraft production, belly-freight aircraft, long haul","aircraft, belly freight, long haul","GLO","unit"],"inventory_sha256": "540b42d00a908c7b3e2711a9adf48ca8652f619a1bfd2a8b7d433e0328f6371e","metadata_sha256": "48d530f680d09bd4c81a54c96dceca29ce0e15665f32c4b2e5b922af0ac3c160","reference_outputs": [[1.0,true]]
         },
@@ -202148,10 +202148,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["aircraft production, passenger aircraft, medium haul","aircraft, passenger, medium haul","GLO","unit"],"inventory_sha256": "e768cb91777c25db8f25aacfe585144ab5feb5dcceec51cbd8f2f7aa4105542e","metadata_sha256": "bc98b1dffc0453c91af5a4235218f2640db71c5bdb4fee9147ff1a798e79b91a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "aircraft production class and capacity",
       "fingerprint": "0f62b11bfe0b3ee6b8f568188647108c613d7fd4e5018d26e10e1e03395f2c3e",
-      "reason": "The source models a global fleet-weighted aircraft with testing fuel and composite materials. The UVEK production reference represents 61 tonnes and 150 seats using a simplified structure. The capacity and manufacture basis need evidence before substitution on a per-aircraft basis.",
+      "reason": "One aircraft is the signed unit in both databases, but the older European inventory is a generic Airbus model and does not preserve the fleet-specific construction inventory. The ecoinvent aircraft is a global fleet-weighted model with explicit carbon-fibre composites, titanium and separate aircraft-testing fuel. The native record lacks those explicit inputs. The source market has one producer and no finished-aircraft freight, so routing through the market does not remove the construction mismatch. The local one-aircraft EF 3.1 screen gives 77% lower non-renewable energy resources and about 5.7 times the water-use score for the native model. Those differences do not establish which model is better for a particular aircraft. Do not apply a mass or seat-count multiplier to fill the gap. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf (section 4.1), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for aircraft, passenger, medium haul","aircraft, passenger, medium haul","GLO","unit"],"inventory_sha256": "9af2b6ebaf521fff2a781b2f2c8fd5ac4f618421ca249f92b40fbfe76f68f1e4","metadata_sha256": "d19c635106c39b6152777132af3d82e987571496d3ef6e505a2084bd0c32b4fe","reference_outputs": [[1.0,true]]
         },
@@ -580418,10 +580418,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["aircraft production, belly-freight aircraft, medium haul","aircraft, belly freight, medium haul","GLO","unit"],"inventory_sha256": "40d66b4fee55cc9e3e028dd62f54ed9ba60a10376b7e9d6b77bd3230eb75f888","metadata_sha256": "4569d7458493e8e28cca1b00d1a01cdb0c16ba310455b5a3cf3ab4af45bef87b","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "aircraft production class and capacity",
       "fingerprint": "cdb100ee1e8e81cb3d7865f6a6837a1b936390be98c5aacd0c82176ebdb84d42",
-      "reason": "The source models a global fleet-weighted aircraft with testing fuel and composite materials. The UVEK production reference represents 61 tonnes and 150 seats using a simplified structure. The capacity and manufacture basis need evidence before substitution on a per-aircraft basis.",
+      "reason": "One aircraft is the signed unit in both databases, but the older European inventory is a generic Airbus model and does not preserve the fleet-specific construction inventory. The ecoinvent aircraft is a global fleet-weighted model with explicit carbon-fibre composites, titanium and separate aircraft-testing fuel. The native record lacks those explicit inputs. The target does not distinguish the source belly-freight aircraft from the passenger model. The source market has one producer and no finished-aircraft freight, so routing through the market does not remove the construction mismatch. The local one-aircraft EF 3.1 screen gives 80% lower non-renewable energy resources and about 4.8 times the water-use score for the native model. Those differences do not establish which model is better for a particular aircraft. Do not apply a mass or seat-count multiplier to fill the gap. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf (section 4.1), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for aircraft, belly freight, medium haul","aircraft, belly freight, medium haul","GLO","unit"],"inventory_sha256": "79e2ccc04cea5a26b0ad3cf3deaa4e39eeed57b5a2babb2506b24b853b7d1e2c","metadata_sha256": "718925658b18dfbd7816f91cebf764485677f9a26c09f9c41e7d993a095b3a08","reference_outputs": [[1.0,true]]
         },
@@ -585059,10 +585059,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["aircraft production, belly-freight aircraft, long haul","aircraft, belly freight, long haul","GLO","unit"],"inventory_sha256": "540b42d00a908c7b3e2711a9adf48ca8652f619a1bfd2a8b7d433e0328f6371e","metadata_sha256": "48d530f680d09bd4c81a54c96dceca29ce0e15665f32c4b2e5b922af0ac3c160","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "aircraft production class and capacity",
       "fingerprint": "77f69b76c738ce69c94397afaa957808cb963ae49b86fe162fd2b08f87418a12",
-      "reason": "The source models a global fleet-weighted aircraft with testing fuel and composite materials. The UVEK production reference represents 240 tonnes and 380 seats using a simplified structure. The capacity and manufacture basis need evidence before substitution on a per-aircraft basis.",
+      "reason": "One aircraft is the signed unit in both databases, but the older European inventory is a generic Airbus model and does not preserve the fleet-specific construction inventory. The ecoinvent aircraft is a global fleet-weighted model with explicit carbon-fibre composites, titanium and separate aircraft-testing fuel. The native record lacks those explicit inputs. The published net weight of the native long-haul aircraft is also substantially above the source fleet empty-weight reference. The target does not distinguish the source belly-freight aircraft from the passenger model. The source market has one producer and no finished-aircraft freight, so routing through the market does not remove the construction mismatch. The local one-aircraft EF 3.1 screen gives 70% lower non-renewable energy resources and about 8.1 times the water-use score for the native model. Those differences do not establish which model is better for a particular aircraft. Do not apply a mass or seat-count multiplier to fill the gap. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf (section 4.1), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for aircraft, belly freight, long haul","aircraft, belly freight, long haul","GLO","unit"],"inventory_sha256": "f468a6d057b1a0e23705b5d04ac4406926b1c5029e311872329887e8f44eae93","metadata_sha256": "8b52e64d7564c8abaae3bc631130a54924ba04b6e2429b88d7ae0f38d981d09c","reference_outputs": [[1.0,true]]
         },
@@ -589242,10 +589242,10 @@
       }
     },
     "bp-fec0a2562680d754": {
-      "disposition": "pending",
+      "disposition": "reject",
       "family": "aircraft production class and capacity",
       "fingerprint": "374246c103a9305be326dd8be44755da4ca84537ba083fbe1f76da4fb020719b",
-      "reason": "The source models a global fleet-weighted aircraft with testing fuel and composite materials. The UVEK production reference represents 61 tonnes and 150 seats using a simplified structure. The capacity and manufacture basis need evidence before substitution on a per-aircraft basis.",
+      "reason": "One aircraft is the signed unit in both databases, but the older European inventory is a generic Airbus model and does not preserve the fleet-specific construction inventory. The ecoinvent aircraft is a global fleet-weighted model with explicit carbon-fibre composites, titanium and separate aircraft-testing fuel. The native record lacks those explicit inputs. The target does not distinguish the source belly-freight aircraft from the passenger model. The local one-aircraft EF 3.1 screen gives 80% lower non-renewable energy resources and about 4.8 times the water-use score for the native model. Those differences do not establish which model is better for a particular aircraft. Do not apply a mass or seat-count multiplier to fill the gap. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf (section 4.1), https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/20393/documentation and exact read-only local inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["aircraft production, belly-freight aircraft, medium haul","aircraft, belly freight, medium haul","GLO","unit"],"inventory_sha256": "40d66b4fee55cc9e3e028dd62f54ed9ba60a10376b7e9d6b77bd3230eb75f888","metadata_sha256": "4569d7458493e8e28cca1b00d1a01cdb0c16ba310455b5a3cf3ab4af45bef87b","reference_outputs": [[1.0,true]]
         },
