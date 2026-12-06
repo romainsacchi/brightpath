@@ -26511,10 +26511,14 @@
       }
     },
     "bp-0bdaab2bdba46647": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":58,"production":1,"technosphere":10},"identity":["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","BA","megajoule"],"inventory_sha256":"071692a4607e3556f7c0265a09af9bf0a19599295f249ad7481e6c9ddf0d30e7","metadata_sha256":"f8bf3a6d40acfdc7fa26595a3e94f8ac7c4106de3b4e9b648ea352491d14f1db","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
+      "family": "generic lignite cogeneration follows the reviewed Bosnian source model",
       "fingerprint": "8020f8fc72a6a6943e5c06cf3b89ecf9696c3d20f17b649b8e84c059c7cef1b5",
-      "reason": "The allocated heat uses generic lignite cogeneration quantities close to the Bosnian source model, with different coal, water and chlorine geography. The Bosnian supplier and the native European mix retain the lignite and heat unit but do not establish a suitable region and produce very different modelled water-use results. Keep the mapping open until the relevant boundaries and upstream fuel and cooling assumptions are supported. The regional UVEK supplier has 153%, 11% and 1% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The exact source uses the same lignite cogeneration operation as the reviewed Bosnian source (bp-9576a1314773c230) when exchanges are grouped by material and service. All direct releases agree and the source models change upstream sourcing, not the core conversion. Both records supply allocated lignite cogeneration heat per useful megajoule at the plant gate. The native Bosnian supplier is a generic operation proxy, not a model of local coal, water or plant controls. It uses its own fuel, cooling and exergy allocation. Do not change the megajoules or add heat distribution or electricity. This is not appropriate for region-specific fuel or cooling studies. In the supplier-only screen, the native climate score is about 153% of the source score, with 1.3% of its water-use score and 31% of its particulate-matter score. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 10},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","TR","megajoule"],"inventory_sha256": "46f23ae9a2a6e26a34b77e0f9aa3cd0a51f279074fdaf930854b809758c2e2ef","metadata_sha256": "41070adce7f7c15f3d305f23629e1deb2f3414cb8a6d04a498455fbea24eb54a","reference_outputs": [[1.0,true]]
         },
@@ -188205,10 +188209,14 @@
       }
     },
     "bp-5004c68190bfe22e": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":58,"production":1,"technosphere":10},"identity":["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","BA","megajoule"],"inventory_sha256":"071692a4607e3556f7c0265a09af9bf0a19599295f249ad7481e6c9ddf0d30e7","metadata_sha256":"f8bf3a6d40acfdc7fa26595a3e94f8ac7c4106de3b4e9b648ea352491d14f1db","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
+      "family": "generic lignite cogeneration follows the reviewed Bosnian source model",
       "fingerprint": "37f495ab3f92ae2a02664fe1edb6397c81a507d9c392fd1e105fed5442584d8c",
-      "reason": "The source includes an international lignite and cooling-water supply mix. The Bosnian supplier and the native European mix retain the lignite and heat unit but do not establish a suitable region and produce very different modelled water-use results. Keep the mapping open until the relevant boundaries and upstream fuel and cooling assumptions are supported. The regional UVEK supplier has 153%, 11% and 1% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The exact source uses the same lignite cogeneration operation as the reviewed Bosnian source (bp-9576a1314773c230) when exchanges are grouped by material and service. All direct releases agree and the source models change upstream sourcing, not the core conversion. Both records supply allocated lignite cogeneration heat per useful megajoule at the plant gate. The native Bosnian supplier is a generic operation proxy, not a model of local coal, water or plant controls. It uses its own fuel, cooling and exergy allocation. Do not change the megajoules or add heat distribution or electricity. This is not appropriate for region-specific fuel or cooling studies. In the supplier-only screen, the native climate score is about 153% of the source score, with 1.3% of its water-use score and 31% of its particulate-matter score. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 22},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "8c54d0c70a23f3dd392719016fb0ff11d517d183601176e46d94ce6030e612fb","metadata_sha256": "724ad106176105ec4ec1b35d9dd775dc5f84cc7220667b5de08e26355b5192dc","reference_outputs": [[1.0,true]]
         },
@@ -305491,10 +305499,10 @@
       }
     },
     "bp-80fb7afb525cc07b": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "disposition": "reject",
+      "family": "Russian lignite fleet is not Bosnian cogeneration",
       "fingerprint": "6c6ba02b67e9bd9fc776c1fcce6fae28434e710d5a5447bba10b0015a5d28652",
-      "reason": "The source uses the Russian fleet with a European and rest-of-world lignite supply. The Bosnian supplier and the native European mix retain the lignite and heat unit but do not establish a suitable region and produce very different modelled water-use results. Keep the mapping open until the relevant boundaries and upstream fuel and cooling assumptions are supported. The regional UVEK supplier has 111%, 7% and 1% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The source represents the Russian lignite cogeneration fleet, with a different stack inventory and Russian decarbonised water. Neither the Bosnian supplier nor the native European heat mix represents Russian lignite heat. The confirmed generic Bosnian model reuse for other exchanges does not apply to these production and control assumptions. Reject this default candidate even though the allocated megajoule and plant-gate heat service agree. A future case-specific generic use needs its own evidence. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","RU","megajoule"],"inventory_sha256": "3c425ce011796085a3152e6751c9c1e0179f2645c6c2f7644bbdea3dcf848bea","metadata_sha256": "6a5cc9274e872032001d8aab4cf4066dab73722db68420453f667a5a4d4aa876","reference_outputs": [[1.0,true]]
         },
@@ -306282,10 +306290,10 @@
       }
     },
     "bp-8148c7904bd19f0f": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "disposition": "reject",
+      "family": "national hard-coal cogeneration is not Austrian supply",
       "fingerprint": "7c8040e2a79c1da3acc6e1c041e7e469a3a2dfc28c5ad9b5cdec5ac7ca002edc",
-      "reason": "The source uses FI heat and power production, fuel and stack assumptions. The Austrian supplier is not a national counterpart. The UVEK European production mix is dominated by Polish and German heat and does not contain this national supply. The useful heat unit agrees but the region-specific model or an approved generic use is still needed. The regional UVEK supplier has 183%, 251% and 59% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The source uses Finland coal supply and a country-specific cogeneration and stack inventory. The Austrian candidate changes the national plant and fuel model. The European alternative is mainly Polish and German rather than this national cogeneration supply. Reject this default candidate even though the allocated megajoule and plant-gate heat service agree. A future case-specific generic use needs its own evidence. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","FI","megajoule"],"inventory_sha256": "e4233add876fb293697d6fc2660ea16c26d30097c0e84c458ff1873946baad73","metadata_sha256": "6ae63ff3180ed8c38d00fa171afb1f04eb4553f24a517c500d08a930f52651a3","reference_outputs": [[1.0,true]]
         },
@@ -308066,10 +308074,10 @@
       }
     },
     "bp-8218d1df0cecce9c": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "disposition": "reject",
+      "family": "named Colombian coal cogeneration is not European production",
       "fingerprint": "a92f144dd40ccc6eefd4283b0890e1d836a0fb11e57f5e2f827f0713dbf55e04",
-      "reason": "The source represents one Colombian coal-only cogeneration site, not a generic hard-coal plant mix. Neither the Austrian supplier nor the native European pool represents that site, its coal supply or local controls. Keep open for a native site counterpart or an exchange-specific use for which a plant-average heat proxy is defensible. The regional UVEK supplier has 117%, 146% and 39% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The source represents one identified Colombian coal-only cogeneration plant. The proposed Austrian reference and European pool change the plant, fuel, controls and allocated heat model. Neither is a justified counterpart for that site. Reject this default candidate even though the allocated megajoule and plant-gate heat service agree. A future case-specific generic use needs its own evidence. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","CO","megajoule"],"inventory_sha256": "c8eb2787f4eb20553d8aeab3d9b7a84a42f6a65801075281e35b9d9e8c175dad","metadata_sha256": "d0003649df0bc2402a6469ba1dc20a8f3880c5e2a4a61c1b94b09be41222fe7e","reference_outputs": [[1.0,true]]
         },
@@ -407659,10 +407667,10 @@
       }
     },
     "bp-adf9bbf92aa5260c": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "disposition": "reject",
+      "family": "national hard-coal cogeneration is not Austrian supply",
       "fingerprint": "c4de378a7461da20bc2761c06d68cb7c4d72edff0c65a1018b77e5d13d535b7c",
-      "reason": "The source uses NO heat and power production, fuel and stack assumptions. The Austrian supplier is not a national counterpart. The UVEK European production mix is dominated by Polish and German heat and does not contain this national supply. The useful heat unit agrees but the region-specific model or an approved generic use is still needed. The regional UVEK supplier has 133%, 177% and 41% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The source uses Norway coal supply and a country-specific cogeneration and stack inventory. The Austrian candidate changes the national plant and fuel model. The European alternative is mainly Polish and German rather than this national cogeneration supply. Reject this default candidate even though the allocated megajoule and plant-gate heat service agree. A future case-specific generic use needs its own evidence. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","NO","megajoule"],"inventory_sha256": "6ebff85e7542b125fe3d14bd43f0b7ff74437fe255d859800c0b8a0c92bbc825","metadata_sha256": "d233966ccc47091d595e636543ffb1c5ed1f23c7f7e889978bce2677f73296d7","reference_outputs": [[1.0,true]]
         },
@@ -433852,10 +433860,10 @@
       }
     },
     "bp-b9b40b8b10d0061b": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "disposition": "reject",
+      "family": "Taiwanese generic hard-coal heat is not Austrian supply",
       "fingerprint": "b00de896eaa488d594f4d368d34d1972f0e310220c291b0a06be8d647f3afb1d",
-      "reason": "This is the generic hard-coal cogeneration process used under a Taiwanese identity, with rest-of-world fuel and service links. No Taiwanese production inventory was identified. The European mix changes upstream geography and heat burdens, and a link justified for European use does not carry over to Taiwan without evidence for a generic or regional use. The regional UVEK supplier has 164%, 163% and 52% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The Taiwan identity uses generic rest-of-world fuel and service links. This is not evidence for Austrian supply. The native European mix also does not represent the modelled fuel sourcing. The European regional approval cannot be inherited on the useful-heat unit alone. Reject this default candidate even though the allocated megajoule and plant-gate heat service agree. A future case-specific generic use needs its own evidence. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","TW","megajoule"],"inventory_sha256": "8aa74c80a08d5dd9651ffedce819eb196839ed225a3a8f75bed5bd3b459e1a6b","metadata_sha256": "c34d0c26e62f28d372f86f061756ad68c8889a7e3af4556ccedafe5282752e06","reference_outputs": [[1.0,true]]
         },
@@ -451683,10 +451691,14 @@
       }
     },
     "bp-c0eaad7bd0ea0ec5": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts":{"biosphere":58,"production":1,"technosphere":10},"identity":["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","BA","megajoule"],"inventory_sha256":"071692a4607e3556f7c0265a09af9bf0a19599295f249ad7481e6c9ddf0d30e7","metadata_sha256":"f8bf3a6d40acfdc7fa26595a3e94f8ac7c4106de3b4e9b648ea352491d14f1db","reference_outputs":[[1.0,true]],"role":"source"}
+      ],
+      "disposition": "keep",
+      "family": "generic lignite cogeneration follows the reviewed Bosnian source model",
       "fingerprint": "dc35f26dca638ef8e9e54b6f875857e2b405e9a28399f16e34d81cd9858f1f37",
-      "reason": "The allocated heat uses generic lignite cogeneration quantities close to the Bosnian source model, with different coal, water and chlorine geography. The Bosnian supplier and the native European mix retain the lignite and heat unit but do not establish a suitable region and produce very different modelled water-use results. Keep the mapping open until the relevant boundaries and upstream fuel and cooling assumptions are supported. The regional UVEK supplier has 153%, 11% and 1% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The exact source uses the same lignite cogeneration operation as the reviewed Bosnian source (bp-9576a1314773c230) when exchanges are grouped by material and service. All direct releases agree and the source models change upstream sourcing, not the core conversion. Both records supply allocated lignite cogeneration heat per useful megajoule at the plant gate. The native Bosnian supplier is a generic operation proxy, not a model of local coal, water or plant controls. It uses its own fuel, cooling and exergy allocation. Do not change the megajoules or add heat distribution or electricity. This is not appropriate for region-specific fuel or cooling studies. In the supplier-only screen, the native climate score is about 153% of the source score, with 1.3% of its water-use score and 31% of its particulate-matter score. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 10},"identity": ["heat and power co-generation, lignite","heat, district or industrial, other than natural gas","AU","megajoule"],"inventory_sha256": "81c1523a77a8ffb6ffa88e4adbde9fa94eb8d95adba56221fa998a54c86f97b8","metadata_sha256": "b30bd15ac04f5a74fd62308df2947ac9189ffd49812c06e63839d8bd5c894c81","reference_outputs": [[1.0,true]]
         },
@@ -490052,10 +490064,10 @@
       }
     },
     "bp-d223a3f313bb0f0a": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "disposition": "reject",
+      "family": "national hard-coal cogeneration is not Austrian supply",
       "fingerprint": "6b82e0ee0fcebb929dbae912e4d39029618f3dabf3fa264e5ae871ec2c0d5841",
-      "reason": "The source uses DK heat and power production, fuel and stack assumptions. The Austrian supplier is not a national counterpart. The UVEK European production mix is dominated by Polish and German heat and does not contain this national supply. The useful heat unit agrees but the region-specific model or an approved generic use is still needed. The regional UVEK supplier has 189%, 271% and 65% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The source uses Denmark coal supply and a country-specific cogeneration and stack inventory. The Austrian candidate changes the national plant and fuel model. The European alternative is mainly Polish and German rather than this national cogeneration supply. Reject this default candidate even though the allocated megajoule and plant-gate heat service agree. A future case-specific generic use needs its own evidence. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 7},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","DK","megajoule"],"inventory_sha256": "01b9cf97e59fddab88c3ccc087cea7f5440719d3850a80a8a84045228f50fe41","metadata_sha256": "2134285e0800a5327a673a66e8ad26b3a3a46c47dcbd5373d0cfa811417bd492","reference_outputs": [[1.0,true]]
         },
@@ -509190,10 +509202,10 @@
       }
     },
     "bp-daa4e05c260ec639": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "disposition": "reject",
+      "family": "national hard-coal cogeneration is not Austrian supply",
       "fingerprint": "fe56eedeb7d07bca34baee416347f7904ac9c90d46732168cb33822dfd7ea7c1",
-      "reason": "The source uses KR heat and power production, fuel and stack assumptions. The Austrian supplier is not a national counterpart. The UVEK European production mix is dominated by Polish and German heat and does not contain this national supply. The useful heat unit agrees but the region-specific model or an approved generic use is still needed. The regional UVEK supplier has 108%, 146% and 33% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The source uses South Korea coal supply and a country-specific cogeneration and stack inventory. The Austrian candidate changes the national plant and fuel model. The European alternative is mainly Polish and German rather than this national cogeneration supply. Reject this default candidate even though the allocated megajoule and plant-gate heat service agree. A future case-specific generic use needs its own evidence. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","KR","megajoule"],"inventory_sha256": "e2e7e646ea7461d38b114574c85c024d2f3eead68f0ba2e85711ae42298a1742","metadata_sha256": "ba17be60ebeace76181e363e01a1a56711172ee33430e273d23648a3967198c2","reference_outputs": [[1.0,true]]
         },
@@ -587817,10 +587829,10 @@
       }
     },
     "bp-fd0ee72443073359": {
-      "disposition": "pending",
-      "family": "heat from coal cogeneration",
+      "disposition": "reject",
+      "family": "national hard-coal cogeneration is not Austrian supply",
       "fingerprint": "5fa7b59ee55a6f27bdbc9ac88e1b71fc4aa0fc18b7280ccd3ff137db66ffdaa1",
-      "reason": "The source uses SE heat and power production, fuel and stack assumptions. The Austrian supplier is not a national counterpart. The UVEK European production mix is dominated by Polish and German heat and does not contain this national supply. The useful heat unit agrees but the region-specific model or an approved generic use is still needed. The regional UVEK supplier has 149%, 217% and 49% of the source climate, particulate matter and water-use scores, respectively, in the supplier-only EF 3.1 screen. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 signed inventory and provider checks and EF 3.1 supplier screening. | https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (heat from hard coal and lignite cogeneration, Annexes 5.13 and 5.14).",
+      "reason": "The source uses Sweden coal supply and a country-specific cogeneration and stack inventory. The Austrian candidate changes the national plant and fuel model. The European alternative is mainly Polish and German rather than this national cogeneration supply. Reject this default candidate even though the allocated megajoule and plant-gate heat service agree. A future case-specific generic use needs its own evidence. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and a supplier-only EF 3.1 comparison; https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107 (Annexes 5.13 and 5.14, exergy-allocated hard-coal and lignite cogeneration heat).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["heat and power co-generation, hard coal","heat, district or industrial, other than natural gas","SE","megajoule"],"inventory_sha256": "097fc8712154ebee7540938aa2e7d999449b1a42a1de8e4cd33a106303f8719f","metadata_sha256": "27b0793242044f362c6c62942b44335ad6a8ec7003381b557ea8806104260f1a","reference_outputs": [[1.0,true]]
         },

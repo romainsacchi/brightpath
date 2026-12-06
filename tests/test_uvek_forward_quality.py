@@ -928,29 +928,39 @@ def test_wet_bauxite_is_not_replaced_by_a_kilogram_of_unverified_ore():
         assert f"{moisture} free moisture" in findings[key].message
 
 
-def test_generic_european_cogeneration_supply_preserves_plant_gate_hard_coal_heat():
+def test_reviewed_generic_cogeneration_supply_preserves_plant_gate_heat():
     approved = ("bp-d07c1276d4e6b9c6", "bp-dc26396b393e0cea", "bp-e20dbe82e1da3e77")
-    pending = ("bp-8218d1df0cecce9c", "bp-b9b40b8b10d0061b", "bp-0bdaab2bdba46647", "bp-8148c7904bd19f0f")
+    lignite = ("bp-0bdaab2bdba46647", "bp-5004c68190bfe22e", "bp-c0eaad7bd0ea0ec5")
+    rejected = (
+        "bp-80fb7afb525cc07b",
+        "bp-8148c7904bd19f0f",
+        "bp-8218d1df0cecce9c",
+        "bp-adf9bbf92aa5260c",
+        "bp-b9b40b8b10d0061b",
+        "bp-d223a3f313bb0f0a",
+        "bp-daa4e05c260ec639",
+        "bp-fd0ee72443073359",
+    )
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in approved))
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in approved + lignite))
     original = deepcopy(doc.data)
     result = execute_background_migration(doc, TARGET, provider, policy)
     assert result.succeeded, result.report.to_json()
     (converted,) = result.value.data
     assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
         ("Heat, hard coal, at cogen, allocation exergy", "ENTSO-E", "megajoule", 2.25)
-    ] * len(approved)
+    ] * len(approved) + [("Heat, lignite, at cogen, allocation exergy", "BA", "megajoule", 2.25)] * len(lignite)
     assert doc.data == original
 
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in pending))
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in rejected))
     blocked = execute_background_migration(doc, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
     assert {
         i.details["rule_id"]: i.details["disposition"]
         for i in blocked.report.issues
         if i.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(pending, "pending")
+    } == dict.fromkeys(rejected, "reject")
 
 
 def test_verified_low_sulfur_fuel_preserves_mass_without_replacing_alternative_refinery_routes():

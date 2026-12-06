@@ -25652,9 +25652,22 @@ is mostly Polish and German. It preserves useful megajoules at the plant
 gate and uses its own fuel and exergy allocation. It is not a country
 match or a district heat distribution service. The native supplier's
 screened climate score is roughly 50 to 65 percent higher per megajoule.
-Other coal heat cases remain open, including the Colombian site-specific
-plant and the lignite cases where the models give markedly different
-water-use results. No helper inventories were added.
+Three generic lignite links for Türkiye, Australia and the rest of the
+world use the reviewed Bosnian plant-gate operation. Grouping source
+inputs by material and service gives identical quantities and stack
+releases to the previously reviewed Bosnian source. The native model
+preserves the useful megajoule but changes fuel supply, cooling and
+exergy allocation. Its EF 3.1 climate score is about 53% higher, its
+particulate-matter score is about 31% of the source score, and its
+water-use score is about 1.3%. The proxy does not represent local
+fuel, cooling or controls.
+
+Eight proposed defaults are rejected. The Russian lignite fleet does
+not use the reviewed Bosnian model. The named Colombian plant, the
+four Nordic fleets and the South Korean fleet have their own coal and
+stack assumptions. The Taiwan identity uses generic rest-of-world
+fuel, which does not establish an Austrian supplier. These decisions
+do not extend the reviewed CLIC-specific links. No helpers were added.
 `UVEK solid fossil fuel inventory, Annexes 5.13 and 5.14 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=107>`_.
 
 The gas electricity review replaces the generic Swiss proxy with a
