@@ -1834,7 +1834,8 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
         for key, row in decisions.items()
         if row.get("family") == "matching chemical supply with minor omitted standard delivery"
     }
-    assert len(approved) == 12
+    assert len(approved) == 13
+    assert approved["bp-749975840ba7535f"]["target"]["name"] == "Propylene glycol, liquid, at plant"
     assert all(decisions[key]["confidence"] == "medium" for key in approved)
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
@@ -1852,7 +1853,9 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
         "bp-573719debc9486c9": "reject",  # Glycerine mix is not the synthetic-only route.
         "bp-ea511208ad000b29": "pending",  # Cadmium sulfide market lacks verified producer coverage.
         "bp-ad78e742db0946aa": "pending",  # Sodium metasilicate has appreciable delivery.
-        "bp-1136c40ea1065437": "pending",  # Solar silicon market includes unrepresented grades.
+        "bp-1136c40ea1065437": "reject",  # Solar silicon market includes unrepresented grades.
+        "bp-d6eed8333eaacc02": "reject",  # The solvent market combines two production routes.
+        "bp-14686a5e16256499": "reject",  # The solid silicate plant omits customer freight.
     }
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.4} for key in blocked_cases))
     outcome = execute_background_migration(doc, TARGET, provider, policy)

@@ -1,5 +1,458 @@
 {
   "decisions": {
+    "bp-14686a5e16256499": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 10,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "sodium silicate production, furnace process, solid product",
+            "sodium silicate, solid",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "46ecc9c3ebf3a3ea82dcdf7ebb0771e2af90b3591b04b6a3eb8607a39bad5715",
+          "metadata_sha256": "4af275810c95ff5e2b298cc067ae848df738a888be4f229b07fc39e3110cd837",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3",
+          "metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9",
+          "metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004",
+          "metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "delivered solid silicate loses material freight",
+      "fingerprint": "b2809c7d0c9e8e30c3664c7edf3bcb42e1cae8ba0a6c1a2e769bed9c0187622a",
+      "reason": "The sole producer of the European market and the native plant both supply furnace-made solid sodium silicate, not a diluted liquor or a spray powder. The separate producer approval remains valid. The market supplies that product after road, rail and barge delivery. The native plant includes inbound movements but not delivery of the finished solid. That missing leg accounts for about 4.1% of climate change, 9.8% of marine eutrophication and 10.9% of photochemical ozone formation across the 16 EF 3.1 midpoint scores screened. Reject the unrestricted delivered-market match. The separate RoW approvals for the recorded CLIC purchases are unchanged. A delivered European approximation would need independently evidenced customer freight, not the inbound transport of raw materials. Evidence: Exact local ecoinvent 3.12 cut-off market, all supplying producers and freight modes, exact UVEK 2025 plant reference and read-only EF 3.1 screen. | https://doi.org/10.1007/BF02979498 (Fawer et al., powder, furnace lumps and liquor as separate products)",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for sodium silicate, solid",
+            "sodium silicate, solid",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "b401e5c80f9e753747b1286fe513cf7430e17012cec91d81bbe09e18bb711ddd",
+          "metadata_sha256": "2c5a729035d3123babd0cacacc47df39f43ac5bd709c3ca86fe6decefdaad54b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1,
+            "technosphere": 11
+          },
+          "identity": [
+            "Sodium silicate, furnace process, pieces, at plant",
+            "Sodium silicate, furnace process, pieces, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "cd2155dff37ec8bb9d1dbc9013f0512840f6f104c4466db83093a3afe6858d2a",
+          "metadata_sha256": "648d23c81b3529d0c1c79ba5a40bc4d885159a4a606a8107a838ef8cc8c5e417",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-d6eed8333eaacc02": {
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 23,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "acetic acid production, from n-butane oxidation",
+            "methyl ethyl ketone",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "e40cf82b0667a119dac9e883e56c9cceaaa5ace5973923a7dcc67220dadcddbf",
+          "metadata_sha256": "7d4b121cecee5b487c9d2ef404d31913c1f25c0256aa1a59208806419f6fb593",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 18,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "methyl ethyl ketone production",
+            "methyl ethyl ketone",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "f0c77a15befd25e18c70d21d5fd121d4be3c262da5b25aed888087fedd42b440",
+          "metadata_sha256": "c9471fb828b2d4f23c43dff966502103888d468ebd38b2f30bff35e8d1e1cf32",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3",
+          "metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9",
+          "metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004",
+          "metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 14,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Methyl ethyl ketone from butane, at plant",
+            "Methyl ethyl ketone from butane, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "c1b78a3017ce688378d7e13ed13766c1972c62116ca4c88bbd3b24842aabeff3",
+          "metadata_sha256": "8c5a683cb2de465cc5273a3d57825e64e1db7fd1d4a796848130863a9dfde25c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "compound solvent market loses a distinct coproduct route",
+      "fingerprint": "7b883ca3f2ef4d1d38b41e01b267685138e32e40d45526d9439c01428892be00",
+      "reason": "The European market supplies liquid methyl ethyl ketone from mixed-butene production and a separate n-butane oxidation coproduct. The native mixed-butene plant is a product match and the dominant-route approximation, but it supplies only that route. The native n-butane plant supplies the other route, with its own coproduct allocation. Neither plant alone represents both processes or finished-product delivery. Delivery contributes about 0.5% of climate change and up to 3.7% across the 16 EF 3.1 midpoint scores screened. Compared with the market, the native mixed-butene plant has roughly 73% lower climate change and 94% lower water use. Delivery does not explain the difference. The dominant source process accounts for steam, sulfuric acid, sodium hydroxide and deionised water separately, while the native plant uses a more limited older recipe. Reject the single-plant match for unrestricted market use. Keep both named producer approvals. A delivered mix would need a separately evidenced European production split and freight basis. Evidence: Exact local ecoinvent 3.12 cut-off market, all supplying producers and freight modes, exact UVEK 2025 plant reference and read-only EF 3.1 screen. | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93331/documentation (mixed-butene and separate butane route in process description)",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for methyl ethyl ketone",
+            "methyl ethyl ketone",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "a7f7820367f8546fd8082121fb2b447baf695f37569245b4722b124690b1f4f1",
+          "metadata_sha256": "31c7258127129b2a84b74cd508a52f9213ef47fd8a65de704b10cb23a15668da",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 13,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Methyl ethyl ketone, at plant",
+            "Methyl ethyl ketone, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "3c2568fb33f2d34bce76bc62828af1d44bf03745793acf4d5a15a9c47dd3dff4",
+          "metadata_sha256": "b167343e9bf2a849eacd6016cdd0af8221e1c48173fc65b07c1afb0b1560adaf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-749975840ba7535f": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 12,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "propylene glycol production, liquid",
+            "propylene glycol, liquid",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "8a6255c438aa4847ee96b5bdfbc359d78708baf8c86da3924f315f23c7a22ce5",
+          "metadata_sha256": "52b3781e1dbea8b98bc042f9497119bdf44fc552f3656199c8c76c2974a3f337",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3",
+          "metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9",
+          "metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004",
+          "metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "matching chemical supply with minor omitted standard delivery",
+      "fingerprint": "84115717bc38e5d2552390388e3a9e91e50b923c5a3501db9d3fc0fbe221c337",
+      "reason": "The European market buys undiluted liquid 1,2-propanediol from one regional producer. That producer and the native plant share the propylene-oxide route and the same positive kilogram. The native plant models its own processing, energy, input freight and upstream propylene oxide. It does not include the market's finished-product barge, road or rail delivery. The omitted delivery contributes about 0.8% of climate change and at most 3.1% across the 16 EF 3.1 midpoint scores screened. The native model changes climate change by about -17%, water use by +10% and ozone depletion by roughly a factor of ten. This is a generic product purchase match, not an equivalence of impacts, a specified grade or a delivery model. Evidence: Exact local ecoinvent 3.12 cut-off market, all supplying producers and freight modes, exact UVEK 2025 plant reference and read-only EF 3.1 screen. | https://webbook.nist.gov/cgi/cbook.cgi?ID=C57556 (CAS 57-55-6 and product formula)",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for propylene glycol, liquid",
+            "propylene glycol, liquid",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "9525d18a1c92fbd2363472ea177ca786adb062a65d50f4b71fa4ab5878f33261",
+          "metadata_sha256": "3669ca695e67f9a6bc97a908bcca5c30b9dd4b44bb4f988499c23d92659a15c7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 12,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Propylene glycol, liquid, at plant",
+            "Propylene glycol, liquid, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "6f983f66a15b6503ecdf0fcf2baa7fac079d06bf389d2ee22efef4c8ddb51ac2",
+          "metadata_sha256": "3db375574e3a09849ced1f8c09bc27ac4215060811d3e13a9f5b11784251ad75",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-853511a523eb9ea1": {
       "confidence": "medium",
       "dependency_witnesses": [

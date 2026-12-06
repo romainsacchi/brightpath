@@ -24354,6 +24354,27 @@ physical phases.
 `ecoinvent chemical inventory, report 8
 <https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals>`_
 
+The European liquid propylene glycol market can use the native plant as
+a generic purchase. Both use the same undiluted product and production
+route. The plant omits onward delivery, which contributed about 0.8%
+of the source climate score and at most 3.1% across 16 EF 3.1 categories.
+The remaining score differences include a roughly tenfold ozone
+depletion score for the native model. Matching the supplier does not
+make those scores equivalent.
+`NIST propylene glycol <https://webbook.nist.gov/cgi/cbook.cgi?ID=C57556>`_.
+
+The European methyl ethyl ketone and solid sodium silicate markets do
+not use their proposed single-plant links. The ketone market buys
+from two production routes. The native candidate represents only
+the dominant one and lacks several processing inputs represented
+separately in the source. For solid sodium silicate, the native plant
+matches the furnace product but omits customer freight, which accounts
+for about 11% of the source photochemical ozone formation score.
+The separate plant-gate links and existing CLIC-specific approvals are
+unchanged.
+`ecoinvent methyl ethyl ketone process <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/93331/documentation>`_,
+`Fawer et al., commercial sodium silicate products <https://doi.org/10.1007/BF02979498>`_.
+
 The review retains matching factory production of ethyl acetate from ethanol,
 isopropanol from propylene, methyl ethyl ketone from mixed butene, methyl
 formate from methanol and liquid propylene oxide by the chlorohydrin route.
