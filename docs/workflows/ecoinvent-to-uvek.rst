@@ -24122,8 +24122,21 @@ formate from methanol and liquid propylene oxide by the chlorohydrin route.
 The acetone process that specifies isopropanol requires a different route
 from the native cumene process. Acrylate markets remain blocked where the
 native supplier changes the ester or drops freight of the finished product.
-Methyl methacrylate stays open until the native profile's treatment of the
-two acid recovery routes is verified.
+Four Asian and North American methyl methacrylate producers and their
+rest-of-world market now use the same native monomer as the reviewed
+European producers. Each regional variant has the same commodity totals
+and direct releases as the European source for its recovery route, with
+different upstream suppliers. The two markets mix the two recovery routes
+equally and add no freight, loss or processing. The native aggregate
+represents European acetone-cyanohydrin production and keeps the positive
+plant-gate kilogram. It does not specify the route split or preserve a
+coproduct credit. This is a medium-confidence generic monomer match,
+not a way to compare recovery routes or regional supply. The native
+supplier scores for EF 3.1 water use, land use and freshwater ecotoxicity
+are each below 1.2% of their source counterparts. The substitution should
+not be used to estimate local water, land or toxicity burdens.
+`Legacy European monomer inventory <https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44>`_,
+`Later PlasticsEurope monomer profile, production routes <https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3>`_.
 
 Eight further regional production and service links reuse reviewed native
 suppliers. Two cover construction of a fertiliser-grade phosphoric acid

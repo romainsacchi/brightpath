@@ -17482,9 +17482,9 @@
         }
       ],
       "disposition": "keep",
-      "family": "methyl methacrylate recovery mix needs qualification",
+      "family": "plant-gate methyl methacrylate monomer from acetone cyanohydrin",
       "fingerprint": "b2e2b34e2806988794c3f27a80d30f6f7c9197f4b6e558eb3576351982a1c1e0",
-      "reason": "This market passes through the same supplied product with no separate freight, loss or processing. Every producer link has already been approved against this exact UVEK supplier (bp-db578a81d8b1a6fb, bp-e6dec736ec224fd8). The target retains that product and reference quantity.",
+      "reason": "The source market passes through one positive kilogram of methyl methacrylate monomer from two reviewed European producers. The two recovery routes contribute equal shares, with no separate freight, processing or loss. All of the suppliers use the same reviewed native target. The native aggregate represents European acetone-cyanohydrin monomer, but not a separately resolved recovery route, regional supply, or equivalent coproduct allocation. Use for generic monomer supply only, not to compare recovery routes or infer a coproduct credit. In the EF 3.1 supplier-only screen, native water use, land use and freshwater ecotoxicity are each below 1.2% of the source score. These are differences between inventory models, not measurements of avoided impact. Do not use this substitution to quantify local water, land or toxicity burdens. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and historical ecoinvent 3.8 inventory comparison; https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44 (legacy European monomer inventory provenance); https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3 (later industry profile confirms distinct recovery routes, not the legacy shares).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for methyl methacrylate","methyl methacrylate","RER","kilogram"],"inventory_sha256": "61b8bf0119873d99c4ef0448592c497b73a1acc57790d48e8e530bd6857649d8","metadata_sha256": "1433fd7c20fb965d50c4e92e7cd9453c7cef679aa6b67680e5196faa3c85a730","reference_outputs": [[1.0,true]]
         },
@@ -36677,16 +36677,17 @@
       }
     },
     "bp-1076b662d4322a3f": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for acetone, liquid","acetone, liquid","RoW","kilogram"],"inventory_sha256": "2cb2a895d808d815b79119ec51ea328cfbcf4a1b240d0b4c729202c717371786","metadata_sha256": "52333a25ff6a2b371ec85c821388866f1a6c184de8652de35485542e4d77c939","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for hydrogen cyanide","hydrogen cyanide","RoW","kilogram"],"inventory_sha256": "5d79ed090bc86cec10489676cab3ba4c2d0e6a670b6710ef561c26e3e2f30ce3","metadata_sha256": "2b9c24be29c1945a4b5cf604df487991d69a05193786efd6826ca07fe9da782a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "methyl methacrylate at the plant",
+      "disposition": "keep",
+      "family": "plant-gate methyl methacrylate monomer from acetone cyanohydrin",
       "fingerprint": "c584084e5e04cfb9af3be11c5654c4980a03c0bd26887d3490cc5a4af1ff6fa8",
-      "reason": "Both supply methyl methacrylate at the plant. The source specifies a coproduct recovery method. UVEK uses an aggregated European industrial inventory, with potentially different feed and coproduct burdens. Evidence is still needed to use this European production setup for the source geography.",
+      "reason": "The producers supply the same positive kilogram of methyl methacrylate monomer at the plant gate. The regional source uses the same commodity totals and direct releases as the reviewed European variant bp-e6dec736ec224fd8, with different upstream suppliers. The source explicitly models sulfuric acid recovery. The native aggregate represents European acetone-cyanohydrin monomer, but not a separately resolved recovery route, regional supply, or equivalent coproduct allocation. Use for generic monomer supply only, not to compare recovery routes or infer a coproduct credit. In the EF 3.1 supplier-only screen, native water use, land use and freshwater ecotoxicity are each below 1.2% of the source score. These are differences between inventory models, not measurements of avoided impact. Do not use this substitution to quantify local water, land or toxicity burdens. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and historical ecoinvent 3.8 inventory comparison; https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44 (legacy European monomer inventory provenance); https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3 (later industry profile confirms distinct recovery routes, not the legacy shares).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 13},"identity": ["methyl methacrylate production, acetone cyanohydrin process, with sulfuric acid recovery","methyl methacrylate","RAS","kilogram"],"inventory_sha256": "735660ff23b879f2cf3a655699ec50c2735be771d1421058e253e07d8679cc2e","metadata_sha256": "7cb1199f1d7b143e9396c52bbbe3b5394c4eac166fd2cc3dd834a579cf510aae","reference_outputs": [[1.0,true]]
         },
@@ -166135,16 +166136,17 @@
       }
     },
     "bp-464b0bf1425dcde1": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for acetone, liquid","acetone, liquid","RoW","kilogram"],"inventory_sha256": "2cb2a895d808d815b79119ec51ea328cfbcf4a1b240d0b4c729202c717371786","metadata_sha256": "52333a25ff6a2b371ec85c821388866f1a6c184de8652de35485542e4d77c939","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for hydrogen cyanide","hydrogen cyanide","RoW","kilogram"],"inventory_sha256": "5d79ed090bc86cec10489676cab3ba4c2d0e6a670b6710ef561c26e3e2f30ce3","metadata_sha256": "2b9c24be29c1945a4b5cf604df487991d69a05193786efd6826ca07fe9da782a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "methyl methacrylate at the plant",
+      "disposition": "keep",
+      "family": "plant-gate methyl methacrylate monomer from acetone cyanohydrin",
       "fingerprint": "8768258b9a9026fb651524f8587892f3a1f0f57076c94b1e08d25281e3f7e58a",
-      "reason": "Both supply methyl methacrylate at the plant. The source specifies a coproduct recovery method. UVEK uses an aggregated European industrial inventory, with potentially different feed and coproduct burdens. Evidence is still needed to use this European production setup for the source geography.",
+      "reason": "The producers supply the same positive kilogram of methyl methacrylate monomer at the plant gate. The regional source uses the same commodity totals and direct releases as the reviewed European variant bp-db578a81d8b1a6fb, with different upstream suppliers. The source explicitly models ammonium sulfate recovery. The native aggregate represents European acetone-cyanohydrin monomer, but not a separately resolved recovery route, regional supply, or equivalent coproduct allocation. Use for generic monomer supply only, not to compare recovery routes or infer a coproduct credit. In the EF 3.1 supplier-only screen, native water use, land use and freshwater ecotoxicity are each below 1.2% of the source score. These are differences between inventory models, not measurements of avoided impact. Do not use this substitution to quantify local water, land or toxicity burdens. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and historical ecoinvent 3.8 inventory comparison; https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44 (legacy European monomer inventory provenance); https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3 (later industry profile confirms distinct recovery routes, not the legacy shares).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["methyl methacrylate production, acetone cyanohydrin process, with ammonium sulfate recovery","methyl methacrylate","RNA","kilogram"],"inventory_sha256": "5c22dfb1c66fdbd99107c2cf60045fbfdced85e94dd9f22d35b4abc207ad9b55","metadata_sha256": "da697d9bad28a6bb46eec05e524257bf36cfed7a2495d85ddae47af80af281c5","reference_outputs": [[1.0,true]]
         },
@@ -171852,6 +171854,7 @@
       }
     },
     "bp-48f7d65d421ed30b": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 16},"identity": ["methyl methacrylate production, acetone cyanohydrin process, with ammonium sulfate recovery","methyl methacrylate","RAS","kilogram"],"inventory_sha256": "a8a2ba50f1504c16715136ad465c9465d79a92a54f0cf554dc72a5aa1ade811f","metadata_sha256": "33be74d643c5fe506da1aac1438c7eb8686cc4f1b9b61ea35cd57e192fb7fdfd","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -171868,10 +171871,10 @@
         {"exchange_counts": {"biosphere": 127,"production": 1,"technosphere": 20},"identity": ["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "methyl methacrylate recovery mix needs qualification",
+      "disposition": "keep",
+      "family": "plant-gate methyl methacrylate monomer from acetone cyanohydrin",
       "fingerprint": "c93498f9fe2dcc8589ce6cabecbb0955a16670350253419bce4cbf4a43520512",
-      "reason": "Both sources cover factory-gate methyl methacrylate. The source identifies separate spent-acid recovery and ammonium-sulfate recovery branches. The native aggregate does not specify their representation or relative shares. Confirm their treatment in the exact eco-profile before substituting the market mix.",
+      "reason": "The source market passes through one positive kilogram of methyl methacrylate monomer from four reviewed Asian and North American producers. The two recovery routes contribute equal shares, with no separate freight, processing or loss. All of the suppliers use the same reviewed native target. The native aggregate represents European acetone-cyanohydrin monomer, but not a separately resolved recovery route, regional supply, or equivalent coproduct allocation. Use for generic monomer supply only, not to compare recovery routes or infer a coproduct credit. In the EF 3.1 supplier-only screen, native water use, land use and freshwater ecotoxicity are each below 1.2% of the source score. These are differences between inventory models, not measurements of avoided impact. Do not use this substitution to quantify local water, land or toxicity burdens. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and historical ecoinvent 3.8 inventory comparison; https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44 (legacy European monomer inventory provenance); https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3 (later industry profile confirms distinct recovery routes, not the legacy shares).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for methyl methacrylate","methyl methacrylate","RoW","kilogram"],"inventory_sha256": "4f5631d5e12216328b39607574a033b219ee9b72f213cbb2f7b75958eb6dd98a","metadata_sha256": "54a7a2cd3a1f7c0517c36846e9a4539764b133a862febcd3e4af74d04b515970","reference_outputs": [[1.0,true]]
         },
@@ -179530,16 +179533,17 @@
       }
     },
     "bp-4bfda41e43136a04": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for acetone, liquid","acetone, liquid","RoW","kilogram"],"inventory_sha256": "2cb2a895d808d815b79119ec51ea328cfbcf4a1b240d0b4c729202c717371786","metadata_sha256": "52333a25ff6a2b371ec85c821388866f1a6c184de8652de35485542e4d77c939","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for hydrogen cyanide","hydrogen cyanide","RoW","kilogram"],"inventory_sha256": "5d79ed090bc86cec10489676cab3ba4c2d0e6a670b6710ef561c26e3e2f30ce3","metadata_sha256": "2b9c24be29c1945a4b5cf604df487991d69a05193786efd6826ca07fe9da782a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "methyl methacrylate at the plant",
+      "disposition": "keep",
+      "family": "plant-gate methyl methacrylate monomer from acetone cyanohydrin",
       "fingerprint": "0831221aaadfb3ca982c04fc88a6eec4d32d1a6baf67e52c7aedd072073ff9ff",
-      "reason": "Both supply methyl methacrylate at the plant. The source specifies a coproduct recovery method. UVEK uses an aggregated European industrial inventory, with potentially different feed and coproduct burdens. Evidence is still needed to use this European production setup for the source geography.",
+      "reason": "The producers supply the same positive kilogram of methyl methacrylate monomer at the plant gate. The regional source uses the same commodity totals and direct releases as the reviewed European variant bp-db578a81d8b1a6fb, with different upstream suppliers. The source explicitly models ammonium sulfate recovery. The native aggregate represents European acetone-cyanohydrin monomer, but not a separately resolved recovery route, regional supply, or equivalent coproduct allocation. Use for generic monomer supply only, not to compare recovery routes or infer a coproduct credit. In the EF 3.1 supplier-only screen, native water use, land use and freshwater ecotoxicity are each below 1.2% of the source score. These are differences between inventory models, not measurements of avoided impact. Do not use this substitution to quantify local water, land or toxicity burdens. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and historical ecoinvent 3.8 inventory comparison; https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44 (legacy European monomer inventory provenance); https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3 (later industry profile confirms distinct recovery routes, not the legacy shares).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 16},"identity": ["methyl methacrylate production, acetone cyanohydrin process, with ammonium sulfate recovery","methyl methacrylate","RAS","kilogram"],"inventory_sha256": "a8a2ba50f1504c16715136ad465c9465d79a92a54f0cf554dc72a5aa1ade811f","metadata_sha256": "33be74d643c5fe506da1aac1438c7eb8686cc4f1b9b61ea35cd57e192fb7fdfd","reference_outputs": [[1.0,true]]
         },
@@ -371764,16 +371768,17 @@
       }
     },
     "bp-9e8e06b944e9f7b7": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for acetone, liquid","acetone, liquid","RoW","kilogram"],"inventory_sha256": "2cb2a895d808d815b79119ec51ea328cfbcf4a1b240d0b4c729202c717371786","metadata_sha256": "52333a25ff6a2b371ec85c821388866f1a6c184de8652de35485542e4d77c939","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for hydrogen cyanide","hydrogen cyanide","RoW","kilogram"],"inventory_sha256": "5d79ed090bc86cec10489676cab3ba4c2d0e6a670b6710ef561c26e3e2f30ce3","metadata_sha256": "2b9c24be29c1945a4b5cf604df487991d69a05193786efd6826ca07fe9da782a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "methyl methacrylate at the plant",
+      "disposition": "keep",
+      "family": "plant-gate methyl methacrylate monomer from acetone cyanohydrin",
       "fingerprint": "b3029cb5e85b314141db419272e27b007fc74420065283f9767fb6f6dacd71e9",
-      "reason": "Both supply methyl methacrylate at the plant. The source specifies a coproduct recovery method. UVEK uses an aggregated European industrial inventory, with potentially different feed and coproduct burdens. Evidence is still needed to use this European production setup for the source geography.",
+      "reason": "The producers supply the same positive kilogram of methyl methacrylate monomer at the plant gate. The regional source uses the same commodity totals and direct releases as the reviewed European variant bp-e6dec736ec224fd8, with different upstream suppliers. The source explicitly models sulfuric acid recovery. The native aggregate represents European acetone-cyanohydrin monomer, but not a separately resolved recovery route, regional supply, or equivalent coproduct allocation. Use for generic monomer supply only, not to compare recovery routes or infer a coproduct credit. In the EF 3.1 supplier-only screen, native water use, land use and freshwater ecotoxicity are each below 1.2% of the source score. These are differences between inventory models, not measurements of avoided impact. Do not use this substitution to quantify local water, land or toxicity burdens. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and historical ecoinvent 3.8 inventory comparison; https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44 (legacy European monomer inventory provenance); https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3 (later industry profile confirms distinct recovery routes, not the legacy shares).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 10},"identity": ["methyl methacrylate production, acetone cyanohydrin process, with sulfuric acid recovery","methyl methacrylate","RNA","kilogram"],"inventory_sha256": "50f01ed788411dcb491b1d9aac4e52cb6fb7609a111a3f6e9e90d652f1240b5f","metadata_sha256": "e7491c113065f0da55680940e3cfea395b65d1ef6eee1b895e1f62b7cd28ccaf","reference_outputs": [[1.0,true]]
         },
@@ -510876,9 +510881,9 @@
         }
       ],
       "disposition": "keep",
-      "family": "methyl methacrylate at the plant",
+      "family": "plant-gate methyl methacrylate monomer from acetone cyanohydrin",
       "fingerprint": "44fd43a779ea2d978cbb47aa9ac820481ba9b86d5391e7301b789e8a0e867651",
-      "reason": "Both supply methyl methacrylate at the plant. The source specifies a coproduct recovery method. UVEK uses an aggregated European industrial inventory, with potentially different feed and coproduct burdens.",
+      "reason": "The producers supply the same positive kilogram of methyl methacrylate monomer at the plant gate. This is the European plant-gate source variant. The source explicitly models ammonium sulfate recovery. The native aggregate represents European acetone-cyanohydrin monomer, but not a separately resolved recovery route, regional supply, or equivalent coproduct allocation. Use for generic monomer supply only, not to compare recovery routes or infer a coproduct credit. In the EF 3.1 supplier-only screen, native water use, land use and freshwater ecotoxicity are each below 1.2% of the source score. These are differences between inventory models, not measurements of avoided impact. Do not use this substitution to quantify local water, land or toxicity burdens. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and historical ecoinvent 3.8 inventory comparison; https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44 (legacy European monomer inventory provenance); https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3 (later industry profile confirms distinct recovery routes, not the legacy shares).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["methyl methacrylate production, acetone cyanohydrin process, with ammonium sulfate recovery","methyl methacrylate","RER","kilogram"],"inventory_sha256": "988a16b1589933adda1d1cb1d3773245894cc76b41912fd069163ef0816df6c7","metadata_sha256": "efcb7318cc978b6fe0da8b1fdb8b9c75ba2406405a46084a2cebf3662c4e10dd","reference_outputs": [[1.0,true]]
         },
@@ -536817,9 +536822,9 @@
         }
       ],
       "disposition": "keep",
-      "family": "methyl methacrylate at the plant",
+      "family": "plant-gate methyl methacrylate monomer from acetone cyanohydrin",
       "fingerprint": "f3e92f47d50c17427301f9b9c0b0c7b70f0eeaf88132d9af56c878772d79f5cf",
-      "reason": "Both supply methyl methacrylate at the plant. The source specifies a coproduct recovery method. UVEK uses an aggregated European industrial inventory, with potentially different feed and coproduct burdens.",
+      "reason": "The producers supply the same positive kilogram of methyl methacrylate monomer at the plant gate. This is the European plant-gate source variant. The source explicitly models sulfuric acid recovery. The native aggregate represents European acetone-cyanohydrin monomer, but not a separately resolved recovery route, regional supply, or equivalent coproduct allocation. Use for generic monomer supply only, not to compare recovery routes or infer a coproduct credit. In the EF 3.1 supplier-only screen, native water use, land use and freshwater ecotoxicity are each below 1.2% of the source score. These are differences between inventory models, not measurements of avoided impact. Do not use this substitution to quantify local water, land or toxicity burdens. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references and historical ecoinvent 3.8 inventory comparison; https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=44 (legacy European monomer inventory provenance); https://www.petrochemistry.eu/wp-content/uploads/2018/01/MMA-Eco-profile-EPD-3-14.pdf#page=3 (later industry profile confirms distinct recovery routes, not the legacy shares).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 10},"identity": ["methyl methacrylate production, acetone cyanohydrin process, with sulfuric acid recovery","methyl methacrylate","RER","kilogram"],"inventory_sha256": "48f4a52179da3109fc823d02508605cb605179c7cb0f32261151f69c6baf886c","metadata_sha256": "18ec50979bb2f776a594cba6405c1a58f80a54ab24ba0d15fd9632a905f9068d","reference_outputs": [[1.0,true]]
         },

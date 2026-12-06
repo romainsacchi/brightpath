@@ -991,6 +991,27 @@ def test_regional_fuel_oil_preserves_generic_distillate_and_residual_supply_by_m
     ]
 
 
+def test_methyl_methacrylate_producers_and_freight_free_markets_preserve_monomer_amounts():
+    keys = (
+        "bp-1076b662d4322a3f",
+        "bp-464b0bf1425dcde1",
+        "bp-4bfda41e43136a04",
+        "bp-9e8e06b944e9f7b7",
+        "bp-48f7d65d421ed30b",
+        "bp-0809b662325bbaf8",
+        "bp-db578a81d8b1a6fb",
+        "bp-e6dec736ec224fd8",
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": i} for i, key in enumerate(keys, 1)))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == original and len(result.value.data) == 1
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Methyl methacrylate, at plant", "RER", "kilogram", i) for i in range(1, len(keys) + 1)
+    ]
+
+
 def test_generic_extrusion_does_not_replace_monolayer_blown_film_service():
     legacy = {**rule("bp-a55ec6500f17f92f")["source"], "type": "technosphere", "amount": 1.25}
     provider = PackageCatalogProvider()
