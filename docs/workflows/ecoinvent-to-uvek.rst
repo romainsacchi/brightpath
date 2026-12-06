@@ -22316,14 +22316,19 @@ including two rest-of-world copies of European models, preserve the finished
 fuel and refinery-gate boundary. They preserve the supplied kilograms without
 implying equal impact scores. The native water-use scores are roughly 14 to 21
 times the source scores. This does not approve a separately specified fuel
-grade, finished-fuel distribution or combustion. Five non-European
-low-sulfur diesel links remain open. Their refinery metadata does not establish
-the delivered diesel's sulfur grade, as opposed to the sulfur in its crude oil.
+grade, finished-fuel distribution or combustion. The five non-European
+refineries report conventional and low-sulfur diesel separately. The
+proposed conventional diesel links to the Swiss 10 ppm product are
+rejected. The low-sulfur links remain open. The original refinery report
+estimates a split between grades, but does not certify the finished fuel's
+sulfur concentration. It records a Peruvian upgrade aimed at less than
+50 ppm and a postponed South African 10 ppm transition. Neither shows
+that the modelled products match the Swiss grade.
 Three direct matches from waste-derived or coal-derived refinery alternatives
 to conventional petroleum outputs are rejected because they omit the named
 production route and its treatment or coproduct boundary.
 `ESU refinery inventory, Tables 3.2 and 3.3, chapter 16 and Annex Table A.1 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=21>`_,
-`ifeu refinery inventory for ecoinvent, Table 4 <https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=20>`_.
+`ifeu refinery inventory for ecoinvent, section 7 and Table 11 <https://sri-lci.ecoinvent.org/files/sectorial_report_sri_refinery_20190930.pdf#page=30>`_.
 
 The Russian and North American hard-coal markets use native regional
 storage inventories. Russia uses the native Russian supply. For North

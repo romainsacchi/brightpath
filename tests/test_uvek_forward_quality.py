@@ -4607,6 +4607,17 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-249d14245c0bcd9c", "reject", id="quebec-pure-glycerine-not-digestion-feed"),
         pytest.param("bp-4691b66933a3285a", "reject", id="row-pure-glycerine-not-digestion-feed"),
         pytest.param("bp-bc6750de7a30f33f", "reject", id="french-pure-glycerine-not-digestion-feed"),
+        *[
+            pytest.param(rule_id, "reject", id=f"conventional-refinery-diesel-{country}")
+            for rule_id, country in (
+                ("bp-12a1e5c3f960f297", "pe"),
+                ("bp-1f2167f948800574", "co"),
+                ("bp-317d17354c0094bc", "za"),
+                ("bp-d0566c5743ea58ef", "in"),
+                ("bp-d53353ba05132b55", "br"),
+            )
+        ],
+        pytest.param("bp-425e83aab0494a65", "pending", id="peruvian-low-sulfur-diesel-grade"),
         pytest.param("bp-0585e34adb93af3f", "pending", id="us-boiling-water-reactor-needs-plant-scope"),
         pytest.param("bp-51f22b672bf6a6ff", "pending", id="chinese-pressure-water-reactor-needs-cooling-scope"),
         *[
