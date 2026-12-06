@@ -17503,12 +17503,15 @@ mapping for the archived supplier labels.
 `Cantung source inventory, Tables S2 and S3 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8>`_,
 `RAWCLIC tungsten workbook, PR2_WC_US rows 10, 13–15 and 20 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
 
-The tannin study used by Furberg et al. provides a possible basis for a
-small helper. It reports an inventory per kilogram of tannin, with
-separate dried and liquid extract scenarios. The liquid extract contains
-only 5% tannin. Check whether the archived dose is active tannin or
-commercial extract before selecting a scenario or applying a conversion.
-`Ding et al., functional unit and Table 5 <https://iforest.sisef.org/contents/?id=ifor2342-010>`_.
+The cited spruce-bark study reports per kilogram of tannin equivalents,
+not per kilogram of commercial extract. Its single-step dry-extract
+scenario also needs a water-balance check. The reported evaporation and
+spray-drying energy divided by the respective energy per kilogram of
+water gives about 156 kg removed. If that is separate from the 160 kg
+listed as wastewater, the combined outputs exceed the reported 221 kg
+input by about 95 kg. The paper does not reconcile these flows. Do not
+build a helper from those values until the grade and water streams are
+resolved. `Ding et al., functional unit and Tables 2 and 5 <https://iforest.sisef.org/pdf/?id=ifor2342-010#page=5>`_.
 
 The Ji'an Tianzhuo assessment documents a Chinese route that packages
 sodium ethyl xanthate as powder directly after synthesis. The assessment

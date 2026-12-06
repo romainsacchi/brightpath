@@ -8082,7 +8082,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.01673563218390803,
-      "basis": "The amount of this second generic organic purchase matches the separately listed tannin used in scheelite flotation. The study drew on separate reported tannin impacts and did not model it as a commodity organic mixture. Confirm its plant source and formulation before applying a production model.",
+      "basis": "The amount of this second generic organic purchase matches the separately listed tannin used in scheelite flotation. The study drew on separate reported tannin impacts and did not model it as a commodity organic mixture. Its cited spruce-bark study reports impacts per kilogram of tannin equivalents and does not establish the commercial grade of the mine's reagent. Its dry-extract scenario lists about 221 kg of water drawn, but the reported evaporation and drying duties imply about 156 kg of water removed, in addition to 160 kg reported as wastewater. Confirm whether these streams overlap or an input is missing before constructing a helper. Preserve the recorded tannin demand and do not infer a concentration or a wastewater correction.",
       "links": [
         {
           "consumer_id": 4986,
@@ -8103,7 +8103,8 @@
       ],
       "evidence": [
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 20)",
-        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)",
+        "https://iforest.sisef.org/pdf/?id=ifor2342-010#page=5 (functional unit and Tables 2 and 5, E1/P1 evaporation, spray drying and wastewater on the published tannin basis)"
       ]
     }
   ],
