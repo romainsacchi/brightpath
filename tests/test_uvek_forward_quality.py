@@ -1867,6 +1867,28 @@ def test_chemical_markets_reuse_approved_producers_only_where_delivery_is_minor(
     } == blocked_cases
 
 
+def test_legacy_bromine_plant_does_not_replace_specific_brine_routes_or_market():
+    dispositions = {
+        "bp-8ea710409f79037a": "reject",
+        "bp-90afec93d0074eea": "reject",
+        "bp-55c632e7077bb9d9": "reject",
+        "bp-f00a8584c0f1054e": "reject",
+        "bp-0fa3691e610e96c8": "reject",
+        "bp-2e62a772cd5aaed3": "pending",
+        "bp-23d6fcb5e8f83544": "pending",
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in dispositions))
+    before = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dispositions
+    assert doc.data == before
+
+
 def test_row_semiconductor_cadmium_sulfide_maps_to_the_compound_not_the_metal():
     key = "bp-ab6008aec5ae4110"
     assert uvek_quality.load_uvek_quality_review()["decisions"][key]["confidence"] == "medium"

@@ -38749,10 +38749,28 @@
       }
     },
     "bp-0fa3691e610e96c8": {
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 4},"identity": ["bromine production, bromide oxidation, from brines","bromine","CN","kilogram"],"inventory_sha256": "324cacdcc0d5d932491c10ab828fefed12ce9cea22b32131b0a8de23756676e9","metadata_sha256": "d209867f454c2a37ff7bd03f142a2b8dbd001d2c16eb2e6ceca59401beb2f538","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 4},"identity": ["bromine production, bromide oxidation, from brines","bromine","US","kilogram"],"inventory_sha256": "f743c945f8c68b2e2c870226bf61d095705a8c676e2597c883920d0cfbf5aeb8","metadata_sha256": "7dff0e1f02c6ce863d75a23aeb5d65e1dc88bdeb1ddcbc92ef6bc3a2934eb9ff","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 8},"identity": ["bromine production, bromide oxidation, from Dead Sea brine","bromine","JO","kilogram"],"inventory_sha256": "2780b629136eebc07ba16562fe574a52f13d71de334011e831e06c2377d127a5","metadata_sha256": "7fb927e9ebd00dd4960da742554fd84b488710226e237bdf5f2286197ef85f19","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 53},"identity": ["bromine production, bromide oxidation, from seawater","bromine","RoW","kilogram"],"inventory_sha256": "209342b7bd5ae838c63918594a8bc5e48f93da0527a490af37b20bf62379ef27","metadata_sha256": "95a17af64a09ac889845730966192835c9ce4f69dc392e2d65bb24d86a6425e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 8},"identity": ["bromine production, bromide oxidation, from Dead Sea brine","bromine","IL","kilogram"],"inventory_sha256": "56b4cd4ac998077fc7f920c1b67fac5dc1683f49d829662cf507b880951a940a","metadata_sha256": "b48477a6fdc6e8438ff62af26b93e20ba7933b5abde708c9e9257d7f1ac5a583","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 4},"identity": ["bromine production, bromide oxidation, from seawater","bromine","JP","kilogram"],"inventory_sha256": "1c936adc42d3aad383fee50d64d18245889ca6c550346e7386a372d281ef7f02","metadata_sha256": "fb1bf49639110b36fcbf205a297e265b9e48b419b950b34bba200d442c5bd367","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
       "disposition": "reject",
-      "family": "missing market delivery",
+      "family": "generic European brine does not preserve the delivered bromine market",
       "fingerprint": "925414f1d984823bc3acaa0dcb42356f75cb0f73985929031b7b626dc628fe6f",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "reason": "The market supplies the correct elemental bromine but mixes six producer inventories from three distinct resource routes. More than half comes from the two Dead Sea suppliers, while the rest comes from other brines and seawater. The UVEK plant is the legacy European brine inventory with a simplified salt-water balance, and includes no road or rail distribution of the finished product. A direct substitution would drop both a distinct production mix and finished-product delivery. The archived perovskite foreground uses this market. Keep it blocked until an evidence-backed replacement is available. Evidence: exact local ecoinvent 3.8 and 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.8/cutoff/dataset/9804 (legacy generic European brine); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=76 (section 5, bromine update). https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/ (archived record 342).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for bromine","bromine","GLO","kilogram"],"inventory_sha256": "738a2a9b4404dfdb14914cdcea13a69bb1ddb9ebe8c2ce24b32755c008785c7c","metadata_sha256": "ff7c2e8e956abb3f2b1fdaf67a4b22b6d5ab50f0158900b4dbd1af402477c930","reference_outputs": [[1.0,true]]
         },
@@ -91102,9 +91120,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "bromine feedstock concentration and scope unidentified",
+      "family": "seawater bromine intake and concentration not established in native brine model",
       "fingerprint": "155567feef4e260fd9f9611a6f2fec4633ebd2eba1c154d3e1f868e77f02cfab",
-      "reason": "The source inventory specifies bromide extraction from brine or seawater. The available target metadata gives the product formula and chemicals but does not distinguish the feedstock or whether the upstream concentration step is included.",
+      "reason": "Both supply a positive kilogram of elemental bromine at the plant gate. The UVEK elementary resource, electrolyte-related water exchanges, chemical inputs and process heat match the legacy European brine inventory, within rounding. The native model records a simplified salt-water balance and does not represent the distinct bromide and other dissolved ion flows modelled in 3.12. The source represents rest-of-world seawater production. The legacy documentation does not identify whether its starting brine was first concentrated from seawater or whether that step was covered. Keep the candidate blocked until seawater intake and concentration are established. Evidence: exact local ecoinvent 3.8 and 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.8/cutoff/dataset/9804 (legacy generic European brine); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=76 (section 5, bromine update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 53},"identity": ["bromine production, bromide oxidation, from seawater","bromine","RoW","kilogram"],"inventory_sha256": "209342b7bd5ae838c63918594a8bc5e48f93da0527a490af37b20bf62379ef27","metadata_sha256": "95a17af64a09ac889845730966192835c9ce4f69dc392e2d65bb24d86a6425e6","reference_outputs": [[1.0,true]]
         },
@@ -111968,9 +111986,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "bromine feedstock concentration and scope unidentified",
+      "family": "seawater bromine intake and concentration not established in native brine model",
       "fingerprint": "da4ee1b261be63f3bd063b7780ff84f51dc732624b22b10fae4485d7a840b0dc",
-      "reason": "The source inventory specifies bromide extraction from brine or seawater. The available target metadata gives the product formula and chemicals but does not distinguish the feedstock or whether the upstream concentration step is included.",
+      "reason": "Both supply a positive kilogram of elemental bromine at the plant gate. The UVEK elementary resource, electrolyte-related water exchanges, chemical inputs and process heat match the legacy European brine inventory, within rounding. The native model records a simplified salt-water balance and does not represent the distinct bromide and other dissolved ion flows modelled in 3.12. The source represents Japanese seawater production. The legacy documentation does not identify whether its starting brine was first concentrated from seawater or whether that step was covered. Keep the candidate blocked until seawater intake and concentration are established. Evidence: exact local ecoinvent 3.8 and 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.8/cutoff/dataset/9804 (legacy generic European brine); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=76 (section 5, bromine update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 4},"identity": ["bromine production, bromide oxidation, from seawater","bromine","JP","kilogram"],"inventory_sha256": "1c936adc42d3aad383fee50d64d18245889ca6c550346e7386a372d281ef7f02","metadata_sha256": "fb1bf49639110b36fcbf205a297e265b9e48b419b950b34bba200d442c5bd367","reference_outputs": [[1.0,true]]
         },
@@ -205920,10 +205938,10 @@
         {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Dead Sea bromine source of the native extraction unidentified",
+      "disposition": "reject",
+      "family": "named bromine brine origin not represented by legacy European process",
       "fingerprint": "8226bbb84e5a9cdc925f6ea4823e67377e471f59730d9d39f97abbd04baa0478",
-      "reason": "The source oxidizes bromide extracted from specifically identified Dead Sea brine. The native model gives the product formula and reagents but does not identify its bromide feedstock, location or coverage of upstream brine concentration.",
+      "reason": "Both supply a positive kilogram of elemental bromine at the plant gate. The UVEK elementary resource, electrolyte-related water exchanges, chemical inputs and process heat match the legacy European brine inventory, within rounding. The native model records a simplified salt-water balance and does not represent the distinct bromide and other dissolved ion flows modelled in 3.12. The source represents Israeli production from Dead Sea brine and includes resource withdrawal and releases for the named feedstock. The Israeli industrial-average inventory and its recontextualized Jordanian counterpart represent the shared Dead Sea source. The legacy European model does not supply a route-specific inventory for this source and its brine-water balance. Reject it as a substitute for the named production route, not as a chemical identity match. Evidence: exact local ecoinvent 3.8 and 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.8/cutoff/dataset/9804 (legacy generic European brine); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=76 (section 5, bromine update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 8},"identity": ["bromine production, bromide oxidation, from Dead Sea brine","bromine","IL","kilogram"],"inventory_sha256": "56b4cd4ac998077fc7f920c1b67fac5dc1683f49d829662cf507b880951a940a","metadata_sha256": "b48477a6fdc6e8438ff62af26b93e20ba7933b5abde708c9e9257d7f1ac5a583","reference_outputs": [[1.0,true]]
         },
@@ -341098,10 +341116,10 @@
         {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "bromine feedstock concentration and scope unidentified",
+      "disposition": "reject",
+      "family": "named bromine brine origin not represented by legacy European process",
       "fingerprint": "cedf6478b8aaa5417991de678a25241ff25a292ccd8688bbd26ae2d239f6198c",
-      "reason": "The source inventory specifies bromide extraction from brine or seawater. The available target metadata gives the product formula and chemicals but does not distinguish the feedstock or whether the upstream concentration step is included.",
+      "reason": "Both supply a positive kilogram of elemental bromine at the plant gate. The UVEK elementary resource, electrolyte-related water exchanges, chemical inputs and process heat match the legacy European brine inventory, within rounding. The native model records a simplified salt-water balance and does not represent the distinct bromide and other dissolved ion flows modelled in 3.12. The source represents Chinese brine feedstock and includes resource withdrawal and releases for the named feedstock. The legacy European model does not supply a route-specific inventory for this source and its brine-water balance. Reject it as a substitute for the named production route, not as a chemical identity match. Evidence: exact local ecoinvent 3.8 and 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.8/cutoff/dataset/9804 (legacy generic European brine); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=76 (section 5, bromine update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 4},"identity": ["bromine production, bromide oxidation, from brines","bromine","CN","kilogram"],"inventory_sha256": "324cacdcc0d5d932491c10ab828fefed12ce9cea22b32131b0a8de23756676e9","metadata_sha256": "d209867f454c2a37ff7bd03f142a2b8dbd001d2c16eb2e6ceca59401beb2f538","reference_outputs": [[1.0,true]]
         },
@@ -345272,10 +345290,10 @@
         {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "bromine feedstock concentration and scope unidentified",
+      "disposition": "reject",
+      "family": "named bromine brine origin not represented by legacy European process",
       "fingerprint": "21af1b92e21c6a69d6ca05c97d9306b1e21d79d224c9c6a4ce6771858931cbf5",
-      "reason": "The source inventory specifies bromide extraction from brine or seawater. The available target metadata gives the product formula and chemicals but does not distinguish the feedstock or whether the upstream concentration step is included.",
+      "reason": "Both supply a positive kilogram of elemental bromine at the plant gate. The UVEK elementary resource, electrolyte-related water exchanges, chemical inputs and process heat match the legacy European brine inventory, within rounding. The native model records a simplified salt-water balance and does not represent the distinct bromide and other dissolved ion flows modelled in 3.12. The source represents US well brine feedstock and includes resource withdrawal and releases for the named feedstock. The legacy European model does not supply a route-specific inventory for this source and its brine-water balance. Reject it as a substitute for the named production route, not as a chemical identity match. Evidence: exact local ecoinvent 3.8 and 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.8/cutoff/dataset/9804 (legacy generic European brine); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=76 (section 5, bromine update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 4},"identity": ["bromine production, bromide oxidation, from brines","bromine","US","kilogram"],"inventory_sha256": "f743c945f8c68b2e2c870226bf61d095705a8c676e2597c883920d0cfbf5aeb8","metadata_sha256": "7dff0e1f02c6ce863d75a23aeb5d65e1dc88bdeb1ddcbc92ef6bc3a2934eb9ff","reference_outputs": [[1.0,true]]
         },
@@ -563803,10 +563821,10 @@
         {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Dead Sea bromine source of the native extraction unidentified",
+      "disposition": "reject",
+      "family": "named bromine brine origin not represented by legacy European process",
       "fingerprint": "cc62ddf05f18458f6b50360703311b21fbab9cf060d02f49707b5e3799689dba",
-      "reason": "The source oxidizes bromide extracted from specifically identified Dead Sea brine. The native model gives the product formula and reagents but does not identify its bromide feedstock, location or coverage of upstream brine concentration.",
+      "reason": "Both supply a positive kilogram of elemental bromine at the plant gate. The UVEK elementary resource, electrolyte-related water exchanges, chemical inputs and process heat match the legacy European brine inventory, within rounding. The native model records a simplified salt-water balance and does not represent the distinct bromide and other dissolved ion flows modelled in 3.12. The source represents Jordanian production from Dead Sea brine and includes resource withdrawal and releases for the named feedstock. The Israeli industrial-average inventory and its recontextualized Jordanian counterpart represent the shared Dead Sea source. The legacy European model does not supply a route-specific inventory for this source and its brine-water balance. Reject it as a substitute for the named production route, not as a chemical identity match. Evidence: exact local ecoinvent 3.8 and 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.8/cutoff/dataset/9804 (legacy generic European brine); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=76 (section 5, bromine update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 8},"identity": ["bromine production, bromide oxidation, from Dead Sea brine","bromine","JO","kilogram"],"inventory_sha256": "2780b629136eebc07ba16562fe574a52f13d71de334011e831e06c2377d127a5","metadata_sha256": "7fb927e9ebd00dd4960da742554fd84b488710226e237bdf5f2286197ef85f19","reference_outputs": [[1.0,true]]
         },
