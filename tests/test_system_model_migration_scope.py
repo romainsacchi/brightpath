@@ -380,7 +380,8 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
         }
 
     old_rules, new_rules = (exact_rules(resource, "replace") for resource in (before, after))
-    assert old_rules.keys() == new_rules.keys()
+    # New candidates need a bound decision too, including candidates recorded only to block their use.
+    assert old_rules.keys() <= new_rules.keys()
     for operation in ("disaggregate", "delete"):
         assert exact_rules(before, operation) == exact_rules(after, operation)
 
@@ -390,19 +391,21 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
     }
     reviewed_recipes = set()
     for rule_id, new_rule in new_rules.items():
-        old_rule = old_rules[rule_id]
+        old_rule = old_rules.get(rule_id)
         decision = decisions.get(rule_id, {})
         alternatives = [item for item in reviewed_recipe_alternatives(decision) if item["recipe_id"] in changed_recipes]
         recipe = new_rule["target"].get("recipe_ref")
         if old_rule == new_rule and recipe not in changed_recipes and not alternatives:
             continue
-        assert new_rule["source"] == old_rule["source"], rule_id
+        if old_rule is not None:
+            assert new_rule["source"] == old_rule["source"], rule_id
         disposition, _, reason = supplier_review(active, [("replace", new_rule)], decisions, source, target)
         if decision["disposition"] == "reject":
             assert disposition == "reject", (rule_id, reason)
         elif decision["disposition"] == "pending":
             # A recorded sign review doesn't approve an otherwise unresolved supplier.
             # Require the same endpoint and factor, and a bound, non-executable decision.
+            assert old_rule is not None, rule_id
             assert new_rule["target"] == old_rule["target"], rule_id
             assert new_rule.get("conversion_factor", 1) == old_rule.get("conversion_factor", 1), rule_id
             assert recipe not in changed_recipes and not alternatives, rule_id
