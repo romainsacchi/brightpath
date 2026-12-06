@@ -231559,14 +231559,27 @@
       }
     },
     "bp-5e0b34415d5b2942": {
-      "disposition": "pending",
-      "family": "iron ore pellet quality and production geography",
-      "fingerprint": "08bda5e1d79ee0ddd4e1e27eed10d1461574f3871ac975af6dc3bfab5523f7ec",
-      "reason": "Both supply iron ore pellets. The native underpinnings represent a European plant mix. Evidence of grade, ore concentrate supply and representativeness for the specific mining region or global market remains open.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 48},"identity": ["iron ore beneficiation","iron ore concentrate","RoW","kilogram"],"inventory_sha256": "d6bf774d8fefe3c1fa6127bdb4a5f066021cbe25d884b160e9bba4baac83b14a","metadata_sha256": "ff0f2f7d5ff6c0466249f5036689d3d3e0637689d7abdc984b1677964e54668d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for activated bentonite","activated bentonite","GLO","kilogram"],"inventory_sha256": "4bb5d23093c59f61b8e16c895c49b78cb4a402a18852248b085bbd01be893da0","metadata_sha256": "41634f778b3de930a97a691155224caf21f1866eb151b2a53e5078e363d62345","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 2},"identity": ["Iron ore, 65% Fe, at beneficiation","Iron ore, 65% Fe, at beneficiation","GLO","kilogram"],"inventory_sha256": "a6db9dffd4d345ca772d816c70c08b24faef7341b9fd4a21c3b9796f256376e1","metadata_sha256": "7d9071d9e3c8ea463b8882af4e357e1a2a0b0e492af0b124e7381c2ae1d636fd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 15},"identity": ["Bentonite, at processing","Bentonite, at processing","DE","kilogram"],"inventory_sha256": "18c9f85f10c59f4244e418b6c614cf047b4e1d0af3b369c98a8147866062f349","metadata_sha256": "fa7301617455abc7939171ef5f3924fd53ce235a215e5b1dee14e62d5ad17957","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 9},"identity": ["Hard coal mix, at regional storage","Hard coal mix, at regional storage","UCTE","kilogram"],"inventory_sha256": "1968309706ff8f4f3a93d97f4b498b5add4e9b941cd46c46ec65bd1655a12643","metadata_sha256": "8f34f12ffca0b02d10076cf59bca0d8f8d112f15f53929dd07e906d61110ab4e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "generic legacy fired iron ore pellets at the production gate",
+      "fingerprint": "724a4846ec99a38caae25ce9275031fb5dbef0f7df23d8ab4b1c1912ce475e01",
+      "reason": "The source and the global native reference supply a positive kilogram of ordinary fired iron ore pellets at the plant gate. The native global rule retains the legacy concentrate, binder and hard-coal input basis and closely corresponding stack emissions, including nitrogen oxides, sulfur dioxide, fine particles, lead and nickel. It is a closer counterpart than the newer European integrated-steelworks model, which uses hard-coal coke and steelworks gas. The global native model uses different ore, freight and electricity suppliers and does not reproduce the more detailed source wastewater and metal flows. A read-only EF 3.1 screen gives about 26% lower climate change, 2.3 times the land-use score and 65% lower mineral-resource score for the global candidate. The screen is diagnostic, not a requirement that scores match. Approve an ungraded pellet at the factory gate, not any grade specified for direct reduction, finished-pellet delivery, or the named Quebec or Indian production chains. Preserve the kilogram without a grade, recovery or yield correction. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 signed references, concentrate, fuel, stack releases and freight. | https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf?hsLang=en#page=62 (legacy generic versus distinct regional producer metadata). | https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=20 (section 5.3, updated European integrated plant model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 147},"identity": ["iron pellet production","iron pellet","RoW","kilogram"],"inventory_sha256": "60ba01b2097830c4a96efa0afc7ba139aa69446f19ba123b55fff4a634203e7a","metadata_sha256": "aed896d388ab4bac404ccea6c72c272dbd39ec2f8def13ce411953a152d16e46","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 12},"identity": ["Pellets, iron, at plant","Pellets, iron, at plant","RER","kilogram"],"inventory_sha256": "7f79e4e60098d826f8fa6eb35d5dca73c0313f0d368355a226c4e4fd3501c5c5","metadata_sha256": "5a0b635f447645d84f8367588a05d0078afc196207072e320d158e817a6c7401","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 8},"identity": ["Pellets, iron, at plant","Pellets, iron, at plant","GLO","kilogram"],"inventory_sha256": "c2a181b5dd812ee9d35998111221438b1ca836a7d03683f91227343712eb05bf","metadata_sha256": "6f80da0f286632229f70033c5de4b2bd413ff80f8cbb4fa86f28893eef2a849b","reference_outputs": [[1.0,true]]
         }
       }
     },

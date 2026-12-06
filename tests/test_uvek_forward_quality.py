@@ -211,6 +211,26 @@ def test_pellet_facility_and_regional_iron_pellet_substitutions_remain_blocked()
         assert failures[key].details["disposition"] == "reject" and fragment in failures[key].message
 
 
+def test_generic_rest_of_world_iron_pellets_use_global_producer_without_rescaling():
+    key = "bp-5e0b34415d5b2942"
+    doc = foreground({**rule(key)["source"], "type": "technosphere", "amount": 3.75, "formula": "pellets"})
+    before = deepcopy(doc.data)
+    result = execute_background_migration(
+        doc, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    (converted,) = result.value.data
+    (_, pellets) = converted["exchanges"]
+    assert pellets["name"] == pellets["reference product"] == "Pellets, iron, at plant"
+    assert (pellets["location"], pellets["unit"], pellets["amount"], pellets["formula"]) == (
+        "GLO",
+        "kilogram",
+        3.75,
+        "pellets",
+    )
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")

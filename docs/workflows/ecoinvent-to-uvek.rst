@@ -1522,6 +1522,16 @@ direct substitutions are blocked.
 `ArcelorMittal, 2012 annual filing, Mont-Wright and Port-Cartier <https://cdn.arcelormittal.com/media/pamlzynn/20-f-recast.pdf#page=82>`_,
 `Indian pellet plant pre-feasibility report, section 3.5 <https://environmentclearance.nic.in/writereaddata/Online/TOR/29_Sep_2018_211827560ZXTY8T6YPRE-FEASIBILITYREPORT.pdf#page=32>`_.
 
+The generic Rest-of-World producer instead uses the global UVEK
+pellet producer at the factory gate. The two inventories use the same
+basic concentrate, binder and coal inputs and report similar direct
+releases of nitrogen oxides, sulfur dioxide and fine particles. The
+global UVEK model uses different suppliers and has a less detailed
+wastewater inventory. It keeps the amount in kilograms and does not
+stand in for a specified grade or for delivery. No helper is needed.
+`Ecoinvent 3.8 change report, iron pellet producer metadata <https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf?hsLang=en#page=62>`_,
+`Life Cycle Inventories for Iron and Steel Processes, section 5.3, revised European model <https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=20>`_.
+
 Direct links cleared the flow-battery acid additive, Chaerhan lithium
 brine and electric-road transformer inventories. Reusing the native
 diesel combustion link cleared the crude-oil extraction inventory. The
