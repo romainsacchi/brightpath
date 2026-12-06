@@ -904,28 +904,52 @@ def test_dedicated_potassium_brine_supply_does_not_replace_joint_chlor_alkali_ou
     } == dict.fromkeys(blocked_keys, "reject")
 
 
-def test_wet_bauxite_is_not_replaced_by_a_kilogram_of_unverified_ore():
-    wet_moisture_by_rule = {
-        "bp-0561c4faf14bd459": "12%",
-        "bp-5cf4db04cd38a26c": "12%",
-        "bp-95da34175abc025e": "12%",
-        "bp-ac793ba5a0fd5d92": "12%",
-        "bp-bff882b129c16b8c": "10%",
-        "bp-c48ac00ab3bea98b": "12%",
-        "bp-e83b6976800f4dd9": "15%",
-    }
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in wet_moisture_by_rule))
+def test_delivered_bauxite_markets_do_not_inherit_mine_gate_approval():
+    market_ids = (
+        "bp-650696be31de942c",
+        "bp-7c36d3a9bbe188a6",
+        "bp-90631e981e800d06",
+        "bp-ae84749094266ce7",
+        "bp-b563f1829b248840",
+        "bp-b610b82aa058cda8",
+        "bp-c553ebb3e851e36e",
+        "bp-c73b12226eaa717f",
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in market_ids))
+    original = deepcopy(doc.data)
     result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert not result.succeeded and result.value is doc and doc.data == original and not result.report.changes
     findings = {
         issue.details["rule_id"]: issue
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     }
-    assert findings.keys() == wet_moisture_by_rule.keys()
-    for key, moisture in wet_moisture_by_rule.items():
-        assert findings[key].details["disposition"] == "pending"
-        assert f"{moisture} free moisture" in findings[key].message
+    assert findings.keys() == set(market_ids)
+    for finding in findings.values():
+        assert finding.details["disposition"] == "reject"
+        assert "delivery" in finding.message
+
+
+def test_iron_sinter_checks_return_fines_and_reference_moisture():
+    expected = {
+        "bp-0b777be472022fd9": ("reject", "return fines"),
+        "bp-7a540cc5f8db8dcd": ("reject", "return fines"),
+        "bp-614726efae9b806a": ("reject", "dry reference"),
+        "bp-18b11a3eb803a8cb": ("pending", "output moisture"),
+    }
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in expected))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == original and not result.report.changes
+    findings = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert findings.keys() == expected.keys()
+    for key, (status, explanation) in expected.items():
+        assert findings[key].details["disposition"] == status
+        assert explanation in findings[key].message
 
 
 def test_reviewed_generic_cogeneration_supply_preserves_plant_gate_heat():

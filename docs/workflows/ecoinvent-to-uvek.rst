@@ -24542,16 +24542,13 @@ outside the supplied reference.
 `FOEN plastics inventory report <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf>`_,
 `PlasticsEurope polystyrene eco-profile <https://www.styrenics.info/wp-content/uploads/2022/12/221107_Eco-profile_PS.pdf>`_.
 
-The seven bauxite mining links remain open. Both databases supply
-prepared bauxite before transport to the alumina plant. The source
-reference outputs are wet kilograms at 10, 12 or 15 percent moisture.
-The Oceania description gives two values, but its output properties give
-10 percent. The native survey does not specify the moisture basis. The
-UVEK inventory also records about 45 percent more aluminium extracted
-from the ground per kilogram of bauxite than the source. This flow comes
-from a legacy inventory and is not a measured ore assay. The reported
-alumina yield depends on refining and does not establish the mine-gate
-product's moisture or grade. Neither quantity supports a conversion factor.
+The seven approved mine-gate bauxite links preserve the mass of
+prepared ore as shipped. They do not establish an exact moisture
+content or dry-mass equivalent for the native product. The native
+aluminium-in-ground flow and the reported downstream alumina yield
+are not ore assays and cannot supply a conversion factor. Delivered
+markets remain separate because the mine-gate inventory does not
+include transport to the refinery.
 `European Aluminium environmental profile, Tables 3-2 and 3-3 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=23>`_,
 `Swiss aluminium inventory, Tables 3.1 and 3.2 <https://www.dflca.ch/inventories/Hintergrund/Stolz_Frischknecht_2016-Oekobilanz-Aluminium-Bauprodukte_v1.0-Web.pdf#page=12>`_.
 
@@ -24560,12 +24557,23 @@ chloride-process titanium dioxide pigment. The native pigment inventory
 aggregates extraction, incoming transport and production. The underlying
 supplier breakdown is confidential. Sulfate pigment cannot use the
 native mixed-route inventory, and chemical upgrading of synthetic rutile
-cannot use an inventory for mined rutile concentrate. Iron sinter links
-remain open while the moisture basis and treatment of fines are checked.
+cannot use an inventory for mined rutile concentrate.
 `European aluminium inventory, chapter 3
 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf>`_,
 `Titanium dioxide inventory, chapter 85
 <https://www.scribd.com/document/1003674374/08-Chemicals-Ecoinvent%E6%95%B0%E6%8D%AE%E5%BA%93>`_.
+
+Three links to the European iron-sinter producer are rejected. The
+source report gives inputs per tonne of graded sinter and describes
+return fines separately. In UVEK, the European process buys its own
+graded output for both return-fines streams. Brightway therefore runs
+about 1.46 kg of the process to supply a 1 kg demand, even though the
+published inputs were already given per tonne of graded output. A
+foreground multiplier would not correct that accounting. The native
+global alternative has no such loop, but its output moisture is not
+documented. It remains pending for the global market.
+`European iron and steel BAT reference, Table 3.2 <https://prtr-es.es/data/images/ironandsteel_adopted_03_2012pdf.pdf#page=121>`_,
+`FOEN steel inventories, Tables 2 and 3 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=18>`_.
 
 The plastics review retains the expansion service, with polymer supplied
 separately, and the matching factory processes for glazing sealant and

@@ -25490,10 +25490,10 @@
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 23},"identity": ["Treatment, pig iron production effluent, to wastewater treatment, class 3","Treatment, pig iron production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "03afd79ff04be4b68487e40a4ada4a9df539b75cd139da70328aaedab73c9e1a","metadata_sha256": "3788a44e5c15e8eaf874ce07a9c1b6290f181e41675ee7b96ca3c43ab4eaa386","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "blast-furnace sinter moisture basis",
+      "disposition": "reject",
+      "family": "European iron sinter repeats already normalized return fines",
       "fingerprint": "7731d7d9c7952a9ee617c36a3ef74715096b5605dd9967b21480d24bf1700bb0",
-      "reason": "The source and target supply iron sinter as feed to a blast furnace. The exact source reference includes about 5% water. The native offers the appropriate production stage but gives no separate moisture basis. Confirm the comparable kilograms. The global source market adds no further transport.",
+      "reason": "The source reference records about 5% free moisture. The native European reference gives no output moisture. The published input factors are per tonne of graded sinter. The native process nevertheless purchases its own graded output to represent internal and blast-furnace return fines. The two self-links sum to 0.314 kilogram per declared kilogram of output. They make a one-kilogram demand run about 1.46 kilograms of the process, although the reported inputs already refer to graded output. Reject this proposed default. Changing the foreground amount would change physical demand and would not fix the fines accounting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and a Brightway unit demand; https://prtr-es.es/data/images/ironandsteel_adopted_03_2012pdf.pdf#page=121 (Table 3.2, graded output and distinct return fines); https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=18 (European sinter inventory Table 3).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 23},"identity": ["iron sinter production","iron sinter","RER","kilogram"],"inventory_sha256": "4cb5fea7fd4e1279c0a4940ccc5199e8a53a26da0dcbb064c4b38c437687c8ea","metadata_sha256": "3ef9a630b2d9b5dc25894e7bb17f153be0be506e062a769968cbf5cb1cd8e1f6","reference_outputs": [[1.0,true]]
         },
@@ -58549,9 +58549,9 @@
         }
       ],
       "disposition": "pending",
-      "family": "blast-furnace sinter moisture basis",
+      "family": "global iron sinter output moisture remains unverified",
       "fingerprint": "4876094fde09e93d868ba9d9eb927f5b49595fa1307aaa3aa0c872b0954c54b2",
-      "reason": "The source and target supply iron sinter as feed to a blast furnace. The exact source reference includes about 5% water. The native offers the appropriate production stage but gives no separate moisture basis. Confirm the comparable kilograms. The global source market adds no further transport.",
+      "reason": "The source market passes through one positive kilogram of rest-of-world sinter with about 5% free moisture, before any separate distribution. The UVEK global process represents at-plant sinter and contains iron ore transport into production, not customer delivery. It does not contain the European self-links for return fines. Its reporting basis and output moisture are not documented, so the match remains pending rather than borrowing the European graded-output documentation. Do not infer a dry-mass correction or approve the European process as an alternative. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references; https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=87 (global and European models distinguished).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for iron sinter","iron sinter","GLO","kilogram"],"inventory_sha256": "0783776836ab6f9bbb31c19fca1a91ba814e08a02822e28356d1512fd9ca8fb5","metadata_sha256": "c569c0e2156ce9464071ad4be985ec53cdc0ed49fe05677cbbc24b707fd0cabe","reference_outputs": [[1.0,true]]
         },
@@ -228780,10 +228780,10 @@
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["Quicklime, in pieces, loose, at plant","Quicklime, in pieces, loose, at plant","CH","kilogram"],"inventory_sha256": "a7b6ea6c17eeee0cd6509fb03048954ab233e8b17212a949f13a4d0afa218974","metadata_sha256": "87b6c636b5abf86e9912d5709ede43bcece858d45b268d79d4ce53ee91fac8fd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Indian iron sinter reference grade and separately used fines",
+      "disposition": "reject",
+      "family": "European iron sinter repeats already normalized return fines",
       "fingerprint": "144b9dfc0781f4ed671c1ab9c2d8df9c2462a5666bbfb66482126b2820351832",
-      "reason": "Both make blast-furnace sinter from ore and coke. The source describes a separate quantity of usable fines and reports a dry reference. The native plant represents European production with an explicit sinter feed. Verify whether its reference is on the same dry grade and whether that input represents the same net separation of fines.",
+      "reason": "The Indian source has a dry reference and describes separately usable fines. The native European reference gives no dry-mass specification and does not supply the separate fines. The published input factors are per tonne of graded sinter. The native process nevertheless purchases its own graded output to represent internal and blast-furnace return fines. The two self-links sum to 0.314 kilogram per declared kilogram of output. They make a one-kilogram demand run about 1.46 kilograms of the process, although the reported inputs already refer to graded output. Reject this proposed default. Changing the foreground amount would change physical demand and would not fix the fines accounting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and a Brightway unit demand; https://prtr-es.es/data/images/ironandsteel_adopted_03_2012pdf.pdf#page=121 (Table 3.2, graded output and distinct return fines); https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=18 (European sinter inventory Table 3).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 11},"identity": ["iron sinter production","iron sinter","IN","kilogram"],"inventory_sha256": "5de9164e24a0bd90e2294ccafb4564240b6f5413c06beef5044f636111251837","metadata_sha256": "66c7ea2508cffeddea5eb63f065c9c450ec3e2d63c4327dc05ecfc5d85d51733","reference_outputs": [[1.0,true]]
         },
@@ -291076,10 +291076,10 @@
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 23},"identity": ["Treatment, pig iron production effluent, to wastewater treatment, class 3","Treatment, pig iron production effluent, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "03afd79ff04be4b68487e40a4ada4a9df539b75cd139da70328aaedab73c9e1a","metadata_sha256": "3788a44e5c15e8eaf874ce07a9c1b6290f181e41675ee7b96ca3c43ab4eaa386","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "blast-furnace sinter moisture basis",
+      "disposition": "reject",
+      "family": "European iron sinter repeats already normalized return fines",
       "fingerprint": "07b0aaae01d376ec4a8360b1fceb5ea4ed60f62d44d7a752ee25a61dda66931e",
-      "reason": "The source and target supply iron sinter as feed to a blast furnace. The exact source reference includes about 5% water. The native offers the appropriate production stage but gives no separate moisture basis. Confirm the comparable kilograms. The global source market adds no further transport.",
+      "reason": "The source reference records about 5% free moisture. The native European reference gives no output moisture. The published input factors are per tonne of graded sinter. The native process nevertheless purchases its own graded output to represent internal and blast-furnace return fines. The two self-links sum to 0.314 kilogram per declared kilogram of output. They make a one-kilogram demand run about 1.46 kilograms of the process, although the reported inputs already refer to graded output. Reject this proposed default. Changing the foreground amount would change physical demand and would not fix the fines accounting. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and a Brightway unit demand; https://prtr-es.es/data/images/ironandsteel_adopted_03_2012pdf.pdf#page=121 (Table 3.2, graded output and distinct return fines); https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=18 (European sinter inventory Table 3).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 100},"identity": ["iron sinter production","iron sinter","RoW","kilogram"],"inventory_sha256": "a0e561226a30106763d67c77b0a7eb51a6aad9f77afef6098607c77283eed0d3","metadata_sha256": "95ff0144b4f788941c2d1f4970550edd8d03c5ea13ec7cffa64a561d7c4a1488","reference_outputs": [[1.0,true]]
         },
