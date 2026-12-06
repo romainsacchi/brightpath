@@ -23824,6 +23824,19 @@ and baling links that change the weight and wrapping of the reference bale.
 The market for the two-row planting service is retained because its suppliers
 perform the same operation and the market adds no transport or losses.
 
+The US field-spraying service now uses the Swiss operation at medium
+confidence. It inherits the equipment and shed inputs of the reviewed
+Québec inventory and uses a different fuel and combustion model. The
+substitution preserves the hectare and excludes the separately supplied
+plant protection product. The native inventory uses about 2.8 times as
+much diesel and its supplier-level climate score is about 41% higher.
+It is a generic equipment service, not a proxy for local fuel use or
+emissions. The Brazilian and rest-of-world short operations and the
+Canada-without-Québec variant remain blocked by rejected defaults.
+They use less than one tenth of the native tractor and implement
+capacity per hectare, as well as different fuel intensities.
+`TEXBIAG, field operations and separate plant protection inputs <https://www.belspo.be/belspo/ssd/science/Reports/FinalReport_TEXBIAG_20110307%20annexes_ML.pdf#page=15>`_.
+
 Four additional links cover conventional row planting and drill sowing, both
 at the producer and at the corresponding market. The Swiss two-row planter
 uses about 6.4 times as much diesel per hectare as the US model, while the
@@ -26841,10 +26854,12 @@ The European and RoW planed softwood sawmill mixes at 20% wood moisture
 can use the native Swiss planed mix by cubic metre. The exact beam, board
 and lath suppliers agree on the drying and planing steps. The Swiss mix
 uses different weighting, wood sourcing and power. Neither aggregate is
-a delivered market. The RoW raw softwood and hardwood mixes stay open.
-In those cases the Swiss candidate changes the mix of air and kiln drying
-and, for hardwood, the dominant size class. The planed approval does not
-apply to the raw mixes.
+a delivered market. The proposed links for the two RoW raw sawmill mixes
+are rejected. The native softwood mix uses about 62% less electricity
+and wood fuel in the checked drying inputs. The native hardwood mix
+uses about 70% more and supplies mostly beams rather than mostly boards.
+The European native mixes use the same drying split as the Swiss ones.
+The planed approval does not apply to the raw mixes.
 `Werner, wood inventory report, annex pp. 224–226 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224>`_.
 
 The RoW wet-process hardboard and the Quebec and RoW wet-and-dry

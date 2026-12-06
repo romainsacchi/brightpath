@@ -107684,10 +107684,10 @@
       }
     },
     "bp-2e660c2b600cf741": {
-      "disposition": "pending",
-      "family": "field sprayer equipment and service",
+      "disposition": "reject",
+      "family": "field spraying equipment intensity differs from the Swiss operation",
       "fingerprint": "7ab0d180d48044c350b54369c12321d5219067fd2cc903608a2fa93e30e45fdd",
-      "reason": "The source describes a field spraying operation of about 0.11 hours per hectare and accounts for much less sprayer and tractor capacity. Evidence is needed on how the Swiss 15 m model represents this short field operation.",
+      "reason": "Both references supply a positive hectare of field spraying and exclude the plant protection product. The Brazilian short operation, also used in the rest-of-world model, needs less than one fifth of the Swiss diesel per hectare. The source charges less than one tenth of the Swiss tractor and implement capacity. The native inventory describes a different field-operation model, not just a different fuel geography. Reject the default supplier without altering the reviewed generic spraying approvals. An application-specific match needs a verified operation rate and machinery basis. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://www.belspo.be/belspo/ssd/science/Reports/FinalReport_TEXBIAG_20110307%20annexes_ML.pdf#page=15 (field operation distinguished from pesticide provision).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["application of plant protection product, by field sprayer","application of plant protection product, by field sprayer","BR","hectare"],"inventory_sha256": "395a069fb658dcec763a8970a224caf2c38f32bc26b69620e7930a36bde69ec2","metadata_sha256": "202ad0ce6841286ab72fd4f33410da97d7d014bfcfb390362a8682741febd761","reference_outputs": [[1.0,true]]
         },
@@ -137557,10 +137557,10 @@
       }
     },
     "bp-3a5c0faef0460c6e": {
-      "disposition": "pending",
-      "family": "field sprayer equipment and service",
+      "disposition": "reject",
+      "family": "field spraying equipment intensity differs from the Swiss operation",
       "fingerprint": "4649fbf379bb729b40d4e609adc8f12d4d4748250b5b5481fd5687b272fd31d3",
-      "reason": "The source describes a field spraying operation of about 0.11 hours per hectare and accounts for much less sprayer and tractor capacity. Evidence is needed on how the Swiss 15 m model represents this short field operation.",
+      "reason": "Both references supply a positive hectare of field spraying and exclude the plant protection product. The Canada-without-Québec production keeps the low Brazilian machinery intensities but uses more than five times the Swiss diesel per hectare and a different combustion estimate. It is not the separately approved Québec dataset. The source charges less than one tenth of the Swiss tractor and implement capacity. The native inventory describes a different field-operation model, not just a different fuel geography. Reject the default supplier without altering the reviewed generic spraying approvals. An application-specific match needs a verified operation rate and machinery basis. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://www.belspo.be/belspo/ssd/science/Reports/FinalReport_TEXBIAG_20110307%20annexes_ML.pdf#page=15 (field operation distinguished from pesticide provision).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["application of plant protection product, by field sprayer","application of plant protection product, by field sprayer","Canada without Quebec","hectare"],"inventory_sha256": "a97fbd6dcc1bb5de367e89313c14b62a1ba022a35e90c5e0c432911a9c3582f4","metadata_sha256": "9b2f6a5db1b462bdcd5ab846d611b8a1c50c8d9c69b1d4b523ccc119d1e10877","reference_outputs": [[1.0,true]]
         },
@@ -149469,10 +149469,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, softwood, wet, measured as dry mass, at sawmill","Wood chips, softwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "26b1bd6258638b45fbdc3fcfc6bf0bb2a2e3a0eab83380da48e360640672ca10","metadata_sha256": "52d804068d21405db94d4a8a7226fe9f1110aaefee37ca99c7237d5d97184f4a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "sawnwood production mix at the sawmill",
+      "disposition": "reject",
+      "family": "rest-of-world raw sawmill mix changes the drying operation",
       "fingerprint": "c70360fcfc215ec172260eec7dbe56aadd1cc6314dcf2b3a194b67a0c650046e",
-      "reason": "The same positive cubic metre and raw 20%-moisture grade do not resolve the production split. Read-only dependency checks show the RoW aggregate predominantly kiln-dries its softwood whereas Swiss UVEK predominantly air-dries it. At like-for-like component level the basic kiln processes align, but the aggregate changes the amount of kiln heat, wood fuel and electricity per reported volume as well as their regional sourcing. Keep this pending a representative raw mix or a quantified materiality check. The planed mix has different drying shares and is not evidence for this aggregate. Evidence: exact ecoinvent 3.12 and UVEK 2025 unit processes and component witnesses; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224 (sawmill production mixes).",
+      "reason": "The positive cubic metre of raw sawnwood at 20% wood moisture and the mill-gate boundary agree. The source chiefly uses kiln drying, while the native candidate chiefly uses open-air drying. The checked first-tier drying inputs use about 62% less electricity and wood fuel per cubic metre in the native mix. The European native mix has the same drying split and does not fix this difference. Reject the default candidate for this rest-of-world production mix. It does not change existing decisions for planed, European or Swiss production. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventories and linked drying components; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=44 (air and kiln drying at the sawmill).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["sawnwood production, softwood, raw, dried (u=20%)","sawnwood, softwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "c0bc2780aca9b8a5424b2e8ec4e24283c09e4293a44dbc7944127125e686cfe4","metadata_sha256": "a421de186477aee659fac308d90a6f3c2a94484fc9a9011158620a276f8107c4","reference_outputs": [[1.0,true]]
         },
@@ -201379,10 +201379,10 @@
       }
     },
     "bp-55acd0e7fd9be061": {
-      "disposition": "pending",
-      "family": "field sprayer equipment and service",
+      "disposition": "reject",
+      "family": "field spraying equipment intensity differs from the Swiss operation",
       "fingerprint": "d2d5d02d2e0615872c2a2b928a23f5d0df1d3f1f283441559ae1784ee8858320",
-      "reason": "The source describes a field spraying operation of about 0.11 hours per hectare and accounts for much less sprayer and tractor capacity. Evidence is needed on how the Swiss 15 m model represents this short field operation.",
+      "reason": "Both references supply a positive hectare of field spraying and exclude the plant protection product. The Brazilian short operation, also used in the rest-of-world model, needs less than one fifth of the Swiss diesel per hectare. The source charges less than one tenth of the Swiss tractor and implement capacity. The native inventory describes a different field-operation model, not just a different fuel geography. Reject the default supplier without altering the reviewed generic spraying approvals. An application-specific match needs a verified operation rate and machinery basis. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://www.belspo.be/belspo/ssd/science/Reports/FinalReport_TEXBIAG_20110307%20annexes_ML.pdf#page=15 (field operation distinguished from pesticide provision).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["application of plant protection product, by field sprayer","application of plant protection product, by field sprayer","RoW","hectare"],"inventory_sha256": "cf896d75b6c59482098d127750e82cf1394bbced5ad788e393bfeb3b003a63c6","metadata_sha256": "6ad9d9b8360807dda2331778817231aea3be61f8d77fe306f3eb1a55d59fb1b0","reference_outputs": [[1.0,true]]
         },
@@ -202709,10 +202709,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "sawnwood production mix at the sawmill",
+      "disposition": "reject",
+      "family": "rest-of-world raw sawmill mix changes the drying operation",
       "fingerprint": "461f0db1eac47f1e552047ddfa0fbc9feea0efc32130c9ed4c6f00beaad1711d",
-      "reason": "The same positive cubic metre and raw 20%-moisture grade do not resolve the hardwood mix. Local component identities show that the dominant size class differs and that kiln versus air drying is distributed differently across the size classes. The wood and power sourcing are non-Swiss in the RoW source. Keep this pending a review of the resulting drying burden and forestry boundary. Do not inherit the planed softwood approval. Evidence: exact ecoinvent 3.12 and UVEK 2025 unit processes and component witnesses; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=224 (sawmill production mixes).",
+      "reason": "The positive cubic metre of raw sawnwood at 20% wood moisture and the mill-gate boundary agree. The source uses boards as its dominant class and about half kiln drying. The native candidate uses beams as its dominant class and about four-fifths kiln drying. The checked first-tier drying inputs use about 70% more electricity and wood fuel per cubic metre in the native mix. The European native mix has the same drying split and does not fix this difference. Reject the default candidate for this rest-of-world production mix. It does not change existing decisions for planed, European or Swiss production. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 signed inventories and linked drying components; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=44 (air and kiln drying at the sawmill).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["sawnwood production, hardwood, raw, dried (u=20%)","sawnwood, hardwood, raw, dried (u=20%)","RoW","cubic meter"],"inventory_sha256": "70b4bd875dfa11890dda8956fc469f2d30407734f56e7b0f62b9202df8529386","metadata_sha256": "ce0226544c818c6ca4910f06e85392f6ee78069ffe81a2d6214a8f6fe3733911","reference_outputs": [[1.0,true]]
         },
@@ -518677,10 +518677,11 @@
       }
     },
     "bp-de8d3a361fb62f2c": {
-      "disposition": "pending",
-      "family": "field sprayer equipment and service",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "US field spraying uses the reviewed Québec machinery model",
       "fingerprint": "32c477fa9f773b8fd4ee6ddc8ac3b1417cefdd570194e1965e37ed268ce8527b",
-      "reason": "The source describes self-propelled and fuelled sprayers. The UVEK inventory describes a 15 m tractor rig. The work rates and spray application service need comparison beyond the reference hectare.",
+      "reason": "Both references supply a positive hectare of field spraying and exclude the plant protection product. The exact US process inherits the machinery and shed inputs of the reviewed Québec operation, and native UVEK uses the same quantities per hectare. The US process changes the fuel and combustion model. Use the Swiss tractor spraying operation only as a generic equipment service, retaining the hectare and any separate pesticide demand and field emissions. The native supplier uses about 2.8 times as much diesel and scores about 41% higher for EF 3.1 climate change. It is not a proxy for US fuel use, equipment configuration or local releases. Evidence: exact installed ecoinvent 3.12 cut-off and UVEK 2025 signed references; https://www.belspo.be/belspo/ssd/science/Reports/FinalReport_TEXBIAG_20110307%20annexes_ML.pdf#page=15 (field operation distinguished from pesticide provision).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["application of plant protection product, by field sprayer","application of plant protection product, by field sprayer","US","hectare"],"inventory_sha256": "ca22377d07912a3254daceb031a504f7513ae947a649638b343043917c7ab1fb","metadata_sha256": "ca8d655e11034549881b1097938328802b3c8b098c6175dffdb231e56e07db4c","reference_outputs": [[1.0,true]]
         },

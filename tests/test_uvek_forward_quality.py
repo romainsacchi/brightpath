@@ -690,7 +690,36 @@ def test_planed_softwood_preserves_grade_and_does_not_unlock_raw_sawmill_mixes()
         (finding,) = [
             issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"
         ]
-        assert finding.details["disposition"] == "pending" and "kiln" in finding.message
+        assert finding.details["disposition"] == "reject" and "kiln" in finding.message
+
+
+def test_field_spraying_keeps_matching_equipment_service_separate_from_other_work_rates():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    us = {**rule("bp-de8d3a361fb62f2c")["source"], "type": "technosphere", "amount": 1.25}
+    doc = foreground(us)
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == original and len(result.value.data) == 1
+    exchange = result.value.data[0]["exchanges"][1]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "Application of plant protection products, by field sprayer",
+        "CH",
+        "hectare",
+        1.25,
+    )
+
+    rejected = ("bp-2e660c2b600cf741", "bp-3a5c0faef0460c6e", "bp-55acd0e7fd9be061")
+    mixed = foreground(us, *({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in rejected))
+    original = deepcopy(mixed.data)
+    result = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not result.succeeded and result.value is mixed and mixed.data == original and not result.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
 
 
 def test_dried_pea_proxies_preserve_the_farm_gate_and_do_not_drop_irrigation():
