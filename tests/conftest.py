@@ -136,6 +136,8 @@ def authored_uvek_review(monkeypatch, request):
         resource = request.module.chemical_markets_authoring_resource()
     elif module_name == "test_uvek_chemical_steam_39":
         resource = request.module.chemical_steam_authoring_resource()
+    elif module_name == "test_uvek_direct_waste_services_39":
+        resource = request.module.direct_waste_authoring_resource()
     elif use_original_sign_case or module_name in {
         "test_uvek_additional_cutoff_waste_markets",
         "test_uvek_antifouling_omissions",

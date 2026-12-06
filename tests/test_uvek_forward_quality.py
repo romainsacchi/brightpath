@@ -66,6 +66,26 @@ def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rul
     )
 
 
+def test_historical_zambian_tailings_approval_cannot_bypass_current_foreground_scope():
+    from brightpath import DATA_DIR
+
+    review = json.loads((DATA_DIR / "export/uvek_direct_waste_services_39_review.json").read_text())
+    historical = next(row for row in review["records"] if row["rule_id"] == "bp-d79552cf92e20874")
+    doc = foreground({**historical["rule"]["source"], "type": "technosphere", "amount": -2.5})
+    before = deepcopy(doc.data)
+    policy = replace(
+        MigrationPolicy.permissive(),
+        approved_compatibility_rules=(historical["scope_fingerprint"],),
+    )
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert not result.succeeded and result.value is doc and doc.data == before
+    assert any(
+        issue.details.get("rule_id") == historical["rule_id"]
+        and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in result.report.issues
+    )
+
+
 def test_average_european_hypochlorite_preserves_active_mass_without_approving_markets():
     key = "bp-cc1cb75b69fb6c61"
     catalog = PackageCatalogProvider()
