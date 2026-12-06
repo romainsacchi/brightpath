@@ -14128,6 +14128,51 @@ def test_ronnskar_dry_carbonate_scope_does_not_cover_green_liquor():
         )
 
 
+def test_bat4ever_copper_beneficiation_maps_only_the_published_generic_auxiliary():
+    rule_id = "bp-1d21220403ae07ee"
+    owner = {
+        "name": "sulfide ore beneficiation",
+        "reference product": "copper concentrate from sulfide copper ore (pyrometallurgy)",
+        "location": "CL",
+        "unit": "kilogram",
+    }
+    purchase = {
+        **rule(rule_id)["source"],
+        "type": "technosphere",
+        "amount": 0.0276,
+        "comment": "Source 0.Cu!A44; published amount 0.0276 kilogram. "
+        "Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+    }
+    dataset = {
+        **owner,
+        "code": "b75c68f56d28513588b9a6ff88d2ae51",
+        "exchanges": [{**owner, "type": "production", "amount": 1}, purchase],
+    }
+    doc = foreground().replace(data=[dataset])
+    policy = MigrationPolicy.permissive()
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    _, reagent = converted["exchanges"]
+    assert reagent["name"] == reagent["reference product"] == "Chemicals inorganic, at plant"
+    assert (reagent["location"], reagent["unit"], reagent["amount"]) == ("GLO", "kilogram", 0.0276)
+    assert doc.data[0]["exchanges"][1] == purchase
+
+    for wrong in (
+        {**dataset, "code": "another-copper-process"},
+        {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "comment": "PAC coagulant"}]},
+        {**dataset, "exchanges": [*dataset["exchanges"], dict(purchase)]},
+    ):
+        invalid = doc.replace(data=[wrong])
+        blocked = execute_background_migration(invalid, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is invalid and not blocked.report.changes
+        assert any(
+            issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+            for issue in blocked.report.issues
+        )
+
+
 def test_ronnskar_coagulant_uses_one_wet_recipe_for_six_exact_purchases():
     rule_id = "bp-1d21220403ae07ee"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
