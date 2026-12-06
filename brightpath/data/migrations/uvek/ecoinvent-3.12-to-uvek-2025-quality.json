@@ -1,5 +1,131 @@
 {
   "decisions": {
+    "bp-5332ec20395901ed": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 4}, "identity": ["heat production, untreated waste wood, at furnace 1000-5000 kW", "waste wood, untreated", "CH", "kilogram"], "inventory_sha256": "558c25b37746ca611a9584d2662768f9cae5072b2a478beada02cd0b654bf6d6", "metadata_sha256": "7c08f0d658f8d11768a6c62958fca57d5c835bcb91c64cabcbc3d05b051ff761", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "a4e93431662bf0fc5b829d79a3acff502f99578a80f0355020691c19a754c2ae",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["heat production, untreated waste wood, at furnace 1000-5000 kW", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "2063ac62dd7398fe083e03e1dcb6e48e4e53650b2cc36355765b340f8dc1949a", "metadata_sha256": "febbaa33e61761cac909bf317b7039fd0cc1364a17d5d2dc454f3cec025a02c9", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-8708ed72d7c425c3": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 13}, "identity": ["heat production, untreated waste wood, at furnace 1000-5000 kW", "waste wood, untreated", "RoW", "kilogram"], "inventory_sha256": "6d44a771a482b35eb423fb5dd4eea27501567fe5cf67ab9a6d22a3100e917a9e", "metadata_sha256": "31b3b44ea1f2e96ca6d1728993eb68ab230bef92e8861926dde932f8973c6b5d", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "9c7d3843b1231f07b43003f547a4e989933a8c2525704e7352a126b9ae37342b",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["heat production, untreated waste wood, at furnace 1000-5000 kW", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "6ab1236e87609470a7668c9ea3c6867818d535fe4e4780112523062a9c09311d", "metadata_sha256": "383b382ae4857d064974b1e434114f2258ad104eaf59ae9edd1688d0f612dc93", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-1c9d348a3c1bec86": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 4}, "identity": ["heat production, untreated waste wood, at furnace 1000-5000 kW, state-of-the-art 2014", "waste wood, untreated", "CH", "kilogram"], "inventory_sha256": "720aa10bcf0a44f10d0941fb848f8bdaa3ca02772435da1836b4de10433ca52f", "metadata_sha256": "4f910049ed1a4a677124927c9377da4ca8f2411b0534b35864d83be8e692aaa8", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "9d563e6e77b7241220fcb841ef6ee016913d76b1fa330ff6478dd18c0000188f",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["heat production, untreated waste wood, at furnace 1000-5000 kW, state-of-the-art 2014", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "b3baa172b590cbd07d3e5c709211399bce521a4c61cda7a395a172cc899c71ea", "metadata_sha256": "bc05061d4a9c90b0b31ddeb402ea937c6b8ab08916dc36b6ccf8906c84206220", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-59e8b3d4679ac180": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 13}, "identity": ["heat production, untreated waste wood, at furnace 1000-5000 kW, state-of-the-art 2014", "waste wood, untreated", "RoW", "kilogram"], "inventory_sha256": "a2b427faac7f59d8d01b52e06548fd064d4576025c53b22cdc8e43980e3e455c", "metadata_sha256": "555b5c290bee8e3663046bacc544fbe63c0cdab22b639fcaf5c52013ab007245", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "f059691eb82142c58f12d645762650a6cfd02e8761aebe6eea34bb2474b5e59e",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["heat production, untreated waste wood, at furnace 1000-5000 kW, state-of-the-art 2014", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "d3cd57b4069af6c18f4785be05ae30f47d6364b0ece719516f7fe0021ebc1bde", "metadata_sha256": "45f0c0414e94ba96ffdee377fe259561fb3035d2cf01e4bc31ba246a7bb4e25c", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-e7d11a043e15ff00": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 45, "production": 1, "technosphere": 36}, "identity": ["treatment of bilge oil, hazardous waste incineration, with energy recovery", "bilge oil", "RoW", "kilogram"], "inventory_sha256": "a91286f075b945b394bb15eff11da0ad88173b7fe813a2ab004506173842b686", "metadata_sha256": "e5f44cec445713d1395314bf5888795b270c3834bc45e1e8cf94219a01e39c61", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "7befcbc17238e3fe8a9a7d12256ca3f5ba691e6966036d4357138cd5ee720758",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of bilge oil, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "57537cee71914556706bb939a9398b84db5a2421628fd899d6a791e3dc4b2352", "metadata_sha256": "602f23012e636272a7c4a31ccdc9e32ad168dceb7ccb80f664dc0b917e5a17f4", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-f5220870026766cd": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 98, "production": 1, "technosphere": 37}, "identity": ["treatment of fly ash and scrubber sludge, hazardous waste incineration, with energy recovery", "fly ash and scrubber sludge", "RoW", "kilogram"], "inventory_sha256": "8a1ac1c9a05bd371edc06595936642bda872d10e2e5820a68cbcf3e9d5d90c49", "metadata_sha256": "355534fca7464c2651b0386a09d7b24d56e4c674a8435cec99532afffedea424", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "7b234a0abcab4be6a611506ebc02b5b56649c4967e908c2c6b7ba4394c027780",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of fly ash and scrubber sludge, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "02619a4db672809d76a0c40e3ea962aba6a6c1a13028abdd363027b814713683", "metadata_sha256": "5034306daccb7773c3e510ab6651d33efc7a96fd5448adf6b7a4d8f41a7d8002", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-931d6312257670c4": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 59, "production": 1, "technosphere": 37}, "identity": ["treatment of hazardous waste, hazardous waste incineration, with energy recovery", "hazardous waste, for incineration", "RoW", "kilogram"], "inventory_sha256": "929139b02d564768051954cfabb7882b022479018d184c81a98b7852863f888f", "metadata_sha256": "b007da7d91dd15daf25f4bfa66aa66a72f5df790115aafd8f7a05fdbb2149b83", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "5b8d3dbe6be84fe8cee1ca738d27ca8007011d6fa87c210ae2075fbe818cbb96",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of hazardous waste, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "c180a7facaa4dd68dc26c875a1efc27426245904a1f1f7bdc0c4f5a0614894f8", "metadata_sha256": "a61e975cb52540a845ba5855b5b434adef34a96328f23b354959de05fae8bf16", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-bf8bbf80a5602a9d": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 47, "production": 1, "technosphere": 37}, "identity": ["treatment of refinery sludge, hazardous waste incineration, with energy recovery", "refinery sludge", "RoW", "kilogram"], "inventory_sha256": "9cd8e17b9c776eefa94cee635e46433e4d2b560788f980d977c6e0dd7f83802b", "metadata_sha256": "7ed9dca101124470f417bbf9ceaf0e4888b345bc39e49a76d03ff1a665b6bb25", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "1ca49418ea3edd41bee92f55e672cbf1f5bcb2a60a53efd64685f9a853152db9",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of refinery sludge, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "8169bfe4bde596e7b0e7792a8368d25976e878b46fcc70a61b2fc6e05ef5c4e2", "metadata_sha256": "f4d5df79f6cc9bb2a616b87bbf802eb2128c0616e8ee956c9468903346821f68", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-e991805ec7d1195b": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 21}, "identity": ["treatment of spent antifreezer liquid, hazardous waste incineration, with energy recovery", "spent antifreezer liquid", "RoW", "kilogram"], "inventory_sha256": "6e6b8d5c7a5c2f15fba07e28ad1d6b443bda4c4546ce5d95277bcabdabbdce2c", "metadata_sha256": "025dd79e844a329bca22620a534fac6454799ede0cbd7e47606b932c1372e9ae", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "a46047beff40bf52d7cd242df6c7f6a62766ddf592a82a9182a6c6864c1285d4",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of spent antifreezer liquid, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "ccc2dabe3a874166f149614a607a11b85309e69647f3adb3852ffd3db4bbbeea", "metadata_sha256": "98e8bf138c3c6c10a4ff5b9ecc6772e03db801553ed29b10cadbb770173d9b8d", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-a42bb3c098eea7c9": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 52, "production": 1, "technosphere": 36}, "identity": ["treatment of spent solvent mixture, hazardous waste incineration, with energy recovery", "spent solvent mixture", "RoW", "kilogram"], "inventory_sha256": "477a96e1ae1298434bca7d8a721ac738f35e09d992a976c73b4d8383629a7bc6", "metadata_sha256": "f28ae97a8ba37f74fc02c6453d052091dd95fe4c172d28152e58dc3dd31cfd9a", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "aff95117e6247d3074070e3f7eba2e848a275b010bc355e142a70da6a7037287",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of spent solvent mixture, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "4a79eebec162a48f31366e650389b1f4944cda697d4f0e2d47f7decbc462b80e", "metadata_sha256": "a3fee9aa98fd4050b769470a43af23b89146eea0f39db654e801055618e42227", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-4fdee8c01d46d8b0": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 126, "production": 1, "technosphere": 41}, "identity": ["treatment of used capacitor, to hazardous waste incineration, with energy recovery", "used capacitor", "RoW", "kilogram"], "inventory_sha256": "c9125d593bc13a0d614761cbe60397b327e8916081347425f487e95b74b7bd87", "metadata_sha256": "168196b7144cf48a0b9cc3544a7505d3b25cdd96b0a50e5943375910e1d7b695", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "f10a50b2f4c4145353dda0f247d2d9384914498b1b8ea947f90b52a25fc592f7",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of used capacitor, to hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "fdba3192183662cbfd66687b0915dbc7f10179dc3335282967765acc71a4bea1", "metadata_sha256": "f3b3835e0f70b44d94807c5d00309109f63beb6a843f1b0bb01eb92f8ee07798", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-34080bc9df39b5d2": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 44, "production": 1, "technosphere": 23}, "identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery", "waste emulsion paint", "RoW", "kilogram"], "inventory_sha256": "2e90f2c5b35ed02e833f7e93a3567c044b09d03b9fe18ab5b8a8b37c77cd97b9", "metadata_sha256": "dfe70158613697631a4ad731a600bea3b9b94140aa00197d613ab7f0c1f8561f", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "293fb81760b45411a10c3b1ffea972d507ae9f82c74b21d1e85b10da9bb92916",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "225a4ed1e942239764b00258dd3ab8396e45b17847aa0eee833f6bb5eb0a2c2d", "metadata_sha256": "5668d345af5b611eb880976f199a8be91ee274194a37eb8c305dc1f32ab8d7b6", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-b395d85a64901e9c": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 23}, "identity": ["treatment of waste mineral oil, hazardous waste incineration, with energy recovery", "waste mineral oil", "RoW", "kilogram"], "inventory_sha256": "74db29b9acc8f161da1c1947eab5e8999535d7aaa41f40a8757bf93916a8a304", "metadata_sha256": "14249d5ea2a2684b7ef9e9013eabda07d28b4a5e4c965deea3fdf083b2079f4f", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "d3a0458c5b988870f6625d174388684a4ef9cdea0e1e090ba78ab03269e956c3",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste mineral oil, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "22f5d063f44c78da971cc26e3b5aa0123c11054f17738bb66c5279c2bc0f7783", "metadata_sha256": "54aa6d864b325def315250c22c02b066814357ef84af6548309646b9776b1483", "reference_outputs": [[1.0, true]]}}
+    },
+    "bp-fe8f6bf0f690b1de": {
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 46, "production": 1, "technosphere": 23}, "identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery", "waste paint", "RoW", "kilogram"], "inventory_sha256": "1d3b89c24901c4eff77a28dcb2152d2274f458eb61ea2cce346354a83ee48679", "metadata_sha256": "92c1587620a096421c580e7e0699dc183364d3fe53e3689149d8717a85f72749", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "5c7c075cba9ceeb00aca4c415cf0f377ebcc20ff4f27bafd892da6953e35c31a",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "c2a5fe67468fe206b52c106d16d54435d4c69735fe895ca6c96a92bc88f203b7", "metadata_sha256": "72cd0df9f9dfdf774530d06b32052468e1f6b5d46a39d142d6a8b53e4bf4f3c7", "reference_outputs": [[1.0, true]]}}
+    },
     "bp-191b150320471adf": {
       "confidence": "high",
       "dependency_witnesses": [
@@ -44816,22 +44942,13 @@
       }
     },
     "bp-13a860acad746ec6": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "fe7cbec6b42af8a00b67d04c8fd94d189775a3a44ed78e50bf4d3546ab37480b",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "201fa6e767c6f0bacc443bc1d65a8757089bf1f13653e89dd52fb5af85a1570d","metadata_sha256": "ad6600538d99d33f35ccdedb8a187f4b106b713b4ab9a79b48ddd8693338db3c","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 44, "production": 1, "technosphere": 13}, "identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery", "waste emulsion paint", "Europe without Switzerland", "kilogram"], "inventory_sha256": "bb739c362ad18bee086313b65e45d62e96476eefb6c89b5882c4259121b0e8b0", "metadata_sha256": "349905a211025341fdf3594445f91e5ee20107801e5328f8bcace8fb78e05ace", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "19dd02a8a1fc10ad15638f6a5a8d7f56a79de82cd264d6c78971d82f9cc83b6c",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "201fa6e767c6f0bacc443bc1d65a8757089bf1f13653e89dd52fb5af85a1570d", "metadata_sha256": "ad6600538d99d33f35ccdedb8a187f4b106b713b4ab9a79b48ddd8693338db3c", "reference_outputs": [[1.0, true]]}}
     },
     "bp-13ac9be19123e887": {
       "disposition": "reject",
@@ -109144,22 +109261,13 @@
       }
     },
     "bp-2f4fdf414f0c5de0": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "8530056b86d8dda9b46e1ed14022a9ea06c58ce2bf8d54621b947c3727f8c5dd",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of hazardous waste, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "cbb966e0d7a53d890285f419e2fb98699f690d8f2b1d3cc08f15062230537af2","metadata_sha256": "238ad36970207c34a806172c2bdf03174b002b9e550962a7cff3a74432d0e0f9","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 59, "production": 1, "technosphere": 19}, "identity": ["treatment of hazardous waste, hazardous waste incineration, with energy recovery", "hazardous waste, for incineration", "Europe without Switzerland", "kilogram"], "inventory_sha256": "84cfc7546cbffec3a926bf3fd1a186f151182a2aa0d5b0c39cb2ba60ad3fadc4", "metadata_sha256": "1e28c22a93559d20fb295fce11702fc89eaad013b3b80a97fcd8ccf5c97c981f", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "712fb622862cd3228364fb61f7067640e7f7c650b1b1b0003874efd1c1fb7820",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of hazardous waste, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "cbb966e0d7a53d890285f419e2fb98699f690d8f2b1d3cc08f15062230537af2", "metadata_sha256": "238ad36970207c34a806172c2bdf03174b002b9e550962a7cff3a74432d0e0f9", "reference_outputs": [[1.0, true]]}}
     },
     "bp-2f50ed1f69d3ce9e": {
       "disposition": "reject",
@@ -132915,22 +133023,13 @@
       }
     },
     "bp-38f94fa8ce8d7d2a": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "25d04af6d494f29d0ea6eff25cc308326bc027bc8f566e2f75d0146589dbd5a5",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "284d7f334580a598fbe7865919d1f09d0a10583c14918dedfae687e4dc39966e","metadata_sha256": "83f99f9e66c2243c759b968a449ef0af1b5ac0c64b5ad461eb211bad0106f6ec","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 44, "production": 1, "technosphere": 13}, "identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery", "waste emulsion paint", "CH", "kilogram"], "inventory_sha256": "171af26cd4cee604463ab37103397b9263efb23e1417ec239867abb08b69ee58", "metadata_sha256": "a37b1b72bf9202d9f9b812f8f9e87be2b4c7ece9d392fa3f316eea7971f6e641", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "33b7fdd5acd2a452cbbc3bc6e78c69fc3c3b05ec6bdd5825e64457836e5ce8de",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste emulsion paint, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "284d7f334580a598fbe7865919d1f09d0a10583c14918dedfae687e4dc39966e", "metadata_sha256": "83f99f9e66c2243c759b968a449ef0af1b5ac0c64b5ad461eb211bad0106f6ec", "reference_outputs": [[1.0, true]]}}
     },
     "bp-38fb316d91aebb85": {
       "disposition": "reject",
@@ -135095,22 +135194,13 @@
       }
     },
     "bp-39ce2f6b3aa5f81d": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "93b51c66d3eb854a149fda1444fa5ecaff481eb62256391015e32f3948de96c2",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of fly ash and scrubber sludge, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "0c3d85a3553a8eeb97416362c8679e6a0afa2aed238e23a2ca077ee8fb908933","metadata_sha256": "60c4b78a68e00a8f60842d63ed3c06eb9d8e62b4b9b6f1b1c6702a49c6ddbd38","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 98, "production": 1, "technosphere": 19}, "identity": ["treatment of fly ash and scrubber sludge, hazardous waste incineration, with energy recovery", "fly ash and scrubber sludge", "CH", "kilogram"], "inventory_sha256": "de032239468b4fc6fb62fa89f18eaa6d9856f28220ef5398b02879065696fd31", "metadata_sha256": "17c8fbf5560c19f4006c8834545aa8733b5afc562edf5600bd450582a2cdcf45", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "ffb64172a4e7b08a2c2d8130802db296637e937b508364e305945f7c59737456",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of fly ash and scrubber sludge, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "0c3d85a3553a8eeb97416362c8679e6a0afa2aed238e23a2ca077ee8fb908933", "metadata_sha256": "60c4b78a68e00a8f60842d63ed3c06eb9d8e62b4b9b6f1b1c6702a49c6ddbd38", "reference_outputs": [[1.0, true]]}}
     },
     "bp-39d026b1490da0ca": {
       "confidence": "medium",
@@ -140076,22 +140166,13 @@
       }
     },
     "bp-3bdea410442cdee8": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "82f6959d0fea822e5cb8c948516b7edde961a261c60f22d6b475c748221560c0",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of spent solvent mixture, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "09abbecd3bfb17de32f82a3b2f56c7c6f1291e475b8046b09045ea239fbdcfbe","metadata_sha256": "0ddc9bd51cf153a697922b4284c91dd8378801e0c9bdbe0e37501c0cc6e3f9b2","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 52, "production": 1, "technosphere": 18}, "identity": ["treatment of spent solvent mixture, hazardous waste incineration, with energy recovery", "spent solvent mixture", "Europe without Switzerland", "kilogram"], "inventory_sha256": "8e99a88f2d1bbdb95fa299c39ccd0af9a1a56cff822564266e87503501fe3a8b", "metadata_sha256": "3e3250cbde6116af088921bafa9078546462593e29cf45bc0cb60c4ab812f061", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "41bec47fe447529c74b69a8caa35ebb1582822f165b09deb8ac8ec80f5ae4cd3",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of spent solvent mixture, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "09abbecd3bfb17de32f82a3b2f56c7c6f1291e475b8046b09045ea239fbdcfbe", "metadata_sha256": "0ddc9bd51cf153a697922b4284c91dd8378801e0c9bdbe0e37501c0cc6e3f9b2", "reference_outputs": [[1.0, true]]}}
     },
     "bp-3bdfc43f4eb5e654": {
       "disposition": "reject",
@@ -249813,22 +249894,13 @@
       }
     },
     "bp-6a2f4dae8b1e2839": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "7a677489000eb3463bd1dd61f13bc46c4554687f94bf5f1bf1623b8fc4a604d8",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of fly ash and scrubber sludge, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "2055a77e008a544a81d3828839c0dda3f943c197d68acaa1c6ec6cdb86babb01","metadata_sha256": "3d3714570d44cefc93dc186b47365654f49c54d25fc5565085067252280c1f89","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 98, "production": 1, "technosphere": 19}, "identity": ["treatment of fly ash and scrubber sludge, hazardous waste incineration, with energy recovery", "fly ash and scrubber sludge", "Europe without Switzerland", "kilogram"], "inventory_sha256": "06653536cc6b538bb2841b696dc8c254db6a435926b2d2cf27277d0fd0a331a4", "metadata_sha256": "5c6afb82b1f7994eff6979b4c5a5edd7feb4d1dd371d825f8df55b2bd55ce2f9", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "ed8fc0f250624856be1cc1fafd6fa6fd90220cca49bbeceb114cad67928530f1",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of fly ash and scrubber sludge, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "2055a77e008a544a81d3828839c0dda3f943c197d68acaa1c6ec6cdb86babb01", "metadata_sha256": "3d3714570d44cefc93dc186b47365654f49c54d25fc5565085067252280c1f89", "reference_outputs": [[1.0, true]]}}
     },
     "bp-6a363a69096ce967": {
       "dependency_witnesses": [
@@ -289188,22 +289260,13 @@
       }
     },
     "bp-7a19aac2176aefae": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1},"identity": ["Heat from waste, at municipal waste incineration plant","Heat from waste, at municipal waste incineration plant","CH","megajoule"],"inventory_sha256": "b4f5819615fb9638afcbf4ff47346f4d853f4bfe024d6ec13ea9c4d979e6071c","metadata_sha256": "5a68f126e6e36a74cadac046db13d997ed62473a7112c26718a82f73205c9e55","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "15c38a9a8750912fea2372a3261357fb76fc52c009e6c57622fe4b5466638835",
-      "reason": "The ecoinvent heat reference carries no operating exchanges. The UVEK district heat service includes heat supply and delivery. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of refinery sludge, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "4c9a9386c9e966c5175cad2ad20c085a6c4999d5c215f6647afa99a41233e30d","metadata_sha256": "c7d382aaec187661e9d57773f9866ef250b029741fa8ad6ac890e584ce0d5d54","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, waste from municipal waste incineration","District heat, at consumer, waste from municipal waste incineration","CH","megajoule"],"inventory_sha256": "13c07731d55e823e2ddcc692579d52dd50deef7a7206ee291b4e0c3bbf9875fb","metadata_sha256": "58e92cc360d2e13e1ee9b6051eacc68474c249b33a12dbf02cfe5b6c1cdda58e","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 47, "production": 1, "technosphere": 19}, "identity": ["treatment of refinery sludge, hazardous waste incineration, with energy recovery", "refinery sludge", "Europe without Switzerland", "kilogram"], "inventory_sha256": "c94c62878809158dfd0459122ba32abe691c465175ef4853d77d6c3911f6ede8", "metadata_sha256": "1077bef16ced2dc60179ece7d38a942fc84591a45a7b99b9f5741ef73c8582ba", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "708ba2045414843741557a1ea0868a41331731acc77169c1fbbf97f0ae501655",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent heat reference carries no operating exchanges. The UVEK district heat service includes heat supply and delivery. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of refinery sludge, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "4c9a9386c9e966c5175cad2ad20c085a6c4999d5c215f6647afa99a41233e30d", "metadata_sha256": "c7d382aaec187661e9d57773f9866ef250b029741fa8ad6ac890e584ce0d5d54", "reference_outputs": [[1.0, true]]}}
     },
     "bp-7a19b8bce18972c5": {
       "confidence": "medium",
@@ -295231,22 +295294,13 @@
       }
     },
     "bp-7cbe14a96b6ab7ae": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "a0460f578af129fa7fbc989de0461eb11ee6fedeb29db9e68df24b24a2c8a136",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of spent antifreezer liquid, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "158311bc8ce80622b4aa5d2c78a5dcafde9d6cff486bd00df7553f55ff32eb29","metadata_sha256": "91e9e582061b69e7f1f0c87f73f60a8e8adda331ef26ddef44d54757288d9501","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 12, "production": 1, "technosphere": 9}, "identity": ["treatment of spent antifreezer liquid, hazardous waste incineration, with energy recovery", "spent antifreezer liquid", "CH", "kilogram"], "inventory_sha256": "35665e3fd3d3c81e733050b83cd4bd5f2509ccba682d53ba899afbe0e7bab0ba", "metadata_sha256": "2bde1376c2636a41c291f5a4f55d7c5e4d903b8d9e3b3d9bd07053bf3830ff51", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "dde8434aa5c7eed305cd247fa93cd211b5a2bc690364fc605b8bb3855cc80a62",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of spent antifreezer liquid, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "158311bc8ce80622b4aa5d2c78a5dcafde9d6cff486bd00df7553f55ff32eb29", "metadata_sha256": "91e9e582061b69e7f1f0c87f73f60a8e8adda331ef26ddef44d54757288d9501", "reference_outputs": [[1.0, true]]}}
     },
     "bp-7cc1d59dd7005108": {
       "dependency_witnesses": [
@@ -309012,22 +309066,13 @@
       }
     },
     "bp-82ea7a1229ac7468": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "fd480c6e85b7700bfcf45615de85a33da94fe0ec3dbf3920eb64b32013281bc9",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of spent solvent mixture, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "bc6328bf0ea88bcb7eee1c0210d5e2e7157598b243b68addfeffebabee334cdb","metadata_sha256": "a0eba0a2feb622c2131b0f7d7fd8223a974541c73dfcd30d297fd70e4273a4c8","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 52, "production": 1, "technosphere": 18}, "identity": ["treatment of spent solvent mixture, hazardous waste incineration, with energy recovery", "spent solvent mixture", "CH", "kilogram"], "inventory_sha256": "adcd7a30293c5c0490dc90c7f1a8521521337f324b168827a63ec2771fd024ef", "metadata_sha256": "9264c8ae6ca0fa8f6446ba8f1b9868833b98eb5aef4cf3c2b7a6919e83d1413e", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "5a55fc178b73aed9deaae76c1b657c178b43f230719c5f7ccd9e6cbd5529078a",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of spent solvent mixture, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "bc6328bf0ea88bcb7eee1c0210d5e2e7157598b243b68addfeffebabee334cdb", "metadata_sha256": "a0eba0a2feb622c2131b0f7d7fd8223a974541c73dfcd30d297fd70e4273a4c8", "reference_outputs": [[1.0, true]]}}
     },
     "bp-82f05e4f36236ca3": {
       "confidence": "medium",
@@ -333512,22 +333557,13 @@
       }
     },
     "bp-8dff785a199b496d": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "e123da05e2299062945fed46bcf1320a392d54301f080af67a361ac6fa00b1c2",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "fd615234bd8acba6687714dc18f06473d96851ad47bb16f3b5465824bfb32c05","metadata_sha256": "2832eabe85ddea733104989d404a7f4bd2ed47cca794e40e14f470445d905419","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 46, "production": 1, "technosphere": 13}, "identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery", "waste paint", "Europe without Switzerland", "kilogram"], "inventory_sha256": "1ddc0b7f2ee3e66ceb2f70c8d4a0dcda0c83ed5dc11c1a997c413c8e7e9f4927", "metadata_sha256": "04167c3384aa9513391d3102d769a6fc3e74e4c666bc069b07bd8a5407053405", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "db4e590973ef0531ee895ccd9821c02ddae4536f6e2ac8b8f3163c652179b4dc",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "fd615234bd8acba6687714dc18f06473d96851ad47bb16f3b5465824bfb32c05", "metadata_sha256": "2832eabe85ddea733104989d404a7f4bd2ed47cca794e40e14f470445d905419", "reference_outputs": [[1.0, true]]}}
     },
     "bp-8e015c45ae79acad": {
       "confidence": "medium",
@@ -339260,22 +339296,13 @@
       }
     },
     "bp-90b373b2f625f467": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "6ce15838acf877108261dc3086899dee249908fa8439034e2fb3c1e376c535a1",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of waste mineral oil, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "1a48f0b77082f64aecb754c1f871aaff7b25f4e6f42ab9051d05ad98ac2ccd87","metadata_sha256": "9f01f0fc642949bba2e9ac921751e19bc75c07728c5aaeb82671c6f67a133b1c","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 13}, "identity": ["treatment of waste mineral oil, hazardous waste incineration, with energy recovery", "waste mineral oil", "CH", "kilogram"], "inventory_sha256": "60aead9195781772c53e7de75f7f94711e58daf07027d071c38c4b73301a0398", "metadata_sha256": "dcf6476d8c6c92965c0180eb2cf51d3f59f70d7a5212aa91a08ad7ec3648ee79", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "cf3e9587e08885dea9247673ff7c6fb51c7e6f1f0d827540df6918359c6c1fa0",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste mineral oil, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "1a48f0b77082f64aecb754c1f871aaff7b25f4e6f42ab9051d05ad98ac2ccd87", "metadata_sha256": "9f01f0fc642949bba2e9ac921751e19bc75c07728c5aaeb82671c6f67a133b1c", "reference_outputs": [[1.0, true]]}}
     },
     "bp-90b4006886f861f8": {
       "disposition": "reject",
@@ -343170,22 +343197,13 @@
       }
     },
     "bp-92597492c27449a5": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1},"identity": ["Heat from waste, at municipal waste incineration plant","Heat from waste, at municipal waste incineration plant","CH","megajoule"],"inventory_sha256": "b4f5819615fb9638afcbf4ff47346f4d853f4bfe024d6ec13ea9c4d979e6071c","metadata_sha256": "5a68f126e6e36a74cadac046db13d997ed62473a7112c26718a82f73205c9e55","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "4d0afede96644c3d8562fda5a6adecc80cff66f97cc179e2eb40224dec9bcb49",
-      "reason": "The ecoinvent heat reference carries no operating exchanges. The UVEK district heat service includes heat supply and delivery. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of refinery sludge, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "df1c33beaecaa734d940b734fc2bff8247a2aefa0d41d2fc868d215c2d4f0040","metadata_sha256": "4ed372bb0ccb1dc98c26ff2b7070ee244b1a4c98df4bea4181d0d697f85716c1","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, waste from municipal waste incineration","District heat, at consumer, waste from municipal waste incineration","CH","megajoule"],"inventory_sha256": "13c07731d55e823e2ddcc692579d52dd50deef7a7206ee291b4e0c3bbf9875fb","metadata_sha256": "58e92cc360d2e13e1ee9b6051eacc68474c249b33a12dbf02cfe5b6c1cdda58e","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 47, "production": 1, "technosphere": 19}, "identity": ["treatment of refinery sludge, hazardous waste incineration, with energy recovery", "refinery sludge", "CH", "kilogram"], "inventory_sha256": "ebbdea9067bbf1a7d242acbf451e139137109fca7bdb5efae6edd5f630d59676", "metadata_sha256": "28a16bb670d1daafad2630d43b890f28ce4401678145d1fd3ca69be5e0ce99ec", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "45f92e40c7ca7063e3a4ce39410e84a197d9d80949737c00142ba273afdfd675",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent heat reference carries no operating exchanges. The UVEK district heat service includes heat supply and delivery. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of refinery sludge, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "df1c33beaecaa734d940b734fc2bff8247a2aefa0d41d2fc868d215c2d4f0040", "metadata_sha256": "4ed372bb0ccb1dc98c26ff2b7070ee244b1a4c98df4bea4181d0d697f85716c1", "reference_outputs": [[1.0, true]]}}
     },
     "bp-925bae4b22bbca98": {
       "dependency_witnesses": [
@@ -360259,22 +360277,13 @@
       }
     },
     "bp-9a46eb1b95c6d779": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "16a223889348d4824a306eff99db02929e7b7567de80b4eff8a252854ae0d1bd",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "d81f3f8ccaf77f8dcdc3b2e1523efd2ab9945493061d15c2cc6480721d0edb0e","metadata_sha256": "fa29ca2659d36624920419c5aff81a45474ebdb801df5f4a6988d0306c87f8a5","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 46, "production": 1, "technosphere": 13}, "identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery", "waste paint", "CH", "kilogram"], "inventory_sha256": "6d62a9968092d4891f3416e26fcf2955dd30c9e904dc8c470993696acb16c63e", "metadata_sha256": "8b53345cfee914ae900daaab168b58bead9659a7d3a4b3fff7b7100f8480ec7c", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "c3c361f46b674b60c6074a6f7d7c8cf010e7d8e415cfb5cb72a13e9c0b66b0dd",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste paint, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "d81f3f8ccaf77f8dcdc3b2e1523efd2ab9945493061d15c2cc6480721d0edb0e", "metadata_sha256": "fa29ca2659d36624920419c5aff81a45474ebdb801df5f4a6988d0306c87f8a5", "reference_outputs": [[1.0, true]]}}
     },
     "bp-9a552b34e62ac3b8": {
       "dependency_witnesses": [
@@ -380168,22 +380177,13 @@
       }
     },
     "bp-a2fdd03b7fc3ae43": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "848ee2181e6f069768541c0a975d651ef4f11a26ca45419901011f12975e3a84",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of hazardous waste, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "4695cb4a266c22ea8dd83903af91f6e65309de7e21c25bb72961e276149f3d7d","metadata_sha256": "a7b6cb7260ae44d3afca5026cbf433fdee23cb8c5081247bf7756fc993b08b90","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 59, "production": 1, "technosphere": 19}, "identity": ["treatment of hazardous waste, hazardous waste incineration, with energy recovery", "hazardous waste, for incineration", "CH", "kilogram"], "inventory_sha256": "a15e2ed636fb0ab09e7ef1dbb2399e27e43442a7f6ec5e7fa6f1b6afddf5fffe", "metadata_sha256": "50df6138900742116440ee54acd65720d85a113eb0945de42e761878248fe9a4", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "2440eb0d5bea322c1a19c8dc84f84ab3a5d6aeb4d5f8017eea2514416c373594",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of hazardous waste, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "4695cb4a266c22ea8dd83903af91f6e65309de7e21c25bb72961e276149f3d7d", "metadata_sha256": "a7b6cb7260ae44d3afca5026cbf433fdee23cb8c5081247bf7756fc993b08b90", "reference_outputs": [[1.0, true]]}}
     },
     "bp-a2fe208755d62fd1": {
       "confidence": "medium",
@@ -426616,22 +426616,13 @@
       }
     },
     "bp-b75b02c2096b95fe": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "071b5e55260e0a5f3a54e0cfb3e33c3a09b2f263b7edc5f8a61868f697c0e188",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of waste mineral oil, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "6ccfe58b17de4084389de5dd8cfebf1f74082fb97b435641a0e6db4a72b197f7","metadata_sha256": "8eea94ec46a6a57c7d1b425811a8ad513b289d00781de021df3f00ff415ed746","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 41, "production": 1, "technosphere": 13}, "identity": ["treatment of waste mineral oil, hazardous waste incineration, with energy recovery", "waste mineral oil", "Europe without Switzerland", "kilogram"], "inventory_sha256": "d1a51266fda351e51568e3ca4bc78f5af53830d217662953d98fb1777130a5a4", "metadata_sha256": "6c7acf0a6e58ec27a899985b0a8c25a3de03422d3ea6b6a7047bf0222181ac18", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "8a40b3b2185aa6ec33cbc070272424f7845ffe130f0b36bdfc6f2f5f5c9a6543",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste mineral oil, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "6ccfe58b17de4084389de5dd8cfebf1f74082fb97b435641a0e6db4a72b197f7", "metadata_sha256": "8eea94ec46a6a57c7d1b425811a8ad513b289d00781de021df3f00ff415ed746", "reference_outputs": [[1.0, true]]}}
     },
     "bp-b7606642f4256898": {
       "confidence": "medium",
@@ -438434,22 +438425,13 @@
       }
     },
     "bp-bc641a57ea1d1b3e": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "0271823ef3eb93834e6f2ddaf10e99e4cbc8768c773ad06ce01ddec7e83e3db7",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of used capacitor, to hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "3b52233a0aeba4256fd382b59092ba18191555121155ca661f37d60122754ee1","metadata_sha256": "fb4bd16d975c26a4c1ee0a9e0cd061cbfbb2b64ebcef832a6549160a528cf5fb","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 126, "production": 1, "technosphere": 19}, "identity": ["treatment of used capacitor, to hazardous waste incineration, with energy recovery", "used capacitor", "CH", "kilogram"], "inventory_sha256": "376cbdf3ef24cba7b4404b69ee18cd2617f9095a60f29d7986515fa83a0a3081", "metadata_sha256": "711db7a05bda9bc58f5807d32af37f39f46e1afaf6042d154d8699be2428dcc6", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "7b932acdab34d34878afe2ee9689a02d9f703ce7391edf2912fd449d7f7ae68e",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of used capacitor, to hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "3b52233a0aeba4256fd382b59092ba18191555121155ca661f37d60122754ee1", "metadata_sha256": "fb4bd16d975c26a4c1ee0a9e0cd061cbfbb2b64ebcef832a6549160a528cf5fb", "reference_outputs": [[1.0, true]]}}
     },
     "bp-bc64b7ba232ab756": {
       "disposition": "reject",
@@ -535470,22 +535452,13 @@
       }
     },
     "bp-e76e68dc13982ecb": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "a2ed589e771ce2d3b8abfb4770136cc9b59d847965256852896bc9169e109807",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of bilge oil, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "ed338f3b5ef02a9473584ac0d671a726191174aba64cab2b33746d55cd079842","metadata_sha256": "f18b25409c01b05fd73d0c846dd13070a33e9d3ef39287a53cac6026e28f9129","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 45, "production": 1, "technosphere": 18}, "identity": ["treatment of bilge oil, hazardous waste incineration, with energy recovery", "bilge oil", "Europe without Switzerland", "kilogram"], "inventory_sha256": "580949ffb332bcf393e10591a907e44ae37c4cc5e711b5c8fa747bbf14aff3b1", "metadata_sha256": "3752e7995e2ac147c45d6f0ff478f8ddcb9c0553d97a2fc4317a9acb42948b56", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "b1c35d23d0c1e28cc2bd104b7ca70eafa9841519b6caec216f47c5917b21ac28",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of bilge oil, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "Europe without Switzerland", "megajoule"], "inventory_sha256": "ed338f3b5ef02a9473584ac0d671a726191174aba64cab2b33746d55cd079842", "metadata_sha256": "f18b25409c01b05fd73d0c846dd13070a33e9d3ef39287a53cac6026e28f9129", "reference_outputs": [[1.0, true]]}}
     },
     "bp-e770fd9d2621bc8d": {
       "dependency_witnesses": [
@@ -587037,22 +587010,13 @@
       }
     },
     "bp-fddf1a67873e7dd8": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["Transport, district heat, average","Transport, district heat, average","CH","megajoule"],"inventory_sha256": "f9c0a233efa327647cdcb2b9c00a44de50a632c416d8ae1689118e975ec430fc","metadata_sha256": "cd02e6d9bc6d399fc8498a0300e8e8825228326c5237f7b0ee90b0693aa6dd24","reference_outputs": [[1.0,true]],"role": "target"
-        }
-      ],
-      "disposition": "reject",
-      "family": "reference-only energy versus active supply",
-      "fingerprint": "099e927e17367361bfcc6b892726f2fbdbe20fce3336ffa917fd8b5f5a23eaa6",
-      "reason": "The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1},"identity": ["treatment of bilge oil, hazardous waste incineration, with energy recovery","heat, district or industrial, other than natural gas","CH","megajoule"],"inventory_sha256": "9451c5f318613b8b3b1f670be1cc6ce9e407dcf33cb0fa4cb9881ce7d9d37558","metadata_sha256": "f47d633a0d56d63861ea80d33915e7d0eec019f54676cd4015bb7539812b9f11","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["District heat, at consumer, natural gas in industrial furnace 1MW","District heat, at consumer, natural gas in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "e6c8576ad0f496cc81a2243ae768e5e944be35658d8efdffcda6800e6e14bed8","metadata_sha256": "72b7b2103598189fbea677d3f29d2a02d42e654f71bc5cc3cee7522ab034c709","reference_outputs": [[1.0,true]]
-        }
-      }
+      "confidence": "high",
+      "dependency_witnesses": [{"exchange_counts": {"biosphere": 45, "production": 1, "technosphere": 18}, "identity": ["treatment of bilge oil, hazardous waste incineration, with energy recovery", "bilge oil", "CH", "kilogram"], "inventory_sha256": "833e72651150c625e6965ffdf180344cfe020a1ed7b4d10120ba195fe53a9a25", "metadata_sha256": "1344743026c16d2d0eed2e1aff6c0a0363ae679af401911e8ff9f3d15d0ce54b", "reference_outputs": [[-1.0, true]], "role": "source"}],
+      "disposition": "keep",
+      "family": "allocated recovered heat handover",
+      "fingerprint": "7802b332042cd66500a446102e8bc0fef801bfbaf1e74d0f9d500446b00da7d1",
+      "reason": "The exact source supplies one positive megajoule of recovered heat and contains only its own production exchange. The paired negative-reference waste treatment from the same publisher activity carries nonzero inputs and direct emissions. Retain the recovered heat handover without moving treatment burdens to the heat product. This does not model heat production, transport, network losses, an avoided heat credit or the separate disposal service. It also does not infer the allocation for another technology, system model or release. The former supplier remains unsuitable. The ecoinvent reference is heat other than natural gas. The target generates heat from a gas furnace and delivers it through a district network. The link assigns an operating inventory to an energy reference that carries none in the source. Evidence: Exact read-only ecoinvent 3.12 cut-off heat and waste-treatment references linked to the same publisher activity.",
+      "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of bilge oil, hazardous waste incineration, with energy recovery", "heat, district or industrial, other than natural gas", "CH", "megajoule"], "inventory_sha256": "9451c5f318613b8b3b1f670be1cc6ce9e407dcf33cb0fa4cb9881ce7d9d37558", "metadata_sha256": "f47d633a0d56d63861ea80d33915e7d0eec019f54676cd4015bb7539812b9f11", "reference_outputs": [[1.0, true]]}}
     },
     "bp-fde28116d400dc85": {
       "confidence": "medium",

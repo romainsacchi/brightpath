@@ -6490,6 +6490,50 @@ def test_cutoff_compost_uses_one_stock_without_moving_the_waste_treatment_burden
         )
 
 
+def test_cutoff_recovered_heat_uses_one_handover_and_leaves_waste_references_separate():
+    resource = load_uvek_technosphere_resource()
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    reviewed = {
+        key: row for key, row in decisions.items() if row.get("family") == "allocated recovered heat handover"
+    }
+    assert len(reviewed) == 32
+    amounts = tuple(i if i % 2 else -i for i in range(1, len(reviewed) + 1))
+    fields = ("name", "reference product", "location", "unit")
+    doc = foreground(
+        *(
+            {**dict(zip(fields, row["witnesses"]["source"]["identity"], strict=True)), "type": "technosphere", "amount": n}
+            for row, n in zip(reviewed.values(), amounts, strict=True)
+        )
+    )
+    before = deepcopy(doc.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, [(i.code, i.message) for i in result.report.issues]
+    parent, stock = result.value.data
+    demands = parent["exchanges"][1:]
+    assert [x["amount"] for x in demands] == list(amounts)
+    assert {x["unit"] for x in demands} == {"megajoule"}
+    assert {x["input"][1] for x in demands} == {stock["code"]}
+    recipe_id = "cutoff-waste-treatment-heat-handover-312"
+    assert stock["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert stock["brightpath_conversion"]["zero_burden"] is True
+    assert [(x["type"], x["amount"]) for x in stock["exchanges"]] == [("production", 1)]
+    assert doc.data == before
+
+    index = uvek_quality.reviewed_candidates(resource, UVEK_IMPORT_SOURCE)
+    previous = TechnosphereProfile("ecoinvent", "3.11", "cutoff")
+    previous_index = uvek_quality.reviewed_candidates(resource, previous)
+    for row in reviewed.values():
+        (waste,) = row["dependency_witnesses"]
+        assert waste["role"] == "source" and waste["reference_outputs"] == [[-1, True]]
+        assert sum(waste["exchange_counts"].values()) > 1
+        assert all(r.get("target", {}).get("recipe_ref") != recipe_id for _, r in index[tuple(waste["identity"])])
+        identity = tuple(row["witnesses"]["source"]["identity"])
+        assert uvek_quality.supplier_review(resource, previous_index[identity], decisions, previous, UVEK_IMPORT_TARGET)[
+            0
+        ] != "keep"
+
+
 @pytest.mark.parametrize(
     "rule_id,reason",
     [

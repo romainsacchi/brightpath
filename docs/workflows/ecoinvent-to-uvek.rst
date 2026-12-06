@@ -25480,6 +25480,14 @@ credits. It is not a replacement for the separate waste treatment,
 the purchased compost market, or a dynamic compost yield model.
 `Ecoinvent cut-off by classification <https://support.ecoinvent.org/system-models>`_.
 
+Thirty-two recovered-heat outputs from hazardous-waste incineration and
+untreated waste-wood combustion use one separate heat handover helper.
+Each exact heat record contains only its positive one-megajoule reference.
+The waste service from the same original activity carries the operating
+inputs and emissions. The conversion keeps the heat amounts as recorded.
+It does not add a gas-fired heat supply, claim to model a heat network,
+or change the separately modelled waste service or electricity output.
+
 Steel-residue markets and recovery handoffs
 -------------------------------------------
 
