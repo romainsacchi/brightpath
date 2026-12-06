@@ -23675,6 +23675,15 @@ water and emission assumptions. The two-stroke petrol blend retains its
 blend formulation and uses Swiss fuel supply and local storage freight.
 None of these links adds a helper or authorizes a different product grade.
 
+Two previously unresolved heat references now have 3.12-specific
+approvals. The RoW modulating gas boiler above 100 kW uses its native
+European useful-heat counterpart. The supplier check reconciles its
+main combustion releases after the native process converts fuel energy
+to useful heat. The Swiss gas-heat market uses the native Swiss mix of
+heat-only and cogeneration plants. It keeps the useful megajoule and
+does not add delivery losses. Native gas sourcing, technology shares,
+efficiencies and coproduct allocation are not copied from ecoinvent.
+
 The global ethyl acetate market remains blocked for CLIC 342 (perovskite
 cell deposition) and 3925 (laboratory ionic liquid). The four exchanges
 buy positive kilograms of the same solvent. The laboratory workbook

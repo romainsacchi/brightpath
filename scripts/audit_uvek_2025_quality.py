@@ -121,11 +121,19 @@ def audit_quality(baseline_crosswalk=None):
         return suppliers
 
     records = []
+    unresolved_counts = Counter({"no_candidate": 0, "multiple_candidates": 0, "reference_flow_unresolved": 0})
     for identity in sorted(catalog):
         candidates = index.get(identity, ())
         disposition, rule_id, reason = supplier_review(
             resource, candidates, decisions, UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
         )
+        if disposition == "unresolved":
+            if not candidates:
+                unresolved_counts["no_candidate"] += 1
+            elif len(candidates) > 1:
+                unresolved_counts["multiple_candidates"] += 1
+            else:
+                unresolved_counts["reference_flow_unresolved"] += 1
         scoped = disposition == OUTSIDE_FOREGROUND_SCOPE
         before = candidate_kind(baseline_index.get(identity, ()))
         candidate = candidate_kind(candidates)
@@ -231,6 +239,7 @@ def audit_quality(baseline_crosswalk=None):
         "before": dict(Counter(row["before"] for row in records)),
         "after": dict(Counter(row["after"] for row in records)),
         "pending_by_candidate_type": dict(Counter(row["current_candidate_type"] for row in pending)),
+        "unresolved_by_candidate_status": dict(unresolved_counts),
         "pending_by_review_status": {
             "reviewed_with_open_question": pending_with_evidence,
             "awaiting_review": len(pending) - pending_with_evidence,

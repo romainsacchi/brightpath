@@ -101,6 +101,31 @@ def test_regional_paper_and_polymer_producers_reuse_reviewed_native_references()
     assert doc.data == before
 
 
+def test_reviewed_heat_references_keep_useful_megajoules_without_another_profile_fallback():
+    keys = ("bp-258dc65ea1d5be21", "bp-beb4404bd4a00452")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 3.5} for key in keys))
+    before = deepcopy(doc.data)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, [(issue.code, issue.message) for issue in result.report.issues]
+    (dataset,) = result.value.data
+    boiler, mix = dataset["exchanges"][1:]
+    assert (boiler["name"], boiler["location"]) == ("xx Heat, natural gas, at boiler modulating >100kW", "RER")
+    assert (mix["name"], mix["location"]) == ("Heat, from natural gas", "CH")
+    assert all((x["amount"], x["unit"]) == (3.5, "megajoule") for x in (boiler, mix))
+    assert doc.data == before
+
+    resource = load_uvek_technosphere_resource()
+    other = TechnosphereProfile("ecoinvent", "3.11", "cutoff")
+    index = uvek_quality.reviewed_candidates(resource, other)
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    for key in keys:
+        identity = tuple(decisions[key]["witnesses"]["source"]["identity"])
+        assert uvek_quality.supplier_review(resource, index[identity], decisions, other, UVEK_IMPORT_TARGET)[0] == (
+            "unresolved"
+        )
+
+
 def test_regional_industrial_producers_keep_grade_and_coproduct_reference():
     keys = (
         "bp-14b3dc0c5bf2a90e",
@@ -2179,6 +2204,11 @@ def test_packaged_quality_review_covers_the_source_catalog():
     assert sum(audit["before"].values()) == catalog_size
     assert audit["pending_by_review_status"]["awaiting_review"] == 0
     assert audit["after"].get("stale", 0) == 0
+    unresolved = audit["unresolved_by_candidate_status"]
+    assert sum(unresolved.values()) == audit["after"].get("unresolved", 0)
+    assert unresolved["reference_flow_unresolved"] == sum(
+        row["after"] == "unresolved" and row["rule_id"] is not None for row in audit["records"]
+    )
     fibre_ids = {"bp-84f973799887d640", "bp-fec3588e767a07ac"}
     fibre = {row["rule_id"]: row for row in audit["records"] if row["rule_id"] in fibre_ids}
     assert fibre.keys() == fibre_ids

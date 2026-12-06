@@ -1,5 +1,172 @@
 {
   "decisions": {
+    "bp-258dc65ea1d5be21": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 21,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Natural gas, burned in boiler modulating >100kW",
+            "Natural gas, burned in boiler modulating >100kW",
+            "RER",
+            "megajoule"
+          ],
+          "inventory_sha256": "c31387f5bca0faa0860876668eacc1a697e365a091679fcf79bca779b2ff7a03",
+          "metadata_sha256": "68d3376807ef1e7b51d7cd337e2574cf1226a1bd4b070aa6a8229c63231481ea",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "large modulating natural-gas boiler at plant outlet",
+      "fingerprint": "3dfa6336ae7f30b6b44b13b0b78db802b8c73697b683d6927dc4013179252e3f",
+      "reason": "Both inventories supply one positive megajoule of useful heat at the outlet of a modulating natural-gas boiler above 100 kW. The UVEK heat wrapper includes the matching combustion activity and applies the useful-heat efficiency once. The exact supplier check reconciles the primary fossil CO2, CO and NOx terms on the useful-heat basis. The native plant uses European fuel, background power and infrastructure assumptions instead of those of the RoW mix. This is not fuel energy, a condensing boiler, a distribution market or delivered district heat. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 records and linked native heat inventories.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 20,
+            "production": 1,
+            "technosphere": 47
+          },
+          "identity": [
+            "heat production, natural gas, at boiler modulating >100kW",
+            "heat, district or industrial, natural gas",
+            "RoW",
+            "megajoule"
+          ],
+          "inventory_sha256": "393f12950d0bb99926c3d7f8fa104d5525ad6eea6229f13f0b0f5e9e5033c8a6",
+          "metadata_sha256": "4dff9e6452ac083e1075ab0c6625a10f6a5cb73667844dfa4d3db5d6253d5d1c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "xx Heat, natural gas, at boiler modulating >100kW",
+            "xx Heat, natural gas, at boiler modulating >100kW",
+            "RER",
+            "megajoule"
+          ],
+          "inventory_sha256": "eedc17d375fb0d062d531474b7514f72a38d49d8923ded107d223b262dbd66a9",
+          "metadata_sha256": "564207e21816d0bf4a141fb311eabeb68526a4cec0b841ce30b1f20fc2612947",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "bp-beb4404bd4a00452": {
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Heat, natural gas, at CHP power plant",
+            "Heat, natural gas, at CHP power plant",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "998ff5649b4c099f90c2642b188ae123b73ea08df6fd3a04f5ffd902259c024c",
+          "metadata_sha256": "b0d104400d2be5f3e5fc01d03907616b0a6b8d546f003da32a43544725d5d350",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Heat, natural gas, at heat plant",
+            "Heat, natural gas, at heat plant",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "8ad700f0d1772f3c415cd931b2791b71f167d2fff87f16cc3cde470db2ec0395",
+          "metadata_sha256": "d6d8f0a5b09c7919190be224db3c36415b77ad87a7cad8b313fa22b95ad3d40c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Swiss useful heat from boilers and cogeneration",
+      "fingerprint": "16f1c1258f0f38d6dd5ec7ac44b4f76025f905773d79242b9626d7790674cef9",
+      "reason": "Both supply one positive megajoule of Swiss gas-fired useful heat from a mix of heat-only and cogeneration plants. The exact ecoinvent market lists no separate distribution infrastructure, freight or loss exchange. The UVEK mix is a Swiss plant-output aggregate with its own 2022 generation shares, average efficiencies, boiler capacities and exergy allocation. Preserve the megajoule and do not add distribution, convert to fuel energy or treat the mix as the inventory of a specific installation. Evidence: Exact local ecoinvent 3.12 cut-off and UVEK 2025 records and linked native heat inventories.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for heat, central or small-scale, natural gas",
+            "heat, central or small-scale, natural gas",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "0caf0120e6804ac22affa454addb5226bd97af16570de0155c397164b3c1f25f",
+          "metadata_sha256": "75b24bd166fdcf6da83a4d943f747f22a4d7dd7878a19026604777c8e4da82cd",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Heat, from natural gas",
+            "Heat, from natural gas",
+            "CH",
+            "megajoule"
+          ],
+          "inventory_sha256": "7ce5b5bc865a5685fa1bbbaf6e924957a09397fe51b1c9197e35055a7d5cf3a5",
+          "metadata_sha256": "0108c27a8fc97d1cf3bd560458ce7104e569c0331d636d19240a820a853ac0f4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
+    },
     "bp-000064ea14df0762": {
       "confidence": "medium",
       "dependency_witnesses": [
