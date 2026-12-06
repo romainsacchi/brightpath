@@ -186,6 +186,31 @@ def test_crushed_gravel_contract_distinguishes_joint_quarry_and_hard_rock_produc
     } == dict.fromkeys(hard_rock, "reject")
 
 
+def test_pellet_facility_and_regional_iron_pellet_substitutions_remain_blocked():
+    rejected = {
+        "bp-86859003f6db7a98": "extruder",
+        "bp-d96f00731e20968b": "extruder",
+        "bp-f334157dc603db7a": "extruder",
+        "bp-ec520b23890279e3": "concentrate transport",
+        "bp-f2f00cf46a431d54": "blast-furnace-gas",
+    }
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for amount, key in enumerate(rejected, 1))
+    )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == before
+    failures = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert failures.keys() == rejected.keys()
+    for key, fragment in rejected.items():
+        assert failures[key].details["disposition"] == "reject" and fragment in failures[key].message
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")

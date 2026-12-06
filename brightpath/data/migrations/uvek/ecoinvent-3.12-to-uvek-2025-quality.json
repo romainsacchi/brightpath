@@ -329732,10 +329732,10 @@
       }
     },
     "bp-86859003f6db7a98": {
-      "disposition": "pending",
-      "family": "pellet manufacturing plant infrastructure",
+      "disposition": "reject",
+      "family": "sawmill pellet extruder is not a complete wood pellet factory",
       "fingerprint": "c3e2b3e4abfc74e372df4b098914ce9f57d642440b17a738a9d65ef32b1c8620",
-      "reason": "Both inventories represent pellet plant infrastructure. Their construction inventories use different facility footprints. Comparable throughput, lifetime and equipment coverage must be established before replacing one plant with another.",
+      "reason": "The source is a complete pellet factory built around a Swiss reference design, with infrastructure for drying, grinding, pressing, cooling, packaging, exhaust treatment and silo storage. The native unit is an extruder and its hall and foundations within an existing sawmill, not the complete factory with that equipment and storage. Werner et al., Table 16.7 and Figure 16.11, give the original lifetime reference as 100 million kilograms of pellet output, not cubic metres as in the native comment. The source design documents a substantially higher lifetime production capacity. Neither a one-for-one change nor a capacity multiplier restores the missing equipment and disposal. Reject the factory link without changing finished-pellet approvals. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 references and suppliers, and https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner (section 16.6).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 44},"identity": ["wood pellet factory production","wood pellet factory","RoW","unit"],"inventory_sha256": "79037b96a13e43309677db95d04d67200ee41f9a047022cb6758ce5a87d46764","metadata_sha256": "2c99f39950f7fbcf154cab42c3649b5109a42e2c72493940c37b1c68bc8bc71c","reference_outputs": [[1.0,true]]
         },
@@ -519775,10 +519775,10 @@
       }
     },
     "bp-d96f00731e20968b": {
-      "disposition": "pending",
-      "family": "pellet manufacturing plant infrastructure",
+      "disposition": "reject",
+      "family": "sawmill pellet extruder is not a complete wood pellet factory",
       "fingerprint": "7a947cf6a2a9f79c48e8daf4b2a70486499e76fd8d31ce5897345f95029a6c15",
-      "reason": "Both inventories represent pellet plant infrastructure. Their construction inventories use different facility footprints. Comparable throughput, lifetime and equipment coverage must be established before replacing one plant with another.",
+      "reason": "The global market passes through the European and Rest-of-World versions of the same complete factory design and adds no freight. The native unit is an extruder and its hall and foundations within an existing sawmill, not the complete factory with that equipment and storage. Werner et al., Table 16.7 and Figure 16.11, give the original lifetime reference as 100 million kilograms of pellet output, not cubic metres as in the native comment. The source design documents a substantially higher lifetime production capacity. Neither a one-for-one change nor a capacity multiplier restores the missing equipment and disposal. Reject the factory link without changing finished-pellet approvals. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 references and suppliers, and https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner (section 16.6).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for wood pellet factory","wood pellet factory","GLO","unit"],"inventory_sha256": "47f5c6fc5302f2ee5bb98d9d56c869d866ef2176f06e3836c908e2c0c1903a4f","metadata_sha256": "ee9f6e4fee7ae419ecb6f43856a79e61f04ade57f7a363d5ecb9aee655573dde","reference_outputs": [[1.0,true]]
         },
@@ -562804,10 +562804,10 @@
       }
     },
     "bp-ec520b23890279e3": {
-      "disposition": "pending",
-      "family": "iron ore pellet quality and production geography",
+      "disposition": "reject",
+      "family": "European pellet producer does not represent the named regional manufacturing chain",
       "fingerprint": "e3fc5a96b7169052835323fdeb67b1dc883d89d46d7391ac33bdc564232cecaf",
-      "reason": "Both supply iron ore pellets. The native underpinnings represent a European plant mix. Evidence of grade, ore concentrate supply and representativeness for the specific mining region or global market remains open.",
+      "reason": "Both references supply a positive kilogram of baked iron ore pellets at the plant, not metal or finished-pellet delivery. The Quebec process combines five grades, regrinds and enriches concentrate, manages tailings, and brings ore concentrate from the mine to a separate pellet plant by rail. The operator independently documents the Mont-Wright to Port-Cartier ore rail corridor. The European reference represents mine-site pelletising, has only minor ancillary inland freight, and does not model the Quebec concentrate transport and grade mix. It substitutes different electricity and firing inputs. Reject the direct plant substitution. This does not alter the separately scoped generic preheating inventory approval. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 reference and supplier inventories, and https://cdn.arcelormittal.com/media/pamlzynn/20-f-recast.pdf#page=82.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 19},"identity": ["iron pellet production","iron pellet","CA-QC","kilogram"],"inventory_sha256": "83817c330df46e5b71f0a5e17a03dec66750e4c4a268f9fc35a6a029779710a5","metadata_sha256": "f0898c73d0c75b8bfc9d15ad7bf2b1420aeefe350ce8e67056cd976921169156","reference_outputs": [[1.0,true]]
         },
@@ -579587,10 +579587,10 @@
       }
     },
     "bp-f2f00cf46a431d54": {
-      "disposition": "pending",
-      "family": "iron ore pellet quality and production geography",
+      "disposition": "reject",
+      "family": "European pellet producer does not represent the named regional manufacturing chain",
       "fingerprint": "2b62afadd154e659148e3ab3c803ed766f7644eacdff3a29b4b74da794d04839",
-      "reason": "Both supply iron ore pellets. The native underpinnings represent a European plant mix. Evidence of grade, ore concentrate supply and representativeness for the specific mining region or global market remains open.",
+      "reason": "Both references supply a positive kilogram of baked iron ore pellets at the plant, not metal or finished-pellet delivery. The source represents Indian integrated steel plants, using blast furnace gas, coke and other industrial heat for pellet hardening. The European plant mix instead uses basic oxygen furnace gas and hard coal coke as its principal listed inputs for heat and fuel, omitting the source blast-furnace-gas supply and much of the separate heat input. It also substitutes the European ore and power chain. The integrated fuel balance is not equivalent. Reject the direct plant substitution. This does not alter the separately scoped generic preheating inventory approval. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 reference and supplier inventories, and https://environmentclearance.nic.in/writereaddata/Online/TOR/29_Sep_2018_211827560ZXTY8T6YPRE-FEASIBILITYREPORT.pdf#page=32.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 14},"identity": ["iron pellet production","iron pellet","IN","kilogram"],"inventory_sha256": "981abc56e326e530416ea7624503216a75f9f05c086fff9344d661f9e8652dfb","metadata_sha256": "4c66817ef8b99afda662e7f381eb15991397cefef27561bcea197efe14e85b6e","reference_outputs": [[1.0,true]]
         },
@@ -579845,10 +579845,10 @@
       }
     },
     "bp-f334157dc603db7a": {
-      "disposition": "pending",
-      "family": "pellet manufacturing plant infrastructure",
+      "disposition": "reject",
+      "family": "sawmill pellet extruder is not a complete wood pellet factory",
       "fingerprint": "09ececd2a77234cef4b5e3e83bb249595bce80c5fc9a6eb67445d4219ab94289",
-      "reason": "Both inventories represent pellet plant infrastructure. Their construction inventories use different facility footprints. Comparable throughput, lifetime and equipment coverage must be established before replacing one plant with another.",
+      "reason": "The source is a complete pellet factory built around a Swiss reference design, with infrastructure for drying, grinding, pressing, cooling, packaging, exhaust treatment and silo storage. The native unit is an extruder and its hall and foundations within an existing sawmill, not the complete factory with that equipment and storage. Werner et al., Table 16.7 and Figure 16.11, give the original lifetime reference as 100 million kilograms of pellet output, not cubic metres as in the native comment. The source design documents a substantially higher lifetime production capacity. Neither a one-for-one change nor a capacity multiplier restores the missing equipment and disposal. Reject the factory link without changing finished-pellet approvals. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 references and suppliers, and https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner (section 16.6).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 33},"identity": ["wood pellet factory production","wood pellet factory","RER","unit"],"inventory_sha256": "aa816ab832ba13e47d33e2075ce40c654cee0ebeda5d3ec7c6b158958b93e9e0","metadata_sha256": "b0db554b4a9e19549d92ba5b234bdfa8b19278cb9ef44b0678dc9e68ea41096b","reference_outputs": [[1.0,true]]
         },

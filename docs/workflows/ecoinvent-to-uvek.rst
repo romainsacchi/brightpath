@@ -1513,6 +1513,15 @@ Direct cast iron and rubber links cleared the Wolff lorry engine and its
 locomotive adaptation.
 Six supplier links cleared the Wolff lorry tyres and wheels inventory.
 The native iron pellets cleared the electric pellet preheating inventory.
+That approval is for a generic pellet purchase, not for a named pellet
+producer. The Quebec process brings concentrate by rail to a separate
+pellet plant and combines five grades. The Indian process uses blast
+furnace gas and industrial heat from integrated steelworks. The UVEK
+European plant mix does not represent either production chain. Both
+direct substitutions are blocked.
+`ArcelorMittal, 2012 annual filing, Mont-Wright and Port-Cartier <https://cdn.arcelormittal.com/media/pamlzynn/20-f-recast.pdf#page=82>`_,
+`Indian pellet plant pre-feasibility report, section 3.5 <https://environmentclearance.nic.in/writereaddata/Online/TOR/29_Sep_2018_211827560ZXTY8T6YPRE-FEASIBILITYREPORT.pdf#page=32>`_.
+
 Direct links cleared the flow-battery acid additive, Chaerhan lithium
 brine and electric-road transformer inventories. Reusing the native
 diesel combustion link cleared the crude-oil extraction inventory. The
@@ -22935,6 +22944,17 @@ does not cover pellets allocated from window-frame manufacturing. It also
 does not cover the European delivered market, whose separate customer
 freight accounts for up to about 14% of a screened source indicator. Native
 mill freight is not evidence of that customer delivery.
+
+This finished-product decision does not extend to the factory itself.
+The European and Rest-of-World factory links and their global market
+remain blocked. UVEK's candidate models an extruder and its hall in an
+existing sawmill. The source includes the full pellet line, with drying,
+grinding, pressing, cooling, packaging, dust control and storage. The
+original inventory documents the native extruder's lifetime output in
+kilograms, despite the cubic-metres label in the UVEK comment. Correcting
+that label would not supply the missing equipment or make one extruder
+equivalent to a complete plant.
+`Werner et al., section 16.6, Table 16.7 and Figure 16.11 <https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner>`_.
 
 Ten proposed heat links match the useful megajoule and nameplate capacity
 but not the fuel. The source burns dry wood-manufacturing residues from
