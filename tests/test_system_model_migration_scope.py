@@ -400,6 +400,13 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
         disposition, _, reason = supplier_review(active, [("replace", new_rule)], decisions, source, target)
         if decision["disposition"] == "reject":
             assert disposition == "reject", (rule_id, reason)
+        elif decision["disposition"] == "pending":
+            # A recorded sign review doesn't approve an otherwise unresolved supplier.
+            # Require the same endpoint and factor, and a bound, non-executable decision.
+            assert new_rule["target"] == old_rule["target"], rule_id
+            assert new_rule.get("conversion_factor", 1) == old_rule.get("conversion_factor", 1), rule_id
+            assert recipe not in changed_recipes and not alternatives, rule_id
+            assert disposition == "pending" and reason == decision["reason"], (rule_id, reason)
         else:
             assert decision["disposition"] == "keep" and decision["confidence"] in {"medium", "high"}, rule_id
             assert disposition in {"keep", "outside_foreground_scope"}, (rule_id, reason)
