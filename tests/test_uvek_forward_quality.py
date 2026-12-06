@@ -7055,8 +7055,12 @@ def test_a_stale_review_blocks_the_supplier(monkeypatch, stale_field):
     assert any(issue.details.get("disposition") == "stale" for issue in result.report.issues)
 
 
-def test_unresolved_supplier_reports_its_exact_reference_review():
-    original = foreground({**rule("bp-ae3a127d0bb53da7")["source"], "amount": 2, "type": "technosphere"})
+def test_unresolved_supplier_reports_its_exact_reference_review(monkeypatch):
+    rule_id = "bp-ae3a127d0bb53da7"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"].copy()
+    decisions.pop(rule_id)
+    monkeypatch.setattr(uvek_quality, "load_uvek_quality_review", lambda: {"decisions": decisions})
+    original = foreground({**rule(rule_id)["source"], "amount": 2, "type": "technosphere"})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded
     assert result.value is original
@@ -16886,4 +16890,53 @@ def test_unmatched_biowaste_small_boiler_heat_and_pulp_suppliers_do_not_convert(
     }
     assert issues.keys() == cases.keys()
     for key, (_, fragment) in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_liquid_ozone_and_biomass_methanol_map_to_native_reference_products():
+    endpoints = {
+        "bp-a0edce43a67009b0": ("Ozone, liquid, at plant", "RER"),
+        "bp-66eda42a6052dcd5": ("Methanol, from biomass, at regional storage", "CH"),
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 2.25, "formula": "mass"} for key in endpoints)
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    for exchange, (name, region) in zip(parent["exchanges"][1:], endpoints.values(), strict=True):
+        assert exchange["name"] == exchange["reference product"] == name
+        assert (exchange["location"], exchange["unit"], exchange["amount"], exchange["formula"]) == (
+            region,
+            "kilogram",
+            2.25,
+            "mass",
+        )
+
+
+def test_old_solvent_rare_earth_molybdenum_and_brine_recipes_remain_blocked():
+    cases = {
+        "bp-2aeccc7be920558e": "without the solvent",
+        "bp-607f324065d6487f": "scaled neodymium oxide",
+        "bp-082cc2361b7e427d": "scaled neodymium oxide",
+        "bp-ae3a127d0bb53da7": "no explicit wet-mass grade",
+        "bp-da6fa8e08abc0952": "depends on the unverified concentrate market",
+        "bp-8c9638f0b5439efb": "site-specific brine",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
