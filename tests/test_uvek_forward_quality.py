@@ -156,6 +156,36 @@ def test_combine_work_proxy_does_not_authorize_unmatched_crop_and_feed_supplies(
     } == dict.fromkeys(rejected, "reject")
 
 
+def test_crushed_gravel_contract_distinguishes_joint_quarry_and_hard_rock_producers():
+    joint_quarry = ("bp-38dc924841aa28dc", "bp-5cca0bab8f24d584", "bp-f0214b300f6864e5")
+    hard_rock = ("bp-d13e043ca8202f58", "bp-ec8ad806caeb504e")
+
+    def inventory(ids):
+        return foreground(
+            *({**rule(key)["source"], "type": "technosphere", "amount": amount} for amount, key in enumerate(ids, 1))
+        )
+
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    valid = execute_background_migration(inventory(joint_quarry), TARGET, provider, policy)
+    assert valid.succeeded, valid.report.to_json()
+    (converted,) = valid.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("Gravel, crushed, at mine", "CH", "kilogram", amount) for amount in (1, 2, 3)
+    ]
+
+    mixed = inventory(joint_quarry + hard_rock)
+    before = deepcopy(mixed.data)
+    blocked = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is mixed and not blocked.report.changes
+    assert mixed.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(hard_rock, "reject")
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")

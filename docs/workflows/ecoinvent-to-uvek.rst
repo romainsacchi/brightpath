@@ -1686,6 +1686,16 @@ electricity purchase.
 `Brazilian construction materials inventories, Sand chapter <https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20>`_,
 `Lai et al., supporting information, ProductionRoutes_Details, row 55 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
 
+Crushed gravel and sand are separate reviews. The native Swiss
+crushed-gravel producer is suitable for the existing links based on
+the Swiss joint gravel-and-sand quarry model. It does not represent
+the Brazilian or Indian producers, which drill and blast hard rock
+before crushing it and use regional electricity. All three references
+provide crushed aggregate at the gate, but that does not make the
+quarry operations equivalent. The two regional producer links are
+blocked, independently of the earlier decisions on delivered markets.
+`Kellenberger et al., Building Products, Part I, chapter 6 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=24>`_.
+
 The 200 kW depot charger and 5 kW inverter send polyethylene packaging
 to treatment. The charger records packaging disposal separately from the
 installed equipment. The inverter's waste mass matches its purchased
@@ -2766,6 +2776,12 @@ omits it does not establish that the source retirement can be
 dropped. Resolve the treatment boundary before reinstating the
 urban-bicycle approval. The general global market and rest-of-world
 producer are rejected for the same missing retirement service.
+The full replay of all 4,731 published CLIC records at ``83bbff1``
+confirmed that 3132 was the only newly blocked individual inventory.
+When following links to other foreground inventories, 3133 was also
+blocked because it uses 3132. The same archive and workbooks were
+used for both runs. The totals changed from 4,395 to 4,394 individual
+inventories and from 3,709 to 3,707 with their dependencies.
 `Leuenberger and Frischknecht, section 1.7.3 and Tables 1.13 and 1.19 <https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf>`_,
 `Sacchi and Bauer, original UVEK workbook <https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv>`_.
 

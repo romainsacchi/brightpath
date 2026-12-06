@@ -501020,10 +501020,10 @@
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hard-rock or blasted gravel versus co-produced quarry aggregate",
+      "disposition": "reject",
+      "family": "joint Swiss gravel and sand quarry does not represent regional hard-rock blasting and crushing",
       "fingerprint": "7b470d69292d84f4e0957a39bc58f146100174164b4392b1f3f76c31bdc57b31",
-      "reason": "The source includes blasting and crushing to obtain graded aggregate. The native quarry supplies crushed gravel from a joint sand-and-gravel operation. Verify whether the nearest grade has the required aggregate properties and represents this extraction method.",
+      "reason": "Both activities supply a positive kilogram of crushed construction aggregate before outbound delivery. The source is an open granite or basalt quarry drawing on São Paulo field data. It drills and blasts the rock, trucks it to the primary crusher, screens it into aggregate grades and controls dust with collected rainwater. It does not wash the aggregate or model mine restoration. The native reference instead models crushed gravel from a joint Swiss gravel and sand quarry, including machine operations, crushing and restoration, but no explicit rock blasting inventory. It does not establish the named regional extraction technology or its electricity supply. Reject the generic regional producer substitution. The separately reviewed Swiss-based quarry inventories and scoped Swiss regional-storage use are unaffected. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 production and supplier inventories, and Kellenberger et al., Building Products, Part I, chapter 6 (https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=24).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 13},"identity": ["gravel production, crushed","gravel, crushed","BR","kilogram"],"inventory_sha256": "59f84adba6d769f0df533a7e7381aa80dc66c2058c9ade6289d1d65fab6c31d0","metadata_sha256": "86bc930d3ef67908f4a62c17943ccb4839c847292c92fc7d99fb69aaec08eccb","reference_outputs": [[1.0,true]]
         },
@@ -563266,10 +563266,10 @@
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hard-rock or blasted gravel versus co-produced quarry aggregate",
+      "disposition": "reject",
+      "family": "joint Swiss gravel and sand quarry does not represent regional hard-rock blasting and crushing",
       "fingerprint": "7cee606c7230497cdbca73ce2f925fc07111110be894c414cf9552dbf518b63b",
-      "reason": "The source includes blasting and crushing to obtain graded aggregate. The native quarry supplies crushed gravel from a joint sand-and-gravel operation. Verify whether the nearest grade has the required aggregate properties and represents this extraction method.",
+      "reason": "Both activities supply a positive kilogram of crushed construction aggregate before outbound delivery. The source represents open-cast hard-rock quarrying and crushing in India, largely in the north. It drills and blasts granite or black trap rock and screens the crushed aggregate. It omits the haul from the mine to the crusher and uses Indian medium-voltage electricity for processing. The native reference instead models crushed gravel from a joint Swiss gravel and sand quarry, including machine operations, crushing and restoration, but no explicit rock blasting inventory. It does not establish the named regional extraction technology or its electricity supply. Reject the generic regional producer substitution. The separately reviewed Swiss-based quarry inventories and scoped Swiss regional-storage use are unaffected. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 production and supplier inventories, and Kellenberger et al., Building Products, Part I, chapter 6 (https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=24).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 13},"identity": ["gravel production, crushed","gravel, crushed","IN","kilogram"],"inventory_sha256": "6f5e1915e87278692d20f4121a190c7aaab0487e0414cde3bea076d1ad610c2f","metadata_sha256": "971056570c02e2da47f93a6d6cd1db514525822228b91d5a144a7306a828b6e3","reference_outputs": [[1.0,true]]
         },
