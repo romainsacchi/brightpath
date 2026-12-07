@@ -173,6 +173,20 @@ def authored_uvek_review(monkeypatch, request):
             "apply_pilot_nitrate_cleanfill_review",
         ),
         "test_uvek_lfp_battery_312": ("review_uvek_lfp_battery_312", "apply_lfp_battery_312_review"),
+        "test_uvek_metals_38_chemical_markets": (
+            "review_uvek_metals_38_chemical_markets",
+            "apply_metals_38_chemical_markets_review",
+        ),
+        "test_uvek_mining_38_high_slag": ("review_uvek_mining_38_high_slag", "apply_mining_38_high_slag_review"),
+        "test_uvek_mining_38_material_suppliers": (
+            "review_uvek_mining_38_material_suppliers",
+            "apply_mining_38_material_suppliers_review",
+        ),
+        "test_uvek_mining_38_pam_public": ("review_uvek_mining_38_pam_public", "apply_mining_38_pam_public_review"),
+        "test_uvek_mining_38_polyester_fibre": (
+            "review_uvek_mining_38_polyester_fibre",
+            "apply_mining_38_polyester_fibre_review",
+        ),
         "test_uvek_metals_38_native_services": (
             "review_uvek_metals_38_native_services",
             "apply_metals_38_native_services_review",
@@ -266,10 +280,22 @@ def authored_uvek_review(monkeypatch, request):
     ):
         step = ("review_uvek_heat_310_utilities", "apply_heat_310_utilities_review")
     if (
+        module_name == "test_uvek_native_nongas_heat_proxy"
+        and request.node.originalname == "test_replay_is_idempotent_or_refuses_atomically"
+    ):
+        step = ("review_uvek_native_nongas_heat_proxy", "apply_native_nongas_heat_proxy_review")
+    if (
         module_name == "test_uvek_remaining_electricity_grids_39"
         and request.node.originalname == "test_signed_uncertain_product_demand_keeps_native_inventory_and_final_freight"
     ):
         step = ("review_uvek_remaining_electricity_grids_39", "apply_remaining_electricity_grids_39_review")
+    if module_name == "test_uvek_weee_freight_39":
+        step = ("review_uvek_euro_v_freight_39", "apply_euro_v_freight_39_review")
+    if (
+        module_name == "test_uvek_pilot_nitrate_pe_country"
+        and request.node.originalname == "test_country_authoring_replay_is_atomic_and_rejects_changed_evidence"
+    ):
+        step = ("review_uvek_pilot_nitrate_pe_country", "apply_pilot_nitrate_pe_country_review")
     if module_name == "test_uvek_fuels_312_dependencies":
         node = request.node.originalname
         rule_id = parameters.get("rid")
@@ -397,8 +423,17 @@ def authored_uvek_review(monkeypatch, request):
         from uvek_review_helpers import compiled_authoring_stage_resource
 
         resource = compiled_authoring_stage_resource(*step)
+    elif (
+        module_name == "test_uvek_msw_markets_39"
+        and request.node.originalname == "test_prior_38_root_and_all_its_recipes_stay_unchanged"
+    ):
+        from uvek_review_helpers import archived_stage_resource
+
+        resource = archived_stage_resource("msw_markets_39")
     elif module_name in {
+        "test_uvek_mining_liquid_nitrogen",
         "test_uvek_pilot_nitrate_concrete",
+        "test_uvek_pilot_nitrate_operating",
         "test_uvek_truck_tin_38",
         "test_uvek_trucks_five_markets_38",
         "test_uvek_trucks_materials_312",
@@ -424,6 +459,18 @@ def authored_uvek_review(monkeypatch, request):
             for rule in resource["replace"]:
                 if rule["id"] in inherited:
                     rule.pop("reference_flow_sign_review")
+    elif (
+        module_name == "test_uvek_pilot_nitrate_paint"
+        and request.node.originalname == "test_paint_requires_a_separate_review_for_other_versions"
+        and source_version == "3.12"
+        and test_row.get("rule_id") == "bp-0a7001a49cb20a0f"
+    ):
+        from uvek_review_helpers import recorded_authoring_resource
+
+        from brightpath import DATA_DIR
+
+        review = json.loads((DATA_DIR / "export/uvek_final_energy_models_312_review.json").read_text())
+        resource = recorded_authoring_resource(review, rule_ids={test_row["rule_id"]})
     elif hazardous_paint_312 and test_row.get("rule_id") == "bp-e0c46eb6a6d0891b":
         from uvek_review_helpers import recorded_authoring_resource
 
