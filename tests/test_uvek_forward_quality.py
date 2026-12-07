@@ -3216,6 +3216,41 @@ def test_regional_fleece_conversion_and_hot_rolling_preserve_separate_service_de
     assert doc.data == original
 
 
+def test_regional_timber_housing_and_lignite_approvals_preserve_demand():
+    cases = (
+        ("bp-1faabdc0b3570340", "RER", "cubic meter", 0.7),
+        ("bp-23b28a88dc8bb9f1", "CH", "unit", 2.0),
+        ("bp-2dd22d78297df851", "RER", "kilogram", 3.0),
+    )
+    quality = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(quality[key]["confidence"] == "medium" for key, *_ in cases)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, amount in cases)
+    )
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (rule(key)["target"]["name"], location, unit, amount) for key, location, unit, amount in cases
+    ]
+    assert doc.data == original
+
+
+def test_turbine_and_palm_variants_cannot_gain_additional_fuel_or_crop_delivery():
+    keys = ("bp-778149f5158d0eef", "bp-6874f1cb48ab8362")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in keys))
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(keys, "reject")
+    assert doc.data == original
+
+
 def test_cement_bonded_particleboard_producers_keep_factory_gate_volume():
     keys = ("bp-62e1f5542f90754f", "bp-7ab4b4ee7b7e53c0")
     quality = uvek_quality.load_uvek_quality_review()["decisions"]

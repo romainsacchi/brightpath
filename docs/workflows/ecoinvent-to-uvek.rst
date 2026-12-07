@@ -25501,6 +25501,33 @@ acetate approvals are unchanged.
 `Ethyl acetate source documentation
 <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/9178/documentation>`_.
 
+Three more regional variants can use existing UVEK suppliers for the
+same function. The rest-of-world azobe process still describes Central
+African logs planed and naturally dried at a Dutch mill. Quebec pig
+housing supplies the same fully slatted fattening place-year, although
+the Swiss model has different utility demands and does not itemise a
+separate heating input. Indian lignite can use the European mine
+inventory for a generic low-grade fuel purchase by kilogram. The link
+does not guarantee an equal heating value or represent Indian mining
+conditions.
+`Tropical wood inventory
+<https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials>`_,
+`FOEN solid fossil fuel inventories
+<https://www.bafu.admin.ch/dam/it/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf>`_.
+
+The Ecuador gas turbine remains blocked against the Swiss turbine.
+Both model natural gas combustion per megajoule of fuel, but the Swiss service uses
+high-pressure gas already delivered to the consumer, while the Ecuador
+record uses local gas at extraction. The rest-of-world palm fruit
+record also stays blocked against the unchanged Malaysian inventory.
+The legacy report documents a field-to-farm trip in the latter that
+the rest-of-world record does not represent. The existing Malaysian
+farm-gate link is unchanged.
+`FOEN gas transport and distribution inventories
+<https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf>`_,
+`Oil palm inventory, section 6.7
+<https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_.
+
 The metals review separates specific grades and processes from the
 corresponding averages. The European mixed electric steel inventory
 does not establish the specified S500MC strength and microalloy grade.

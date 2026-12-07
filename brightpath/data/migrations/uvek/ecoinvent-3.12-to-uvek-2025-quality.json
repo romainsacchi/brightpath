@@ -84598,10 +84598,25 @@
       }
     },
     "bp-1faabdc0b3570340": {
-      "disposition": "pending",
-      "family": "finished air-dried azobe timber",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sawlog and veneer log, azobe, debarked, green, measured as green volume","sawlog and veneer log, azobe, debarked, green, measured as green volume","RoW","cubic meter"],"inventory_sha256": "2239d9514d06b04032a3db7b5025bc10a7cc96b6f855cf6ceef64ea0c0d3eb62","metadata_sha256": "65612e18559219b7cabc5df1c2310541258a86a9cb0049b1f218d408b0d2be21","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for sawmill","sawmill","GLO","unit"],"inventory_sha256": "b0720ec0ffb43b9e7bbe804d39552ef90a87254c52f7f229522fa114f714e292","metadata_sha256": "7dfd23995ee4b604a08ccbf7e35b7dda83e93c2b94b17f4be90225192732ea63","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1},"identity": ["Azobe, allocation correction 1","Azobe, allocation correction 1","GLO","cubic meter"],"inventory_sha256": "2190c1154c82ff2913f3613a350b47c8efc55993efbda0c4b72e7b50498ac784","metadata_sha256": "0f61206099459d558d1488f65f533b20fd67a50552617b6d23dce8f5ae27e111","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 5},"identity": ["Roundwood, azobe (SFM), debarked, u=30%, CM, at maritime harbour","Roundwood, azobe (SFM), debarked, u=30%, CM, at maritime harbour","RER","cubic meter"],"inventory_sha256": "5369355b1918ee1b815d8845555e820aa83b0febf6f906e9d304f632d5dc8153","metadata_sha256": "1a005ae6314cafe9b3fbe92dce5712107245484ea5a5a01220ec2d6ccffa0733","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 9},"identity": ["Sawmill","Sawmill","RER","unit"],"inventory_sha256": "fd48a173682557f11b3e75e75897601001cc93a44c757288f437c6f12df9b62c","metadata_sha256": "353d01bf1c2b9fda3db8686961e6e9eeb1f7635ae0afd48773dc3fdb83235bef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same Central African azobe planed and air dried in Europe",
       "fingerprint": "ccef779c344c284c0d1167fa2d7b11262b98a7f31e2ced07423aafc9d19078a2",
-      "reason": "Both references specify planed and air-dried azobe. Confirm that the European processing and import chain represent this separate rest-of-world producer before applying the European replacement.",
+      "reason": "The rest-of-world process still describes a Dutch mill processing imported Central African azobe, as does the previously approved European process. Both source variants share the positive cubic metre, dry mass and 15% moisture on a dry basis. The native product is the same planed, naturally dried timber at the European sawmill. Regionalised utilities, log transport and economic allocation differ. The correspondence does not apply to a different timber species, drying route, or a specific certification claim. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (tropical wood report, part II, planed azobe).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 28},"identity": ["sawing and planing, azobe, air dried","sawnwood, azobe, dried (u=15%), planed","RoW","cubic meter"],"inventory_sha256": "fa245d05cba9d83edc11245b5584554c7089b2c9e1a1e17992f9f35a8a39de0d","metadata_sha256": "dbb01545ae97cb83f9aae07b7938873b9361a0679938bc1f1251ffb80d7d2b42","reference_outputs": [[1.0,true]]
         },
@@ -94714,16 +94729,27 @@
       }
     },
     "bp-23b28a88dc8bb9f1": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 14},"identity": ["market for electricity, low voltage","electricity, low voltage","CA-QC","kilowatt hour"],"inventory_sha256": "480c86ff1b08c4c6b0dfdc881dbd2ef465830bef04653d40e1366e234206a262","metadata_sha256": "02dec0cb906e1b380edb3dfbdfe0473f0dd97bd179a93776977f0183614cebf7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","CA-QC","megajoule"],"inventory_sha256": "8e767774637ecd0e3deef168a08b674b8734bb533a1394374ce2b35ca48b6c5e","metadata_sha256": "5fbffe58a6c8757ea9a11e1876e3234b5a29aa403d7b3472aa2518ecbc510c38","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for housing system, pig, fully-slatted floor, per pig place","housing system, pig, fully-slatted floor, per pig place","GLO","unit"],"inventory_sha256": "ceac7e5619342895e25e986e09426ce98808804cbc7746153bb6d6b2b582bec9","metadata_sha256": "71e978a5b4a68cd0188919c84684b9808bba1c58c369e9374811c73ea6d04780","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["market for tap water","tap water","CA-QC","kilogram"],"inventory_sha256": "ea70aa08928bcd1bcd920c7b06f4603d5b1d6c0c5f06f2578776791b7130b5e9","metadata_sha256": "2c0c58d5ba4b9ac4673d623599f0036dc4433f96b9873455804270fc3a7a6d81","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 49},"identity": ["Housing system with fully-slatted floor, pig","Housing system with fully-slatted floor, pig","CH","unit"],"inventory_sha256": "4064e456efaad03d95f113408e5da28d1996b25a08874f1877d16fa0efff4f30","metadata_sha256": "ab479e9639da8bba27fc5b5727cb0b1d7eef833b628487123b12731ab9241d1d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "livestock housing operation by building design",
+      "disposition": "keep",
+      "family": "same fully slatted pig housing operations with different heat and utility models",
       "fingerprint": "5653156e7515f87e9224d9326ac15b44d09282a47662f2d3c165929448811ec1",
-      "reason": "Both operate the pig housing model with fully-slatted floor for one fattening place-year. The actual source electricity link is the ordinary low-voltage market. The inventories have different utility suppliers. The Quebec inventory separately supplies a heating fuel and uses local water demand. The native heating boundary needs confirmation.",
+      "reason": "The exact inventories specify one fattening pig place for one year in fully slatted housing. Both include lighting, ventilation, heating, feeding, slurry handling, cleaning and drinking water. Quebec accounts separately for heat and uses local water and electricity. The Swiss record describes heating in its operating scope but does not show a separate fuel exchange. It uses a different electricity and water model and explicitly includes some freight. Use it for the full generic housing operation, not for a separate heat exchange or to recover Quebec site energy. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.scribd.com/document/1035785503/ACV-ECOINVENT-AGRICULTURE-200712-frischknecht-jungbluth-overview-methodology-ecoinvent2-001-060 (farm housing and utility inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["operation, housing system, pig, fully-slatted floor","operation, housing system, pig, fully-slatted floor, per pig place","CA-QC","unit"],"inventory_sha256": "1dbe1d1522ca7bd2a71e64e0c7a8890ad0e9d03f75919897a5182dd5d6b274c1","metadata_sha256": "e1a960a20c6701480783a21c6a06247aa7a1ba0e81cf8ea6e7215091c41a5c42","reference_outputs": [[1.0,true]]
         },
@@ -115357,16 +115383,21 @@
       }
     },
     "bp-2dd22d78297df851": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for mine infrastructure, open cast, lignite","mine infrastructure, open cast, lignite","GLO","unit"],"inventory_sha256": "74788db435a41c689572d8bdc326b3266bc21263e0ef9868d4380bf9d2ebca55","metadata_sha256": "3eafa5913d867e6fbcdb169e96b0dd19391084858762144664cf16bd51ac0506","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for spoil from lignite mining","spoil from lignite mining","GLO","kilogram"],"inventory_sha256": "22b944dd0745e7ed30787db0a16a2af4c6189eb043d2505c26d534d7cacce9d6","metadata_sha256": "9de9eb8fc4887f5c7eb49a0a22093587a841b6ac1bb8a87bf4bfbebcd1ba93ac","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 70,"production": 1},"identity": ["Disposal, spoil from lignite mining, in surface landfill","Disposal, spoil from lignite mining, in surface landfill","GLO","kilogram"],"inventory_sha256": "1132ca4ac72835b5521b57d2809419f8249386f21fc5f94efd1117e9df6f4688","metadata_sha256": "dda625bca61ca7bfebec4fd5e5037cc898a59f8100526f059d2665d6e2c43bd2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 11},"identity": ["Open cast mine, lignite","Open cast mine, lignite","RER","unit"],"inventory_sha256": "be14518b481bdddd31b18c76189c2924628187568b1da2fb2ea699b36bcac85f","metadata_sha256": "62e07aa8ceb3a03f4b0a3293087438f08f2f759ff88a8bff3e0e968e5396f806","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "lignite at mine and fuel basis",
+      "disposition": "keep",
+      "family": "usable low-grade mine-gate lignite by wet mass",
       "fingerprint": "07a49bb21b5b2d9886ec82efdc05418d86b237501f6ef5d9e8a206e818212aa2",
-      "reason": "Both provide usable lignite at mine. The source describes the low energy density of Indian lignite. Whether the European model is close enough on an as-supplied heating-value basis remains unverified.",
+      "reason": "Both supply usable, unbriquetted lignite by positive kilogram at the mine and include mine infrastructure, excavation utilities and spoil disposal. The Indian and previously reviewed European ecoinvent references declare identical wet mass, dry mass and net heating-value properties. The native average represents European mine operations and feeds a range of national lignite combustion models. It does not certify the exact energy or moisture of the Indian fuel. Use only for generic low-grade lignite mass, not a specified calorific grade, a site-specific comparison, or a megajoule of fuel. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/18420/documentation (Indian lignite); https://www.bafu.admin.ch/dam/it/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf (lignite chain and annex).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 5},"identity": ["lignite mine operation","lignite","IN","kilogram"],"inventory_sha256": "151f38e183f88ed80a0ac2b9dadbed3f04dd679cb3a98caa28627a7b6e2b8ad3","metadata_sha256": "3c57d76407bedbdcccb72b1d5883828d0cc98f0d3921db1c8337a8ceebfeb30f","reference_outputs": [[1.0,true]]
         },
@@ -257665,10 +257696,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "rest-of-world palm fruit field transport needs verification",
+      "disposition": "reject",
+      "family": "legacy Malaysian proxy adds field-to-farm freight omitted by the rest-of-world inventory",
       "fingerprint": "610767600db8d7f4e0af232afb9c7c96793b13536d8e3c1216c5a240f6cfa8ed",
-      "reason": "The source uses the same legacy Malaysian crop and moisture but represents rest-of-world supply. Its direct transport line appears to omit the field-to-farm movement shown in the Malaysian model. Trace that movement and the distinct residue routing before accepting the native supplier.",
+      "reason": "The same legacy Malaysian crop model, fresh-mass basis and moisture appear in the rest-of-world record and the approved Malaysian reference. But the legacy report distinguishes field-to-farm bunch transport from seedling and input freight. The native inventory retains the combined legacy field-and-input freight budget, while the rest-of-world row contains only the smaller tractor freight budget and no equivalent bunch transport. Do not add that delivery leg through an unchanged producer mapping. The matching Malaysian approval remains separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (sections 6.4 and 6.7, tables 6.9 and 6.10).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 70},"identity": ["palm fruit bunch production","palm fruit bunch","RoW","kilogram"],"inventory_sha256": "997f2fd358a0edfff13b952c01ba9f029b9a3c29ee1c5d88a7c5332037c58255","metadata_sha256": "ccd31cb899ffac903a943c72364ea0c23ccddb171d95623ed1e01a7941810e01","reference_outputs": [[1.0,true]]
         },
@@ -295267,10 +295298,22 @@
       }
     },
     "bp-778149f5158d0eef": {
-      "disposition": "pending",
-      "family": "gas combustion reference fuel versus useful heat",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for gas turbine, 10MW electrical","gas turbine, 10MW electrical","GLO","unit"],"inventory_sha256": "2c7de49fd01221310880b7abc809bc672d1dfa7f324192159f2797325b5efffa","metadata_sha256": "99995509743edd7cbd102f03266974c111b3ad9996c5782e24ba445adf2fb0fe","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, offshore","natural gas, high pressure","EC","cubic meter"],"inventory_sha256": "4c57db1481e0f8a743b818dcdcd4a4d5d9f2d1bcf1b7e872358b45bd5911c71a","metadata_sha256": "9c00dabc62d132e4b6b77dfa9c331cde002bec9ff0109e27d3da8a7ca5c7b4f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["petroleum and gas production, onshore","natural gas, high pressure","EC","cubic meter"],"inventory_sha256": "502aa94f91ff273c76fb5e421d2a9e1f6c0a1515fee02002f2cfec91e8d59031","metadata_sha256": "db4bdffb4a1f296097816c0fba5029d21df5be7121a7692676a9dc93390015fd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 8},"identity": ["Gas turbine, 10MWe, at production plant","Gas turbine, 10MWe, at production plant","RER","unit"],"inventory_sha256": "52a1b3439030b7d620763527565f8a43e5996434c45dad8d75331d1abe5b804b","metadata_sha256": "7f6dec96fd2b93374e8a354429cbc92021443199623e22f1aed5742d48d2d71d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Ecuador gas turbine uses local extracted gas rather than a final consumer gas supply",
       "fingerprint": "a06e3ab10bbf525f188777e8bb14dd0eddcfa94492a5ac74049ca0782c3593e1",
-      "reason": "Both inventories model the same gas turbine and have matching direct carbon dioxide and methane factors. The source uses Ecuadorian extracted gas, while UVEK uses Swiss delivered high-pressure gas. This fuel-supply proxy needs verification.",
+      "reason": "Both provide combustion of a positive megajoule of fuel in a 10 MW-class turbine, not useful electricity output. The exact Ecuador process buys local onshore and offshore gas directly from extraction, without the downstream high-pressure distribution supply. The Swiss turbine instead links high-pressure gas already delivered to a consumer. This changes the fuel supply stage in an auxiliary service for gas transmission or processing, where the same downstream supply should not be assumed. The matching stack model does not support this unchanged substitution. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/25659 (extraction ends before transport and distribution); https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf (turbine and consumer gas definitions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 3},"identity": ["natural gas, burned in gas turbine","natural gas, burned in gas turbine","EC","megajoule"],"inventory_sha256": "b0a30b1b4139c66d049cc08b99f5c53d92f8a98efc2b0bee47aea77cacfda80a","metadata_sha256": "cd287c5350cf1112dfc4b30a03b9207db9b300b373f272985f9399d5e33ba874","reference_outputs": [[1.0,true]]
         },
