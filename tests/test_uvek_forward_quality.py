@@ -18469,3 +18469,43 @@ def test_general_scrubber_coal_and_sludge_links_preserve_rejections():
     assert issues.keys() == cases.keys()
     for key, (_, fragment) in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_waste_boundary_rejections_also_block_permissive_conversion():
+    cases = {
+        "bp-01a2f10d82f17680": "changes the delivered-voltage boundary",
+        "bp-f838bfed093038af": "rather than pickup of the spent converter",
+        "bp-74fb438daa14c581": "does not record that separate catalyst handoff",
+        "bp-b95fdd2e1bf567c7": "does not separately document the cut-off iron handoff",
+        "bp-3d2635da04cf39a4": "hexavalent chromium",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -1.75} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_empty_mixed_plastic_cutoff_stock_does_not_add_treatment():
+    source = rule("bp-0054fbc2f6f7280f")["source"]
+    original = foreground(*({**source, "type": "technosphere", "amount": amount} for amount in (1.75, -1.25)))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (converted,) = result.value.data
+    links = [exchange for exchange in converted["exchanges"] if exchange["type"] == "technosphere"]
+    assert [(link["name"], link["location"], link["unit"], link["amount"]) for link in links] == [
+        ("xx Recycling mixed plastics", "RER", "kilogram", 1.75),
+        ("xx Recycling mixed plastics", "RER", "kilogram", -1.25),
+    ]

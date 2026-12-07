@@ -23905,12 +23905,30 @@ shift. The difference is not primarily a change in freight.
 The UVEK report explains that its chromium VI update uses a value
 from modelling steel slag. That is not a measurement of the coating
 inventory's furnace dust.
+Laboratory studies of furnace dust itself show that the binder, pH,
+and leaching test affect the measured release. They do not establish
+the waste treatment, long-term release or receiving water compartment
+for the zinc-coating inventory. BrightPath does not transfer those
+test results into either landfill model.
 The published source has no residue or leachate assay, so this exact
 use remains blocked pending evidence for the treatment proxy.
+`Dynamic leaching study of stabilised furnace dust <https://www.sciencedirect.com/science/article/abs/pii/S0008884607001949>`_,
+`Furnace dust treatment and leaching tests <https://www.sciencedirect.com/science/article/pii/S030438940701357X>`_,
 `Wulf et al., Table S3 <https://doi.org/10.1016/j.jclepro.2018.07.180>`_,
 `Blume et al., Table S2-3 <https://doi.org/10.1111/jiec.13328>`_,
 `RAWCLIC vanadium workbook, Mapochs sheet row 126 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `FOEN steel and iron inventory, Tables 40, 42 and 46 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_.
+
+The mixed-plastics cut-off stock maps to an empty native recycling
+reference. Neither record models recycling operations or avoided
+virgin plastic. The review does not extend that approval to mixed
+plastic waste treatment. For spent car converters, the native salt-mine
+process matches the disposal step but does not document the extra waste
+collection included in the source market. The treatment-only approvals
+are unchanged. The global engine-shredding market also remains blocked.
+Its bounds differ from the existing approval for the named European
+vehicles, and the native dataset does not document a separate handoff of
+the removed catalyst.
 
 The review blocks substitutions
 that change a pure voltage step into a delivered grid market, replace a
