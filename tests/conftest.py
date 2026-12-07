@@ -114,6 +114,14 @@ def authored_uvek_review(monkeypatch, request):
     use_original_sign_case = request.node.originalname in original_sign_cases.get(module_name, ()) or (
         module_name == "test_uvek_chemical_heat_runtime" and source_version == "3.12"
     )
+    if module_name == "test_uvek_additional_cutoff_waste_markets":
+        # The exact 3.9 refinements are in the combined archive. The 3.12
+        # historical quantity checks predate later changes to those suppliers.
+        use_original_sign_case = (
+            source_version != "3.9"
+            and request.node.originalname
+            != "test_unreviewed_positive_steam_profiles_stay_blocked_transactionally_under_permissive_policy"
+        )
     step = legacy_authoring_steps.get(module_name)
     if (
         module_name == "test_uvek_deferred_materials"
@@ -148,7 +156,6 @@ def authored_uvek_review(monkeypatch, request):
     elif module_name == "test_uvek_ferrosilicon_last_supplies":
         resource = request.module.ferrosilicon_last_supplies_authoring_resource()
     elif use_original_sign_case or module_name in {
-        "test_uvek_additional_cutoff_waste_markets",
         "test_uvek_antifouling_omissions",
         "test_uvek_cdr_312_steel_wastewater",
         "test_uvek_complete_patch_boundaries",
