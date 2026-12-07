@@ -140363,10 +140363,10 @@
         {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 8},"identity": ["xx Kenaf stalks, from fibre production, at farm","xx Kenaf stalks, from fibre production, at farm","IN","kilogram"],"inventory_sha256": "fa3ae65efc40e2fb6014a2ce568504863fe769630a6651504b3f71f8dcfd635d","metadata_sha256": "fa1c2d670ef29aa1b3960e6d5b0bebde47f89337563b5c511a99619cb0f3b782","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "jute and kenaf stalks at the retting boundary",
+      "disposition": "reject",
+      "family": "stalk market helper replaces irrigated jute with rainfed jute",
       "fingerprint": "db0441463e8d6997c0b9bc5bdaf497b5ad0af8270dfc92935235ae13b591eef1",
-      "reason": "The recipe preserves the jute and kenaf shares, using Indian records for all regions. The original stalk is separated during retting of harvested plants. The native records use at-farm allocation and need confirmation that the stalk leaves at the same stage.",
+      "reason": "The market pools stalks after fibre retting and adds no separate delivery. The existing helper keeps the crop labels, but a majority of the market is from an irrigated jute route or a mix that includes that route. The helper replaces those already rejected branches with rainfed jute and cannot preserve the cultivation and water boundary. The reviewed kenaf and separately documented rainfed jute branches remain available for their own uses. Reject this market helper without renormalizing its already acceptable branches. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for stalk","stalk","GLO","kilogram"],"inventory_sha256": "37aa62f479108cf6ad247bee9eee590cd069eca99864ecfbd38e09500fe42137","metadata_sha256": "46c7e70f482e7f440e04316f7bd6afa0c1b651363753d96250c476e45f9c36a7","reference_outputs": [[1.0,true]]
         }
@@ -327442,10 +327442,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Shavings, softwood, measured as dry mass, at planing mill","Shavings, softwood, measured as dry mass, at planing mill","CH","kilogram"],"inventory_sha256": "5872f903b61e1814412c45919a5437f400e2051a0b8b5301881683977ceaec8d","metadata_sha256": "5efcc5c69562981d5058907930b34b95f8c01f6de087ce00dbd58e893e79290e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "softwood shavings from glued timber and planing",
+      "disposition": "reject",
+      "family": "shavings market helper uses untreated shavings for glued-timber branches",
       "fingerprint": "6b40dc8707a56a81c754a3b8b2098c9a0392965a576f273cab493a82bf57622a",
-      "reason": "Most of the market resolves to the same planing grades per kilogram dry mass. Two branches come from glued laminated timber and are assigned to ordinary softwood shavings. The remaining question is whether those branches contain adhesives and can serve the same downstream uses.",
+      "reason": "The market pools dry-mass shavings from several operations, including two separately rejected glued-laminated timber supplies. The helper treats both as untreated planing shavings. The source parent processes use different structural glues, and the stage at which the shavings leave has not been verified as before glue application. Even a small unverified branch cannot establish suitability for generic untreated-wood uses. Keep the independent ordinary planing approvals and do not drop, renormalize or mask the unverified branches in this whole-market helper. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 26},"identity": ["market for shavings, softwood, dry, loose, measured as dry mass","shavings, softwood, dry, loose, measured as dry mass","GLO","kilogram"],"inventory_sha256": "81f02276e230c8172a4961c5f18e0a93fd2cfb2bda467da95352461ea2be75d7","metadata_sha256": "62e04b6f7a4d2b2cb43bbd499020dc2e312c8fd32d9d9a7a5ec66a04ba03cc72","reference_outputs": [[1.0,true]]
         }
@@ -358507,10 +358507,32 @@
       }
     },
     "bp-93122109eb8b07cc": {
-      "disposition": "pending",
-      "family": "rest-of-world glycerine has no reviewed geographic proxy",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for soybean oil, crude","soybean oil, crude","RER","kilogram"],"inventory_sha256": "6cf5c788c9fa58cc745609407a485d305d9c05cf330683387df472c3e2590324","metadata_sha256": "c201a8915b1a10e3b1f907fa9a94fc2ff99b2265ab934c3c98b4fff3d97788bf","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for soybean oil, crude","soybean oil, crude","RoW","kilogram"],"inventory_sha256": "ed1ccd379ee736132a6b34beecd3151727ec642e7bff55a898d0c8eb99cb7e70","metadata_sha256": "2aa12513ad644db3ce13fd6be6c9c87f5a2d8c858989f156704101131f83fc1d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["soybean meal and crude oil production","soybean oil, crude","BR","kilogram"],"inventory_sha256": "4ce7ca7ef927652fe1bd057fcf40dfa8c3938e384347d2afc9ff76905122e74d","metadata_sha256": "c9767dfe1c34cfb3c0b7b74b87e66b486e62267395146a7341301e61eec13d86","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 7},"identity": ["soybean meal and crude oil production","soybean oil, crude","RER","kilogram"],"inventory_sha256": "9bc8d19c53059ce1c4fd588605f2295a242f900416f87dd630594fe5663b20f1","metadata_sha256": "1f05c44eb9aaf2e9c8869e3f5ac6c1189fb43613d95775a1ad6a17084ec53878","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 45},"identity": ["soybean meal and crude oil production","soybean oil, crude","RoW","kilogram"],"inventory_sha256": "8d435533be1826ab70af8cfa4fedb49651f892979caf9c0cbe07d3fee75005c1","metadata_sha256": "3031006d265f779655728369055a1bdb5b769ab52de805f735690059e33348b1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["soybean meal and crude oil production","soybean oil, crude","US","kilogram"],"inventory_sha256": "daad75f1246692ae7497135504760522089035f506a6e78af2f34bd8e0207290","metadata_sha256": "9e0d36cf93a015c2c906db24ab98221797f2cbeac0314a1338ab049ebb954320","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["soybean meal and crude oil production, mechanical extraction","soybean oil, crude","CA-QC","kilogram"],"inventory_sha256": "6d258de86b968179f13cdad9ef64e2c3ff0e2661034eb9f1dc0302ddff1a82bd","metadata_sha256": "4d8cefbc8a58affdf826f903c9bf1974379e5c29993b8a44632090ab7ef64765","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 17},"identity": ["soybean meal and crude oil production, mechanical extraction","soybean oil, crude","RoW","kilogram"],"inventory_sha256": "51730b032c8eef70a30c8d5d9b2be5cbea196963b37494738cc0889748e3d075","metadata_sha256": "20174162fc354998ee27bddb595d636aec0aa161cd2ce7f54300065c4f65c72a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["Soybean oil, at oil mill","Soybean oil, at oil mill","BR","kilogram"],"inventory_sha256": "788cbce8a4fc2c0130a81c3656a863b04ade714f368a9de8e8aa03d3b8b5db4d","metadata_sha256": "2bb443382f3fd2c7485f28daf6d5cf4e0849704033883218603c6c50d2da8f47","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["xx Glycerine, from soybean oil, at esterification plant","xx Glycerine, from soybean oil, at esterification plant","US","kilogram"],"inventory_sha256": "5363154ee1e791e0c5ffdb166b4e473765856c7ef4c9706fb8fca1a6172c4836","metadata_sha256": "63ec3c0c66f46b07b57719bbed8b18bf517ee19e44b21e35cfe9d260b0e70124","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "single-country oil mill does not preserve the broad soybean feed mix",
       "fingerprint": "75fc64c99d0852d989eaf016e7b6bac6f850adf23eb9fb44db145232ca0fceb0",
-      "reason": "The source reports one kilogram of dry glycerine. The native oil, methanol, water and electricity amounts identify the original allocated esterification inventory. That report models its coproduct by the formula C3H8O3 and carbon content of pure glycerine, not an unspecified whole crude liquor. Both cover the glycerine coproduct at the esterification plant before finished-product delivery. The grade is no longer in question. This source uses a broad Rest-of-World energy and feedstock supply, not simply a copy of the BR background. The single-country candidate does not document a representative substitution for that mix. Keep pending for a suitable geographic proxy. Evidence: Exact local ecoinvent 3.12 and UVEK 2025 inventories; Jungbluth et al. 2007, section 17.3, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=467, and Table 17.28, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=502.",
+      "reason": "Both references supply the same positive dry glycerine coproduct of soybean esterification before delivery. The rest-of-world factory model is based on North American plant data, but buys crude oil from a rest-of-world and European mix of solvent and mechanically processed oils. The proposed Brazilian native product uses one Brazilian oil-mill supply and older allocation, energy and cultivation. The US glycerine record would more closely reflect the factory geography but would instead substitute one US oil-mill supply. Neither has a documented basis for representing the full oil supply in this link. The previously reviewed Brazilian and US glycerine links are unchanged for their named regions. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=502 (Table 17.28, Brazilian glycerine inventory).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 64},"identity": ["esterification of soybean oil","glycerine","RoW","kilogram"],"inventory_sha256": "bbc7a21613f8a59614a9f80671922aa60fcdaa3a30d70a4cf80c61fc962a0a73","metadata_sha256": "6c77a079a64ef5dda067337ab570b7a22fb269ad684049fc0c22458abc361c67","reference_outputs": [[1.0,true]]
         },
@@ -514089,10 +514111,23 @@
       }
     },
     "bp-d6841441db21346d": {
-      "disposition": "pending",
-      "family": "rest-of-world glycerine has no reviewed geographic proxy",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 9},"identity": ["esterification of palm oil","glycerine","MY","kilogram"],"inventory_sha256": "bd09b7460c221be48c61dfa3d89cc172f40979e1fc1ae14067c2505fe04621f9","metadata_sha256": "da29feae2ad58e193ea327efa3d91587fb9637f44da0461314434a1bcc4bdc50","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for palm oil, crude","palm oil, crude","GLO","kilogram"],"inventory_sha256": "486465e88c510f01720e6c074ca28693913ec6223ae9dfd10cb6610dc2e13168","metadata_sha256": "7a6736bd0068a45658dafc383a24629fa3b4d3aacf165624d4578aaca86e21f6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 18},"identity": ["palm oil mill operation","palm oil, crude","MY","kilogram"],"inventory_sha256": "72d9724f1a8cb1fec1086b37f6b5a947a1953b83af18aa2b51fe23adb231d68f","metadata_sha256": "b5d6a237224f6cdd17b7592165e0a5433fcc85ff5702d1b5b30617a8482ece00","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 45,"production": 1,"technosphere": 56},"identity": ["palm oil mill operation","palm oil, crude","RoW","kilogram"],"inventory_sha256": "a9d309dd6b88c03576ac9b423819fe4c4dbb656dd2fd187a2277c622bc9d5a92","metadata_sha256": "b710ecd9be5a565bbf28b479af3b21bdf23cc522e7978d6ab54cb33e3f35ce31","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 24},"identity": ["Palm oil, at oil mill","Palm oil, at oil mill","MY","kilogram"],"inventory_sha256": "2369ba6f83c65f66c43a845891019dfefd943c35ea28e77be0f231c5261fd78b","metadata_sha256": "a528aec753b0f5af171a3d2422ba2794d80dcfacc9d7cc18995a4a1a3b702ec7","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same palm esterification coproduct with reviewed palm-oil producer lineage",
       "fingerprint": "64c00d65101b0c1f86fe06d97ba038461cf21eb7654580b90d59f5212b7402fb",
-      "reason": "The source reports one kilogram of dry glycerine. The native oil, methanol, water and electricity amounts identify the original allocated esterification inventory. That report models its coproduct by the formula C3H8O3 and carbon content of pure glycerine, not an unspecified whole crude liquor. Both cover the glycerine coproduct at the esterification plant before finished-product delivery. The grade is no longer in question. This source uses a broad Rest-of-World energy and feedstock supply, not simply a copy of the MY background. The single-country candidate does not document a representative substitution for that mix. Keep pending for a suitable geographic proxy. Evidence: Exact local ecoinvent 3.12 and UVEK 2025 inventories; Jungbluth et al. 2007, section 17.3, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=467, and Table 17.20, https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=493.",
+      "reason": "Both inventories supply a positive kilogram of glycerine on a pure-product basis as the palm methyl ester coproduct, before finished-product transport. The global crude palm oil feed is supplied by two versions of the same inherited mill model. Both already have unscoped approvals for the same native Malaysian oil mill used by the glycerine candidate. This supports the manufacturing proxy despite differences in electricity, incoming oil delivery, allocation and cultivation. The native legacy model uses Dutch electricity and a different economic allocation. It does not reproduce the rest-of-world feed or refinery utility mix, or assert equal scores. Do not use the link for uncharacterized crude glycerol liquor or glycerine from a different oil. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=493 (Table 17.20, glycerine coproduct and allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 69},"identity": ["esterification of palm oil","glycerine","RoW","kilogram"],"inventory_sha256": "ac67d749e5b2edb89628d3ad2ceea219f26d06c3c52e6b0b903187311d6893a4","metadata_sha256": "69a07cf804f07273ea6c2bebe184bcf9bfa392329fae96f52c8d48cf7ab54bae","reference_outputs": [[1.0,true]]
         },
@@ -520504,18 +520539,31 @@
       }
     },
     "bp-d93b8c0399a26dc2": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1},"identity": ["filter cake, from sugarcane juice filtration, Recycled Content cut-off","filter cake, from sugarcane juice filtration","GLO","kilogram"],"inventory_sha256": "7717121f8257aa8a3491ea3e3ab22188ec61c1c14c3645989ea0e4bd83648be9","metadata_sha256": "c3bc506a8a84c0fa05711d1403adf5695d7de169a5086166a0a37ebb6446dc35","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for sugarcane","sugarcane","BR","kilogram"],"inventory_sha256": "9a12a8a8af4c58303d88a549419486e5da918bca281d2c9af777ebc2cd0173e0","metadata_sha256": "cbd98eadae472420fe411d0a8ce959a29e653ba63402aec17e674155ace346d5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1},"identity": ["vinasse, from fermentation of sugarcane, Recycled Content cut-off","vinasse, from fermentation of sugarcane","GLO","kilogram"],"inventory_sha256": "894e231c472aef744e12b7920ea19c1598390252433801c7dcb5173081e08c7d","metadata_sha256": "534dc9fbc044904f8b0f8c2865067b6e2091a22a4cce8272b565784b3c1476d0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 23},"identity": ["Electricity, bagasse, sugarcane, at fermentation plant","Electricity, bagasse, sugarcane, at fermentation plant","BR","kilowatt hour"],"inventory_sha256": "e9f1db82c6b36b04ce42f4ac0e7774ab29bcd63324bbd308b6b667f3a6dfeda2","metadata_sha256": "0b24ed28f318bc4e859a94d81699cc9508922a933e565d4ed726c4ec46cf6bd0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 23},"identity": ["Ethanol, 95% in H2O, from sugar cane, at fermentation plant","Ethanol, 95% in H2O, from sugar cane, at fermentation plant","BR","kilogram"],"inventory_sha256": "16531f936863704b832814f5f9d855b4e3e6f081921fa3923051611facf9e120","metadata_sha256": "a3919ca027c97603ef7c0fafc14b5e1494a0b3f161a4a4ffcfbb3eb9b4759e7a","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 29},"identity": ["Ethanol, 95% in H2O, from sugarcane molasses, at sugar refinery","Ethanol, 95% in H2O, from sugarcane molasses, at sugar refinery","BR","kilogram"],"inventory_sha256": "cc18c451fdb30fbec5a81aa2a5a905cdf3d5c7e5b2cc20aa56191fc74b56a473","metadata_sha256": "78d8a3525633dfb39c80e65b34427b9e2e42c7e327f87500b9c4c6cd5d43b02d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["Ethanol, 99.7% in H2O, from sugarcane molasses, at distillation","Ethanol, 99.7% in H2O, from sugarcane molasses, at distillation","BR","kilogram"],"inventory_sha256": "908d5d4c9cd4f4ae26b274dbb458c2573077409d0648423c44792976c2e67739","metadata_sha256": "8cc29c06013659d1dddcbae06ca55f7ebaed446031e801ffa15a7b596b3b1bbb","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "anhydrous ethanol feedstock and distillation scope",
-      "fingerprint": "9ad3285343ce606274eddb9a2a839f84116128c442a1a6dde043819b1a3c2cb7",
-      "reason": "The source uses cane juice together with molasses in the same mill. The native stand-alone dehydration inventory uses a refinery molasses supplier. The role of direct cane juice and the full dehydration boundary need confirmation.",
+      "disposition": "keep",
+      "family": "Brazilian dry ethanol from cane-juice and molasses with dehydration",
+      "fingerprint": "6ad66cea22c37ee1651bfa82d3a6cd1f40b908f1e8764aa9cea00e657cf9fbc7",
+      "reason": "Use the native Brazilian biomass distillation process that includes cane-juice and molasses ethanol and molecular-sieve dehydration. The former target exclusively used molasses ethanol. The source and replacement each report active ethanol kilograms supplied as 99.7% solution. The native blend models two upstream supply chains rather than the same modern annexed mill. Its feed shares, energy integration, surplus power, vinasse and coproduct allocation differ. The published discussion of dehydration gives a higher power requirement than the tabulated native model. Using that higher electricity in a 16-category sensitivity changes each native result by less than 0.2%; the native dataset itself is unchanged. This is a medium-confidence generic ethanol supply match, not a match for a particular plant or its surplus cogeneration. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf#page=367 (section 15.4 and Tables 15.15–15.16, mix, dry basis and dehydration); https://doi.org/10.1021/acs.iecr.4c03039 (annexed mill boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 34},"identity": ["sugarcane processing, modern annexed plant","ethanol, without water, in 99.7% solution state, from fermentation","BR","kilogram"],"inventory_sha256": "14d42f04b723a93d26d0da52410576deda61ef0a02d3280eb8b1994af19e2a6d","metadata_sha256": "68d2d03c08e8b5bc8bbfc990a2908da7aea1004fd8814adf2e244e161966dedc","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["Ethanol, 99.7% in H2O, from sugarcane molasses, at distillation","Ethanol, 99.7% in H2O, from sugarcane molasses, at distillation","BR","kilogram"],"inventory_sha256": "908d5d4c9cd4f4ae26b274dbb458c2573077409d0648423c44792976c2e67739","metadata_sha256": "8cc29c06013659d1dddcbae06ca55f7ebaed446031e801ffa15a7b596b3b1bbb","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["Ethanol, 99.7% in H2O, from biomass, at distillation","Ethanol, 99.7% in H2O, from biomass, at distillation","BR","kilogram"],"inventory_sha256": "423c60d69770f744a9b601bb33a8740bb8b127dd50f6b32243da02c1553a1804","metadata_sha256": "ccbbd69afa792e98de57100ddba823a222210544274f1cc24ce699a0646d2d9a","reference_outputs": [[1.0,true]]
         }
       }
     },

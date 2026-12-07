@@ -975,6 +975,25 @@ ferrous sulfate and does not account for the precipitation effluent.
 The rare-earth candidates do not verify the Sichuan beneficiation
 boundary or the named Bayan Obo mixed-ore refining route.
 
+Crop coproducts and bioethanol
+-----------------------------
+
+The rest-of-world palm glycerine link uses the native Malaysian esterification
+product. Its crude oil market is supplied by two mill models that already
+map to the same native palm oil mill. This preserves the modelled dry
+coproduct, but not its global energy and upstream freight assumptions.
+The rest-of-world soybean glycerine link remains blocked because no single
+native oil-mill supply represents its broader feed mix.
+
+For the modern Brazilian annexed mill, the native 99.7% ethanol uses
+both cane-juice and molasses supply and includes a dehydration stage.
+It is a generic product proxy with a different mill and coproduct model,
+not a substitute for the source mill's cogeneration output.
+
+The existing stalk and shavings market helpers remain blocked. The stalk
+helper substitutes rainfed jute for irrigated supplies. The shavings helper
+treats unverified glued-timber residues as ordinary untreated shavings.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

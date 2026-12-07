@@ -7903,8 +7903,9 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-f851349add92ca8d", "reject", id="biodiesel-lorry-to-fleet-average"),
         pytest.param("bp-a404ac3a9fa5022c", "reject", id="ethoxylation-grade-to-ae11"),
         pytest.param("bp-24f2729d67f04011", "reject", id="rest-of-world-ethoxylation-grade-to-ae11"),
-        pytest.param("bp-93122109eb8b07cc", "pending", id="glycerine-row-soybean-geography-unverified"),
-        pytest.param("bp-d6841441db21346d", "pending", id="glycerine-row-palm-geography-unverified"),
+        pytest.param("bp-93122109eb8b07cc", "reject", id="glycerine-row-soybean-feed-mix-unverified"),
+        pytest.param("bp-379d81e9d680b2d1", "reject", id="stalk-market-omits-irrigated-jute"),
+        pytest.param("bp-851343e19719df8d", "reject", id="shavings-market-ignores-glued-timber"),
         pytest.param(
             "bp-baf6539c2cb435dc", "outside_foreground_scope", id="agricultural-tractor-market-unreviewed-use"
         ),
@@ -18332,6 +18333,8 @@ def test_reviewed_material_and_blend_links_preserve_supply_quantities():
         "bp-2322c6e4612155ec": ("Silver, from combined gold-silver production, at refinery", "CL"),
         "bp-33cbe77f23a30696": ("Soybean meal, at oil mill", "BR"),
         "bp-34b936b601292dfc": ("Petrol, two-stroke blend, at regional storage", "CH"),
+        "bp-d6841441db21346d": ("xx Glycerine, from palm oil, at esterification plant", "MY"),
+        "bp-d93b8c0399a26dc2": ("Ethanol, 99.7% in H2O, from biomass, at distillation", "BR"),
     }
     original = foreground(
         *({**rule(key)["source"], "type": "technosphere", "amount": 2.25, "formula": "mass"} for key in endpoints)
