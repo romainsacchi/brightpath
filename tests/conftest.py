@@ -157,6 +157,12 @@ def authored_uvek_review(monkeypatch, request):
             "review_uvek_passenger_car_services_312",
             "apply_passenger_car_services_312_review",
         ),
+        "test_uvek_pcc_allocated_carbonate": (
+            "review_uvek_pcc_allocated_carbonate",
+            "apply_pcc_allocated_carbonate_review",
+        ),
+        "test_uvek_pcc_last_four": ("review_uvek_pcc_last_four", "apply_pcc_last_four_review"),
+        "test_uvek_pcc_market": ("review_uvek_pcc_market", "apply_pcc_market_review"),
         "test_uvek_pilot_nitrate_goods": ("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review"),
         "test_uvek_pilot_pe_collection": ("review_uvek_pilot_pe_collection", "apply_pilot_pe_collection_review"),
         "test_uvek_pilot_polymer_routes": ("review_uvek_pilot_polymer_routes", "apply_pilot_polymer_routes_review"),
