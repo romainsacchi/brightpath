@@ -14092,8 +14092,10 @@ def test_clic_container_ships_link_to_the_native_port_with_original_uncertainty(
 
     outside = document.replace(data=[{**datasets[0], "code": "unreviewed-port-user"}])
     blocked = execute_background_migration(outside, TARGET, provider, policy)
-    assert not blocked.succeeded and blocked.value is outside
-    assert any(issue.code == "migration.technosphere_information_loss" for issue in blocked.report.issues)
+    assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
+    (finding,) = [issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["rule_id"] == rule_id
+    assert finding.details["disposition"] == uvek_quality.OUTSIDE_FOREGROUND_SCOPE
 
 
 @pytest.mark.parametrize(

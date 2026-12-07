@@ -551,6 +551,18 @@ native alternative for the listed foregrounds. The retired geothermal
 drilling-waste recipe has no such alternative, so a scenario using that
 link now needs a separately documented replacement.
 
+For that drilling-waste market, UVEK 2025 provides individual wet-waste
+treatment services, not a complete market with collection. A geothermal
+case study sends its drilling waste to residual-material landfill. A
+published case for underground thermal-energy storage models a different
+treatment mix. Neither establishes the treatment split and collection
+work needed for the retained deep-well workbook across its 12 locations.
+Use independently documented wet-waste treatment and freight data for
+the relevant location before reopening the link. Do not replace the
+market with either plant-gate treatment by default.
+`UK geothermal LCA, section 2.5 <https://discovery.ucl.ac.uk/id/eprint/10086951/5/Paulillo_Geothermal%20energy%20in%20the%20UK_AAM.pdf#page=9>`_,
+`Underground thermal-energy storage LCA, section 232.2 <https://research-portal.uu.nl/files/8255375/chp_3A10.1007_2F978_3_319_09048_1_232.pdf#page=3>`_.
+
 The final supplier-decision replay at ``fae172f`` verified 4,392 of 4,731
 CLIC records individually and 3,700 with their identified foreground
 dependencies. Both counts include 317 records already on UVEK 2025.
@@ -25457,8 +25469,9 @@ Both cement and mortar routes retain demolition and the specified landfill
 stage, including sorting where applicable. The refractory lining treatment
 retains cement stabilisation and landfill. The collection market for that
 waste remains blocked because the native freight carries stabilising cement
-only. Drilling waste retains the two separate treatments at the site. The
-Swiss drilling waste market includes both of those treatments and collection.
+only. The two individual drilling-waste treatments can convert on their
+reviewed terms. The ecoinvent Swiss market includes both treatments and
+collection, so neither native plant-gate service replaces that market.
 `Building material disposal, sections 3.4.4 and 3.4.5
 <https://www.doka.ch/13_V_building_material_disposal.pdf>`_.
 
