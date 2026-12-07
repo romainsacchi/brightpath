@@ -3,16 +3,19 @@
 from copy import deepcopy
 
 import pytest
-from test_uvek_cutoff_stocks import nested_stock_resource  # noqa: F401
+from test_uvek_cutoff_stocks import build_nested_stock_resource
 
 from brightpath.exceptions import MigrationError
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from brightpath.migrations.schema import validate_migration_resource
 from scripts.review_uvek_cutoff_stocks import zero_supplier_binding
 
+pytestmark = pytest.mark.archive_replay
+
 
 @pytest.fixture
-def historical_stock_resource(nested_stock_resource):  # noqa: F811
-    resource = nested_stock_resource
+def historical_stock_resource():
+    resource = build_nested_stock_resource(load_uvek_technosphere_history(), version="3.9")
     stock, parent = resource["replace"]
     model = {"family": "ecoinvent", "version": "3.9", "system_model": "cutoff"}
     stock_id = stock["target"]["recipe_ref"]

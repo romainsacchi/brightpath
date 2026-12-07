@@ -4,27 +4,20 @@ import json
 from copy import deepcopy
 
 import pytest
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_geothermal_36_markets import REVIEW_PATH, apply_geothermal_36_market_review
 
 
+@pytest.mark.archive_replay
 def test_market_replay_is_atomic_idempotent_and_keeps_existing_wastewater_profile():
     evidence = json.loads((DATA_DIR.parent.parent / REVIEW_PATH).read_text())
-    resource = deepcopy(load_uvek_technosphere_resource())
+    stage = ("review_uvek_geothermal_36_markets", "apply_geothermal_36_market_review")
+    resource = compiled_authoring_stage_resource(*stage, before=True)
+    compiled = compiled_authoring_stage_resource(*stage)
     wastewater = next(r for r in evidence["records"] if "wastewater" in r["recipe_id"])
-    # Replay the historical review before later hub-profile approvals.
-    parents = {rule["id"]: rule for rule in resource["replace"]}
-    for row in evidence["records"]:
-        profiles = parents[row["rule_id"]]["reference_flow_sign_review"]["profiles"]
-        profiles[:] = [profile for profile in profiles if profile["source_profile"]["version"] != "3.12"]
-    old = deepcopy(resource)
-    for row in evidence["records"]:
-        parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
-        parent.clear()
-        parent.update(deepcopy(row["previous_rule"]))
     earlier = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", "3.9", "cutoff"))
     apply_geothermal_36_market_review(resource)
     selected = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", "3.9", "cutoff"))
@@ -33,9 +26,9 @@ def test_market_replay_is_atomic_idempotent_and_keeps_existing_wastewater_profil
     assert {k: v for k, v in old_rule.items() if k != "review_ref"} == {
         k: v for k, v in new_rule.items() if k != "review_ref"
     }
-    assert resource == old
+    assert resource == compiled
     apply_geothermal_36_market_review(resource)
-    assert resource == old
+    assert resource == compiled
     parent = next(r for r in resource["replace"] if r["id"] == evidence["records"][-1]["rule_id"])
     parent["target"]["location"] = "unreviewed"
     before = deepcopy(resource)

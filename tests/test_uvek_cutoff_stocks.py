@@ -180,11 +180,16 @@ def test_stock_approval_rejects_uninspected_or_changed_allocation_boundaries(cha
         stock_decision(original, observations, inventories, "synthetic", None)
 
 
-@pytest.fixture
-def nested_stock_resource():
+def build_nested_stock_resource(resource, version=None):
     # Reduce a real reviewed stock to a small resource, retaining every schema and allocation guard.
-    resource = deepcopy(load_uvek_technosphere_resource())
-    stock = next(r for r in resource["replace"] if r.get("mapping_method") == "reviewed_cutoff_stock_recipe")
+    resource = deepcopy(resource)
+    stock, profile = next(
+        (rule, profile)
+        for rule in resource["replace"]
+        if rule.get("mapping_method") == "reviewed_cutoff_stock_recipe"
+        for profile in rule["reference_flow_sign_review"]["profiles"]
+        if version is None or profile["source_profile"]["version"] == version
+    )
     resource.update(replace=[stock], delete=[], disaggregate=[], coverage={})
     stock_id = stock["target"]["recipe_ref"]
     resource["recipes"] = {stock_id: resource["recipes"][stock_id]}
@@ -192,8 +197,7 @@ def nested_stock_resource():
     parent.update(
         id="synthetic-parent", source={**stock["source"], "name": "Synthetic assembly"}, target={"recipe_ref": "parent"}
     )
-    profile = deepcopy(stock["reference_flow_sign_review"]["profiles"][0])
-    profile["target"] = {"recipe_ref": "parent"}
+    profile = {**profile, "target": {"recipe_ref": "parent"}}
     parent["reference_flow_sign_review"]["profiles"] = [profile]
     resource["replace"].append(parent)
     resource["recipes"]["parent"] = {
@@ -209,6 +213,11 @@ def nested_stock_resource():
         "evidence": ["synthetic"],
     }
     return resource
+
+
+@pytest.fixture
+def nested_stock_resource():
+    return build_nested_stock_resource(load_uvek_technosphere_resource())
 
 
 def test_nested_stock_is_valid_only_with_an_explicit_direct_source_approval(nested_stock_resource):
