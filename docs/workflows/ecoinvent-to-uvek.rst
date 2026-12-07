@@ -22824,8 +22824,24 @@ because its generic slag compartment omits ash-specific water emissions.
 The ventilation review keeps matching equipment production and filter
 treatment. Global markets that specify separate ocean freight lose that
 leg when mapped to an at-plant inventory. The heat review retains Swiss and
-European borehole heat at the pump outlet. Floor-heating markets also include
-hydronic distribution infrastructure, which the target does not supply.
+European borehole heat at the pump outlet. The rest-of-world electric
+pump uses the same hardware and operating electricity quantity. Its
+operating electricity is predominantly Asian, despite the historical
+UCTE description. The European grid is not used in its place.
+
+The Swiss and rest-of-world biomethane heat mappings are also blocked.
+The UVEK study deliberately extrapolates the 4 kW absorption-pump design
+to 15 kW and uses a deeper borehole. The decisive issue is in its
+combustion inventory. In the published biomethane table and installed
+UVEK data, the dominant carbon emission is labelled carbon monoxide,
+while carbon dioxide is a trace emission. The adjacent natural-gas
+table and the ecoinvent source show the reverse pattern. BrightPath
+does not rewrite the native emissions to make the link work.
+`FOEN heating inventories, Figures 56 and 57
+<https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=62>`_.
+
+Floor-heating markets also include hydronic distribution infrastructure,
+which the target does not supply.
 The 15 kW pellet heat inventory falls in the documented 5 to 20 kW source
 operating class when the reference is one megajoule. The equipment supply
 for one 9 kW furnace requires that specific capacity and stays blocked.
@@ -23589,9 +23605,11 @@ viscose, documenting differences in inputs, allocation and geography. It
 rejects mappings that substitute vegetables for coffee beans, preservative
 production for wood-treatment operations, and bundled internet use for
 laptop-only operation. The European potassium fertiliser proxy is
-restricted to the approved generic mixes. The deep geothermal drilling
-links still need evidence that the UVEK borehole inventory from a carbon
-storage study represents the depth and design of the source wells.
+restricted to the approved generic mixes. Dedicated deep geothermal
+drilling is kept separate from carbon-storage drilling. The latter
+does not represent the source well design or drilling wastewater
+treatment. This does not change the previously approved CLIC suppliers
+for the separate carbon-storage borehole inventory.
 `Volkart, Bauer and Boulet (2013) <https://doi.org/10.1016/j.ijggc.2013.03.003>`__.
 
 The generic European sulfuric acid plant remains approved for generic

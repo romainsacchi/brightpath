@@ -332,6 +332,32 @@ def test_parana_pine_preserves_forest_mill_and_port_boundaries_without_approving
     } == dict.fromkeys(rejected, "reject")
 
 
+def test_borehole_heat_preserves_european_scope_and_blocks_inconsistent_combustion():
+    approved = {**rule("bp-949777ed3e9e57ef")["source"], "type": "technosphere", "amount": 2}
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(foreground(approved), TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    _, output = result.value.data[0]["exchanges"]
+    assert (output["name"], output["unit"], output["amount"]) == (
+        "Heat, borehole heat exchanger, at brine-water heat pump 10kW",
+        "megajoule",
+        2,
+    )
+
+    rejected = ("bp-ae0b6634e2fc877e", "bp-a4378b14ed8e8835", "bp-3f1ef97c968da524")
+    doc = foreground(approved, *({**rule(key)["source"], "type": "technosphere", "amount": 3} for key in rejected))
+    before = deepcopy(doc.data)
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    assert doc.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_inorganic_potassium_markets_distinguish_chloride_and_compound_supply():
     approved = {**rule("bp-bc0cce12614575ab")["source"], "type": "technosphere", "amount": 2}
     provider = PackageCatalogProvider()

@@ -158223,10 +158223,32 @@
       }
     },
     "bp-3f1ef97c968da524": {
-      "disposition": "pending",
-      "family": "borehole heat pump electricity region",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for borehole heat exchanger, 150m","borehole heat exchanger, 150m","GLO","unit"],"inventory_sha256": "9e2f460f1f65e40ca105af5ca0780933e9d8045abf88dfd95f2bf8f47c2443cf","metadata_sha256": "a860a1f817702e7e2ce0bbc66f2c144783d9aafef40947124e2c90782884133f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","AU","kilowatt hour"],"inventory_sha256": "3647900c64ecb633de07e9d4c8b688983fcf070a73aea89fd58afd8000598ffc","metadata_sha256": "248cf6b4798fe80d1913b11c83b0ac995d24411f025ad1d1aa0683cd9465c933","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","CI","kilowatt hour"],"inventory_sha256": "74889597e47fe26d539813a2b3660f61b0fd446baa78de6a9ae5d811a0766871","metadata_sha256": "7659152dd1c84b0baf56dcae64de05ea69569d76c18407c7a7682c76c406a473","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","NZ","kilowatt hour"],"inventory_sha256": "1f25156f414b1c288ec48f01b1b77210905e3a80a2528737df9ddfba9c33a387","metadata_sha256": "9f08ab29c19d87f89672c7c10536a1cc51c82b69097c6207ccf28540a0bb4a83","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, low voltage","electricity, low voltage","RAF","kilowatt hour"],"inventory_sha256": "3e6bd0791ce76a9f81b901049623dd6c5af2433dedaff107c9eb738bd28c8296","metadata_sha256": "cda1617b3989853642ead11b496600344b8310540baf3ea8dc3a4465ff98b897","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["market group for electricity, low voltage","electricity, low voltage","RAS","kilowatt hour"],"inventory_sha256": "81b547a6adfeb46f014ce90ddbca53f990c13407f4fa7abc1148756f472c8ea1","metadata_sha256": "7b65c59cdf89e744c28e8fca06bf1094b4e43e1e58b1084bb3de6529c06c00c9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, low voltage","electricity, low voltage","RLA","kilowatt hour"],"inventory_sha256": "46e5c68be6be6a978173a1619b8420509a66a55e3e1ece71b6cbedd9a37a0304","metadata_sha256": "acf797815cba28c5188016ea9feeeacd6d87820322762a94f6c790e00dc1bff3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, low voltage","electricity, low voltage","RNA","kilowatt hour"],"inventory_sha256": "106f1c2a286520d1668ea1bbf994a6585e0988d2f1454c4b397240efc28e52d6","metadata_sha256": "37656d5e05fe50f7b22a3b4c79d3b82890360cec21dc7b861c7968f29c1d5df0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, production ENTSO-E, at grid","Electricity, low voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "3b53818bc8772aa756dad305e15c20eefc665b686af9f4b4fb252323ca62d415","metadata_sha256": "9903a613f4dab590276d2d1d38f71306c28cf3923a1939b5bde15ae21edd0fa3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 10},"identity": ["xxx Borehole heat exchanger 150 m","xxx Borehole heat exchanger 150 m","CH","unit"],"inventory_sha256": "4d0635bc56757b6d1c3ddecf8fa0cb65357c35457681a58b7f213e60ec0248ce","metadata_sha256": "6374c429616cffd18c6bff5537f35be1eb80b078ab9a31aeb1b851aa438d886b","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "rest-of-world electric borehole heat cannot use ENTSO-E operation",
       "fingerprint": "b2f13340a3a789a84d4e76581d59d5b41f38302d5fd6eb55128fd775df948f18",
-      "reason": "The pump, refrigerant, 150 metre borehole and electricity quantity agree. The main electricity input to heat production uses a wider regional mix than the UVEK European grid. Its representativeness is unresolved.",
+      "reason": "The pump outlet heat, 10 kW equipment, 150 metre borehole, refrigerant and electricity demand agree. The historical UCTE wording in the source description does not describe the actual 3.12 rest-of-world links. Its operating electricity is primarily Asian, with additional non-European markets. Electricity contributes about 90% of the source climate score in the read-only EF 3.1 screen. A continental European electricity input changes the main operating scenario. Reject this link and retain the separate Swiss and European approvals. Evidence: exact 3.12 cut-off and UVEK 2025 inventories. https://ecoquery.ecoinvent.org/3.11/EN15804/dataset/5675 (legacy technology and European model, not evidence for the live rest-of-world electricity).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 10},"identity": ["heat production, borehole heat exchanger, brine-water heat pump 10kW","heat, brine-water heat pump 10kW","RoW","megajoule"],"inventory_sha256": "a35d5466d38182c40e32485ba62a19122b862dcbee82969f852353516afea0e3","metadata_sha256": "1bae6c63735d3401dc564d840b001eaa4aca11974a5b469b93e3f56fc3913ac5","reference_outputs": [[1.0,true]]
         },
@@ -397324,15 +397346,25 @@
     },
     "bp-a4378b14ed8e8835": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for biomethane, low pressure","biomethane, low pressure","RoW","megajoule"],"inventory_sha256": "00c6514f71f5179627922380b493d14687d7e67f07465b6d5a859e96ffee5ca5","metadata_sha256": "3af93d958705397eea9a0ce7bb6ecfe79412620b89381dbc6df5271f345f4324","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for borehole heat exchanger, 150m","borehole heat exchanger, 150m","GLO","unit"],"inventory_sha256": "9e2f460f1f65e40ca105af5ca0780933e9d8045abf88dfd95f2bf8f47c2443cf","metadata_sha256": "a860a1f817702e7e2ce0bbc66f2c144783d9aafef40947124e2c90782884133f","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for heat pump, diffusion absorption, 4kW, future","heat pump, diffusion absorption, 4kW, future","RoW","unit"],"inventory_sha256": "6f2ca9aeff34c029a838ec53fa2669f89bc16a4b8bd756ac6fbf3403365fcd72","metadata_sha256": "948b54e0b4c94f37367a52e2e2b7feed2ccab6d6e745c02a5a79cbef47d0d7fe","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Borehole heat exchanger, 300m","Borehole heat exchanger, 300m","CH","unit"],"inventory_sha256": "2784a509a350c364317de2636cab857f1d7252a22356627b9ba8f6a03cdb0a60","metadata_sha256": "52889d3c139fdf7fe17d2babf895960d08cd547c76c38fa7d2b9d1b14075b9ae","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 28},"identity": ["Diffusion absorption heat pump 4kW, future","Diffusion absorption heat pump 4kW, future","CH","unit"],"inventory_sha256": "2826a50c0b5144117374cb5dc28f4436ee2a2b0f70b56b0d6a62805708be1a9f","metadata_sha256": "cb03727bacac6538875c66b0ee9a732d6e42357ee4234e72e213683e032cd938","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 4},"identity": ["Heat, natural gas, at diffusion absorption heat pump 15kW","Heat, natural gas, at diffusion absorption heat pump 15kW","CH","megajoule"],"inventory_sha256": "dfd8438f12d7a3d293437536d12cb00081bc4a6aee6bd9537df741baaf1ee0f4","metadata_sha256": "c4af9fe1496caed0574269656bf18c08cfdbb3da7da38c9de49ff38b6ecd435c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Methane, 96 vol-%, from biogas, low pressure, at consumer","Methane, 96 vol-%, from biogas, low pressure, at consumer","CH","megajoule"],"inventory_sha256": "a04bf90750fac68be45d83dce5a6d2feb094bef88da6cb33d0fb39732cfb5320","metadata_sha256": "b108d26f2086dbae54482f858149e23c3b4fbfeabb6af6d2f7e5321b8765b003","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "biomethane heat pump and borehole sizing",
+      "disposition": "reject",
+      "family": "biomethane heat inventory has inconsistent direct carbon emissions",
       "fingerprint": "1a679c92e62fe87ec8291a5417d3b07332661ccd2a06e8fe5bc37c44079abda7",
-      "reason": "Both use the same underlying 4 kW biomethane absorption pump and gas demand per megajoule. The native record labels it 15 kW and changes both the borehole depth and its allocated use. The basis for that drilling change needs confirmation.",
+      "reason": "Both inventories supply a megajoule of biomethane heat from the same underlying 4 kW absorption-pump design and use the same fuel and auxiliary electricity quantities. The native study explicitly extrapolates the pump to 15 kW and uses a different borehole depth and share per megajoule. More importantly, its published unit-process table and the installed inventory assign the dominant combustion carbon flow to biogenic carbon monoxide and the trace value to biogenic carbon dioxide. The ecoinvent source and the adjacent natural-gas inventory show the reverse order. This is consistent with transposed emissions and is not a defensible direct replacement. Do not silently edit the native emissions. The native Swiss fuel supply and electricity also replace the rest-of-world operating inputs. Evidence: exact 3.12 cut-off and UVEK 2025 inventories. https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=52 (Figure 34, equipment assumption) and the same report, Figures 56 and 57 (emission tables).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 12},"identity": ["heat production, biomethane, low pressure, at diffusion absorption heat pump 4kW, future","heat, diffusion absorption heat pump","RoW","megajoule"],"inventory_sha256": "2637755c235380756f4564c4e5211dcf5938a6d9dba1c7149dba469e6815b726","metadata_sha256": "16c9d7d74fe1684d4027e54fc1279a02dc6a6f0f83627f8f6b7241b4676ce1fe","reference_outputs": [[1.0,true]]
         },
@@ -420588,15 +420620,25 @@
     },
     "bp-ae0b6634e2fc877e": {
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["borehole heat exchanger production, 150m","borehole heat exchanger, 150m","CH","unit"],"inventory_sha256": "c53841dcb41c51b72d154a3f6f6695f140395ed35bcd8da40e27a2d6002dfb03","metadata_sha256": "7372c207ca0d256757485b5012e0a84951b6407bfa0c06d6c0ccf2dd14885662","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for biomethane, low pressure","biomethane, low pressure","CH","megajoule"],"inventory_sha256": "f14b1c632a6f4d1d46b804b2d0973e18fc2438b23dd4c03dc632639c2c56b8c2","metadata_sha256": "590fec0c6dede7fcca150d2958a59eab57a0ccba80afd69133f959a1cd38f601","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for heat pump, diffusion absorption, 4kW, future","heat pump, diffusion absorption, 4kW, future","CH","unit"],"inventory_sha256": "24f3a783f6460fd5222fbb94d427ce131cabd32e479d3e3e92e53a9a3bb79e28","metadata_sha256": "812899480a8db44f689e2e5ea8d7995f8800422b8df807d4781b40142826c5c3","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["Borehole heat exchanger, 300m","Borehole heat exchanger, 300m","CH","unit"],"inventory_sha256": "2784a509a350c364317de2636cab857f1d7252a22356627b9ba8f6a03cdb0a60","metadata_sha256": "52889d3c139fdf7fe17d2babf895960d08cd547c76c38fa7d2b9d1b14075b9ae","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 28},"identity": ["Diffusion absorption heat pump 4kW, future","Diffusion absorption heat pump 4kW, future","CH","unit"],"inventory_sha256": "2826a50c0b5144117374cb5dc28f4436ee2a2b0f70b56b0d6a62805708be1a9f","metadata_sha256": "cb03727bacac6538875c66b0ee9a732d6e42357ee4234e72e213683e032cd938","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 4},"identity": ["Heat, natural gas, at diffusion absorption heat pump 15kW","Heat, natural gas, at diffusion absorption heat pump 15kW","CH","megajoule"],"inventory_sha256": "dfd8438f12d7a3d293437536d12cb00081bc4a6aee6bd9537df741baaf1ee0f4","metadata_sha256": "c4af9fe1496caed0574269656bf18c08cfdbb3da7da38c9de49ff38b6ecd435c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Methane, 96 vol-%, from biogas, low pressure, at consumer","Methane, 96 vol-%, from biogas, low pressure, at consumer","CH","megajoule"],"inventory_sha256": "a04bf90750fac68be45d83dce5a6d2feb094bef88da6cb33d0fb39732cfb5320","metadata_sha256": "b108d26f2086dbae54482f858149e23c3b4fbfeabb6af6d2f7e5321b8765b003","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "biomethane heat pump and borehole sizing",
+      "disposition": "reject",
+      "family": "biomethane heat inventory has inconsistent direct carbon emissions",
       "fingerprint": "1161c3b89637bbb9978a51ddd138d8ef7178e8e730fffffdfc8b5f1742ccbd74",
-      "reason": "Both use the same underlying 4 kW biomethane absorption pump and gas demand per megajoule. The native record labels it 15 kW and changes both the borehole depth and its allocated use. The basis for that drilling change needs confirmation.",
+      "reason": "Both inventories supply a megajoule of biomethane heat from the same underlying 4 kW absorption-pump design and use the same fuel and auxiliary electricity quantities. The native study explicitly extrapolates the pump to 15 kW and uses a different borehole depth and share per megajoule. More importantly, its published unit-process table and the installed inventory assign the dominant combustion carbon flow to biogenic carbon monoxide and the trace value to biogenic carbon dioxide. The ecoinvent source and the adjacent natural-gas inventory show the reverse order. This is consistent with transposed emissions and is not a defensible direct replacement. Do not silently edit the native emissions. Evidence: exact 3.12 cut-off and UVEK 2025 inventories. https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=52 (Figure 34, equipment assumption) and the same report, Figures 56 and 57 (emission tables).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 4},"identity": ["heat production, biomethane, low pressure, at diffusion absorption heat pump 4kW, future","heat, diffusion absorption heat pump","CH","megajoule"],"inventory_sha256": "55de69362e5263b164dd39dc6d838ed0d447ee16d3d2682937e2f5d57467fcc4","metadata_sha256": "51ac1a35e12a9bd2c845532b7c3534f5fcdc86f4f43d8717c522d3f8960496c2","reference_outputs": [[1.0,true]]
         },
