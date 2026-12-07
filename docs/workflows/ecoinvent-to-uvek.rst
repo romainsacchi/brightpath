@@ -1885,7 +1885,7 @@ retirement. They add no new helper datasets.
 `Published CLIC archive, record 1622 <https://zenodo.org/records/24278693>`_,
 `ABB Terra 184 environmental declaration, p. 6 <https://library.e.abb.com/public/35fb1940743f42df9cfd7bcea4c14318/Environmental%20Product%20Declaration%20%28EPD%29%20T184%20CE.pdf>`_,
 `FOEN, wood-waste classification and treatment <https://www.bafu.admin.ch/en/organic-wood-waste>`_,
-`Doka, building material disposal, Tables 3.21 and 3.22 <https://www.doka.ch/13_V_building_material_disposal.pdf>`_.
+`Doka, building material disposal, Tables 3.21 and 3.22 <https://www.doka.ch/13_V_building_material_disposal.pdf>`__.
 
 Seven aircraft retirement inventories use native global high-pressure gas
 at the consumer. Their source workbooks divide fuel energy by
@@ -2460,7 +2460,7 @@ input in the original galvanizing table. The native average has its own
 chemical mix and ends at the plant gate. The conversion preserves the
 three positive masses, the separate water and named chemicals, and the
 published foreground operations.
-`Gasa et al., Tables 1 and 3 <https://repositori.udl.cat/server/api/core/bitstreams/ab9761d3-7f45-4e17-a8ec-7f19741d1796/content>`_,
+`Gasa et al., Tables 1 and 3 <https://repositori.udl.cat/server/api/core/bitstreams/ab9761d3-7f45-4e17-a8ec-7f19741d1796/content>`__,
 `Wulf et al., supplementary Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx>`_.
 
 The two inherited EPR service packages also retain eleven published
@@ -17238,7 +17238,7 @@ mass basis and preparation inputs still need confirmation before the
 exchange can be linked to UVEK. The exact archived exchange is blocked
 both in the audit and during conversion, without changing the amount
 or other users of the technical carbide market.
-`Yang et al., figure 1 and section 3 <https://doi.org/10.1016/S1003-6326(19)65086-7>`_,
+`Yang et al., figure 1 and section 3 <https://doi.org/10.1016/S1003-6326(19)65086-7>`__,
 `RAWCLIC workbook, PR9_Al_CN, rows 28, 29 and 34 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Liu et al., Chinese red mud disposal survey <https://doi.org/10.1016/j.jclepro.2014.06.080>`_,
 `Bayer carbide slag preparation, claims 1 and 2 <https://patents.google.com/patent/CN101708859B/zh>`_.
@@ -18784,7 +18784,7 @@ refinery bitumen is a verified replacement for this use. Both exact
 exchanges stay blocked, as does the electrolysis exchange that labels
 magnesium fluoride as magnesium sulfate.
 `RAWCLIC aluminium workbook, PR9_Al_CN rows 113–126 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
-`Yang et al., Figure 1 and section 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`_,
+`Yang et al., Figure 1 and section 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`__,
 `Environment and Climate Change Canada, anode manufacture and aluminium reduction <https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html>`_.
 
 The same eight anode-paste inventories also buy pitch at the rates in
@@ -18978,7 +18978,7 @@ regions reuse prior approvals. The other twelve replace rejected
 production-stage candidates with native supplies at the consumer. The
 foreground keeps its separate energy inputs, emissions and coproduct
 allocation. UVEK uses its own sourcing, network and loss models.
-`Weber et al., supporting Tables S11 and S13 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Weber et al., supporting Tables S11 and S13 <https://doi.org/10.1021/acs.est.8b02073>`__,
 `Published CLIC archive, records 1407 and 1417 <https://zenodo.org/records/24278693>`_.
 
 Both Weber steelmaking foregrounds also reuse German packed basic
@@ -19060,7 +19060,7 @@ dry slag landfill as a proxy for the documented steelmaking-slag disposal
 facility. The Swiss facility has its own residue chemistry and leaching
 assumptions, and any further site metal reclamation remains unquantified.
 `Highveld process and waste slag <https://www.saimm.co.za/Journal/v121n9p457.pdf#page=3>`_,
-`Weber et al., supporting Tables S11 and S13 <https://zenodo.org/records/10589869>`_,
+`Weber et al., supporting Tables S11 and S13 <https://zenodo.org/records/10589869>`__,
 `South African regulator report on the Highveld steelmaking slag facility <https://cer.org.za/wp-content/uploads/2016/08/necer2016.pdf#page=65>`_.
 
 The pre-reduced magnetite inventory's scrap steel goes to native dry
@@ -19068,7 +19068,7 @@ steel landfill and municipal incineration. The split uses the US EPA's
 relative ferrous-metal amounts for those two routes. The regional mix is
 a proxy for Weber's generic disposal market. The model keeps the waste
 mass, begins at the treatment gate and adds no avoided material credit.
-`Weber et al., supporting Table S10 <https://zenodo.org/records/10589869>`_,
+`Weber et al., supporting Table S10 <https://zenodo.org/records/10589869>`__,
 `US EPA ferrous metal disposal statistics <https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/ferrous-metals-material-specific-data>`_.
 
 The Mapochs magnetite inventory uses the stationary building inputs
@@ -19106,7 +19106,7 @@ rows still need a quantity check. Their combined regional amounts in
 the archive each reconstruct to about 56 percent of the corresponding
 published batch total on the stated output basis. The use of lognormal
 medians accounts for only a small part of the difference.
-`Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`__,
 `Published CLIC archive, record 1415, archived amount and uncertainty notes <https://zenodo.org/records/24278693>`_.
 
 The graphite purification inventory (2003) reuses the same 15 regional
@@ -19128,7 +19128,7 @@ market, with the same reagent mass per kilogram of output as Weber et
 al. The ecoinvent release migrations identify that market as loose
 milled limestone. Reuse the Swiss mill for this mass. The native
 inventory uses Swiss quarrying and milling and ends at the plant gate.
-`Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`__,
 `Ecoinvent 3.11 change report, section 10.3 and Table 68 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`__.
 
 The same magnetite inventory records active sodium hydroxide and process
@@ -19137,7 +19137,7 @@ caustic soda market reuse the existing European membrane-cell plant on
 the same active mass basis. The plant represents upstream manufacture
 and ends before delivery. The South African process electricity stays
 with the foreground.
-`Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`_,
+`Weber et al., supporting Table S10 <https://doi.org/10.1021/acs.est.8b02073>`__,
 `Published CLIC archive, record 1415 <https://zenodo.org/records/24278693>`_.
 
 The published Araxá ferroniobium inventory (4742) buys prepared scrap and
@@ -19937,7 +19937,7 @@ it can be used for a like-for-like comparison. Leave 2056 blocked until there
 is a reviewed solar supply that retains the auxiliary-energy and cooling-water
 boundary. A Spanish grid mix does not supply the specified generation service.
 `CLIC 110 MW tower inventory <https://clic.psi.ch/datasets/electricity-production-at-110-mw-concentrating-solar-power-plant-with-thermal-energy-storage/>`_,
-`Gasa et al., Tables 1 and 3 <https://doi.org/10.1016/j.est.2022.105219>`_.
+`Gasa et al., Tables 1 and 3 <https://doi.org/10.1016/j.est.2022.105219>`__.
 
 The exact Spanish ecoinvent record is an extrapolation of Telsnig's
 air-cooled, 20 MW Upington tower, not a model of Spain's Gemasolar or
@@ -22750,7 +22750,7 @@ changes collection freight and omits the separate filter-ash treatment
 paths. The separately reviewed Swiss collection process and individual
 plant treatments are unchanged.
 `Doka, Building material disposal, tables 3.21 and 3.22
-<https://www.doka.ch/13_V_building_material_disposal.pdf#page=36>`_
+<https://www.doka.ch/13_V_building_material_disposal.pdf#page=36>`__
 
 The six legacy municipal incineration datasets labelled Canada, Japan,
 Russia, South Korea, Taiwan and Türkiye use a generic mixed-waste model,
@@ -23815,7 +23815,7 @@ coal-methanol-to-olefins link are rejected because the native steam-cracker
 inventory does not preserve those specified production routes. The
 existing scoped PVDF approvals are for unspecified mixed-butene market
 purchases and do not establish these producer-level matches.
-`Ecoinvent 3.12 change report, section 5.1 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55>`_,
+`Ecoinvent 3.12 change report, section 5.1 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55>`__,
 `European cracking outputs, Table 4.13 <https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72>`_,
 `Raffinate-1 commercial specification <https://hip-petrohemija.com/wp-content/uploads/2025/10/Rafinat-1-tehnicke-informacije-eng.pdf#page=1>`_.
 
@@ -25583,7 +25583,7 @@ the mine and the service of conditioning natural gas before pipeline
 entry. It blocks calcined clay against untreated clay. It also blocks
 delivered shavings against the native mill process, which ends at the
 silo after powered collection. `Swiss wood inventories, chapter 3
-<https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf>`_.
+<https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf>`__.
 
 The hardwood and softwood sawmill chip producers for Europe outside
 Switzerland use the corresponding Swiss UVEK mills. Both count wet
@@ -25615,7 +25615,7 @@ None of these links supplies finished-product delivery. The 20 percent
 production mixes remain open because the drying shares or total wood
 inputs differ substantially.
 `Ecoinvent sawmill update, section 10.2.1 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/report_of_changes_v3_2-1.pdf#page=73>`_,
-`Swiss wood inventories, Chapter 3 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49>`_.
+`Swiss wood inventories, Chapter 3 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=49>`__.
 
 The paper-industry infrastructure links use native European
 construction for the same paper machine, integrated or non-integrated
@@ -27174,7 +27174,7 @@ The gas distribution network candidates omit material recovery routes for remove
 steel and concrete. The lignite flue-gas treatment candidate omits active
 treatment of the resulting gypsum.
 `Ecoinvent 3.12 change report, section 5.1
-<https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf>`_.
+<https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf>`__.
 
 Run ``python -m scripts.audit_uvek_2025_quality`` to reconcile all exact source
 identities, verify signed reference quantities and helper input coverage, and
