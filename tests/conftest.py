@@ -149,6 +149,7 @@ def authored_uvek_review(monkeypatch, request):
             "review_uvek_pilot_uncontrolled_markets",
             "apply_pilot_uncontrolled_market_review",
         ),
+        "test_uvek_separator_grids_39": ("review_uvek_separator_grids_39", "apply_separator_grids_39_review"),
     }
     module_name = request.module.__name__.rsplit(".", 1)[-1]
     original_sign_cases = {
@@ -203,6 +204,11 @@ def authored_uvek_review(monkeypatch, request):
             step = ("review_uvek_fuels_312_dependencies", "apply_fuels_312_dependencies_review")
         elif source_version == "3.12" and test_row["rule_id"] == "bp-3c10f9aaee8ffe42":
             step = ("review_uvek_passenger_car_remaining_312", "apply_passenger_car_remaining_312_review")
+    if (
+        module_name == "test_uvek_polymer_carton_39"
+        and request.node.originalname == "test_existing_approved_profiles_keep_the_same_full_physical_binding"
+    ):
+        step = ("review_uvek_polymer_carton_39", "apply_polymer_carton_39_review")
     if (
         module_name == "test_uvek_deferred_materials"
         and request.node.originalname == "test_restored_material_keeps_signed_quantity_and_uncertainty"
