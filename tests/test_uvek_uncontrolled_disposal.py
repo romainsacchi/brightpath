@@ -6,6 +6,7 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import FIELDS, consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import historical_forward_resource
 
 from brightpath import (
     BackgroundContext,
@@ -289,7 +290,7 @@ def test_full_inventory_or_reference_drift_requires_new_review(mutation):
 
 
 def test_coefficients_contexts_and_optional_indicator_scopes_are_bound_to_scientific_review(monkeypatch):
-    resource = load_uvek_technosphere_resource()
+    resource = historical_forward_resource()
     review.validate_bindings(resource)
     e = review.APPROVAL["rules"][0]["profiles"][0]["inputs"][0]
     monkeypatch.setitem(e, "amount", e["amount"] + 1)

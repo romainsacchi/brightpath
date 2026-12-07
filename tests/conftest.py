@@ -280,6 +280,23 @@ def authored_uvek_review(monkeypatch, request):
     ):
         step = ("review_uvek_steel_39_remaining_residue", "apply_steel_39_remaining_residue_review")
     if (
+        module_name == "test_uvek_pilot_nitrate_goods"
+        and request.node.originalname == "test_material_compositions_require_a_separate_review_for_other_releases"
+        and source_version == "3.12"
+        and test_row.get("rule_id") == "bp-a04e605696e65e2c"
+    ):
+        step = ("review_uvek_passenger_car_remaining_312", "apply_passenger_car_remaining_312_review")
+    if (
+        module_name == "test_uvek_pilot_nitrate_concrete_delivery"
+        and request.node.originalname == "test_concrete_delivery_refuses_uninspected_source_versions"
+    ):
+        step = ("review_uvek_pilot_nitrate_concrete_delivery", "apply_pilot_nitrate_concrete_delivery_review")
+    if (
+        module_name == "test_uvek_pilot_nitrate_inert39"
+        and request.node.originalname == "test_inert39_retains_the_312_recipe_and_exact_selected_profile_entry"
+    ):
+        step = ("review_uvek_pilot_nitrate_inert39", "apply_pilot_nitrate_inert39_review")
+    if (
         module_name == "test_uvek_pilot_fae_routes"
         and request.node.originalname == "test_fae_refuses_uninspected_source_versions"
     ):
@@ -346,6 +363,18 @@ def authored_uvek_review(monkeypatch, request):
 
         resource = compiled_authoring_stage_resource(*step)
     elif module_name in {
+        "test_uvek_pilot_nitrate_concrete",
+        "test_uvek_truck_tin_38",
+        "test_uvek_trucks_five_markets_38",
+        "test_uvek_trucks_materials_312",
+        "test_uvek_trucks_native_38",
+        "test_uvek_trucks_native_40",
+        "test_uvek_trucks_native_services_312",
+    }:
+        from uvek_review_helpers import archived_stage_resource
+
+        resource = archived_stage_resource(module_name.removeprefix("test_uvek_"))
+    elif module_name in {
         "test_uvek_primary_aluminium_adapter_38",
         "test_uvek_recycling_materials_38",
         "test_uvek_recycling_ch_38",
@@ -396,6 +425,7 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_complete_patch_boundaries",
         "test_uvek_exact_patch_boundaries",
         "test_uvek_nutrient_reference_omissions",
+        "test_uvek_market_compositions",
         "test_uvek_processing_compositions",
         "test_uvek_sewer_grids",
         "test_uvek_steel_recovery_omissions",

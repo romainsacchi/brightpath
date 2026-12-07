@@ -7,12 +7,12 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.policies import MigrationPolicy
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_packaging_hdpe import digest
 from scripts.review_uvek_pilot_nitrate_hdpe import apply_pilot_nitrate_hdpe_review
 
@@ -20,8 +20,8 @@ REVIEW = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_hdpe_review.json").re
 
 
 def hdpe_before_packaging_extension_resource():
-    """Restore the older authoring stage only after proving preserved current behavior."""
-    resource = deepcopy(load_uvek_technosphere_resource())
+    """Check what the packaging review retained before replaying its predecessor."""
+    resource = compiled_authoring_stage_resource("review_uvek_packaging_hdpe", "apply_packaging_hdpe_review")
     newer = json.loads((DATA_DIR / "export/uvek_packaging_hdpe_review.json").read_text())
     rule = next(r for r in resource["replace"] if r["id"] == newer["rule_id"])
     assert rule == newer["compiled_rule"]

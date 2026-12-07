@@ -18,11 +18,6 @@ REVIEW = json.loads((DATA_DIR / "export/uvek_trucks_materials_312_review.json").
 ROWS = REVIEW["records"] + REVIEW["additional_approvals"]
 PRIOR = [(op, scope) for op in REVIEW["preserved_prior_approval_operations"] for scope in op["scopes"]]
 FIELDS = ("name", "reference product", "location", "unit")
-CURRENT_PLANT_GATE_TARGETS = {
-    "bp-0cdecef35c6741e6": "Sodium chloride, powder, at plant",
-    "bp-f0abe48d8c3176d4": "Steel, converter, unalloyed, at plant",
-    "bp-975df496dad5c2a7": "Polyurethane, rigid foam, at plant",
-}
 
 
 def policy(approved=True):
@@ -55,23 +50,26 @@ def test_signed_material_demands_keep_units_statistics_and_delivery(amount, unce
     )
     assert data == original
     helpers = {a["brightpath_conversion"]["recipe_id"]: a for a in result.data[1:]}
-    assert helpers.keys() == {
-        row["target"]["recipe_ref"]
-        for row in ROWS
-        if "recipe_ref" in row["target"] and row["rule_id"] not in CURRENT_PLANT_GATE_TARGETS
-    }
+    assert helpers.keys() == {row["target"]["recipe_ref"] for row in ROWS if "recipe_ref" in row["target"]}
     for edge, old, row in zip(result.data[0]["exchanges"][1:], original[0]["exchanges"][1:], ROWS, strict=True):
         for key in ("amount", "loc", "scale", "formula", "negative", "minimum", "maximum", "uncertainty type"):
             if key in old:
                 assert edge[key] == old[key]
-        if name := CURRENT_PLANT_GATE_TARGETS.get(row["rule_id"]):
-            assert tuple(edge[key] for key in FIELDS) == (name, name, "RER", "kilogram")
-            continue
         target = row["target"]
         if "recipe_ref" in target:
             recipe = target["recipe_ref"]
             target = helpers[recipe]
             expected = REVIEW["recipes"][recipe]["inputs"]
+            if recipe == "trucks-312-delivered-138223cb80deb0c1":
+                # The later review consolidates the polycarbonate market.
+                # The original review kept the three suppliers and delivery legs.
+                original_recipe = load_uvek_technosphere_resource()["recipes"][recipe]
+                raw = json.dumps(original_recipe, sort_keys=True).encode()
+                assert (
+                    hashlib.sha256(raw).hexdigest()
+                    == "bf0ade375912963fd1a140f8aed798ea9c76d07f27a7e42c74d3264b9e97f175"
+                )
+                expected = original_recipe["inputs"]
             assert len(target["exchanges"]) == len(expected) + 1
             if "source_component_checksums" in row:
                 assert len(row["source_component_checksums"]) == len(expected)

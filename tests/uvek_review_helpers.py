@@ -1,5 +1,6 @@
 """Historical authoring evidence for tests; never used as an executable route."""
 
+import gzip
 import json
 from copy import deepcopy
 from functools import lru_cache
@@ -104,6 +105,28 @@ def _compiled_authoring_stage(module_name, function_name, before=False):
 def compiled_authoring_stage_resource(module_name, function_name, *, before=False):
     """Return independent compiled stage data for historical replay/drift tests."""
     return deepcopy(_compiled_authoring_stage(module_name, function_name, before))
+
+
+@lru_cache(maxsize=1)
+def _archived_stage_deltas():
+    path = Path(__file__).parent / "fixtures/uvek_archived_stage_deltas.json.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def archived_stage_resource(stage):
+    """Restore a manual review snapshot using only its differences from the archive."""
+    from brightpath.migrations.resources import load_uvek_technosphere_history
+
+    resource = deepcopy(load_uvek_technosphere_history())
+    delta = _archived_stage_deltas()[stage]
+    replacements = delta["replace"]
+    resource["replace"] = [
+        deepcopy(replacements[rule["id"]]) if rule["id"] in replacements else rule for rule in resource["replace"]
+    ]
+    resource["recipes"].update(deepcopy(delta["recipes"]))
+    resource["reviews"].update(deepcopy(delta["reviews"]))
+    return resource
 
 
 def recorded_authoring_resource(review, *, rule_ids=None):
