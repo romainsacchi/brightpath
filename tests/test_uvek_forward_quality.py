@@ -3112,15 +3112,15 @@ def test_lmo_cell_and_finished_cathode_keep_distinct_boundaries():
     assert doc.data == before
 
 
-def test_legacy_bromine_plant_does_not_replace_specific_brine_routes_or_market():
+def test_legacy_bromine_plant_does_not_replace_specific_brine_seawater_or_market():
     dispositions = {
         "bp-8ea710409f79037a": "reject",
         "bp-90afec93d0074eea": "reject",
         "bp-55c632e7077bb9d9": "reject",
         "bp-f00a8584c0f1054e": "reject",
         "bp-0fa3691e610e96c8": "reject",
-        "bp-2e62a772cd5aaed3": "pending",
-        "bp-23d6fcb5e8f83544": "pending",
+        "bp-2e62a772cd5aaed3": "reject",
+        "bp-23d6fcb5e8f83544": "reject",
     }
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in dispositions))
     before = deepcopy(doc.data)

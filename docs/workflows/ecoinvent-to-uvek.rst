@@ -512,6 +512,15 @@ high confidence and 1,214 at medium confidence. The audit also counts
 18,485 rejected identities, 890 pending supplier decisions, and 332
 identities without a resolved link.
 
+The later run at ``b5e5892`` verified 145,454 evidence entries against
+the exact local inventories. It retained 5,578 direct links and 769
+helper links that are generally approved, plus 1,227 restricted to
+reviewed foregrounds. Together those are 7,275 medium-confidence and
+299 high-confidence decisions. The other decisions in that run were
+18,729 rejections and 230 open questions. The witness count includes
+references reused across decisions. Neither it nor the candidate
+counts measure CLIC conversion coverage.
+
 The pre-review crosswalk at ``898ff20`` offered 24,743 direct links and
 796 helper links. Those were candidate routes, not equivalent
 confidence approvals. Reproduce today's counts with
@@ -25421,8 +25430,16 @@ in energy, incoming freight and coproduct allocation recorded. The original
 solvent inventory explains the feedstock approximations shared by both
 databases for tert-amyl alcohol and ethylene glycol diethyl ether. Markets
 that add delivery to the customer remain blocked where the proposed UVEK
-dataset ends at the factory gate. Bromine stays open where the native brine
-or seawater supply is unidentified. `Petrochemical Solvents inventory,
+dataset ends at the factory gate. The Japanese and rest-of-world
+seawater bromine links are rejected. The legacy UVEK brine inventory
+balances salt-water withdrawal with evaporation to air. It does not
+represent the seawater inventories' pumping demand, dissolved-ion
+balance or return to the ocean. Chlorine oxidation alone does not
+make those production boundaries equivalent. The global bromine market
+remains blocked separately.
+`SEPA inorganic chemicals guidance, section 2.1.4.3
+<https://www.sepa.org.uk/media/61105/ippc-s403-inorganic-chemicals-consultation-draft-v11.pdf#page=87>`_,
+`Petrochemical Solvents inventory,
 sections 2, 16, 23 and 37
 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_.
 
