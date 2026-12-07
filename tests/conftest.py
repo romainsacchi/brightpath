@@ -144,6 +144,8 @@ def authored_uvek_review(monkeypatch, request):
             "apply_metals_38_operating_services_review",
         ),
         "test_uvek_packaging_38_complete": ("review_uvek_packaging_38_complete", "apply_packaging_38_complete_review"),
+        "test_uvek_partial_paperboard": ("review_uvek_partial_paperboard", "apply_partial_paperboard_review"),
+        "test_uvek_passenger_car_310": ("review_uvek_passenger_car_310", "apply_passenger_car_310_review"),
         "test_uvek_pilot_nitrate_goods": ("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review"),
         "test_uvek_pilot_pe_collection": ("review_uvek_pilot_pe_collection", "apply_pilot_pe_collection_review"),
         "test_uvek_pilot_polymer_routes": ("review_uvek_pilot_polymer_routes", "apply_pilot_polymer_routes_review"),
@@ -217,6 +219,11 @@ def authored_uvek_review(monkeypatch, request):
         and request.node.originalname == "test_prior_nickel_312_selection_and_direct_native_output_are_unchanged"
     ):
         step = ("review_uvek_fuels_39_material_markets", "apply_fuels_39_material_markets_review")
+    if (
+        module_name == "test_uvek_pulp_heat_energy"
+        and request.node.originalname != "test_high_voltage_312_approvals_replay_from_the_ledger"
+    ):
+        step = ("review_uvek_pulp_heat_energy", "apply_pulp_heat_energy_review")
     if (
         module_name == "test_uvek_deferred_materials"
         and request.node.originalname == "test_restored_material_keeps_signed_quantity_and_uncertainty"
