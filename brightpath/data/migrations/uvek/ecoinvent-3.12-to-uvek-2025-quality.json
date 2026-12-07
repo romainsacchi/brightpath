@@ -205335,10 +205335,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "scope of the optical mouse sea shipment needs confirmation",
+      "disposition": "reject",
+      "family": "wired mouse includes a separate end-of-life treatment boundary in UVEK",
       "fingerprint": "301dac939d3e2e11d3d84701f4d6db969be4ca401af4f4c2d2b1d8fd667b0d29",
-      "reason": "The exact inventories identify the same wired optical mouse in the same mass class. Both represent treatment of used IT accessories through different links. The native root contains a separate sea shipment, and the source market separately inventories customer freight. Establish what the native shipment carries and which delivery endpoint it covers.",
+      "reason": "Both supply one wired optical mouse, derived from the same device model. The FOEN inventory updates materials and assembly energy and explicitly adds treatment of a complete used mouse. Neither the ecoinvent producer nor its consumer market has that device retirement exchange. The source market includes finished-product freight from the global producer. The native road, rail and sea inputs do not establish that same delivery boundary. The additional end-of-life exchange remains a separate reason to reject the unchanged mapping. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory chain; https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf (section 8.5.34, Tables 8.5-79 and 8.5-80).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for pointing device, optical mouse, with cable","pointing device, optical mouse, with cable","GLO","unit"],"inventory_sha256": "150ce86771aa6ca0ff510c32f4d2506b8da95b956341b6b32d3047801e0ba662","metadata_sha256": "fd3f4a72f133e4234eb38bcf97c302f93752696be0eef8bf9a630d6d7c7c6096","reference_outputs": [[1.0,true]]
         },
@@ -376428,10 +376428,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "same sealing tape dimensions with uncertain adhesive solids",
+      "disposition": "reject",
+      "family": "sealing tape has an unresolved adhesive basis in the unchanged native manufacturing route",
       "fingerprint": "20547d0a5fb4528eb0dc49b566d7a35b072eb70d06a0869f9f0b826f4bab61df",
-      "reason": "Both produce one metre of 50 mm tape with the same foil, polyethylene film and lamination. Equal amounts are linked to binder inventories that describe different concentration and reference bases. Check the cured adhesive mass and whether the declared tape weight includes the same solids before approving.",
+      "reason": "Both model a positive metre of the same 50 mm aluminium/polyethylene tape for ventilation, with corresponding foil, lamination and film. The source binder producer declares a wet dispersion with a dry-solids property. The native binder label names an aqueous concentration but the documentation describes pure binder as the reference. The tape links use equal numerical doses without establishing an equal cured adhesive mass. The historical building-services reference identifies dispersion adhesive as decisive for this product. Reject the unchanged generic production mapping until the binder balance is reconciled. This does not revise the separate reviewed CLIC tape use. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory chain; https://nachhaltigwirtschaften.at/resources/hdz_pdf/endbericht_1217_baubookplus_ibo.pdf#page=53 (tape specification and contribution of dispersion adhesive).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["sealing tape production, aluminium/PE, 50 mm wide","sealing tape, aluminium/PE, 50 mm wide","RER","meter"],"inventory_sha256": "4fc6301722a12d0695fa982b498b7971e2b5c9be39cb6f06c6d47e01673cc246","metadata_sha256": "5dee5c9bb5e8234f7c965f293eb2c82b842d0dbf9a4d6913d12196c4877c5fc2","reference_outputs": [[1.0,true]]
         },
@@ -398132,10 +398132,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "scope of the optical mouse sea shipment needs confirmation",
+      "disposition": "reject",
+      "family": "wired mouse includes a separate end-of-life treatment boundary in UVEK",
       "fingerprint": "d64a3dc6607a1be240b8aea4062c7369a37de896fb010be3d4a9c308eddc97b1",
-      "reason": "The exact inventories identify the same wired optical mouse in the same mass class. Both represent treatment of used IT accessories through different links. The native root contains a separate sea shipment, and the source market separately inventories customer freight. Establish what the native shipment carries and which delivery endpoint it covers.",
+      "reason": "Both supply one wired optical mouse, derived from the same device model. The FOEN inventory updates materials and assembly energy and explicitly adds treatment of a complete used mouse. Neither the ecoinvent producer nor its consumer market has that device retirement exchange. This producer ends at manufacture. Its target includes the complete device retirement and separate freight whose equivalence to incoming component transport is not established. Do not add end-of-life to a factory-only activity by renaming the reference. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory chain; https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf (section 8.5.34, Tables 8.5-79 and 8.5-80).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["pointing device production, optical mouse, with cable","pointing device, optical mouse, with cable","GLO","unit"],"inventory_sha256": "cf8e0383864411ee8e2bf36e180eb8b4e334af1034c7b72bb53e1683412f6339","metadata_sha256": "87c2ab9c7d195c8ab1cc45698cdfb033b713216f98c5aff8f760870137e481bd","reference_outputs": [[1.0,true]]
         },
@@ -458830,6 +458830,8 @@
     },
     "bp-bec50cb6f1963eed": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for maize starch","maize starch","GLO","kilogram"],"inventory_sha256": "57d52ed023b9eb91f0e3dce68b403bbb7293e056352346cd2d15b9408e94fe51","metadata_sha256": "6a4cd7c63843304363d95825f7b544695684f99f0fb4304352a7553761766b85","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for yarn, cotton","yarn, cotton","GLO","kilogram"],"inventory_sha256": "00f38b5d7307e4a861ea8a008284f1ffcb508202f5d7ba0fcce7e2a96d0e0251","metadata_sha256": "a8416a922a695adeb36ec4603736ce378f687667a43c3bd558aff2594b06a546","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Weeving, cotton","Weeving, cotton","GLO","kilogram"],"inventory_sha256": "65bb1608621e8883a6f11576e4e266260f423d2f499787692699b46aef345f27","metadata_sha256": "618f73b3084511bf622b9700911d26a14474709526d93b4affb1db5661f29c20","reference_outputs": [[1.0,true]],"role": "target"
@@ -458837,10 +458839,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Yarn, cotton, at plant","Yarn, cotton, at plant","GLO","kilogram"],"inventory_sha256": "7d41682bdf1af399f852c0de805b63928a5b18112a0b874b9d75fa5a0b7864f7","metadata_sha256": "0013a31011ed66ddf9fdab21e988b21afc87c353537b611b52996fe779fe8bea","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "air-jet woven cotton fabric specification unresolved",
+      "disposition": "reject",
+      "family": "generic woven cotton does not establish the specified air-jet fabric",
       "fingerprint": "b7f6a96c9261be1d9ebd783cdf05411151f992946735ca0b6671a74c6d0a0cb0",
-      "reason": "The source specifies air-jet weaving and records a 450 g/m² basis. The native woven cotton links to a generic weaving model. Verify the loom and fabric specification.",
+      "reason": "Both references supply a positive kilogram of woven cotton with the purchased yarn linked. The source specifies a 450 g/m² basis, warping, starch sizing and air-jet weaving with compressor and utility energy. This inventory extrapolates the Indian plant to the rest of the world. The native generic weaving service documents electricity, packaging and freight, without an established loom or fabric weight and without the distinct sizing model. Reject the specialised substitution. The existing generic woven-cotton approval is unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory chain; https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (Part I, section 2.4, generic cotton processing).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 67},"identity": ["textile production, cotton, air jet loom weaving","textile, woven cotton","RoW","kilogram"],"inventory_sha256": "3e5033c98546306001352e10c4aa0be79d36e171d4f2758ebe4a757b977e0b95","metadata_sha256": "48addfe7bf5039e085b66bde2d9d89be1c10e66f33189b40d1026cf8143d39b8","reference_outputs": [[1.0,true]]
         },
@@ -510574,17 +510576,21 @@
     },
     "bp-d5621b218557d47e": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for maize starch","maize starch","GLO","kilogram"],"inventory_sha256": "57d52ed023b9eb91f0e3dce68b403bbb7293e056352346cd2d15b9408e94fe51","metadata_sha256": "6a4cd7c63843304363d95825f7b544695684f99f0fb4304352a7553761766b85","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for yarn, cotton","yarn, cotton","GLO","kilogram"],"inventory_sha256": "00f38b5d7307e4a861ea8a008284f1ffcb508202f5d7ba0fcce7e2a96d0e0251","metadata_sha256": "a8416a922a695adeb36ec4603736ce378f687667a43c3bd558aff2594b06a546","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market group for electricity, low voltage","electricity, low voltage","IN","kilowatt hour"],"inventory_sha256": "0357eca47db3888b77c12cd991cae9918861583c7830edde7ba1e53e2c19c746","metadata_sha256": "26deda0e6f1bd07dce305575c753b270e290796ec871e4e6f22346df95783709","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Weeving, cotton","Weeving, cotton","GLO","kilogram"],"inventory_sha256": "65bb1608621e8883a6f11576e4e266260f423d2f499787692699b46aef345f27","metadata_sha256": "618f73b3084511bf622b9700911d26a14474709526d93b4affb1db5661f29c20","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Yarn, cotton, at plant","Yarn, cotton, at plant","GLO","kilogram"],"inventory_sha256": "7d41682bdf1af399f852c0de805b63928a5b18112a0b874b9d75fa5a0b7864f7","metadata_sha256": "0013a31011ed66ddf9fdab21e988b21afc87c353537b611b52996fe779fe8bea","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "air-jet woven cotton fabric specification unresolved",
+      "disposition": "reject",
+      "family": "generic woven cotton does not establish the specified air-jet fabric",
       "fingerprint": "3c281bc61294e9803729a94e39aeff491c1228e910e6829e68e3a59652741e65",
-      "reason": "The source specifies air-jet weaving and records a 450 g/m² basis. The native woven cotton links to a generic weaving model. Verify the loom and fabric specification.",
+      "reason": "Both references supply a positive kilogram of woven cotton with the purchased yarn linked. The source specifies a 450 g/m² basis, warping, starch sizing and air-jet weaving with compressor and utility energy. This inventory describes an Indian plant using rice husk to prepare sizing steam. The native generic weaving service documents electricity, packaging and freight, without an established loom or fabric weight and without the distinct sizing model. Reject the specialised substitution. The existing generic woven-cotton approval is unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory chain; https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (Part I, section 2.4, generic cotton processing).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["textile production, cotton, air jet loom weaving","textile, woven cotton","IN","kilogram"],"inventory_sha256": "80819ceac3ef4afbb043eea8f705b09a262db241ba025423780fa7e2d05951c6","metadata_sha256": "fe614447132e3b40c7d67ce3e399ec3ef39e117895975b5c1fc2371074d826e8","reference_outputs": [[1.0,true]]
         },
@@ -584364,6 +584370,8 @@
     },
     "bp-f4b7dff27a9740e7": {
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 16},"identity": ["acrylic binder production, with water, in 54% solution state","acrylic binder, with water, in 54% solution state","RoW","kilogram"],"inventory_sha256": "a78ffea66cbc36857c313472b21d8cc5b8b0ce9ae157f153c5255bffbc13bf60","metadata_sha256": "c4a325f7fbbf2c9a55af898a034a25efbc4d50bcbd7a7d0adcc680332c6dda11","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["laminating service, foil, with acrylic binder","laminating service, foil, with acrylic binder","RER","square meter"],"inventory_sha256": "b24e0437ca46093066c306780fbe84d65ea125254ed0946f3dcbb613631862f5","metadata_sha256": "ba16f649827a8a8d011608e34a065b54e882d64ee7b187b5fac8ac9a7410b74d","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for acrylic binder, with water, in 54% solution state","acrylic binder, with water, in 54% solution state","RER","kilogram"],"inventory_sha256": "b45ad6d6be2fef8e10c769999444a56e944965b1276e78f384789df7479a680e","metadata_sha256": "cef555a991dca76473c811a975cca4f8fefd94351e7dd7f87958356d8e399dc9","reference_outputs": [[1.0,true]],"role": "source"
@@ -584499,10 +584507,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "same sealing tape dimensions with uncertain adhesive solids",
+      "disposition": "reject",
+      "family": "sealing tape has an unresolved adhesive basis in the unchanged native manufacturing route",
       "fingerprint": "4f3db708e033b7cc1c0bc6aff921d8bdf5cc1bab58e8420515d79c6da4b14149",
-      "reason": "Both produce one metre of 50 mm tape with the same foil, polyethylene film and lamination. Equal amounts are linked to binder inventories that describe different concentration and reference bases. Check the cured adhesive mass and whether the declared tape weight includes the same solids before approving.",
+      "reason": "Both model a positive metre of the same 50 mm aluminium/polyethylene tape for ventilation, with corresponding foil, lamination and film. The source binder producer declares a wet dispersion with a dry-solids property. The native binder label names an aqueous concentration but the documentation describes pure binder as the reference. The tape links use equal numerical doses without establishing an equal cured adhesive mass. The historical building-services reference identifies dispersion adhesive as decisive for this product. Reject the unchanged generic production mapping until the binder balance is reconciled. The rest-of-world version also uses regional utility and binder suppliers rather than the native European ones. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventory chain; https://nachhaltigwirtschaften.at/resources/hdz_pdf/endbericht_1217_baubookplus_ibo.pdf#page=53 (tape specification and contribution of dispersion adhesive).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 25},"identity": ["sealing tape production, aluminium/PE, 50 mm wide","sealing tape, aluminium/PE, 50 mm wide","RoW","meter"],"inventory_sha256": "7fe33d9b88cc284aa4f2ea36f2ce5914c5e9a5f9dd75f2f1a1940552850eaa01","metadata_sha256": "65f7340c9cbfbe6e3092e3f56247f205f14cacb29d1c179b31cb424fa1e775ac","reference_outputs": [[1.0,true]]
         },

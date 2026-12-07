@@ -25443,6 +25443,23 @@ remains blocked separately.
 sections 2, 16, 23 and 37
 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_.
 
+Three shared product descriptions do not support direct substitutions.
+The native wired optical mouse includes treatment of the complete used
+device. Neither the ecoinvent factory nor its delivered market includes
+that treatment. For 50 mm aluminium/polyethylene sealing tape, the two
+producer inventories agree on the tape specification, but the binder
+documentation uses inconsistent wet and dry bases. The same dose does
+not establish the same quantity of cured adhesive. The general
+production links remain blocked without changing the separately
+reviewed CLIC tape use. For cotton, the native generic woven fabric
+does not establish the specified air-jet process or fabric weight for
+the Indian and rest-of-world variants. The generic fabric approval
+does not change.
+`FOEN ICT inventory, section 8.5.34
+<https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_,
+`IBO building-services inventories, sealing tape
+<https://nachhaltigwirtschaften.at/resources/hdz_pdf/endbericht_1217_baubookplus_ibo.pdf#page=53>`_.
+
 The road and farm review retains the same road maintenance service per
 metre-year, the manufacture and shredding of the compact car glider, and
 field operations such as manure spreading and rotary windrowing. UVEK

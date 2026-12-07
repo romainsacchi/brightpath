@@ -3134,6 +3134,27 @@ def test_legacy_bromine_plant_does_not_replace_specific_brine_seawater_or_market
     assert doc.data == before
 
 
+def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_are_blocked():
+    rejected = (
+        "bp-533f311030277411",  # Wired mouse market
+        "bp-a46ed29e0244d02e",  # Wired mouse producer
+        "bp-9b47c6871ee35c09",  # European sealing tape
+        "bp-f4b7dff27a9740e7",  # Rest-of-world sealing tape
+        "bp-d5621b218557d47e",  # Indian air-jet cotton weaving
+        "bp-bec50cb6f1963eed",  # Rest-of-world air-jet cotton weaving
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in rejected))
+    before = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+    assert doc.data == before
+
+
 def test_row_semiconductor_cadmium_sulfide_maps_to_the_compound_not_the_metal():
     key = "bp-ab6008aec5ae4110"
     assert uvek_quality.load_uvek_quality_review()["decisions"][key]["confidence"] == "medium"
