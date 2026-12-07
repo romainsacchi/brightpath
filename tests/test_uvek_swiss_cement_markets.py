@@ -5,6 +5,7 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import historical_forward_resource
 
 from brightpath import BrightwayInventory
 from brightpath.core.policies import MigrationPolicy, PolicyAction
@@ -57,7 +58,7 @@ def test_cement_class_and_original_delivery_survive_signed_conversion(row, profi
 
 
 def test_source_product_scope_does_not_approve_same_named_allocated_ash_or_older_profiles():
-    resource = load_uvek_technosphere_resource()
+    resource = historical_forward_resource()
     review.validate_bindings(resource)
     assert len(review.SOURCES) == 2 and len(CASES) == 12
     assert {p["label"].split("-")[1] for _, p in CASES} == {"3.9", "3.9.1", "3.10", "3.10.1", "3.11", "3.12"}

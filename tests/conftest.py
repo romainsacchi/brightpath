@@ -242,7 +242,7 @@ def authored_uvek_review(monkeypatch, request):
         step = ("review_uvek_pilot_materials", "apply_european_delivered_water_review")
     if module_name == "test_uvek_fuels_312_dependencies":
         node = request.node.originalname
-        rule_id = getattr(getattr(request.node, "callspec", None), "params", {}).get("rid")
+        rule_id = parameters.get("rid")
         original_fuel_rules = {"bp-7fe8308839f735bb", "bp-76fe8c58029110f6", "bp-cf83bb724223e5b7"}
         if node in {
             "test_delivered_gas_retains_explicit_36_mj_source_basis_and_pressure",
@@ -260,6 +260,25 @@ def authored_uvek_review(monkeypatch, request):
     )
     if hazardous_paint_312 and test_row.get("rule_id") == "bp-62002dd49882716c":
         step = ("review_uvek_pilot_hazardous_paint", "apply_pilot_hazardous_paint_review")
+    if (
+        module_name == "test_uvek_pilot_materials"
+        and request.node.originalname == "test_material_correction_preserves_reference_sign_uncertainty_and_formula"
+        and source_version == "3.12"
+    ):
+        step = ("review_uvek_pilot_materials", "apply_pilot_silver_market_review")
+        if parameters["decision"]["rule_id"] == "bp-56229a990a6a39be":
+            step = ("review_uvek_heat_38_corrections", "apply_heat_38_corrections_review")
+    if (
+        module_name == "test_uvek_pilot_low_alloyed_cast_stock"
+        and request.node.originalname == "test_cast_stock_retains_furnace_shares_delivery_and_separate_caller_rolling"
+        and source_version == "3.12"
+    ):
+        step = ("review_uvek_pilot_low_alloyed_cast_stock", "apply_pilot_low_alloyed_cast_stock_review")
+    if (
+        module_name == "test_uvek_steel_recovery_omissions"
+        and request.node.originalname == "test_steel_omission_selection_preserves_local_suppliers_and_cached_resource"
+    ):
+        step = ("review_uvek_steel_39_remaining_residue", "apply_steel_39_remaining_residue_review")
     if (
         module_name == "test_uvek_pilot_fae_routes"
         and request.node.originalname == "test_fae_refuses_uninspected_source_versions"
@@ -326,6 +345,21 @@ def authored_uvek_review(monkeypatch, request):
         from uvek_review_helpers import compiled_authoring_stage_resource
 
         resource = compiled_authoring_stage_resource(*step)
+    elif module_name in {
+        "test_uvek_primary_aluminium_adapter_38",
+        "test_uvek_recycling_materials_38",
+        "test_uvek_recycling_ch_38",
+    }:
+        from uvek_review_helpers import recorded_authoring_resource
+
+        resource = recorded_authoring_resource(request.module.REVIEW)
+        if module_name == "test_uvek_recycling_materials_38":
+            # At authoring commit 9a99510 these two separately approved
+            # inputs did not yet have the later 3.12-only sign reviews.
+            inherited = {"bp-1d21220403ae07ee", "bp-bcbdba04b76114f4"}
+            for rule in resource["replace"]:
+                if rule["id"] in inherited:
+                    rule.pop("reference_flow_sign_review")
     elif hazardous_paint_312 and test_row.get("rule_id") == "bp-e0c46eb6a6d0891b":
         from uvek_review_helpers import recorded_authoring_resource
 
@@ -387,7 +421,6 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_hydrogen_train_ferrosilicon_312",
         "test_uvek_nmc532_battery_312",
         "test_uvek_passenger_car_37_corrections",
-        "test_uvek_primary_aluminium_adapter_38",
     }:
         from uvek_review_helpers import pre_clic_review_resource
 
