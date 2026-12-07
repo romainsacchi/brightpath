@@ -34,8 +34,8 @@
   },
   "resources": {
     "export/reference_catalogs/RESOURCE_MANIFEST.json": "f3c1e3fc63d946c406efb1e39d0aa7db811a74e39e8f98f8af96c115bdc073f7",
-    "migrations/RESOURCE_MANIFEST.json": "65bf4e4e948dc2782be4cf391112e1629c8d0d0c949efca915a1b08500269aff",
-    "schemas/migration-v3.schema.json": "d6c17728e257a8175bf09609cc5204003fa35616edec8c913468e7253f82ff1a"
+    "migrations/RESOURCE_MANIFEST.json": "9fd5738e10f5bca80ac9146eb09656dbc4479ca1d59e512b0168d1e1cf36f0be",
+    "schemas/migration-v3.schema.json": "08aad3ef12c3080bd685e9d12a97e67f6eab35834666809937dfa7d9cef6f29e"
   },
   "routes": {
     "biosphere/ecoinvent 3.10->uvek 2026/strict": {
@@ -734,7 +734,7 @@
       ]
     },
     "technosphere/ecoinvent 3.10 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "fffb35ea63f0286e1c347208fcc04b37d30cf5a5b872626392dabf4c9ca8e98f",
+      "cases_sha256": "7d04bb9b5938570d40b0f2f87e2fc5268827c51934fb03656532d28daa2fc723",
       "error_codes": {
         "migration.heuristic_mapping": 23523
       },
@@ -746,42 +746,36 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.10 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "94bd19d7a7d591de0b1c9c5e362b80c2effed7ab838c6e64652a52512ad0209f",
+      "cases_sha256": "4e9c1acd820ea5bd317c494de3d7f859f94835326b5b3472db98d9e32fe41293",
       "error_codes": {
-        "background.biosphere_link_unresolved": 9056,
-        "migration.reference_flow_sign_unresolved": 826,
-        "migration.target_coverage_below_minimum": 135
+        "background.biosphere_link_unresolved": 97,
+        "background.technosphere_link_unresolved": 292,
+        "migration.target_coverage_below_minimum": 307,
+        "migration.uvek_supplier_quality_blocked": 18900
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.recipe_source_input_omission",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 961,
-        "omitted_with_warning": 333,
-        "supported": 22229
+        "blocked": 18042,
+        "supported": 5481
       },
       "total": 23523,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.recipe_source_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
     },
     "technosphere/ecoinvent 3.10.1 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "fffb35ea63f0286e1c347208fcc04b37d30cf5a5b872626392dabf4c9ca8e98f",
+      "cases_sha256": "7d04bb9b5938570d40b0f2f87e2fc5268827c51934fb03656532d28daa2fc723",
       "error_codes": {
         "migration.heuristic_mapping": 23523
       },
@@ -793,40 +787,36 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.10.1 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "52c3e5c2e45b483832bab470b8d12b49a6de3d30e3ee0dadd113c7eb1b1718f6",
+      "cases_sha256": "4e9c1acd820ea5bd317c494de3d7f859f94835326b5b3472db98d9e32fe41293",
       "error_codes": {
-        "background.biosphere_link_unresolved": 8348,
-        "migration.reference_flow_sign_unresolved": 1325,
-        "migration.target_coverage_below_minimum": 132
+        "background.biosphere_link_unresolved": 97,
+        "background.technosphere_link_unresolved": 292,
+        "migration.target_coverage_below_minimum": 307,
+        "migration.uvek_supplier_quality_blocked": 18900
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 1457,
-        "omitted_with_warning": 244,
-        "supported": 21822
+        "blocked": 18042,
+        "supported": 5481
       },
       "total": 23523,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
     },
     "technosphere/ecoinvent 3.11 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "00ca5eef4346b804540cfe3142b4e777e461336512220005d46842973999805b",
+      "cases_sha256": "95b7da3cd1d0b701163a6bbee14b0a5d67624baf95ff0cd91e3fff918bbceb4d",
       "error_codes": {
         "migration.heuristic_mapping": 25412
       },
@@ -838,40 +828,36 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.11 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "e4b22a512a9b4796147a8a110fec8418991fb3e18adecbaa08ff79c49f303efe",
+      "cases_sha256": "8ccfc97e25ed5cacb5fd82cc8de83f95b4745cd9bf90ca86aaedf51f258dcb7e",
       "error_codes": {
-        "background.biosphere_link_unresolved": 8457,
-        "migration.reference_flow_sign_unresolved": 807,
-        "migration.target_coverage_below_minimum": 137
+        "background.biosphere_link_unresolved": 99,
+        "background.technosphere_link_unresolved": 203,
+        "migration.target_coverage_below_minimum": 219,
+        "migration.uvek_supplier_quality_blocked": 19988
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 944,
-        "omitted_with_warning": 353,
-        "supported": 24115
+        "blocked": 19661,
+        "supported": 5751
       },
       "total": 25412,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
     },
     "technosphere/ecoinvent 3.12 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "b5d3a3b85057b9e01d11454883b1077269953d17ef32818368220631856ecda3",
+      "cases_sha256": "f4cc05de3510d6e77a947d772bed8eb29eaa4dc5d42d05a74fa1d033cbc8c927",
       "error_codes": {
         "migration.heuristic_mapping": 26533
       },
@@ -883,42 +869,35 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.12 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "c01dc7b4846c061216752240c1028ad5f365f044a7f8cb68da05cc0f2ed6b442",
+      "cases_sha256": "8a5c0e7bab5937eeef827f1190d4f3fc6659a9017dfcddfc03269074dce62e92",
       "error_codes": {
-        "background.biosphere_link_unresolved": 11248,
-        "migration.reference_flow_sign_unresolved": 638,
-        "migration.target_coverage_below_minimum": 151
+        "background.biosphere_link_unresolved": 99,
+        "migration.target_coverage_below_minimum": 16,
+        "migration.uvek_supplier_quality_blocked": 20529
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.recipe_source_input_omission",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 789,
-        "omitted_with_warning": 356,
-        "supported": 25388
+        "blocked": 20545,
+        "supported": 5988
       },
       "total": 26533,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.recipe_source_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
     },
     "technosphere/ecoinvent 3.6 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "e7590bc8a47628c332b58274b8b39a9a052f13ddb6c316529acef6267fa3e9d1",
+      "cases_sha256": "55d20e30bde2d388935970e94a523909778530033fad78e9a2d8d940d0aff1e1",
       "error_codes": {
         "migration.heuristic_mapping": 18121
       },
@@ -930,38 +909,37 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.6 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "077ed49518ea64ac056f9cd4dae3c824ea5d17ed49654037cbae0763a55a7ed4",
+      "cases_sha256": "25bb48aaf17740bb52ea7e2e307c65a46169f3bafa7a5c92bb5fb6ca96d40927",
       "error_codes": {
-        "background.biosphere_link_unresolved": 7352,
-        "migration.reference_flow_sign_unresolved": 619,
-        "migration.target_coverage_below_minimum": 79
+        "background.biosphere_link_unresolved": 91,
+        "background.technosphere_link_unresolved": 904,
+        "migration.target_coverage_below_minimum": 916,
+        "migration.unit_change_without_factor": 13,
+        "migration.uvek_supplier_quality_blocked": 14227
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.recipe_input_omission",
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 698,
-        "omitted_with_warning": 98,
-        "supported": 17325
+        "blocked": 13513,
+        "supported": 4608
       },
       "total": 18121,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
+        "migration.recipe_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
     },
     "technosphere/ecoinvent 3.7 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "4e27ebe50664b7a41314104fa4a37adf6973e99da9a93b60ba51d1a059f1f089",
+      "cases_sha256": "0af3b5257237b1042fbcd4696bf26eb822e772c3f4f60548fd3a4e2d7afda573",
       "error_codes": {
         "migration.heuristic_mapping": 19128
       },
@@ -973,40 +951,37 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.7 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "7c0bbffeaf3cb56a53b2dcf5c5f8441fe4976e5c24ca21b3dfdb684200730589",
+      "cases_sha256": "7c1f9046a9c8a6a7626bb9a6442fcaf26ffe4b28f141c9eb1b5781d2a4892ccf",
       "error_codes": {
-        "background.biosphere_link_unresolved": 7435,
-        "migration.reference_flow_sign_unresolved": 767,
-        "migration.target_coverage_below_minimum": 81
+        "background.biosphere_link_unresolved": 91,
+        "background.technosphere_link_unresolved": 804,
+        "migration.target_coverage_below_minimum": 816,
+        "migration.unit_change_without_factor": 11,
+        "migration.uvek_supplier_quality_blocked": 14752
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
-        "migration.recipe_source_input_omission",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.recipe_input_omission",
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 848,
-        "omitted_with_warning": 107,
-        "supported": 18173
+        "blocked": 14340,
+        "supported": 4788
       },
       "total": 19128,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
-        "migration.recipe_source_input_omission",
+        "migration.recipe_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
     },
     "technosphere/ecoinvent 3.8 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "4f9000c720920249e24777e0292ea6dae8b956c6e0382240c4f9247eb7d49e7f",
+      "cases_sha256": "eef707ff563e220f95855286fe04b08e0cf4e9f258d74d8c76e6b90a8f7f7cd5",
       "error_codes": {
         "migration.heuristic_mapping": 19565
       },
@@ -1018,40 +993,37 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.8 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "657e30aaee6547fdc93b3817becb42da85b6d2bbd079857f01cdeef51a43308d",
+      "cases_sha256": "47a4b3ae745183b7bbf3904998b8bba4808f618cf6865af069f504c91fd60bac",
       "error_codes": {
-        "background.biosphere_link_unresolved": 10969,
-        "migration.reference_flow_sign_unresolved": 640,
-        "migration.target_coverage_below_minimum": 91
+        "background.biosphere_link_unresolved": 91,
+        "background.technosphere_link_unresolved": 796,
+        "migration.target_coverage_below_minimum": 808,
+        "migration.unit_change_without_factor": 11,
+        "migration.uvek_supplier_quality_blocked": 15168
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
-        "migration.recipe_source_input_omission",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.recipe_input_omission",
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 731,
-        "omitted_with_warning": 107,
-        "supported": 18727
+        "blocked": 14749,
+        "supported": 4816
       },
       "total": 19565,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
-        "migration.recipe_source_input_omission",
+        "migration.recipe_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
     },
     "technosphere/ecoinvent 3.9 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "1728c6adc0428123828685c5810b3b1d291541234c84589a1da595c9dcff59a7",
+      "cases_sha256": "7770a868a4fcf301f263ae39c4d985b4d03b55edd489d71534a7c8adeb78fa0e",
       "error_codes": {
         "migration.heuristic_mapping": 21255
       },
@@ -1063,42 +1035,37 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.9 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "0145d5971d1bed8337c694e83a01de03fc4d650344ca1e29ae0083c52eccf424",
+      "cases_sha256": "5f9d37c8e13fd3d4b5345940005917077c38a35a02fd335891c7140231f9cc9e",
       "error_codes": {
-        "background.biosphere_link_unresolved": 17776,
-        "migration.reference_flow_sign_unresolved": 233,
-        "migration.target_coverage_below_minimum": 175
+        "background.biosphere_link_unresolved": 93,
+        "background.technosphere_link_unresolved": 600,
+        "migration.target_coverage_below_minimum": 613,
+        "migration.unit_change_without_factor": 3,
+        "migration.uvek_supplier_quality_blocked": 16596
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.recipe_source_input_omission",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 409,
-        "omitted_with_warning": 317,
-        "supported": 20529
+        "blocked": 16186,
+        "supported": 5069
       },
       "total": 21255,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.recipe_source_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
     },
     "technosphere/ecoinvent 3.9.1 cutoff->uvek 2026 cutoff/strict": {
-      "cases_sha256": "e656d6dcd87327901e17d1eeb10906c23d2a6e136fb92376c3affc8d21319350",
+      "cases_sha256": "994b97f7ea488f72e3020f052b91bfe9eba09845de3c1ca4b4de000d1b5c2e61",
       "error_codes": {
         "migration.heuristic_mapping": 21238
       },
@@ -1110,34 +1077,31 @@
       "warning_codes": []
     },
     "technosphere/ecoinvent 3.9.1 cutoff->uvek 2026 cutoff/warnings": {
-      "cases_sha256": "1e4c1511c0a2f2bc1f81b1b542e6fd986ec56859ab3796a0688e12d1e7107b07",
+      "cases_sha256": "78440cfb970c688f9d584b82e2866f9b0af067e75b0456b88320b9b84372ffa4",
       "error_codes": {
-        "background.biosphere_link_unresolved": 7598,
-        "migration.reference_flow_sign_unresolved": 1268,
-        "migration.target_coverage_below_minimum": 99
+        "background.biosphere_link_unresolved": 93,
+        "background.technosphere_link_unresolved": 583,
+        "migration.target_coverage_below_minimum": 596,
+        "migration.unit_change_without_factor": 3,
+        "migration.uvek_supplier_quality_blocked": 16596
       },
       "loss_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
-        "migration.technosphere_information_loss",
-        "migration.technosphere_omission"
+        "migration.technosphere_information_loss"
       ],
       "statuses": {
-        "blocked": 1367,
-        "omitted_with_warning": 228,
-        "supported": 19643
+        "blocked": 16169,
+        "supported": 5069
       },
       "total": 21238,
       "warning_codes": [
-        "migration.biosphere_information_loss",
         "migration.heuristic_mapping",
         "migration.incomplete_resource_coverage",
         "migration.recipe_biosphere_approximation",
         "migration.recipe_input_omission",
         "migration.technosphere_information_loss",
-        "migration.technosphere_omission",
         "migration.unit_changes_require_factors",
         "migration.zero_burden_supplier"
       ]
@@ -1358,7 +1322,7 @@
       "warning_codes": []
     },
     "technosphere/uvek 2026 cutoff->ecoinvent 3.6 cutoff/warnings": {
-      "cases_sha256": "86757f409281ced2542d59d3723f1ae98bff545cbc763617a3032279075e4321",
+      "cases_sha256": "179b0ecb31d3e37fe142203b1ae5517de41214693ec8de4e14a0a2700f0e3f6f",
       "error_codes": {
         "background.technosphere_link_unresolved": 7,
         "migration.replacement_ambiguous": 16,
@@ -1403,7 +1367,7 @@
       "warning_codes": []
     },
     "technosphere/uvek 2026 cutoff->ecoinvent 3.7 cutoff/warnings": {
-      "cases_sha256": "578dddc714a8751700243afc7bdcef1f0466d8a853610abb21f08e803169f568",
+      "cases_sha256": "1407f15bd180a860d611cfeb7a05da94b11a8b4241edb5bb6ea62883f1e2eb4e",
       "error_codes": {
         "background.technosphere_link_unresolved": 6,
         "migration.replacement_ambiguous": 15,
@@ -1448,7 +1412,7 @@
       "warning_codes": []
     },
     "technosphere/uvek 2026 cutoff->ecoinvent 3.8 cutoff/warnings": {
-      "cases_sha256": "076fd00028511efed239ef2c0709bfbbf20294f99e9b44a72c4a5bb4a115cfba",
+      "cases_sha256": "99606afb5b5d08df223fe1bda79b1f3372c2f2269ea3ef7dc86cee92af1cfe99",
       "error_codes": {
         "background.technosphere_link_unresolved": 6,
         "migration.replacement_ambiguous": 15,
