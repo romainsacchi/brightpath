@@ -2795,6 +2795,16 @@ omits it does not establish that the source retirement can be
 dropped. Resolve the treatment boundary before reinstating the
 urban-bicycle approval. The general global market and rest-of-world
 producer are rejected for the same missing retirement service.
+The latest Zenodo snapshot contains version 1.0.1 of both records.
+Comparing it with version 1.0.0 shows the same exchange quantities and
+no new retirement exchange. The revised bicycle metadata mentions
+retirement, but the conventional bicycle section of the PSI study
+specifies the scaled production dataset and delivery freight without
+identifying a retirement treatment for this case. The explicit separate
+disposal statement in that report belongs to the electric bicycles.
+This leaves open whether to keep the bundled global waste treatment or
+use a Swiss end-of-life scenario. The version update does not resolve
+that choice and does not justify silently dropping retirement.
 The full replay of all 4,731 published CLIC records at ``83bbff1``
 confirmed that 3132 was the only newly blocked individual inventory.
 When following links to other foreground inventories, 3133 was also
@@ -2802,6 +2812,8 @@ blocked because it uses 3132. The same archive and workbooks were
 used for both runs. The totals changed from 4,395 to 4,394 individual
 inventories and from 3,709 to 3,707 with their dependencies.
 `Leuenberger and Frischknecht, section 1.7.3 and Tables 1.13 and 1.19 <https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf>`_,
+`Sacchi and Bauer, conventional and electric bicycles, pages 34–35 <https://zenodo.org/records/7788737/files/VehicleLCA_PSI_25.03.2023.pdf#page=34>`_,
+`CLIC conventional urban bicycle, version 1.0.1 <https://clic.psi.ch/datasets/bicycle-conventional-urban/versions/1.0.1/>`_,
 `Sacchi and Bauer, original UVEK workbook <https://zenodo.org/records/7788737/files/two_wheelers_simapro_uvek.csv>`_.
 
 The Swiss electric tram (3140) keeps its separate construction and
