@@ -4422,18 +4422,18 @@ def build_review(root, profiles):
     extend_ghana_uncontrolled_observations(ghana_uncontrolled_inventories, observations)
     if any(s in observations["ecoinvent"] for s in GHANA_UNCONTROLLED_SOURCES):
         validate_ghana_uncontrolled_inventories(ghana_uncontrolled_inventories, observations)
-        from brightpath.migrations.resources import load_uvek_technosphere_resource
+        from brightpath.migrations.resources import load_uvek_technosphere_history
 
-        validate_ghana_uncontrolled_bindings(load_uvek_technosphere_resource())
+        validate_ghana_uncontrolled_bindings(load_uvek_technosphere_history())
     refrigerant_patch_inventories = [
         row for profile in profiles for row in profile.get("refrigerant_patch_formula_inventories", [])
     ]
     extend_refrigerant_patch_observations(refrigerant_patch_inventories, observations)
     if any(source in observations["ecoinvent"] for source in REFRIGERANT_PATCH_SOURCES):
         validate_refrigerant_patch_inventories(refrigerant_patch_inventories)
-        from brightpath.migrations.resources import load_uvek_technosphere_resource
+        from brightpath.migrations.resources import load_uvek_technosphere_history
 
-        current = load_uvek_technosphere_resource()
+        current = load_uvek_technosphere_history()
         validate_refrigerant_patch_bindings(current, previous[current["name"]])
     older_pet_whole_freight_inventories = [
         row for profile in profiles for row in profile.get("older_pet_whole_freight_inventories", [])
@@ -4442,9 +4442,9 @@ def build_review(root, profiles):
         source in observations["ecoinvent"] for source in OLDER_PET_WHOLE_FREIGHT_SOURCES
     ):
         validate_older_pet_whole_freight_inventories(older_pet_whole_freight_inventories, observations, native)
-        from brightpath.migrations.resources import load_uvek_technosphere_resource
+        from brightpath.migrations.resources import load_uvek_technosphere_history
 
-        validate_older_pet_whole_freight_bindings(load_uvek_technosphere_resource())
+        validate_older_pet_whole_freight_bindings(load_uvek_technosphere_history())
     waste_concrete_inert_inventories = [
         row for profile in profiles for row in profile.get("waste_concrete_inert_inventories", [])
     ]
@@ -4452,29 +4452,29 @@ def build_review(root, profiles):
         source in observations["ecoinvent"] for source in WASTE_CONCRETE_INERT_SOURCES
     ):
         validate_waste_concrete_inert_inventories(waste_concrete_inert_inventories, observations, native)
-        from brightpath.migrations.resources import load_uvek_technosphere_resource
+        from brightpath.migrations.resources import load_uvek_technosphere_history
 
-        validate_waste_concrete_inert_bindings(load_uvek_technosphere_resource())
+        validate_waste_concrete_inert_bindings(load_uvek_technosphere_history())
     copper_ash_inventories = [row for profile in profiles for row in profile.get("copper_ash_inventories", [])]
     if copper_ash_inventories or any(source in observations["ecoinvent"] for source in COPPER_ASH_SOURCES):
         validate_copper_ash_inventories(copper_ash_inventories, observations, native)
-        from brightpath.migrations.resources import load_uvek_technosphere_resource
+        from brightpath.migrations.resources import load_uvek_technosphere_history
 
-        validate_copper_ash_bindings(load_uvek_technosphere_resource())
+        validate_copper_ash_bindings(load_uvek_technosphere_history())
     swiss_cement_inventories = [
         row for profile in profiles for row in profile.get("swiss_cement_market_inventories", [])
     ]
     if swiss_cement_inventories or any(source in observations["ecoinvent"] for source in SWISS_CEMENT_MARKETS):
         validate_swiss_cement_inventories(swiss_cement_inventories, observations, native)
-        from brightpath.migrations.resources import load_uvek_technosphere_resource
+        from brightpath.migrations.resources import load_uvek_technosphere_history
 
-        validate_swiss_cement_bindings(load_uvek_technosphere_resource())
+        validate_swiss_cement_bindings(load_uvek_technosphere_history())
     digester_stock_inventories = [row for profile in profiles for row in profile.get("digester_stock_inventories", [])]
     if any(source in observations["ecoinvent"] for source in DIGESTER_STOCK_SOURCES):
         validate_digester_stock_inventories(digester_stock_inventories, observations)
-        from brightpath.migrations.resources import load_uvek_technosphere_resource
+        from brightpath.migrations.resources import load_uvek_technosphere_history
 
-        current = load_uvek_technosphere_resource()
+        current = load_uvek_technosphere_history()
         validate_digester_stock_bindings(current, previous[current["name"]])
     resources, summary = {}, {}
     for filename in (FORWARD, REVERSE):

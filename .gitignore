@@ -38,6 +38,7 @@ data/logs/
 *.dmg
 *.gz
 !brightpath/data/export/openlca_references/ecoinvent__*__methods.json.gz
+!brightpath/data/migrations/uvek/archive/ecoinvent-to-uvek-2025.json.gz
 *.iso
 *.jar
 *.rar

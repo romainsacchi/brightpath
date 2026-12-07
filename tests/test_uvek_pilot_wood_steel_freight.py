@@ -26,7 +26,7 @@ from scripts.review_uvek_pilot_wood_steel_freight import apply_pilot_wood_steel_
         ),
         (
             "bp-4529f104ab14ba19",
-            ["3.12"],
+            [],
             "3.6",
             "Steel, electric, chromium steel 18/8, at plant",
             "kilogram",
@@ -60,13 +60,24 @@ def test_authoring_replay_changes_only_the_three_reviewed_suppliers():
     resource = compiled_authoring_stage_resource(
         "review_uvek_pilot_wood_steel_freight", "apply_pilot_wood_steel_freight_review"
     )
-    expected = deepcopy(resource)
     review = json.loads((DATA_DIR / "export/uvek_pilot_wood_steel_freight_review.json").read_text())
     assert len(review["rules"]) == 3
+    by_id = {rule["id"]: rule for rule in resource["replace"]}
     for decision in review["rules"]:
-        next(r for r in resource["replace"] if r["id"] == decision["rule_id"])["target"] = decision["previous_target"]
+        by_id[decision["rule_id"]]["target"] = decision["previous_target"]
+    before = deepcopy(by_id)
     apply_pilot_wood_steel_freight_review(resource)
-    assert resource == expected
+    assert {rule_id for rule_id, rule in by_id.items() if rule != before[rule_id]} == {
+        decision["rule_id"] for decision in review["rules"]
+    }
+    for decision in review["rules"]:
+        rule = by_id[decision["rule_id"]]
+        assert rule["target"] == decision["target"]
+        assert rule["conversion_factor"] == decision["conversion_factor"]
+        assert [p["source_profile"] for p in rule["reference_flow_sign_review"]["profiles"]] == [
+            p["source_profile"] for p in decision["profiles"]
+        ]
+    expected = deepcopy(resource)
     apply_pilot_wood_steel_freight_review(resource)
     assert resource == expected
 

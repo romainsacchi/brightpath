@@ -5,11 +5,13 @@ import math
 from copy import deepcopy
 
 import pytest
-from test_uvek_reference_signs import consumer, contexts
+from test_uvek_reference_signs import FIELDS, consumer, contexts
 from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
+from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
+from brightpath.background.uvek_quality import load_uvek_quality_review
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.resources import load_uvek_technosphere_resource
@@ -17,33 +19,28 @@ from scripts.review_uvek_mdea_312 import apply_mdea_312_review
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_mdea_312_review.json").read_text())
 ROW = REVIEW["records"][0]
+ACTIVE_HELPER = "clic-mdea-european-solvent-supply"
+SOURCE = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
+TARGET = TechnosphereProfile("uvek", "2025", "cutoff")
 
 
-def policy():
-    resource = load_uvek_technosphere_resource()
-    rule = next(r for r in resource["replace"] if r["id"] == ROW["rule_id"])
-    return MigrationPolicy(
-        approved_compatibility_rules=(
-            compatibility_rule_fingerprint(
-                resource,
-                "replace",
-                rule,
-                TechnosphereProfile("ecoinvent", "3.12", "cutoff"),
-                TechnosphereProfile("uvek", "2025", "cutoff"),
-            ),
-        ),
-        on_information_loss=PolicyAction.WARN,
-    )
+def reviewed_consumer(amount, uncertainty=0):
+    (owner,) = load_uvek_quality_review()["decisions"][ROW["rule_id"]]["foregrounds"]
+    identity = dict(zip(FIELDS, owner["identity"], strict=True))
+    data = consumer(ROW["original_rule"]["source"], amount, uncertainty)
+    data[0].update(identity, code=owner["code"])
+    data[0]["exchanges"][0].update(identity)
+    return data
 
 
 @pytest.mark.parametrize("amount", [-2.5, 2.5])
 @pytest.mark.parametrize("uncertainty", [2, 3])
 @pytest.mark.parametrize("release", ["2025", "2026"])
 def test_signed_caller_and_correct_chemical_recipes(amount, uncertainty, release):
-    data = consumer(ROW["original_rule"]["source"], amount, uncertainty)
+    data = reviewed_consumer(amount, uncertainty)
     before = deepcopy(data)
     migrated = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12")).migrate_background(
-        contexts("uvek", release).background, policy=policy()
+        contexts("uvek", release).background, policy=MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     )
     assert data == before
     edge = migrated.data[0]["exchanges"][1]
@@ -51,24 +48,23 @@ def test_signed_caller_and_correct_chemical_recipes(amount, uncertainty, release
         if k in before[0]["exchanges"][1]:
             assert edge[k] == before[0]["exchanges"][1][k]
     helpers = {a["brightpath_conversion"]["recipe_id"]: a for a in migrated.data[1:]}
-    assert set(helpers) == set(REVIEW["recipes"]) | set(REVIEW["recipe_dependencies"])
-    for helper in helpers.values():
-        production = [e for e in helper["exchanges"] if e["type"] == "production"]
-        assert len(production) == 1 and production[0]["amount"] == 1
-    reaction = helpers[ROW["production_recipe_id"]]
+    assert set(helpers) == {ACTIVE_HELPER}
+    reaction = helpers[ACTIVE_HELPER]
+    production = [e for e in reaction["exchanges"] if e["type"] == "production"]
+    assert len(production) == 1 and production[0]["amount"] == 1
     assert reaction["reference product"] == "methyldiethanolamine" and reaction["unit"] == "kilogram"
     tech = {e["name"]: e for e in reaction["exchanges"] if e["type"] == "technosphere"}
-    assert tech["Methylamine, at plant"]["amount"] == REVIEW["derived_checks"]["reactants_kg"]["methylamine"]
-    assert tech["Ethylene oxide, at plant"]["amount"] == REVIEW["derived_checks"]["reactants_kg"]["ethylene oxide"]
+    assert tech["Methylamine, at plant"]["amount"] == 0.266
+    assert tech["Ethylene oxide, at plant"]["amount"] == 0.755
     assert not any(
         "2-methyl-2-butanol" in e.get("name", "") or "Ammonia, liquid" in e.get("name", "")
         for e in reaction["exchanges"]
     )
     assert not any(e.get("name") == "Ammonia" for e in reaction["exchanges"])
     assert all(e.get("biosphere_targets") is None for e in reaction["exchanges"])
-    heat = next(e for e in tech.values() if e["reference product"] == "heat, from steam, in chemical industry")
-    assert heat["unit"] == "megajoule" and heat["amount"] == 3.72
-    assert sum(e["amount"] for e in tech.values() if e["unit"] == "kilowatt hour") == 0.358
+    heat = next(e for e in tech.values() if e["unit"] == "megajoule")
+    assert heat["amount"] == 2
+    assert sum(e["amount"] for e in tech.values() if e["unit"] == "kilowatt hour") == 0.333
     assert sum(e["amount"] for e in tech.values() if e["unit"] == "unit") == 4e-10
     assert not any(
         e.get("name") == "Steam, for chemical processes, at plant" for a in migrated.data for e in a["exchanges"]
@@ -77,10 +73,19 @@ def test_signed_caller_and_correct_chemical_recipes(amount, uncertainty, release
 
 @pytest.mark.parametrize("version,model", [("3.10", "cutoff"), ("3.12.1", "cutoff"), ("3.12", "consequential")])
 def test_no_other_profile_inherits_screening_review(version, model):
+    resource = load_uvek_technosphere_resource()
     with pytest.raises(MigrationError):
         BrightwayInventory.from_data(
             consumer(ROW["original_rule"]["source"], 1), context=contexts("ecoinvent", version, model)
-        ).migrate_background(contexts("uvek", "2026").background, policy=policy())
+        ).migrate_background(contexts("uvek", "2026").background, policy=MigrationPolicy.permissive())
+    # The canonical bridge has an exact profile, not a second model-specific shortcut.
+    raw = next(r for r in resource["replace"] if r["id"] == ROW["rule_id"])
+    assert raw["reference_flow_sign_review"]["status"] == "unresolved"
+    assert raw["reference_flow_sign_review"]["profiles"][0]["source_profile"] == {
+        "family": "ecoinvent",
+        "system_model": "cutoff",
+        "version": "3.12",
+    }
 
 
 def test_unapproved_and_changed_helper_refused():
@@ -89,16 +94,12 @@ def test_unapproved_and_changed_helper_refused():
             consumer(ROW["original_rule"]["source"], 1), context=contexts("ecoinvent", "3.12")
         ).migrate_background(contexts("uvek", "2026").background)
     resource = deepcopy(load_uvek_technosphere_resource())
-    rule = next(r for r in resource["replace"] if r["id"] == ROW["rule_id"])
-    old = policy().approved_compatibility_rules[0]
-    resource["recipes"][ROW["production_recipe_id"]]["inputs"][0]["amount"] *= 2
-    changed = compatibility_rule_fingerprint(
-        resource,
-        "replace",
-        rule,
-        TechnosphereProfile("ecoinvent", "3.12", "cutoff"),
-        TechnosphereProfile("uvek", "2025", "cutoff"),
-    )
+    assert not set(REVIEW["recipes"]) & resource["recipes"].keys()
+    rule = next(r for r in select_profile_sign_rules(resource, SOURCE)["replace"] if r["id"] == ROW["rule_id"])
+    old = load_uvek_quality_review()["decisions"][ROW["rule_id"]]["fingerprint"]
+    assert compatibility_rule_fingerprint(resource, "replace", rule, SOURCE, TARGET) == old
+    resource["recipes"][ACTIVE_HELPER]["inputs"][0]["amount"] *= 2
+    changed = compatibility_rule_fingerprint(resource, "replace", rule, SOURCE, TARGET)
     assert changed != old
 
 

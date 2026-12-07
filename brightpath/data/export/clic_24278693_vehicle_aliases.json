@@ -1,0 +1,279 @@
+{
+  "archive_sha256": "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6",
+  "source": "https://zenodo.org/records/7769251",
+  "aliases": [
+    {
+      "database": "lci-buses",
+      "identity": [
+        "glider lightweighting",
+        "Glider lightweighting",
+        "GLO",
+        "kilogram"
+      ],
+      "supplier_id": 3145,
+      "code": "e4ab4732627224eef3f1f8e69bff131c",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "database": "lci-pass_cars",
+      "identity": [
+        "glider lightweighting",
+        "Glider lightweighting",
+        "GLO",
+        "kilogram"
+      ],
+      "supplier_id": 3145,
+      "code": "e4ab4732627224eef3f1f8e69bff131c",
+      "workbook": "passenger_cars_bw_ei_371.xlsx",
+      "workbook_sha256": "ca9e59486852b517b80e937d68fa85694121f2417064ce971da109c0ce60f452"
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "exhaust system, for lorry",
+        "exhaust system, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "supplier_id": 2983,
+      "matched_publication": "1.0.1",
+      "inventory_sha256": "4b2aa350f57895d8c56a2de06f39e03b8b310778e8401350f63de7302bd8f09a",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "frame, blanks and saddle, for lorry",
+        "frame, blanks and saddle, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "supplier_id": 2985,
+      "matched_publication": "1.0.0",
+      "inventory_sha256": "7c05e009c9335a1fcde0f1b9aa7b6b05fe88cce22eb84e3e48695cfc59deaa45",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "fuel tank, for diesel vehicle",
+        "fuel tank",
+        "RER",
+        "kilogram"
+      ],
+      "supplier_id": 2974,
+      "matched_publication": "1.0.0",
+      "inventory_sha256": "f4d0841288574b2d8327d47e6afc04f9f95f4217f4c3db5f816d2fafd2526e9d",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "gearbox, for lorry",
+        "gearbox, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "supplier_id": 2973,
+      "matched_publication": "1.0.1",
+      "inventory_sha256": "ecd331a1f1aefb4867642c9ed1388cd7a1b64b2b59f5cd207b37a165f3def678",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "suspension, for lorry",
+        "suspension, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "supplier_id": 2976,
+      "matched_publication": "1.0.1",
+      "inventory_sha256": "796711bd8c821708ef96881f98076ac2b4af9deadbcfa6a754ee46ac0f5c42ad",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "transmission, for lorry",
+        "transmission, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "supplier_id": 2975,
+      "matched_publication": "1.0.0",
+      "inventory_sha256": "0d00d905d7f7dfad59a454038662c98da4513552f08d1b3b6b80ec5c685965d6",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "retarder, for lorry",
+        "retarder, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde",
+      "inventory_sha256": "4a1ed30742abc413b41742a2c8b218921138c0014c391bd7dbe3ef32b808ab9d",
+      "matched_publication": "1.0.1",
+      "supplier_id": 2981
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "assembly operation, for lorry",
+        "assembly operation, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "code": "9c7fc98ad94e4cf17fa53919a6bee4ff",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde",
+      "inventory_sha256": "7c39d186a16caff027758255d355d81308332f7775328f07fc96e6c199aa5382",
+      "inventory_significant_digits": 7,
+      "matched_publication": "1.0.1",
+      "supplier_id": 2982
+    },
+    {
+      "database": "lci-buses",
+      "identity": [
+        "fuel tank assembly, compressed natural gas, 200 bar",
+        "fuel tank, compressed natural gas, 200 bar",
+        "RER",
+        "kilogram"
+      ],
+      "workbook_identity": [
+        "Fuel tank, compressed natural gas, 200 bar",
+        "Fuel tank, compressed natural gas, 200 bar",
+        "RER",
+        "kilogram"
+      ],
+      "supplier_id": 2966,
+      "matched_publication": "1.0.1",
+      "inventory_sha256": "3f44d7feaca4d46a8f70a8f034ade8b08c1a99f51f74b6b83ce9469ff6e2db44",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "database": "lci-pass_cars",
+      "identity": [
+        "fuel tank assembly, compressed natural gas, 200 bar",
+        "fuel tank, compressed natural gas, 200 bar",
+        "RER",
+        "kilogram"
+      ],
+      "workbook_identity": [
+        "Fuel tank, compressed natural gas, 200 bar",
+        "Fuel tank, compressed natural gas, 200 bar",
+        "RER",
+        "kilogram"
+      ],
+      "supplier_id": 2966,
+      "matched_publication": "1.0.1",
+      "inventory_sha256": "3f44d7feaca4d46a8f70a8f034ade8b08c1a99f51f74b6b83ce9469ff6e2db44",
+      "workbook": "passenger_cars_bw_ei_371.xlsx",
+      "workbook_sha256": "ca9e59486852b517b80e937d68fa85694121f2417064ce971da109c0ce60f452"
+    }
+  ],
+  "workbook_profiles": {
+    "buses_bw_ei_38.xlsx": {
+      "background_family": "ecoinvent",
+      "background_version": "3.8",
+      "background_system_model": "cutoff",
+      "biosphere_family": "ecoinvent",
+      "biosphere_version": "3.8"
+    }
+  },
+  "uvek_companion": {
+    "file": "buses_simapro_uvek.csv",
+    "sha256": "fc3922bf54f24013a8d5d0caaa133528ec24818e2ebcd5e975fdfda6df6aa49e",
+    "study": "https://doi.org/10.3390/su12135396",
+    "target_technosphere_sha256": "a0693b1f4567ae861a8ac49efdf3728e15318ef77f0466ebb6852903233012f8",
+    "target_biosphere_sha256": "f629bbad86b19eaab060bf483d81a02752a94163ab1b6d894721942d6b36b2b7",
+    "counterparts": {
+      "-1": {
+        "identity": ["Internal combustion engine, for lorry", "Internal combustion engine, for lorry", "RER", "kilogram"],
+        "reason": "The native UVEK edition supplies a kilogram of the same factory-gate lorry engine and uses its own road and rail freight amounts. Its other direct emissions and land exchanges agree with the public UVEK companion. The helper restores the single direct hydrogen chloride release recorded in that public edition.",
+        "air_emission_correction": {
+          "id": "clic-lorry-engine-published-hydrogen-chloride",
+          "source_name": "Hydrogen chloride",
+          "target_name": "Hydrochloric acid"
+        }
+      },
+      "-2": {
+        "identity": ["Other components, for hybrid electric lorry", "Other components, for hybrid electric lorry", "RER", "kilogram"],
+        "reason": "The one-kilogram component inventory represents the same MAN TGX Euro 5 hybrid-lorry components and factory stage. The native UVEK edition uses its regional copper stock and updates the road and rail freight amounts. Its other signed input amounts agree with the original UVEK edition."
+      },
+      "-3": {
+        "identity": ["Power electronics, for lorry", "Power electronics, for lorry", "RER", "kilogram"],
+        "reason": "The one-kilogram inventory represents the same medium- and heavy-duty lorry power electronics at the factory stage. The native edition uses its regional copper stock, updated road freight and updated gold demand. The other signed input amounts agree with the original UVEK edition."
+      },
+      "-4": {
+        "identity": ["Tires and wheels, for lorry", "Tires and wheels, for lorry", "RER", "kilogram"],
+        "reason": "The one-kilogram inventory represents the same medium- and heavy-duty lorry tires and wheels, including material processing, freight and wastewater treatment. The signed input quantities match the original UVEK edition. The updated European lorry fleet and electricity references replace the earlier definitions."
+      }
+    }
+  },
+  "unresolved_suppliers": [
+    {
+      "audit_dependency_id": -1,
+      "database": "lci-buses",
+      "identity": [
+        "internal combustion engine, for lorry",
+        "internal combustion engine, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "code": "f08162ff6e5df9c420f9e63fcce0a1a0",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "audit_dependency_id": -2,
+      "database": "lci-buses",
+      "identity": [
+        "other components, for hybrid electric lorry",
+        "other components, for hybrid electric lorry",
+        "RER",
+        "kilogram"
+      ],
+      "code": "9a6026326b64a6041695c91a3919cf4b",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "audit_dependency_id": -3,
+      "database": "lci-buses",
+      "identity": [
+        "power electronics, for lorry",
+        "power electronics, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "code": "79197a6acc78732208b720006b6f3520",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    },
+    {
+      "audit_dependency_id": -4,
+      "database": "lci-buses",
+      "identity": [
+        "tires and wheels, for lorry",
+        "tires and wheels, for lorry",
+        "RER",
+        "kilogram"
+      ],
+      "code": "15e53144e072a1b47e3eab0560d86cfb",
+      "workbook": "buses_bw_ei_38.xlsx",
+      "workbook_sha256": "e7dac19890ab4751cc7997b0c731b873634d6c3b1247a26dd738b9cbfa80bdde"
+    }
+  ]
+}

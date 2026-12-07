@@ -551,6 +551,9 @@ def _build_historical_review_resources(
         },
         target={"family": "uvek", "version": UVEK_VERSION, "system_model": UVEK_SYSTEM_MODEL},
     )
+    # The 3.5 entry uses the packaged 3.5 → 3.6 migration to reach the hub.
+    # Exact 3.5 catalog identities are supplied through the local catalog provider.
+    technosphere["source_profiles"].insert(0, {"family": "ecoinvent", "version": "3.5", "system_model": "cutoff"})
     method_counts: Counter[str] = Counter()
     confidence_total = 0.0
     for source in sorted(technosphere_sources, key=_technosphere_key):
@@ -685,7 +688,6 @@ def apply_pilot_reviews(technosphere: dict) -> None:
         from scripts.review_uvek_pilot_nitrate_market import apply_pilot_nitrate_market_review
         from scripts.review_uvek_deferred_naocl import apply_deferred_naocl_review
         from scripts.review_uvek_deferred_concrete import apply_deferred_concrete_review
-        from scripts.review_uvek_deferred_xanthate import apply_deferred_xanthate_review
         from scripts.review_uvek_deferred_wafer import apply_deferred_wafer_review
         from scripts.review_uvek_deferred_acrylic import apply_deferred_acrylic_review
         from scripts.review_uvek_partial_paperboard import apply_partial_paperboard_review
@@ -794,7 +796,6 @@ def apply_pilot_reviews(technosphere: dict) -> None:
         from review_uvek_pilot_nitrate_market import apply_pilot_nitrate_market_review
         from review_uvek_deferred_naocl import apply_deferred_naocl_review
         from review_uvek_deferred_concrete import apply_deferred_concrete_review
-        from review_uvek_deferred_xanthate import apply_deferred_xanthate_review
         from review_uvek_deferred_wafer import apply_deferred_wafer_review
         from review_uvek_deferred_acrylic import apply_deferred_acrylic_review
         from review_uvek_partial_paperboard import apply_partial_paperboard_review
@@ -905,7 +906,6 @@ def apply_pilot_reviews(technosphere: dict) -> None:
     apply_deferred_delivered_gas_review(technosphere)
     apply_deferred_naocl_review(technosphere)
     apply_deferred_concrete_review(technosphere)
-    apply_deferred_xanthate_review(technosphere)
     apply_deferred_wafer_review(technosphere)
     apply_deferred_acrylic_review(technosphere)
     apply_partial_paperboard_review(technosphere)
@@ -1693,19 +1693,84 @@ def apply_pilot_reviews(technosphere: dict) -> None:
     else:
         from archive_uvek_unreferenced_reviews import archive_unreferenced_reviews
 
-    archive_unreferenced_reviews(technosphere)
+    # Historical reviews can still use cards that are retired only in a later stage.
+    archive_unreferenced_reviews(technosphere, retain_referenced=True)
+    if __package__:
+        from scripts.review_uvek_fuels_312_dependencies import apply_clic_tap_water_review
+    else:
+        from review_uvek_fuels_312_dependencies import apply_clic_tap_water_review
+
+    apply_clic_tap_water_review(technosphere)
+    if __package__:
+        from scripts.review_clic_supplier_endpoints import apply_clic_supplier_endpoints
+    else:
+        from review_clic_supplier_endpoints import apply_clic_supplier_endpoints
+
+    apply_clic_supplier_endpoints(technosphere)
 
 
 def build_resources(catalog_directory: Path, curated_path: Path, conversion_factors_path: Path) -> tuple[dict, dict]:
     """Generate executable mappings only between compatible system models."""
     if __package__:
+        from scripts.archive_uvek_unreferenced_reviews import (
+            archive_unreferenced_recipes,
+            remove_retired_operating_and_cable_reviews,
+            remove_retired_titanium_reconstruction,
+        )
         from scripts.generate_uvek_canonical_biosphere import build_canonical_biosphere_resource
+        from scripts.review_uvek_ferrosilicon_gas import apply_country_gas_312_review
+        from scripts.review_uvek_ferrosilicon_stored_fuels import apply_delivered_hard_coal_312_review
+        from scripts.review_uvek_pilot_nitrate_water import apply_country_tap_water_312_review
+        from scripts.review_uvek_pulp_heat_energy import apply_high_voltage_312_review
+        from scripts.review_uvek_steel_39_air import apply_delivered_air_312_review
+        from scripts.review_clic_supplier_endpoints import (
+            apply_clic_supplier_endpoints,
+            apply_electric_road_cable,
+            reviewed_electric_road_cable,
+            reviewed_priority_materials,
+        )
     else:
+        from archive_uvek_unreferenced_reviews import (
+            archive_unreferenced_recipes,
+            remove_retired_operating_and_cable_reviews,
+            remove_retired_titanium_reconstruction,
+        )
         from generate_uvek_canonical_biosphere import build_canonical_biosphere_resource
+        from review_uvek_ferrosilicon_gas import apply_country_gas_312_review
+        from review_uvek_ferrosilicon_stored_fuels import apply_delivered_hard_coal_312_review
+        from review_uvek_pilot_nitrate_water import apply_country_tap_water_312_review
+        from review_uvek_pulp_heat_energy import apply_high_voltage_312_review
+        from review_uvek_steel_39_air import apply_delivered_air_312_review
+        from review_clic_supplier_endpoints import (
+            apply_clic_supplier_endpoints,
+            apply_electric_road_cable,
+            reviewed_electric_road_cable,
+            reviewed_priority_materials,
+        )
 
     historical, _ = _build_historical_review_resources(catalog_directory, curated_path, conversion_factors_path)
     technosphere = cutoff_uvek_resource(historical, catalog_directory)
     apply_pilot_reviews(technosphere)
+    ledger = (
+        Path(__file__).resolve().parents[1] / "brightpath/data/migrations/uvek/ecoinvent-3.12-to-uvek-2025-quality.json"
+    )
+    decisions = json.loads(ledger.read_text(encoding="utf-8"))["decisions"]
+    cable_rule_id, _ = reviewed_electric_road_cable()
+    technosphere = remove_retired_operating_and_cable_reviews(
+        technosphere, {key: value for key, value in decisions.items() if key != cable_rule_id}
+    )
+    apply_electric_road_cable(technosphere)
+    priority_reviews = reviewed_priority_materials()
+    technosphere = remove_retired_titanium_reconstruction(
+        technosphere, {key: decision for key, decision in decisions.items() if key not in priority_reviews}
+    )
+    apply_clic_supplier_endpoints(technosphere, priority_reviews)
+    apply_country_tap_water_312_review(technosphere)
+    apply_high_voltage_312_review(technosphere)
+    apply_country_gas_312_review(technosphere)
+    apply_delivered_air_312_review(technosphere)
+    apply_delivered_hard_coal_312_review(technosphere)
+    archive_unreferenced_recipes(technosphere, decisions)
     validate_migration_resource(technosphere)
     return technosphere, build_canonical_biosphere_resource(catalog_directory)
 
@@ -1750,6 +1815,13 @@ def main(argv: Sequence[str] | None = None) -> None:
         args.catalog_directory,
         args.curated_mapping,
         args.conversion_factors,
+    )
+    from brightpath.background.uvek_quality import load_uvek_quality_review
+    from scripts.audit_clic_uvek_2025 import REVIEWED_PACKAGED_HELPER_DIGESTS
+    from scripts.scope_uvek_forward_resource import scope_forward_resource
+
+    technosphere = scope_forward_resource(
+        technosphere, load_uvek_quality_review()["decisions"], REVIEWED_PACKAGED_HELPER_DIGESTS
     )
     _write_resource(args.output_directory / "ecoinvent-to-uvek-2025.json", technosphere)
     _write_resource(args.output_directory / "ecoinvent-to-ecoinvent-3.10-biosphere.json", biosphere)

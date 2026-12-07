@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -119,7 +120,7 @@ def test_cast_steel_permission_does_not_authorize_electric_steel():
 def test_new_replay_is_atomic_and_idempotent(drift):
     from scripts.review_uvek_converter_steel_39 import apply_converter_steel_39_review
 
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_converter_steel_39", "apply_converter_steel_39_review")
     if drift == "parent":
         next(r for r in resource["replace"] if r["id"] == ROW["rule_id"])["confidence"] = 0.1
     elif drift == "retired_card":
@@ -134,14 +135,23 @@ def test_new_replay_is_atomic_and_idempotent(drift):
     assert resource == before
 
 
-def test_new_replay_and_archive_reproduce_the_compiled_resource_from_frozen_parent():
+def test_new_replay_reproduces_the_compiled_resource_and_archives_the_retired_card():
     from uvek_review_helpers import before_converter_steel_39_review
 
     from scripts.archive_uvek_unreferenced_reviews import archive_unreferenced_reviews
     from scripts.review_uvek_converter_steel_39 import apply_converter_steel_39_review
 
-    expected = deepcopy(load_uvek_technosphere_resource())
+    expected = compiled_authoring_stage_resource("review_uvek_converter_steel_39", "apply_converter_steel_39_review")
     resource = before_converter_steel_39_review(deepcopy(expected))
     apply_converter_steel_39_review(resource)
-    archive_unreferenced_reviews(resource)
     assert resource == expected
+
+    rule = next(r for r in resource["replace"] if r["id"] == ROW["rule_id"])
+    current_ref = rule["review_ref"]
+    retired = REVIEW["retired_review_cards"]
+    # Other reviews had not yet reached their archival stage. Exercise this
+    # rule and its cards without trying to archive those unrelated reviews.
+    references = {current_ref, *retired}
+    review_slice = {"replace": [rule], "reviews": {ref: resource["reviews"][ref] for ref in references}}
+    archive_unreferenced_reviews(review_slice)
+    assert review_slice["reviews"] == {current_ref: resource["reviews"][current_ref]}

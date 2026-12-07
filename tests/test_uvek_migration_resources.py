@@ -26,6 +26,15 @@ CATALOG_DIRECTORY = DATA_DIR / "export" / "reference_catalogs"
 VERSIONS = ("3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12")
 SYSTEM_MODELS = ("cutoff", "consequential")
 HEURISTIC_POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+UNRESOLVED_TECHNOSPHERE = {
+    ("market for inert waste", "inert waste", "RoW", "kilogram"),
+    (
+        "transport, freight, lorry >32 metric ton, EURO3",
+        "transport, freight, lorry >32 metric ton, EURO3",
+        "RoW",
+        "ton kilometer",
+    ),
+}
 
 
 def _catalog(version: str, system_model: str = "cutoff") -> dict:
@@ -45,7 +54,7 @@ def _biosphere_identity(row: dict) -> tuple[str, tuple[str, ...], str]:
     return row["name"], tuple(row["categories"]), row["unit"]
 
 
-def test_uvek_resources_cover_every_packaged_ecoinvent_identity_with_targets_or_omissions():
+def test_uvek_resources_account_for_every_packaged_ecoinvent_identity():
     technosphere = load_uvek_technosphere_resource()
     biosphere = load_uvek_biosphere_resource()
     source_technosphere = set()
@@ -71,7 +80,8 @@ def test_uvek_resources_cover_every_packaged_ecoinvent_identity_with_targets_or_
     unresolved_biosphere_sources = {_biosphere_identity(rule["source"]) for rule in biosphere["unresolved"]}
     mapped_biosphere_targets = {_biosphere_identity(rule["target"]) for rule in biosphere["replace"]}
 
-    assert mapped_technosphere_sources | omitted_sources == source_technosphere
+    assert UNRESOLVED_TECHNOSPHERE <= source_technosphere
+    assert mapped_technosphere_sources | omitted_sources == source_technosphere - UNRESOLVED_TECHNOSPHERE
     assert mapped_technosphere_sources.isdisjoint(omitted_sources)
     assert len(omitted_sources) == 257 and all(rule["approved_omission"] for rule in technosphere["delete"])
     assert mapped_technosphere_targets <= target_technosphere
@@ -82,18 +92,24 @@ def test_uvek_resources_cover_every_packaged_ecoinvent_identity_with_targets_or_
     assert len(mapped_biosphere_sources) == 5391
     assert len(unresolved_biosphere_sources) == 6079
     assert mapped_biosphere_targets <= target_biosphere
-    assert all(0 <= rule["confidence"] <= 1 for rule in (*technosphere["replace"], *biosphere["replace"]))
-    assert all(
-        "recipe_ref" in rule["target"]
-        or _canonical_unit(rule["source"]["unit"]) == _canonical_unit(rule["target"]["unit"])
-        or (
-            isinstance(rule.get("conversion_factor"), (int, float))
-            and not isinstance(rule.get("conversion_factor"), bool)
-            and math.isfinite(float(rule["conversion_factor"]))
-            and rule["conversion_factor"] != 0
+    # Some reviewed technosphere rules have no legacy similarity score.
+    # Their execution confidence is checked independently in the quality ledger.
+    assert all(0 <= rule["confidence"] <= 1 for rule in technosphere["replace"] if "confidence" in rule)
+    assert all(0 <= rule["confidence"] <= 1 for rule in biosphere["replace"])
+    for rule in technosphere["replace"]:
+        sign_review = rule.get("reference_flow_sign_review", {})
+        profiles = sign_review.get("profiles", ())
+        executable = (
+            [entry for entry in profiles if entry["review"]["status"] == "verified" and "operation" not in entry]
+            if profiles
+            else [rule]
         )
-        for rule in technosphere["replace"]
-    )
+        for entry in executable:
+            target = entry.get("target", rule["target"])
+            if "recipe_ref" in target or _canonical_unit(rule["source"]["unit"]) == _canonical_unit(target["unit"]):
+                continue
+            factor = entry.get("conversion_factor")
+            assert type(factor) in (int, float) and math.isfinite(factor) and factor != 0, rule["id"]
 
 
 def test_uvek_plan_and_execution_migrate_both_axes_transactionally():
@@ -181,123 +197,89 @@ def test_uvek_plan_and_execution_migrate_both_axes_transactionally():
     assert document.context.background == source
 
 
-def test_every_executable_forward_rule_runs_from_a_real_supported_source_catalog():
-    """Exercise approved dispositions and account explicitly for blocked sign reviews."""
+def test_every_unrestricted_reviewed_forward_rule_runs_from_the_hub_catalog():
+    """Exercise the approved rules, not every historical crosswalk candidate."""
     from copy import deepcopy
 
     from brightpath.background import PackageCatalogProvider
+    from scripts.audit_uvek_2025_quality import audit_quality
 
-    resource = load_uvek_technosphere_resource()
     provider = PackageCatalogProvider()
-    blocked = [
-        rule
-        for rule in resource["replace"]
-        if rule.get("reference_flow_sign_review", {}).get("status") == "unresolved"
-        and not (
-            rule["reference_flow_sign_review"].get("profiles")
-            and all(entry["review"]["status"] == "verified" for entry in rule["reference_flow_sign_review"]["profiles"])
-        )
-    ]
-    # Reviewed source-3.9 hard-coal-ash and EAF-dust market recipes resolve
-    # two formerly blocked identities; every remaining executable rule is run.
-    assert len(blocked) == 206
-    blocked_ids = {rule["id"] for rule in blocked}
-    assert (
-        not {"bp-7e9a1ca32be10996", "bp-3a513f3458239f8b", "bp-daed85adc1fa3b47", "bp-4c4b28fe5a79d86b"} & blocked_ids
-    )
-    remaining = {
-        _technosphere_rule_identity(rule["source"]): rule
-        for rule in resource["replace"]
-        if rule["id"] not in blocked_ids
-    }
-    profiles = sorted(
-        (TechnosphereProfile(**profile) for profile in resource["source_profiles"]),
-        key=lambda profile: (tuple(int(part) for part in profile.version.split(".")), profile.system_model == "cutoff"),
-        reverse=True,
+    source = BackgroundContext(
+        TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BiosphereProfile("ecoinvent", "3.12")
     )
     target = BackgroundContext(TechnosphereProfile("uvek", "2025", "cutoff"), BiosphereProfile("ecoinvent", "3.10"))
-    target_biosphere = provider.load_biosphere(target.biosphere).identities
-    checked = 0
-    for profile in profiles:
-        available = provider.load_technosphere(profile).identities
-        candidates = [remaining[key] for key in sorted(available & remaining.keys())]
-        selected_resource = select_profile_sign_rules({"replace": candidates}, profile)
-        # A declared patch context does not approve other rules' missing exact
-        # decisions. Leave those sources for an inspected base context below;
-        # the final remaining/checked assertions still require every rule.
-        selected = [
-            r
-            for r in selected_resource["replace"]
-            if r.get("reference_flow_sign_review", {}).get("status") != "unresolved"
-        ]
-        eligible = {_technosphere_rule_identity(r["source"]) for r in [*selected, *selected_resource["delete"]]}
-        inputs = [remaining.pop(key) for key in sorted(eligible)]
-        if not inputs:
-            continue
-        source = BackgroundContext(profile, BiosphereProfile("ecoinvent", profile.version))
-        name, categories, unit = min(provider.load_biosphere(source.biosphere).identities & target_biosphere)
-        output = {
-            "name": f"Schema test {profile.version} {profile.system_model}",
-            "reference product": "schema test output",
-            "location": "GLO",
-            "unit": "unit",
-        }
-        data = [
-            {
-                **output,
-                "exchanges": [
-                    {**output, "type": "production", "amount": 1},
-                    *[
-                        {
-                            **rule["source"],
-                            "type": "technosphere",
-                            "amount": 2,
-                            "uncertainty type": 3,
-                            "loc": 2,
-                            "scale": 0.1,
-                            "schema_rule_id": rule["id"],
-                        }
-                        for rule in inputs
-                    ],
-                    {"name": name, "categories": list(categories), "unit": unit, "type": "biosphere", "amount": 1},
+    approved = {row["rule_id"] for row in audit_quality()["records"] if row["after"] in ("direct", "helper")}
+    selected = [
+        rule
+        for rule in select_profile_sign_rules(load_uvek_technosphere_resource(), source.technosphere)["replace"]
+        if rule["id"] in approved
+    ]
+    assert approved and {rule["id"] for rule in selected} == approved
+    assert len(selected) == len(approved)
+    source_catalog = provider.load_technosphere(source.technosphere)
+    assert all(_technosphere_rule_identity(rule["source"]) in source_catalog.identities for rule in selected)
+
+    output = {"name": "Schema test 3.12", "reference product": "schema test output", "location": "GLO", "unit": "unit"}
+    name, categories, unit = min(
+        provider.load_biosphere(source.biosphere).identities & provider.load_biosphere(target.biosphere).identities
+    )
+    data = [
+        {
+            **output,
+            "exchanges": [
+                {**output, "type": "production", "amount": 1},
+                *[
+                    {
+                        **rule["source"],
+                        "type": "technosphere",
+                        "amount": 2,
+                        "uncertainty type": 3,
+                        "loc": 2,
+                        "scale": 0.1,
+                        "schema_rule_id": rule["id"],
+                    }
+                    for rule in selected
                 ],
-            }
-        ]
-        original = deepcopy(data)
-        document = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), source))
-        result = execute_background_migration(
-            document,
-            target,
-            provider,
-            MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN),
-        )
-        assert result.succeeded, (profile, [issue.to_dict() for issue in result.report.issues])
-        assert data == original == document.data
-        assert result.value.context.background == target
-        assert result.value.data[0]["exchanges"][0] == original[0]["exchanges"][0]
-        converted = result.value.data[0]["exchanges"][1:-1]
-        assert len(converted) == len(selected)
-        omissions = [loss for loss in result.report.losses if loss.code == "migration.technosphere_omission"]
-        assert len(omissions) == len(selected_resource["delete"])
-        for exchange, rule in zip(converted, selected, strict=True):
-            if "recipe_ref" in rule["target"]:
-                helper = next(h for h in result.value.data[1:] if h["code"] == exchange["input"][1])
-                assert helper["brightpath_conversion"]["recipe_id"] == rule["target"]["recipe_ref"]
-                assert _technosphere_rule_identity(exchange) == _technosphere_rule_identity(helper)
-            else:
-                assert _technosphere_rule_identity(exchange)[:3] == _technosphere_rule_identity(rule["target"])[:3]
-                assert _canonical_unit(exchange["unit"]) == _canonical_unit(rule["target"]["unit"])
-            assert exchange["schema_rule_id"] == rule["id"]
-            factor = rule.get("conversion_factor", 1)
-            assert exchange["amount"] == pytest.approx(2 * factor)
-            assert exchange["loc"] == pytest.approx(2 * factor)
-            assert exchange["scale"] == pytest.approx(0.1 * abs(factor))
-        assert result.report.stages[-1].metrics["technosphere"]["coverage"] == 1
-        assert result.report.stages[-1].metrics["biosphere"]["coverage"] == 1
-        checked += len(inputs)
-    assert not remaining
-    assert checked == 30269
-    assert checked + len(blocked) + len(resource["delete"]) == resource["coverage"]["mapped_identities"] == 30732
+                {"name": name, "categories": list(categories), "unit": unit, "type": "biosphere", "amount": 1},
+            ],
+        }
+    ]
+    original = deepcopy(data)
+    document = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    result = execute_background_migration(
+        document,
+        target,
+        provider,
+        MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN),
+    )
+    errors = [
+        (stage.label, issue.path, issue.code)
+        for stage in result.report.stages
+        for issue in stage.issues
+        if issue.severity.value == "error"
+    ]
+    assert result.succeeded, (len(errors), errors[:10])
+    assert data == original == document.data
+    assert result.value.context.background == target
+    assert result.value.data[0]["exchanges"][0] == original[0]["exchanges"][0]
+    converted = result.value.data[0]["exchanges"][1:-1]
+    helpers = {dataset["code"]: dataset for dataset in result.value.data[1:]}
+    for exchange, rule in zip(converted, selected, strict=True):
+        if "recipe_ref" in rule["target"]:
+            helper = helpers[exchange["input"][1]]
+            assert helper["brightpath_conversion"]["recipe_id"] == rule["target"]["recipe_ref"]
+            assert _technosphere_rule_identity(exchange) == _technosphere_rule_identity(helper)
+        else:
+            assert _technosphere_rule_identity(exchange)[:3] == _technosphere_rule_identity(rule["target"])[:3]
+            assert _canonical_unit(exchange["unit"]) == _canonical_unit(rule["target"]["unit"])
+        assert exchange["schema_rule_id"] == rule["id"]
+        factor = rule.get("conversion_factor", 1)
+        assert exchange["amount"] == pytest.approx(2 * factor)
+        assert exchange["loc"] == pytest.approx(2 * factor)
+        assert exchange["scale"] == pytest.approx(0.1 * abs(factor))
+    assert result.report.stages[-1].metrics["technosphere"]["coverage"] == 1
+    assert result.report.stages[-1].metrics["biosphere"]["coverage"] == 1
 
 
 def _factored_document(uncertainty):

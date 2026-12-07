@@ -6,13 +6,14 @@ from dataclasses import dataclass
 
 from .adapters import AdapterRegistry, default_adapter_registry
 from .background import PackageCatalogProvider
+from .background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET, plan_background_migration
 from .background.patches import compatibility_resource
 from .background.uvek_export import load_uvek_export_resource
+from .core.context import BackgroundContext, BiosphereProfile
 from .migrations.resources import (
     load_biosphere_resources,
     load_technosphere_resources,
     load_uvek_release_resources,
-    load_uvek_technosphere_resource,
 )
 
 
@@ -113,19 +114,22 @@ def migration_capabilities() -> tuple[MigrationCapability, ...]:
         )
         for source, target in sorted(load_biosphere_resources(), key=_edge_key)
     )
-    uvek = load_uvek_technosphere_resource()
-    values.extend(
-        MigrationCapability(
-            axis="technosphere",
-            family=profile["family"],
-            target_family=uvek["target_profile"]["family"],
-            system_model=profile["system_model"],
-            source_series=profile["version"],
-            target_series=uvek["target_profile"]["version"],
-            reverse="unavailable",
-        )
-        for profile in uvek["source_profiles"]
+    biosphere = BiosphereProfile("ecoinvent", "3.10")
+    import_plan = plan_background_migration(
+        BackgroundContext(UVEK_IMPORT_SOURCE, biosphere), BackgroundContext(UVEK_IMPORT_TARGET, biosphere)
     )
+    if import_plan.technosphere_steps:
+        values.append(
+            MigrationCapability(
+                axis="technosphere",
+                family=UVEK_IMPORT_SOURCE.family,
+                target_family=UVEK_IMPORT_TARGET.family,
+                system_model=UVEK_IMPORT_SOURCE.system_model,
+                source_series=UVEK_IMPORT_SOURCE.version,
+                target_series=UVEK_IMPORT_TARGET.version,
+                reverse="unavailable",
+            )
+        )
     export = load_uvek_export_resource()
     values.extend(
         MigrationCapability(

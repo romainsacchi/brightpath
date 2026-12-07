@@ -380,7 +380,9 @@ def _apply_biosphere_rules(
                 )
             )
             return
-        resource = canonical_biosphere.select_canonical_biosphere_rules(resource, report.source_version)
+        resource = canonical_biosphere.select_canonical_biosphere_rules(
+            resource, report.source_version, copy_rules=False
+        )
         issues = canonical_biosphere.unresolved_canonical_biosphere_issues(data, resource)
         if issues:
             report.issues.extend(issues)

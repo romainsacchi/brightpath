@@ -265,12 +265,15 @@ before using a migrated inventory in an assessment.
 ### Relink an ecoinvent foreground to UVEK 2025
 
 The same migration workflow can relink a foreground inventory from ecoinvent to
-UVEK. This example starts with ecoinvent 3.11 cut-off and keeps the Brightway Excel
+UVEK. This example starts with ecoinvent 3.12 cut-off and keeps the Brightway Excel
 format:
 
 UVEK conversions require **ecoinvent cut-off**. BrightPath rejects changes between
 cut-off and consequential models, including routes through another database or
 release. Warning policies cannot enable a cross-model route.
+
+Older supported ecoinvent releases migrate to 3.12 before the cross-family
+conversion. Requesting UVEK 2026 adds the explicit 2025-to-2026 migration.
 
 ```python
 from brightpath import (
@@ -282,8 +285,8 @@ from brightpath import (
 )
 
 inventory = BrightwayInventory.from_excel(
-    "foreground-ei311.xlsx",
-    background_profile=BackgroundProfile("ecoinvent", "3.11", "cutoff"),
+    "foreground-ei312.xlsx",
+    background_profile=BackgroundProfile("ecoinvent", "3.12", "cutoff"),
 )
 
 uvek_background = BackgroundContext(
@@ -301,10 +304,9 @@ output = uvek_inventory.write_excel("foreground-uvek-2025.xlsx")
 print(f"Created {output}")
 ```
 
-UVEK 2025 uses ecoinvent 3.10 biosphere identities, which is why the target combines
-a UVEK technosphere with an ecoinvent biosphere. The ecoinvent-to-UVEK activity
-mapping is heuristic: it finds compatible UVEK activities but does not claim that
-they are scientifically equivalent. Strict mode refuses these mappings unless
+UVEK 2025 uses ecoinvent 3.10 biosphere identities. For UVEK 2026, declare the
+desired biosphere explicitly, such as the native UVEK 2026 profile. The
+ecoinvent-to-UVEK supplier mapping uses approximate correspondences. Strict mode refuses these mappings unless
 explicitly accepted as above (CLI: `--allow-heuristic-mapping`). Other checks
 remain strict. The rules and selected matches are still being
 refined and may change between BrightPath releases. Record the package version and
@@ -336,7 +338,7 @@ OpenLCA Excel is not currently supported.
 - Exact reference catalogs are available for ecoinvent 3.6–3.12 and UVEK 2025/2026.
 - Packaged ecoinvent cut-off migrations connect releases from 3.5 through 3.12.
 - Reverse migrations are inferred and require permissive review.
-- A heuristic ecoinvent-to-UVEK 2025 route is available and must be reviewed.
+- The ecoinvent 3.12 cut-off to UVEK 2025 route uses heuristic supplier mappings and must be reviewed. Older sources and UVEK 2026 outputs use release migrations.
 - Reviewed UVEK 2025/2026 → ecoinvent 3.12 cut-off exports cover 1,516 supplier identities, including supporting recipes and policy-controlled proxies; coverage remains partial.
 - UVEK 2025 ↔ 2026 cut-off migrations have explicit directional resources, with reported unmatched identities and missing unit factors. The original 2026 biosphere remains independent of ecoinvent 3.10.
 - Consequential version-to-version and cross-system-model migrations are not available.

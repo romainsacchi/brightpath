@@ -16,6 +16,9 @@ from scripts.review_uvek_fuels_312_dependencies import REVIEW_PATH, apply_fuels_
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_fuels_312_dependencies_review.json").read_text())
 RECORDS = {r["rule_id"]: r for r in REVIEW["records"]}
+DELIVERED_WATER = "bp-fe711136ab4271bf"
+SCOPED_ZINC = "bp-9ff26f9cc56aec97"
+WASTEWATER = "bp-abc1d07ff55a5bbe"
 
 
 def migrate(rid, amount=1, version="3.12"):
@@ -42,7 +45,9 @@ def test_reviewed_profiles_keep_caller_sign_and_normal_uncertainty(rid, amount):
     assert edge["amount"] == amount * factor
     assert edge["loc"] == original["loc"] * factor
     assert edge["scale"] == original["scale"] and edge["uncertainty type"] == 3
-    assert any(loss.code == "migration.technosphere_information_loss" for loss in result.last_migration_report.losses)
+    assert any(
+        loss.code == "migration.technosphere_information_loss" for loss in result.last_migration_report.losses
+    ) == (rid not in {DELIVERED_WATER, SCOPED_ZINC, WASTEWATER})
 
 
 @pytest.mark.parametrize("rid", RECORDS)
@@ -75,15 +80,28 @@ def test_legacy_36_gas_calibration_is_not_overwritten_by_312_basis():
     assert inputs[0]["amount"] == 38.256575270163715
 
 
-def test_water_retains_actual_312_order_and_ch_non_ch_shares():
-    result, _ = migrate("bp-fe711136ab4271bf")
-    inputs = [e for e in helper(result)["exchanges"] if e["type"] != "production"]
-    assert [(e["location"], e["amount"]) for e in inputs] == [("RER", 0.9979129796140143), ("CH", 0.002087020385985745)]
-    assert all(e["name"] == "Tap water, at user" and e["unit"] == "kilogram" for e in inputs)
+def test_water_uses_native_delivered_service_without_a_helper():
+    result, _ = migrate(DELIVERED_WATER)
+    (foreground,) = result.data
+    water = foreground["exchanges"][1]
+    assert (water["name"], water["location"], water["unit"], water["amount"]) == (
+        "Tap water, at user",
+        "RER",
+        "kilogram",
+        1,
+    )
 
 
-def test_wastewater_keeps_all_43_direct_emissions_and_canonical_strontium():
-    result, _ = migrate("bp-abc1d07ff55a5bbe", amount=-1)
+def test_water_preserves_archived_sign_review_for_an_older_profile():
+    source = TechnosphereProfile("ecoinvent", "3.9", "cutoff")
+    rules = select_profile_sign_rules(load_uvek_technosphere_resource(), source)
+    rule = next(row for row in rules["replace"] if row["id"] == DELIVERED_WATER)
+    assert "recipe_ref" in rule["target"]
+    assert rule["technosphere_information_loss"]
+
+
+def test_archived_wastewater_keeps_all_43_direct_emissions_and_canonical_strontium():
+    result, _ = migrate(WASTEWATER, amount=-1, version="3.9")
     ds = helper(result)
     biosphere = [e for e in ds["exchanges"] if e["type"] == "biosphere"]
     assert len(biosphere) == 43
@@ -110,7 +128,7 @@ def test_ae7_retains_all_three_feedstocks_and_three_freight_quantities():
 
 
 def test_zinc_is_complete_metal_and_hydrogen_keeps_a_market_interface():
-    result, _ = migrate("bp-9ff26f9cc56aec97", -2)
+    result, _ = migrate(SCOPED_ZINC, -2)
     edge = result.data[0]["exchanges"][1]
     assert edge["name"] == "Zinc, primary, at regional storage" and edge["amount"] == -2
     assert "concentrate" not in edge["name"].casefold()

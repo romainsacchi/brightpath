@@ -184,11 +184,11 @@ matches and removes an exchange. Rollback returns the source document and
 removes uncommitted changes from the report.
 
 Technosphere and biosphere resources connect adjacent ecoinvent release series
-from 3.5→3.6 through 3.11→3.12. Consequential version-to-version, cross-model,
-and UVEK-version migration remain unavailable. A
-separate ecoinvent 3.6–3.12 to UVEK 2025 compatibility resource is explicitly
-heuristic, records a warning and loss, and is verified against the exact UVEK
-target catalog before commit.
+from 3.5→3.6 through 3.11→3.12. Consequential version-to-version and cross-model
+migrations remain unavailable. The direct forward cross-family route connects
+ecoinvent 3.12 cut-off to UVEK 2025. Older ecoinvent sources first migrate to
+3.12. UVEK 2026 outputs append the explicit 2025 → 2026 resource within the same
+transaction. Each segment retains its validation and policy findings.
 
 Reviewed UVEK-to-ecoinvent cut-off exports use an independent directional
 resource and foreground recipes. Both UVEK directions share the named v3

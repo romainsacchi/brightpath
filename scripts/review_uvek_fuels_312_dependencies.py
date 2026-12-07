@@ -15,6 +15,34 @@ REVIEW_PATH = "brightpath/data/export/uvek_fuels_312_dependencies_review.json"
 REVIEW_SHA256 = "424c0ac8733f55d056b3b69f47460f2ee9f148578ed5a0cf606d1e2703987636"
 
 
+def apply_clic_tap_water_review(resource):
+    """Use native delivered drinking water for the exact ecoinvent 3.12 market group."""
+    rule = next(row for row in resource["replace"] if row["id"] == "bp-fe711136ab4271bf")
+    profile = {"family": "ecoinvent", "version": "3.12", "system_model": "cutoff"}
+    entry = next(row for row in rule["reference_flow_sign_review"]["profiles"] if row["source_profile"] == profile)
+    target = {
+        "name": "Tap water, at user",
+        "reference product": "Tap water, at user",
+        "location": "RER",
+        "unit": "kilogram",
+    }
+    if entry["target"] == target and entry.get("technosphere_information_loss", False) is None:
+        return
+    recipe = "fuels-312-15474c15acd1dd42435e"
+    review = entry["review"]
+    if (
+        entry["target"] != {"recipe_ref": recipe}
+        or entry["conversion_factor"] != 1
+        or (review["status"], review["source_sign"], review["target_sign"]) != ("verified", 1, 1)
+        or not rule.get("technosphere_information_loss")
+    ):
+        raise ValueError("The delivered tap-water decision no longer matches its reviewed predecessor.")
+    entry["target"] = target
+    entry["technosphere_information_loss"] = None
+    review["reason"] = "Both reference flows supply a positive kilogram of delivered tap water."
+    resource["recipes"].pop(recipe)
+
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, default=str, separators=(",", ":")).encode()).hexdigest()
 

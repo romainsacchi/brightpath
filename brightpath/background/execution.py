@@ -14,10 +14,14 @@ from brightpath.background.catalogs import (
     CatalogProvider,
     TechnosphereIdentity,
 )
+from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 from brightpath.background.migration import (
+    UVEK_IMPORT_SOURCE,
     MigrationAxis,
     MigrationPlan,
     MigrationRouteStep,
+    _plan_background_migration,
+    forward_uvek_contexts,
     plan_background_migration,
 )
 from brightpath.background.omissions import _apply_technosphere_deletions
@@ -26,6 +30,7 @@ from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.background.uvek_export import apply_uvek_export
 from brightpath.background.uvek_import import apply_reviewed_recipe_biosphere_bindings, apply_uvek_import_recipes
+from brightpath.background.uvek_quality import audit_uvek_supplier_quality
 from brightpath.background.validation import validate_background_links
 from brightpath.core.context import BackgroundContext, BiosphereProfile, InventoryContext, TechnosphereProfile
 from brightpath.core.policies import MigrationPolicy, PolicyAction
@@ -101,21 +106,54 @@ def execute_background_migration(
         paired with an immutable operation report.
     """
 
+    return _execute_background_migration(document, target, provider, policy, foreground_technosphere_targets)
+
+
+def _execute_background_migration(
+    document,
+    target,
+    provider,
+    policy,
+    foreground_technosphere_targets=(),
+    *,
+    authored_resources=False,
+    exact_uvek_source=False,
+):
     _validate_arguments(document, target, provider, policy)
     foreground_targets = _foreground_targets(foreground_technosphere_targets)
     source = document.context.background
     stages: list[StageReport] = []
+    planner = _plan_background_migration if authored_resources else plan_background_migration
 
     # A model mismatch is a route constraint, independent of link validation.
     # Refuse it before loading catalogs or materializing foreground helpers.
     if source.technosphere.system_model != target.technosphere.system_model:
-        stages.append(plan_background_migration(source, target, policy).report)
+        stages.append(planner(source, target, policy).report)
         return _result(document, source, target, policy, stages, committed=False)
 
-    if policy.validate_source:
+    route = () if authored_resources else forward_uvek_contexts(source, target)
+    source_data = document.data if route or policy.validate_source or exact_uvek_source else None
+    if route and (issues := reviewed_clic_exchange_blockers(source_data, source.technosphere)):
+        stages.append(StageReport(StageKind.BACKGROUND_MIGRATION, label="CLIC supplier intent", issues=issues))
+        return _result(document, source, target, policy, stages, committed=False)
+    reviewed_changes = prepare_clic_foregrounds(source_data, source.technosphere) if route else ()
+    if reviewed_changes:
+        stages.append(
+            StageReport(
+                StageKind.BACKGROUND_MIGRATION, label="Reviewed CLIC exchange preparation", changes=reviewed_changes
+            )
+        )
+
+    if policy.validate_source or exact_uvek_source:
+        if exact_uvek_source:
+            # Substitution exchanges can select the same supplier rules as technosphere exchanges.
+            for dataset in source_data:
+                for exchange in dataset.get("exchanges", ()):
+                    if exchange.get("type") == "substitution":
+                        exchange["type"] = "technosphere"
         source_validation = _validation_with_policy(
             validate_background_links(
-                document.data,
+                source_data,
                 source,
                 provider,
                 foreground_technosphere_targets=foreground_targets,
@@ -123,18 +161,47 @@ def execute_background_migration(
             role="source",
             policy=policy,
         )
+        if exact_uvek_source:
+            # Old-only supplier names must never activate archived mapping rules at the hub.
+            issues = tuple(
+                (
+                    _replace_issue_severity(issue, PolicyAction.ERROR)
+                    if issue.code.startswith("background.technosphere_")
+                    else issue
+                )
+                for issue in source_validation.issues
+                if policy.validate_source or issue.code.startswith("background.technosphere_")
+            )
+            source_validation = replace(source_validation, issues=issues)
         stages.append(source_validation)
         if source_validation.has_errors:
             return _result(document, source, target, policy, stages, committed=False)
 
-    plan = plan_background_migration(source, target, policy)
+    plan = planner(source, target, policy)
     stages.append(plan.report)
     if not plan.executable:
         return _result(document, source, target, policy, stages, committed=False)
 
-    # Cross-family UVEK 2026 routes use the existing independently authored
-    # UVEK 2025 route. Validate the intermediate release and keep rollback
-    # transactional across the complete operation, including foreground recipes.
+    if route:
+        candidate = document.replace(data=source_data) if reviewed_changes else document
+        for destination in route[1:]:
+            segment = _execute_background_migration(
+                candidate,
+                destination,
+                provider,
+                policy,
+                foreground_targets,
+                authored_resources=True,
+                exact_uvek_source=candidate.context.background.technosphere == UVEK_IMPORT_SOURCE,
+            )
+            stages.extend(segment.report.stages)
+            if segment.report.has_errors:
+                return _result(document, source, target, policy, stages, committed=False)
+            candidate = segment.value
+        return _result(candidate, source, target, policy, stages, committed=True)
+
+    # Outward migration uses the independently authored UVEK 2025 export rules.
+    # For an authored-resource replay, preserve the original forward composition.
     if (
         source.technosphere == TechnosphereProfile("uvek", "2026", "cutoff")
         and target.technosphere.family == "ecoinvent"
@@ -144,11 +211,15 @@ def execute_background_migration(
     ):
         bridge_biosphere = target.biosphere if source.technosphere.family == "ecoinvent" else source.biosphere
         bridge = BackgroundContext(TechnosphereProfile("uvek", "2025", "cutoff"), bridge_biosphere)
-        first = execute_background_migration(document, bridge, provider, policy, foreground_targets)
+        first = _execute_background_migration(
+            document, bridge, provider, policy, foreground_targets, authored_resources=authored_resources
+        )
         stages.extend(first.report.stages)
         if first.report.has_errors:
             return _result(document, source, target, policy, stages, committed=False)
-        second = execute_background_migration(first.value, target, provider, policy, foreground_targets)
+        second = _execute_background_migration(
+            first.value, target, provider, policy, foreground_targets, authored_resources=authored_resources
+        )
         stages.extend(second.report.stages)
         return _result(
             document if second.report.has_errors else second.value,
@@ -176,6 +247,19 @@ def execute_background_migration(
             stages,
             committed=not second.report.has_errors,
         )
+
+    native_alternatives, approved_recipes = {}, {}
+    if exact_uvek_source:
+        review, native_alternatives, approved_recipes = audit_uvek_supplier_quality(
+            document.data,
+            load_uvek_technosphere_resource(),
+            source.technosphere,
+            target.technosphere,
+            foreground_targets,
+        )
+        stages.append(review)
+        if review.has_errors:
+            return _result(document, source, target, policy, stages, committed=False)
 
     if (
         policy.approved_compatibility_rules
@@ -219,8 +303,10 @@ def execute_background_migration(
                 foreground_targets,
                 database_name=document.database_name,
                 policy=policy,
+                native_alternatives=native_alternatives,
+                approved_recipes=approved_recipes,
             )
-            if recipe_stage.issues or helpers:
+            if recipe_stage.issues or recipe_stage.changes or helpers:
                 stages.append(recipe_stage)
             if recipe_stage.has_errors:
                 stages[-1] = _rolled_back_stage(recipe_stage, "UVEK import recipe failed")
@@ -231,7 +317,7 @@ def execute_background_migration(
         for helper in helpers
     )
     migration_stage = _execute_external_links(
-        working_data, execution_plan, policy, provider, (*foreground_targets, *generated_targets)
+        working_data, execution_plan, policy, provider, (*foreground_targets, *generated_targets), native_alternatives
     )
     migration_stage_index = len(stages)
     stages.append(migration_stage)
@@ -398,16 +484,18 @@ def _audit_compatibility_rule_scope(data, resource, source, target, foreground_t
     )
 
 
-def _execute_external_links(data, plan, policy, provider, foreground_targets):
+def _execute_external_links(data, plan, policy, provider, foreground_targets, protected_positions=()):
     identities = set(foreground_targets) | {
         tuple(dataset.get(field, "") for field in ("name", "reference product", "location", "unit")) for dataset in data
     }
     protected = []
-    for dataset in data:
-        for exchange in dataset.get("exchanges", []):
+    for di, dataset in enumerate(data):
+        for ei, exchange in enumerate(dataset.get("exchanges", [])):
             identity = tuple(exchange.get(field, "") for field in ("name", "reference product", "location", "unit"))
-            if exchange.get("type") == "production" or (
-                exchange.get("type") in {"technosphere", "substitution"} and identity in identities
+            if (
+                (di, ei) in protected_positions
+                or exchange.get("type") == "production"
+                or (exchange.get("type") in {"technosphere", "substitution"} and identity in identities)
             ):
                 protected.append((exchange, exchange["type"]))
                 exchange["type"] = "foreground-preserved"
@@ -795,7 +883,7 @@ def _apply_biosphere_step(
 ) -> tuple[MigrationStepReport, list[Loss]]:
     report = _legacy_step_report(step)
     if CANONICAL_BIOSPHERE_MARKER in resource:
-        resource = select_canonical_biosphere_rules(resource, step.source_version)
+        resource = select_canonical_biosphere_rules(resource, step.source_version, copy_rules=False)
         report.issues.extend(unresolved_canonical_biosphere_issues(data, resource))
         if report.issues:
             return report, []

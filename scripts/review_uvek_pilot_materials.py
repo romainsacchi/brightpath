@@ -8,6 +8,11 @@ from pathlib import Path
 
 from brightpath.migrations.schema import intern_review
 
+if __package__:
+    from scripts.archive_uvek_unreferenced_reviews import mean_forward_confidence
+else:
+    from archive_uvek_unreferenced_reviews import mean_forward_confidence
+
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_pilot_material_review.json"
 APPROVAL_SHA256 = "3dab2783feae4db513e39c9ec0cc6f65da73785619c2fda3270a244b47b13245"
@@ -144,9 +149,7 @@ def _apply_material_review(resource, root, review_path, approval_sha256, *, mapp
     resource["coverage"]["mapping_methods"] = dict(
         sorted(Counter(rule["mapping_method"] for rule in resource["replace"]).items())
     )
-    resource["coverage"]["mean_confidence"] = round(
-        sum(rule["confidence"] for rule in resource["replace"]) / len(resource["replace"]), 6
-    )
+    resource["coverage"]["mean_confidence"] = mean_forward_confidence(resource["replace"])
     referenced = {
         rule["review_ref"]
         for operation in ("replace", "disaggregate", "delete")

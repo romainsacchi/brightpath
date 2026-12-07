@@ -1849,3 +1849,18 @@ Only the two exact nonphysical waste indicators may be omitted when unavailable,
 with warnings. Physical releases are never omitted. Existing component and water
 proxy limitations remain explicit; no incineration-FAE, recovered-energy allocation,
 new system model or reverse correspondence is approved by this review.
+
+## Forward UVEK 2025 resource and historical snapshot
+
+The active `uvek/ecoinvent-to-uvek-2025.json` is scoped to the direct
+ecoinvent 3.12 cut-off to UVEK 2025 route. Earlier releases route through
+ecoinvent 3.12. The compiler in `scripts/scope_uvek_forward_resource.py`
+preserves the exact operations, recipe bodies, quality approvals and
+dependencies. It also keeps the older evidence that still binds retained
+helpers to their source inventories.
+
+The integrity-checked `uvek/archive/ecoinvent-to-uvek-2025.json.gz`
+preserves the pre-split authoring resource. Historical review tools read it
+explicitly. BrightPath also consults it when an already generated helper
+needs to replay a signed biosphere binding and its recipe is absent from
+the active resource. Edit the active resource for new 3.12 reviews.

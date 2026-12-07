@@ -5,6 +5,7 @@ from copy import deepcopy
 from functools import lru_cache
 from importlib import import_module
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts.generate_uvek_migration_resources import _build_historical_review_resources
 
@@ -31,6 +32,34 @@ def _authoring_base():
 
     catalogs = Path(__file__).resolve().parents[1] / "brightpath/data/export/reference_catalogs"
     return cutoff_uvek_resource(_historical_forward(), catalogs)
+
+
+def _historical_cutoff_resource():
+    return deepcopy(_authoring_base())
+
+
+@lru_cache(maxsize=1)
+def reference_sign_review_resource():
+    """Return the cut-off release of the original reference-sign reviews."""
+    from brightpath.migrations.schema import normalize_migration_resource
+
+    return normalize_migration_resource(_historical_cutoff_resource())
+
+
+@lru_cache(maxsize=1)
+def pre_clic_review_resource():
+    """Compile the historical pilot reviews before CLIC-specific decisions supersede them."""
+    from brightpath.migrations.schema import normalize_migration_resource
+    from scripts import review_clic_supplier_endpoints, review_uvek_fuels_312_dependencies
+    from scripts.generate_uvek_migration_resources import apply_pilot_reviews
+
+    resource = _historical_cutoff_resource()
+    with (
+        patch.object(review_uvek_fuels_312_dependencies, "apply_clic_tap_water_review"),
+        patch.object(review_clic_supplier_endpoints, "apply_clic_supplier_endpoints"),
+    ):
+        apply_pilot_reviews(resource)
+    return normalize_migration_resource(resource)
 
 
 @lru_cache(maxsize=3)
@@ -170,57 +199,6 @@ def before_plastic_processing_39_review(resource):
             raise ValueError("Plastic-processing parent changed; repeat review.")
         parent.clear()
         parent.update(deepcopy(row["original_rule"]))
-    return resource
-
-
-def before_fuels_312_review(resource, *, before_wastewater=False):
-    """Restore the prior stage, including parents used as component bindings."""
-    import json
-
-    from brightpath import DATA_DIR
-
-    review = json.loads((DATA_DIR / "export/uvek_fuels_312_dependencies_review.json").read_text())
-    for row in review["records"]:
-        parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
-        parent.clear()
-        parent.update(deepcopy(row["original_rule"]))
-        if "review_ref" in parent:
-            resource["reviews"][parent["review_ref"]] = deepcopy(row["original_review"])
-    if before_wastewater:
-        # These later reviews already superseded three component bindings before
-        # the fuel work. Replay the wastewater stage against its frozen inputs,
-        # not against the final resource containing those later corrections.
-        sources = (
-            ("uvek_pilot_steel_row_routes_review.json", "bp-32fc216e24665d6f"),
-            ("uvek_pilot_ng_heat_market_review.json", "bp-f7dd94e542cba21d"),
-            ("uvek_heat_dependency_batch_review.json", "bp-667e1179d41e1bd5"),
-        )
-        for filename, rule_id in sources:
-            authority = json.loads((DATA_DIR / "export" / filename).read_text())
-            row = next(r for r in authority["records"] if r.get("previous_rule", {}).get("id") == rule_id)
-            parent = next(r for r in resource["replace"] if r["id"] == rule_id)
-            parent.clear()
-            parent.update(deepcopy(row["previous_rule"]))
-            if "review_ref" in parent and row.get("previous_review"):
-                resource["reviews"][parent["review_ref"]] = deepcopy(row["previous_review"])
-    # Earlier authoring stages also freeze component-rule metadata. Restore all
-    # extended parents, then recompute only the summaries changed by that stage.
-    from collections import Counter
-
-    resource["coverage"]["mapping_methods"] = dict(
-        sorted(Counter(r["mapping_method"] for r in resource["replace"]).items())
-    )
-    resource["coverage"]["mean_confidence"] = round(
-        sum(r["confidence"] for r in resource["replace"]) / len(resource["replace"]), 6
-    )
-    dispositions = Counter(
-        "recipe" if "recipe_ref" in r["target"] else r.get("classification", "unclassified")
-        for r in resource["replace"]
-    )
-    dispositions["omitted"] = len(resource["delete"])
-    if resource["coverage"].get("unresolved_identities"):
-        dispositions["unresolved"] = resource["coverage"]["unresolved_identities"]
-    resource["coverage"]["dispositions"] = dict(dispositions)
     return resource
 
 

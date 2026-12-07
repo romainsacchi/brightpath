@@ -1,0 +1,278 @@
+"""Exact foreground exchange preparation shared by CLIC audits and migration."""
+
+import json
+from collections import defaultdict
+from functools import lru_cache
+from math import isfinite
+
+from brightpath import DATA_DIR
+from brightpath.background.validation import _biosphere_identity, _technosphere_identity
+from brightpath.core.reports import Change, Issue, Severity, StageKind
+from brightpath.migrations.scaling import scale_exchange
+
+CLIC_FOREGROUND_REVIEWS = DATA_DIR / "export" / "clic_24278693_foreground_renames.json"
+TECHNOSPHERE_FIELDS = ("name", "reference product", "location", "unit")
+ZERO_DEMAND_FIELDS = {
+    *TECHNOSPHERE_FIELDS,
+    "allocation",
+    "amount",
+    "categories",
+    "comment",
+    "database",
+    "input",
+    "loc",
+    "normalization",
+    "product",
+    "simapro name",
+    "type",
+    "uncertainty type",
+}
+
+
+def inactive_zero_demand(exchange):
+    """Identify a fixed zero demand with no formula or variable uncertainty."""
+    amount = exchange.get("amount")
+    location = exchange.get("loc", 0)
+    return (
+        exchange["type"] in ("technosphere", "substitution")
+        and type(amount) in (int, float)
+        and amount == 0
+        and type(location) in (int, float)
+        and location == 0
+        and exchange.get("uncertainty type", 0) in (0, 1)
+        and exchange.keys() <= ZERO_DEMAND_FIELDS
+    )
+
+
+@lru_cache(maxsize=1)
+def _packaged_reviews():
+    return _index_reviews(json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes()))
+
+
+@lru_cache(maxsize=1)
+def _packaged_blockers():
+    return _index_reviews(json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes()), ("open_supplier_intent_reviews",))
+
+
+def _index_reviews(proof, keys=("background_supplier_corrections", "inactive_background_supplier_reviews")):
+    indexed = defaultdict(list)
+    for key in keys:
+        for review in proof.get(key, ()):
+            for link in review["links"]:
+                if owner := link.get("runtime_owner"):
+                    for code in (owner["code"], *link.get("runtime_code_aliases", ())):
+                        coordinates = (owner["source_version"], code, tuple(owner["identity"]))
+                        indexed[coordinates].append((review, link))
+    return indexed
+
+
+def reviewed_clic_market_links():
+    """Return exact archive links approved for runtime foreground resolution."""
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    return tuple(
+        {**link, "use_published_producer": True} if review.get("use_published_producer") is True else link
+        for review in proof.get("foreground_market_reviews", ())
+        if review.get("premise_runtime") is True
+        for link in review["links"]
+    )
+
+
+@lru_cache(maxsize=1)
+def _reviewed_producer_grade_pairs():
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    return frozenset(
+        (tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+        for review in proof.get("foreground_market_reviews", ())
+        if review.get("use_published_producer") is True and review.get("verified_reference_grade") is True
+        for link in review["links"]
+    )
+
+
+def matches_reviewed_clic_producer(archived, target):
+    """Check the reference basis of a producer replacing an archived supplier."""
+    if archived == target and not archived[0].startswith("market for "):
+        return (archived, target) in _reviewed_producer_grade_pairs()
+    return (
+        archived[0].startswith("market for ")
+        and not target[0].startswith("market for ")
+        and bool(target[2])
+        and archived[3] == target[3]
+        and (
+            (archived[2] == "RoW" and archived[1] == target[1])
+            or (archived, target) in _reviewed_producer_grade_pairs()
+        )
+    )
+
+
+def _matching_archived_exchanges(dataset, review, link, *, allow_reversed_sign=False):
+    identity = tuple(review["archived_identity"])
+    amount = link["archived_amount"] if "archived_amount" in link else review["archived_amount"]
+    if allow_reversed_sign:
+        # Excel writes numeric cells with sixteen significant digits.
+        written_amount = float(format(amount, ".16g"))
+        recorded_amounts = (amount, -amount, written_amount, -written_amount)
+    else:
+        recorded_amounts = (amount,)
+    database = review.get("archived_database", link["archived_database"])
+    input_key = tuple(review.get("archived_input") or ())
+    return [
+        (position, exchange)
+        for position, exchange in enumerate(dataset.get("exchanges", ()))
+        if exchange.get("type") == "technosphere"
+        and _technosphere_identity(exchange) == identity
+        and exchange.get("amount") in recorded_amounts
+        and exchange.get("database") == database
+        and tuple(exchange.get("input") or ()) == input_key
+        and not exchange.get("code")
+    ]
+
+
+def reviewed_clic_exchange_blockers(data, source):
+    """Refuse exact archived demands whose supplier cannot serve the documented foreground intent."""
+    if source.family != "ecoinvent" or source.system_model != "cutoff":
+        return ()
+    blockers = _packaged_blockers()
+    issues = []
+    for number, dataset in enumerate(data):
+        owner = (source.version, dataset.get("code"), _technosphere_identity(dataset))
+        seen = set()
+        for review, link in blockers.get(owner, ()):
+            for position, _ in _matching_archived_exchanges(dataset, review, link, allow_reversed_sign=True):
+                key = position, link["consumer_publication"], review["basis"]
+                if key in seen:
+                    continue
+                seen.add(key)
+                issues.append(
+                    Issue(
+                        code="migration.clic_supplier_intent_unresolved",
+                        message=review["basis"],
+                        severity=Severity.ERROR,
+                        stage=StageKind.BACKGROUND_MIGRATION,
+                        path=f"datasets[{number}].exchanges[{position}]",
+                        details={"consumer_publication": link["consumer_publication"], "evidence": review["evidence"]},
+                    )
+                )
+    return tuple(issues)
+
+
+def _reviewed_elementary_release(dataset, exchange, review, link):
+    """Replace a documented byproduct proxy when its archived reagent still matches."""
+    name, categories, unit = link["elementary_flow"]
+    required = review["required_reagent"]
+    amount = review["corrected_amount"]
+    reagent = _matching_archived_exchanges(dataset, required, link)
+    if (
+        exchange["amount"] >= 0
+        or exchange.get("formula")
+        or exchange.get("uncertainty type", 0) not in (0, 1)
+        or type(amount) not in (int, float)
+        or not isfinite(amount)
+        or amount <= 0
+        or exchange["unit"] != unit
+        or len(reagent) != 1
+        or reagent[0][1].get("formula")
+        or reagent[0][1].get("uncertainty type", 0) not in (0, 1)
+        or any(e.get("type") == "biosphere" and e.get("name") == name for e in dataset["exchanges"])
+    ):
+        return None
+    replacement = {k: v for k, v in exchange.items() if k not in ("reference product", "product", "location")}
+    replacement.update(name=name, categories=tuple(categories), unit=unit, type="biosphere", database="biosphere")
+    scale_exchange(replacement, amount / exchange["amount"])
+    replacement["amount"] = amount
+    return replacement
+
+
+def reviewed_exchange_edits(dataset, source, *, proof=None):
+    """Return uniquely matched edits keyed by exchange position in an exact source owner."""
+    if source.family != "ecoinvent" or source.system_model != "cutoff":
+        return {}
+    reviews = _packaged_reviews() if proof is None else _index_reviews(proof)
+    edits = {}
+    for review, link in reviews.get((source.version, dataset.get("code"), _technosphere_identity(dataset)), ()):
+        identity = tuple(review["archived_identity"])
+        target = link.get("supplier_identity")
+        matches = _matching_archived_exchanges(dataset, review, link)
+        elementary = link.get("elementary_flow")
+        if target is None and elementary is None:
+            matches = [(position, exchange) for position, exchange in matches if inactive_zero_demand(exchange)]
+        if len(matches) != 1:
+            continue
+        ((position, exchange),) = matches
+        if review.get("restore_treatment_route") is True and not (
+            target is not None
+            and identity[0].startswith("market for ")
+            and target[0].startswith("treatment of ")
+            and target[3] == identity[3]
+            and exchange["amount"] < 0
+            and not exchange.get("formula")
+            and "corrected_amount" not in review
+        ):
+            continue
+        if elementary is not None:
+            if target is None and (replacement := _reviewed_elementary_release(dataset, exchange, review, link)):
+                edits[position] = (replacement, review, link)
+            continue
+        replacement = (
+            {**exchange, **dict(zip(TECHNOSPHERE_FIELDS, target, strict=True)), "product": target[1]}
+            if target is not None
+            else None
+        )
+        if "corrected_amount" in review:
+            corrected = review["corrected_amount"]
+            archived = exchange["amount"]
+            if replacement is None or type(corrected) not in (int, float) or not isfinite(corrected):
+                continue
+            if review.get("restore_treatment_demand") is True:
+                direct_treatment = archived < 0 and target[0].startswith("treatment of ")
+                waste_market = archived > 0 and tuple(target) == identity and target[0].startswith("market for ")
+                if corrected != -archived or target[3] != identity[3] or not (direct_treatment or waste_market):
+                    continue
+            elif archived * corrected <= 0:
+                continue
+            scale_exchange(replacement, corrected / archived)
+            replacement["amount"] = corrected
+        edits[position] = (replacement, review, link)
+    return edits
+
+
+def prepare_clic_foregrounds(data, source):
+    """Apply reviewed CLIC edits to working data and describe each exact exchange change."""
+    changes = []
+    for dataset_index, dataset in enumerate(data):
+        edits = reviewed_exchange_edits(dataset, source)
+        if not edits:
+            continue
+        exchanges = []
+        for exchange_index, exchange in enumerate(dataset["exchanges"]):
+            if exchange_index not in edits:
+                exchanges.append(exchange)
+                continue
+            replacement, review, link = edits[exchange_index]
+            if replacement is not None:
+                exchanges.append(replacement)
+            after = None
+            if replacement is not None:
+                after = (
+                    _biosphere_identity(replacement)
+                    if replacement["type"] == "biosphere"
+                    else _technosphere_identity(replacement)
+                )
+            changes.append(
+                Change(
+                    "migration.clic_reviewed_exchange",
+                    review["basis"],
+                    StageKind.BACKGROUND_MIGRATION,
+                    path=f"datasets[{dataset_index}].exchanges[{exchange_index}]",
+                    before=_technosphere_identity(exchange),
+                    after=after,
+                    details={
+                        "amount": exchange["amount"],
+                        **({"corrected_amount": replacement["amount"]} if "corrected_amount" in review else {}),
+                        "consumer_id": link["consumer_id"],
+                        "consumer_publication": link["consumer_publication"],
+                        "evidence": review["evidence"],
+                    },
+                )
+            )
+        dataset["exchanges"] = exchanges
+    return tuple(changes)

@@ -7,6 +7,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from brightpath.migrations.schema import intern_review
+from scripts.archive_uvek_unreferenced_reviews import mean_forward_confidence
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_pulp_heat_ethanol_row_review.json"
@@ -46,9 +47,7 @@ def apply_pulp_heat_ethanol_row_review(resource, root=ROOT):
     resource["coverage"]["mapping_methods"] = dict(
         sorted(Counter(r["mapping_method"] for r in resource["replace"]).items())
     )
-    resource["coverage"]["mean_confidence"] = round(
-        sum(r["confidence"] for r in resource["replace"]) / len(resource["replace"]), 6
-    )
+    resource["coverage"]["mean_confidence"] = mean_forward_confidence(resource["replace"])
     dispositions = Counter(
         "recipe" if "recipe_ref" in r["target"] else r.get("classification", "unclassified")
         for r in resource["replace"]

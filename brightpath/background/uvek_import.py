@@ -10,7 +10,8 @@ from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.context import TechnosphereProfile
 from brightpath.core.policies import PolicyAction
 from brightpath.core.reports import Change, Issue, Loss, Severity, StageKind, StageReport
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.engine import _apply_technosphere_target
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from brightpath.migrations.scaling import scale_exchange
 from brightpath.migrations.schema import rule_review
 
@@ -92,16 +93,29 @@ def apply_reviewed_recipe_biosphere_bindings(data, owners, target_profile, targe
         recipe_id = metadata.get("recipe_id")
         path = f"datasets[{di}]"
         try:
-            recipe = resource["recipes"][recipe_id]
+            recipe_resource = resource
+            if (
+                recipe_id not in resource["recipes"]
+                and metadata.get("origin") == "generated"
+                and (
+                    metadata.get("resource") == resource["name"]
+                    and isinstance(owner.get("code"), str)
+                    and owner["code"].startswith("brightpath-uvek-import-")
+                )
+            ):
+                recipe_resource = load_uvek_technosphere_history()
+            recipe = recipe_resource["recipes"][recipe_id]
             original_profile = metadata["biosphere_binding_profile"]
-            profile_key = json.dumps(original_profile, sort_keys=True)
-            signature = _recipe_signature(resource, recipe_id, original_profile, signatures.setdefault(profile_key, {}))
+            profile_key = (recipe_resource is resource, json.dumps(original_profile, sort_keys=True))
+            signature = _recipe_signature(
+                recipe_resource, recipe_id, original_profile, signatures.setdefault(profile_key, {})
+            )
             if "caller_source_profile" in metadata or "inventory_source_profile" in metadata:
                 signature = _historical_recipe_signature(
                     signature,
                     metadata["caller_source_profile"],
                     metadata["inventory_source_profile"],
-                    resource["source_profiles"],
+                    recipe_resource["source_profiles"],
                 )
             expected = {
                 **{f: recipe[f] for f in FIELDS},
@@ -262,14 +276,25 @@ def apply_reviewed_recipe_biosphere_bindings(data, owners, target_profile, targe
 
 
 def apply_uvek_import_recipes(
-    data, source_profile, target_biosphere, provider, foreground_targets=(), *, database_name, policy
+    data,
+    source_profile,
+    target_biosphere,
+    provider,
+    foreground_targets=(),
+    *,
+    database_name,
+    policy,
+    native_alternatives=None,
+    approved_recipes=None,
 ):
-    """Return generated helpers and immutable findings for exact reviewed recipes.
+    """Apply reviewed recipes and foreground-specific native suppliers.
 
     Callers provide an operation-local data copy and roll back the complete
     operation on any error, including unrelated later mapping failures.
     """
     resource = select_profile_sign_rules(load_uvek_technosphere_resource(), source_profile)
+    native_alternatives = native_alternatives or {}
+    approved_recipes = approved_recipes or {}
     rules = {identity(r["source"]): r for r in resource["replace"] if "recipe_ref" in r["target"]}
     foreground = set(foreground_targets) | {identity(d) for d in data}
     codes = {d.get("code") for d in data if d.get("code")}
@@ -512,6 +537,9 @@ def apply_uvek_import_recipes(
                     )
                 exchange.update(dict(zip(FIELDS, identity(dependency), strict=True)))
                 exchange["type"] = "technosphere"
+            if exchange["type"] == "technosphere":
+                # Keep shared helpers identical when only one migration path rewrites this alias.
+                exchange["product"] = exchange["reference product"]
             dataset["exchanges"].append(exchange)
         return dataset
 
@@ -519,7 +547,54 @@ def apply_uvek_import_recipes(
         for ei, exchange in enumerate(dataset.get("exchanges", [])):
             if exchange.get("type") not in {"technosphere", "substitution"} or identity(exchange) in foreground:
                 continue
-            rule = rules.get(identity(exchange))
+            if alternative := native_alternatives.get((di, ei)):
+                target, rule_id, reason, factor, basis = alternative
+                path = f"datasets[{di}].exchanges[{ei}]"
+                if target in foreground:
+                    issues.append(
+                        Issue(
+                            Severity.ERROR,
+                            "migration.uvek_native_alternative_conflict",
+                            "The reviewed native supplier has the same identity as a foreground activity.",
+                            STAGE,
+                            path=path,
+                        )
+                    )
+                    continue
+                before = deepcopy(exchange)
+                try:
+                    scale_exchange(exchange, factor)
+                except (ValueError, TypeError, KeyError, OverflowError) as error:
+                    issues.append(
+                        Issue(Severity.ERROR, "migration.uvek_native_alternative_invalid", str(error), STAGE, path=path)
+                    )
+                    continue
+                _apply_technosphere_target(exchange, dict(zip(FIELDS, target, strict=True)))
+                exchange["unit"] = target[3]
+                details = {
+                    "rule_id": rule_id,
+                    "target": target,
+                    "factor": factor,
+                    "resource": resource["name"],
+                    **basis,
+                }
+                changes.append(
+                    Change(
+                        "migration.uvek_native_alternative",
+                        reason,
+                        STAGE,
+                        path=path,
+                        before=before,
+                        after=exchange,
+                        details=details,
+                    )
+                )
+                continue
+            if approved_recipe := approved_recipes.get((di, ei)):
+                rule, review = approved_recipe
+            else:
+                rule = rules.get(identity(exchange))
+                review = rule_review(resource, rule) if rule else None
             if rule is None:
                 continue
             path = f"datasets[{di}].exchanges[{ei}]"
@@ -542,7 +617,7 @@ def apply_uvek_import_recipes(
                     "rule_id": rule["id"],
                     "resource": resource["name"],
                     "source_exchange": before,
-                    "review": rule_review(resource, rule),
+                    "review": review,
                     "policy_action": policy.on_information_loss.value,
                 }
                 issues.append(
@@ -572,7 +647,6 @@ def apply_uvek_import_recipes(
             exchange.pop("input", None)
             exchange["database"] = database_name
             exchange["input"] = (database_name, target["code"])
-            review = rule_review(resource, rule)
             details = {
                 "rule_id": rule["id"],
                 "resource": resource["name"],

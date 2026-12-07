@@ -95,7 +95,25 @@ def test_authoring_changes_only_the_reviewed_component_and_replays_idempotently(
     rule.update(deepcopy(REVIEW["previous_rule"]))
     unrelated = [deepcopy(r) for r in resource["replace"] if r["id"] != REVIEW["rule_id"]]
     apply_european_delivered_water_review(resource)
-    assert rule == current
+    # The archive contains a later exact 3.12 decision. The remaining
+    # historical profiles and all supplier coordinates still match this stage.
+    assert {k: v for k, v in rule.items() if k != "reference_flow_sign_review"} == {
+        k: v for k, v in current.items() if k != "reference_flow_sign_review"
+    }
+    authored = rule["reference_flow_sign_review"]["profiles"]
+    assert [entry["source_profile"] for entry in authored] == [p["source_profile"] for p in REVIEW["profiles"]]
+    assert all(
+        entry in current["reference_flow_sign_review"]["profiles"]
+        for entry in authored
+        if entry["source_profile"]["version"] != "3.12"
+    )
+    assert all(
+        entry["conversion_factor"] == REVIEW["conversion_factor"]
+        and entry["review"]["status"] == "verified"
+        and entry["review"]["source_sign"] == REVIEW["source_reference_amount"]
+        and entry["review"]["target_sign"] == REVIEW["native_reference_amount"]
+        for entry in authored
+    )
     assert [r for r in resource["replace"] if r["id"] != REVIEW["rule_id"]] == unrelated
     before = deepcopy(resource)
     apply_european_delivered_water_review(resource)

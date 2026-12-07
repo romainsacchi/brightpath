@@ -246,7 +246,8 @@ UVEK 2025 technosphere uses ecoinvent 3.10 biosphere identities:
 
 The same context is valid for Brightway output. Format conversion alone does
 not trigger background migration. An explicit background-migration operation
-can use the heuristic ecoinvent 3.6–3.12 to UVEK 2025 compatibility resources.
+can use the heuristic ecoinvent 3.12 cut-off to UVEK 2025 route. Older sources
+and UVEK 2026 outputs use release migrations.
 
 CSV detection
 -------------

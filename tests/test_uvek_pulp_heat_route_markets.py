@@ -1,10 +1,11 @@
-"""Ozone, beet sugar and fatty alcohol retain their original supply and delivery."""
+"""Ozone and beet sugar retain their reviewed historical supply and delivery."""
 
 import json
 from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -69,28 +70,21 @@ def test_consequential_and_unapproved_contexts_are_refused(row):
             ).migrate_background(contexts("uvek", "2026").background, policy=policy())
 
 
-def test_distinct_feedstocks_allocation_and_delivery_are_not_collapsed():
+def test_retained_market_recipes_keep_the_reviewed_suppliers_and_delivery_modes():
     rows = {row["source_witness"]["identity"]["reference product"]: row for row in REVIEW["records"]}
-    fatty = rows["fatty alcohol"]
-    producers = [x for x in fatty["component_bindings"] if x["kind"] == "producer"]
-    assert len(producers) == 8 and len({x["target"]["name"] for x in producers}) == 4
-    assert {x["source"]["location"] for x in producers} == {"RER", "RoW"}
-    assert all("sulfate" not in x["target"]["name"].lower() for x in producers)
-    sugar = rows["sugar, from sugar beet"]
-    assert [x["statistics"]["amount"] for x in sugar["component_bindings"] if x["kind"] == "producer"] == [
-        0.00581395348837209,
-        0.994186046511628,
-    ]
+    assert set(rows) == {"ozone, liquid", "sugar, from sugar beet"}
+    sugar = rows["sugar, from sugar beet"]["component_bindings"]
+    assert sum(x["kind"] == "producer" for x in sugar) == 2
     assert len(rows["ozone, liquid"]["component_bindings"]) == 9
-    assert sum(len(row["component_bindings"]) for row in REVIEW["records"]) == 27
-    assert sum(x["kind"] == "producer" for row in REVIEW["records"] for x in row["component_bindings"]) == 11
-    assert sum(x["kind"] == "freight" for row in REVIEW["records"] for x in row["component_bindings"]) == 16
-    assert len(REVIEW["native_2026_witnesses"]) == 12 and REVIEW["new_source_omissions"] == []
+    assert sum(x["kind"] == "freight" for row in rows.values() for x in row["component_bindings"]) == 12
+    assert len(REVIEW["native_2026_witnesses"]) == 6 and REVIEW["new_source_omissions"] == []
 
 
 @pytest.mark.parametrize("drift", [None, "parent", "recipe"])
 def test_replay_is_atomic(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_pulp_heat_route_markets", "apply_pulp_heat_route_markets_review"
+    )
     if drift == "parent":
         next(r for r in resource["replace"] if r["id"] == REVIEW["records"][-1]["rule_id"])["confidence"] = 0.1
     elif drift == "recipe":

@@ -1,13 +1,16 @@
 """Actual patch allocation boundaries keep caller data and restrict omissions to inspected profiles."""
 
-import json
 from collections import defaultdict
 from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
-from uvek_review_helpers import historical_forward_resource, steel_39_reconstruction_sources
+from uvek_review_helpers import (
+    historical_forward_resource,
+    reference_sign_review_resource,
+    steel_39_reconstruction_sources,
+)
 
 from brightpath import BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
@@ -125,7 +128,7 @@ def test_exact_patch_foreground_ownership_and_unknown_version_refusal(version):
         target_context("2025"), policy=POLICY
     )
     assert result.data == data == before
-    resource = json.loads((review.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = reference_sign_review_resource()
     for unknown in ("3.9.2", "3.10.2"):
         selected = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", unknown, "cutoff"))
         for source in review.SOURCES:

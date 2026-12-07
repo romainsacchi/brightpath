@@ -76,13 +76,18 @@ def test_feed_approvals_keep_70_omissions_with_35_reviewed_and_no_pending_produc
 
 
 @pytest.mark.parametrize("version", ["3.6", "3.12"])
-def test_cutoff_feed_markets_use_separately_approved_product_helpers_without_omission(version):
+def test_cutoff_feed_markets_use_separately_approved_product_supplies_without_omission(version):
     data = feed_data(-10, markets_only=True)
     before = deepcopy(data)
     inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", version, "cutoff"))
     result = inventory.migrate_background(contexts("uvek", "2025").background, policy=MigrationPolicy.permissive())
-    assert len(result.data) == 6
-    assert all(e["amount"] == -10 for e in result.data[0]["exchanges"][1:-1])
+    original = before[0]["exchanges"][1:-1]
+    converted = result.data[0]["exchanges"][1:-1]
+    assert len(converted) == len(original) == 10  # Five purchases and five substitution exchanges.
+    for old, new in zip(original, converted, strict=True):
+        assert new["amount"] == old["amount"] == -10
+        assert new["unit"] == old["unit"] == "kilogram" and new["type"] == old["type"]
+        assert tuple(new[f] for f in FIELDS) != tuple(old[f] for f in FIELDS)
     assert not any(i.code == "migration.technosphere_omission" for i in result.last_migration_report.issues)
     assert inventory.data == data == before
 
@@ -101,9 +106,11 @@ def test_independent_prior_product_approval_survives_omission_reinspection():
 
 def test_review_queue_distinguishes_partial_feed_market_approvals():
     queue = json.loads((Path(__file__).resolve().parents[1] / "docs/uvek_forward_review_queue.json").read_text())
-    from brightpath.migrations.resources import load_uvek_technosphere_resource
+    from brightpath.migrations.resources import load_uvek_technosphere_history
 
-    resource = load_uvek_technosphere_resource()
+    # This report predates the active hub. Its partial approvals belong to
+    # the exact-profile historical resource, not the current 3.12 ledger.
+    resource = load_uvek_technosphere_history()
     from scripts.review_uvek_cutoff_feed_products import MARKETS as PHYSICAL_FEED_MARKETS
 
     market_ids = {

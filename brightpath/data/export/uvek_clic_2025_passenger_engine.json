@@ -1,0 +1,483 @@
+{
+  "assembly_energy_inventory": [
+    "Internal combustion engine, for lorry",
+    "Internal combustion engine, for lorry",
+    "RER",
+    "kilogram"
+  ],
+  "inputs": [
+    {
+      "amount": 2.4641e-05,
+      "categories": [
+        "water"
+      ],
+      "loc": -10.6110988357069,
+      "name": "BOD5, Biological Oxygen Demand",
+      "negative": false,
+      "scale": 0.2276036000014893,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00018291,
+      "categories": [
+        "water"
+      ],
+      "loc": -8.60651632937644,
+      "name": "COD, Chemical Oxygen Demand",
+      "negative": false,
+      "scale": 0.2276036000014893,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 6.7744e-05,
+      "categories": [
+        "water"
+      ],
+      "loc": -9.59977466301182,
+      "name": "DOC, Dissolved Organic Carbon",
+      "negative": false,
+      "scale": 0.2276036000014893,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0045491,
+      "categories": [
+        "air"
+      ],
+      "loc": -5.392825867782515,
+      "name": "NMVOC, non-methane volatile organic compounds",
+      "negative": false,
+      "scale": 0.2276036000014893,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 9.4772e-07,
+      "categories": [
+        "water"
+      ],
+      "loc": -13.86920673696813,
+      "name": "Phosphate",
+      "negative": false,
+      "scale": 0.2276036000014893,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 6.7744e-05,
+      "categories": [
+        "water"
+      ],
+      "loc": -9.59977466301182,
+      "name": "TOC, Total Organic Carbon",
+      "negative": false,
+      "scale": 0.2276036000014893,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.45775,
+      "categories": [
+        "air"
+      ],
+      "loc": -0.781432095427517,
+      "name": "Water",
+      "negative": false,
+      "scale": 0.3130761558678335,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    },
+    {
+      "amount": 0.61844,
+      "loc": -0.4805551007477432,
+      "location": "RER",
+      "name": "Aluminium, production mix, cast alloy, at plant",
+      "negative": false,
+      "reference product": "Aluminium, production mix, cast alloy, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0072727,
+      "loc": -4.923627667113657,
+      "location": "RER",
+      "name": "Copper, at regional storage",
+      "negative": false,
+      "reference product": "Copper, at regional storage",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.014182,
+      "loc": -4.255781724100332,
+      "location": "CH",
+      "name": "Disposal, plastics, mixture, 15.3% water, to municipal incineration",
+      "negative": false,
+      "reference product": "Disposal, plastics, mixture, 15.3% water, to municipal incineration",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.645,
+      "loc": -0.4385049621863645,
+      "location": "ENTSO-E",
+      "name": "Electricity, low voltage, production ENTSO-E, at grid",
+      "negative": false,
+      "reference product": "Electricity, low voltage, production ENTSO-E, at grid",
+      "scale": 0.1096116697248821,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilowatt hour"
+    },
+    {
+      "amount": 0.025455,
+      "loc": -3.670843091627838,
+      "location": "RER",
+      "name": "Ethylene glycol, at plant",
+      "negative": false,
+      "reference product": "Ethylene glycol, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0435331218,
+      "location": "RER",
+      "name": "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+      "reference product": "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+      "type": "technosphere",
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.048,
+      "loc": -3.036554268074246,
+      "location": "RER",
+      "name": "Injection moulding",
+      "negative": false,
+      "reference product": "Injection moulding",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.047273,
+      "loc": -3.051815970990907,
+      "location": "RER",
+      "name": "Lead, at regional storage",
+      "negative": false,
+      "reference product": "Lead, at regional storage",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.4507394299999996,
+      "location": "RER",
+      "name": "Light fuel oil, burned in industrial furnace 1MW, non-modulating",
+      "reference product": "Light fuel oil, burned in industrial furnace 1MW, non-modulating",
+      "type": "technosphere",
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.021818,
+      "loc": -3.825019961806572,
+      "location": "RER",
+      "name": "Lubricating oil, at plant",
+      "negative": false,
+      "reference product": "Lubricating oil, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.47869007,
+      "location": "RER",
+      "name": "Natural gas, burned in boiler modulating >100kW",
+      "reference product": "Natural gas, burned in boiler modulating >100kW",
+      "type": "technosphere",
+      "unit": "megajoule"
+    },
+    {
+      "amount": 1.0909e-06,
+      "loc": -13.7285075143427,
+      "location": "RER",
+      "name": "Palladium, at regional storage",
+      "negative": false,
+      "reference product": "Palladium, at regional storage",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 5.8182e-06,
+      "loc": -12.05451962240786,
+      "location": "RER",
+      "name": "Platinum, at regional storage",
+      "negative": false,
+      "reference product": "Platinum, at regional storage",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.056,
+      "loc": -2.882403588246988,
+      "location": "RER",
+      "name": "Polyethylene, HDPE, granulate, at plant",
+      "negative": false,
+      "reference product": "Polyethylene, HDPE, granulate, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.1,
+      "loc": -2.302585092994045,
+      "location": "GLO",
+      "name": "Polyphenylene sulfide, at plant",
+      "negative": false,
+      "reference product": "Polyphenylene sulfide, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.15273,
+      "loc": -1.879083622399783,
+      "location": "RER",
+      "name": "Reinforcing steel, at plant",
+      "negative": false,
+      "reference product": "Reinforcing steel, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.7579e-10,
+      "loc": -22.01138140938478,
+      "location": "RER",
+      "name": "Road vehicle plant",
+      "negative": false,
+      "reference product": "Road vehicle plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "unit"
+    },
+    {
+      "amount": 0.39344,
+      "loc": -0.9328267005142545,
+      "location": "RER",
+      "name": "Steel, low-alloyed, at plant",
+      "negative": false,
+      "reference product": "Steel, low-alloyed, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0036364,
+      "loc": -5.616761097716571,
+      "location": "RER",
+      "name": "Sulphuric acid, liquid, at plant",
+      "negative": false,
+      "reference product": "Sulphuric acid, liquid, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.010909,
+      "loc": -4.518167142366518,
+      "location": "RER",
+      "name": "Synthetic rubber, at plant",
+      "negative": false,
+      "reference product": "Synthetic rubber, at plant",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.0517,
+      "loc": 1.115698812391609,
+      "location": "RER",
+      "name": "Tap water, at user",
+      "negative": false,
+      "reference product": "Tap water, at user",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.15384,
+      "loc": -1.871842177701613,
+      "location": "RER",
+      "name": "Transport, freight, lorry, fleet average",
+      "negative": false,
+      "reference product": "Transport, freight, lorry, fleet average",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 0.28739,
+      "loc": -1.246915100653766,
+      "location": "RER",
+      "name": "Transport, freight, rail",
+      "negative": false,
+      "reference product": "Transport, freight, rail",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 0.0072727,
+      "loc": -4.923627667113657,
+      "location": "RER",
+      "name": "Wire drawing, copper",
+      "negative": false,
+      "reference product": "Wire drawing, copper",
+      "scale": 0.1113717356464351,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    }
+  ],
+  "inventory_sha256": "a3e4bbd988e7ad67ea45a753be492d43e6f21776dd69849f1f17a07b8d5dfd8f",
+  "metadata_sha256": "272ffc043d15590859e5d80ee8057992cfe055b1106078210e1e278ee20af9af",
+  "native_heat_provenance": [
+    {
+      "amount_per_kg_metal": 0.00458,
+      "operation": [
+        "Metal working factory operation, average heat energy",
+        "Metal working factory operation, average heat energy",
+        "RER",
+        "kilogram"
+      ],
+      "supplier": [
+        "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+        "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+        "RER",
+        "megajoule"
+      ]
+    },
+    {
+      "amount_per_kg_metal": 0.363,
+      "operation": [
+        "Metal working factory operation, average heat energy",
+        "Metal working factory operation, average heat energy",
+        "RER",
+        "kilogram"
+      ],
+      "supplier": [
+        "Light fuel oil, burned in industrial furnace 1MW, non-modulating",
+        "Light fuel oil, burned in industrial furnace 1MW, non-modulating",
+        "RER",
+        "megajoule"
+      ]
+    },
+    {
+      "amount_per_kg_metal": 0.957,
+      "operation": [
+        "Metal working factory operation, average heat energy",
+        "Metal working factory operation, average heat energy",
+        "RER",
+        "kilogram"
+      ],
+      "supplier": [
+        "Natural gas, burned in boiler modulating >100kW",
+        "Natural gas, burned in boiler modulating >100kW",
+        "RER",
+        "megajoule"
+      ]
+    },
+    {
+      "amount_per_kg_metal": 0.0328,
+      "operation": [
+        "Metal working machine operation, average process heat",
+        "Metal working machine operation, average process heat",
+        "RER",
+        "kilogram"
+      ],
+      "supplier": [
+        "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+        "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+        "RER",
+        "megajoule"
+      ]
+    },
+    {
+      "amount_per_kg_metal": 2.6,
+      "operation": [
+        "Metal working machine operation, average process heat",
+        "Metal working machine operation, average process heat",
+        "RER",
+        "kilogram"
+      ],
+      "supplier": [
+        "Light fuel oil, burned in industrial furnace 1MW, non-modulating",
+        "Light fuel oil, burned in industrial furnace 1MW, non-modulating",
+        "RER",
+        "megajoule"
+      ]
+    },
+    {
+      "amount_per_kg_metal": 2.03,
+      "operation": [
+        "Metal working machine operation, average process heat",
+        "Metal working machine operation, average process heat",
+        "RER",
+        "kilogram"
+      ],
+      "supplier": [
+        "Natural gas, burned in boiler modulating >100kW",
+        "Natural gas, burned in boiler modulating >100kW",
+        "RER",
+        "megajoule"
+      ]
+    }
+  ],
+  "native_metal_input_basis_kg": 1.16461,
+  "omitted_native_technosphere": [
+    "Disposal, internal combustion engine, for passenger car",
+    "Hot rolling, steel"
+  ],
+  "profile": "uvek-2025-cutoff",
+  "source_inventory": {
+    "location": "RER",
+    "name": "Internal combustion engine, for passenger car",
+    "reference product": "Internal combustion engine, for passenger car",
+    "unit": "kilogram"
+  }
+}

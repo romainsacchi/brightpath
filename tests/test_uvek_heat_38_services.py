@@ -74,6 +74,10 @@ def test_uninspected_profiles_cannot_inherit_corrections(row, version, model, po
 @pytest.mark.parametrize("drift", [False, True])
 def test_authoring_is_atomic_and_idempotent(drift):
     resource = deepcopy(load_uvek_technosphere_resource())
+    # The methanol inventory approval is added after the historical 3.8 review.
+    chemical_plant = next(r for r in resource["replace"] if r["id"] == "bp-32d329d5cd56c9d8")
+    profiles = chemical_plant["reference_flow_sign_review"]["profiles"]
+    profiles[:] = [p for p in profiles if p["source_profile"]["version"] != "3.12"]
     apply_heat_38_services_review(resource)
     if drift:
         next(r for r in resource["replace"] if r["id"] == REVIEW["records"][-1]["rule_id"])["target"][

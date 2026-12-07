@@ -8,7 +8,7 @@
     },
     {
       "path": "export/uvek_market_composition_review.json",
-      "sha256": "0e49ba8d9f3358a075bc3de8b697cace5621ddb6b4b2cb952a4d7866e6ee962e"
+      "sha256": "a66399eb2dcc74ead2ef8b9e0405c0183520e0b98212f34792507c1537deade1"
     },
     {
       "path": "export/uvek_pilot_commodity_component_review.json",
@@ -176,7 +176,7 @@
     },
     {
       "path": "export/uvek_nitrate_authority_refresh_review.json",
-      "sha256": "3d3e84443258169bfc528b3ca059f57731bdb1183e8d5613e447c1c6e06f9d15"
+      "sha256": "1e537daf0f74b439ad63f185947b7e2dc97d648e3037b5ef00856f2ded49cb65"
     }
   ],
   "native_source_pin": "794d90f2c2dbb90f0c56ba8cc527fa1494aa8ef6",
@@ -2767,7 +2767,7 @@
           "rule_id": "bp-0f79ee18ac90436d",
           "fingerprint": "ec922c697d08f34f8d7a494dbc975987d74bfedcd86cef86e513e77b9713b278",
           "review_path": "export/uvek_market_composition_review.json",
-          "review_sha256": "0e49ba8d9f3358a075bc3de8b697cace5621ddb6b4b2cb952a4d7866e6ee962e"
+          "review_sha256": "a66399eb2dcc74ead2ef8b9e0405c0183520e0b98212f34792507c1537deade1"
         },
         {
           "source": {
@@ -2784,7 +2784,7 @@
           "rule_id": "bp-a4fb957edae493e5",
           "fingerprint": "341e34dad577e180b0657cf973aca936b46ded551f496a60dd2a8cf7cc04dfa7",
           "review_path": "export/uvek_market_composition_review.json",
-          "review_sha256": "0e49ba8d9f3358a075bc3de8b697cace5621ddb6b4b2cb952a4d7866e6ee962e"
+          "review_sha256": "a66399eb2dcc74ead2ef8b9e0405c0183520e0b98212f34792507c1537deade1"
         },
         {
           "source": {

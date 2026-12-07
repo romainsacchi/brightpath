@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -12,11 +13,11 @@ def build_manifest(directory: Path) -> dict:
     """Return a deterministic manifest for every migration JSON resource."""
 
     resources = []
-    for path in sorted(directory.rglob("*.json")):
+    for path in sorted([*directory.rglob("*.json"), *directory.rglob("*.json.gz")]):
         if path.name == "RESOURCE_MANIFEST.json":
             continue
         raw = path.read_bytes()
-        payload = json.loads(raw.decode("utf-8"))
+        payload = json.loads(gzip.decompress(raw) if path.suffix == ".gz" else raw)
         resources.append(
             {
                 "path": path.relative_to(directory).as_posix(),

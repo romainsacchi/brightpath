@@ -7,6 +7,7 @@ from test_uvek_reference_signs import FIELDS, consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
 
 from brightpath import BrightwayInventory
+from brightpath.background.uvek_quality import load_uvek_quality_review
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.resources import load_uvek_release_resources, load_uvek_technosphere_resource
@@ -14,9 +15,12 @@ from scripts.review_uvek_stainless_stock import APPROVAL, SOURCES, TARGET, appro
 
 POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
 VERSIONS = ("3.6", "3.7", "3.8", "3.9", "3.9.1", "3.10", "3.10.1", "3.11", "3.12")
+STOCK_MARKET = "bp-263c185cdbca7a8c"
+STOCK_PRODUCER = "bp-8ee398f404139d1f"
+REVIEWED_OWNER_CODE = "6ef9e3b4557850d9a83468100f5b462e"
 
 
-def batch(amount):
+def batch(amount, *, reviewed_owner=False):
     data = None
     for source in SOURCES:
         for kind, uncertainty in (("technosphere", 2), ("substitution", 3)):
@@ -35,6 +39,15 @@ def batch(amount):
             "amount": 0.5,
         }
     )
+    if reviewed_owner:
+        owner = next(
+            owner
+            for owner in load_uvek_quality_review()["decisions"][STOCK_PRODUCER]["foregrounds"]
+            if owner["code"] == REVIEWED_OWNER_CODE
+        )
+        identity = dict(zip(FIELDS, owner["identity"], strict=True))
+        data[0].update(identity, code=REVIEWED_OWNER_CODE)
+        data[0]["exchanges"][0].update(identity)
     return data
 
 
@@ -42,7 +55,7 @@ def batch(amount):
 @pytest.mark.parametrize("release", ("2025", "2026", "native2026"))
 @pytest.mark.parametrize("amount", (-10, 0, 10))
 def test_stock_keeps_kg_sign_uncertainty_formula_metadata_and_separate_emissions(version, release, amount):
-    data = batch(amount)
+    data = batch(amount, reviewed_owner=True)
     original = deepcopy(data)
     inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", version))
     result = inventory.migrate_background(target_context(release), policy=POLICY)
@@ -72,23 +85,18 @@ def test_stock_keeps_kg_sign_uncertainty_formula_metadata_and_separate_emissions
                 "caller_metadata",
             )
         )
-    warnings = [i for i in result.last_migration_report.issues if i.code == "migration.technosphere_information_loss"]
-    assert len(warnings) == 4
-    assert all(
-        "full hot-rolled material" in i.message and "no separate rolling input" in i.message and "GLO/RoW" in i.message
-        for i in warnings
-    )
+    approvals = [i for i in result.last_migration_report.issues if i.code == "migration.uvek_supplier_quality_approved"]
+    assert {i.details["rule_id"] for i in approvals} == {STOCK_MARKET, STOCK_PRODUCER}
+    assert {i.details["confidence"] for i in approvals} == {"medium"}
     assert inventory.data == data == original
 
 
-def test_stock_proxy_requires_loss_acceptance_and_preserves_foreground_ownership():
+def test_stock_producer_approval_requires_reviewed_consumer_and_preserves_foreground_ownership():
     data = batch(-1)
     before = deepcopy(data)
     inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12"))
-    with pytest.raises(MigrationError):
-        inventory.migrate_background(
-            target_context("2025"), policy=MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
-        )
+    with pytest.raises(MigrationError, match="limited to its reviewed foregrounds"):
+        inventory.migrate_background(target_context("2025"), policy=MigrationPolicy.permissive())
     assert inventory.data == before
     for source in SOURCES:
         record = dict(zip(FIELDS, source, strict=True))

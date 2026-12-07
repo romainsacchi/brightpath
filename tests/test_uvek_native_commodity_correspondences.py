@@ -63,11 +63,10 @@ def catalog_provider():
 def candidate_resource():
     # Exercise the normal manifest-backed production loader.
     resource = load_uvek_technosphere_resource()
-    selected = select_profile_sign_rules(resource, SOURCE.technosphere)
-    expected = {**EXPECTED, SILICA_MARKET: {"recipe_ref": SILICA_RECIPE}}
-    assert {r["id"]: r["target"] for r in selected["replace"] if r["id"] in IDS} == expected
     before = json.dumps(resource, sort_keys=True)
-    yield resource
+    selected = select_profile_sign_rules(resource, SOURCE.technosphere)
+    assert {r["id"]: r["target"] for r in selected["replace"] if r["id"] in IDS} == EXPECTED
+    yield selected
     assert json.dumps(resource, sort_keys=True) == before
 
 
@@ -77,12 +76,22 @@ def candidate(candidate_resource):
 
 
 def document(rule):
+    dataset_metadata = {"comment": "Synthetic migration fixture, never published or serialized."}
     process = {
         "name": "Private supplier correction regression",
         "reference product": "Synthetic service",
         "location": "GLO",
         "unit": "unit",
     }
+    if rule["id"] == "bp-dbd744f486420f56":
+        # The direct silica approval includes the CLIC sandblasting service.
+        dataset_metadata["code"] = "acb0385488a72574e636e571a77ef702"
+        process = {
+            "name": "sand blasting",
+            "reference product": "sand blasting",
+            "location": "RER",
+            "unit": "square meter",
+        }
     exchange = {
         **rule["source"],
         "type": "technosphere",
@@ -100,7 +109,7 @@ def document(rule):
         data=[
             {
                 **process,
-                "comment": "Synthetic migration fixture, never published or serialized.",
+                **dataset_metadata,
                 "parameters": [{"name": "dose", "amount": -2.5}],
                 "exchanges": [{**process, "type": "production", "amount": 1.0}, exchange],
             }
@@ -136,10 +145,10 @@ def test_consent_selects_exact_supplier_preserving_type2_and_original_profile(
         if k not in ["name", "reference product", "location", "unit"]
     )
     assert result.value.data[0]["parameters"] == before[0]["parameters"]
-    expected_issue = (
-        "migration.technosphere_information_loss" if rule_id == SILICA_MARKET else "migration.heuristic_mapping"
-    )
-    assert expected_issue in {issue.code for issue in result.report.issues}
+    assert "migration.heuristic_mapping" in {issue.code for issue in result.report.issues}
+    (approval,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_approved"]
+    assert approval.details["rule_id"] == rule_id
+    assert approval.details["confidence"] == "medium"
 
 
 @pytest.mark.parametrize("rule_id", IDS)

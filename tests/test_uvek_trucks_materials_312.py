@@ -18,6 +18,11 @@ REVIEW = json.loads((DATA_DIR / "export/uvek_trucks_materials_312_review.json").
 ROWS = REVIEW["records"] + REVIEW["additional_approvals"]
 PRIOR = [(op, scope) for op in REVIEW["preserved_prior_approval_operations"] for scope in op["scopes"]]
 FIELDS = ("name", "reference product", "location", "unit")
+CURRENT_PLANT_GATE_TARGETS = {
+    "bp-0cdecef35c6741e6": "Sodium chloride, powder, at plant",
+    "bp-f0abe48d8c3176d4": "Steel, converter, unalloyed, at plant",
+    "bp-975df496dad5c2a7": "Polyurethane, rigid foam, at plant",
+}
 
 
 def policy(approved=True):
@@ -48,19 +53,28 @@ def test_signed_material_demands_keep_units_statistics_and_delivery(amount, unce
     result = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12")).migrate_background(
         contexts("uvek", release).background, policy=policy()
     )
-    assert data == original and len(result.data) == 14
+    assert data == original
     helpers = {a["brightpath_conversion"]["recipe_id"]: a for a in result.data[1:]}
+    assert helpers.keys() == {
+        row["target"]["recipe_ref"]
+        for row in ROWS
+        if "recipe_ref" in row["target"] and row["rule_id"] not in CURRENT_PLANT_GATE_TARGETS
+    }
     for edge, old, row in zip(result.data[0]["exchanges"][1:], original[0]["exchanges"][1:], ROWS, strict=True):
         for key in ("amount", "loc", "scale", "formula", "negative", "minimum", "maximum", "uncertainty type"):
             if key in old:
                 assert edge[key] == old[key]
+        if name := CURRENT_PLANT_GATE_TARGETS.get(row["rule_id"]):
+            assert tuple(edge[key] for key in FIELDS) == (name, name, "RER", "kilogram")
+            continue
         target = row["target"]
         if "recipe_ref" in target:
             recipe = target["recipe_ref"]
             target = helpers[recipe]
             expected = REVIEW["recipes"][recipe]["inputs"]
             assert len(target["exchanges"]) == len(expected) + 1
-            assert len(row["source_component_checksums"]) == len(expected)
+            if "source_component_checksums" in row:
+                assert len(row["source_component_checksums"]) == len(expected)
             for actual, raw in zip(target["exchanges"][1:], expected, strict=True):
                 assert all(actual[k] == value for k, value in raw.items())
             assert not target["brightpath_conversion"].get("source_input_omissions")
@@ -70,9 +84,6 @@ def test_signed_material_demands_keep_units_statistics_and_delivery(amount, unce
             supplies = [e for e in target["exchanges"][1:] if e["unit"] == "kilogram"]
             assert sum(e["amount"] for e in supplies) == pytest.approx(1)
             assert not target["brightpath_conversion"].get("zero_burden")
-            if "sodium chloride" in row["source"]["name"]:
-                assert len(supplies) == 4
-                assert all(e["name"] == "Sodium chloride, powder, at plant" for e in supplies)
             if "flexible foam" in row["source"]["name"]:
                 assert [e["amount"] for e in supplies] == [0.4, 0.2, 0.4]
                 assert all(e["name"] == "Polyurethane, flexible foam, at plant" for e in supplies)

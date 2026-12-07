@@ -21,22 +21,8 @@ def operation(request):
     if request.param == "technosphere":
         source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.12", "cutoff"), source_bio)
         target = BackgroundContext(native, source_bio)
-        available = provider.load_technosphere(source.technosphere).identities
-        bridge = next(
-            row for row in load_uvek_release_resources("technosphere") if row["source_profiles"][0]["version"] == "2025"
-        )
-        reachable = {
-            tuple(rule["source"][key] for key in ("name", "reference product", "location", "unit"))
-            for rule in bridge["replace"]
-            if rule["source"]["unit"] == rule["target"]["unit"]
-        }
-        rule = next(
-            row
-            for row in load_uvek_technosphere_resource()["replace"]
-            if tuple(row["source"][key] for key in ("name", "reference product", "location", "unit")) in available
-            and tuple(row["target"][key] for key in ("name", "reference product", "location", "unit")) in reachable
-            and row.get("conversion_factor", 1) == 1
-        )
+        # Swiss low-voltage delivery has an approved 2025 supplier and a 2026 bridge.
+        rule = next(row for row in load_uvek_technosphere_resource()["replace"] if row["id"] == "bp-fe65c4020c8f8f4b")
         flow = {**rule["source"], "type": "technosphere"}
     else:
         legacy = TechnosphereProfile("uvek", "2025", "cutoff")

@@ -296,19 +296,22 @@ def validate_migration_resource(resource: dict) -> None:
                 decision = entry["review"]
                 omission = entry.get("operation") == "delete"
                 credit = decision.get("role_conversion") == "recovery_credit"
-                if "target" in entry:
-                    recipe = resource["recipes"].get(entry["target"]["recipe_ref"])
-                    if (
-                        operation != "replace"
-                        or decision["status"] != "verified"
-                        or omission
-                        or credit
-                        or recipe is None
-                        or recipe["unit"] != rule["source"]["unit"]
-                    ):
-                        raise MigrationError(
-                            "Profile recipe targets require a verified replacement and a unit-compatible recipe."
-                        )
+                target = entry.get("target")
+                if target is not None:
+                    if operation != "replace" or decision["status"] != "verified" or omission or credit:
+                        raise MigrationError("Profile target overrides require a verified replacement.")
+                    if "recipe_ref" in target:
+                        recipe = resource["recipes"].get(target["recipe_ref"])
+                        if recipe is None or recipe["unit"] != rule["source"]["unit"]:
+                            raise MigrationError("Profile recipe targets require a unit-compatible recipe.")
+                    else:
+                        _identity(target, axis)
+                if "technosphere_information_loss" in entry and (
+                    target is None or not rule.get("technosphere_information_loss")
+                ):
+                    raise MigrationError(
+                        "Clearing a shared loss finding requires a verified replacement target override."
+                    )
                 if omission or credit:
                     review = resource["reviews"].get(entry["review_ref"], {})
                     if (
@@ -408,7 +411,7 @@ def validate_migration_resource(resource: dict) -> None:
     for rule in resource["replace"]:
         profiles = rule.get("reference_flow_sign_review", {}).get("profiles", [])
         if rule["target"].get("recipe_ref") in zero_recipes and not profiles:
-            raise MigrationError("Zero-burden recipes require exact positive-reference cut-off profile approvals.")
+            raise MigrationError("Zero-burden recipes require exact signed cut-off profile approvals.")
         for entry in profiles:
             recipe_id = entry.get("target", rule["target"]).get("recipe_ref")
             if recipe_id not in zero_recipes:
@@ -421,17 +424,19 @@ def validate_migration_resource(resource: dict) -> None:
                 or entry["source_profile"].get("family") != "ecoinvent"
                 or entry["source_profile"].get("system_model") != "cutoff"
                 or review.get("status") != "verified"
-                or review.get("source_sign") != 1
+                or review.get("source_sign") not in (-1, 1)
                 or review.get("target_sign") != 1
-                or entry.get("conversion_factor") != 1
+                or entry.get("conversion_factor") != review["source_sign"]
                 or entry.get("operation")
                 or not shared_review.get("rationale")
                 or not shared_review.get("evidence")
             ):
-                raise MigrationError("Zero-burden recipes require exact positive-reference cut-off profile approvals.")
+                raise MigrationError("Zero-burden recipes require exact signed cut-off profile approvals.")
             approved_zero_recipes.add(recipe_id)
-            profile_key = tuple(entry["source_profile"].get(k) for k in ("family", "version", "system_model"))
-            zero_approvals[rule["id"], profile_key] = entry
+            # A signed waste handoff is a direct endpoint, not a stock that another recipe can consume.
+            if review["source_sign"] == 1:
+                profile_key = tuple(entry["source_profile"].get(k) for k in ("family", "version", "system_model"))
+                zero_approvals[rule["id"], profile_key] = entry
     if approved_zero_recipes != zero_recipes:
         raise MigrationError("Every zero-burden recipe needs an approved direct source correspondence.")
     visiting, visited = set(), set()
@@ -578,19 +583,26 @@ def validate_migration_resource(resource: dict) -> None:
 
 
 def dumps_migration_resource(resource: dict) -> str:
-    """Serialize a canonical resource deterministically with compact rule entries."""
+    """Serialize a canonical resource deterministically with compact entries."""
     validate_migration_resource(resource)
+    compact_forward = resource["name"] == "ecoinvent-3.x-to-uvek-2025-technosphere"
+    entry_options = {"sort_keys": True, "ensure_ascii": False, "allow_nan": False}
+    if compact_forward:
+        entry_options["separators"] = (",", ":")
     fields = []
     for key in sorted(k for k in resource if k != "_path"):
         value = resource[key]
-        if key in ("replace", "disaggregate", "delete") and value:
+        if compact_forward and key in ("recipes", "reviews") and value:
             rendered = (
-                "[\n"
+                "{\n"
                 + ",\n".join(
-                    "    " + json.dumps(rule, sort_keys=True, ensure_ascii=False, allow_nan=False) for rule in value
+                    f"    {json.dumps(record_id, ensure_ascii=False)}: {json.dumps(record, **entry_options)}"
+                    for record_id, record in sorted(value.items())
                 )
-                + "\n  ]"
+                + "\n  }"
             )
+        elif key in ("replace", "disaggregate", "delete") and value:
+            rendered = "[\n" + ",\n".join("    " + json.dumps(rule, **entry_options) for rule in value) + "\n  ]"
         else:
             rendered = json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False).replace(
                 "\n", "\n  "

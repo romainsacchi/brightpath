@@ -349,7 +349,13 @@
                   "source_profile": {"$ref": "#/$defs/profile"},
                   "review": {"$ref": "#/$defs/reference_sign_decision"},
                   "conversion_factor": {"type": "number", "not": {"const": 0}},
-                  "target": {"$ref": "#/$defs/recipe_ref"},
+                  "target": {
+                    "oneOf": [
+                      {"$ref": "#/$defs/recipe_ref"},
+                      {"$ref": "#/$defs/identity", "not": {"required": ["recipe_ref"]}}
+                    ]
+                  },
+                  "technosphere_information_loss": {"type": "null"},
                   "operation": {"const": "delete"},
                   "approved_omission": {"const": true},
                   "review_ref": {"type": "string", "minLength": 1}

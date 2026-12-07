@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
@@ -24,17 +25,38 @@ CASES = [(row, profile) for row in review.SOURCES.values() for profile in row["p
 STOCK = next(row for row in review.SOURCES.values() if row["kind"] == "stock")
 
 
-def test_retired_parent_audit_replays_without_requiring_executable_retired_helpers():
+@pytest.mark.parametrize("changed_binding", [False, True])
+def test_retired_parent_audit_replays_without_requiring_executable_retired_helpers(changed_binding):
     import json
 
-    from brightpath.migrations.resources import load_uvek_technosphere_resource
+    from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 
-    resource = load_uvek_technosphere_resource()
+    active = load_uvek_technosphere_resource()
+    resource = deepcopy(load_uvek_technosphere_history())
+    # These three predecessors predate the newer 3.12 lorry and rail reviews.
+    # The authoring validator still checks every exact archived binding hash.
+    fixture_path = Path(__file__).parent / "fixtures/uvek_digester_stock_freight_predecessors.json"
+    predecessors = {row["id"]: row for row in json.loads(fixture_path.read_text())["rules"]}
+    assert predecessors.keys() <= {row["id"] for row in resource["replace"]}
+    resource["replace"] = [predecessors.get(row["id"], row) for row in resource["replace"]]
+    if changed_binding:
+        predecessor = predecessors["bp-d927cae0a698b9b7"]
+        version = next(
+            entry
+            for entry in predecessor["reference_flow_sign_review"]["profiles"]
+            if entry["source_profile"]["version"] == "3.12"
+        )
+        version["review"]["reason"] += " Changed."
     ledger = json.loads((review.ROOT / "brightpath/data/export/uvek_reference_flow_sign_review.json").read_text())[
         "resources"
     ][resource["name"]]
     retired = review.APPROVAL["retired_helper_bodies"]
-    assert len(retired) == 7 and not set(retired).intersection(resource["recipes"])
+    assert len(retired) == 7 and not set(retired).intersection(active["recipes"])
+    assert not set(retired).intersection(resource["recipes"])
+    if changed_binding:
+        with pytest.raises(ValueError, match="Digester-sludge freight decision changed"):
+            review.validate_bindings(resource, ledger)
+        return
     review.validate_bindings(resource, ledger)
     for row in review.SOURCES.values():
         prior = ledger[row["id"]]

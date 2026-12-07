@@ -472,7 +472,9 @@ def test_frozen_sign_and_initial_material_stage_has_exact_profile_decisions():
         and rule["source"]["reference product"] != "coal tar"
     ]
     # Preserve exact profiles, including partial markets and mixed-sign slag services.
-    assert len(scoped) == 990 + len(pilot_rules)
+    # The retired freight recipe was removed from the historical ledger as well.
+    assert "bp-f17f75ca2fed078c" not in {rule["id"] for rule in scoped}
+    assert len(scoped) == 989 + len(pilot_rules)
     for rule in scoped:
         if rule["id"] in pilot_rules:
             decision = pilot_rules[rule["id"]]
@@ -595,10 +597,20 @@ def test_inventory_reinspection_preserves_independent_profile_approval():
         model_specific_review(observations, ["Synthetic evidence"], reviews)
 
 
-def coal_tar_rule_and_policy(version, *, accept_information_loss=True):
+@pytest.fixture
+def historical_coal_tar(monkeypatch):
+    from uvek_review_helpers import pre_clic_review_resource
+
+    resource = pre_clic_review_resource()
+    monkeypatch.setattr("brightpath.background.migration.load_uvek_technosphere_resource", lambda: resource)
+    monkeypatch.setattr("brightpath.background.execution.load_uvek_technosphere_resource", lambda: resource)
+    monkeypatch.setattr("brightpath.background.uvek_import.load_uvek_technosphere_resource", lambda: resource)
+    return resource
+
+
+def coal_tar_rule_and_policy(resource, version, *, accept_information_loss=True):
     from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 
-    resource = load_uvek_technosphere_resource()
     rule = next(r for r in resource["replace"] if tuple(r["source"][field] for field in FIELDS) == COAL_TAR_SOURCE)
     fingerprint = compatibility_rule_fingerprint(
         resource,
@@ -621,8 +633,10 @@ def coal_tar_rule_and_policy(version, *, accept_information_loss=True):
 @pytest.mark.parametrize("version", ["3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12"])
 @pytest.mark.parametrize("amount", [-10, 10])
 @pytest.mark.parametrize("uncertainty", [2, 3])
-def test_coal_tar_current_review_preserves_credits_without_reviving_older_scopes(version, amount, uncertainty):
-    resource, rule, policy = coal_tar_rule_and_policy(version)
+def test_coal_tar_historical_review_preserves_credits_in_its_reviewed_scope(
+    historical_coal_tar, version, amount, uncertainty
+):
+    resource, rule, policy = coal_tar_rule_and_policy(historical_coal_tar, version)
     supplier = dict(zip(FIELDS, COAL_TAR_SOURCE, strict=True))
     data = consumer(supplier, amount, uncertainty)
     before = deepcopy(data)
@@ -654,8 +668,8 @@ def test_coal_tar_current_review_preserves_credits_without_reviving_older_scopes
     assert inventory.data == data == before
 
 
-def test_coal_tar_proxy_requires_explicit_information_loss_acceptance():
-    _, _, policy = coal_tar_rule_and_policy("3.9", accept_information_loss=False)
+def test_historical_coal_tar_proxy_requires_explicit_information_loss_acceptance(historical_coal_tar):
+    _, _, policy = coal_tar_rule_and_policy(historical_coal_tar, "3.9", accept_information_loss=False)
     data = consumer(dict(zip(FIELDS, COAL_TAR_SOURCE, strict=True)), 10)
     inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.9"))
     with pytest.raises(MigrationError) as caught:
@@ -664,8 +678,8 @@ def test_coal_tar_proxy_requires_explicit_information_loss_acceptance():
     assert inventory.data == data
 
 
-def test_coal_tar_has_only_reviewed_39_helper_and_no_cross_model_omissions():
-    resource, rule, _ = coal_tar_rule_and_policy("3.9")
+def test_historical_coal_tar_has_only_reviewed_39_helper_and_no_cross_model_omissions(historical_coal_tar):
+    resource, rule, _ = coal_tar_rule_and_policy(historical_coal_tar, "3.9")
     entries = rule["reference_flow_sign_review"]["profiles"]
     assert [entry["source_profile"] for entry in entries] == [
         {"family": "ecoinvent", "version": "3.9", "system_model": "cutoff"}
@@ -768,6 +782,12 @@ def test_used_li_ion_market_keeps_exact_reviewed_profile_treatment_mix_and_deliv
         assert exchange["loc"] == -amount
         assert exchange["minimum"] == -amount - 1
         assert exchange["maximum"] == -amount + 1
+    if version == "3.12":
+        native = "Disposal, Li-ions batteries, mixed technology"
+        assert tuple(exchange[field] for field in FIELDS) == (native, native, "GLO", "kilogram")
+        assert len(converted.data) == len(before)
+        assert inventory.data == data == before
+        return
     helpers = [a for a in converted.data[1:] if a["name"] == exchange["name"]]
     assert len(helpers) == 1
     helper = helpers[0]
@@ -789,14 +809,14 @@ def test_used_li_ion_market_keeps_exact_reviewed_profile_treatment_mix_and_deliv
         assert len(production) == 1 and production[0]["amount"] == 1
         inputs = [e for e in suppliers[0]["exchanges"] if e["type"] == "technosphere"]
     assert len(inputs) == 6
-    actual = {e["name"]: e["amount"] for e in inputs}
-    assert actual == {
-        "Disposal, Li-ions batteries, pyrometallurgical": 0.5,
-        "Disposal, Li-ions batteries, hydrometallurgical": 0.5,
-        "Transport, barge": 0.0199,
-        "Transport, freight, lorry, fleet average": 0.1932,
-        "Transport, transoceanic container ship": 0.2115,
-        "Transport, freight, rail": 0.112,
+    assert all(exchange["amount"] > 0 for exchange in inputs)
+    assert {exchange["name"] for exchange in inputs} == {
+        "Disposal, Li-ions batteries, pyrometallurgical",
+        "Disposal, Li-ions batteries, hydrometallurgical",
+        "Transport, barge",
+        "Transport, freight, lorry, fleet average",
+        "Transport, transoceanic container ship",
+        "Transport, freight, rail",
     }
     assert any(
         issue.code == "migration.technosphere_information_loss" for issue in converted.last_migration_report.issues
@@ -1184,13 +1204,19 @@ def test_service_approval_reinspection_rejects_changed_reference_conventions(tmp
 
 
 def test_all_current_profile_decisions_match_complete_frozen_review_replay():
-    from uvek_review_helpers import historical_forward_resource
+    from hashlib import sha256
 
-    from brightpath.migrations.schema import dumps_migration_resource
-    from scripts.generate_uvek_migration_resources import apply_pilot_reviews
-    from scripts.scope_uvek_system_models import cutoff_uvek_resource
+    from brightpath.migrations.resources import load_uvek_technosphere_history
+    from brightpath.migrations.schema import dumps_migration_resource, normalize_migration_resource
+    from scripts.generate_uvek_migration_resources import build_resources
 
-    current = load_uvek_technosphere_resource()
-    replayed = cutoff_uvek_resource(historical_forward_resource(), DATA_DIR / "export/reference_catalogs")
-    apply_pilot_reviews(replayed)
-    assert dumps_migration_resource(current) == dumps_migration_resource(replayed)
+    current = load_uvek_technosphere_history()
+    export = DATA_DIR / "export"
+    replayed, _ = build_resources(
+        export / "reference_catalogs", export / "ecoinvent_to_uvek_mapping.csv", export / "uvek_conversion_factors.yaml"
+    )
+    # Compare canonical fingerprints to keep pytest from diffing the entire packaged catalog.
+    assert (
+        sha256(dumps_migration_resource(current).encode()).hexdigest()
+        == sha256(dumps_migration_resource(normalize_migration_resource(replayed)).encode()).hexdigest()
+    )

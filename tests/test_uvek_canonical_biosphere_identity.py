@@ -275,6 +275,7 @@ def test_alias_units_and_idempotent_selection_do_not_mutate_resources():
     step = report("3.6")
     _apply_biosphere_rules(data, original, "forward", step)
     assert not step.issues and data[0]["exchanges"][0]["unit"] == "kilogram"
+    data[0]["exchanges"][0]["categories"].append("caller mutation")
     assert json.dumps(original, sort_keys=True) == frozen
 
 
