@@ -332,6 +332,80 @@ def test_parana_pine_preserves_forest_mill_and_port_boundaries_without_approving
     } == dict.fromkeys(rejected, "reject")
 
 
+def test_fertiliser_acid_construction_approval_does_not_extend_to_acid_or_rock_supplies():
+    construction = rule("bp-4687e1740359cd2d")["source"]
+    doc = foreground({**construction, "type": "technosphere", "amount": 2})
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    _, output = result.value.data[0]["exchanges"]
+    assert (output["name"], output["location"], output["unit"], output["amount"]) == (
+        "Phosphoric acid plant, fertiliser grade",
+        "US",
+        "unit",
+        2,
+    )
+
+    rejected = (
+        "bp-dd358bf0c51c6bef",
+        "bp-2a67efbc66942c3c",
+        "bp-85e85050112dd076",
+        "bp-13f3a0f8dfd2252b",
+        "bp-0425b769f39e0c75",
+        "bp-73062d9bc205e3c5",
+    )
+    mixed = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in rejected))
+    before = deepcopy(mixed.data)
+    blocked = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is mixed and not blocked.report.changes
+    assert mixed.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
+@pytest.mark.parametrize(
+    "pipe,code",
+    [
+        ("distribution", "7b4f5f8aa2a4569080b30a9b446bc3b0"),
+        ("transmission", "b30a81d3da6d5068b1b12c2fddd55499"),
+    ],
+)
+def test_mixed_orthophosphate_does_not_replace_trisodium_phosphate_in_pipe_cleaners(pipe, code):
+    owner = {
+        "name": f"aluminium-zinc-silicon coating production, hot-dip, on {pipe} pipe",
+        "reference product": f"aluminium-zinc-silicon coating, on {pipe} pipe",
+        "location": "RER",
+        "unit": "kilogram",
+    }
+    keys = ("bp-c8f438394c9afbf2", "bp-efbb41b821c6445a")
+    doc = foreground().replace(
+        data=[
+            {
+                **owner,
+                "code": code,
+                "exchanges": [
+                    {**owner, "type": "production", "amount": 1},
+                    {**rule(keys[0])["source"], "type": "technosphere", "amount": 0.2},
+                    {**rule(keys[1])["source"], "type": "technosphere", "amount": 0.3},
+                ],
+            }
+        ]
+    )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(keys, "reject")
+
+
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
     swiss = ("bp-44e02e4e60488a5b", "bp-78f4ab87cde39af1", "bp-b4b77762d1223684")
     regional = ("bp-ff93f645ff72572d", "bp-276abeb30f7a391b", "bp-da3261bfb78e99ef")

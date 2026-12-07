@@ -16242,10 +16242,10 @@
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 7},"identity": ["mine construction, phosphate rock","mine infrastructure, phosphate rock","US","unit"],"inventory_sha256": "34ebb7095118a75e1007bb838d1dda6a9ccca863bf633259aefc9cd8485f2ec9","metadata_sha256": "292f122cc8b6fd0c271494fb4504a20ae1127a016c016b2237ec5e163999c364","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "phosphate rock mine design capacity",
+      "disposition": "reject",
+      "family": "Moroccan mine does not represent the larger weighted infrastructure",
       "fingerprint": "06738c512672f7f5f9cf22a7853195fc795f08f5a52cda5f3359e823dd2e15a6",
-      "reason": "The source uses a mine model or market with substantial differences in plant, steel and conveyor requirements from the proposed Moroccan construction unit. The comparable mine capacity or lifetime basis needs confirmation.",
+      "reason": "The immobile infrastructure market has no delivery, but blends three mine designs. The majority design is Rest-of-World and has substantially more conveyor belt, steel pipe and hall area than the native Moroccan mine. The individually approved Moroccan and US designs do not cover that dominant third branch. One Moroccan mine is not the global construction market. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for mine infrastructure, phosphate rock","mine infrastructure, phosphate rock","GLO","unit"],"inventory_sha256": "f88d66dbc3fd51bc750de16683d318d35ea5b4e4ae5fd67c0688aa0b1716718d","metadata_sha256": "902351be7115aed27b00c908e0634dee12dda2d5fdb50f2c428e2e2dce96b280","reference_outputs": [[1.0,true]]
         },
@@ -53473,12 +53473,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for phosphate rock, beneficiated","phosphate rock, beneficiated","RoW","kilogram"],"inventory_sha256": "442a78aaaec7f41772679bf6883d65835db03ebe0eb6c4d6a3ed85c8fbd3eaad","metadata_sha256": "d562e8ede07d97d10963fd7fbec38d747995f13ac61c5a097c824b335f5599f9","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for phosphate rock, beneficiated","phosphate rock, beneficiated","US","kilogram"],"inventory_sha256": "dc1bef208ce8157c088e5d6a8824e4f1e2f077b0dea90317f82d252a85159453","metadata_sha256": "18ad8e54e8d17225fed257810afefdb213bd7009a800d596e8564fdbadbfab1f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 10},"identity": ["Phosphate rock mine","Phosphate rock mine","MA","unit"],"inventory_sha256": "44abd08baeaa682a119c395f2ed91aa72a6d372e8f245c631cf39a572a04aa83","metadata_sha256": "baf32516b5151f11e76ee08d17eeb8af9b34f70c1f056789ab8cb8adfe39bac9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "phosphate rock origin and delivery boundary",
+      "disposition": "reject",
+      "family": "beneficiated rock nutrient mass does not preserve delivered rock supply",
       "fingerprint": "6823c34adf54249379e03df9697caeb459e1baa9be6d83d77cf301d19e28a389",
-      "reason": "The source supplies phosphorus as P2O5 from beneficiated rock after regional procurement and freight. The UVEK reference is Moroccan dry beneficiated rock reported as P2O5 at plant. The remaining question is whether the rock composition and freight in the target inventory cover the same delivered service.",
+      "reason": "Both references express the phosphate rock nutrient as positive kilograms of P2O5. Neither represents fertiliser application to soil. Ecoinvent supplies beneficiated rock through a combination of Rest-of-World, US and Moroccan markets with delivery, including maritime, inland and land freight. The UVEK rock comes from a single Moroccan mine. Its rail, road and sea legs are for beneficiation inputs and imported equipment, rather than the source rock delivery. Preserve regional procurement and finished rock transport; do not replace them with factory inputs. Reject this supply mapping without changing native Moroccan plant-gate approvals. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=51 (regional rock procurement and nutrient inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["nutrient supply from phosphate rock, beneficiated","inorganic phosphorus fertiliser, as P2O5","RoW","kilogram"],"inventory_sha256": "72016a05568d0f3fa19f5d266afe249d734ccaaea0dc8e85b1067d4063aa4de9","metadata_sha256": "052e4502d0afe57bbbde2dc7625d2fcce514157046d5b5f2b7a61a10e782b252","reference_outputs": [[1.0,true]]
         },
@@ -108534,10 +108542,26 @@
       }
     },
     "bp-2a67efbc66942c3c": {
-      "disposition": "pending",
-      "family": "active fertiliser-grade phosphoric acid",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 7},"identity": ["phosphoric acid production, dihydrate process","phosphoric acid, fertiliser grade, without water, in 70% solution state","MA","kilogram"],"inventory_sha256": "c6672248968344077b7d263fe94b7c8bea4b556ddfd5088a5fbc8989cff03293","metadata_sha256": "c13b723b4834b7227121b9b928aaea552f9bf1ceb6866e1fee462478d62cf593","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 7},"identity": ["phosphoric acid production, dihydrate process","phosphoric acid, fertiliser grade, without water, in 70% solution state","US","kilogram"],"inventory_sha256": "ec9a8416e28cc04213c74788db842c7d123065215fdca859b68184e4421fff29","metadata_sha256": "b50941b888e981921b59a6af85eeda5665c7ef376fad4ad388da50e43882a56a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["phosphoric acid production, dihydrate process","phosphoric acid, fertiliser grade, without water, in 70% solution state","RER","kilogram"],"inventory_sha256": "c058fde489cae7cc7a6b70e30427d889b8ff334666202a0328390b89a43de8e5","metadata_sha256": "b907fc615a414f5fd3cb3a63e1a637bf888b243985ebc8452c5df5c5abde7f2b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for phosphate rock, beneficiated","phosphate rock, beneficiated","RoW","kilogram"],"inventory_sha256": "442a78aaaec7f41772679bf6883d65835db03ebe0eb6c4d6a3ed85c8fbd3eaad","metadata_sha256": "d562e8ede07d97d10963fd7fbec38d747995f13ac61c5a097c824b335f5599f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste gypsum","waste gypsum","RoW","kilogram"],"inventory_sha256": "2714126ecb19cf4c173a0c26887e32a5dd4325e20202627d3a00aa7c9f73be7f","metadata_sha256": "c0deda7f3fab03c7329f7677d68a93df13f0654e4a61be2780fea26aec919a7c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 9},"identity": ["Phosphoric acid, fertiliser grade, 70% in H2O, at plant","Phosphoric acid, fertiliser grade, 70% in H2O, at plant","MA","kilogram"],"inventory_sha256": "451f7b2c0a3c0ddf83545d07d6376dbd0db76a15ebb4f7bb081df614e8bd3826","metadata_sha256": "dc0d687480f1bb83eb2e47a3cb5244c0be84e0e27f42c6ef14e25106e4826eec","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 10},"identity": ["Phosphoric acid, fertiliser grade, 70% in H2O, at plant","Phosphoric acid, fertiliser grade, 70% in H2O, at plant","US","kilogram"],"inventory_sha256": "e1a4406dd06a58e44ee4b4f9bfdfe086fb4913d19ad8d837697f025c7bfff23c","metadata_sha256": "96482796443848b4033e0b39cc3f376a552c684485d1a34b37e3a2babb5349eb","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "fertiliser acid active mass matches but wet-process and gypsum chains differ",
       "fingerprint": "82385fb1d2894d507b225cc20945f5cdc15a0efa87baf2fd8038535656b9098c",
-      "reason": "Both references supply fertiliser-grade phosphoric acid. UVEK’s global mix contains only US and Moroccan dihydrate production. The source technology and local rock sourcing must be checked before replacing this regional inventory.",
+      "reason": "Both references report a positive kilogram of active fertiliser-grade acid at the plant; no correction for the stated solution concentration is needed. The Rest-of-World inventory blends US, European and Moroccan production. Its direct releases reconstruct a mix of about 83% United States, 9% Europe and 8% Morocco. The native mix excludes Europe and puts roughly 37% on Morocco. This changes the balance of phosphogypsum routes and associated releases to groundwater and the ocean. The read-only EF 3.1 comparison gives about 15% of the source water-use score and 4.8 times the source ionising-radiation score. The scores are not thresholds. Reject the whole regional substitution because the underlying route and supplier shares change; the separately approved US and Moroccan producers are unchanged. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories. | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22551/exchanges (European fertiliser acid and unit process boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 65,"production": 1,"technosphere": 85},"identity": ["phosphoric acid production, dihydrate process","phosphoric acid, fertiliser grade, without water, in 70% solution state","RoW","kilogram"],"inventory_sha256": "7b11673132b54c324c3e3a91faed9c9d5664fed899feca50f4b2e2bf6f7e4b83","metadata_sha256": "1cee7a59caa065146feab412fd157c658667b39ee8ce15688c3fd23aed36af90","reference_outputs": [[1.0,true]]
         },
@@ -175860,10 +175884,17 @@
       }
     },
     "bp-4687e1740359cd2d": {
-      "disposition": "pending",
-      "family": "fertiliser acid plant infrastructure",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 28},"identity": ["phosphoric acid factory construction, fertiliser grade","phosphoric acid factory, fertiliser grade","RoW","unit"],"inventory_sha256": "fef226a5386653164ed0781d43a5313edcbe9cabcc3d50133002ac5f42aa51bf","metadata_sha256": "414e79f5a3478e8af616fc8d6b1bdabba4bb3e097bfc2338431e1943aa4eab2b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 9},"identity": ["phosphoric acid factory construction, fertiliser grade","phosphoric acid factory, fertiliser grade","US","unit"],"inventory_sha256": "e32c81b4f90b3fb0eabb1d797b1322912481e0f4ab9aa37916a64760bf9b7114","metadata_sha256": "83aed182f600ab1eb9c5fe97e8fcb595a731b62bf710a3bfd17f1dc282571a67","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "immobile market for the same reviewed fertiliser acid facility design",
       "fingerprint": "a8dd7a5e4c9777a3aa5fc8bb7dca0933382001d8c481966890d5bdde1201aac3",
-      "reason": "Both references concern fertiliser acid plant construction. The target uses a US aggregate. Confirm the equipment coverage and capacity of the foreign construction supply.",
+      "reason": "The global market has two construction inputs, both already reviewed as the same legacy plant design. The native US-labelled inventory matches the documented throughput on the active-acid basis and the same lifetime and proxy equipment. The market adds no freight, conversion or losses. Preserve one positive construction unit. Native building material, handling and dismantling assumptions differ. This does not supply acid or represent plant operation. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for phosphoric acid factory, fertiliser grade","phosphoric acid factory, fertiliser grade","GLO","unit"],"inventory_sha256": "83a75dac22fa6e2c45ac8430fffb1620f0017d02c59a16da25aabb55dc5ae8a8","metadata_sha256": "e66626b7489c16b19ad11ee9cb858af7f9f5ed2efa7cd432116804b355330c35","reference_outputs": [[1.0,true]]
         },
@@ -283056,10 +283087,26 @@
       }
     },
     "bp-73062d9bc205e3c5": {
-      "disposition": "pending",
-      "family": "phosphate rock mine design capacity",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for building, hall, steel construction","building, hall, steel construction","GLO","square meter"],"inventory_sha256": "791c3dfd2f087aa2c57bb3d16ff8111d4825dffe526b260ef6ce88da455276c7","metadata_sha256": "3c69b2357f96c686fcce89c521ec51b172b543cdf6e734f06fc1fea73480e3c6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for conveyor belt","conveyor belt","GLO","meter"],"inventory_sha256": "b08e14d5ff229c30bcb7ed0ede8525ed64c6871b2b9f7ce0c3f6a27fcce9a380","metadata_sha256": "c2855b4628d3eea636a24f3de10d93910468f2df00f025e825c8867ada7e48d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for drawing of pipe, steel","drawing of pipe, steel","GLO","kilogram"],"inventory_sha256": "294d6c2bde6d2bf2cf70c3991511374020dda471e3c905ef6acd2b17eb42d4e1","metadata_sha256": "9d499372bf07adfe7b48029e4550abf77e353892b1d0486123a7cc7d476a91ad","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for steel, low-alloyed, hot rolled","steel, low-alloyed, hot rolled","GLO","kilogram"],"inventory_sha256": "838e967a62c80668ac6e6bbfc028720cde1bbc4c0f4208c27760c4439a540162","metadata_sha256": "f14aff7677c0917dc1d8f001bb7a1bac0d988765477c8cdfbae943435d06197f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 23},"identity": ["Building, hall, steel construction","Building, hall, steel construction","CH","square meter"],"inventory_sha256": "1c7652061a1098e851e1bcac1716c6763ec5985f2626a44c1301f88994a5364f","metadata_sha256": "59661eb95962ee1820a29844bbc29c34257b5d1a767a8dd5534b9bae88db3a2d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Conveyor belt, at plant","Conveyor belt, at plant","RER","meter"],"inventory_sha256": "5ab557830d7ffc76ea437802a0e406702ebf596cd9abfc0e39f204baa7ea5b1e","metadata_sha256": "f788e6af3581afb4ce9d69e05936c2952f3cbb4f9606162dbccf489503c6cbef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Drawing of pipes, steel","Drawing of pipes, steel","RER","kilogram"],"inventory_sha256": "77da2f0481a0ffabe8904ee2c5b9926a7f3f7fe9a53d41ee9859c37e53bfa5a2","metadata_sha256": "c5e0e7d577e9d002ed7c6bc4ae3c6dd29e41582a255ea9367244495cb1241feb","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Moroccan mine does not represent the larger weighted infrastructure",
       "fingerprint": "5510973bebdb4d63bf59cc477267439f9f5b18cbd32c3bd53a02df559089670e",
-      "reason": "The source uses a mine model or market with substantial differences in plant, steel and conveyor requirements from the proposed Moroccan construction unit. The comparable mine capacity or lifetime basis needs confirmation.",
+      "reason": "One Moroccan mine does not preserve the Rest-of-World mining and beneficiation plant design. The hall area, steel pipe and conveyor inventory are roughly a third to two fifths lower in the proposed target; the digger count does not scale with them. The shared pilot references do not justify treating this as a uniformly rescalable capacity difference. Reject this design substitution without changing the Moroccan and US mine approvals. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 8},"identity": ["mine construction, phosphate rock","mine infrastructure, phosphate rock","RoW","unit"],"inventory_sha256": "c550c574e7711a4dfd22bcb52e11ae26404cc2e93a98556787ef1b048ac56074","metadata_sha256": "7714a1f5e267e97384bf030108622509b0f8c5f9d44e88ebebc6bb46079cd3be","reference_outputs": [[1.0,true]]
         },
@@ -328231,12 +328278,20 @@
     "bp-85e85050112dd076": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for phosphate rock, beneficiated","phosphate rock, beneficiated","RER","kilogram"],"inventory_sha256": "304bf8e1c999c5cc3e4ced69d06edcb17eef629c71c4f01ff3d680521a85b6f8","metadata_sha256": "6b048cc5f74f750a363b37a38e74ae49289022504fbf4a0fa5680c15cea36c05","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 10},"identity": ["Phosphate rock mine","Phosphate rock mine","MA","unit"],"inventory_sha256": "44abd08baeaa682a119c395f2ed91aa72a6d372e8f245c631cf39a572a04aa83","metadata_sha256": "baf32516b5151f11e76ee08d17eeb8af9b34f70c1f056789ab8cb8adfe39bac9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "phosphate rock origin and delivery boundary",
+      "disposition": "reject",
+      "family": "beneficiated rock nutrient mass does not preserve delivered rock supply",
       "fingerprint": "458cf42226d4ca6c7a6ec8ca92fea1131c49489020dc49a20df41d3153d3464d",
-      "reason": "The source supplies phosphorus as P2O5 from beneficiated rock after regional procurement and freight. The UVEK reference is Moroccan dry beneficiated rock reported as P2O5 at plant. The remaining question is whether the rock composition and freight in the target inventory cover the same delivered service.",
+      "reason": "Both references express the phosphate rock nutrient as positive kilograms of P2O5. Neither represents fertiliser application to soil. Ecoinvent supplies beneficiated rock through the European market with road, rail and inland-waterway distribution. The UVEK rock comes from a single Moroccan mine. Its rail, road and sea legs are for beneficiation inputs and imported equipment, rather than the source rock delivery. Preserve regional procurement and finished rock transport; do not replace them with factory inputs. Reject this supply mapping without changing native Moroccan plant-gate approvals. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories. | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change%20report_v3%207%201_20201217.pdf#page=51 (regional rock procurement and nutrient inventories).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["nutrient supply from phosphate rock, beneficiated","inorganic phosphorus fertiliser, as P2O5","RER","kilogram"],"inventory_sha256": "44d12cd8d7453b74c8591fa03dd9b3b6b7713ba660bb13af12fef8dc91712479","metadata_sha256": "0a15293eb1a0a9ea2788ae140d2a3092009e3f4d23980f213b5dc7a727433798","reference_outputs": [[1.0,true]]
         },
@@ -483482,10 +483537,14 @@
       }
     },
     "bp-c8f438394c9afbf2": {
-      "disposition": "pending",
-      "family": "sodium phosphate species and mass basis",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 4},"identity": ["Sodium tripolyphosphate, at plant","Sodium tripolyphosphate, at plant","RER","kilogram"],"inventory_sha256": "3c81136eca4be789f74819899ac7b586a57a22ad5afb0263492e52a1b5e598a8","metadata_sha256": "d7a3586ec50378263c445cca9b3a68b64b9cdb582669035baff319031eb60c44","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "mixed sodium orthophosphate liquor is not trisodium phosphate",
       "fingerprint": "709303174ffbe39ad356d725e2e4d6d439202491bfcd7f8578bb4a65649aa376",
-      "reason": "The source names a specific sodium phosphate salt. UVEK supplies sodium phosphate ortho-liquor. Its species composition and ability to represent the source salt need confirmation.",
+      "reason": "The native metadata lists the formula and CAS of trisodium phosphate, but the inventory follows the Landbank mixed sodium orthophosphate liquor used before tripolyphosphate production. The native tripolyphosphate record links directly to this liquor. Reporting kilograms of active solids does not make that mixture pure trisodium phosphate. Reject the substitution. The generic ortho-liquor producer approvals are unchanged. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories. | https://www.dora.lib4ri.ch/empa/islandora/object/empa%3A16443/datastream/PDF/Dall%27Acqua-1999-Life_cycle_inventories_for_the-%28published_version%29.pdf#page=43 (Landbank-based sodium ortho-liquor and tripolyphosphate preparation). | https://euzepa.eu/images/5.LCIProdDet.pdf#page=44 (Landbank process diagram, sodium phosphate liquor intermediate).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 10},"identity": ["trisodium phosphate production","trisodium phosphate","GLO","kilogram"],"inventory_sha256": "854026c6f54768da2a964b0ca5adb361189c9cbd932715598d76f1dd7d0d442b","metadata_sha256": "5e217f77eb05a3901c79f8d1680718382724c060afb1aa95163350d68238586e","reference_outputs": [[1.0,true]]
         },
@@ -527916,10 +527975,22 @@
       }
     },
     "bp-dd358bf0c51c6bef": {
-      "disposition": "pending",
-      "family": "active fertiliser-grade phosphoric acid",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for phosphate rock, beneficiated","phosphate rock, beneficiated","RER","kilogram"],"inventory_sha256": "304bf8e1c999c5cc3e4ced69d06edcb17eef629c71c4f01ff3d680521a85b6f8","metadata_sha256": "6b048cc5f74f750a363b37a38e74ae49289022504fbf4a0fa5680c15cea36c05","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste gypsum","waste gypsum","Europe without Switzerland","kilogram"],"inventory_sha256": "e4326ba45240312e0ea6d805e9529abf2e3cf0258239599c373c2acb5051ac9f","metadata_sha256": "a1353483d885c351ac6166ddeb3b38be1558962470f2db013a8c7b1b78482bc9","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste gypsum","waste gypsum","CH","kilogram"],"inventory_sha256": "7e28e07cc6726f46d1ad6d4f697c7b44b9e3bd2b949e62d06c1f8db3159483a4","metadata_sha256": "d76b64ba729e0ed2e985d81b1388cd8a323b3421e3339957a90cbfe34f6cd0a6","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 9},"identity": ["Phosphoric acid, fertiliser grade, 70% in H2O, at plant","Phosphoric acid, fertiliser grade, 70% in H2O, at plant","MA","kilogram"],"inventory_sha256": "451f7b2c0a3c0ddf83545d07d6376dbd0db76a15ebb4f7bb081df614e8bd3826","metadata_sha256": "dc0d687480f1bb83eb2e47a3cb5244c0be84e0e27f42c6ef14e25106e4826eec","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 10},"identity": ["Phosphoric acid, fertiliser grade, 70% in H2O, at plant","Phosphoric acid, fertiliser grade, 70% in H2O, at plant","US","kilogram"],"inventory_sha256": "e1a4406dd06a58e44ee4b4f9bfdfe086fb4913d19ad8d837697f025c7bfff23c","metadata_sha256": "96482796443848b4033e0b39cc3f376a552c684485d1a34b37e3a2babb5349eb","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "fertiliser acid active mass matches but wet-process and gypsum chains differ",
       "fingerprint": "6bb888d0856e98ca7c36f34b86ab5ce81370143484bee59ccfc6ae1c3138d7bc",
-      "reason": "Both references supply fertiliser-grade phosphoric acid. UVEK’s global mix contains only US and Moroccan dihydrate production. The source technology and local rock sourcing must be checked before replacing this regional inventory.",
+      "reason": "Both references report a positive kilogram of active fertiliser-grade acid at the plant; no correction for the stated solution concentration is needed. The European plant model has a documented hemihydrate share and uses European purchased phosphate rock, steam and waste gypsum treatment. The target instead contains only dihydrate production in Florida and Morocco. The read-only EF 3.1 comparison gives about 16% of the source water-use score and 2.6 times the source ionising-radiation score. The scores are not thresholds. Reject the whole regional substitution because the underlying route and supplier shares change; the separately approved US and Moroccan producers are unchanged. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories. | https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22551/exchanges (European fertiliser acid and unit process boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 9},"identity": ["phosphoric acid production, dihydrate process","phosphoric acid, fertiliser grade, without water, in 70% solution state","RER","kilogram"],"inventory_sha256": "c058fde489cae7cc7a6b70e30427d889b8ff334666202a0328390b89a43de8e5","metadata_sha256": "b907fc615a414f5fd3cb3a63e1a637bf888b243985ebc8452c5df5c5abde7f2b","reference_outputs": [[1.0,true]]
         },
@@ -572027,26 +572098,16 @@
       }
     },
     "bp-efbb41b821c6445a": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "Reviewed Galvalume coating inputs",
-      "fingerprint": "e0a011f1513daab2118c010735e4cb158ddfc4b132689c51ae4dfc2c03e28271",
-      "foreground_scope_evidence": [
-        "https://zenodo.org/records/24278693",
-        "https://clic.psi.ch/datasets/aluminium-zinc-silicon-coating-production-hot-dip-on-distribution-pipe/versions/1.0.0/",
-        "https://clic.psi.ch/datasets/aluminium-zinc-silicon-coating-production-hot-dip-on-transmission-pipe/versions/1.0.0/",
-        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-12/FMP%20BREF_Final%20Version.pdf",
-        "https://www.scribd.com/document/710045756/Vdocuments-mx-12-Detergents",
-        "Zah and Hischier (2007), detergent ingredients, sodium phosphate ortho-liquor",
-        "Exact active-substance basis in the historical manufacturer and native target metadata"
-      ],
-      "foregrounds": [
-        {"code": "7b4f5f8aa2a4569080b30a9b446bc3b0","identity": ["aluminium-zinc-silicon coating production, hot-dip, on distribution pipe","aluminium-zinc-silicon coating, on distribution pipe","RER","kilogram"]
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 4},"identity": ["Sodium tripolyphosphate, at plant","Sodium tripolyphosphate, at plant","RER","kilogram"],"inventory_sha256": "3c81136eca4be789f74819899ac7b586a57a22ad5afb0263492e52a1b5e598a8","metadata_sha256": "d7a3586ec50378263c445cca9b3a68b64b9cdb582669035baff319031eb60c44","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"code": "b30a81d3da6d5068b1b12c2fddd55499","identity": ["aluminium-zinc-silicon coating production, hot-dip, on transmission pipe","aluminium-zinc-silicon coating, on transmission pipe","RER","kilogram"]
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 10},"identity": ["trisodium phosphate production","trisodium phosphate","GLO","kilogram"],"inventory_sha256": "854026c6f54768da2a964b0ca5adb361189c9cbd932715598d76f1dd7d0d442b","metadata_sha256": "5e217f77eb05a3901c79f8d1680718382724c060afb1aa95163350d68238586e","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "reason": "The two pipe-coating inventories dissolve trisodium phosphate as one active component of their cleaner. The native trisodium phosphate ortho-liquor reports kilograms of the active Na3PO4 substance, the same basis as the source product. Use the native plant model for the dissolved active ingredient. It uses its own synthesis and allocation and omits finished-product delivery. The phosphate mass and foreground water balance stay in the archived recipe without counting the full solution mass.",
+      "disposition": "reject",
+      "family": "mixed sodium orthophosphate liquor is not trisodium phosphate",
+      "fingerprint": "e0a011f1513daab2118c010735e4cb158ddfc4b132689c51ae4dfc2c03e28271",
+      "reason": "The native metadata lists the formula and CAS of trisodium phosphate, but the inventory follows the Landbank mixed sodium orthophosphate liquor used before tripolyphosphate production. The native tripolyphosphate record links directly to this liquor. Reporting kilograms of active solids does not make that mixture pure trisodium phosphate. Reject the substitution. The generic ortho-liquor producer approvals are unchanged. This withdraws the earlier approvals for CLIC 3658 and 3780. Those coating cleaner recipes specify trisodium phosphate, not generic orthophosphate. Keep their archived chemical and water quantities intact; do not silently add sodium hydroxide or change alkalinity. Evidence: Exact signed ecoinvent 3.12 cut-off and UVEK 2025 reference and connected inventories. | https://www.dora.lib4ri.ch/empa/islandora/object/empa%3A16443/datastream/PDF/Dall%27Acqua-1999-Life_cycle_inventories_for_the-%28published_version%29.pdf#page=43 (Landbank-based sodium ortho-liquor and tripolyphosphate preparation). | https://euzepa.eu/images/5.LCIProdDet.pdf#page=44 (Landbank process diagram, sodium phosphate liquor intermediate).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for trisodium phosphate","trisodium phosphate","GLO","kilogram"],"inventory_sha256": "5511bf961383d9e9a70ffc9f81e4ee21e1455d22c808d74c3c68fd44a157690b","metadata_sha256": "572031667b5fcf5d4d762840e98d8c5a9b2cb0d3946ffad2d8c8878228070fea","reference_outputs": [[1.0,true]]
         },

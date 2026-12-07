@@ -14047,9 +14047,12 @@ archived amounts.
 The distribution and transmission pipe coating inventories use the same
 conventional hydrogen supply for their protective nitrogen–hydrogen
 atmosphere. The UVEK zinc and metallurgical-grade silicon links preserve
-the alloy feed masses. The sodium phosphate inventory represents active
-trisodium phosphate in ortho-liquor, so the conversion preserves the
-cleaner's active mass and the separately modelled water. The
+the alloy feed masses. The trisodium phosphate link is now blocked for
+both records (3658 and 3780). The native record's formula and CAS label
+suggest trisodium phosphate, but its original inventory and its use in
+the UVEK tripolyphosphate chain identify a mixed orthophosphate liquor.
+That mixture cannot stand in for the specified cleaner ingredient.
+The archived chemical and water quantities are unchanged. The
 petrochemical AE7 plant provides the specified surfactant grade. It
 represents the main source production route and omits outbound delivery
 and the oil-derived fraction. The high-pressure gas link converts
@@ -14065,6 +14068,8 @@ repository link accounts for less than five percent in each of the 16 EF
 contribution can be larger within the treatment service itself. The links
 represent the published scenarios. Actual effluent composition, waste
 classification and treatment routes remain unspecified.
+`Dall’Acqua et al., Landbank-based detergent ingredients, section 4.3
+<https://www.dora.lib4ri.ch/empa/islandora/object/empa%3A16443/datastream/PDF/Dall%27Acqua-1999-Life_cycle_inventories_for_the-%28published_version%29.pdf#page=43>`_,
 `CLIC distribution-pipe coating <https://clic.psi.ch/datasets/aluminium-zinc-silicon-coating-production-hot-dip-on-distribution-pipe/versions/1.0.0/>`_,
 `European Commission ferrous metals processing BREF, chapter 5 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-12/FMP%20BREF_Final%20Version.pdf>`_,
 `ESU gas distribution inventory, chapter 5 <https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf>`_.
@@ -24711,6 +24716,25 @@ commodity and the same direct releases as their reviewed counterparts.
 The UVEK suppliers retain their own regional materials, utilities,
 freight and treatment assumptions. These decisions do not extend to
 delivered markets or add any helper inventories.
+
+The global market for fertiliser-acid plant construction also
+uses the native construction design. Its two source suppliers use the
+same legacy pilot-plant model at the same lifetime and throughput, and
+there is no finished-infrastructure transport to add. By contrast, the
+global phosphate-rock mine market mixes different mine construction
+designs, so it cannot use only the smaller Moroccan mine.
+
+The source and target fertiliser acid inventories count active
+phosphoric acid, but the same mass does not make the supply chains
+equivalent. The European source includes some hemihydrate production.
+The Rest-of-World source draws mainly on US production, while the native
+global mix assigns a much larger share to Morocco and omits Europe.
+The two regional links are blocked. The earlier approvals for the
+separate US and Moroccan plants are unchanged. The rock-based nutrient
+links are also blocked because they include regional rock procurement
+and delivery, not just beneficiation at one Moroccan mine.
+`Ecoinvent 3.12, European phosphoric acid inventory
+<https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/22551/exchanges>`_.
 
 Five other regional links preserve the specific supplied product rather
 than the local background model. The corrugated fibre-cement slab retains

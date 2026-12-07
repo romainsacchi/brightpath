@@ -8683,24 +8683,6 @@ def reviewed_clic_endpoints():
                 "Exact ecoinvent 3.12 and UVEK 2025 Swiss run-of-river generator inventories",
             ],
         },
-        "bp-efbb41b821c6445a": {
-            "target": _native("Sodium phosphate, at plant", "RER", "kilogram"),
-            "factor": 1,
-            "clear_shared_loss": True,
-            "reason": (
-                "The two pipe-coating inventories dissolve trisodium phosphate as one active component of their cleaner. "
-                "The native trisodium phosphate ortho-liquor reports kilograms of the active Na3PO4 substance, the same "
-                "basis as the source product. Use the native plant model for the dissolved active ingredient. It "
-                "uses its own synthesis and allocation and omits finished-product delivery. The phosphate mass and "
-                "foreground water balance stay in the archived recipe without counting the full solution mass."
-            ),
-            "evidence": [
-                *galvalume_evidence,
-                "https://www.scribd.com/document/710045756/Vdocuments-mx-12-Detergents",
-                "Zah and Hischier (2007), detergent ingredients, sodium phosphate ortho-liquor",
-                "Exact active-substance basis in the historical manufacturer and native target metadata",
-            ],
-        },
         "bp-7fe8308839f735bb": {
             "target": _native("Natural gas, high pressure, at consumer", "Europe without Switzerland", "megajoule"),
             "factor": UVEK_NATURAL_GAS_MJ_PER_STANDARD_CUBIC_METER,
