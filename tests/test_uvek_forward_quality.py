@@ -2001,7 +2001,7 @@ def test_iron_sinter_checks_return_fines_and_reference_moisture():
         "bp-0b777be472022fd9": ("reject", "return fines"),
         "bp-7a540cc5f8db8dcd": ("reject", "return fines"),
         "bp-614726efae9b806a": ("reject", "dry reference"),
-        "bp-18b11a3eb803a8cb": ("pending", "output moisture"),
+        "bp-18b11a3eb803a8cb": ("reject", "output moisture"),
     }
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in expected))
     original = deepcopy(doc.data)
@@ -7798,7 +7798,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-de7ee89fabca73b3", "reject", id="row-pipeline-process-loses-capacity-and-route"),
         pytest.param("bp-cd2f21b6b5c0bb59", "reject", id="ferronickel-mine-tailings-omitted"),
         pytest.param("bp-f62dd92ab7b297c6", "outside_foreground_scope", id="normal-strength-concrete-unreviewed-use"),
-        pytest.param("bp-45b288aaf76baa5a", "pending", id="molten-aluminium-inert-waste-scope"),
+        pytest.param("bp-45b288aaf76baa5a", "reject", id="molten-aluminium-inert-waste-scope"),
         pytest.param("bp-1e1bc05dded30f16", "reject", id="electronics-wafer-area-different-thickness"),
         pytest.param("bp-d9521ecfbb6552d6", "outside_foreground_scope", id="lead-free-solder-unreviewed-use"),
         pytest.param("bp-66a68dd9dc2aab4b", "pending", id="industrial-coproduct-supply-unverified"),
@@ -18646,6 +18646,48 @@ def test_rejected_energy_and_vehicle_links_do_not_execute():
         "bp-515b6d3a619d119e": "omits countries including Libya, Ghana and Sudan",
         "bp-7ea89e3a078e1f30": "applies the factors for one Airbus EC 135 VIP type",
         "bp-5362b524ceb27d65": "no identified second fate for the remainder",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, reason in cases.items():
+        assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
+
+
+def test_green_sawdust_uses_native_mill_mix_without_a_helper():
+    source = rule("bp-77fb62f005e82cca")["source"]
+    original = foreground({**source, "type": "technosphere", "amount": 3.5})
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before and len(result.value.data) == 1
+    _, exchange = result.value.data[0]["exchanges"]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "Saw dust, production mix, wet, measured as dry mass, at sawmill",
+        "RER",
+        "kilogram",
+        3.5,
+    )
+
+
+def test_wafer_refrigerant_and_metal_scope_mismatches_block_conversion():
+    cases = {
+        "bp-105399f58d23ea06": "treatment described for photovoltaic wafer residues",
+        "bp-82a9d1270b309da2": "each ten times larger",
+        "bp-834dcb7a07761826": "does not give a nickel fraction",
+        "bp-c3ec1fbbebe15dd9": "same refining grade",
+        "bp-45b288aaf76baa5a": "seven kilograms of inert waste disposal",
+        "bp-eaeaec314194e49e": "zinc at regional storage and subtracts zinc concentrate",
     }
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in cases))
     before = deepcopy(original.data)

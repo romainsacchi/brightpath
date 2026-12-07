@@ -25509,10 +25509,32 @@ graded output for both return-fines streams. Brightway therefore runs
 about 1.46 kg of the process to supply a 1 kg demand, even though the
 published inputs were already given per tonne of graded output. A
 foreground multiplier would not correct that accounting. The native
-global alternative has no such loop, but its output moisture is not
-documented. It remains pending for the global market.
+global alternative has no such loop, but its output moisture and graded
+reference are not documented. The unrestricted global market link is
+rejected without applying a dry-mass adjustment.
 `European iron and steel BAT reference, Table 3.2 <https://prtr-es.es/data/images/ironandsteel_adopted_03_2012pdf.pdf#page=121>`_,
 `FOEN steel inventories, Tables 2 and 3 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=18>`_.
+
+The global molten-aluminium market cannot reuse the proposed European
+plant. The UVEK inventory and its published table both assign seven
+kilograms of inert waste disposal per kilogram of aluminium. The newer
+industry profile reports waste on a per-tonne basis but does not correct
+the older table. Leave the candidate blocked without changing its waste
+quantity. The generic fabricated-wafer link is also blocked. Its native
+solid-waste demand is about 45 times higher per square metre and links
+to a treatment described for photovoltaic wafer residues. The individual
+logic- and memory-chip approvals still apply only to the identified
+foregrounds.
+`Liquid primary aluminium inventory, Table 3.5 <https://www.dflca.ch/inventories/Hintergrund/Stolz_Frischknecht_2016-Oekobilanz-Aluminium-Bauprodukte_v1.0-Web.pdf#page=16>`_,
+`FOEN fabricated wafer inventory <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=70>`_.
+
+The global green sawdust link uses the native European sawmill mix directly,
+without creating a helper. It preserves kilograms of dry solids in wet
+sawdust. The native share of hardwood is close to the source mix and the
+additional electricity moves sawdust to an on-site silo. This is a
+sawmill-gate proxy, not a substitute for a specific wood species or
+delivered fuel.
+`Werner sawmill inventory, section 3 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=44>`_.
 
 The same sinter process supplies European UVEK pig iron, which in
 turn supplies the reviewed cast iron. Removing just the two sinter

@@ -43321,10 +43321,10 @@
         {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 30},"identity": ["Treatment, wafer fabrication effluent, to wastewater treatment, class 2","Treatment, wafer fabrication effluent, to wastewater treatment, class 2","CH","cubic meter"],"inventory_sha256": "0461724dd45a9876e347825cdc16379f0e6f2279a205a59e842b681ad5ba669c","metadata_sha256": "a19215ec83969fd9b175885f9df8aae9e4c461c936f7df86e2906d0d9b60f19b","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "fabricated wafer feed grade and solid waste needs verification",
+      "disposition": "reject",
+      "family": "generic fabricated wafer does not verify the logic feed or solid waste",
       "fingerprint": "4ad762874efa6bc704606f8b35105c88680cc31bf267d915858f0aff6fd93f0e",
-      "reason": "The wafer inventories trace related logic fabrication data and have comparable wastewater quantities. The native incoming wafer specification is described by square wafer dimensions, and its much larger solid waste quantity is linked to a treatment described for photovoltaic wafer waste. Verify equivalence of the electronic wafer type and residue composition and mass before approving.",
+      "reason": "Both references are fabricated wafer area rather than chip packages. The native dataset describes logic fabrication using 200-mm wafers, while its incoming wafer is the electronic-grade square wafer record with a different geometry. Its solid waste goes to a treatment described for photovoltaic wafer residues. The native solid-waste input is about 45 times the source solid waste per fabricated square metre. Similar wastewater amounts do not verify the solid residue or the intended logic versus memory grade. Reject the unrestricted link. Keep the named logic- and memory-specific foreground decisions separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=70 (logic wafer inventory and boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 91},"identity": ["wafer production, fabricated, for integrated circuit","wafer, fabricated, for integrated circuit","GLO","square meter"],"inventory_sha256": "2a43dc3832e11969b722a38f4e0b62787a58c72f0108316706d126ef29be95a8","metadata_sha256": "d88b1aa6ffd26a8c94a76c62cacf072a463f67f7181ea75ec97fdb6a7e87d99c","reference_outputs": [[1.0,true]]
         },
@@ -66180,10 +66180,10 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "global iron sinter output moisture remains unverified",
+      "disposition": "reject",
+      "family": "global sinter does not verify the source moisture and graded-output basis",
       "fingerprint": "4876094fde09e93d868ba9d9eb927f5b49595fa1307aaa3aa0c872b0954c54b2",
-      "reason": "The source market passes through one positive kilogram of rest-of-world sinter with about 5% free moisture, before any separate distribution. The UVEK global process represents at-plant sinter and contains iron ore transport into production, not customer delivery. It does not contain the European self-links for return fines. Its reporting basis and output moisture are not documented, so the match remains pending rather than borrowing the European graded-output documentation. Do not infer a dry-mass correction or approve the European process as an alternative. Evidence: exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references; https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=87 (global and European models distinguished).",
+      "reason": "The market sends one kilogram of the only source sinter producer through without downstream transport. The exact reference carries about five percent free moisture. The native global plant documents raw ore freight, but does not establish output moisture or whether its reporting basis is the same graded product. Its lack of the separate European return-fines self-links does not verify those physical properties. Reject the unrestricted market link until there is direct evidence of the native reference basis. Do not choose a dry-mass factor from the source alone. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=87 (distinct global and European sinter datasets).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for iron sinter","iron sinter","GLO","kilogram"],"inventory_sha256": "0783776836ab6f9bbb31c19fca1a91ba814e08a02822e28356d1512fd9ca8fb5","metadata_sha256": "c569c0e2156ce9464071ad4be985ec53cdc0ed49fe05677cbbc24b707fd0cabe","reference_outputs": [[1.0,true]]
         },
@@ -174672,10 +174672,10 @@
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "primary-liquid-aluminium-scope",
+      "disposition": "reject",
+      "family": "European molten aluminium contains a verified but unexplained large landfill input",
       "fingerprint": "8bff65109daa4b3fe5925eb05a4c65b870e14f7b3817075d66fce53e49febda0",
-      "reason": "Both provide molten primary aluminium. The source combines regional electrolytic smelters without finished-product transport, while the target represents European smelting and assigns a large inert waste disposal exchange. The basis of that disposal exchange needs confirmation against the cited industry inventory.",
+      "reason": "Both references supply liquid primary aluminium. The exact source market combines multiple regional smelters without delivery. The native European plant includes seven kilograms of inert waste disposal per kilogram of metal. Its published inventory table repeats that quantity and cites EAA 2008. A newer EAA industry profile reports landfill waste in kilograms per tonne, but is not a correction to that older line. The gap cannot be explained as a change in finished-aluminium transport. Reject this direct global proxy and flag the native amount for verification with the provider. Do not silently divide by a thousand or edit the background dataset. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.dflca.ch/inventories/Hintergrund/Stolz_Frischknecht_2016-Oekobilanz-Aluminium-Bauprodukte_v1.0-Web.pdf#page=16 (Table 3.5, published liquid aluminium inventory); https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf (newer European inventory and waste reporting units).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for aluminium, primary, liquid","aluminium, primary, liquid","GLO","kilogram"],"inventory_sha256": "b6b06786e87a0e99ff7c54f344b40c8e3ae7842011de7740bbb2c286454e133f","metadata_sha256": "7abcc95465625be1c82ab9d9fb9c5fbcec01e91a0773299f503d8a39ebfbba4d","reference_outputs": [[1.0,true]]
         },
@@ -296794,6 +296794,7 @@
       }
     },
     "bp-77fb62f005e82cca": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["sawing, hardwood","sawdust, green, loose, measured as dry mass","CA-QC","kilogram"],"inventory_sha256": "e5bfe8245d9f0524109fd56aa2f5c49b295fd1a43045c29f048a3d4807122066","metadata_sha256": "0dc6e8af0e8a810a4dd81764adef9d72c3c0c78cbf9b56659237654eb0a575a3","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -296811,17 +296812,25 @@
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["sawing, softwood","sawdust, green, loose, measured as dry mass","RoW","kilogram"],"inventory_sha256": "74d7f44b82616e4f4f31993599e76dbe97d1f288541a27de313a0a3d6b5d3188","metadata_sha256": "75e912cfe9e83fb881cb533f00bffec5595521c029f77425c39457bbcec3ee09","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["Saw dust, loose, hardwood, wet, measured as dry mass, at saw","Saw dust, loose, hardwood, wet, measured as dry mass, at saw","CH","kilogram"],"inventory_sha256": "40b11728d770791426df5328ff5a1b0a0957cbb155c0e63f180be5c0b3e09b2d","metadata_sha256": "a40d14070bf0a58ba7bab5323a8723dae8d2ec95d9833a87b7c6846858db479f","reference_outputs": [[1.0,true]],"role": "target"
         },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Saw dust, loose, hardwood, wet, measured as dry mass, at saw","Saw dust, loose, hardwood, wet, measured as dry mass, at saw","RER","kilogram"],"inventory_sha256": "653054ed3a259542a909cecdcaffaf86bf58d09e9d9ba4e229b7959d52660b65","metadata_sha256": "805b99e946d4c9c33943fc91f2ae20c41b791f8f1b5dd66934cf3b610aa0784c","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Saw dust, loose, softwood, wet, measured as dry mass, at saw","Saw dust, loose, softwood, wet, measured as dry mass, at saw","CH","kilogram"],"inventory_sha256": "0b2db3a03add5b9634f7713f2f9a166261b91a239dbde58a85477f9fc4e4614f","metadata_sha256": "b1d5dc65ebd13bc4083340b1489b48fe0d3028ca91f221187fceb8f479bc65d6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Saw dust, loose, softwood, wet, measured as dry mass, at saw","Saw dust, loose, softwood, wet, measured as dry mass, at saw","RER","kilogram"],"inventory_sha256": "45334ef383ff363616c34c6965404d85edcf6b603226a94dcc767be8e1cc975e","metadata_sha256": "9c12b52ad5cd229c9f83015ef37cf08d938b18ade6896c5dab3eb77f060baafe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "green sawdust grades and native transport boundary",
-      "fingerprint": "9c20cb331d7ad8829150f8720a89337d186917758cb38d215c3f6a4e45b8f50e",
-      "reason": "The helper preserves the hardwood and softwood mix and expresses both as kilograms of dry mass. The native sawdust records include lorry freight. Its endpoints need confirmation because the original sawdust market has no separate haul.",
+      "disposition": "keep",
+      "family": "native wet sawdust mix preserves the dry kilogram within the sawmill",
+      "fingerprint": "8aff71c2739a7bcf0a4a9363ea5af83a95e17835febd6900d9bc972b2f157f55",
+      "reason": "Use the existing European production mix for generic green loose sawdust at the sawmill. Both count a kilogram of dry solids without drying the sawdust. The native hardwood share is within five percentage points of the source mix and the softwood supplies make up the balance. Its additional electricity handles collection from the saw to an on-site silo. The lorry legs are in the component inventories for incoming logs, not for delivering the sawdust. The proxy changes wood origins, allocation and mill electricity. It is not a match for a specified wood species or delivered fuel. Use the native mix directly instead of exposing a new source-derived recipe. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=44 (on-site sawdust collection, reference dry mass and component model).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for sawdust, green, loose, measured as dry mass","sawdust, green, loose, measured as dry mass","GLO","kilogram"],"inventory_sha256": "1626b44c1d4e0511c081e43c014b16466574e348cdeb50e616c34deea26c4258","metadata_sha256": "8482bd9641be148bc859445278b09743f19506671ffffdf53212ec9e3da6209e","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Saw dust, production mix, wet, measured as dry mass, at sawmill","Saw dust, production mix, wet, measured as dry mass, at sawmill","RER","kilogram"],"inventory_sha256": "8f95cecf3431b48ba09ef04bfbfec1ebe50ecb42b169033ebcfab146971c36a3","metadata_sha256": "c51b83c236bab618bd405af16825981c0eb1902745f6eaa414dd59faa8fe9f3f","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -321356,10 +321365,10 @@
         {"exchange_counts": {"biosphere": 87,"production": 1,"technosphere": 8},"identity": ["Trichloroethylene, at plant","Trichloroethylene, at plant","WEU","kilogram"],"inventory_sha256": "3a9554c0882717b5441996b3bb02d265fe6fc47feb1d87680920e152415d3c74","metadata_sha256": "7e01e42ae4e914cbfc8d09f42c57f9715c7e5c3d3508ac306f0c294e19184819","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "refrigerant-production-release-basis",
+      "disposition": "reject",
+      "family": "R134a manufacturing release basis differs by a factor of ten",
       "fingerprint": "0525d6b87a5001082cccfda3aa835514eceee0f7c4cdfd3b39f2e992f52f83b2",
-      "reason": "Both provide virgin R134a from the same mix of production routes. The native inventory assigns much higher releases of the refrigerant and named intermediate gases at manufacture. Confirmation of the original assumptions is needed because the difference materially changes the production climate and ozone inventory.",
+      "reason": "Both references supply virgin R134a per kilogram and use the same nominal blend of production routes. The three corresponding direct air releases are each ten times larger in the native inventory, including the refrigerant itself. These are manufacturing exchanges, not operating leakage or a regional energy mix. The records do not establish whether the factor is intentional or a reference-basis error. Reject the unrestricted producer substitution rather than rescale emissions or withdraw the separately reviewed foreground uses. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 16},"identity": ["refrigerant R134a production","tetrafluoroethane, R134a","RoW","kilogram"],"inventory_sha256": "3a47817c228db567d65bd20dd8d6bae237a123139a5a17f7f2f837b913f21c0c","metadata_sha256": "c98c6429717e0060c354a461582cc743a542d7234aeb2c8b666aa97e92e92f4e","reference_outputs": [[1.0,true]]
         },
@@ -323350,10 +323359,10 @@
       }
     },
     "bp-834dcb7a07761826": {
-      "disposition": "pending",
-      "family": "ferronickel composition needs confirmation",
+      "disposition": "reject",
+      "family": "ferronickel coproduct has no verified 25-percent nickel grade",
       "fingerprint": "3001d02dce4e67f7870137b146513120f1ba3df659c618987cdd18fba12f58fe",
-      "reason": "The source supplies a ferronickel co-product of the cobalt industry. The target specifies an alloy with 25% nickel and uses a legacy generic production model. Confirm the source nickel fraction and the correspondence of the product mass.",
+      "reason": "The exact source selects a ferronickel coproduct of a global cobalt inventory, not refined cobalt. Its reference does not give a nickel fraction for the alloy kilogram. The native 25 percent ferronickel is a legacy global nickel-based model with a different production and allocation basis. A matching alloy name is not evidence for the substitution of contained nickel or the same physical grade. Reject the direct link without converting the kilograms to contained nickel. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://link.springer.com/article/10.1007/s11367-016-1085-x (ferronickel alloy and contained nickel are distinct reference bases).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 83,"production": 1,"technosphere": 237},"identity": ["cobalt production","ferronickel","GLO","kilogram"],"inventory_sha256": "d65b3c7dce0e4fbb495a9102c4fc221f0ac3f19c7bbaa9449861cf30a2401eb6","metadata_sha256": "770340f985cac85bfba517c70a8db4bc6271aed0e9b8a1cc01a3e44883560db5","reference_outputs": [[1.0,true]]
         },
@@ -472393,10 +472402,14 @@
       }
     },
     "bp-c3ec1fbbebe15dd9": {
-      "disposition": "pending",
-      "family": "cobalt refinery output specification",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for zinc slag","zinc slag","GLO","kilogram"],"inventory_sha256": "7b403cfcd24306ee5a582ea000624bc060c534565d3627ba8f7bbdff3bab6c6f","metadata_sha256": "057b28ca92a575578de9c7d690d61932946fb9cc95b83989502089a8609f38fe","reference_outputs": [[-1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "bulk cobalt metal does not verify the zinc-smelting coproduct grade",
       "fingerprint": "6ce38ac18122138f368d92e3bd5148348d19ca151a09d19e0344d45baca8dda4",
-      "reason": "The source is a cobalt coproduct of zinc smelting. The native cobalt uses a separate mine model. The cobalt grade and purification level of the two products need confirmation.",
+      "reason": "The source selects cobalt from a primary zinc smelter on a positive kilogram basis. The source description covers zinc and its coproducts but does not verify that this cobalt leaves at the same refining grade as the standalone UVEK cobalt reference. The native data are a weakly documented separate model that uses nickel-mining proxies. Reject the unrestricted coproduct substitution without inferring cobalt refining, contained metal or equivalent allocation from the shared label. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 355},"identity": ["primary zinc production from concentrate","cobalt","RoW","kilogram"],"inventory_sha256": "0f165bfaa8242e477369834c02518b55d7ec1f7ac9f3d0d04ad59bbdb6cf535e","metadata_sha256": "cacc6415091fc0e3dc3fa6321ae55b16caff4e9af16283d7bda37a82ea2963f2","reference_outputs": [[1.0,true]]
         },
@@ -560850,6 +560863,8 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 188},"identity": ["market for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "c8cbfbcf5aa6dfe7dcbf228bc567990ba811ae68dfb679e5f22509ef8f3a202b","metadata_sha256": "b16b56362cd4bdb7e2559363cba0e5da8f694229108fda75222f4ebff9b04fae","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"inventory_sha256": "453e9b1d2238ce3eedd062f73537b0df992ab601de111555d16540deadbb68d0","metadata_sha256": "fce8856b8b846a566d1709d5076b32fdb06a8ea884438fdc8f45a4550bc5d669","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for molybdenite","molybdenite","GLO","kilogram"],"inventory_sha256": "b066077e51382d0054fe2b4c17f1ba78365994f80694d64085201d5b830630e6","metadata_sha256": "b0d9b891dc8337ec712116dc165cdb90689256ad33c1e5586d9c5e4cce9d2e22","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
@@ -560907,10 +560922,10 @@
         {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 15},"identity": ["Zinc, primary, at regional storage","Zinc, primary, at regional storage","RER","kilogram"],"inventory_sha256": "9ea914615978fd294dc1d69095028cd79efbbfc3e480a6f1a8a959bc34096de4","metadata_sha256": "b384638dadbd7ec8680d0833d256c6831417d07402444d918ecc8f43d20f77c6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "confirm regional zinc-proxy freight and resource correction for molybdenum",
+      "disposition": "reject",
+      "family": "storage-level zinc proxy does not preserve the molybdenum plant boundary",
       "fingerprint": "0f95f37d19923c9ca036bf02e34c50d0d4d77df631bc01f6f3d6efeb8a0a8853",
-      "reason": "Both represent molybdenum using the original zinc-metallurgy approximation. Ecoinvent expresses a separate molybdenum process, whereas the native record subtracts part of the zinc inventory and uses a delivered zinc process plus resource corrections. Verify which distribution, residue and coproduct burdens survive the substitution before using this native proxy.",
+      "reason": "Both models use a zinc-metallurgy approximation for molybdenum. The source is a separate plant reference that includes slag disposal and wastewater treatment. The native record begins with zinc at regional storage and subtracts zinc concentrate. That subtraction does not remove zinc-system transport, waste handling or the allocation to cadmium sludge and indium-rich residues. Their equivalence to the source molybdenum plant is unverified. Reject the direct link without adjusting the zinc terms or treating the shared approximation as a measured molybdenum inventory. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.imoa.info/molybdenum/molybdenum-processing.php (molybdenum production stages).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 28},"identity": ["molybdenum production","molybdenum","RoW","kilogram"],"inventory_sha256": "c6fb21d53fd4753fd668b771af70e837789dbfb7acf083b9176c8c4ffeccd3bb","metadata_sha256": "c65ac5fc0f377a073e4e25c847b4a64b14b9e0a60215fab622269db4d518580e","reference_outputs": [[1.0,true]]
         },
