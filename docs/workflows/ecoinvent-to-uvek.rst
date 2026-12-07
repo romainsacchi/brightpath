@@ -25020,15 +25020,17 @@ chemicals and do not establish equivalent regional impact results.
 
 Swiss integrated fodder beets and Malaysian palm fruit bunches retain their
 farm-gate links. The Malaysian inventories use different methods for
-land-use-change emissions. The self-loading trailer retains the same
+land-use-change emissions. The Malaysian farm cannot replace Indonesian
+or Colombian plantation inventories because it does not represent their
+irrigation or prior land use. The self-loading trailer retains the same
 loading, transport and discharge service per cubic metre, including for
 Quebec, where machine size and diesel use differ. The delivered beet and
 palm fruit markets add transport beyond the farm. Pure bark and mixed
 sawmill residue also remain blocked against under-bark forestry products.
-Swiss municipal incineration of untreated wood keeps the same treatment
-service. Two sanitary-landfill links remain open while the waste moisture
-basis is checked. The European waste-wood markets include routes such as
-landfill and open burning that the proposed Swiss incineration link omits.
+Swiss municipal incineration and sanitary landfill of untreated wood
+keep their distinct treatment services. The European waste-wood markets
+include landfill and open burning, which the proposed Swiss incineration
+link omits.
 `Oil palm inventory, sections 6.4 and 6.7
 <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_.
 
@@ -25505,8 +25507,14 @@ use solvent-extracted meal because the products differ in residual oil.
 The materials review retains polyethylene fleece, packed high-alumina
 refractory bricks, wood wool at the factory and cement-bonded wood wool
 boards. The wood wool and board references use the moisture and density
-bases in the original inventory. The wood wool and refractory markets
-remain blocked wherever their customer freight would be lost. Liquid
+bases in the original inventory. The European and rest-of-world
+cement-bonded particleboard producers can also use the matching factory
+inventory per cubic metre for generic purchases. Both source producers
+use the same Swiss manufacturing model, and the earlier whole-product
+review independently checked the native dataset. The cumulative
+inventories do not establish an exact density or equal impact scores.
+The wood wool and refractory markets remain blocked wherever their
+customer freight would be lost. Liquid
 packaging board stays open while the native substrate finish and reference
 moisture are checked. `Wood inventories, section 10.3 and Figures 10.7–10.8
 <https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner>`_.

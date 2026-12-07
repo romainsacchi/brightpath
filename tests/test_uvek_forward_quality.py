@@ -3187,6 +3187,38 @@ def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_
     assert doc.data == before
 
 
+def test_cement_bonded_particleboard_producers_keep_factory_gate_volume():
+    keys = ("bp-62e1f5542f90754f", "bp-7ab4b4ee7b7e53c0")
+    quality = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(quality[key]["confidence"] == "medium" for key in keys)
+    amounts = (0.25, 1.5)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, amount in zip(keys, amounts))
+    )
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    for exc, amount in zip(out["exchanges"][1:], amounts, strict=True):
+        assert exc["name"] == exc["reference product"] == "Particle board, cement bonded, at plant"
+        assert (exc["location"], exc["unit"], exc["amount"]) == ("RER", "cubic meter", amount)
+    assert doc.data == original
+
+
+def test_malaysian_palm_does_not_replace_distinct_irrigated_farms():
+    keys = ("bp-4b3a1a1188d3ef6a", "bp-7dbf0449b689e752")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in keys))
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(keys, "reject")
+    assert doc.data == original
+
+
 def test_row_semiconductor_cadmium_sulfide_maps_to_the_compound_not_the_metal():
     key = "bp-ab6008aec5ae4110"
     assert uvek_quality.load_uvek_quality_review()["decisions"][key]["confidence"] == "medium"

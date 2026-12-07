@@ -187527,10 +187527,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "country-specific palm cultivation proxy requires qualification",
+      "disposition": "reject",
+      "family": "Malaysian farm does not represent the specified irrigated palm cultivation system",
       "fingerprint": "ea5191f05a13512af98ee76adf983334ea40d6b4297d278de8185ab4c0347ff6",
-      "reason": "The same crop is supplied at the farm, with dedicated country-specific harvesting and cultivation models. Verify the fresh mass specification, plantation management and conversion of prior land if the Malaysian candidate is to represent the distinct producer in this scope.",
+      "reason": "Both supply a positive wet kilogram of fresh palm fruit bunches at the farm. The Indonesian activity includes irrigation and its own country-specific prior-land and cultivation inventory. The Malaysian candidate has no corresponding irrigation and represents different land classes and yield. The source represents Indonesian exports and models an irrigated perennial-crop plantation. The differences are not only emission factors. The native inventory does not represent this specified cultivation and land conversion system. The Malaysian production link is separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (sections 6.4 and 6.7); https://www.sciencedirect.com/science/article/pii/S2352550926000175 (country-specific fresh fruit bunch cultivation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 25},"identity": ["palm fruit bunch production","palm fruit bunch","ID","kilogram"],"inventory_sha256": "ceda949396965c7632146ee39bc95f2c5e55348a5dbc929531f1b57011bce6ac","metadata_sha256": "d63f450ff22a7f3be657971f5a3461f991504d7a4229880999eca209b310efde","reference_outputs": [[1.0,true]]
         },
@@ -242154,10 +242154,11 @@
       }
     },
     "bp-62e1f5542f90754f": {
-      "disposition": "pending",
-      "family": "aggregated cement-bonded particleboard",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic factory-gate cement-bonded particleboard by volume",
       "fingerprint": "c820e523f9cf6a85e6424ca495164f43c20d1a798f735280717f272939f5fafc",
-      "reason": "Both references describe cement-bonded particleboard. They are aggregated inventory results. The wood and cement composition and provenance of the two underlying board inventories still need confirmation.",
+      "reason": "The inventories represent a positive cubic metre of generic cement-bonded wood particleboard at the factory gate. The original wood report describes the board and its wood, Portland cement and curing stages. Both are cumulative inventories with no separate manufacturing or finished-delivery suppliers. The archived whole-product review independently linked the native board to the earlier rest-of-world producer. The current source reference mass is within the original board density range. Use the native board for generic volumetric purchases. Its aggregate data do not prove the exact mass or formulation, and its forestry and biogenic carbon accounting differs. Do not use the correspondence for another panel density, wood wool board, structural performance guarantee or customer delivery. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner (section 12.3 and Figure 12.4).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["particleboard production, cement bonded","particleboard, cement bonded","RER","cubic meter"],"inventory_sha256": "5be7ac06f943299322732c98aef7de50fda49a69d572433e4bc3952a8dc7141e","metadata_sha256": "eaf43c161ca2208ba74257eb1dfbdb3a9ab2c5c9d862c0e23252f35e0a56f503","reference_outputs": [[1.0,true]]
         },
@@ -303220,10 +303221,11 @@
       }
     },
     "bp-7ab4b4ee7b7e53c0": {
-      "disposition": "pending",
-      "family": "aggregated cement-bonded particleboard",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "generic factory-gate cement-bonded particleboard by volume",
       "fingerprint": "debc475b1a4d67ad96ccf908da0b8bc25295bd52818e4a3cbed36b2717e86fd7",
-      "reason": "Both references describe cement-bonded particleboard. They are aggregated inventory results. The wood and cement composition and provenance of the two underlying board inventories still need confirmation.",
+      "reason": "The inventories represent a positive cubic metre of generic cement-bonded wood particleboard at the factory gate. The original wood report describes the board and its wood, Portland cement and curing stages. Both are cumulative inventories with no separate manufacturing or finished-delivery suppliers. The archived whole-product review independently linked the native board to the earlier rest-of-world producer. The current source reference mass is within the original board density range. The rest-of-world record still describes the same original Swiss manufacturing model, with re-regionalised upstream burdens. Use the native board for generic volumetric purchases. Its aggregate data do not prove the exact mass or formulation, and its forestry and biogenic carbon accounting differs. Do not use the correspondence for another panel density, wood wool board, structural performance guarantee or customer delivery. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.scribd.com/document/1070781682/2007-LCI-Wood-as-Fuel-and-Const-Mat-Werner (section 12.3 and Figure 12.4).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["particleboard production, cement bonded","particleboard, cement bonded","RoW","cubic meter"],"inventory_sha256": "edb88cf96b24c45b79515ad36ab20af0b040717e1b3cde254e6c0f58c2f10a40","metadata_sha256": "6d2aeed661cedb57998555ff82bf472184a5cb4f613a1712ca6b084c1c79ac81","reference_outputs": [[1.0,true]]
         },
@@ -309921,10 +309923,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "country-specific palm cultivation proxy requires qualification",
+      "disposition": "reject",
+      "family": "Malaysian farm does not represent the specified irrigated palm cultivation system",
       "fingerprint": "da80200c1148fc5211e436091a9f0b07dce23f3df7478c0221e9ab5d6014d6e5",
-      "reason": "The same crop is supplied at the farm, with dedicated country-specific harvesting and cultivation models. Verify the fresh mass specification, plantation management and conversion of prior land if the Malaysian candidate is to represent the distinct producer in this scope.",
+      "reason": "Both supply a positive wet kilogram of fresh palm fruit bunches at the farm. The Colombian activity includes irrigation and its own country-specific prior-land and cultivation inventory. The Malaysian candidate has no corresponding irrigation and represents different land classes and yield. The source includes conversion from agricultural land, grassland and wetlands in Colombia. The differences are not only emission factors. The native inventory does not represent this specified cultivation and land conversion system. The Malaysian production link is separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (sections 6.4 and 6.7); https://www.sciencedirect.com/science/article/pii/S2352550926000175 (country-specific fresh fruit bunch cultivation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 30},"identity": ["palm fruit bunch production","palm fruit bunch","CO","kilogram"],"inventory_sha256": "88516446c8b30b3bb83735c8ce1bdbb716cfbbc39734d0da7895ba6469ed4ac0","metadata_sha256": "a60bc8a11eb8b81e0f43033ed171bbed1877ae27840e33a0a4dc7af0f897d33f","reference_outputs": [[1.0,true]]
         },
