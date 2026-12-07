@@ -315,6 +315,19 @@ def authored_uvek_review(monkeypatch, request):
         and request.node.originalname == "test_sand_refuses_uninspected_source_versions"
     ):
         step = ("review_uvek_pilot_nitrate_sand", "apply_pilot_nitrate_sand_review")
+    if module_name == "test_uvek_pilot_nitrate_water":
+        if request.node.originalname == "test_water_preserves_prior_312_south_african_runtime_graph" or (
+            request.node.originalname == "test_water_refuses_uninspected_source_versions"
+            and source_version == "3.12"
+            and test_row.get("rule_id") == "bp-b5f627281d517e19"
+        ):
+            step = ("review_uvek_pilot_nitrate_water", "apply_pilot_nitrate_water_review")
+        elif (
+            request.node.originalname == "test_water_refuses_uninspected_source_versions"
+            and source_version == "3.12"
+            and test_row.get("rule_id") == "bp-fe711136ab4271bf"
+        ):
+            step = ("review_uvek_fuels_312_dependencies", "apply_fuels_312_dependencies_review")
     if module_name == "test_uvek_fuels_312_dependencies":
         node = request.node.originalname
         rule_id = parameters.get("rid")

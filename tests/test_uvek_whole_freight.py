@@ -6,11 +6,12 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import historical_forward_resource
 
 from brightpath import BrightwayInventory
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts import review_uvek_whole_freight as review
 from scripts.review_uvek_market_compositions import composition_recipe
 
@@ -270,7 +271,7 @@ def test_explicit_scoped_namespace_forks_a_recipe_id_without_changing_any_signed
 
 
 @pytest.mark.parametrize("kind", ("market", "processing", "slag"))
-def test_current_profile_recipe_ids_and_bodies_reproduce_packaged_output(kind):
+def test_original_profile_recipe_ids_and_bodies_reproduce_authored_output(kind):
     from test_uvek_market_compositions import SUPERSEDED_COMPOSITION_PROFILES
 
     from scripts.review_uvek_cutoff_slag_products import APPROVAL as slag
@@ -294,7 +295,7 @@ def test_current_profile_recipe_ids_and_bodies_reproduce_packaged_output(kind):
         ),
         "slag": (slag, slag_reason, slag_path, "cutoff-slag-product", "reviewed_cutoff_slag_product"),
     }[kind]
-    resource = load_uvek_technosphere_history()
+    resource = historical_forward_resource()
     rules = {review.identity(r["source"]): r for r in resource["replace"]}
     checked = 0
     for row in approval["rules"]:
