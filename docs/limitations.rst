@@ -918,6 +918,23 @@ retailer aggregates do not document the source equipment and stage
 boundaries. The 300 kW wood-chip furnace market remains blocked after
 checking the concrete imbalance and alternative native installations.
 
+Metal and mineral supply
+------------------------
+
+The global lead concentrate market can use the native global beneficiation
+dataset for generic smelter feed. The main source suppliers already map to
+that dataset. The match does not establish a specific lead content or moisture
+grade. The general electronics-grade silicon link uses the native German
+plant instead of the Asia-Pacific plant because the source model extrapolates
+a European production basis. It does not cover solar-grade silicon or wafers.
+
+The proposed converter steel links for India and rest of world remain blocked
+because alloy input and slag handling differ. European and rest-of-world
+high-coal ferromanganese require a verified smelter slag pathway. The native
+milled graphite proxy does not record graphite resource extraction, so the
+general rest-of-world link is blocked. Previously approved European steel and
+graphite uses remain limited to the reviewed foregrounds.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

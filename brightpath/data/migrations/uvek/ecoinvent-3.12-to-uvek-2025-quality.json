@@ -59373,17 +59373,41 @@
         },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["blast oxygen furnace converter production","blast oxygen furnace converter","RoW","unit"],"inventory_sha256": "3f56957dcc927ac8e2093553bc155c64768e25445639252221a560037a299fd2","metadata_sha256": "a659f0728956279d1c707bdb058458be7e0fa9021ef2f2230ed5cd47364a7047","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for basic oxygen furnace secondary metallurgy slag","basic oxygen furnace secondary metallurgy slag","RoW","kilogram"],"inventory_sha256": "4840944d2eac22fe0e4c9051d042d48f01380dd4a4bcdc0bdcd240b5d0a433c0","metadata_sha256": "73c66da5a57580b90453b7821350e9be36a0d3b5b05e4e931e4eaa51283bd9b2","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for basic oxygen furnace slag","basic oxygen furnace slag","RoW","kilogram"],"inventory_sha256": "baf1f1de51b2326dc0a6fc721b15aa021f3fe8034c1d7f0e4e6b172ddf300145","metadata_sha256": "7ba9b9e92a2a655549aa100225c88e2a5abf953c769e4e2ea62a690c8e3ecd76","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for blast oxygen furnace converter","blast oxygen furnace converter","GLO","unit"],"inventory_sha256": "ee8faf6b9801c144424377afed99ecb4865e5a111df748218847e41cde381812","metadata_sha256": "6124f9f943eecfebb1756b68c8fe78962aaf8c8e2a7e2bb02bf6d41b2de0d1ef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for ferronickel","ferronickel","GLO","kilogram"],"inventory_sha256": "01862412960cbc173708920f86469513f6ebee54b5d493ee69b6f1dcf5e37f13","metadata_sha256": "50cc412821a67c7aaf70ffc806dda7143f1d5b64551e1ff08555e7b1339ffeb4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for nickel, class 1","nickel, class 1","GLO","kilogram"],"inventory_sha256": "24c55b8d34227231ef073718b1c8beb357b5350d07bc01871a5a8a6ccbdbc0e6","metadata_sha256": "7c404f799071b3d8cd1fc33cd85d6adb9fd0331c3bd818fa4077eafe4bc16c1e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["market for pig iron","pig iron","RoW","kilogram"],"inventory_sha256": "606c90d743d359c2f0043a382d7f68eaa499a9455f3f15fbf39dd7a8dc92d70e","metadata_sha256": "c64c886163ac8bcf13df27027a05b08a951c475e882278eb592ff0844806b361","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 3},"identity": ["market for wastewater from pig iron production","wastewater from pig iron production","RoW","cubic meter"],"inventory_sha256": "0563be0ea508f1719050a4865b61077d18bbcf28162610bf547f5e8ffe3027ca","metadata_sha256": "9d1f6936f4b1311fcfcb338d27a8953abdfea16aee4a4a3f8b216c782cd75f6c","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["Blast oxygen furnace converter","Blast oxygen furnace converter","RER","unit"],"inventory_sha256": "86083e6069e582cacdf1a2e917ff82f6017aab132b45b1a7269c49f48c075292","metadata_sha256": "aa29f207d254854896cb087585e6bba63f97e95c6fd4c3d8ef9a9a591b6f5b9d","reference_outputs": [[1.0,true]],"role": "target"
         },
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 6},"identity": ["Disposal, basic oxygen furnace wastes, 0% water, to residual material landfill","Disposal, basic oxygen furnace wastes, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "750699c7efc8092d5c890d6a2e795dd92a884666fcba3c60b553d5a1b3089b25","metadata_sha256": "9b98353c594f73263c196c0b83b9c5b69e787bdd2e76a919998c6867e1fea062","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 2},"identity": ["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256": "2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 12},"identity": ["Ferrochromium, high-carbon, 68% Cr, at plant","Ferrochromium, high-carbon, 68% Cr, at plant","GLO","kilogram"],"inventory_sha256": "89615aff9f64aab2443177d4b343ab3ba18998328d5de287579bde371c21fcc7","metadata_sha256": "1c52d4d1a2e62ae29857442c06d60c2d8742bbb2da4fed76a99c89ee895f40cf","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 13},"identity": ["Ferromanganese, high-coal, 74.5% Mn, at regional storage","Ferromanganese, high-coal, 74.5% Mn, at regional storage","RER","kilogram"],"inventory_sha256": "6116457b71ebf6ffb782e1744a1786dec055c163bda220d99f292f0747759fa8","metadata_sha256": "fba2bec45bcbcba37200257af89ad00ab350d480f19a0fe1abb25ef99e67558c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 12},"identity": ["Ferronickel, 25% Ni, at plant","Ferronickel, 25% Ni, at plant","GLO","kilogram"],"inventory_sha256": "9cfaf6ee95eef7b5422a5f4a7a6b6379b4a1d80976dbdfc92d765d8fb1c55a2a","metadata_sha256": "6e76a73fc2ba9dc393638596547e48eef4b3fa1b513645e034f0f07305b2105d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 30},"identity": ["Pig iron, at plant","Pig iron, at plant","RER","kilogram"],"inventory_sha256": "9d2c8da580f800123e08522ba09520090b865a293656ecf96e0dade8e67f29dc","metadata_sha256": "cdf5b6ac4cbe57a9a6ec0370a5fbbd88d899fb80f9ffee9a345bd71855138bc8","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "grade of low-alloyed basic oxygen furnace steel",
+      "disposition": "reject",
+      "family": "native converter steel adds a materially different alloy charge",
       "fingerprint": "2f3e58ed4c386da0203f428503a6427c76770bd53bcd55b540cf90b55098904b",
-      "reason": "Both model a basic oxygen furnace, but use substantially different chromium, nickel and manganese inputs. The actual grades of steel covered by the replacement still need confirmation.",
+      "reason": "Both references supply primary low-alloyed converter steel leaving steelmaking, not finished rolled sheet. The native European inventory charges ferrochromium, which is absent from the exact source recipe. Both inventory models charge ferronickel, but the shared nickel and manganese inputs do not establish that the chromium-bearing grade represents the source steel. The alloy inputs are not a measured finished-steel assay. The source tracks basic oxygen furnace slag separately, while the native candidate has different residue routing. The alloy and residue differences together are too material to approve a general substitution. The explicitly reviewed European foreground uses are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf (2025 iron and steel inventory update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 149},"identity": ["steel production, converter, low-alloyed","steel, low-alloyed","RoW","kilogram"],"inventory_sha256": "6f89a4a617543abb954f20decc6cd8e5053cce3c657855b7f3b0fb4fe537c18e","metadata_sha256": "559682cf1f4ca869f9434a581219c76d9b14a274090939ded6ba61845db6074b","reference_outputs": [[1.0,true]]
         },
@@ -349670,20 +349694,35 @@
       }
     },
     "bp-8f1f329ac84afcfe": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for silicon, metallurgical grade","silicon, metallurgical grade","GLO","kilogram"],"inventory_sha256": "2261a85635e1c24de306b8c917eff71c9301a58ec460a8fe3b6c20472225d6b1","metadata_sha256": "ac39c89d5dcb180522b56ed45eb3879ff7d0cc8f92be77f0699f5445694a3bfc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 5},"identity": ["Electricity, at cogen 1MWe lean burn, allocation exergy","Electricity, at cogen 1MWe lean burn, allocation exergy","RER","kilowatt hour"],"inventory_sha256": "1d37e6ed408ab85badee72f05706d65625989c824ae2007432aac281d9ad11e1","metadata_sha256": "f2700e471dd00df453a1225952867abc64811563914d1527771f580e9880685e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Electricity, hydropower, at run-of-river power plant","Electricity, hydropower, at run-of-river power plant","RER","kilowatt hour"],"inventory_sha256": "11f38adb400cf64abdad6536397a2fe94e4e59556e3674a7a40adbf6619c03c0","metadata_sha256": "831044bf5782394a067a8016140eb727e36a34fd41682a4d43be8d6f4d767ef1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Graphite, at plant","Graphite, at plant","RER","kilogram"],"inventory_sha256": "b7dcdf6e53447ca7698a139ce9875b4051faae15d70f8b6e029535ecd9f433c3","metadata_sha256": "d3ca92d9854842f0f5aaec0d9b94b94c16db7887d98a7abe60e1260d3b130005","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 5},"identity": ["Heat, at cogen 1MWe lean burn, allocation exergy","Heat, at cogen 1MWe lean burn, allocation exergy","RER","megajoule"],"inventory_sha256": "0a50eabe7308330ebd3fe534d6e99033120721d7b03f5ffcd4775c90cc9e0e79","metadata_sha256": "a769f48d7e11b46566608ceec7fab148801040517b2c467a5c69602938b6a687","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrochloric acid, 30% in H2O, at plant","Hydrochloric acid, 30% in H2O, at plant","RER","kilogram"],"inventory_sha256": "5bf09c2abf0cc6f016914b03964ae13cdd1650de52d638921643ee684430f8d5","metadata_sha256": "107d7b144d4effb58e54c5a694dce49788b6de085b8f049229ac61fea7cbd51f","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 13},"identity": ["MG-silicon, at plant","MG-silicon, at plant","APAC","kilogram"],"inventory_sha256": "725209a37b58a79588812fcfa2979182da962bd76c72a53b8a00f9e19a6ff631","metadata_sha256": "1cd51f46619f01096c0485f3a38d0060ba0c6dff99437f44afd8b60deb8858d8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 13},"identity": ["MG-silicon, at plant","MG-silicon, at plant","NO","kilogram"],"inventory_sha256": "2676c1cc507b8861bfbe97900a8b789387dc7da426e57942f4d46ecb87059cc4","metadata_sha256": "5abfebab3f3497e5f339c05b92e6671efe4a6ca7437a2469df9a25276ee06e53","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["Silicon, electronic grade, at plant","Silicon, electronic grade, at plant","APAC","kilogram"],"inventory_sha256": "f24acfeef73a8c4d66e196f196fcbdc4cebeddfd40985e41a979f7487d69936e","metadata_sha256": "cdef8d3852bb706fee0d5920a88a3b7ee927a8d2574b2f75b35232ab41af0730","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "electronics-grade silicon regional purification unresolved",
-      "fingerprint": "c513a0426656703b2b61f7de48bce22904bdd7a0e0498ef6b3299ae1c9f45e87",
-      "reason": "Both datasets produce electronics-grade silicon by purification. The UVEK Asia-Pacific proxy uses a different set of suppliers and allocation across co-products. Its fit for the regions represented by the source remains open.",
+      "disposition": "keep",
+      "family": "German plant-gate semiconductor silicon better represents the documented production basis",
+      "fingerprint": "ec0880a7ee4c7cf1d069d072478e471b49238403bc29aa53b3f835a56bb22b71",
+      "reason": "The rest-of-world source extrapolates the largest documented European plant for purification of metallurgical silicon to electronic-grade material. The native German target preserves the positive plant-gate kilogram and uses Norwegian metallurgical feed and a European hydro and gas cogeneration mix consistent with the documented German model. This is a better geographic basis than the former Asia-Pacific candidate with Korean electricity. The local inventories use different feed rates, coproduct allocation, utilities and process inputs. The German inventory also uses the legacy graphite electrode proxy and does not record graphite withdrawal through that proxy. This is not an approval for solar-grade, off-grade or wafer silicon, or for generic graphite. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=47 (electronic-grade silicon, German plant proxy and original utility basis).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 109},"identity": ["silicon production, electronics grade","silicon, electronics grade","RoW","kilogram"],"inventory_sha256": "ca58171e5557879c757fd0a4e0c679355b659aef7eb8bf98376452204b921b64","metadata_sha256": "aa263700b588d786925cebe7a657f65bccfad6a55d50f83191cf1570e20cad30","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 14},"identity": ["Silicon, electronic grade, at plant","Silicon, electronic grade, at plant","APAC","kilogram"],"inventory_sha256": "f24acfeef73a8c4d66e196f196fcbdc4cebeddfd40985e41a979f7487d69936e","metadata_sha256": "cdef8d3852bb706fee0d5920a88a3b7ee927a8d2574b2f75b35232ab41af0730","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 15},"identity": ["Silicon, electronic grade, at plant","Silicon, electronic grade, at plant","DE","kilogram"],"inventory_sha256": "ca954aaeef04ff260327cb900fca88db7fab809e976a9f42d85363a914580297","metadata_sha256": "92acdc75982615c939e89651f1d8f6472cfa967a5dbf2bb743163b498276be13","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -351266,6 +351305,8 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electric arc furnace slag","electric arc furnace slag","Europe without Switzerland","kilogram"],"inventory_sha256": "7aa0bcea5b4063bf673f691563c11094ff7833857864495a2f4e56bf3ed1775c","metadata_sha256": "d21657dd99502900c59c07fec9104e61024e0e707eee7d04ecceb165ee00c42b","reference_outputs": [[-1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for inert waste, for final disposal","inert waste, for final disposal","CH","kilogram"],"inventory_sha256": "2b734fa931ea87b6a15b28308e87362919e80741e56266b3fa1fe2c38c3ec57e","metadata_sha256": "af1a7436c8aa8cc1ccb1588561571ae0302a75cc395db9c1767741b2ae1173cf","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for manganese concentrate","manganese concentrate","GLO","kilogram"],"inventory_sha256": "166482d60b94363378354ea509e15bd891a471d21911eb81c9cc9c537ee14aba","metadata_sha256": "22ce932cc2ca4df105f9683bd55388371ef84ce5d422a9b3b82d9ba2a4003a44","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
@@ -351299,10 +351340,10 @@
         {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic tanker","Transport, transoceanic tanker","OCE","ton kilometer"],"inventory_sha256": "f129033d588891897c1bc4ec7693902d19a10ad1be96fe94036ac081b779cd97","metadata_sha256": "bb2fd7fe76b121b886cbd07858b897174e24a6d26b86b254917bb0eeb5560b63","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "establish which ferromanganese freight carries ore or finished alloy",
+      "disposition": "reject",
+      "family": "matching ferromanganese grade with unverified smelter slag boundary",
       "fingerprint": "1411662fe9015f8241acfb7c1e4762b74c86f17e6c8e2356871262b7e203559f",
-      "reason": "Both represent the same high-coal alloy grade and named production basis. The source carries manganese concentrate in its input market and its alloy market explicitly has no delivery. The native regional inventory has a substantial sea freight leg with no commodity named in the exchange comment. Verify the legacy freight and slag boundaries before approving a direct substitute.",
+      "reason": "Both supply the same nominal primary ferromanganese alloy using a shared historical smelting model. The signed source slag links are proxies, but they are separate from the scrubber and inert waste stream. The native landfill link corresponds to that separate inert stream and does not explain the smelter slag fate. Its explicit ocean tanker also has no verified feed-versus-product attribution. Reject the complete direct substitution until the slag pathway is established. Do not equate all smelter slag with the smaller inert waste stream or add a second freight leg without identifying its payload. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 13},"identity": ["ferromanganese production, high-coal, 74.5% Mn","ferromanganese, high-coal, 74.5% Mn","RER","kilogram"],"inventory_sha256": "dcc34570662b701dfda0f28f81d96cec791275d7ba7abac14194b5f442924269","metadata_sha256": "52fa73bb03921548a931c1b3d6d118a1a3c0ed57cdfe0aff5d367ab301967d13","reference_outputs": [[1.0,true]]
         },
@@ -368099,12 +368140,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["Industrial machine, heavy, unspecified, at plant","Industrial machine, heavy, unspecified, at plant","RER","kilogram"],"inventory_sha256": "960266b77e04f02159236fa1187d9b7abf499cacb2090378df715583a4cad39d","metadata_sha256": "aab11c7a5baee72f9803eb33f065fdbefa2580a8ac5240af1e440d5c1d4e49ef","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 5},"identity": ["Light fuel oil, burned in boiler 100kW, non-modulating","Light fuel oil, burned in boiler 100kW, non-modulating","CH","megajoule"],"inventory_sha256": "dd40e8c0d864a63b51c4608108a048429fb910efc88b3ea3f42c59b460613650","metadata_sha256": "53eeff4125dc3746ce19b0561e1c59216f582b2e41efde6250e53a52a9ba1012","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 2},"identity": ["Mine, limestone","Mine, limestone","CH","unit"],"inventory_sha256": "56b0e3307d4020d0dd285082a0f2757ff9777951bcdc3d908d62c4e102b6e8f7","metadata_sha256": "5de74973e3bc90b2833eaf0eb67077562d4f057480689cee1e89b34af9e89129","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 1},"identity": ["Recultivation, limestone mine","Recultivation, limestone mine","CH","square meter"],"inventory_sha256": "21dd2e03037640afdd0ff35ba1eae829425e4d64e14a0f989a1a79867929985e","metadata_sha256": "ab293bb767fdb0b03d84811678aa2b8ec4d5fe8032208aecff629f2101522b11","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "natural-graphite-mining",
+      "disposition": "reject",
+      "family": "native milled graphite does not record graphite resource extraction",
       "fingerprint": "07d401bd2de96a46125865e2b69bab9d99a02970e1286bec82eb01c0d0f16f36",
-      "reason": "Both use the same legacy quarrying, crushing and milling proxy for natural graphite, but the native inventory has no graphite resource withdrawal. The treatment of that elementary flow needs confirmation because it affects resource use.",
+      "reason": "Both references use a legacy limestone mining and milling proxy for plant-gate milled graphite. The source also accounts for withdrawing graphite from the ground. The native record lacks that withdrawal, and the mining equipment and energy used as proxies do not account for the extracted graphite resource. Do not approve this as a general natural graphite supply or infer battery-grade or synthetic graphite. Keep the separately reviewed European electrode-proxy uses only. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 16},"identity": ["graphite production","graphite","RoW","kilogram"],"inventory_sha256": "aa68391379f23986f1a489cc764318a7c04751b8de22e80f34bc61050c4cab7f","metadata_sha256": "c9324e97e82eec5d022a56cd05ceee4014f0e241130f2e9dcdadc7b2657d2a0f","reference_outputs": [[1.0,true]]
         },
@@ -379611,6 +379656,7 @@
       }
     },
     "bp-9c64d2de82f56926": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["bulk lead-zinc concentrate to generic markets for zinc concentrate and lead concentrate","lead concentrate","GLO","kilogram"],"inventory_sha256": "c1887a73e2c9a47306acb514967278c291e29fe869feb64920de65c60628fb40","metadata_sha256": "2d9ba6de977ed25d2a5d474ca55849e62152db89da1c2f739741ce4cd63fb145","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -379634,6 +379680,8 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, generic","sulfidic tailings, generic","GLO","kilogram"],"inventory_sha256": "3054e6037779363d3adafcb211e8951e293537539927bfc2106fe6e5a6689205","metadata_sha256": "ab9e3f7c273750566749385a41c1dfb5f81a91a4c4080259970cc452722e237a","reference_outputs": [[-1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 355},"identity": ["primary zinc production from concentrate","lead concentrate","RoW","kilogram"],"inventory_sha256": "ec3031a0e9f7e79cbb2fb6f8932592aee44271fdd7d0ea5f39d9e9f499b10aed","metadata_sha256": "166c034f68f5be417f01e8f9b0963a0a946ff236f15ca10217fead8b8410dbb9","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 32},"identity": ["silver mine operation with extraction","lead concentrate","PE","kilogram"],"inventory_sha256": "6cc376b2bcf71524205ed546f68b86620f680c164de4479974627da271c3184f","metadata_sha256": "7b3d443bdb966fe6da6c3bada180b9213a39f1a0f52f673d2b286ce87d029741","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 135,"production": 1,"technosphere": 159},"identity": ["zinc mine operation","lead concentrate","GLO","kilogram"],"inventory_sha256": "b241a8a4ce528e5320d3940215330ecef9509371016a20c01376c778f7ea1f9a","metadata_sha256": "03ae1a10cb7c6701837d9a80579255621d3c0e963099a6e9ee0fc6adefaa3e58","reference_outputs": [[1.0,true]],"role": "source"
@@ -379641,10 +379689,10 @@
         {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "lead-concentrate-grade",
+      "disposition": "keep",
+      "family": "global generic lead concentrate market reuses reviewed beneficiation supply",
       "fingerprint": "0d2a5d6dba94ccf01586a754acae938b2a43e2cd0930ba7403b5390c351d11c6",
-      "reason": "Both refer to concentrate for primary lead smelting. The source includes several mining coproduct supplies, while the target documents jointly beneficiated lead and zinc from sulfide ore. The lead content and wet or dry mass basis of the source mix still require verification.",
+      "reason": "The source market supplies a positive kilogram of lead concentrate as smelter feed without a separate delivery or loss stage. Its main suppliers already map independently to the same native global lead concentrate from sulphidic lead-zinc beneficiation. The native inventory uses its own mining mix, joint-output allocation, upstream freight, energy and tailings treatment. It does not provide an explicit concentrate assay or moisture specification. The lead resource withdrawal is not a product assay. Keep the link at medium confidence for generic concentrate only, not for a specified contained-lead, dry concentrate, or individual mine purchase. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for lead concentrate","lead concentrate","GLO","kilogram"],"inventory_sha256": "b6c919f6e056aa5765552da6a352e8c4af5b1ab43e34e1d9ea5b4695efbe3ffb","metadata_sha256": "d27f489961a6a47cdfae03c3dda099b40e70956dddd3528ebb80ccf22aefa251","reference_outputs": [[1.0,true]]
         },
@@ -455709,6 +455757,8 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for electric arc furnace slag","electric arc furnace slag","RoW","kilogram"],"inventory_sha256": "fa0d5e525f85cfcb3abf3ab5d62519b227f03173a197e28aaaa7257c5b81cf90","metadata_sha256": "2c3d3f9523caa59174732804b3439463b8130bae265a54a75a097869cfbe95c6","reference_outputs": [[-1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"inventory_sha256": "453e9b1d2238ce3eedd062f73537b0df992ab601de111555d16540deadbb68d0","metadata_sha256": "fce8856b8b846a566d1709d5076b32fdb06a8ea884438fdc8f45a4550bc5d669","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for manganese concentrate","manganese concentrate","GLO","kilogram"],"inventory_sha256": "166482d60b94363378354ea509e15bd891a471d21911eb81c9cc9c537ee14aba","metadata_sha256": "22ce932cc2ca4df105f9683bd55388371ef84ce5d422a9b3b82d9ba2a4003a44","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
@@ -455742,10 +455792,10 @@
         {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic tanker","Transport, transoceanic tanker","OCE","ton kilometer"],"inventory_sha256": "f129033d588891897c1bc4ec7693902d19a10ad1be96fe94036ac081b779cd97","metadata_sha256": "bb2fd7fe76b121b886cbd07858b897174e24a6d26b86b254917bb0eeb5560b63","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "establish which ferromanganese freight carries ore or finished alloy",
+      "disposition": "reject",
+      "family": "matching ferromanganese grade with unverified smelter slag boundary",
       "fingerprint": "dc3bb67e1d4707121ad78fca7af0e19e3605040bc5f7c20a9f023278bdbde134",
-      "reason": "Both represent the same high-coal alloy grade and named production basis. The source carries manganese concentrate in its input market and its alloy market explicitly has no delivery. The native regional inventory has a substantial sea freight leg with no commodity named in the exchange comment. Verify the legacy freight and slag boundaries before approving a direct substitute.",
+      "reason": "Both supply the same nominal primary ferromanganese alloy using a shared historical smelting model. The signed source slag links are proxies, but they are separate from the scrubber and inert waste stream. The native landfill link corresponds to that separate inert stream and does not explain the smelter slag fate. Its explicit ocean tanker also has no verified feed-versus-product attribution. The rest-of-world source uses non-European operating electricity unlike the native European model. Reject the complete direct substitution until the slag pathway is established. Do not equate all smelter slag with the smaller inert waste stream or add a second freight leg without identifying its payload. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 18},"identity": ["ferromanganese production, high-coal, 74.5% Mn","ferromanganese, high-coal, 74.5% Mn","RoW","kilogram"],"inventory_sha256": "14ead15b9b973de177394eaedfb2833d60aead1594c085952457697debf116f0","metadata_sha256": "268eba1507ef60f69a82ba5ba899d18907c7324c22004713a5f82b2fa62fa7bd","reference_outputs": [[1.0,true]]
         },
@@ -502356,17 +502406,35 @@
         },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 13},"identity": ["blast oxygen furnace converter production","blast oxygen furnace converter","RoW","unit"],"inventory_sha256": "3f56957dcc927ac8e2093553bc155c64768e25445639252221a560037a299fd2","metadata_sha256": "a659f0728956279d1c707bdb058458be7e0fa9021ef2f2230ed5cd47364a7047","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for basic oxygen furnace slag","basic oxygen furnace slag","RoW","kilogram"],"inventory_sha256": "baf1f1de51b2326dc0a6fc721b15aa021f3fe8034c1d7f0e4e6b172ddf300145","metadata_sha256": "7ba9b9e92a2a655549aa100225c88e2a5abf953c769e4e2ea62a690c8e3ecd76","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for blast oxygen furnace converter","blast oxygen furnace converter","GLO","unit"],"inventory_sha256": "ee8faf6b9801c144424377afed99ecb4865e5a111df748218847e41cde381812","metadata_sha256": "6124f9f943eecfebb1756b68c8fe78962aaf8c8e2a7e2bb02bf6d41b2de0d1ef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for nickel, class 1","nickel, class 1","GLO","kilogram"],"inventory_sha256": "24c55b8d34227231ef073718b1c8beb357b5350d07bc01871a5a8a6ccbdbc0e6","metadata_sha256": "7c404f799071b3d8cd1fc33cd85d6adb9fd0331c3bd818fa4077eafe4bc16c1e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 19},"identity": ["pig iron production","pig iron","IN","kilogram"],"inventory_sha256": "9381286c09dd5e040649ad413f351fbdfa1724c4bf5a340d2a80e0b30995d49b","metadata_sha256": "86dabef12bdf88b7769589a6ba1b6a19fd1d8e9f02de6a327c5a91d06fb764ff","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["Blast oxygen furnace converter","Blast oxygen furnace converter","RER","unit"],"inventory_sha256": "86083e6069e582cacdf1a2e917ff82f6017aab132b45b1a7269c49f48c075292","metadata_sha256": "aa29f207d254854896cb087585e6bba63f97e95c6fd4c3d8ef9a9a591b6f5b9d","reference_outputs": [[1.0,true]],"role": "target"
         },
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 6},"identity": ["Disposal, basic oxygen furnace wastes, 0% water, to residual material landfill","Disposal, basic oxygen furnace wastes, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "750699c7efc8092d5c890d6a2e795dd92a884666fcba3c60b553d5a1b3089b25","metadata_sha256": "9b98353c594f73263c196c0b83b9c5b69e787bdd2e76a919998c6867e1fea062","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 2},"identity": ["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256": "2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 12},"identity": ["Ferrochromium, high-carbon, 68% Cr, at plant","Ferrochromium, high-carbon, 68% Cr, at plant","GLO","kilogram"],"inventory_sha256": "89615aff9f64aab2443177d4b343ab3ba18998328d5de287579bde371c21fcc7","metadata_sha256": "1c52d4d1a2e62ae29857442c06d60c2d8742bbb2da4fed76a99c89ee895f40cf","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 13},"identity": ["Ferromanganese, high-coal, 74.5% Mn, at regional storage","Ferromanganese, high-coal, 74.5% Mn, at regional storage","RER","kilogram"],"inventory_sha256": "6116457b71ebf6ffb782e1744a1786dec055c163bda220d99f292f0747759fa8","metadata_sha256": "fba2bec45bcbcba37200257af89ad00ab350d480f19a0fe1abb25ef99e67558c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 12},"identity": ["Ferronickel, 25% Ni, at plant","Ferronickel, 25% Ni, at plant","GLO","kilogram"],"inventory_sha256": "9cfaf6ee95eef7b5422a5f4a7a6b6379b4a1d80976dbdfc92d765d8fb1c55a2a","metadata_sha256": "6e76a73fc2ba9dc393638596547e48eef4b3fa1b513645e034f0f07305b2105d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 30},"identity": ["Pig iron, at plant","Pig iron, at plant","RER","kilogram"],"inventory_sha256": "9d2c8da580f800123e08522ba09520090b865a293656ecf96e0dade8e67f29dc","metadata_sha256": "cdf5b6ac4cbe57a9a6ec0370a5fbbd88d899fb80f9ffee9a345bd71855138bc8","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "grade of low-alloyed basic oxygen furnace steel",
+      "disposition": "reject",
+      "family": "native converter steel adds a materially different alloy charge",
       "fingerprint": "106bd2924908e5852ca0d09e2e7fd109854628c1dd05e0a9d29e07046a42c13c",
-      "reason": "Both model a basic oxygen furnace, but use substantially different chromium, nickel and manganese inputs. The actual grades of steel covered by the replacement still need confirmation.",
+      "reason": "Both references supply primary low-alloyed converter steel leaving steelmaking, not finished rolled sheet. The native European inventory charges ferrochromium, which is absent from the exact source recipe. The Indian plant also documents only a trace input of class 1 nickel rather than the native ferronickel charge. The alloy inputs are not a measured finished-steel assay. The source tracks basic oxygen furnace slag separately, while the native candidate has different residue routing. The alloy and residue differences together are too material to approve a general substitution. The explicitly reviewed European foreground uses are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf (2025 iron and steel inventory update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 29},"identity": ["steel production, converter, low-alloyed","steel, low-alloyed","IN","kilogram"],"inventory_sha256": "18848693b4761a3c04948146651984dea9d0ae85fea9ceba47d4926c03c52bca","metadata_sha256": "e93489b4ca21bb5eb06af000f6d51d26274ee089705e87f7f2b19fd53e937641","reference_outputs": [[1.0,true]]
         },

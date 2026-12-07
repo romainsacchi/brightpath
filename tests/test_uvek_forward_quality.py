@@ -18317,3 +18317,51 @@ def test_named_coproduct_routes_and_chemical_grades_block_generic_proxies():
     assert issues.keys() == keys.keys()
     for key, fragment in keys.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_reviewed_silicon_and_lead_concentrate_preserve_supply_quantities():
+    endpoints = {
+        "bp-8f1f329ac84afcfe": ("Silicon, electronic grade, at plant", "DE"),
+        "bp-9c64d2de82f56926": ("Lead concentrate, at beneficiation", "GLO"),
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": 2.25, "formula": "mass"} for key in endpoints)
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    for exchange, (name, region) in zip(parent["exchanges"][1:], endpoints.values(), strict=True):
+        assert exchange["name"] == exchange["reference product"] == name
+        assert (exchange["location"], exchange["unit"], exchange["amount"], exchange["formula"]) == (
+            region,
+            "kilogram",
+            2.25,
+            "mass",
+        )
+
+
+def test_unverified_metal_charges_slag_and_graphite_extraction_are_blocked():
+    cases = {
+        "bp-166a7df3eaad1da4": "ferrochromium",
+        "bp-d17d4396d4c5fc50": "ferrochromium",
+        "bp-8fca23d8c2dcba54": "smelter slag fate",
+        "bp-bd7a3ab71671dd1d": "smelter slag fate",
+        "bp-97a97bd0fec59ae7": "withdrawing graphite",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
