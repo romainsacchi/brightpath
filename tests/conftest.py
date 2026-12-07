@@ -73,7 +73,9 @@ def _uses_archived_uvek_review(item):
 
 
 def pytest_itemcollected(item):
-    if isinstance(item, pytest.Function) and _uses_archived_uvek_review(item):
+    if isinstance(item, pytest.Function) and (
+        "authored_uvek_review" in item.fixturenames or _uses_archived_uvek_review(item)
+    ):
         item.add_marker(pytest.mark.archive_replay)
 
 
@@ -110,6 +112,7 @@ def authored_uvek_review(monkeypatch, request):
             "apply_heat_38_corrections_review",
         ),
         "test_uvek_heat_dependencies": ("review_uvek_heat_dependencies", "apply_heat_dependency_review"),
+        "test_uvek_lfp_battery_312": ("review_uvek_lfp_battery_312", "apply_lfp_battery_312_review"),
         "test_uvek_metals_38_operating_services": (
             "review_uvek_metals_38_operating_services",
             "apply_metals_38_operating_services_review",
