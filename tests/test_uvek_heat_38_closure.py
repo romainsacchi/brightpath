@@ -17,8 +17,8 @@ from scripts.review_uvek_heat_38_closure import apply_heat_38_closure_review
 REVIEW = json.loads((DATA_DIR / "export/uvek_heat_38_closure_review.json").read_text())
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     indexed = {r["id"]: r for r in resource["replace"]}
     return MigrationPolicy(

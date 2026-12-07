@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -90,7 +91,7 @@ def test_zero_proofs_exclude_waste_references_and_nonzero_reuse_paths():
 
 @pytest.mark.parametrize("drift", [None, 0, -1])
 def test_review_replay_is_atomic_even_when_the_last_parent_drifts(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_steel_39_zero_heat", "apply_steel_39_zero_heat_review")
     if drift is not None:
         rid = REVIEW["records"][drift]["rule_id"]
         next(r for r in resource["replace"] if r["id"] == rid)["confidence"] = 0.1

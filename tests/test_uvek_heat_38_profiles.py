@@ -18,8 +18,8 @@ REVIEW = json.loads((DATA_DIR / "export/uvek_heat_38_profiles_review.json").read
 SUPERSEDING_WATER = json.loads((DATA_DIR / "export/uvek_european_delivered_water_review.json").read_text())["rules"][0]
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     indexed = {r["id"]: r for r in resource["replace"]}
     scopes = tuple(

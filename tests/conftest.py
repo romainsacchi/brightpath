@@ -133,10 +133,14 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_fuels_38_ph_agent": ("review_uvek_fuels_38_ph_agent", "apply_fuels_38_ph_agent_review"),
         "test_uvek_fuels_38_services": ("review_uvek_fuels_38_services", "apply_fuels_38_services_review"),
         "test_uvek_generic_cable_39": ("review_uvek_generic_cable_39", "apply_generic_cable_39_review"),
+        "test_uvek_heat_312_markets": ("review_uvek_heat_312_markets", "apply_heat_312_markets_review"),
+        "test_uvek_heat_38_closure": ("review_uvek_heat_38_closure", "apply_heat_38_closure_review"),
         "test_uvek_heat_38_corrections": (
             "review_uvek_heat_38_corrections",
             "apply_heat_38_corrections_review",
         ),
+        "test_uvek_heat_38_profiles": ("review_uvek_heat_38_profiles", "apply_heat_38_profiles_review"),
+        "test_uvek_heat_38_services": ("review_uvek_heat_38_services", "apply_heat_38_services_review"),
         "test_uvek_heat_dependencies": ("review_uvek_heat_dependencies", "apply_heat_dependency_review"),
         "test_uvek_lfp_battery_312": ("review_uvek_lfp_battery_312", "apply_lfp_battery_312_review"),
         "test_uvek_metals_38_operating_services": (
@@ -211,6 +215,16 @@ def authored_uvek_review(monkeypatch, request):
         # replaced two dust markets with treatment-only endpoints.
         use_original_sign_case = True
     step = legacy_authoring_steps.get(module_name)
+    if (
+        module_name == "test_uvek_heat_38_profiles"
+        and test_row.get("rule_id") == "bp-18e8ed0207bbd5f8"
+        and request.node.originalname
+        in {
+            "test_same_unit_correspondence_keeps_all_caller_quantity_fields",
+            "test_older_effective_profiles_are_retained_or_explicitly_superseded",
+        }
+    ):
+        step = ("review_uvek_pilot_materials", "apply_european_delivered_water_review")
     if module_name == "test_uvek_fuels_312_dependencies":
         node = request.node.originalname
         rule_id = getattr(getattr(request.node, "callspec", None), "params", {}).get("rid")
