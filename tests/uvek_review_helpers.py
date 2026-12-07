@@ -7,6 +7,8 @@ from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from scripts.generate_uvek_migration_resources import _build_historical_review_resources
 
 
@@ -50,8 +52,17 @@ def reference_sign_review_resource():
 def pre_clic_review_resource():
     """Compile the historical pilot reviews before CLIC-specific decisions supersede them."""
     from brightpath.migrations.schema import normalize_migration_resource
-    from scripts import review_clic_supplier_endpoints, review_uvek_fuels_312_dependencies
+    from scripts import (
+        review_clic_supplier_endpoints,
+        review_uvek_deferred_titanium,
+        review_uvek_fuels_312_dependencies,
+    )
     from scripts.generate_uvek_migration_resources import apply_pilot_reviews
+
+    # This replay always reaches the titanium stage. Apply its existing
+    # missing-evidence skip before repeating any earlier authoring stages.
+    if not (review_uvek_deferred_titanium.ROOT / review_uvek_deferred_titanium.PRIVATE_EVIDENCE_PATH).is_file():
+        pytest.skip("Historical titanium replay requires the private evidence file.")
 
     resource = _historical_cutoff_resource()
     with (
