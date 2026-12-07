@@ -14775,6 +14775,19 @@ pass, including the Stade de Suisse case and the integrated slanted roof.
 The integrated roof specifies generic flexible foam by mass. The route
 restores the native plant-gate foam with its TDI and polyol formulation
 after the ecoinvent migration splits the input by chemistry and density.
+This does not approve that native foam for purchased grades in general.
+The three rest-of-world grade-specific suppliers remain blocked. The
+native formulation matches a historical generic TDI/polyol recipe. It
+uses different chemistry from the MDI viscoelastic foam and has no
+stated density or hardness to establish equivalence to
+either of the named TDI density grades. The generic CLIC approvals
+remain limited to their reviewed uses.
+`Ecoinvent 3.8 change report, section 8.1
+<https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf#page=41>`_,
+`EUROPUR flexible foam grade definitions
+<https://europur.org/wp-content/uploads/2022/04/20150821_EPD_EUROPUR_PU_foam.pdf#page=2>`_,
+`Historical flexible foam recipe, Table 14
+<https://repository.gatech.edu/server/api/core/bitstreams/edf16f4c-278c-46b3-973a-5dff42598d99/content#page=69>`_.
 
 All four European PV inverter sizes from the IEA report pass. The review
 restores the specified folding boxboard, regional tin stock, large

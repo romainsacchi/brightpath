@@ -332,6 +332,20 @@ def test_parana_pine_preserves_forest_mill_and_port_boundaries_without_approving
     } == dict.fromkeys(rejected, "reject")
 
 
+def test_flexible_foam_grades_are_not_replaced_by_one_generic_recipe():
+    rejected = ("bp-369a2214aac3f672", "bp-ed8b6c1b6ee924be", "bp-e9d6ff673999ee1f")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in rejected))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_borehole_heat_preserves_european_scope_and_blocks_inconsistent_combustion():
     approved = {**rule("bp-949777ed3e9e57ef")["source"], "type": "technosphere", "amount": 2}
     provider = PackageCatalogProvider()

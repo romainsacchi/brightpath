@@ -138193,10 +138193,22 @@
       }
     },
     "bp-369a2214aac3f672": {
-      "disposition": "pending",
-      "family": "flexible polyurethane foam grade",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for methylene diphenyl diisocyanate","methylene diphenyl diisocyanate","RoW","kilogram"],"inventory_sha256": "4fadb3530ee9687dd959df6def99d2abbbde119dedbf0f24bd4e9f6bce67f9fe","metadata_sha256": "b8e80ebc1065ccdc1b163dbc5fcf8d8a10ec5e7cd13c9b43016fbdf340128da4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for polyether polyols, long chain","polyether polyols, long chain","RoW","kilogram"],"inventory_sha256": "ee10c2044449b0566a605ccb3cc9bc7be7f0d3830dd38a7dbe5194c44257ee7a","metadata_sha256": "a8e64b68c0ec08490858a2df11c88f7f6551d3f5165acba75d9e70c81a81d260","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Toluene diisocyanate, at plant","Toluene diisocyanate, at plant","RER","kilogram"],"inventory_sha256": "493a3fcaabc875a550452a84ff7cc0cb25c71564872c295ba28214719220b9da","metadata_sha256": "ae0a89517dbc740254eca459237d2657f885ae588a173986981ee06a5af4be40","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 138,"production": 1,"technosphere": 8},"identity": ["Polyols, at plant","Polyols, at plant","RER","kilogram"],"inventory_sha256": "cb409ca8e9e5222164fefef05d14d4d44407d2bbf2c1b1dc99eff947026f4d34","metadata_sha256": "fd53ff5024b91cae60eecb2234ad8296fc134a4a33f9ab816dafd30fe840dabc","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "generic flexible polyurethane does not preserve specified foam grade",
       "fingerprint": "e5ae084724f0f4c253fd008d9e60a5a09b0cf80b6b940304b1038b06e2727157",
-      "reason": "The source specifies an MDI-based flexible foam. The UVEK model uses TDI. The intended foam grade and physical performance need evidence before using it as a proxy.",
+      "reason": "The source supplies a positive factory-gate kilogram of viscoelastic MDI foam, 45–53 kg/m³. The native inventory supplies one generic TDI/polyol composition, with no density or performance specification. Its main ingredient quantities match the historical generic industry recipe, not a documented instance of the newer grade. It uses TDI rather than MDI, and does not establish viscoelastic behaviour. It also has materially different operating electricity and waste handling. The ecoinvent 3.8 update replaced the old generic foam with distinct grades, not three names for the same recipe. Reject the unrestricted substitution. The separately approved generic CLIC purchases are unaffected. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf#page=41 (grade split); https://europur.org/wp-content/uploads/2022/04/20150821_EPD_EUROPUR_PU_foam.pdf#page=2 (grade definitions); https://repository.gatech.edu/server/api/core/bitstreams/edf16f4c-278c-46b3-973a-5dff42598d99/content#page=69 (historical recipe, Table 14).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 44},"identity": ["polyurethane production, flexible foam, MDI-based","polyurethane, flexible foam","RoW","kilogram"],"inventory_sha256": "8ae3cf5491a3b59c0e2cbe772ddbd46d575b91d080c58378cae8c31f319179e9","metadata_sha256": "840a9084afbaa663b2846404d5bffbd240250c87d886b90e8a4284781710755e","reference_outputs": [[1.0,true]]
         },
@@ -557033,10 +557045,22 @@
       }
     },
     "bp-e9d6ff673999ee1f": {
-      "disposition": "pending",
-      "family": "flexible polyurethane foam grade",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for toluene diisocyanate","toluene diisocyanate","RoW","kilogram"],"inventory_sha256": "8340c069a79fe973486bb41e14068bbe0884fd696ac1c6872468dec22af9713b","metadata_sha256": "c0bea423d4525a9b5168fa5e3cc9330a4787b370edbdc5d3a9c4d96283268b45","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for polyether polyols, long chain","polyether polyols, long chain","RoW","kilogram"],"inventory_sha256": "ee10c2044449b0566a605ccb3cc9bc7be7f0d3830dd38a7dbe5194c44257ee7a","metadata_sha256": "a8e64b68c0ec08490858a2df11c88f7f6551d3f5165acba75d9e70c81a81d260","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Toluene diisocyanate, at plant","Toluene diisocyanate, at plant","RER","kilogram"],"inventory_sha256": "493a3fcaabc875a550452a84ff7cc0cb25c71564872c295ba28214719220b9da","metadata_sha256": "ae0a89517dbc740254eca459237d2657f885ae588a173986981ee06a5af4be40","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 138,"production": 1,"technosphere": 8},"identity": ["Polyols, at plant","Polyols, at plant","RER","kilogram"],"inventory_sha256": "cb409ca8e9e5222164fefef05d14d4d44407d2bbf2c1b1dc99eff947026f4d34","metadata_sha256": "fd53ff5024b91cae60eecb2234ad8296fc134a4a33f9ab816dafd30fe840dabc","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "generic flexible polyurethane does not preserve specified foam grade",
       "fingerprint": "bb954782f8ffbb63eb02ea9ee6ecb89652c1c4ed01ad0f2196df242ed6d42411",
-      "reason": "The source specifies a TDI-based flexible foam with a named density class. UVEK reports a generic flexible foam formulation. Its density class and equivalent performance still need confirmation.",
+      "reason": "The source supplies a positive factory-gate kilogram of low-density TDI foam, 18–25 kg/m³. The native inventory supplies one generic TDI/polyol composition, with no density or performance specification. Its main ingredient quantities match the historical generic industry recipe, not a documented instance of the newer grade. The same isocyanate and kilograms do not establish equal volume, hardness or response in use. It also has materially different operating electricity and waste handling. The ecoinvent 3.8 update replaced the old generic foam with distinct grades, not three names for the same recipe. Reject the unrestricted substitution. The separately approved generic CLIC purchases are unaffected. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf#page=41 (grade split); https://europur.org/wp-content/uploads/2022/04/20150821_EPD_EUROPUR_PU_foam.pdf#page=2 (grade definitions); https://repository.gatech.edu/server/api/core/bitstreams/edf16f4c-278c-46b3-973a-5dff42598d99/content#page=69 (historical recipe, Table 14).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 61},"identity": ["polyurethane production, flexible foam, TDI-based, low density","polyurethane, flexible foam","RoW","kilogram"],"inventory_sha256": "8cc56a8d9e3956c627c7d68312d873cf8eb6087dea180c1531e55a5712f21e54","metadata_sha256": "46a7081c7810224a4171ca334c4f70f9bb1dbfdf21a95814bad8de9c7bed9d84","reference_outputs": [[1.0,true]]
         },
@@ -565660,10 +565684,22 @@
       }
     },
     "bp-ed8b6c1b6ee924be": {
-      "disposition": "pending",
-      "family": "flexible polyurethane foam grade",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for toluene diisocyanate","toluene diisocyanate","RoW","kilogram"],"inventory_sha256": "8340c069a79fe973486bb41e14068bbe0884fd696ac1c6872468dec22af9713b","metadata_sha256": "c0bea423d4525a9b5168fa5e3cc9330a4787b370edbdc5d3a9c4d96283268b45","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for polyether polyols, long chain","polyether polyols, long chain","RoW","kilogram"],"inventory_sha256": "ee10c2044449b0566a605ccb3cc9bc7be7f0d3830dd38a7dbe5194c44257ee7a","metadata_sha256": "a8e64b68c0ec08490858a2df11c88f7f6551d3f5165acba75d9e70c81a81d260","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Toluene diisocyanate, at plant","Toluene diisocyanate, at plant","RER","kilogram"],"inventory_sha256": "493a3fcaabc875a550452a84ff7cc0cb25c71564872c295ba28214719220b9da","metadata_sha256": "ae0a89517dbc740254eca459237d2657f885ae588a173986981ee06a5af4be40","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 138,"production": 1,"technosphere": 8},"identity": ["Polyols, at plant","Polyols, at plant","RER","kilogram"],"inventory_sha256": "cb409ca8e9e5222164fefef05d14d4d44407d2bbf2c1b1dc99eff947026f4d34","metadata_sha256": "fd53ff5024b91cae60eecb2234ad8296fc134a4a33f9ab816dafd30fe840dabc","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "generic flexible polyurethane does not preserve specified foam grade",
       "fingerprint": "c4f01e9cb124797ab529955f12387bef34b56b49a33f15db9a10601470a96f52",
-      "reason": "The source specifies a TDI-based flexible foam with a named density class. UVEK reports a generic flexible foam formulation. Its density class and equivalent performance still need confirmation.",
+      "reason": "The source supplies a positive factory-gate kilogram of high-density TDI foam, 35–40 kg/m³. The native inventory supplies one generic TDI/polyol composition, with no density or performance specification. Its main ingredient quantities match the historical generic industry recipe, not a documented instance of the newer grade. The same isocyanate and kilograms do not establish equal volume, hardness or response in use. It also has materially different operating electricity and waste handling. The ecoinvent 3.8 update replaced the old generic foam with distinct grades, not three names for the same recipe. Reject the unrestricted substitution. The separately approved generic CLIC purchases are unaffected. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Change-Report-v3.8.pdf#page=41 (grade split); https://europur.org/wp-content/uploads/2022/04/20150821_EPD_EUROPUR_PU_foam.pdf#page=2 (grade definitions); https://repository.gatech.edu/server/api/core/bitstreams/edf16f4c-278c-46b3-973a-5dff42598d99/content#page=69 (historical recipe, Table 14).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 60},"identity": ["polyurethane production, flexible foam, TDI-based, high density","polyurethane, flexible foam","RoW","kilogram"],"inventory_sha256": "70aab607ebb845bc35f19592edb336e8046c1305928cf17e68c1ec54d3e85c62","metadata_sha256": "d7de3d9f3c1c6ba7030d702765e025b6009dc40707fb1178173317516bd479b1","reference_outputs": [[1.0,true]]
         },
