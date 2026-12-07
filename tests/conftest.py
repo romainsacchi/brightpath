@@ -115,6 +115,20 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_fuels_37_sand_hour": ("review_uvek_fuels_37_sand_hour", "apply_fuels_37_sand_hour_review"),
         "test_uvek_fuels_37_services": ("review_uvek_fuels_37_services", "apply_fuels_37_services_review"),
         "test_uvek_fuels_37_stocks": ("review_uvek_fuels_38_gas_wood", "apply_fuels_38_gas_wood_review"),
+        "test_uvek_fuels_38_compost": ("review_uvek_fuels_38_compost", "apply_fuels_38_compost_review"),
+        "test_uvek_fuels_38_construction_stocks": (
+            "review_uvek_fuels_38_delivered_materials",
+            "apply_fuels_38_delivered_materials_review",
+        ),
+        "test_uvek_fuels_38_construction_waste": (
+            "review_uvek_fuels_38_cast_profiles",
+            "apply_fuels_38_cast_profiles_review",
+        ),
+        "test_uvek_fuels_38_crops": ("review_uvek_fuels_38_crops", "apply_fuels_38_crops_review"),
+        "test_uvek_fuels_38_infrastructure_water": (
+            "review_uvek_fuels_38_chemical_heat",
+            "apply_fuels_38_chemical_heat_review",
+        ),
         "test_uvek_fuels_38_nutrients": ("review_uvek_fuels_38_nutrients", "apply_fuels_38_nutrients_review"),
         "test_uvek_generic_cable_39": ("review_uvek_generic_cable_39", "apply_generic_cable_39_review"),
         "test_uvek_heat_38_corrections": (
@@ -180,6 +194,15 @@ def authored_uvek_review(monkeypatch, request):
             node == "test_reviewed_profiles_keep_caller_sign_and_normal_uncertainty" and rule_id in original_fuel_rules
         ):
             step = ("review_uvek_fuels_312_dependencies", "apply_fuels_312_dependencies_review")
+    if (
+        module_name == "test_uvek_pilot_wastewater_routes"
+        and request.node.originalname == "test_wastewater_requires_a_separate_review_for_other_versions"
+    ):
+        step = ("review_uvek_pilot_wastewater_routes", "apply_pilot_wastewater_routes_review")
+        if source_version == "3.12" and test_row["rule_id"] == "bp-abc1d07ff55a5bbe":
+            step = ("review_uvek_fuels_312_dependencies", "apply_fuels_312_dependencies_review")
+        elif source_version == "3.12" and test_row["rule_id"] == "bp-3c10f9aaee8ffe42":
+            step = ("review_uvek_passenger_car_remaining_312", "apply_passenger_car_remaining_312_review")
     if (
         module_name == "test_uvek_deferred_materials"
         and request.node.originalname == "test_restored_material_keeps_signed_quantity_and_uncertainty"
