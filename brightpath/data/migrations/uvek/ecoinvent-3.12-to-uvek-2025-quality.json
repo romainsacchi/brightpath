@@ -64181,10 +64181,18 @@
       }
     },
     "bp-18080be1c2c37275": {
-      "disposition": "pending",
-      "family": "anhydrous sodium sulfate coproduct",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Soda, powder, at plant","Soda, powder, at plant","RER","kilogram"],"inventory_sha256": "65e65564999ff101d2849978d7777f9490b482f74da48d152e42289ac146f228","metadata_sha256": "2bc567e12b71bfaf2a80630f16787333bfcc8261d5cd81d41a1a5eb21817f473","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 9},"identity": ["Spodumene, at plant","Spodumene, at plant","RER","kilogram"],"inventory_sha256": "99c88eb1c739dfbb8860408ff12e711e3cdf38ffc3288bc1ba47365e593b5348","metadata_sha256": "94303fb4c3810296edd2fc84e57b37d513639ac4f6b45539df8832feb6f18cee","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "spodumene coproduct model does not establish finished anhydrous sulfate",
       "fingerprint": "93b5413c916b405a31bd9b2a8970fb891e85c443f1534942f95b158dd2857f14",
-      "reason": "The source supplies anhydrous sodium sulfate from spodumene processing, and UVEK documents sodium sulfate from the same route. The native hydration basis and large allocation difference need verification.",
+      "reason": "The source provides a positive kilogram of explicitly anhydrous sodium sulfate. The original native model isolates sodium sulfate from recycled mother liquor by low-temperature crystallisation and calculates coproduct masses on a stoichiometric basis. It documents drying of the lithium carbonate, not drying or the final hydration state of its sulfate coproduct. A stoichiometric sulfate mass is not evidence that one kilogram of marketable anhydrous solid leaves the native plant. Reject the unchanged route without claiming a specific hydrate or adding an unsupported drying factor. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.scribd.com/document/1070780302/2007-LCI-Highly-Pure-Chemicals-Sutter (Sutter 2007, sections 30.1–30.2 and 30.11, low-temperature crystallisation and stoichiometric allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 16},"identity": ["lithium carbonate production, from spodumene","sodium sulfate, anhydrite","CN","kilogram"],"inventory_sha256": "788414563c28daf328f2bd9602dc0cd0887c0bf7d136b8d8d2964432a2dbff81","metadata_sha256": "1445a9ba7047416b7433fed33b0c0402fda64c7b416e0b362af25a897a6408ac","reference_outputs": [[1.0,true]]
         },
@@ -147535,10 +147543,17 @@
       }
     },
     "bp-3abf52cf5bbf6f6e": {
-      "disposition": "pending",
-      "family": "co-produced stone grade and conditioning",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Electricity, hydropower, at run-of-river power plant","Electricity, hydropower, at run-of-river power plant","CH","kilowatt hour"],"inventory_sha256": "161c140dbd7978f59bd2dc9c872c2679a3199628fc7af0eb585497400fa74feb","metadata_sha256": "5c4f6effef7124b3ef8833176ca2bad7496e023262b7f6e35d9ebcc3cd8e0727","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 5},"identity": ["Limestone, at mine","Limestone, at mine","CH","kilogram"],"inventory_sha256": "be5d4f2ca169d3dcccb39ce08395ed1476aea35e7d9fb277a89930f5e2dbcfc4","metadata_sha256": "25a5e29daa43dee6cc838bde6505a6f682f3dd2c589829cd92794cbdd8029965","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "generic crushed and washed limestone at the plant",
       "fingerprint": "cf5db530ff0e790715d7749b31689b25f9f0e3d5fed6f0b1af8e55cbad52621a",
-      "reason": "The source gives crushed and washed stone as a coproduct of zinc mining. The target gives quarried limestone after its own crushing and washing. The equivalent product gradation and intended industrial grade are unverified.",
+      "reason": "The zinc-mine output supplies a positive kilogram of generic dry crushed and washed calcareous stone. The Swiss native reference is crushed and washed quarry limestone, screened as an intermediate before milling. It is the matching generic stone form rather than loose mineral powder, generic mine spoil or quicklime. The source allocates zinc-mine burdens to a coproduct while the native plant includes dedicated quarrying and preparation with Swiss power. Neither dataset establishes a shared sieve curve, reactive grade, delivered moisture or specified downstream use. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=136 (limestone product properties and zinc-mine revision).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 135,"production": 1,"technosphere": 159},"identity": ["zinc mine operation","limestone, crushed, washed","GLO","kilogram"],"inventory_sha256": "acecfc38aa89b0a6f4929c76bcdd073055bc76b562442a93f3cc6ca39d94aeea","metadata_sha256": "125a2209ab0743ce3344c5149b105432584dc1361da3f8ddb9802058ac525ff7","reference_outputs": [[1.0,true]]
         },
@@ -235737,10 +235752,21 @@
       }
     },
     "bp-5fb0a40b0307d474": {
-      "disposition": "pending",
-      "family": "barite separation and product grade",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for chemical, inorganic","chemical, inorganic","GLO","kilogram"],"inventory_sha256": "94123c024cce0a2674db373925e1f6a8f03f246a21d6cb29f29a81c77d93a0ad","metadata_sha256": "07ed7532b18cc25210e1baaf8e9f9d365276cb42607f62af1a8339a0fe38fe0c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, generic","sulfidic tailings, generic","GLO","kilogram"],"inventory_sha256": "3054e6037779363d3adafcb211e8951e293537539927bfc2106fe6e5a6689205","metadata_sha256": "ab9e3f7c273750566749385a41c1dfb5f81a91a4c4080259970cc452722e237a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Mine, bentonite","Mine, bentonite","DE","unit"],"inventory_sha256": "4ca80cb73be2315305e8dd8756e640667c7e93bbbd5ee4a1b72b42215211e15f","metadata_sha256": "e555f96e7d54cb1176b363842eba518cd7988c8da6b62eef641ffedd0a6a256a","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "generic first-market barite at the plant",
       "fingerprint": "b1bcb4db4c6eb2bb93640af08922dc10a9a313fd42c9ee49d549598b3194a56b",
-      "reason": "The source provides barite separated during niobium ore beneficiation. The target models mined barium sulfate using an excavation proxy. The intended physical product grade and beneficiation scope need confirmation.",
+      "reason": "The source supplies sold flotation barite from Brazilian niobium beneficiation. The rest-of-world variant is based on the same Brazilian technology. UVEK names the same mineral as a positive kilogram of barium sulfate at the plant, using a rough European primary mining model rather than allocated flotation. Primary barite is sold both as mined and after beneficiation. Use only for the unqualified mineral commodity. The native record does not verify matching purity, particle size, density, mine geography, coproduct allocation or a specialty grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/25145 (Araxá flotation coproduct); https://www.usgs.gov/centers/national-minerals-information-center/barite-statistics-and-information (first marketable barite and subsequent milling).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 41},"identity": ["niobium mine operation and beneficiation, from pyrochlore ore","barite","RoW","kilogram"],"inventory_sha256": "fc318d6330aa25bd32979cdd82df276cb8bb1de22c6a057de8700af74f4f7df8","metadata_sha256": "c7f178680846b65074648b0767f82fa05fe55c1e9c476dbb3a7360dd1bbf7096","reference_outputs": [[1.0,true]]
         },
@@ -316183,10 +316209,19 @@
       }
     },
     "bp-80953a7a831a67ab": {
-      "disposition": "pending",
-      "family": "co-produced sand product grade",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Conveyor belt, at plant","Conveyor belt, at plant","RER","meter"],"inventory_sha256": "5ab557830d7ffc76ea437802a0e406702ebf596cd9abfc0e39f204baa7ea5b1e","metadata_sha256": "f788e6af3581afb4ce9d69e05936c2952f3cbb4f9606162dbccf489503c6cbef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "generic construction sand at the mine",
       "fingerprint": "2caab669a191df5c1fcaf2ee68b8fc64225f83c059c216bdb18bc8806f30e189",
-      "reason": "The source gives sand as a coproduct of zinc mining. The target gives sand from a Swiss aggregate quarry. The intended grain-size class and product use need confirmation.",
+      "reason": "The zinc-mine reference is classified as natural sand and uses a generic construction-sand valuation at the first point of sale. The Swiss native reference delivers ordinary sand from joint sand and gravel production. Both supply positive kilograms at the production gate rather than a downstream delivered mix. The source has zinc-mine coproduct allocation while UVEK has Swiss aggregate extraction and handling. No specific silica content, grading, moisture or suitability for engineered or high-purity sand is inferred. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://pubs.usgs.gov/periodicals/mcs2023/mcs2023-sand-gravel.pdf (construction sand and gravel at first sale or captive use).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 135,"production": 1,"technosphere": 159},"identity": ["zinc mine operation","sand","GLO","kilogram"],"inventory_sha256": "2fac0c99f75aff29f3a9237e4e1720fd58f611144a5e1dc6bdee92517fba4e59","metadata_sha256": "1ce26510abc1e35c85658cb18163edc310357080a95c36fae1b2b60ba126872a","reference_outputs": [[1.0,true]]
         },
@@ -355852,10 +355887,18 @@
       }
     },
     "bp-91d9cc5180d583e9": {
-      "disposition": "pending",
-      "family": "anhydrous sodium sulfate coproduct",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Soda, powder, at plant","Soda, powder, at plant","RER","kilogram"],"inventory_sha256": "65e65564999ff101d2849978d7777f9490b482f74da48d152e42289ac146f228","metadata_sha256": "2bc567e12b71bfaf2a80630f16787333bfcc8261d5cd81d41a1a5eb21817f473","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 9},"identity": ["Spodumene, at plant","Spodumene, at plant","RER","kilogram"],"inventory_sha256": "99c88eb1c739dfbb8860408ff12e711e3cdf38ffc3288bc1ba47365e593b5348","metadata_sha256": "94303fb4c3810296edd2fc84e57b37d513639ac4f6b45539df8832feb6f18cee","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "spodumene coproduct model does not establish finished anhydrous sulfate",
       "fingerprint": "021a6f4ab692e41fd2db913e3b54d5b68beac28133352694f5148a4cf9b077b4",
-      "reason": "The source supplies anhydrous sodium sulfate from spodumene processing, and UVEK documents sodium sulfate from the same route. The native hydration basis and large allocation difference need verification.",
+      "reason": "The source provides a positive kilogram of explicitly anhydrous sodium sulfate. The original native model isolates sodium sulfate from recycled mother liquor by low-temperature crystallisation and calculates coproduct masses on a stoichiometric basis. It documents drying of the lithium carbonate, not drying or the final hydration state of its sulfate coproduct. A stoichiometric sulfate mass is not evidence that one kilogram of marketable anhydrous solid leaves the native plant. Reject the unchanged route without claiming a specific hydrate or adding an unsupported drying factor. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.scribd.com/document/1070780302/2007-LCI-Highly-Pure-Chemicals-Sutter (Sutter 2007, sections 30.1–30.2 and 30.11, low-temperature crystallisation and stoichiometric allocation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 75},"identity": ["lithium carbonate production, from spodumene","sodium sulfate, anhydrite","RoW","kilogram"],"inventory_sha256": "b2a78b4eaad6198cca0508bed54123b870e06bd362c8ec871fe0e00e43881ff3","metadata_sha256": "ff49ba39733a5a75301c41c552c7a2b165c830d7caadc3a995eaf1f10ce4e0bc","reference_outputs": [[1.0,true]]
         },
@@ -383647,10 +383690,17 @@
       }
     },
     "bp-9e206eaf9f6b98fe": {
-      "disposition": "pending",
-      "family": "co-produced stone grade and conditioning",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Electricity, hydropower, at run-of-river power plant","Electricity, hydropower, at run-of-river power plant","CH","kilowatt hour"],"inventory_sha256": "161c140dbd7978f59bd2dc9c872c2679a3199628fc7af0eb585497400fa74feb","metadata_sha256": "5c4f6effef7124b3ef8833176ca2bad7496e023262b7f6e35d9ebcc3cd8e0727","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["Limestone, crushed, for mill","Limestone, crushed, for mill","CH","kilogram"],"inventory_sha256": "cc045e6db9b2c7d936169615220830c1acea671213a682c8de60e99939b1ba12","metadata_sha256": "a53fc821f3268e34a13600d85d5bd0e1dc24e1ff24b21804770caec5e30dfe9f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "generic loose milled limestone at the plant",
       "fingerprint": "2f4bd7302b6a3a49c199381a4cbc007bbd00ae7a5704f63eaa393079fe291012",
-      "reason": "The source gives milled limestone as a coproduct of zinc mining. The target mills separately quarried limestone. The equivalent particle grade and usable product mass are unverified.",
+      "reason": "Both references supply positive kilograms of loose ground limestone, not kiln-produced quicklime. The ecoinvent release review identifies the zinc-mine reference as fine ground limestone likely used as agricultural lime. The native Swiss reference uses crushed limestone feed and a separate closed mill. The mine coproduct and Swiss primary production have different allocation and electricity. Use for generic loose limestone powder, not a guaranteed fineness, neutralising value or regional mine result. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=136 (limestone product properties and zinc-mine revision).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 135,"production": 1,"technosphere": 159},"identity": ["zinc mine operation","limestone, milled, loose","GLO","kilogram"],"inventory_sha256": "94a55b08f098fc26046bab1eb972cce2f735baf33830edf8eebb6f629177de07","metadata_sha256": "0c8df88f15b2f154f279ad71f9fca1144506f87c521cf8f71ba1dc9878dc5e32","reference_outputs": [[1.0,true]]
         },
@@ -547498,10 +547548,11 @@
       }
     },
     "bp-e50987e59c292cd9": {
-      "disposition": "pending",
-      "family": "bagasse ash allocation and origin under review",
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "same unprocessed bagasse ash at the cut-off boundary",
       "fingerprint": "343de320a7391c941af0c95c914e6715cec2a75492286283732e795b7a857569",
-      "reason": "Both contain an ash reference. The ecoinvent activity supplies global cut-off stock. The UVEK entry is linked to a particular Brazilian fermentation model whose documentation names other co-products. The ash origin and the allocation supporting that reference need confirmation.",
+      "reason": "Both exact inventories contain only a positive kilogram of ash production, without technosphere inputs, direct emissions or an allocated share of combustion. The original Brazilian inventory identifies the ash as the residue of burning sugarcane bagasse and links it to field use. The native fermentation label marks its origin, not an additional fermentation or combustion burden. Use for unprocessed ash at the collection point, not treatment, transport, field application or a specified composition. The native example is Brazilian while the source cut-off stock is global. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf (section 10, Table 10.8 and sugarcane inventory, bagasse combustion ash used as fertiliser).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1},"identity": ["ash, from combustion of bagasse from sugarcane, Recycled Content cut-off","ash, from combustion of bagasse from sugarcane","GLO","kilogram"],"inventory_sha256": "34c93f635ad562201f9ed20dcec0762ac93f92ab4ef9d54fc4c0abaacabc66da","metadata_sha256": "288c9f62305250cb24041561684bbf9667d0a28d28bae3ea6903cab79306d6e2","reference_outputs": [[1.0,true]]
         },
@@ -569227,10 +569278,21 @@
       }
     },
     "bp-ee99a390ecd159d1": {
-      "disposition": "pending",
-      "family": "barite separation and product grade",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for chemical, inorganic","chemical, inorganic","GLO","kilogram"],"inventory_sha256": "94123c024cce0a2674db373925e1f6a8f03f246a21d6cb29f29a81c77d93a0ad","metadata_sha256": "07ed7532b18cc25210e1baaf8e9f9d365276cb42607f62af1a8339a0fe38fe0c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, generic","sulfidic tailings, generic","GLO","kilogram"],"inventory_sha256": "3054e6037779363d3adafcb211e8951e293537539927bfc2106fe6e5a6689205","metadata_sha256": "ab9e3f7c273750566749385a41c1dfb5f81a91a4c4080259970cc452722e237a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Mine, bentonite","Mine, bentonite","DE","unit"],"inventory_sha256": "4ca80cb73be2315305e8dd8756e640667c7e93bbbd5ee4a1b72b42215211e15f","metadata_sha256": "e555f96e7d54cb1176b363842eba518cd7988c8da6b62eef641ffedd0a6a256a","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "generic first-market barite at the plant",
       "fingerprint": "bd97e4d8db0606f9b4b964206ea46dd2ce8568c0dde0dea351c8c0279a823e3a",
-      "reason": "The source provides barite separated during niobium ore beneficiation. The target models mined barium sulfate using an excavation proxy. The intended physical product grade and beneficiation scope need confirmation.",
+      "reason": "The source supplies sold flotation barite from Brazilian niobium beneficiation. The rest-of-world variant is based on the same Brazilian technology. UVEK names the same mineral as a positive kilogram of barium sulfate at the plant, using a rough European primary mining model rather than allocated flotation. Primary barite is sold both as mined and after beneficiation. Use only for the unqualified mineral commodity. The native record does not verify matching purity, particle size, density, mine geography, coproduct allocation or a specialty grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/25145 (Araxá flotation coproduct); https://www.usgs.gov/centers/national-minerals-information-center/barite-statistics-and-information (first marketable barite and subsequent milling).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 11},"identity": ["niobium mine operation and beneficiation, from pyrochlore ore","barite","BR","kilogram"],"inventory_sha256": "0d6c93b05f59fc7eac7273330efba3844762146583b21b1533e1d363dd024bcf","metadata_sha256": "66340bf30cb6722807971c6abf92bddb3b26055021c954bb8008152d1d05780b","reference_outputs": [[1.0,true]]
         },

@@ -847,6 +847,25 @@ component and freight fingerprints are recorded in
 ``brightpath/data/export/uvek_waste_concrete_inert_review.json``.
 
 
+Generic minerals, bagasse ash and anhydrous sulfate
+---------------------------------------------------
+
+The zinc-mine coproducts for crushed and washed limestone, loose milled
+limestone and natural sand map by positive kilogram to the corresponding
+Swiss production-gate materials. The native inventories use dedicated
+quarrying or aggregate production rather than zinc-mine allocation. The
+Brazilian and rest-of-world niobium coproducts map to native European
+barite as an unqualified mineral commodity. The native record does not
+reproduce the Brazilian flotation route or establish a specialty grade.
+
+Unprocessed sugarcane bagasse combustion ash maps to the Brazilian
+bagasse ash reference. Both records supply ash without production
+burdens. Neither includes field application or delivery. The Chinese and
+rest-of-world spodumene sulfate rules remain blocked. The native model
+calculates sulfate mass from stoichiometry and documents crystallisation,
+but does not verify a finished anhydrous solid. No drying factor or
+helper is assumed.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

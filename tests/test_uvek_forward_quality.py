@@ -3185,6 +3185,8 @@ def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_
         "bp-3dfde9cf9b938c69",  # Unbalanced rest-of-world ethyl acetate
         "bp-243245b46c977317",  # Road infrastructure with wider material disposal
         "bp-325fde56dac75ff8",  # Anhydrous sulfate from viscose
+        "bp-18080be1c2c37275",  # Chinese spodumene anhydrous sulfate
+        "bp-91d9cc5180d583e9",  # Rest-of-world spodumene anhydrous sulfate
         "bp-67aa7f1502f9cbf5",  # Swiss label-certified wind electricity
     )
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in rejected))
@@ -3305,6 +3307,32 @@ def test_generic_wind_generation_and_unglazed_tile_keep_reference_quantities():
     (out,) = outcome.value.data
     assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
         (name, location, unit, amount) for _, name, location, unit, amount in cases
+    ]
+    assert doc.data == original
+
+
+def test_generic_mineral_coproducts_and_cutoff_bagasse_ash_keep_mass():
+    cases = (
+        ("bp-3abf52cf5bbf6f6e", "Limestone, crushed, washed", "CH", 1.25),
+        ("bp-9e206eaf9f6b98fe", "Limestone, milled, loose, at plant", "CH", 2.0),
+        ("bp-80953a7a831a67ab", "Sand, at mine", "CH", 3.25),
+        ("bp-5fb0a40b0307d474", "Barite, at plant", "RER", 4.0),
+        ("bp-ee99a390ecd159d1", "Barite, at plant", "RER", 4.25),
+        ("bp-e50987e59c292cd9", "Ash, bagasse, at fermentation plant", "BR", 0.25),
+    )
+    quality = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(quality[key]["confidence"] == "medium" for key, *_ in cases)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, amount in cases)
+    )
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    assert [
+        (e["name"], e["reference product"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]
+    ] == [
+        (name, name, location, "kilogram", amount) for _, name, location, amount in cases
     ]
     assert doc.data == original
 
