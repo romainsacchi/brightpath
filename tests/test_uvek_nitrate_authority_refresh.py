@@ -50,6 +50,18 @@ def test_all_nitrate_physical_payload_and_existing_authorities_are_retained():
         edge = payload["auxiliary_recipes"][annotation["recipe_id"]]["inputs"][annotation["input_index"]]
         assert edge.pop("comment") == annotation["comment"]
         assert digest(edge) == annotation["unchanged_input_without_comment_sha256"]
+    # The later market review changed its file hash, not these two inherited scopes.
+    market = "export/uvek_market_composition_review.json"
+    (authority,) = [row for row in AUDIT["original_nitrate_authorization_evidence"] if row["path"] == market]
+    assert authority["sha256"] == hashlib.sha256((DATA_DIR / market).read_bytes()).hexdigest()
+    inherited = [
+        row for record in payload["records"] for row in record["inherited_exact_scopes"] if row["review_path"] == market
+    ]
+    assert {row["rule_id"] for row in inherited} == {"bp-0f79ee18ac90436d", "bp-a4fb957edae493e5"}
+    assert len(inherited) == 2
+    for row in inherited:
+        assert row["review_sha256"] == authority["sha256"]
+        row["review_sha256"] = "0e49ba8d9f3358a075bc3de8b697cace5621ddb6b4b2cb952a4d7866e6ee962e"
     assert digest(payload) == AUDIT["unchanged_nitrate_payload_without_authorization_sha256"]
     expected = deepcopy(AUDIT["original_nitrate_authorization_evidence"])
     row = next(r for r in expected if r["path"] == AUDIT["legacy_review_path"])

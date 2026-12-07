@@ -9,10 +9,10 @@ from uvek_review_helpers import compiled_authoring_stage_resource
 from brightpath import DATA_DIR
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.context import TechnosphereProfile
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_pilot_grid_converter import apply_pilot_grid_converter_review
 
 
+@pytest.mark.archive_replay
 @pytest.mark.parametrize(
     "rule_id,version,name,location,limitation",
     [
@@ -21,7 +21,9 @@ from scripts.review_uvek_pilot_grid_converter import apply_pilot_grid_converter_
     ],
 )
 def test_complete_native_boundary_and_exact_source_profile(rule_id, version, name, location, limitation):
-    resource = load_uvek_technosphere_resource()
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_pilot_grid_converter", "apply_pilot_grid_converter_review"
+    )
     for source, status in ((version, "verified"), ("3.10", "unresolved")):
         selected = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", source, "cutoff"))
         rule = next(r for r in selected["replace"] if r["id"] == rule_id)
@@ -31,6 +33,7 @@ def test_complete_native_boundary_and_exact_source_profile(rule_id, version, nam
         assert limitation in rule["technosphere_information_loss"]
 
 
+@pytest.mark.archive_replay
 def test_original_authoring_replay_changes_only_the_two_reviewed_suppliers():
     resource = compiled_authoring_stage_resource(
         "review_uvek_pilot_grid_converter", "apply_pilot_grid_converter_review"
@@ -45,9 +48,12 @@ def test_original_authoring_replay_changes_only_the_two_reviewed_suppliers():
     assert resource == expected
 
 
+@pytest.mark.archive_replay
 @pytest.mark.parametrize("coordinate", ["target", "source"])
 def test_unreviewed_supplier_drift_refuses_before_any_rule_mutation(coordinate):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_pilot_grid_converter", "apply_pilot_grid_converter_review"
+    )
     rule = next(r for r in resource["replace"] if r["id"] == "bp-ac05197a0852076a")
     rule[coordinate] = {**rule[coordinate], "location": "unreviewed"}
     before = deepcopy(resource)

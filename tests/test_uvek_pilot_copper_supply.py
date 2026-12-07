@@ -5,16 +5,17 @@ import json
 from copy import deepcopy
 
 import pytest
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.context import TechnosphereProfile
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_pilot_copper_supply import apply_pilot_copper_supply_review
 
 
+@pytest.mark.archive_replay
 def test_generic_copper_uses_complete_supply_only_for_inspected_source():
-    resource = load_uvek_technosphere_resource()
+    resource = compiled_authoring_stage_resource("review_uvek_pilot_copper_supply", "apply_pilot_copper_supply_review")
     for version, status in (("3.6", "verified"), ("3.9", "unresolved")):
         selected = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", version, "cutoff"))
         rule = next(r for r in selected["replace"] if r["id"] == "bp-1cb5578cf49cfd48")
@@ -40,8 +41,9 @@ def test_pinned_source_rename_preserves_copper_product_and_unit():
     assert rule.get("conversion_factor", 1) == 1
 
 
+@pytest.mark.archive_replay
 def test_authoring_replay_changes_only_the_reviewed_copper_rule():
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_pilot_copper_supply", "apply_pilot_copper_supply_review")
     expected = deepcopy(resource)
     review = json.loads((DATA_DIR / "export/uvek_pilot_metal_chemical_supply_review.json").read_text())
     (decision,) = review["rules"]
@@ -52,9 +54,10 @@ def test_authoring_replay_changes_only_the_reviewed_copper_rule():
     assert resource == expected
 
 
+@pytest.mark.archive_replay
 @pytest.mark.parametrize("coordinate", ["target", "source"])
 def test_supplier_drift_refuses_without_changing_other_rules(coordinate):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_pilot_copper_supply", "apply_pilot_copper_supply_review")
     rule = next(r for r in resource["replace"] if r["id"] == "bp-1cb5578cf49cfd48")
     rule[coordinate] = {**rule[coordinate], "location": "unreviewed"}
     before = deepcopy(resource)

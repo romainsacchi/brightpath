@@ -1,15 +1,15 @@
 """Dedicated incinerators retain exact waste identity and inspected profile gates."""
 
-import hashlib
 import json
 from copy import deepcopy
 
 import pytest
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.context import TechnosphereProfile
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts.review_uvek_pilot_incinerators import apply_pilot_incinerator_review
 
 
@@ -18,6 +18,7 @@ def review():
     return json.loads((DATA_DIR / "export/uvek_pilot_incinerator_endpoint_review.json").read_text())
 
 
+@pytest.mark.archive_replay
 @pytest.mark.parametrize(
     "rule_id,material",
     [
@@ -28,7 +29,7 @@ def review():
     ],
 )
 def test_exact_source_profile_selects_dedicated_endpoint(review, rule_id, material):
-    resource = load_uvek_technosphere_resource()
+    resource = load_uvek_technosphere_history()
     decision = next(r for r in review["records"] if r["rule_id"] == rule_id)
     for version in ("3.6", "3.9"):
         selected = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", version, "cutoff"))
@@ -47,27 +48,10 @@ def test_exact_source_profile_selects_dedicated_endpoint(review, rule_id, materi
     assert "wrapper" in raw_rule["technosphere_information_loss"]
 
 
+@pytest.mark.archive_replay
 def test_authoring_replay_is_idempotent_and_changes_only_reviewed_rules(review):
-    resource = deepcopy(load_uvek_technosphere_resource())
-    # Replay this earlier stage against its own input, before the separately
-    # reviewed 3.9 polyethylene and polypropylene extensions. Current full
-    # replay and extension tests check idempotence and profile preservation.
-    cement = json.loads((DATA_DIR / "export/uvek_cement_treatment_39_review.json").read_text())
-    pe = cement["polyethylene"]
-    next(r for r in resource["replace"] if r["id"] == pe["rule_id"]).update(deepcopy(pe["original_rule"]))
-    path = DATA_DIR / "export/uvek_fuels_39_oxide_services_review.json"
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
-        "ab280c0ca2a309588ca89c2dbcc4e4d4d374bf9c7e97d64925c9936c2c38fb45"
-    )
-    pp = next(r for r in json.loads(path.read_text())["records"] if r["rule_id"] == "bp-fa607ec8232396e4")
-    current = next(r for r in resource["replace"] if r["id"] == pp["rule_id"])
-    profile = TechnosphereProfile("ecoinvent", "3.6", "cutoff")
-    assert (
-        select_profile_sign_rules({"replace": [current]}, profile)["replace"]
-        == select_profile_sign_rules({"replace": [pp["original_rule"]]}, profile)["replace"]
-    )
-    current.clear()
-    current.update(deepcopy(pp["original_rule"]))
+    resource = compiled_authoring_stage_resource("review_uvek_pilot_incinerators", "apply_pilot_incinerator_review")
+    # This stage predates the separate 3.9 polyethylene and polypropylene approvals.
     before = deepcopy(resource)
     for decision in review["records"]:
         next(r for r in resource["replace"] if r["id"] == decision["rule_id"])["target"] = deepcopy(
@@ -79,9 +63,10 @@ def test_authoring_replay_is_idempotent_and_changes_only_reviewed_rules(review):
     assert resource == before
 
 
+@pytest.mark.archive_replay
 @pytest.mark.parametrize("change", ["factor", "target"])
 def test_changed_authoring_coordinate_refuses_before_any_mutation(review, change):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_pilot_incinerators", "apply_pilot_incinerator_review")
     rule = next(r for r in resource["replace"] if r["id"] == review["records"][-1]["rule_id"])
     if change == "factor":
         rule["conversion_factor"] = 1
