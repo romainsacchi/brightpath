@@ -900,6 +900,24 @@ mixed with Swiss press cake. Native greasy wool remains valid for its
 reviewed meat-oriented supplier, without extending it to a dedicated wool
 farm with a different livestock turnover and coproduct boundary.
 
+Fuel, heat, infrastructure and appliance supplies
+-------------------------------------------------
+
+Swiss and European low-sulfur fossil diesel map to the native fossil
+depot stock, which retains distribution without adding a biogenic blend.
+Swiss state-of-the-art pellet heat maps by useful megajoule to the
+native 50 kW boiler, within the documented source capacity class.
+The global sewage-sludge digester market maps to the native built
+digester because its two producers have already been matched to that
+design and the market adds no transport.
+
+Individual regional pipeline services retain their existing approvals,
+but a single country outside the supplier group cannot replace the
+global onshore or offshore market. The Swiss washing-machine and
+retailer aggregates do not document the source equipment and stage
+boundaries. The 300 kW wood-chip furnace market remains blocked after
+checking the concrete imbalance and alternative native installations.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

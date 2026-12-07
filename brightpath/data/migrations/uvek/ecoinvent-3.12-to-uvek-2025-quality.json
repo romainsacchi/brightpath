@@ -234832,16 +234832,21 @@
       }
     },
     "bp-5f1e4a1fb76c2ada": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["anaerobic digestion plant construction, for sewage sludge","anaerobic digestion plant, for sewage sludge","CH","unit"],"inventory_sha256": "91c4769d7ed0ca3684e844fe785317189aee1aab05239412d386038acb468824","metadata_sha256": "642aa75373950f7b326c9b88dd3fead9f3c5e7e4d34a0a9df14e80e507789b23","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 13},"identity": ["anaerobic digestion plant construction, for sewage sludge","anaerobic digestion plant, for sewage sludge","RoW","unit"],"inventory_sha256": "b6d6ef191bede65a497f6c460091687b7a9a5849e3d88dfbe663987a58b748f5","metadata_sha256": "9dc432aa7648197e40e6ee6383b927480c392e4b45791fb2bb1d22fc46784f1e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, normal, at plant","Concrete, normal, at plant","CH","cubic meter"],"inventory_sha256": "db52b9f1cf7b65302d50e039e6c9b98a4ec9f78c25245c44b5e5c410224f9395","metadata_sha256": "c3e7a33110c02d5ff0c598c35f63dab62c3ea27a9b53a5afc8d5b711add17530","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 4},"identity": ["Disposal, building, reinforced concrete, to final disposal","Disposal, building, reinforced concrete, to final disposal","CH","kilogram"],"inventory_sha256": "4dda31cd3bb06fe5fae8337be3d83b35f594f28342ad305fd3942f90d0dc944e","metadata_sha256": "3b45c9d67885990b7784e1123be2c1fb10fcb08b96b22874d29aa292fc3e9027","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "digester construction supply geography under review",
+      "disposition": "keep",
+      "family": "market contains only reviewed sewage-sludge digester designs",
       "fingerprint": "31f4103c8d710d993c2c8a587996cbef7688ae5d85b58ad5776afcd775daa1db",
-      "reason": "The rest-of-world construction uses the same digester design and operating life as the Swiss UVEK plant. Its cement and other construction inputs come from local or regional markets. The suitability of replacing those supply locations is still uncertain.",
+      "reason": "The market pools only its already reviewed Swiss and rest-of-world plant constructions, which use the same digester design and map to the same native Swiss built unit. It adds no separate transport or loss. Both use a 30-year building life and a 10-year stationary machine life. Native Swiss materials, infrastructure freight and end-of-life routing replace the source regional assumptions. This is a completed infrastructure unit, not a sludge treatment service, biogas output or allocation stock. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for anaerobic digestion plant, for sewage sludge","anaerobic digestion plant, for sewage sludge","GLO","unit"],"inventory_sha256": "136c930cc5a3b38cc0af085b06eb93b13b380fea60db407dc8e23913cd5ece2b","metadata_sha256": "b3d7464c7ab7b4ae204f559b731a0d99edcbf6cf15c06c3738985f096236b50c","reference_outputs": [[1.0,true]]
         },
@@ -268216,14 +268221,31 @@
       }
     },
     "bp-6cf3dd248a0a6a4c": {
-      "disposition": "reject",
-      "family": "refinery fuels",
-      "fingerprint": "984de8e8b1db81d20f22faa76fc00ac6f28a7c895e2d90ca79cf7d503b647822",
-      "reason": "The source supplies fuel to consumers and includes distribution from the producers or imports. The UVEK fuel is a refinery output with upstream crude-oil supply. The proposed link drops the source market’s downstream distribution and supply mix.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["diesel production, low-sulfur","diesel, low-sulfur","CH","kilogram"],"inventory_sha256": "00287da6bb0f9754e85b644d783c16fbec8551ea76767365bd841d884f8534f6","metadata_sha256": "8aed37724890b3a382acb98645a6689e5b60e74f3432c20aacc6edc89858efbd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["diesel, low-sulfur, import from Europe without Switzerland","diesel, low-sulfur","CH","kilogram"],"inventory_sha256": "40827383713ba800dbb6e47e2e243932fc81cd270650d5d337da00bdb46e5a27","metadata_sha256": "927925f953be8c5c385980a740fede1e0da3f92e9512fd3c65765a4bd77faa64","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 28},"identity": ["Diesel, at refinery","Diesel, at refinery","CH","kilogram"],"inventory_sha256": "ffea849ae45f5fb51182a74984607c2084830ac77a30046ac00b9d6101aa1fdb","metadata_sha256": "57601f8aa711563d2417dceb6c99b475202dbdbffca96d8d159c7b4e4f08a95a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 29},"identity": ["Diesel, at refinery","Diesel, at refinery","RER","kilogram"],"inventory_sha256": "8d2892b7a6482db5fe486c1e676d27cec0f0836f6a54fc224734e9b5ddc55ff8","metadata_sha256": "60a7b9dd676f374fc00321cc97c1894cbd6583487cdfdb9e97196c3d0085d7b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "fossil low-sulfur diesel with depot distribution retained",
+      "fingerprint": "ce7f8e9a30a1f7762802da0ac783495e0b65812fe750522252c220df22e6c253",
+      "reason": "The Swiss low-sulfur market is explicitly fossil diesel without biofuel blend, with domestic production, imported fuel, depot utilities and internal distribution. The former Swiss refinery product omitted distribution. The reviewed native fossil stock retains the distribution stage and Swiss and European refinery supplies, with its own mix, allocation and freight. Preserve the fuel mass and separate tailpipe emissions. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["market for diesel, low-sulfur","diesel, low-sulfur","CH","kilogram"],"inventory_sha256": "351a94b5fe7ab8770e565c57b0ca70b0a6f347408a50fd156ea3a8ff2990841b","metadata_sha256": "a3617747cf507228d3504725ca2a51de55a06fb286b0e01dc4d69d6c977e5c42","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 28},"identity": ["Diesel, at refinery","Diesel, at refinery","CH","kilogram"],"inventory_sha256": "ffea849ae45f5fb51182a74984607c2084830ac77a30046ac00b9d6101aa1fdb","metadata_sha256": "57601f8aa711563d2417dceb6c99b475202dbdbffca96d8d159c7b4e4f08a95a","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 17},"identity": ["Diesel, fossil, at regional storage","Diesel, fossil, at regional storage","CH","kilogram"],"inventory_sha256": "2a3ebe51961f56aa11ed81f241a9c694d82d3756385e54f20f7d81f64326983f","metadata_sha256": "dd4ac3ddd953ca018273bf526e9a81ef77270fdb98e01d2186ffaa81a94f7f8c","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -316892,20 +316914,33 @@
       }
     },
     "bp-80ecbacefe273f8c": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["market for diesel, low-sulfur","diesel, low-sulfur","CH","kilogram"],"inventory_sha256": "351a94b5fe7ab8770e565c57b0ca70b0a6f347408a50fd156ea3a8ff2990841b","metadata_sha256": "a3617747cf507228d3504725ca2a51de55a06fb286b0e01dc4d69d6c977e5c42","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 14},"identity": ["market for diesel, low-sulfur","diesel, low-sulfur","Europe without Switzerland","kilogram"],"inventory_sha256": "217aa774f4d1c2322d2860ad0cb6280a76f932eb884893df68450d3cf0ffbfbb","metadata_sha256": "93493fe0ea51e719bc9c2b9cc6b143a63bbb3975ac19d780b6d6c7ca1570fefc","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 28},"identity": ["Diesel, at refinery","Diesel, at refinery","CH","kilogram"],"inventory_sha256": "ffea849ae45f5fb51182a74984607c2084830ac77a30046ac00b9d6101aa1fdb","metadata_sha256": "57601f8aa711563d2417dceb6c99b475202dbdbffca96d8d159c7b4e4f08a95a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 29},"identity": ["Diesel, at refinery","Diesel, at refinery","RER","kilogram"],"inventory_sha256": "8d2892b7a6482db5fe486c1e676d27cec0f0836f6a54fc224734e9b5ddc55ff8","metadata_sha256": "60a7b9dd676f374fc00321cc97c1894cbd6583487cdfdb9e97196c3d0085d7b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Diesel, at regional storage","Diesel, at regional storage","RER","kilogram"],"inventory_sha256": "f8c9d27404f9cfc654d66bf4eae7f60f36346cba61ae0060e78836ae37930325","metadata_sha256": "8eda5190e1d47b751c75697a0883e051595d3da2cca104bf4cc05b7194ed0d0a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "regional diesel distribution",
-      "fingerprint": "e6bad00ab6a8b91cf1e9fe4818963cdfea2438fb5e6e1ff41453fcf7f9da3e80",
-      "reason": "Both inventories include diesel supply and European distribution. UVEK explicitly blends biogenic methyl ester into the delivered fuel. The source market has no corresponding blend input. The fuel grade and fossil carbon basis need confirmation before using this proxy.",
+      "disposition": "keep",
+      "family": "fossil low-sulfur diesel with depot distribution retained",
+      "fingerprint": "a18debd758a8e2fc44fa474de5db46444042295d89dd65418c0b688d1555c4ea",
+      "reason": "The European market group simply combines the Swiss and Europe-without-Switzerland fossil low-sulfur diesel markets, with their internal delivery, and adds no delivery of its own. Both constituent markets now resolve to the same native fossil depot stock. The original European UVEK target included a biogenic methyl ester blend and did not preserve the fossil fuel definition. The new link preserves the fossil quantity without asserting equivalent country shares, freight, refinery allocation or tailpipe emissions. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for diesel, low-sulfur","diesel, low-sulfur","RER","kilogram"],"inventory_sha256": "3f2b7cd65e26bcf3cc21b1ec86ad3b23c219367b1e95f44ebe538bef5a356c54","metadata_sha256": "098d1c6b7d4d33da792883ccc57f0f4ce0e82a0ba82cd89d163c6d78a1be6dc8","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Diesel, at regional storage","Diesel, at regional storage","RER","kilogram"],"inventory_sha256": "f8c9d27404f9cfc654d66bf4eae7f60f36346cba61ae0060e78836ae37930325","metadata_sha256": "8eda5190e1d47b751c75697a0883e051595d3da2cca104bf4cc05b7194ed0d0a","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 17},"identity": ["Diesel, fossil, at regional storage","Diesel, fossil, at regional storage","CH","kilogram"],"inventory_sha256": "2a3ebe51961f56aa11ed81f241a9c694d82d3756385e54f20f7d81f64326983f","metadata_sha256": "dd4ac3ddd953ca018273bf526e9a81ef77270fdb98e01d2186ffaa81a94f7f8c","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -381387,21 +381422,23 @@
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","DZ","ton kilometer"],"inventory_sha256": "f76189c7e19f2f725481609f325c9080d56d545190bb20eb3b2c757472f7f7ac","metadata_sha256": "89bfc8253fb638bc268fdf58a75948e2f493d5fa9bccbe048da1414324e1dc8d","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 8},"identity": ["transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","RU","ton kilometer"],"inventory_sha256": "1e2f1d2a901de4ca3f742309fa4603dd244ae5734d5f4a8d31ec64159c06ef96","metadata_sha256": "b56b348d689ea3aa19e9befc92581d3e83388c64d33315e9da92c5e9b2d7b301","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","ID","ton kilometer"],"inventory_sha256": "7007a3d34c5ccb2dde7aa64d5d071c7053b11a8db439648da054439e72784b2a","metadata_sha256": "fd6ee1ee8e58788538ee4b25a9af696cb6b1e4c44f309bac61a12cdb43d74c34","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","LY","ton kilometer"],"inventory_sha256": "f4082cd6d5f4a5f7f462b0442f150dd345d295aff41517ed62272b79e8774015","metadata_sha256": "f068a9d20afa3a39b43e3ec810378a0980a22f0e2f1cd9426ce9ca6a047931e5","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","NO","ton kilometer"],"inventory_sha256": "4e8b1afa2b83712f753cf504508036ddf4510a9a735cc7895899a43da313d3ad","metadata_sha256": "d2c48f1d87900365ff4f18137e10978f3c90c6da0960a9ac275c45b68ab07d2c","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","ID","ton kilometer"],"inventory_sha256": "7007a3d34c5ccb2dde7aa64d5d071c7053b11a8db439648da054439e72784b2a","metadata_sha256": "fd6ee1ee8e58788538ee4b25a9af696cb6b1e4c44f309bac61a12cdb43d74c34","reference_outputs": [[1.0,true]],"role": "source"
-        },
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","QA","ton kilometer"],"inventory_sha256": "5ff5b9edb94fd296e0fe4c64cfcb7f21459b8b534b9f36b56f7e16701241ba6b","metadata_sha256": "574ab56b35148ce9ed103cc0a160e2da4de81bdd5c132cd839548b2230bff84f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 8},"identity": ["transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","RU","ton kilometer"],"inventory_sha256": "1e2f1d2a901de4ca3f742309fa4603dd244ae5734d5f4a8d31ec64159c06ef96","metadata_sha256": "b56b348d689ea3aa19e9befc92581d3e83388c64d33315e9da92c5e9b2d7b301","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 2},"identity": ["Natural gas, burned in gas turbine","Natural gas, burned in gas turbine","AZ","megajoule"],"inventory_sha256": "22c4e1ebe2456756ffb230fc66df09ef78aa778a18de29590ce49bdb47ddf597","metadata_sha256": "882693f65343019937f4d0b12c7be0066772b269154caed0c3b1d0a3498edc52","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "pipeline transport, mode and regional infrastructure",
+      "disposition": "reject",
+      "family": "single country is not the verified global offshore pipeline service mix",
       "fingerprint": "40d9a93d3f51e813a376131c6fb27b92c0570eea5b3a61cd1ead11f28f8b5c31",
-      "reason": "Both references supply long-distance offshore transport. The source pools country networks. Evidence is needed that the single UVEK country’s compressor fuel, losses and pipeline assets represent that mix.",
+      "reason": "The global offshore market contains multiple regional transport services and no separate freight. Their individual regional native counterparts have been reviewed. Its current target is a single country outside the actual supplier group, so it cannot preserve the modeled use of regional assets, compression energy and leak accounting. The regional approvals are unchanged. A future mix needs explicitly supported weights and must use only the same pipeline mode. Do not treat a country proxy, a gas commodity market or a combination of onshore and offshore transport as this market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf (regional pipeline operating models); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=72 (separate onshore/offshore regional services).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for transport, pipeline, offshore, long distance, natural gas","transport, pipeline, offshore, long distance, natural gas","GLO","ton kilometer"],"inventory_sha256": "cf4ffe40d82d17e919331a6228450bf26f21ca7a94f19faa34bc920fb092334e","metadata_sha256": "a5be9554915c92ea9dd16f84633e2d78699f9b5864f85939cdbb5a9932701f74","reference_outputs": [[1.0,true]]
         },
@@ -396950,12 +396987,14 @@
         {"exchange_counts": {"production": 1,"technosphere": 117},"identity": ["washing machine production","washing machine","GLO","unit"],"inventory_sha256": "88e11fd322917260e029db668b7949caf97bdd222f75e52fbc405e1444f46d26","metadata_sha256": "fe1256c1df58031a1c125e3e844769d535f9e3574865f87bd8f9a63eefd59661","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1},"identity": ["waste packaging paper, Recycled Content cut-off","waste packaging paper","GLO","kilogram"],"inventory_sha256": "8786d091921c42f6e25a0cb603cbacfbc493d5b19ceb71556518e17baec5033e","metadata_sha256": "85e83fe4a31b4dfe4bd4db1b55e66260d678e70e82422673f75d4ae26f752f21","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1599,"production": 1},"identity": ["Washing machine, at retailer","Washing machine, at retailer","CH","unit"],"inventory_sha256": "071138bf8c971e368d64b71daa17705d0bb3dec54d6bc9d1436682503a924672","metadata_sha256": "08f4d92a48d9bd16e5359f6b4c1cb691ef1e6bd1e0b78c126a9ee5b6fd8158fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "aggregate washing machine boundary needs verification",
+      "disposition": "reject",
+      "family": "native aggregated washer does not verify manufacturing plus retirement boundary",
       "fingerprint": "7c7ed7a0207318bcebbddf06a582113987cb4a2fc9b1ca1bdaf6ca957cd1a2a7",
-      "reason": "The ecoinvent producer models manufacturing and material disposal for a 75 kg washer and its market adds finished-product freight. The native aggregate has no unit-process decomposition or reference description of mass, operation, disposal or delivery. Find the original inventory behind the native aggregate to establish the matching boundary.",
+      "reason": "The source represents a 75 kg Chinese-built washer with manufacturing and material disposal but no operation. Its market also adds road, rail, barge and ocean delivery. Both native Swiss machine and retailer records are fully aggregated elementary-flow inventories with no verifiable equipment mass or split of production, delivery, use and retirement. The published Swiss grey-energy report describes a separate 63 kg example and estimates production scores without exposing a usable inventory. It does not identify or document the stage split of these exact native vectors. Do not assume a matching manufacturing and end-of-life package or attach freight to an unresolved aggregate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://doi.org/10.1007/s11367-015-0993-5 (Chinese washer study); https://www.dflca.ch/inventories/Baumaterial/BfU_2011-GraueEnergie_Sanitaer_Elektro.pdf#page=26 (Swiss Adora production screening, not a decomposition of the native aggregate).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for washing machine","washing machine","GLO","unit"],"inventory_sha256": "aa9200056195598a8e2e49df560dac7ec4d5a4cb7e6e87bf1275a64baa0ac3c2","metadata_sha256": "c1b57ac5f48e5fdc4b475b599f94e9e97c7b6ed7573682ef41d0f49abf11a5ba","reference_outputs": [[1.0,true]]
         },
@@ -423660,12 +423699,14 @@
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for waste polyvinylchloride","waste polyvinylchloride","RER","kilogram"],"inventory_sha256": "2fdced884ef8471c4304bc17e3502ac878391354a8871a5bb2f008f48fc66d02","metadata_sha256": "ff8aeea23cf59d84936d349c72c0143d5a698be923f3ca858d1ce0dab3132a86","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1},"identity": ["waste packaging paper, Recycled Content cut-off","waste packaging paper","GLO","kilogram"],"inventory_sha256": "8786d091921c42f6e25a0cb603cbacfbc493d5b19ceb71556518e17baec5033e","metadata_sha256": "85e83fe4a31b4dfe4bd4db1b55e66260d678e70e82422673f75d4ae26f752f21","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1599,"production": 1},"identity": ["Washing machine, at retailer","Washing machine, at retailer","CH","unit"],"inventory_sha256": "071138bf8c971e368d64b71daa17705d0bb3dec54d6bc9d1436682503a924672","metadata_sha256": "08f4d92a48d9bd16e5359f6b4c1cb691ef1e6bd1e0b78c126a9ee5b6fd8158fe","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "aggregate washing machine boundary needs verification",
+      "disposition": "reject",
+      "family": "native aggregated washer does not verify manufacturing plus retirement boundary",
       "fingerprint": "78bf4449069701c65e31bbbc3af6c8c35439d5ab89a3002b301ac2856ab70d0d",
-      "reason": "The ecoinvent producer models manufacturing and material disposal for a 75 kg washer and its market adds finished-product freight. The native aggregate has no unit-process decomposition or reference description of mass, operation, disposal or delivery. Find the original inventory behind the native aggregate to establish the matching boundary.",
+      "reason": "The source represents a 75 kg Chinese-built washer with manufacturing and material disposal but no operation. Both native Swiss machine and retailer records are fully aggregated elementary-flow inventories with no verifiable equipment mass or split of production, delivery, use and retirement. The published Swiss grey-energy report describes a separate 63 kg example and estimates production scores without exposing a usable inventory. It does not identify or document the stage split of these exact native vectors. Do not assume a matching manufacturing and end-of-life package or attach freight to an unresolved aggregate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://doi.org/10.1007/s11367-015-0993-5 (Chinese washer study); https://www.dflca.ch/inventories/Baumaterial/BfU_2011-GraueEnergie_Sanitaer_Elektro.pdf#page=26 (Swiss Adora production screening, not a decomposition of the native aggregate).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 117},"identity": ["washing machine production","washing machine","GLO","unit"],"inventory_sha256": "88e11fd322917260e029db668b7949caf97bdd222f75e52fbc405e1444f46d26","metadata_sha256": "fe1256c1df58031a1c125e3e844769d535f9e3574865f87bd8f9a63eefd59661","reference_outputs": [[1.0,true]]
         },
@@ -434584,39 +434625,41 @@
     },
     "bp-b47a324aed056008": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","UZ","ton kilometer"],"inventory_sha256": "a1ca24f2a10f517cc2ea8e0b5f5c845b87337080877b14d623904570348ce976","metadata_sha256": "7c240aaff28eeae9645f6ed0510e53a5c82085f683a9cd99eb1317410b5b171e","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","LY","ton kilometer"],"inventory_sha256": "39930d4277f6e8c53ec355850325d7ba821c87de9c3dc84bb67d2cd1720435a6","metadata_sha256": "9ece2ef90e9837bb4bd907777ab49ecced683dc1b99d68987aee3659a0fc76ea","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","IR","ton kilometer"],"inventory_sha256": "7bc2e4909f878d03487a905ef02eac5b6a9eedebfea345ae02e76d265f2f22c4","metadata_sha256": "ae4afbe2fb4a8d352498e9a957eec6aabf6c1e363e9ed1733d33ce5c02230c0c","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","TM","ton kilometer"],"inventory_sha256": "49e8ce801d1ffc17ca613b7b11713841a515289110415656dab200cbf2dd5743","metadata_sha256": "e8a7c6d2aff2b5d6c874a0653ea462026660b5fa64384f47e6af9d9e368c01ef","reference_outputs": [[1.0,true]],"role": "source"
-        },
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","AZ","ton kilometer"],"inventory_sha256": "557e8bec2738aae3e15ba40a33350d5f86d042aa1f8cd7bc52cd5c279ff5703a","metadata_sha256": "43fb71e9b172cf56541e91095fea450822b4a6c99648351457098689de797697","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","KZ","ton kilometer"],"inventory_sha256": "cc1826eede06999452baee15634b0896aa7a73326749ec06ec945def369a1600","metadata_sha256": "60d17e0e04f2267a9b28709a5a4bfb74312ccc9cef5f6ee7cdb6a4f6db83a66d","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","MX","ton kilometer"],"inventory_sha256": "2e93e5c1a842d157e23f1edceca2c57c2e541295c799ec6776ac5b8a8d64f255","metadata_sha256": "2540e5ce3a25d9c5dcef49cb64a5af96bef5cd537d4e687104b3c6250204a481","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","US","ton kilometer"],"inventory_sha256": "c24bed63a27ef422cbfdbce7e671294c5b180e779b205d4094703c85fc37b9fe","metadata_sha256": "404f82c9b7406ad6efb80bb6e0d9b3a291d1ec05b424610fe192e648af1e92ca","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","DZ","ton kilometer"],"inventory_sha256": "890ce11f38a6024947b2eaffa7d8460a2de905dd5e448ee76e31021369186466","metadata_sha256": "d3ac913b83d2e6a339fffe71b757bb00a92f29939a4f1c21e0566d32eee770e6","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 8},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","RU","ton kilometer"],"inventory_sha256": "2a3025c2b04c2f9d3bc440d55f0ae96611cb857dbf953c0638952106e2cc7016","metadata_sha256": "db69f3843694e6c239f32fdcb14f25b295c19c96cdcb35b8984261c5fbe1ea06","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","CA","ton kilometer"],"inventory_sha256": "784e178ee2f55ee0380ee74a9f19a3b9369959f8a7698c131686558905d2d878","metadata_sha256": "40f3b6a3ddf08e9f7ad93aa0014e235e4fdaee7c83fa5503bd820c512316c760","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","BO","ton kilometer"],"inventory_sha256": "6bd54fb6f0c867de932430169c044587134d590066969fdb18087e4ce617b92e","metadata_sha256": "53bee2d5198cddb365072d3ed62ab5dad32f57f9946aad66eae3e03236a28952","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","NO","ton kilometer"],"inventory_sha256": "700dc4077caf97b06eae317356bba92b3215bc0c8d6907e2ac33dac7bdbb19e9","metadata_sha256": "a6bf34b8e08298f828181508105e4b79014d34c2ba017d895479b0559872c922","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","CA","ton kilometer"],"inventory_sha256": "784e178ee2f55ee0380ee74a9f19a3b9369959f8a7698c131686558905d2d878","metadata_sha256": "40f3b6a3ddf08e9f7ad93aa0014e235e4fdaee7c83fa5503bd820c512316c760","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","DZ","ton kilometer"],"inventory_sha256": "890ce11f38a6024947b2eaffa7d8460a2de905dd5e448ee76e31021369186466","metadata_sha256": "d3ac913b83d2e6a339fffe71b757bb00a92f29939a4f1c21e0566d32eee770e6","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","ID","ton kilometer"],"inventory_sha256": "80dab8610f2898c15ad66e29c7dbc7d24f98b143710dd3af81c925ffd75ee4ff","metadata_sha256": "e5db816dff05176df773e07722ac731ab0e99f9a96af0e0d4f0ea689ffc3d492","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","IR","ton kilometer"],"inventory_sha256": "7bc2e4909f878d03487a905ef02eac5b6a9eedebfea345ae02e76d265f2f22c4","metadata_sha256": "ae4afbe2fb4a8d352498e9a957eec6aabf6c1e363e9ed1733d33ce5c02230c0c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","KZ","ton kilometer"],"inventory_sha256": "cc1826eede06999452baee15634b0896aa7a73326749ec06ec945def369a1600","metadata_sha256": "60d17e0e04f2267a9b28709a5a4bfb74312ccc9cef5f6ee7cdb6a4f6db83a66d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","LY","ton kilometer"],"inventory_sha256": "39930d4277f6e8c53ec355850325d7ba821c87de9c3dc84bb67d2cd1720435a6","metadata_sha256": "9ece2ef90e9837bb4bd907777ab49ecced683dc1b99d68987aee3659a0fc76ea","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","MX","ton kilometer"],"inventory_sha256": "2e93e5c1a842d157e23f1edceca2c57c2e541295c799ec6776ac5b8a8d64f255","metadata_sha256": "2540e5ce3a25d9c5dcef49cb64a5af96bef5cd537d4e687104b3c6250204a481","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","NO","ton kilometer"],"inventory_sha256": "700dc4077caf97b06eae317356bba92b3215bc0c8d6907e2ac33dac7bdbb19e9","metadata_sha256": "a6bf34b8e08298f828181508105e4b79014d34c2ba017d895479b0559872c922","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 8},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","RU","ton kilometer"],"inventory_sha256": "2a3025c2b04c2f9d3bc440d55f0ae96611cb857dbf953c0638952106e2cc7016","metadata_sha256": "db69f3843694e6c239f32fdcb14f25b295c19c96cdcb35b8984261c5fbe1ea06","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","TM","ton kilometer"],"inventory_sha256": "49e8ce801d1ffc17ca613b7b11713841a515289110415656dab200cbf2dd5743","metadata_sha256": "e8a7c6d2aff2b5d6c874a0653ea462026660b5fa64384f47e6af9d9e368c01ef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 6},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","US","ton kilometer"],"inventory_sha256": "c24bed63a27ef422cbfdbce7e671294c5b180e779b205d4094703c85fc37b9fe","metadata_sha256": "404f82c9b7406ad6efb80bb6e0d9b3a291d1ec05b424610fe192e648af1e92ca","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 5},"identity": ["transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","UZ","ton kilometer"],"inventory_sha256": "a1ca24f2a10f517cc2ea8e0b5f5c845b87337080877b14d623904570348ce976","metadata_sha256": "7c240aaff28eeae9645f6ed0510e53a5c82085f683a9cd99eb1317410b5b171e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 2},"identity": ["Natural gas, burned in gas turbine","Natural gas, burned in gas turbine","AE","megajoule"],"inventory_sha256": "f314f43649bb7c640e63919f5331ef708a16edb56e3c1e7af6ffb4f79503fb09","metadata_sha256": "af7c3efadcf6ab84fe4b77a4cc8886268d3e0ceec36eacac5b7ec71a3fd06d08","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "pipeline transport, mode and regional infrastructure",
+      "disposition": "reject",
+      "family": "single country is not the verified global onshore pipeline service mix",
       "fingerprint": "20e281e2eb0ad3f5175f8ae9b13bc0096247da984ac6d880a66da7d87a580e65",
-      "reason": "Both references supply long-distance onshore transport. The source pools country networks. Evidence is needed that the single UVEK country’s compressor fuel, losses and pipeline assets represent that mix.",
+      "reason": "The global onshore market contains multiple regional transport services and no separate freight. Their individual regional native counterparts have been reviewed. Its current target is a single country outside the actual supplier group, so it cannot preserve the modeled use of regional assets, compression energy and leak accounting. The regional approvals are unchanged. A future mix needs explicitly supported weights and must use only the same pipeline mode. Do not treat a country proxy, a gas commodity market or a combination of onshore and offshore transport as this market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://esu-services.ch/fileadmin/download/bussa-2025-FOEN-LCI-gas%20distribution.pdf (regional pipeline operating models); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=72 (separate onshore/offshore regional services).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["market for transport, pipeline, onshore, long distance, natural gas","transport, pipeline, onshore, long distance, natural gas","GLO","ton kilometer"],"inventory_sha256": "13918e33c0c78f0f17a29a048dbda5c143cd675505191e2c85a91663c5418d06","metadata_sha256": "c2fb7eaa27a3f7a877490d005914c31235b0a1c8d8cd3f8becf6f23f58106114","reference_outputs": [[1.0,true]]
         },
@@ -484487,18 +484530,27 @@
       }
     },
     "bp-c92e325948fb737f": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for wood pellets, dry, measured as dry mass","wood pellets, dry, measured as dry mass","RER","kilogram"],"inventory_sha256": "a4afeff1b9633784e00c168448045b635638ce9815547ed4eb68173493dd4baa","metadata_sha256": "3800896ee02ea8de671256bf5d74bf30720a1abd0405ed6c296b19b4c1361db4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, wood pellets, at furnace 15kW","Heat, wood pellets, at furnace 15kW","CH","megajoule"],"inventory_sha256": "066a3bc1cc6ce179eb9ce325c9026c8c08c943215af7ef7c288cda439bff0f93","metadata_sha256": "4896e62926be4c43ebb660a9ded016e0a15f7a491d42f227195dacea03d950da","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["Pellets, mixed, burned in furnace 15kW","Pellets, mixed, burned in furnace 15kW","CH","megajoule"],"inventory_sha256": "a676899489d65e6ef0e665eba3244dd4a33ba4782349d48986633c4951405363","metadata_sha256": "789f627e970e19c890024f0bcdb6c5bd0e0c79a4468296e71ea44caa0e194a22","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 5},"identity": ["Pellets, mixed, burned in furnace 50kW","Pellets, mixed, burned in furnace 50kW","CH","megajoule"],"inventory_sha256": "60d6283a30c46dae47e5d66041394cc4140a35d8e5055aab7db57a3cd5107e9b","metadata_sha256": "f346afed019a06a4cf0da315b8f245ab1f628d0204e4f902f8f571f7e886201a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 18},"identity": ["Wood pellet, measured as dry mass, at plant","Wood pellet, measured as dry mass, at plant","RER","kilogram"],"inventory_sha256": "e15ab742fa9fa0660bc5a24b33a7f16f50cb843385f31ee60519e357935c1f86","metadata_sha256": "b9431951d1633338d4008c746f3c64cfb7ce8d270d35ba7b3756635b67760d56","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "pellet heating across boiler classes",
-      "fingerprint": "d1f409e0ec2c86d6f68700a764ac9fcc285554b48ba6815936ca599548cb719b",
-      "reason": "The source models a 25 kW pellet furnace in the documented 20 to 100 kW domestic class. The UVEK heat uses a 15 kW furnace. Equivalence for the intended operating class remains open.",
+      "disposition": "keep",
+      "family": "useful Swiss pellet boiler heat in the documented capacity class",
+      "fingerprint": "e24df593310dd481101dcb5db3da5f8b73ad4ba47e79ae5623a94987da9db0fd",
+      "reason": "The exact source describes Swiss boiler-outlet pellet heat with a nominal 20 to 100 kW range. The previous 15 kW native furnace is below that range. Use the 50 kW useful-heat output that falls within it. Its linked combustion includes pellet supply and delivery, operating electricity, furnace infrastructure, ash and emissions, with efficiency already applied to useful megajoules. Native auxiliary electricity, pellet input, infrastructure and emissions differ. Keep the original useful-heat demand and do not interpret the link as a match for purchasing a 25 kW furnace or for a specified auxiliary-electricity inventory. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=124 (wood boiler capacities and efficiencies); https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/20140630_report_of_changes_ecoinvent_3.01_to_3.1.pdf#page=30 (source model update).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 4},"identity": ["heat production, wood pellet, at furnace 25kW, state-of-the-art 2014","heat, central or small-scale, other than natural gas","CH","megajoule"],"inventory_sha256": "37f9842f956f840b7a20aba764418fcff74aaf1b2aa8e1af415c18d51bc6d4fa","metadata_sha256": "16274285a41e117903d886a4579686e3a4ea76b1a078b4e3e3229045bf91a28e","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, wood pellets, at furnace 15kW","Heat, wood pellets, at furnace 15kW","CH","megajoule"],"inventory_sha256": "066a3bc1cc6ce179eb9ce325c9026c8c08c943215af7ef7c288cda439bff0f93","metadata_sha256": "4896e62926be4c43ebb660a9ded016e0a15f7a491d42f227195dacea03d950da","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, wood pellets, at furnace 50kW","Heat, wood pellets, at furnace 50kW","CH","megajoule"],"inventory_sha256": "aff4db264de16091e1dc4773bd0a790a78ba7aa9db2146beaa764681e17d70a4","metadata_sha256": "9c6d96cbf52abbee2e0a2441c3db9e43d0689efc32b898556643e46d139e8b86","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -503886,15 +503938,21 @@
     },
     "bp-d227adf9ebd8764e": {
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 25},"identity": ["furnace production, wood chips, with silo, 300kW","furnace, wood chips, with silo, 300kW","CH","unit"],"inventory_sha256": "db347b7eaffee2fc78660c142fbdaa63d288b0503ddd186c5923979a4046fac5","metadata_sha256": "cd147d9addad73e8c33539cb78808874e423631b33841bcee1dcafd144259b26","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 59},"identity": ["furnace production, wood chips, with silo, 300kW","furnace, wood chips, with silo, 300kW","RoW","unit"],"inventory_sha256": "0ef78eaf061d4a8e1e078d3c98b5a15a09371de96b79e9852cdb643afa4d464c","metadata_sha256": "ee78791989885d28d07d75250c48bc5d4953b9315e43402ee7343d37a597af26","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 25},"identity": ["furnace production, wood chips, with silo, 300kW","furnace, wood chips, with silo, 300kW","CH","unit"],"inventory_sha256": "db347b7eaffee2fc78660c142fbdaa63d288b0503ddd186c5923979a4046fac5","metadata_sha256": "cd147d9addad73e8c33539cb78808874e423631b33841bcee1dcafd144259b26","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, hardwood, 300kW","Furnace, wood chips, hardwood, 300kW","CH","unit"],"inventory_sha256": "7948a73d86f14bc85dae5176d2075cd9ccf0719dc295d084b0dd903fc2b211c3","metadata_sha256": "27078b45c86d4a1396ee29ef7f4b3f389f56068e26eac1a8e8ec547045969bc0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, mixed, 300kW","Furnace, wood chips, mixed, 300kW","CH","unit"],"inventory_sha256": "a4d7ba914ce26d859d5d85480cd471751afbc4fd14657c36ff12a4eac4db65b2","metadata_sha256": "68ac96f7b764ddfe21bf148f404a09b5ba952aca0a669599f5034476d01dc467","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, softwood, 300kW","Furnace, wood chips, softwood, 300kW","CH","unit"],"inventory_sha256": "39e1b64a755aedda7d09dbe100cd5e49f394f5c62341db5ec83de176dbc1a083","metadata_sha256": "d32408acabcf4d93b2d5b490782c9f60630293bcece1572798f7ee3414e299d3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "furnace with integrated new storage silo",
+      "disposition": "reject",
+      "family": "installed wood-chip furnace market has no verified native construction target",
       "fingerprint": "a97dbdad3401fad82bf2a35b36a8acb6b7824d67fcd6f5de4a80b9dbdd1b586d",
-      "reason": "Both inventories include a 300 kW furnace and silo. The Swiss heating inventory report confirms the equipment boundary and records the same concrete discrepancy as the local UVEK inventory. The hardwood variant sends roughly ten times as much concrete to disposal as its construction inputs can explain. An exact correction or a supported alternative native installation is needed. Evidence: https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-heating.pdf.download.pdf/life-cycle-inventories-of-heating.pdf#page=137.",
+      "reason": "The market only passes through the two reviewed 300 kW installations, which already fail against the proposed hardwood furnace. It adds no separate delivery. The exact hardwood target has a documented construction-to-disposal concrete imbalance. The mixed and softwood targets have internally plausible concrete balances but contain much larger civil works than the source design. The evidence does not establish that their separate storage and installation assumptions match the requested built unit. No concrete scaling or transfer of a different fuel-specific construction inventory is assumed. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=137 (native 300 kW equipment bill).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, with silo, 300kW","furnace, wood chips, with silo, 300kW","GLO","unit"],"inventory_sha256": "68cbf0d3ac6f9e100d723e6b00d6408a242e3967b75a187999d148c3d9178ffe","metadata_sha256": "39e504af365fe3cc20a54c37bedc5688f440749aae99257891a2a5db65055f72","reference_outputs": [[1.0,true]]
         },

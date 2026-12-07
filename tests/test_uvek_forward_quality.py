@@ -2912,6 +2912,8 @@ def test_crude_refinery_supply_and_swiss_delivered_fuels_keep_their_product_and_
         "bp-dffa9f73da127486": ("JP", crude_name),
         "bp-b0dd489a0176f48b": ("PE", crude_name),
         "bp-54d76695aff89ad6": ("CH", "Diesel, fossil, at regional storage"),
+        "bp-6cf3dd248a0a6a4c": ("CH", "Diesel, fossil, at regional storage"),
+        "bp-80ecbacefe273f8c": ("CH", "Diesel, fossil, at regional storage"),
         "bp-7dcb70227d0f36f6": ("CH", "Heavy fuel oil, at regional storage"),
         "bp-1bafaa0255174e66": ("CH", "Light fuel oil, at regional storage"),
         "bp-1b83f56994805f6e": ("CH", "Kerosene, at regional storage"),
@@ -2932,8 +2934,8 @@ def test_crude_refinery_supply_and_swiss_delivered_fuels_keep_their_product_and_
     ] == [(name, name, location, "kilogram", amount) for (location, name), amount in zip(cases.values(), amounts)]
     assert doc.data == before
 
-    # Unmatched crude geography and low-sulfur fuel are separate products or supplies.
-    unmatched = ("bp-8634ad4588d66882", "bp-11828b76ac02df80", "bp-6cf3dd248a0a6a4c", "bp-f769a0cd396f7df7")
+    # Unmatched crude geographies and fuel boundaries remain separate.
+    unmatched = ("bp-8634ad4588d66882", "bp-11828b76ac02df80", "bp-f769a0cd396f7df7")
     assert "not the UVEK global average" in decisions["bp-8634ad4588d66882"]["reason"]
     distinct = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in unmatched))
     blocked = execute_background_migration(distinct, TARGET, provider, MigrationPolicy.permissive())
@@ -2943,6 +2945,42 @@ def test_crude_refinery_supply_and_swiss_delivered_fuels_keep_their_product_and_
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(unmatched, "reject")
+
+
+def test_utility_mappings_keep_built_digester_units_and_useful_pellet_heat():
+    cases = (
+        ("bp-5f1e4a1fb76c2ada", "Anaerobic digestion plant, sewage sludge", "unit", 0.125),
+        ("bp-c92e325948fb737f", "Heat, wood pellets, at furnace 50kW", "megajoule", 9.0),
+    )
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(decisions[key]["confidence"] == "medium" for key, *_ in cases)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, amount in cases)
+    )
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (name, "CH", unit, amount) for _, name, unit, amount in cases
+    ]
+
+
+def test_global_pipeline_and_appliance_targets_without_matching_scope_are_blocked():
+    keys = (
+        "bp-9d2cb93dbba878a0",
+        "bp-b47a324aed056008",
+        "bp-a3fc8a7839162435",
+        "bp-af2d7a30877d2c55",
+        "bp-d227adf9ebd8764e",
+    )
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1} for key in keys))
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(keys, "reject")
 
 
 def test_bilateral_natural_gas_imports_preserve_origin_destination_and_net_energy():
