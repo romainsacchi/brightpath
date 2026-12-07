@@ -994,6 +994,23 @@ The existing stalk and shavings market helpers remain blocked. The stalk
 helper substitutes rainfed jute for irrigated supplies. The shavings helper
 treats unverified glued-timber residues as ordinary untreated shavings.
 
+Coal scrubbing and hazardous waste
+---------------------------------
+
+The general hard-coal wet scrubber links remain blocked. The bare native
+scrubber excludes the gypsum and wastewater treatment included in the
+source. UVEK 2025 labels a direct release chromium VI where ecoinvent
+and the corresponding UVEK 2026 record both use chromium III. The review
+does not change those background releases or withdraw the previously reviewed
+foreground helper. The Indian coal candidates do not verify either the
+washery output or the intended unwashed coal grade.
+
+The source name for several hazardous incineration records describes
+fly ash and scrubber sludge while the inventory models oil-separator
+sludge. The unrestricted links are blocked. For steel rolling sludge,
+the native cement-stabilized disposal service preserves the wet waste
+mass, but its leaching model differs.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

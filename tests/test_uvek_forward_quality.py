@@ -10113,7 +10113,7 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
     [
         ("bp-e34a0a81f4b9a854", "reject", "counts active NaOCl"),
         ("bp-d1a63bc971f930f2", "pending", "unit-process description says gaseous"),
-        ("bp-a1a3d337aa03c0c5", "pending", "Confirm the intended source waste"),
+        ("bp-a1a3d337aa03c0c5", "reject", "entirely wet oil-separator sludge"),
     ],
 )
 def test_unresolved_supplier_specification_blocks_conversion(rule_id, disposition, reason):
@@ -18426,4 +18426,46 @@ def test_mineral_candidates_require_compatible_process_and_waste_boundaries():
     }
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_steel_rolling_landfill_preserves_the_wet_mass_with_a_positive_treatment_demand():
+    keys = ("bp-49c569a1657f9dfd", "bp-58d82d8f872738c4")
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.5} for key in keys))
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before
+    (parent,) = result.value.data
+    for exchange in parent["exchanges"][1:]:
+        assert exchange["name"] == "Disposal, sludge from steel rolling, 20% water, to residual material landfill"
+        assert (exchange["location"], exchange["unit"], exchange["amount"]) == ("CH", "kilogram", 2.5)
+
+
+def test_general_scrubber_coal_and_sludge_links_preserve_rejections():
+    cases = {
+        "bp-e95559839ab1adf1": (1.0, "separate gypsum waste and wastewater treatment"),
+        "bp-62d48c366097c842": (1.0, "separate gypsum waste and wastewater treatment"),
+        "bp-170c3b6eced6e02c": (1.0, "passes the single rest-of-world producer through"),
+        "bp-f65fd3db83080085": (1.0, "Milling tailings alone do not verify"),
+        "bp-ca06890a8b227170": (1.0, "same unprepared product"),
+        "bp-d4999e923693a0e8": (-1.0, "entirely wet oil-separator sludge"),
+        "bp-36a7625625cc59e0": (-1.0, "entirely wet oil-separator sludge"),
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, (amount, _) in cases.items())
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, (_, fragment) in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message

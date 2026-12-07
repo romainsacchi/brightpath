@@ -22543,8 +22543,10 @@ The review keeps the matching incineration services for bilge oil at 90
 percent water and mineral oil at 10 percent water. It blocks the link that
 would substitute treatment of one for the other. Some ecoinvent fly ash and
 scrubber sludge entries describe separator sludge in the actual inventory.
-Links to the matching separator-sludge treatment remain open until the
-intended source waste is confirmed. Refinery sludge is a different stream.
+The general links to separator-sludge treatment are blocked because the
+source name and the modeled waste disagree. Approvals for individual
+oil-separator exchanges with their own evidence are unchanged. Refinery
+sludge is a different stream.
 `Doka, Waste incineration, section 5
 <https://www.doka.ch/13_II_WasteIncineration.pdf>`_
 
@@ -23806,9 +23808,12 @@ electricity requirement per cubic metre. The ecoinvent model represents
 the same service with lower electricity demand at the pump.
 `Life cycle assessment of tomatoes and green beans production, figures 13 and 14 <https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf>`__
 
-The European landfill treatment for steel rolling sludge retains a direct
-link to the Swiss UVEK model. Its two chromium VI releases sum to the
-documented 1 mg per kilogram of waste. The basic oxygen furnace waste
+The European, Canadian and rest-of-world landfill treatments for steel
+rolling sludge use the Swiss UVEK model. The waste type, wet mass basis and
+cement-stabilized landfill service match. Its two chromium VI releases sum
+to the modeled 1 mg per kilogram of waste, substantially less than in
+the source inventories. This is a different leaching assumption, not an
+equivalence of toxicity results. The basic oxygen furnace waste
 landfill has a different problem. The published table and the exact
 UVEK 2025 inventory both contain the two documented releases, plus an
 unexplained additional river release of about 240 mg per kilogram of
