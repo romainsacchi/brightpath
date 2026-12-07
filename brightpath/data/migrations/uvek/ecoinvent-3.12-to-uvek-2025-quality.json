@@ -18929,10 +18929,14 @@
       }
     },
     "bp-05658158a6593911": {
-      "disposition": "pending",
-      "family": "aggregated burnt-shale inventory needs provenance and reference confirmation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["CEM II, B cement, at plant","CEM II, B cement, at plant","CH","kilogram"],"inventory_sha256": "8ee196c44d6c843be0695d164db35b0f5a9c6b346d2d86e3c5d33e6e37c9f8d6","metadata_sha256": "8c09d6bbe12b323f475faa6c3aa4793a4e07269417d3c8798296c3b8524de4f4","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "burnt shale coproduct provenance confirmed but resource inventory incomplete",
       "fingerprint": "61065a1d86a2eb913ed5a7fb8d6691f401a813e275e2d6c1e12905e2bd0bf8c8",
-      "reason": "Both names identify burnt shale in the same unit. The source describes mining, burning and grinding of oil shale with electricity as a joint product. The native dataset is an aggregated inventory with no boundary notes and almost no recorded shale resource extraction. Confirm the native material and how the common mining and processing burdens were included and allocated.",
+      "reason": "The two positive kilogram references represent a clinker substitute used by cement plants. The Swiss concrete study traces the exact named German input to ecoinvent 3.2, and the Swiss circularity guideline identifies it as a coproduct. This explains compatible product provenance, but does not establish an equivalent resource inventory. Both current ecoinvent 3.12 source producers explicitly cover quarrying and allocated oil-shale combustion. The native aggregate records effectively no shale extraction, despite substantial fossil combustion emissions. The German plant description confirms that mined oil shale is the main feed, not a residual trace material. The native inventory has no linked production process to supply that missing resource coverage. Do not infer an allocation fraction or add extracted shale on top of the aggregate without a reconciled inventory. Reject the direct burnt-shale production substitution. This does not approve the delivered market or the electricity coproduct. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/551_%C3%96kobilanz_ausgew%C3%A4hlter_Betonsorten_v4.1_TitelblattAHB.pdf#page=25 (Swiss concrete inventory); https://www.kbob.admin.ch/dam/fr/sd-web/XwBlfbqEY9HQ/Pr%C3%A4zisierung_zu_Zirkularit%C3%A4tsindex_CIC_v1.0_20260901_DE.pdf#page=28 (classified as a coproduct); https://www.kirj.ee/public/oilshale/8_hilger_2003_3s.pdf (Dotternhausen production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["burnt shale production","burnt shale","DE","kilogram"],"inventory_sha256": "ca2543caa73b7d01fa774347c00a004460bce392c705ea8da3ab6c03c6ddd7ac","metadata_sha256": "3fe859ea5c49922b99c8ba462b4cafca9c0d43caa042c09b1e0f79a559561794","reference_outputs": [[1.0,true]]
         },
@@ -303150,10 +303154,14 @@
       }
     },
     "bp-7abe019b2f056a2f": {
-      "disposition": "pending",
-      "family": "aggregated burnt-shale inventory needs provenance and reference confirmation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 10},"identity": ["CEM II, B cement, at plant","CEM II, B cement, at plant","CH","kilogram"],"inventory_sha256": "8ee196c44d6c843be0695d164db35b0f5a9c6b346d2d86e3c5d33e6e37c9f8d6","metadata_sha256": "8c09d6bbe12b323f475faa6c3aa4793a4e07269417d3c8798296c3b8524de4f4","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "burnt shale coproduct provenance confirmed but resource inventory incomplete",
       "fingerprint": "f887999cfa52fb234f2bd37e5f5052ef4e30f8adcda0bdac47a386f1df9ed82b",
-      "reason": "Both names identify burnt shale in the same unit. The source describes mining, burning and grinding of oil shale with electricity as a joint product. The native dataset is an aggregated inventory with no boundary notes and almost no recorded shale resource extraction. Confirm the native material and how the common mining and processing burdens were included and allocated.",
+      "reason": "The two positive kilogram references represent a clinker substitute used by cement plants. The Swiss concrete study traces the exact named German input to ecoinvent 3.2, and the Swiss circularity guideline identifies it as a coproduct. This explains compatible product provenance, but does not establish an equivalent resource inventory. Both current ecoinvent 3.12 source producers explicitly cover quarrying and allocated oil-shale combustion. The native aggregate records effectively no shale extraction, despite substantial fossil combustion emissions. The German plant description confirms that mined oil shale is the main feed, not a residual trace material. The native inventory has no linked production process to supply that missing resource coverage. Do not infer an allocation fraction or add extracted shale on top of the aggregate without a reconciled inventory. Reject the direct burnt-shale production substitution. This does not approve the delivered market or the electricity coproduct. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/551_%C3%96kobilanz_ausgew%C3%A4hlter_Betonsorten_v4.1_TitelblattAHB.pdf#page=25 (Swiss concrete inventory); https://www.kbob.admin.ch/dam/fr/sd-web/XwBlfbqEY9HQ/Pr%C3%A4zisierung_zu_Zirkularit%C3%A4tsindex_CIC_v1.0_20260901_DE.pdf#page=28 (classified as a coproduct); https://www.kirj.ee/public/oilshale/8_hilger_2003_3s.pdf (Dotternhausen production).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["burnt shale production","burnt shale","RoW","kilogram"],"inventory_sha256": "ea2e7769d18ece7aa827e76d8a762851aad2600a3ddb1e9ebb801a77dd25eb03","metadata_sha256": "ed3ca698bc344b89375689f30c398f204ff482c8d5a451f91d8d53fb7d3d3c8e","reference_outputs": [[1.0,true]]
         },

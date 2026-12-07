@@ -24071,7 +24071,24 @@ network with a utility-scale power plant supplied by high-pressure gas.
 The construction-material review checks clinker content, binder type, recycled
 aggregate content and delivery of the finished material. The retained Swiss
 CEM II/A link preserves the plant-stage product and records the change in kiln
-fuel. The Swiss CEM III/B link is rejected because the UVEK grinding route
+fuel. The separate links for German and rest-of-world burnt shale are
+rejected. The Swiss concrete study traces the named UVEK input to an
+older ecoinvent inventory, and the Swiss circularity guideline identifies
+it as a coproduct. But the installed UVEK aggregate records almost no
+shale extraction despite its combustion emissions. The plant report
+identifies mined oil shale as the feedstock. The native inventory has no
+linked supplier covering its extraction, and adding extraction to an
+aggregate with no documented allocation could double count burdens.
+The Swiss CEM II/B link remains a link between finished cements of the
+same class. Its upstream burnt-shale data still have this limitation.
+`Swiss concrete inventory, section 3.4
+<https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/551_%C3%96kobilanz_ausgew%C3%A4hlter_Betonsorten_v4.1_TitelblattAHB.pdf#page=25>`_,
+`KBOB circularity guidance, secondary-material appendix
+<https://www.kbob.admin.ch/dam/fr/sd-web/XwBlfbqEY9HQ/Pr%C3%A4zisierung_zu_Zirkularit%C3%A4tsindex_CIC_v1.0_20260901_DE.pdf#page=28>`_,
+`Hilger, Dotternhausen oil-shale production
+<https://www.kirj.ee/public/oilshale/8_hilger_2003_3s.pdf>`_.
+
+The Swiss CEM III/B link is rejected because the UVEK grinding route
 excludes the raw blast-furnace slag supply included by ecoinvent. For construction
 waste, the review checks deconstruction, collection, sorting and disposal as
 separate stages. Six Swiss links retain preparation for recycling with matching
