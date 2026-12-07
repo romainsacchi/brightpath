@@ -96548,10 +96548,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "nitro-compound-proxy-delivery-scope",
+      "disposition": "reject",
+      "family": "global nitro compound distribution does not match European stock",
       "fingerprint": "eff9d0f247c49cfeea51e7d7d0c3528bf192a9bcb9fe011007a65a5a3f6a689f",
-      "reason": "Both use the same generic production proxy for unspecified nitro compounds. The UVEK stock dataset contains standard freight, but its documentation does not identify which legs serve finished compounds. The two ecoinvent sources respectively include explicit distribution and stop at production.",
+      "reason": "Both use the legacy unspecified nitro-compound production proxy. The global ecoinvent market distributes finished product by van, lorry, rail and sea. The native aggregate has only road and rail freight and does not contain a comparable marine or van delivery route. Its stock label is not evidence that the global delivery is covered. Reject the global market substitution; the boundary of the standalone European production link is a separate question. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/market-activities (transport from suppliers to consumers).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for nitro-compound","nitro-compound","GLO","kilogram"],"inventory_sha256": "d22ef5460a0e28f97f6ed87ce28616a90c0dcb059f24d2d1f8fc0935e9c97344","metadata_sha256": "ebefe5cba29df4824982103a394df00ab2afc1f874eaaec6db3f820cc186177a","reference_outputs": [[1.0,true]]
         },
@@ -165151,12 +165151,28 @@
       }
     },
     "bp-42273316fd26e3c9": {
-      "dependency_witnesses": [{"exchange_counts":{"biosphere":3,"production":1,"technosphere":5},"identity":["biogas production from grass","grass fibre","CH","kilogram"],"inventory_sha256":"44c355af6992ffb991f522f482135677684399f6be492a10bd00732f10c755ba","metadata_sha256":"71042f615878e4bf8ddf5f67c212c393fc960525c0219d3ea745146a5b35b28c","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":2,"production":1,"technosphere":5},"identity":["ethanol production from grass","grass fibre","CH","kilogram"],"inventory_sha256":"10d453c5e2b91906b425f771e5ffa9370d5690c6a77d6d053394ed2e74ec1fb6","metadata_sha256":"54a9f7d8dbe141da6ae0ad5fd6ab88eafb38b4f10b27ff5487f545a90d811136","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"production":1,"technosphere":4},"identity":["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256":"baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256":"afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"production":1,"technosphere":4},"identity":["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256":"22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256":"1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"biosphere":3,"production":1,"technosphere":8},"identity":["xx Grass fibres, at digestion","xx Grass fibres, at digestion","CH","kilogram"],"inventory_sha256":"b6f1cb20379be63a0f65cb1fc2cb29af3a2f6a47778d55b82d79f7800757b051","metadata_sha256":"5b846ba754565d2942a6995a51360b8b2f6e9745b72e73d41a195136f059ff47","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"biosphere":2,"production":1,"technosphere":7},"identity":["xx Grass fibres, at fermentation","xx Grass fibres, at fermentation","CH","kilogram"],"inventory_sha256":"06467d1ad8d8b2e28c73651b9cc2b44f0a6098d1f7bd5c8c4745e0872f81bc1a","metadata_sha256":"9088a0069e56bc13b78c82d4b965e9cc2873e9aef5f17c0fd47d97bac433532a","reference_outputs":[[1.0,true]],"role":"target"}],
-      "disposition": "pending",
-      "family": "grass fibre market requires dry-mass correction",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 5},"identity": ["biogas production from grass","grass fibre","CH","kilogram"],"inventory_sha256": "44c355af6992ffb991f522f482135677684399f6be492a10bd00732f10c755ba","metadata_sha256": "71042f615878e4bf8ddf5f67c212c393fc960525c0219d3ea745146a5b35b28c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 5},"identity": ["ethanol production from grass","grass fibre","CH","kilogram"],"inventory_sha256": "10d453c5e2b91906b425f771e5ffa9370d5690c6a77d6d053394ed2e74ec1fb6","metadata_sha256": "54a9f7d8dbe141da6ae0ad5fd6ab88eafb38b4f10b27ff5487f545a90d811136","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["xx Grass fibres, at digestion","xx Grass fibres, at digestion","CH","kilogram"],"inventory_sha256": "b6f1cb20379be63a0f65cb1fc2cb29af3a2f6a47778d55b82d79f7800757b051","metadata_sha256": "5b846ba754565d2942a6995a51360b8b2f6e9745b72e73d41a195136f059ff47","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["xx Grass fibres, at fermentation","xx Grass fibres, at fermentation","CH","kilogram"],"inventory_sha256": "06467d1ad8d8b2e28c73651b9cc2b44f0a6098d1f7bd5c8c4745e0872f81bc1a","metadata_sha256": "9088a0069e56bc13b78c82d4b965e9cc2873e9aef5f17c0fd47d97bac433532a","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "as-supplied grass fibre market cannot deliver a full dry kilogram",
       "fingerprint": "7ab914e067c77733efcc7d4bd8c2cc6571ca63b9233361fefcfdb39a96390ca0",
-      "reason": "The old helper delivers one kilogram of native dry grass fibre through the two Swiss processes. Both ecoinvent 3.12 source producers reference fibre as supplied, not dry fibre. That helper does not apply either direct dry-mass conversion and would supply too much dry fibre. Keep it disabled pending a market recipe that preserves both the delivered as-supplied mass and the freight basis. Evidence: https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (Tables 12.43–12.45, 14.11 and 14.15–14.18; individual dried distillers-grain inventories in chapter 14). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and dependency witnesses.",
-      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":3},"identity":["market for grass fibre","grass fibre","GLO","kilogram"],"inventory_sha256":"7c06e56ee45c721298fedcee43a42a6340e2cf88ad9afad442075f9654458a8b","metadata_sha256":"6c6d8d1527450923f3f87df35e908f0bb35f1c9475d2651d8013122e35a04687","reference_outputs":[[1.0,true]]}}
+      "reason": "The positive source reference is the supplied grass fibre, not a treatment service, despite generic treatment-market wording. Both Swiss producer references use the same moisture basis. The archived helper delivers a full dry kilogram, so it overstates the dry fibre per delivered kilogram. Both plant-gate links already apply the correct dry-mass conversion and are unchanged. A replacement market recipe also needs an independently publishable sourcing mix and transport based on the supplied weight. Reject the existing helper for the market without turning off the separate producer links. Evidence: exact local source reference properties, upstream supply and freight links, and native dry producer references; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (chapters 12 and 14).",
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for grass fibre","grass fibre","GLO","kilogram"],"inventory_sha256": "7c06e56ee45c721298fedcee43a42a6340e2cf88ad9afad442075f9654458a8b","metadata_sha256": "6c6d8d1527450923f3f87df35e908f0bb35f1c9475d2651d8013122e35a04687","reference_outputs": [[1.0,true]]
+        }
+      }
     },
     "bp-4228094c02a052e2": {
       "disposition": "reject",
@@ -292281,10 +292297,28 @@
       }
     },
     "bp-7662bdda40c85a2b": {
-      "disposition": "pending",
-      "family": "zinc sulfate market delivery scope",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["zinc monosulfate production","zinc monosulfate","RER","kilogram"],"inventory_sha256": "3dd0449501986119ae041a40a7a431baad184680ea4a800a5ec3364eba279837","metadata_sha256": "147929713e74b3a548c69bdebd89888a515cc86c8938db7898610f0b1a59eb2e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Zinc oxide, at plant","Zinc oxide, at plant","RER","kilogram"],"inventory_sha256": "0d6000eec4e4cc190638763bca6d49f2de5fb6adcb8976d115b9110957a4a4ea","metadata_sha256": "e3723104bbbfc9ed8e8932b06e95a5e36fe1d928d3636eee4e778c8df9a2a68d","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "finished zinc monosulfate delivery is not incoming reagent freight",
       "fingerprint": "f14555e2a9452cede151d0e588d641866e8f5e1e54848499eb93e62851684b4b",
-      "reason": "The source market delivers zinc sulfate monohydrate to its customer using road, rail and inland waterway freight. The target includes freight inside its production inventory. Evidence is needed on which part of the delivery it covers.",
+      "reason": "Both references supply a positive kilogram of solid zinc sulfate monohydrate. The native road and rail amounts exactly reconcile to the zinc oxide and sulfuric acid inputs using the documented standard chemical transport distances. They represent incoming materials, not the source market’s road, rail and inland-waterway freight for delivered finished monohydrate. Reject the whole-market substitution and retain the separate plant-gate producer approvals. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (Table 4.2).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for zinc monosulfate","zinc monosulfate","RER","kilogram"],"inventory_sha256": "50797579d84e0ffe1fca96a628b1635c331311078565c3c3603cd4e5ec6569e1","metadata_sha256": "5e6867d431501cdb21ea04ea5e018d180f1c7580d17e88cd8ba880dc8ae43218","reference_outputs": [[1.0,true]]
         },

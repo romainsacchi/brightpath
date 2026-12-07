@@ -22837,11 +22837,24 @@ For Swiss grass fibre, the source kilogram includes 2.1% water. The
 original allocation tables reproduce the two native producer inventories
 on a dry basis. The direct links therefore supply 0.979 kg of native
 dry fibre per source kilogram and preserve the sign. The old grass-fibre
-market helper supplied a full kilogram of dry fibre and is disabled while
-its mass and delivery basis are reconciled. The dried distillers-grains
+market helper supplied a full kilogram of dry fibre and is rejected.
+Its replacement needs a publishable sourcing mix and freight on the
+as-supplied mass. The market's generic waste-treatment description
+does not change its positive material output. The dried distillers-grains
 market helper is retained. Its maize and rye suppliers match at 8% moisture
 and its potato supplier at 10%. Its road and rail legs remain separate.
 `Bioenergy inventory, chapters 12 and 14 <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_.
+
+The European zinc sulfate monohydrate market adds delivery of the
+finished powder. The two freight legs in the UVEK producer instead
+scale exactly to the mass of incoming zinc oxide and sulfuric acid
+using the standard chemical transport distances. The plant-gate
+producer links remain approved, but this is not the finished-product
+market. The global nitro-compound market also stays blocked. The
+European storehouse proxy has road and rail freight, but not the
+global market's marine and van distribution.
+`Ecoinvent standard chemical freight distances, Table 4.2
+<https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22>`_.
 
 Spent aluminium pot lining is not dross. For the carbon first cut, use
 the native cement stabilisation and residual-landfill service for Swiss
