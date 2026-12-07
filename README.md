@@ -379,6 +379,13 @@ python -m pip install -e ".[dev,docs]"
 python -m pytest
 ```
 
+Routine GitHub CI runs the tests for the live migration route and other package
+behaviour. To run the same selection locally, use
+`python -m pytest -m "not archive_replay"`. To replay the archived UVEK
+review snapshots, use `python -m pytest -m archive_replay` or select
+**Also run the archived UVEK review tests** in the manual CI workflow.
+Unfiltered pytest and the release workflow still run both groups.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and
 [CHANGELOG.md](CHANGELOG.md) for release notes.
 

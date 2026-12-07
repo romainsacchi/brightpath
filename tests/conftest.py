@@ -21,9 +21,8 @@ def handle_private_titanium_replay():
         yield
 
 
-@pytest.fixture(autouse=True)
-def replay_historical_uvek_reviews(request):
-    """Keep the pre-hub scientific review cases as authored-resource tests."""
+def _uses_archived_uvek_review(item):
+    """Identify tests that exercise an authored pre-hub resource instead of the live route."""
     historical_modules = {
         "test_uvek_canonical_biosphere_identity",
         "test_uvek_crt_residue_omissions",
@@ -37,27 +36,32 @@ def replay_historical_uvek_reviews(request):
         "test_uvek_ships_38_remaining",
         "test_uvek_ships_312_remaining",
     }
-    module = request.module
+    module = item.module
     name = module.__name__.rsplit(".", 1)[-1]
     if name in {"test_uvek_copper_cathode", "test_uvek_mdea_312", "test_uvek_stainless_stock"}:
-        return  # These modules exercise the supported 3.12 hub route.
+        return False  # These modules exercise the supported 3.12 hub route.
     if (
         name == "test_uvek_migration_resources"
-        and request.node.originalname == "test_every_unrestricted_reviewed_forward_rule_runs_from_the_hub_catalog"
+        and item.originalname == "test_every_unrestricted_reviewed_forward_rule_runs_from_the_hub_catalog"
     ):
-        return  # Exercise the active review ledger and runtime, not the historical authoring snapshot.
+        return False  # Exercise the active review ledger and runtime, not the historical authoring snapshot.
     if name == "test_uvek_cutoff_feed_products":
-        version = getattr(getattr(request.node, "callspec", None), "params", {}).get("version")
+        version = getattr(getattr(item, "callspec", None), "params", {}).get("version")
         signed_products = "test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and_components"
-        if request.node.originalname.startswith("test_direct_312_") or (
-            request.node.originalname == signed_products and version == "3.12"
+        if item.originalname.startswith("test_direct_312_") or (
+            item.originalname == signed_products and version == "3.12"
         ):
-            return  # These cases check the current quality ledger and hub route.
-    if name == "test_uvek_sewer_grids" and request.node.originalname in {
+            return False  # These cases check the current quality ledger and hub route.
+    if (
+        name == "test_uvek_antifouling_omissions"
+        and item.originalname == "test_live_route_refuses_to_omit_antifouling_emissions"
+    ):
+        return False
+    if name == "test_uvek_sewer_grids" and item.originalname in {
         "test_grid_landfill_mismatch_blocks_conversion",
         "test_grid_rejection_does_not_block_owned_foreground",
     }:
-        return  # These cases exercise the current quality ledger, not the original approval.
+        return False  # These cases exercise the current quality ledger, not the original approval.
     # Scientific review modules share the original sign-review fixtures.
     # They assert the originally inspected endpoint, including cases that
     # never claim coverage of the same inventory after release migration.
@@ -65,7 +69,18 @@ def replay_historical_uvek_reviews(request):
         getattr(getattr(module, helper, None), "__module__", "").endswith("test_uvek_reference_signs")
         for helper in ("consumer", "contexts")
     )
-    if name in historical_modules or uses_sign_review:
+    return name in historical_modules or uses_sign_review
+
+
+def pytest_itemcollected(item):
+    if isinstance(item, pytest.Function) and _uses_archived_uvek_review(item):
+        item.add_marker(pytest.mark.archive_replay)
+
+
+@pytest.fixture(autouse=True)
+def replay_historical_uvek_reviews(request):
+    """Keep the pre-hub scientific review cases as authored-resource tests."""
+    if _uses_archived_uvek_review(request.node):
         request.getfixturevalue("authored_uvek_review")
 
 
@@ -122,6 +137,11 @@ def authored_uvek_review(monkeypatch, request):
             and request.node.originalname
             != "test_unreviewed_positive_steam_profiles_stay_blocked_transactionally_under_permissive_policy"
         )
+    if module_name == "test_uvek_antifouling_omissions":
+        # The historical export check needs the later alkyd paint review too.
+        use_original_sign_case = (
+            request.node.originalname != "test_paint_manufacturing_survives_and_only_retained_inventory_is_exported"
+        )
     step = legacy_authoring_steps.get(module_name)
     if (
         module_name == "test_uvek_deferred_materials"
@@ -156,7 +176,6 @@ def authored_uvek_review(monkeypatch, request):
     elif module_name == "test_uvek_ferrosilicon_last_supplies":
         resource = request.module.ferrosilicon_last_supplies_authoring_resource()
     elif use_original_sign_case or module_name in {
-        "test_uvek_antifouling_omissions",
         "test_uvek_cdr_312_steel_wastewater",
         "test_uvek_complete_patch_boundaries",
         "test_uvek_exact_patch_boundaries",
