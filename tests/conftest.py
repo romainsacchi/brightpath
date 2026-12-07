@@ -1,3 +1,4 @@
+import json
 from copy import deepcopy
 from datetime import datetime
 
@@ -148,6 +149,14 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_heat_38_profiles": ("review_uvek_heat_38_profiles", "apply_heat_38_profiles_review"),
         "test_uvek_heat_38_services": ("review_uvek_heat_38_services", "apply_heat_38_services_review"),
         "test_uvek_heat_dependencies": ("review_uvek_heat_dependencies", "apply_heat_dependency_review"),
+        "test_uvek_pilot_inert_compositions": (
+            "review_uvek_pilot_inert_compositions",
+            "apply_pilot_inert_composition_review",
+        ),
+        "test_uvek_pilot_inert_landfills": (
+            "review_uvek_pilot_inert_landfills",
+            "apply_pilot_inert_landfill_review",
+        ),
         "test_uvek_lfp_battery_312": ("review_uvek_lfp_battery_312", "apply_lfp_battery_312_review"),
         "test_uvek_metals_38_operating_services": (
             "review_uvek_metals_38_operating_services",
@@ -244,6 +253,13 @@ def authored_uvek_review(monkeypatch, request):
             node == "test_reviewed_profiles_keep_caller_sign_and_normal_uncertainty" and rule_id in original_fuel_rules
         ):
             step = ("review_uvek_fuels_312_dependencies", "apply_fuels_312_dependencies_review")
+    hazardous_paint_312 = (
+        module_name == "test_uvek_pilot_hazardous_paint"
+        and request.node.originalname == "test_hazardous_paint_respects_exact_reviewed_source_versions"
+        and source_version == "3.12"
+    )
+    if hazardous_paint_312 and test_row.get("rule_id") == "bp-62002dd49882716c":
+        step = ("review_uvek_pilot_hazardous_paint", "apply_pilot_hazardous_paint_review")
     if (
         module_name == "test_uvek_pilot_fae_routes"
         and request.node.originalname == "test_fae_refuses_uninspected_source_versions"
@@ -310,6 +326,13 @@ def authored_uvek_review(monkeypatch, request):
         from uvek_review_helpers import compiled_authoring_stage_resource
 
         resource = compiled_authoring_stage_resource(*step)
+    elif hazardous_paint_312 and test_row.get("rule_id") == "bp-e0c46eb6a6d0891b":
+        from uvek_review_helpers import recorded_authoring_resource
+
+        from brightpath import DATA_DIR
+
+        review = json.loads((DATA_DIR / "export/uvek_battery_reused_312_review.json").read_text())
+        resource = recorded_authoring_resource(review, rule_ids={test_row["rule_id"]})
     elif module_name == "test_uvek_chemical_markets_39":
         resource = request.module.chemical_markets_authoring_resource()
     elif module_name == "test_uvek_chemical_steam_39":

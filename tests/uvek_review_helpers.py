@@ -106,6 +106,32 @@ def compiled_authoring_stage_resource(module_name, function_name, *, before=Fals
     return deepcopy(_compiled_authoring_stage(module_name, function_name, before))
 
 
+def recorded_authoring_resource(review, *, rule_ids=None):
+    """Replay portable rules and recipes from a manually recorded authoring stage."""
+    from brightpath.migrations.resources import load_uvek_technosphere_history
+    from brightpath.migrations.schema import intern_review
+
+    resource = deepcopy(load_uvek_technosphere_history())
+    if rule_ids is None:
+        rule_ids = {row["rule_id"] for row in review["records"]}
+    replacements = {row["rule_id"]: row["compiled_rule"] for row in review["records"] if row["rule_id"] in rule_ids}
+    assert replacements.keys() == rule_ids
+    for item in review["reviews"]:
+        intern_review(resource, item)
+    missing_reviews = {rule["review_ref"] for rule in replacements.values() if "review_ref" in rule}
+    missing_reviews -= resource["reviews"].keys()
+    if missing_reviews:
+        # The recycling ledger preserves one inherited tin-plated-sheet review
+        # that was superseded in the final historical package.
+        predecessor = _compiled_authoring_stage("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review")
+        resource["reviews"].update({key: deepcopy(predecessor["reviews"][key]) for key in missing_reviews})
+    resource["replace"] = [
+        deepcopy(replacements[rule["id"]]) if rule["id"] in replacements else rule for rule in resource["replace"]
+    ]
+    resource["recipes"].update(deepcopy(review["recipes"]))
+    return resource
+
+
 @lru_cache(maxsize=2)
 def steel_39_reconstruction_sources(kind=None):
     """Identify the suppliers superseded by the exact 3.9 reconstruction."""
