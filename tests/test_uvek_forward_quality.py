@@ -4473,7 +4473,7 @@ def test_controlled_wood_cogeneration_does_not_infer_voltage_or_larger_plant_hea
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     }
-    assert blocked == dict(zip(ids, ("pending", "reject"), strict=True))
+    assert blocked == dict.fromkeys(ids, "reject")
 
 
 def test_reviewed_wood_heat_preserves_useful_megajoules():
@@ -18603,6 +18603,51 @@ def test_specialty_chemical_formulations_and_regional_supply_are_not_interchange
         "bp-3836ac2dbe482318": "not that outbound distribution",
     }
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.75} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, reason in cases.items():
+        assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
+
+
+def test_generic_hydrogen_and_coal_stove_keep_the_reference_quantities():
+    hydrogen = ("Hydrogen production, steam methane reforming of natural gas, 25 bar", "CH", "kilogram")
+    expected = {
+        "bp-bd62f68c428b2e97": hydrogen,
+        "bp-24c0c6273a0ce286": hydrogen,
+        "bp-7bb50f20e9a2fc80": ("Coal stove, 5-15 kW", "RER", "unit"),
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for amount, key in enumerate(expected, 1))
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before and len(result.value.data) == 1
+    observed = [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]]
+    assert observed == [(*target, amount) for amount, target in enumerate(expected.values(), 1)]
+
+
+def test_rejected_energy_and_vehicle_links_do_not_execute():
+    cases = {
+        "bp-fa00473838c28001": "does not preserve coproduct allocation",
+        "bp-f07df18a1312f4a2": "estimated average distance",
+        "bp-7927c1527378db97": "specifically for electricity used in the aluminium industry",
+        "bp-b00463aef12202fd": "does not establish the output voltage",
+        "bp-515b6d3a619d119e": "omits countries including Libya, Ghana and Sudan",
+        "bp-7ea89e3a078e1f30": "applies the factors for one Airbus EC 135 VIP type",
+        "bp-5362b524ceb27d65": "no identified second fate for the remainder",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in cases))
     before = deepcopy(original.data)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is original and not result.report.changes

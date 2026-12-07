@@ -96922,10 +96922,19 @@
       }
     },
     "bp-24c0c6273a0ce286": {
-      "disposition": "pending",
-      "family": "gaseous hydrogen pressure and delivery",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 14},"identity": ["hydrogen production, steam methane reforming","hydrogen, gaseous, low pressure","US","kilogram"],"inventory_sha256": "9d566a99725ac7f652a30097bb52f021af2ffde27187f996f5d4bc3bd94e2278","metadata_sha256": "38877925ca13754a7a2f0fa16c8f43af26316b96cbbea757e9e3c158079780f7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CN","cubic meter"],"inventory_sha256": "61f7d106943138f8b554a2079aa1c46f8443f59c082f424e5c6764516a9db67b","metadata_sha256": "5bece9d1c9db2fe54b2b78dae9fd5ba7684c66ac50362d75f229e52634a775eb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same 25-bar plant model with a different national gas supply",
       "fingerprint": "1cb0749cb58dc394f4be0510410fc7865987383d8cabe39a0053739ccc600a00",
-      "reason": "Both references supply gaseous hydrogen at 25 bar after steam methane reforming. Verify that the Swiss natural gas supply and associated emissions represent the named source region.",
+      "reason": "The source uses the same modeled reformer as the already reviewed US supplier: the non-gas exchanges agree within about 0.1 percent once geographical splits are grouped. Both plants deliver a kilogram of gaseous hydrogen at 25 bar without carbon capture, further compression or product delivery. The regionalized source uses Chinese natural gas. The native plant uses Swiss gas and its own process water and releases. The Swiss result is about 10% higher for climate change and 52% higher for water use in the supplier-level EF 3.1 screen. Retain the native supplier as a medium-confidence technology proxy. It is not a substitute for the Chinese gas supply chain in a geographically specific assessment. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.aramis.admin.ch/Default?DocumentID=74171&Load=true#page=43 (Swiss hydrogen plant inventory and 25-bar reference).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 14},"identity": ["hydrogen production, steam methane reforming","hydrogen, gaseous, low pressure","CN","kilogram"],"inventory_sha256": "417485ab60ee44c38bdb9c900a4f0a6fabbb49af347405b54c763b88fb2cc458","metadata_sha256": "cd606e05ec20f6a42ebb1cf3dc964c11ad6810387c131c92bb1af1b8e6affd08","reference_outputs": [[1.0,true]]
         },
@@ -201372,49 +201381,55 @@
     },
     "bp-515b6d3a619d119e": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, low voltage","electricity, low voltage","ZA","kilowatt hour"],"inventory_sha256": "b84b9957cc41bb162eba9246fabd648b2d255107a14e0fd569ddb7d3979c6860","metadata_sha256": "92d56e50eacb96715635b4b2f6982e61f33d799c5b21b820646796bc23b6980c","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for electricity, low voltage","electricity, low voltage","EG","kilowatt hour"],"inventory_sha256": "358dddb7184201e38c63fe48c286347a9d0ed607fc723fdfc25d3e6655dc3354","metadata_sha256": "3abbabe51f2ee59c261a636095ca6920cc38c58fc3218999c067db39022ce7d0","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","DZ","kilowatt hour"],"inventory_sha256": "4ec051d391390d3e2923ec2b9891671f2044226d16992191eefa6de4bf8d7873","metadata_sha256": "a190f4f92a0746cd4c3d21c5a23bb885f53fa9ee1dc312ab3213c1c4e053fdec","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","MA","kilowatt hour"],"inventory_sha256": "8ac25271c427ef6eaa56836532200c48c9f941dc50c619d56118768d77ef1aa6","metadata_sha256": "0b78edad58fbf84c52ee3d6f1670483d8e9f1c8b114e624ba51430530e29046e","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electricity voltage transformation from medium to low voltage","electricity, low voltage","DZ","kilowatt hour"],"inventory_sha256": "aa912834e74aee691af44ee150341df0b55b9e9184fbddfe4b4128e2929cb87c","metadata_sha256": "427f2180f49c6a0797936f42bba411192873d1dc325b5cccf60eebc1afc8758f","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electricity voltage transformation from medium to low voltage","electricity, low voltage","EG","kilowatt hour"],"inventory_sha256": "e87ebd2cae5053fe55029f81144c5b6cfecc2d73715286c5a11734ca4418be90","metadata_sha256": "788259b79167c5b1bf2a9ed76e94b644dc2bfc590375db6876f57a0af6ff4bac","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electricity voltage transformation from medium to low voltage","electricity, low voltage","DZ","kilowatt hour"],"inventory_sha256": "aa912834e74aee691af44ee150341df0b55b9e9184fbddfe4b4128e2929cb87c","metadata_sha256": "427f2180f49c6a0797936f42bba411192873d1dc325b5cccf60eebc1afc8758f","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electricity voltage transformation from medium to low voltage","electricity, low voltage","MA","kilowatt hour"],"inventory_sha256": "fa1beaf6e6eb1d34f5fad742848306e0aaac188899e4cac9c448b52d71fed525","metadata_sha256": "8bcda22472745620ea91b5063cd9ffb11eb21aea53b7d3afe47577bb172e992c","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electricity voltage transformation from medium to low voltage","electricity, low voltage","ZA","kilowatt hour"],"inventory_sha256": "9785b0f05725660e3901f85787c659eb46a71a0ef5a8bb0e0dfbc99399797a57","metadata_sha256": "986d1a4e7200481da2b1f06080303c25a5911532ba5a25dde72b5b2c6e34a60f","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["electricity voltage transformation from medium to low voltage","electricity, low voltage","MA","kilowatt hour"],"inventory_sha256": "fa1beaf6e6eb1d34f5fad742848306e0aaac188899e4cac9c448b52d71fed525","metadata_sha256": "8bcda22472745620ea91b5063cd9ffb11eb21aea53b7d3afe47577bb172e992c","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","DZ","kilowatt hour"],"inventory_sha256": "4ec051d391390d3e2923ec2b9891671f2044226d16992191eefa6de4bf8d7873","metadata_sha256": "a190f4f92a0746cd4c3d21c5a23bb885f53fa9ee1dc312ab3213c1c4e053fdec","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","EG","kilowatt hour"],"inventory_sha256": "e2f3bbb6bf5ec3c7562386283132d770ccf3fa3600a54249340728e15fc12fbd","metadata_sha256": "cbde82714de1ae5e99b3110433a32b15076f257a575524c632c391f73f4f5a9c","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for electricity, low voltage","electricity, low voltage","EG","kilowatt hour"],"inventory_sha256": "358dddb7184201e38c63fe48c286347a9d0ed607fc723fdfc25d3e6655dc3354","metadata_sha256": "3abbabe51f2ee59c261a636095ca6920cc38c58fc3218999c067db39022ce7d0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["market for electricity, low voltage","electricity, low voltage","GH","kilowatt hour"],"inventory_sha256": "6e95d0777ae5a203137efea1484910b9349844b105d7efa8dd1ad8a11a9d3f36","metadata_sha256": "fd9dc17e8bdacf2a762334e56ada0291f047f49b7ca48d4456d4397f496a91ee","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","LY","kilowatt hour"],"inventory_sha256": "f27b2f099981a23f651b981ea4ce59c8b70b6159bbee163c4170c198097fd61d","metadata_sha256": "66612acb23b54ddc277c1b46d13c6100464745da32f9fed66daa9ee0bcd85ac1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","MA","kilowatt hour"],"inventory_sha256": "8ac25271c427ef6eaa56836532200c48c9f941dc50c619d56118768d77ef1aa6","metadata_sha256": "0b78edad58fbf84c52ee3d6f1670483d8e9f1c8b114e624ba51430530e29046e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for electricity, low voltage","electricity, low voltage","SD","kilowatt hour"],"inventory_sha256": "6d9f3177e44753a9460ac333477c948e79bf5a87fde733039f1f36370490284c","metadata_sha256": "bd20030e3a8ee5a64a70e9ad56f399562dca5a5bd1aa4340138365f21fd09b4e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, low voltage","electricity, low voltage","ZA","kilowatt hour"],"inventory_sha256": "b84b9957cc41bb162eba9246fabd648b2d255107a14e0fd569ddb7d3979c6860","metadata_sha256": "92d56e50eacb96715635b4b2f6982e61f33d799c5b21b820646796bc23b6980c","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","DZ","kilowatt hour"],"inventory_sha256": "6091d316b74e26988f3a2cb5d198f01e9e46942b3ce9d6dc049ab85ebb85f040","metadata_sha256": "8ff2ea37d37ab1b974aac59ef1bb8ed6ad2de2387cb62755fd8c25d6f3ad0afd","reference_outputs": [[1.0,true]],"role": "source"
         },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","ZA","kilowatt hour"],"inventory_sha256": "57f69c6978ad9daf7d4e5b1b7fc0623ac1b07c319bbfc58e38a8c50641e50d92","metadata_sha256": "79cd3446451f51b412e3fa07de10353013601d5cdb6e2dc7a7a57ea982561779","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","EG","kilowatt hour"],"inventory_sha256": "e2f3bbb6bf5ec3c7562386283132d770ccf3fa3600a54249340728e15fc12fbd","metadata_sha256": "cbde82714de1ae5e99b3110433a32b15076f257a575524c632c391f73f4f5a9c","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MA","kilowatt hour"],"inventory_sha256": "fae622f6cf796e4cbfdc972c1a619b2e8d72da704f3b8a9b65c3b805b009600f","metadata_sha256": "398a872c4b1d5d000b0da8f8f956df3b10944a1a1ed6514df787d95fea7fce6d","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","ZA","kilowatt hour"],"inventory_sha256": "57f69c6978ad9daf7d4e5b1b7fc0623ac1b07c319bbfc58e38a8c50641e50d92","metadata_sha256": "79cd3446451f51b412e3fa07de10353013601d5cdb6e2dc7a7a57ea982561779","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 20},"identity": ["Distribution network, electricity, low voltage","Distribution network, electricity, low voltage","CH","kilometer"],"inventory_sha256": "26f1bfdf404bdba64617bd265606c4c743943ff0318017eb39b21dfb119766bf","metadata_sha256": "e61a4df31697f391dcc8a8801b46dc228659fecdcadf44c8a5cdc3d8eede3a2a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["Electricity mix","Electricity mix","DZ","kilowatt hour"],"inventory_sha256": "0cfffa5bf2959f748694bbbbbe3ef252aa9fe3cbffe54b917c393015e8a85f6a","metadata_sha256": "e3538ee2c9f3e1f53ddd7503e1aa7b9fd906b1d46dc5d965f44ba10725445e69","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Electricity mix","Electricity mix","EG","kilowatt hour"],"inventory_sha256": "292e7f2f9a886af0f133d0d32a180fda60418762be3b2750081b18656d6e2f42","metadata_sha256": "fa8d9438b80f6e1a35ea97ea3aa6b9b1cd0e4226703ef989484ecf373e6d1a1e","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["Electricity mix","Electricity mix","RAF","kilowatt hour"],"inventory_sha256": "dbbb9e03ce3fcf49eab011916d9ce8a9c0cf916e258b3433bee4dfbbe0116180","metadata_sha256": "3ce91c8fca83568248c8692cdbf6801d17ba31138e5bf148c19534b0b8276304","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Electricity mix","Electricity mix","ZA","kilowatt hour"],"inventory_sha256": "339d34ca5948b511dea5da2ab629b12939e98eb5f2326023ca846efbc2816145","metadata_sha256": "f650e6d9025dfed92c2014028808043d537e1e3f6a6c79798e2ac8b3aa9b6212","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Electricity mix","Electricity mix","EG","kilowatt hour"],"inventory_sha256": "292e7f2f9a886af0f133d0d32a180fda60418762be3b2750081b18656d6e2f42","metadata_sha256": "fa8d9438b80f6e1a35ea97ea3aa6b9b1cd0e4226703ef989484ecf373e6d1a1e","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["Electricity mix","Electricity mix","DZ","kilowatt hour"],"inventory_sha256": "0cfffa5bf2959f748694bbbbbe3ef252aa9fe3cbffe54b917c393015e8a85f6a","metadata_sha256": "e3538ee2c9f3e1f53ddd7503e1aa7b9fd906b1d46dc5d965f44ba10725445e69","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","RAF","kilowatt hour"],"inventory_sha256": "52a01a54086ca8dc7837be938195e46281163ae914da79356ad1dd2e65e9dedb","metadata_sha256": "7afdcd44effc39732427892f78496a599722ef664a00e0e6d79fd6900333614f","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","RAF","kilowatt hour"],"inventory_sha256": "747bfe084b94e2e586b02ff00d0da07cfbabf0cc33ee37dcecb0536e41c15c8c","metadata_sha256": "e8e58b4dd2f4c754a40b1cca20c3605d4b17dfa0d3f6bc95b55bfae32328ce48","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","RAF","kilowatt hour"],"inventory_sha256": "52a01a54086ca8dc7837be938195e46281163ae914da79356ad1dd2e65e9dedb","metadata_sha256": "7afdcd44effc39732427892f78496a599722ef664a00e0e6d79fd6900333614f","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "African regional electricity coverage under review",
+      "disposition": "reject",
+      "family": "African low-voltage coverage and generation mix differ materially",
       "fingerprint": "7a9434b7ee9e546683e73fc0f5d45723718c41d7fbda420b9358e3e140a44295",
-      "reason": "Both supply one kilowatt-hour at low voltage for an African regional market. The UVEK sample covers about 77% of the ecoinvent market weight and leaves out national grids including Libya, Ghana and Sudan. How well the sample represents the wider market is still uncertain. The traced mixes change hydropower from about 18% to 7% and gas from about 41% to 50% between ecoinvent and UVEK. The trace gives 1.24 and 1.15 kWh of generation per kWh delivered, respectively.",
+      "reason": "Both supply a low-voltage kilowatt-hour in Africa. The native sample covers about 77 percent of the source market weight, and omits countries including Libya, Ghana and Sudan. The earlier traced generation mixes differ materially in hydro and natural gas, and the higher-voltage inputs per delivered kilowatt-hour differ as well. This is not an equivalent coverage change for a regional electricity market. Reject the unrestricted regional proxy. Do not use this decision to reject individually verified national supply links. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, low voltage","electricity, low voltage","RAF","kilowatt hour"],"inventory_sha256": "3e6bd0791ce76a9f81b901049623dd6c5af2433dedaff107c9eb738bd28c8296","metadata_sha256": "cda1617b3989853642ead11b496600344b8310540baf3ea8dc3a4465ff98b897","reference_outputs": [[1.0,true]]
         },
@@ -205897,10 +205912,10 @@
         {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 20},"identity": ["Disposal, rubber, unspecified, 0% water, to municipal incineration","Disposal, rubber, unspecified, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "0e1ea4aeaebcb659d9b7a88f219a7f4ae3379c586f8bd4f30dd3c92a5a211c3d","metadata_sha256": "af6a02be3b679e2384db992cda712f2cfda81d24e80060f59b5b27bb1db83516","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "scope of non-battery scooter maintenance",
+      "disposition": "reject",
+      "family": "scooter maintenance leaves half of the tyre replacement fate unverified",
       "fingerprint": "c014d8a3b16273cb57d14115b9d5d1886559f3433517ff6190ee7ac64f3613e1",
-      "reason": "Both cover lifetime replacement of parts other than the battery on the same scooter. Replacement materials match, but the route taken by half the replaced rubber in UVEK needs confirmation.",
+      "reason": "Both describe lifetime non-battery maintenance of the same scooter and the same total replacement rubber. The source routes the full used rubber mass through regional waste markets. The native record explicitly sends only half to municipal incineration and has no identified second fate for the remainder. That is a missing service, not just a different background score. Reject the direct match without assuming the remaining rubber is recycled, incinerated or disposed elsewhere. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 26},"identity": ["maintenance, electric scooter, without battery","maintenance, electric scooter, without battery","GLO","unit"],"inventory_sha256": "32eebfcb91918de0fbff9665ce5501c7d41b47b5178127f1071e0e228a3e9330","metadata_sha256": "3b0854366022af8d4ed4f7c43b0e56b3b10c5a5082e4dea850719630fe5f51a6","reference_outputs": [[1.0,true]]
         },
@@ -299677,10 +299692,10 @@
         {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 35},"identity": ["Electricity, nuclear, at power plant pressure water reactor","Electricity, nuclear, at power plant pressure water reactor","CH","kilowatt hour"],"inventory_sha256": "2971eb6e9843d897d8a4e28ff16ad7c004f3d5b81976fffdd446afbb00c8d27c","metadata_sha256": "17e93900ba442cc2f3fd4f7125e364c847b363957fc3da2227ff7bb1895cbdff","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "aluminium industry nuclear electricity provider mix unresolved",
+      "disposition": "reject",
+      "family": "national Swiss nuclear generation mix is not the aluminium industry supply",
       "fingerprint": "a422e1636dd31695de318399b45ff3ed5c3ea685a54aa383820944b447b3144f",
-      "reason": "Both inventories use pressurised-water and boiling-water reactors. The native shares describe Swiss generation, while the source shares are for electricity supplied to the aluminium industry. The representative reactor and supply mix needs verification.",
+      "reason": "The source relabels the two source reactor types specifically for electricity used in the aluminium industry. The native record averages Swiss nuclear generation and shifts the pressurised-water share from about 68% to 53%, with the balance from boiling-water reactors. The regional fuel and operating chains also differ. No evidence connects this Swiss mix to the industry supply. Reject the national generation mix for this designated industry source. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["electricity production, nuclear, aluminium industry","electricity, high voltage, aluminium industry","RoW","kilowatt hour"],"inventory_sha256": "c001d57b919eede52099e5e79e887eca94f8704c33522033ad98d8fb3400dde8","metadata_sha256": "11386e99d3fcada492957b396cace8526408933c389e1e87372bf2aa9dc4a9fa","reference_outputs": [[1.0,true]]
         },
@@ -305843,6 +305858,7 @@
       }
     },
     "bp-7bb50f20e9a2fc80": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for cast iron","cast iron","GLO","kilogram"],"inventory_sha256": "71f7b0e29f2b24e4f7a6b2f65a9c7ac2a06751e794bd15df78aafbe1b7bea5b5","metadata_sha256": "66a6bd3357190e13d3c2e4d4e288b132b55b00e5ff1c38fdd39c370f8643b583","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -305866,6 +305882,8 @@
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 19},"identity": ["Concrete, normal, at plant","Concrete, normal, at plant","CH","cubic meter"],"inventory_sha256": "db52b9f1cf7b65302d50e039e6c9b98a4ec9f78c25245c44b5e5c410224f9395","metadata_sha256": "c3e7a33110c02d5ff0c598c35f63dab62c3ea27a9b53a5afc8d5b711add17530","reference_outputs": [[1.0,true]],"role": "target"
         },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["Disposal, building, mineral wool, to sorting plant","Disposal, building, mineral wool, to sorting plant","CH","kilogram"],"inventory_sha256": "2b44240746190d890b9f3923448865b8440195329eb3df7774c4911eb802adaf","metadata_sha256": "e802c91a740881c1dc42109e56ff7342ee26e17a0cdd11d8e5d37e52ccbbb3d5","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Transport, freight, lorry, 3.5t gross weight, fleet average","Transport, freight, lorry, 3.5t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "f7b2a3803cbd48dbfcb5a0317245fec96437937508be1e692bcf0b14eafc8489","metadata_sha256": "17ebc1a53f4c377b74cca11b1fdbe6060c3835f6502cbcec64ff6c750de2f556","reference_outputs": [[1.0,true]],"role": "target"
@@ -305879,10 +305897,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "scope of local transport in the original coal stove needs confirmation",
+      "disposition": "keep",
+      "family": "same 30-year coal stove construction and retirement scope",
       "fingerprint": "daab402d4d37eff2a0f4ac21de6546e10d44cdee7ab8fa26b15c19434eaa736c",
-      "reason": "Both describe a matching small cast-iron coal stove with the same service life. The Rest-of-World source does not include a separate concrete disposal branch. The native profile includes local freight scaled to stove materials, and the record does not say whether part of it is finished-stove transport to the installation site. Confirm the freight boundary.",
+      "reason": "Both inventories describe the same 5–15 kW cast-iron stove design over 30 years, with matching cast iron, reinforcement, concrete and mineral-wool treatment. The source explicitly includes construction, chimney and storage, and both omit separate concrete treatment. The native local lorry entry scales with the stove material mass. It is compatible with a construction inventory, but the description does not establish a separate finished-stove route. Use the European component as a medium-confidence generic proxy, not a rest-of-world transport or operating-emission estimate. The European electricity and heat backgrounds are different. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 22},"identity": ["coal stove production, 5-15kW","coal stove, 5-15kW","RoW","unit"],"inventory_sha256": "7e8c7ca13b5898af561185fbe14d32932b1834b58ddc4b12a7cc8eed5f3ed45e","metadata_sha256": "524b468dee733f3e096c7840fd9a9c5a8d6d6f0ddf23d5b2ceba9cab5e561198","reference_outputs": [[1.0,true]]
         },
@@ -312162,10 +312180,10 @@
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 8},"identity": ["transport, helicopter, kerosene, LTO cycle","transport, helicopter, kerosene, LTO cycle","GLO","unit"],"inventory_sha256": "8fd04401494ec87f7f1b7c3cdcce8ccaf147840a0521d706e00e8f9a9142b7af","metadata_sha256": "fd69783bae726aad964209cb29153e2a23b6a39afe4785632f724ededaaeb7bc","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "helicopter engine mix and landing-cycle emissions",
+      "disposition": "reject",
+      "family": "one twin-engine helicopter cannot replace the generic landing-and-take-off cycle",
       "fingerprint": "f25620a7b9a02af0045aa84269aed8bb16163e9c7af0d2c1987f4046c7fc7c9c",
-      "reason": "Both references supply one helicopter landing and take-off cycle. UVEK models a specific twin-engine helicopter, while ecoinvent models a Swiss fleet average. The fleet coverage and the basis of the much larger native nitrogen oxide and carbon monoxide quantities need confirmation.",
+      "reason": "The global market passes through the inherited cycle inventory with no separate distribution or loss. The native record applies the factors for one Airbus EC 135 VIP type. The cycle remains one unit but the native direct nitrogen oxides and carbon monoxide are much higher. The Swiss civil aviation guidance uses engine- and aircraft-dependent emission estimates, not a universal cycle factor. Reject the generic substitution without inferring which emissions data are wrong. Keep the named, earlier single-engine foreground approvals separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.bazl.admin.ch/en/engine-emissions (aircraft and helicopter engine factors); https://www.bafu.admin.ch/dam/en/sd-web/rMTT3CcvG0fJ/Switzerland%27s%20National%20Inventory%20Document%202026%20%28GHG%20inventory%201990-2024%29.pdf#page=152 (category-dependent cycle assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, helicopter, kerosene, LTO cycle","transport, helicopter, kerosene, LTO cycle","GLO","unit"],"inventory_sha256": "decdb56b21f0c7c5fcef483c16afa7b2fbfa9a34fbde79c675df7c63b7a1b471","metadata_sha256": "58cb6fbab1c60dbb317afdebaae94c8457f0b5d5ee35db427bb79e4e08f41d50","reference_outputs": [[1.0,true]]
         },
@@ -425464,74 +425482,17 @@
     },
     "bp-b00463aef12202fd": {
       "dependency_witnesses": [
-        {
-          "exchange_counts": {
-            "biosphere": 41,
-            "production": 1,
-            "technosphere": 16
-          },
-          "identity": [
-            "Wood chips, burned in cogen 1MWth",
-            "Wood chips, burned in cogen 1MWth",
-            "CH",
-            "megajoule"
-          ],
-          "inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa",
-          "metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "target"
+        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 16},"identity": ["Wood chips, burned in cogen 1MWth","Wood chips, burned in cogen 1MWth","CH","megajoule"],"inventory_sha256": "0d755b5edcd69a2f3c7e1fcd9469be29812de2fdb9f87890b11ea4138e0447fa","metadata_sha256": "3b53cee5fa0c91fb81e5309d649c193941bb9e79280d1a5f356ee97899a774bd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "wood chip cogeneration electricity or regional supply",
+      "disposition": "reject",
+      "family": "native wood cogeneration does not verify the high-voltage outlet",
       "fingerprint": "6c57035f14e46f97b78c654296d8f2cdd1bfb00d05d1e37e1f6a2e976e44ada8",
-      "reason": "The controlled Swiss 1.4 MW model is documented as a predecessor of the source organic Rankine cycle technology, but its signed electricity output does not identify voltage or transformer scope. Both the 1 MW native target and the legacy controlled alternative are generation inventories. Do not infer high voltage or introduce grid delivery. Await the electrical boundary before changing the candidate. Previous question: Both describe the same plant class and use wood chips. The reference is high-voltage electricity and the native voltage or transformer boundary needs verification. Evidence: https://www.aramis.admin.ch/Default?DocumentID=64057&Load=true#page=21 (Swiss ORC plant design and original air controls) | https://ecolo.org/documents/documents_in_english/Life-cycle-analysis-PSI-05.pdf#page=132 (ecoinvent v2.2 wood cogeneration and exergy allocation) | https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (modernized UVEK cogeneration, sections 2.6.3–2.6.5) | https://esu-services.ch/bafu2025/ (xx and xxx entries remain available but are identified for updating) | Exact local ecoinvent technology lineage and signed UVEK references with a read-only EF 3.1 comparison.",
+      "reason": "The source is high-voltage electricity from the 2 MW wood-chip cogeneration model. The proposed native 1 MW cogeneration record identifies electricity generation but does not establish the output voltage or transformer boundary. The related controlled 1.4 MW organic Rankine cycle plant shares technical ancestry but also lacks a verified high-voltage reference. Reject the nominated supplier without adding a grid market, assuming a voltage conversion or changing the separate heat approvals. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.aramis.admin.ch/Default?DocumentID=64057&Load=true#page=21 (controlled Swiss ORC plant design); https://www.bafu.admin.ch/dam/en/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=99 (native cogeneration context).",
       "witnesses": {
-        "source": {
-          "exchange_counts": {
-            "biosphere": 42,
-            "production": 1,
-            "technosphere": 48
-          },
-          "identity": [
-            "heat and power co-generation, wood chips, 2000 kW, state-of-the-art 2014",
-            "electricity, high voltage",
-            "RoW",
-            "kilowatt hour"
-          ],
-          "inventory_sha256": "efb7e0693a59993abd8f54db9f09159b30417b964b171b10120640c59a4d804e",
-          "metadata_sha256": "e47a46c1815199730e5f8593f740894eae50f1d966cb8cfcee7f5a8828983748",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 48},"identity": ["heat and power co-generation, wood chips, 2000 kW, state-of-the-art 2014","electricity, high voltage","RoW","kilowatt hour"],"inventory_sha256": "efb7e0693a59993abd8f54db9f09159b30417b964b171b10120640c59a4d804e","metadata_sha256": "e47a46c1815199730e5f8593f740894eae50f1d966cb8cfcee7f5a8828983748","reference_outputs": [[1.0,true]]
         },
-        "target": {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 1
-          },
-          "identity": [
-            "Electricity, at cogen 1MWth, wood chips, allocation exergy",
-            "Electricity, at cogen 1MWth, wood chips, allocation exergy",
-            "CH",
-            "kilowatt hour"
-          ],
-          "inventory_sha256": "fba486f4fb13fd7bf70df4a10342335a6efaa5667b97f4b4a43af3c79c9c7e39",
-          "metadata_sha256": "56463a193c5cc5582804c3254fa99f6f83bc19832383eb339efdcf85ce1ab282",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        "target": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Electricity, at cogen 1MWth, wood chips, allocation exergy","Electricity, at cogen 1MWth, wood chips, allocation exergy","CH","kilowatt hour"],"inventory_sha256": "fba486f4fb13fd7bf70df4a10342335a6efaa5667b97f4b4a43af3c79c9c7e39","metadata_sha256": "56463a193c5cc5582804c3254fa99f6f83bc19832383eb339efdcf85ce1ab282","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -455935,10 +455896,67 @@
       }
     },
     "bp-bd62f68c428b2e97": {
-      "disposition": "pending",
-      "family": "gaseous hydrogen pressure and delivery",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["market for natural gas, high pressure","natural gas, high pressure","AE","cubic meter"],"inventory_sha256": "7add0b85128bfcc9bcc4877146ec528fc036737c769b15db148f56fae61c4d95","metadata_sha256": "165e8a8687e57772ffed76aa6759ee7d432479f2161002014f7f9d0f327a87aa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","AU","cubic meter"],"inventory_sha256": "6f8939c84fc3127f115a97c9511bb93ec57b7127b0b25519c9f79829c218213f","metadata_sha256": "24487bf125ff79b1f2e23cc49f914b24924f76bb6ed82fe7440ff854f48894f0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","AZ","cubic meter"],"inventory_sha256": "ff9da2ea249749a4b01240d7ff014a4665aa820c20eee424c1094aecf1589db9","metadata_sha256": "5e59e60215d2783ddcee521b46212f8afbe4c8658b215bc8c76c6678664dad43","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","CA","cubic meter"],"inventory_sha256": "4e510eadf98e5ec3951e3963bd51111bd896b3ab35e4e58c78224411f2e1b76c","metadata_sha256": "3c9d7e2802f307e3cf761172c1a04c1aa405d468f1d4d1dd17c4910451d8ed83","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, high pressure","natural gas, high pressure","DZ","cubic meter"],"inventory_sha256": "4ee37a6e0f723dafdf513501b44a5c9734d76d897131cda3d9fce353a1edcebf","metadata_sha256": "855e5e68d5a8db43cb5e7cae98ebba39bdb1b048133b439bd85783aac8815f1f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["market for natural gas, high pressure","natural gas, high pressure","EG","cubic meter"],"inventory_sha256": "a295eea3872b064a86b675f544820c21c512c18b7432408c176a14c8f2b96a25","metadata_sha256": "fe322c1a1e09e6dbfc47f0807ca266f10d836895112060be6566f80df63319bd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","ID","cubic meter"],"inventory_sha256": "c262ddc34b07ec55bbf5c9c58bcf38f44eaa25d0a981043bf6f066b1d4e5219f","metadata_sha256": "fcd9f558862d0053cbf22595fc47fdcbe035eeef0ab7b8a77264b94837b9e2f9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IN","cubic meter"],"inventory_sha256": "8bcda8085ddb21c24a1865a9e6f152ebd2746a84bb01885559809d8e01201ca9","metadata_sha256": "6b73835278e8b2e87fadbd55650bd19d1ad95418613401d04f5ec7cbb77a89fa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IQ","cubic meter"],"inventory_sha256": "db1962840983dff746a3acfe49828dd379037a0adeddf18d084382fb9c4e8397","metadata_sha256": "96ecacffd095df1ed1175ac46156c8161712e29952cf1ae976e8d7a59019b4e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","IR","cubic meter"],"inventory_sha256": "966f0767a9ec2fb8b4774342b761a5b6ae44363157b3be928379cd29d543a80c","metadata_sha256": "9173edd1a5b0b271f93b12674a6de5bef618c733d048c364f69d701d029b5053","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["market for natural gas, high pressure","natural gas, high pressure","JP","cubic meter"],"inventory_sha256": "72dccf64a06490e9cc3e7e7e3ad1cb846d3b089906201364c21bb4f19078e8ff","metadata_sha256": "6baa929b9abdee54f6cfe59eaf0f41a47530e881c14ed632556732999f45d551","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["market for natural gas, high pressure","natural gas, high pressure","KR","cubic meter"],"inventory_sha256": "a76e5536d96e760569934b69cb29fa2bf22e636ff75ac5c1aea47644b2830cdc","metadata_sha256": "30d732fc7ba9809dd06d7363c3a84039c5994fc91f621240ef74c336ce840821","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["market for natural gas, high pressure","natural gas, high pressure","KW","cubic meter"],"inventory_sha256": "2e52f9d91e193e50d30bf94caa56aff4d8ff45edb6ab9c4d834060ee7b51da76","metadata_sha256": "fabaa2e8612f548a1fcd10f5f682b1d4ede43590dc4ce10cd083376bb1c36dec","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","KZ","cubic meter"],"inventory_sha256": "3ba07134bc500baaa9164b9a15e0261aa4d853fb6ab5aa876621cdd50376e225","metadata_sha256": "282f8bc946b7564809fa175b89224fdf7ba68f0d1a30e7e8fe42e728bdc2037b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","LY","cubic meter"],"inventory_sha256": "2062966c5b2a68fd377e9885ac230525de95ccae9b5857dcf90bbfade35c856e","metadata_sha256": "86b243c71f8e7960f1ec16f3a2e9deef8ac55c49bc3b915c4ee50b69a8f60de5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["market for natural gas, high pressure","natural gas, high pressure","MY","cubic meter"],"inventory_sha256": "f5c1ac81b8661ab0f112f1f70e18329fd84d71e5067a5bdcd2573e83bd09f3d8","metadata_sha256": "fa1552a56cc74eea23c75fd3e57c4b5bef9c4a00cd2e6247f9abd21b73ae6518","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","NG","cubic meter"],"inventory_sha256": "0b51b853a162a4948873e7f6ce35d1808fd28a8ce49ecd3721059f5cc9de06bd","metadata_sha256": "5a08d0dc7b8b6ef9df7e831f21c98e6a216fe49a9e1ba5a7015cf9d7a26f861d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, high pressure","natural gas, high pressure","OM","cubic meter"],"inventory_sha256": "66d532089e8fcc6e1c89f4e78295228a7972f0304896a644e42eee275a21d782","metadata_sha256": "4cb8c331216bcf26530942df9af44a8a9f897c405077944b4c8fa798f8280488","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","QA","cubic meter"],"inventory_sha256": "d4032c4a040f908444fbe8e04b91db36cdb49f257e15d422558fd903cd0192e3","metadata_sha256": "e4e290af211dfe4b204e2cd2ced4a4a93a8401c443f29cbc5e7909a7a1a4c290","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["market for natural gas, high pressure","natural gas, high pressure","RoW","cubic meter"],"inventory_sha256": "6549e031f25b2637c19619a2749e46247e8a15ed372165a23243d83c33b43e60","metadata_sha256": "0643e63694bac886bf7fdad32645738235319324317850a31b2c20947b3c473d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","SA","cubic meter"],"inventory_sha256": "b2f76714dce7ff866e1f941706b0d7074981380962643a6a8fc22b08ed49e182","metadata_sha256": "aae1f7a8b1acea06918b0419128249f487d1bc3544d5530af3fca868ad824ca5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["market for natural gas, high pressure","natural gas, high pressure","TH","cubic meter"],"inventory_sha256": "fb7132f1fa4a00bc09fb02a18b316b9fc266ca8003c0ca6f7bf46e86a95024e9","metadata_sha256": "5252978d1ab8d9ba4b3d8a91613706bf8f9cee48c686f5e1868acdeaf755da2b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["market for natural gas, high pressure","natural gas, high pressure","TM","cubic meter"],"inventory_sha256": "23adccafccae53723ffd53aadc5efad6943c6ba2876b274db721658619cd823d","metadata_sha256": "ffe6ad9eacdeb4c78b8eb5a2962b4eb1d1cc5162c99d99220c8c63d6f490af9c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 16},"identity": ["market for natural gas, high pressure","natural gas, high pressure","TR","cubic meter"],"inventory_sha256": "174cb5b9c9e88e4632aa10f734a91a35705bcf240d4278775863b0574f7b5bd2","metadata_sha256": "8d221e7aed0233d20711943cbc143c595875c6bf7410939833f78805990c7a86","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["market for natural gas, high pressure","natural gas, high pressure","TW","cubic meter"],"inventory_sha256": "a2fa562b88bfcad9c1632c4fb2809fbba2e1717887811076652f84c5af7adee2","metadata_sha256": "b1f54d8f01896a888ba3f35a32e656c384ce90852bbce3ea2ffa9d05dee17c86","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["market for natural gas, high pressure","natural gas, high pressure","UZ","cubic meter"],"inventory_sha256": "26ee25bfee570bb61ff6ed48b112d9a8001b45851da81efcf945092a237d86a6","metadata_sha256": "ba0371ecb545409b2f104d50dd5b040ff6647bf3cb98b04f2d6d92ff0efb390c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Swiss plant is a generic proxy for 25-bar reforming without capture",
       "fingerprint": "0eca08a46e2348f673408aa6c7194b5d431ace0832bd49e512ce34635b263c0e",
-      "reason": "Both references supply gaseous hydrogen at 25 bar after steam methane reforming. Verify that the Swiss natural gas supply and associated emissions represent the named source region.",
+      "reason": "Both provide 25-bar gaseous hydrogen from steam methane reforming without carbon capture. The reference is a positive kilogram at the plant before further compression, liquefaction or product delivery. The source uses a broad regional mix of natural-gas suppliers. The native plant uses Swiss gas and different water, catalyst and operating inventories. The Swiss result is about 14% higher for climate change and 55% higher for water use in the supplier-level EF 3.1 screen. It also differs substantially in land use, freshwater ecotoxicity and ionising radiation. Retain this as a medium-confidence proxy for generic rest-of-world demand, not as a regional gas-chain or emissions equivalent. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.aramis.admin.ch/Default?DocumentID=74171&Load=true#page=43 (Swiss hydrogen plant inventory and 25-bar reference).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 42},"identity": ["hydrogen production, steam methane reforming","hydrogen, gaseous, low pressure","RoW","kilogram"],"inventory_sha256": "9e3047147fd8cefeaf0937e62c8a9d2db49a3a47d02bd6fb7944a510d98f1a78","metadata_sha256": "96d3502b513aa3edd68a5340df767947e313fb5ecf1c35ff47ae74b5e4d5d8b3","reference_outputs": [[1.0,true]]
         },
@@ -575427,15 +575445,19 @@
     },
     "bp-f07df18a1312f4a2": {
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Natural gas, liquefied, at liquefaction plant","Natural gas, liquefied, at liquefaction plant","DZ","cubic meter"],"inventory_sha256": "1b38fd15a73d0226e83559a40babd09e86c587667f77dc405f6531350fef42c2","metadata_sha256": "9faff26469ac3367260417675848f0715f3c31d8c84e8246f873c3323428005a","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, tanker for liquefied natural gas, heavy fuel oil","transport, freight, sea, tanker for liquefied natural gas, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "bc8701a87236f40471ad110f26bb0a49ad4abba06aac8976e93f1bdc61b4080c","metadata_sha256": "c32a9a6073c03a8af616fe8aa94690ce4fdf189c32b2650ecbdf2353340db74a","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["natural gas production, liquefied","natural gas, liquefied","DZ","cubic meter"],"inventory_sha256": "f787fce2ff940ace1b23541f227bf8edf5a1ed4b5e25fe9de6335d4fd16a824f","metadata_sha256": "e6feb52ada7bf4677572fff4674db1ee01f99db940a6308df91bf2fe3ac6798d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Natural gas, liquefied, at liquefaction plant","Natural gas, liquefied, at liquefaction plant","DZ","cubic meter"],"inventory_sha256": "1b38fd15a73d0226e83559a40babd09e86c587667f77dc405f6531350fef42c2","metadata_sha256": "9faff26469ac3367260417675848f0715f3c31d8c84e8246f873c3323428005a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 6},"identity": ["Transport, liquefied natural gas, freight ship","Transport, liquefied natural gas, freight ship","OCE","ton kilometer"],"inventory_sha256": "ee23740d0fc22468349f444a294e72f5f7c733d41f840bd8ffee6740963dc466","metadata_sha256": "247f15117ce3ec9497a401926e5647e667613861de2d212af0067d5c3ea166eb","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "LNG origin, shipping and gas-volume basis",
+      "disposition": "reject",
+      "family": "Japanese LNG candidate does not verify the Algeria-to-Japan freight work",
       "fingerprint": "8e0223464b9c182575496daac65663b2ae378860736b2cd536580ada1836c278",
-      "reason": "Both inventories link Algerian liquefaction but the native Japanese inventory applies an average shipping distance and has no stated volume basis in the local record. The route and gas-equivalent volume need confirmation.",
+      "reason": "Both name Algeria as the supply of liquefied gas and link a tanker stage. The source explicitly supplies one standard cubic metre of gaseous equivalent. The native route uses an estimated average distance and gives no separate density or energy property for this reference. At face value its tanker freight is about 46% of the exact source per recorded cubic metre. It does not establish a comparable volume convention or the same shipped supply boundary. Reject this Japan link without treating either dataset as a cubic metre of liquid or assuming a volume correction also fixes freight. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf#page=28 (separate liquefaction and shipping and gas-equivalent convention).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["natural gas, liquefied, import from DZ","natural gas, liquefied","JP","cubic meter"],"inventory_sha256": "17f5ed97bb8aec8eb453dc0d52487bba193ed04a7af34fb12fd2a67e7dbedfbc","metadata_sha256": "10375909956ac6f11292241d8e13e55b12b301171bb89538ad670e19039dd2a6","reference_outputs": [[1.0,true]]
         },
@@ -597387,10 +597409,14 @@
       }
     },
     "bp-fa00473838c28001": {
-      "disposition": "pending",
-      "family": "gaseous hydrogen pressure and delivery",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CH","megajoule"],"inventory_sha256": "18648a209c0a595ff0da9ce178e6824b1de635a059cb6cce617838ff9ed25d0c","metadata_sha256": "13ab8efe325758555d03ee58b47c5fb2c1ab1f9b01d866be3b77df54cc4f35ce","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "reforming does not preserve electrolytic chlor-alkali hydrogen",
       "fingerprint": "9db96fea17964c9c1b63b09f19a4ff0dce19c79330a0c76fd64f75c2f9747d9b",
-      "reason": "The source supplies a low-pressure chlor-alkali hydrogen coproduct. The 25-bar reforming proxy would change allocation and production route. Its comparable output pressure and product scope need evidence.",
+      "reason": "The selected kilogram is hydrogen from chlor-alkali electrolysis. The target supplies dedicated natural-gas reforming at 25 bar. It does not preserve coproduct allocation, the production route or a verified common pressure boundary. The low-pressure label alone does not establish interchangeable supply. Reject the match for this process-specific coproduct. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.aramis.admin.ch/Default?DocumentID=74171&Load=true#page=43 (Swiss hydrogen plant inventory and 25-bar reference).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 23},"identity": ["chlor-alkali electrolysis, mercury cell","hydrogen, gaseous, low pressure","GLO","kilogram"],"inventory_sha256": "1312d6772b1ac59f2b7332829e4c28d8b3e8cc4c79ba753c37f69adb01ddbf14","metadata_sha256": "9107d34b84a474441813a6c80058b691e85931e91a67a042af199d377feb37d1","reference_outputs": [[1.0,true]]
         },

@@ -24422,6 +24422,8 @@ particulate control differ. Across the two source regions, the selected
 model increases the screened climate score by about 25–33% and the
 particulate score by 37–38% per useful megajoule. It does not establish
 the voltage of electricity at the generator or cover district heat.
+The separate high-voltage electricity candidate is rejected. Neither
+native generator verifies the corresponding high-voltage outlet.
 
 For the larger source plant with 6.667 MW fuel input, leave the proposed
 1 MW useful-heat replacement blocked. The older 6.4 MW native alternative
@@ -24690,7 +24692,10 @@ source at equal net energy. The modification record and reuse terms
 accompany the packaged recipes in
 ``brightpath/data/migrations/uvek/lng-seasonal-storage.md``.
 
-The separate Algerian tanker link to Europe is still
+The candidate for Algerian LNG shipped to Japan is rejected. It names
+the same liquefaction origin, but the native tanker work per recorded
+cubic metre is less than half the source amount and its gas-volume
+convention is not independently verified. The separate link to Europe is still
 pending because the older UVEK reference uses different gas density and
 heating-value assumptions per cubic metre. See the
 `ecoinvent fuels documentation <https://support.ecoinvent.org/fuels>`_, the
@@ -25001,10 +25006,29 @@ ferrous scrap stays a positive material output, not a waste treatment
 service. The Swiss scrap-yard model uses different collection and freight
 and does not separately model the sorting residue. The US and Latin
 American reformers supply the same kilogram of gaseous hydrogen at 25 bar
-at the plant outlet, while the native model uses Swiss gas and its own
-water and emission assumptions. The two-stroke petrol blend retains its
+at the plant outlet. The Chinese and rest-of-world reformers now have
+the same medium-confidence technology match. The native model uses Swiss
+gas and its own water and emission assumptions. Its climate scores are
+about 10% and 14% higher and water-use scores about 52% and 55% higher
+than the Chinese and rest-of-world source results, respectively, in the
+supplier-level EF 3.1 screen. The matches do not preserve regional gas
+sourcing or apply to hydrogen made as a chlor-alkali coproduct.
+The two-stroke petrol blend retains its
 blend formulation and uses Swiss fuel supply and local storage freight.
 None of these links adds a helper or authorizes a different product grade.
+`FOEN 25-bar reformer inventory <https://www.aramis.admin.ch/Default?DocumentID=74171&Load=true#page=43>`_.
+
+The 5–15 kW cast-iron coal stove can use the European model as a
+medium-confidence construction proxy. The two inventories cover the same
+30-year stove design, and the native local freight scales with the stove
+materials. This is not an estimate of local operating emissions or a
+specified delivery route. The no-battery scooter maintenance candidate
+is rejected because it does not account for the fate of half the replaced
+rubber. The generic helicopter cycle is also rejected. The native
+inventory represents a specific twin-engine aircraft with markedly
+different direct emissions, not the same generic landing-and-take-off
+service.
+`Swiss civil aviation engine emissions <https://www.bazl.admin.ch/en/engine-emissions>`_.
 
 Two previously unresolved heat references now have 3.12-specific
 approvals. The RoW modulating gas boiler above 100 kW uses its native
