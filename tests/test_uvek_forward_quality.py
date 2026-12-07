@@ -8446,34 +8446,6 @@ def test_reviewed_ash_treatment_preserves_demand_and_credit_direction():
     assert [exchange["amount"] for exchange in original.data[0]["exchanges"][1:]] == [-3, 2]
 
 
-def test_reviewed_ash_market_keeps_landfill_and_freight():
-    supplier = rule("bp-5b02d925a202b1f5")["source"]
-    original = foreground(
-        {**supplier, "type": "technosphere", "amount": -3},
-        {**supplier, "type": "technosphere", "amount": 2},
-    )
-    result = execute_background_migration(
-        original,
-        TARGET,
-        PackageCatalogProvider(),
-        MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN),
-    )
-    assert result.succeeded, result.report.to_json()
-    parent, market = result.value.data
-    assert [(exc["name"], exc["amount"]) for exc in parent["exchanges"][1:]] == [
-        (market["name"], 3),
-        (market["name"], -2),
-    ]
-    _, landfill, freight = market["exchanges"]
-    assert (landfill["name"], landfill["location"], landfill["amount"]) == (
-        "Disposal, hard coal ash, 0% water, to residual material landfill",
-        "DE",
-        1,
-    )
-    assert (freight["name"], freight["unit"]) == ("Transport, freight, lorry, fleet average", "ton kilometer")
-    assert freight["amount"] > 0
-
-
 def test_reviewed_tailings_preserve_the_treatment_and_signed_quantity():
     coal_market = rule("bp-688a3e2e64af8792")["source"]
     offsite_market = rule("bp-6ebc0285d15772a7")["source"]
@@ -9637,6 +9609,7 @@ def test_kept_waste_recipe_dependencies_cannot_reach_retired_source_graphs():
         and decision.get("family") in {
             "bottom-ash helper requires independently sourced release inventory",
             "waste helper requires independently sourced release inventory",
+            "market shares or freight require an independent source",
         }
     }
     assert retired
@@ -10245,62 +10218,6 @@ def test_reviewed_ribbon_cable_market_keeps_plant_and_both_delivery_modes():
     assert cable["amount"] == 2.5
 
 
-def test_capacitor_waste_helper_preserves_separate_collection_and_treatment():
-    supplier = rule("bp-d8bc379817d28249")["source"]
-    original = foreground({**supplier, "type": "technosphere", "amount": -3})
-    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
-    assert result.succeeded, result.report.to_json()
-    parent, helper = result.value.data
-    assert (parent["exchanges"][1]["name"], parent["exchanges"][1]["amount"]) == (helper["name"], 3)
-    demand = [row for row in helper["exchanges"] if row["type"] == "technosphere"]
-    treatment = [row for row in demand if row["unit"] == "kilogram"]
-    assert {row["name"] for row in treatment} == {"Disposal, capacitors, 0% water, to hazardous waste incineration"}
-    assert sum(row["amount"] for row in treatment) == pytest.approx(1)
-    assert {row["name"]: row["amount"] for row in demand if row["unit"] == "ton kilometer"} == {
-        "Transport, freight, lorry, fleet average": pytest.approx(0.01932),
-        "Transport, freight, rail": pytest.approx(0.0112),
-    }
-
-
-def test_used_cable_market_preserves_separate_collection_and_treatment():
-    supplier = rule("bp-52828067ef17bf01")["source"]
-    original = foreground(
-        {**supplier, "type": "technosphere", "amount": -3},
-        {**supplier, "type": "technosphere", "amount": 2},
-    )
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert result.succeeded, result.report.to_json()
-    parent, *helpers = result.value.data
-    by_name = {dataset["name"]: dataset for dataset in helpers}
-    market = by_name[parent["exchanges"][1]["name"]]
-    assert [(row["name"], row["amount"]) for row in parent["exchanges"][1:]] == [
-        (market["name"], 3),
-        (market["name"], -2),
-    ]
-    assert {row["name"]: row["amount"] for row in market["exchanges"] if row["unit"] == "ton kilometer"} == {
-        "Transport, freight, lorry, fleet average": pytest.approx(0.01932),
-        "Transport, freight, rail": pytest.approx(0.0112),
-    }
-    (treatment_link,) = [
-        row for row in market["exchanges"] if row["type"] == "technosphere" and row["unit"] == "kilogram"
-    ]
-    assert treatment_link["amount"] == 1
-    treatment = by_name[treatment_link["name"]]
-    inputs = {row["name"]: row["amount"] for row in treatment["exchanges"] if row["type"] == "technosphere"}
-    assert inputs.pop("Electricity, medium voltage, at grid") == pytest.approx(0.18)
-    assert inputs.pop("Manual treatment plant, WEEE scrap") == pytest.approx(4e-10, rel=1e-8, abs=0)
-    assert len(inputs) == 2 and inputs.keys() <= by_name.keys()
-    assert sum(inputs.values()) == pytest.approx(0.34)
-    assert all(
-        any(
-            row["name"] == "Disposal, wire plastic, 3.55% water, to municipal incineration"
-            for row in by_name[name]["exchanges"]
-        )
-        for name in inputs
-    )
-
-
 @pytest.mark.parametrize("rule_id", ["bp-b2b44e7d944e10ff", "bp-ecef9d0a16a1cedd", "bp-9202f6e4aa4e02bd"])
 def test_decommissioning_helper_with_copper_sent_to_concrete_is_blocked(rule_id):
     original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -1})
@@ -10487,35 +10404,55 @@ def test_sawnwood_producer_matches_sawmill_but_delivered_market_is_blocked():
 
 
 @pytest.mark.parametrize(
-    "rule_id,product",
+    "rule_id,amount",
     [
-        ("bp-ea293763498e53ec", "waste newspaper"),
-        ("bp-ef4d672a2607e617", "waste packaging paper"),
+        ("bp-5b02d925a202b1f5", -3),
+        ("bp-d8bc379817d28249", -3),
+        ("bp-52828067ef17bf01", -3),
+        ("bp-ea293763498e53ec", 3),
+        ("bp-ef4d672a2607e617", 3),
     ],
 )
-def test_reviewed_swiss_paper_stock_market_preserves_both_delivery_modes(rule_id, product):
+def test_market_helpers_requiring_source_share_or_freight_amounts_are_blocked(rule_id, amount):
+    original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
+    before = original.data
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and original.data == before and not result.report.changes
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+    assert "does not provide an independent basis" in finding.message
+
+
+@pytest.mark.parametrize(
+    "rule_id",
+    [
+        "bp-eff50c319ff6747c",
+        "bp-a552904af797c151",
+        "bp-9af360f14a3d33e6",
+        "bp-72fc37ff40fd90f8",
+        "bp-163d077438f04b93",
+        "bp-65ecff305d4b7315",
+    ],
+)
+def test_reviewed_unit_only_market_helpers_preserve_mass_and_have_no_extra_exchanges(rule_id):
+    from scripts.audit_clic_uvek_2025 import reviewed_helper_provenance, unreviewed_recipe_roots
+
     original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": 3})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert result.succeeded, result.report.to_json()
-    converted, *helpers = result.value.data
-    demand = converted["exchanges"][1]
+    parent, *helpers = result.value.data
+    demand = parent["exchanges"][1]
     assert demand["amount"] == 3
-    by_code = {helper["code"]: helper for helper in helpers}
-    market = by_code[demand["input"][1]]
-    reference_fields = ("name", "reference product", "location", "unit")
-    by_reference = {tuple(helper[field] for field in reference_fields): helper for helper in helpers}
-    _, road, rail, stock = market["exchanges"]
-    assert (road["name"], road["amount"]) == ("Transport, freight, lorry, fleet average", pytest.approx(0.02577))
-    assert rail["amount"] == pytest.approx(0.00356)
-    rail_helper = by_reference[tuple(rail[field] for field in reference_fields)]
-    assert {row["name"] for row in rail_helper["exchanges"][1:]} == {
-        "Transport, freight, rail, diesel, with particle filter",
-        "Transport, freight, rail, electricity with shunting",
-    }
-    assert stock["amount"] == 1
-    stock_helper = by_reference[tuple(stock[field] for field in reference_fields)]
-    assert stock_helper["reference product"] == product
-    assert [row["type"] for row in stock_helper["exchanges"]] == ["production"]
+    (root,) = [helper for helper in helpers if helper["code"] == demand["input"][1]]
+    production, supplier = root["exchanges"]
+    assert (production["amount"], supplier["amount"], supplier["unit"]) == (1, 1, "kilogram")
+    resource = load_uvek_technosphere_resource()
+    assert root["brightpath_conversion"]["recipe_id"] not in unreviewed_recipe_roots(
+        resource, reviewed_helper_provenance(resource)
+    )
+    for child in helpers:
+        if child is not root:
+            assert [exchange["type"] for exchange in child["exchanges"]] == ["production"]
 
 
 @pytest.mark.parametrize(

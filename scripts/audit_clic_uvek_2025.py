@@ -129,6 +129,13 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "regional-freight-market-composition-1d952e720b85db0ba6d9": "33cd97cee994efe518c92b1f8f1259116558e16b37fd4626adc0a71a65d999bb",
     "regional-freight-market-composition-edf85ab6aca6761b28e7": "046209fb58b643f223f013cb8c2ea6c69ffb977f45bfcc8f32b9857257ec9b30",
     "regional-freight-market-composition-fbbe64a75f01d08d2985": "7022c2c4bf141a09d99fa7ae7ffe302bda0c54c182ba9117a8fad69bd4e1618f",
+    # Exact unit pass-throughs: one same-product kilogram and no separate market inventory.
+    "market-composition-406702023d723a2baeb3": "f5170a4cfbed44b23b4c0abacbddd2a4d9f6a5215360870671a6e74fb37ea047",
+    "market-composition-e0d44a32b6b07e7bf29d": "fdf47df5d90f9530e60ada1fffb22449b721514579eb7bd4d663f527e4885589",
+    "market-composition-61d50af5426242673ab6": "633baf2685de75f3d899b60b551b68fab16f832f01d1316b3bf65c24755b13e5",
+    "market-composition-a87eca11cd88f6b5da72": "390b601e5a6732950fbdf37eb06992a0b9d2dcd435bf4124a126fc621f181150",
+    "market-composition-f55a989e81b9930d4f7a": "f6b754ac6404eceed5348e907ccb225f21b4ba56ce874d6f35c7901f3a11dbf0",
+    "market-composition-48fcbf0054a1258a8d83": "c35d7de80a046caa95e340d2d400ade6132a1cd8c13c9d85d45dd64927790313",
     "clic-nf3-class-3-sewer-with-swiss-concrete-recovery": "d8f5e562149b5b2fec9dd3ef12d04701d776f8ec27418ec3e410088a8f5d087d",
     "clic-capacitor-barium-carbonate": "c9f3166a7de7440e56c7cb9515da528160ebb00df694da9d64b799594428f417",
     "clic-battery-vinylene-carbonate": "0a17aade3e78ef5aa09074f59493d63f1d82e5406ee550c94e04618febc26eea",

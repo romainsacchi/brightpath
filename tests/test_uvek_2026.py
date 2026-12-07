@@ -363,8 +363,8 @@ def test_312_import_preserves_reviewed_rule_and_recipe_execution():
         for row in scoped["replace"]
         if row["source"]["name"] == "market for electricity, low voltage" and row["source"]["location"] == "CH"
     )
-    # The hard-coal ash market preserves both landfill treatment and freight.
-    recipe = next(row for row in scoped["replace"] if row["id"] == "bp-5b02d925a202b1f5")
+    # The reviewed Swiss collection helper preserves treatment and freight.
+    recipe = next(row for row in scoped["replace"] if row["id"] == "bp-5f62f68fb445bf91")
     assert recipe["conversion_factor"] == -1
     original = document(
         source,
