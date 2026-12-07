@@ -935,6 +935,14 @@ milled graphite proxy does not record graphite resource extraction, so the
 general rest-of-world link is blocked. Previously approved European steel and
 graphite uses remain limited to the reviewed foregrounds.
 
+Three refined gold and silver links now use the native Chilean or Peruvian
+joint-production records where those same open-pit operations underpin the
+source model. The native records use their own coproduct allocation, resource
+accounting and tailings treatment. The general refinery and zinc-coproduct
+links remain blocked because the proposed native mines do not match their
+feeds and recovery boundaries. A gold mine infrastructure unit also cannot
+be treated as interchangeable without a common capacity and lifetime basis.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

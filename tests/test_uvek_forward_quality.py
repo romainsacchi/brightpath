@@ -18319,10 +18319,13 @@ def test_named_coproduct_routes_and_chemical_grades_block_generic_proxies():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
 
 
-def test_reviewed_silicon_and_lead_concentrate_preserve_supply_quantities():
+def test_reviewed_silicon_and_metals_preserve_supply_quantities():
     endpoints = {
         "bp-8f1f329ac84afcfe": ("Silicon, electronic grade, at plant", "DE"),
         "bp-9c64d2de82f56926": ("Lead concentrate, at beneficiation", "GLO"),
+        "bp-ae516e4f23ddaff3": ("Silver, from combined gold-silver production, at refinery", "PE"),
+        "bp-1c9c82f3ed085976": ("Gold, from combined gold-silver production, at refinery", "CL"),
+        "bp-2322c6e4612155ec": ("Silver, from combined gold-silver production, at refinery", "CL"),
     }
     original = foreground(
         *({**rule(key)["source"], "type": "technosphere", "amount": 2.25, "formula": "mass"} for key in endpoints)
@@ -18351,6 +18354,29 @@ def test_unverified_metal_charges_slag_and_graphite_extraction_are_blocked():
         "bp-8fca23d8c2dcba54": "smelter slag fate",
         "bp-bd7a3ab71671dd1d": "smelter slag fate",
         "bp-97a97bd0fec59ae7": "withdrawing graphite",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_gold_refinery_feed_and_mine_capacity_cannot_be_assumed():
+    cases = {
+        "bp-d92988c8298deb2b": "global feed market",
+        "bp-aa863ba2dded2581": "incoming air and road transport",
+        "bp-f795bc3c57b63093": "common design throughput and lifetime",
+        "bp-f785cf4d6dfca9bc": "common design throughput and lifetime",
+        "bp-0044a0201612d427": "zinc refinery residues",
     }
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
     before = deepcopy(original.data)

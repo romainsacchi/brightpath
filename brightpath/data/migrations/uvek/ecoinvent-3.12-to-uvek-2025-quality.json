@@ -8639,6 +8639,8 @@
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for zinc concentrate","zinc concentrate","GLO","kilogram"],"inventory_sha256": "4b9e1bf02b6f36ea16b6c006411aea5147e55baa7fbdfbeada214d51597f0ff9","metadata_sha256": "c0dce719842a51ebe457bcb356c113ab5d129f8cb82e74bac7623dc20a0f2a8e","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for zinc slag","zinc slag","GLO","kilogram"],"inventory_sha256": "7b403cfcd24306ee5a582ea000624bc060c534565d3627ba8f7bbdff3bab6c6f","metadata_sha256": "057b28ca92a575578de9c7d690d61932946fb9cc95b83989502089a8609f38fe","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 18},"identity": ["Gold, at refinery","Gold, at refinery","AU","kilogram"],"inventory_sha256": "6784b4e4fc2e9ac622fc50cfff5a84b9ca0085e35941dac5a496f24f0d37bc69","metadata_sha256": "d1410c13a0c8c3a7ebcace814d4ba7cb7e6d5d04b0acfb6fc48e047ec73b3e4c","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 18},"identity": ["Gold, at refinery","Gold, at refinery","CA","kilogram"],"inventory_sha256": "a2e5846bfa6eb73c4b3f3b5455cb8ed0edc2d08b97db021d7bf0531ae37234ad","metadata_sha256": "e25d5347b74780b4379a4356b2b1055fd657b9591b14853e8ea9a6444a0ba521","reference_outputs": [[1.0,true]],"role": "target"
@@ -8658,10 +8660,10 @@
         {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 16},"identity": ["Gold, from combined metal production, at refinery","Gold, from combined metal production, at refinery","SE","kilogram"],"inventory_sha256": "bc4fd3d3301ff26d925b199ea8973209daaae9c3be125648112f99c3ed798e97","metadata_sha256": "0e3974ba5860f3fd122b5930148644fb1bd1fe4b8bd48caa42a39cd423da4ee6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "gold from zinc residues versus primary gold production mix",
+      "disposition": "reject",
+      "family": "primary gold mix does not represent the zinc-refinery gold coproduct",
       "fingerprint": "df63539da65bde9a662e64ee4f608687877f473f8edc73ff09a3eadfbd97b038",
-      "reason": "The source assigns gold as a coproduct of zinc refining but documents the process boundary mainly for zinc. UVEK supplies a blend of primary gold routes. The source does not establish the final gold grade or the downstream refining included for its gold coproduct.",
+      "reason": "The exact source allocates part of an integrated primary zinc chain to its gold coproduct. The documented plant boundary principally describes zinc recovery, not the grade and final refining of the gold coproduct. The UVEK target supplies a mix of primary gold and joint gold-producing mines. It does not document equivalent gold recovery from zinc refinery residues. A shared positive kilogram and a common metal name do not establish an interchangeable production stage or recovery pathway. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 355},"identity": ["primary zinc production from concentrate","gold","RoW","kilogram"],"inventory_sha256": "e3a41af2d1434bf5e1e76b08fbe0cd4b106c26a4e6665d02b5df0583a9cdebb2","metadata_sha256": "a2f735a01aa1f5ac2cbc62e5756a0b58eb528c4dfa1af93000ee51f77b8e6326","reference_outputs": [[1.0,true]]
         },
@@ -76262,14 +76264,33 @@
       }
     },
     "bp-1c9c82f3ed085976": {
-      "disposition": "pending",
-      "family": "Australian mine as a Rest-of-World gold proxy",
-      "fingerprint": "cea10461a4a9e7a3aa4a8d43b74d48d19368e0317e0d6105284f90574021a08e",
-      "reason": "The source uses a joint Chilean silver-gold mine and refinery as its Rest-of-World model. UVEK supplies refined gold solely from Australian ore production. The final metal is comparable, but the Australian route's representativeness for this source still needs evidence.",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for mine infrastructure, gold and silver","mine infrastructure, gold and silver","GLO","unit"],"inventory_sha256": "879f728a385a63229715ea51b17c287c243f226af10f4fb3cb85edb01ad9db99","metadata_sha256": "2de5a5b073343316a20d248d3a31b3bf78a499c54f2e7389e67d73618636fd42","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from silver mine operation","sulfidic tailings, from silver mine operation","AU","kilogram"],"inventory_sha256": "7c20b7ab8c24f6a9f790655e725b6e2184555173d376a3f045852dac7fc9477b","metadata_sha256": "6b30717448d6e69f3f39b6b0561d57ad656b0e6c710f454ed5e21b41aa832aa3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from silver mine operation","sulfidic tailings, from silver mine operation","MX","kilogram"],"inventory_sha256": "e55f3da310680fa58b5261738515199a7ef2baa066eee4a53294243896685f1c","metadata_sha256": "5ad93318f972c99d1958d1aea9bf0ac3eefffba5cb717362d6c6c113d7052cd8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from silver mine operation","sulfidic tailings, from silver mine operation","RoW","kilogram"],"inventory_sha256": "b9824c6350f96d23706ab0cb0669908dba7f5212190129c4fd675eed5ae9caab","metadata_sha256": "b35644768a048d9cc789b05846648844d7e3183186200670dec35051d4d43bf4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from silver mine operation","sulfidic tailings, from silver mine operation","US","kilogram"],"inventory_sha256": "8232561116d38ccfc0b2488ea6945b2a2e90ac086504dbb84d90eb9ff6c6c96e","metadata_sha256": "c76122859ace2961a104ef22b5f7c887735632f7f6dfbde8a47cc8b1f8447d6c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 18},"identity": ["Gold, at refinery","Gold, at refinery","AU","kilogram"],"inventory_sha256": "6784b4e4fc2e9ac622fc50cfff5a84b9ca0085e35941dac5a496f24f0d37bc69","metadata_sha256": "d1410c13a0c8c3a7ebcace814d4ba7cb7e6d5d04b0acfb6fc48e047ec73b3e4c","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Mine, gold and silver","Mine, gold and silver","CL","unit"],"inventory_sha256": "3ac8e5b68772c40819e5ae9a8a850b14419adeb4b8f06377e5183481c2a63e75","metadata_sha256": "d6309ce07c123efab2fb01363417a614f64950945ecc5c7edbec495ebfeb1eff","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "regional counterpart of the documented joint gold and silver production model",
+      "fingerprint": "622ee7c38daab67518e2a8637a31bef2f0ab3d61d1627b676dad9419b1d69d98",
+      "reason": "The rest-of-world source uses the legacy Chile open-pit gold and silver operation as the model for jointly mining and refining both metals. The native Chile counterpart comes from the same regional operating model and delivers the same positive kilogram of refined gold, not ore, doré or a refining service. This is better supported than the former Australian dedicated gold route. The native model uses Chile operations, different coproduct allocation, resource-flow accounting and off-site tailings treatment. The source regionalizes some operating inputs and distributes tailings treatment across more countries. This is a medium-confidence process replacement that does not preserve those operating and treatment shares or imply equal impact scores. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=85 (section 8.3, historical joint production and updated mine and refinery separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 54},"identity": ["silver-gold mine operation with refinery","gold","RoW","kilogram"],"inventory_sha256": "28006df1fbbe8d3f19df358cc9a40cea79c7f0f362f240a41abe8f9a7af4dbd2","metadata_sha256": "2afc4a1471ec7ad1b8f249a27952c4f21f3253457e946d2ae2b7265570dd0c00","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 18},"identity": ["Gold, at refinery","Gold, at refinery","AU","kilogram"],"inventory_sha256": "6784b4e4fc2e9ac622fc50cfff5a84b9ca0085e35941dac5a496f24f0d37bc69","metadata_sha256": "d1410c13a0c8c3a7ebcace814d4ba7cb7e6d5d04b0acfb6fc48e047ec73b3e4c","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 15},"identity": ["Gold, from combined gold-silver production, at refinery","Gold, from combined gold-silver production, at refinery","CL","kilogram"],"inventory_sha256": "5d1c46705cca483d706462c4115cc5445ca17d7ddb565ca1f629ac0d05cc3269","metadata_sha256": "95bd7dc03b107ca5425e90adca7e3d4b97cd6cf1b71c79b65e1b173612ec3d36","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -93066,8 +93087,25 @@
       }
     },
     "bp-2322c6e4612155ec": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for mine infrastructure, gold and silver","mine infrastructure, gold and silver","GLO","unit"],"inventory_sha256": "879f728a385a63229715ea51b17c287c243f226af10f4fb3cb85edb01ad9db99","metadata_sha256": "2de5a5b073343316a20d248d3a31b3bf78a499c54f2e7389e67d73618636fd42","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from silver mine operation","sulfidic tailings, from silver mine operation","AU","kilogram"],"inventory_sha256": "7c20b7ab8c24f6a9f790655e725b6e2184555173d376a3f045852dac7fc9477b","metadata_sha256": "6b30717448d6e69f3f39b6b0561d57ad656b0e6c710f454ed5e21b41aa832aa3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from silver mine operation","sulfidic tailings, from silver mine operation","MX","kilogram"],"inventory_sha256": "e55f3da310680fa58b5261738515199a7ef2baa066eee4a53294243896685f1c","metadata_sha256": "5ad93318f972c99d1958d1aea9bf0ac3eefffba5cb717362d6c6c113d7052cd8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from silver mine operation","sulfidic tailings, from silver mine operation","RoW","kilogram"],"inventory_sha256": "b9824c6350f96d23706ab0cb0669908dba7f5212190129c4fd675eed5ae9caab","metadata_sha256": "b35644768a048d9cc789b05846648844d7e3183186200670dec35051d4d43bf4","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from silver mine operation","sulfidic tailings, from silver mine operation","US","kilogram"],"inventory_sha256": "8232561116d38ccfc0b2488ea6945b2a2e90ac086504dbb84d90eb9ff6c6c96e","metadata_sha256": "c76122859ace2961a104ef22b5f7c887735632f7f6dfbde8a47cc8b1f8447d6c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Mine, gold and silver","Mine, gold and silver","CL","unit"],"inventory_sha256": "3ac8e5b68772c40819e5ae9a8a850b14419adeb4b8f06377e5183481c2a63e75","metadata_sha256": "d6309ce07c123efab2fb01363417a614f64950945ecc5c7edbec495ebfeb1eff","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 15},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","CL","kilogram"],"inventory_sha256": "755aef2aa7173921c7b04bd02fb0d718422e4362a80d517696c1b6e6ff1e2c5f","metadata_sha256": "27e99b3c5a94998fa5bd2b961edf4c92a8cf74da9024e3a47073a00c68bb7cf9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","GLO","kilogram"],"inventory_sha256": "a51ec29a037839a293ee3d8294155111405ed0aeada1195586193e8880df1e47","metadata_sha256": "d2ba4b76b17962352caf77bac295d089e5b50f9fbd373f38b99688b1e31c4853","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 16},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","PE","kilogram"],"inventory_sha256": "adcca8af8f39a2cfeadd671a260bbb0fc8e7824d5fdf7c4d142a4cd87f04148b","metadata_sha256": "317a1ce4eb92736a966a8247997531ab71fc7c14be297c1ddd7aa6a29baa2070","reference_outputs": [[1.0,true]],"role": "target"
         },
@@ -93076,14 +93114,14 @@
         {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 16},"identity": ["Silver, from combined metal production, at refinery","Silver, from combined metal production, at refinery","SE","kilogram"],"inventory_sha256": "2344e44e715531caaaaaf331f9b7841ee6efa1b0aff34c624d79ab9f88c624d2","metadata_sha256": "3efc7ea7c6496a846258d8e6dec062ffb77e94385c4601dd1066b823750e2158","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "rest-of-world silver from a specific legacy model",
-      "fingerprint": "d82ba02c812393fcd91a2341b0ecde1b63681fc60fbad0bfb8f2f8adfcf4449c",
-      "reason": "The source uses an operation based on Chile as a Rest-of-World proxy and has inputs spread across other regions. The UVEK link combines four named countries. Both supply refined silver, but it is unclear whether the blend represents the same joint mining and refining supply as the source proxy.",
+      "disposition": "keep",
+      "family": "regional counterpart of the documented joint gold and silver production model",
+      "fingerprint": "b2384d24116d7964ff73338976e14a899387e55557e727fe20de6d4cf9bbc6c1",
+      "reason": "The rest-of-world source uses the legacy Chile open-pit gold and silver operation as the model for jointly mining and refining both metals. The native Chile counterpart comes from the same regional operating model and delivers the same positive kilogram of refined silver, not ore, doré or a refining service. This is better supported than the former mixed native global silver producer. The native model uses Chile operations, different coproduct allocation, resource-flow accounting and off-site tailings treatment. The source regionalizes some operating inputs and distributes tailings treatment across more countries. This is a medium-confidence process replacement that does not preserve those operating and treatment shares or imply equal impact scores. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=85 (section 8.3, historical joint production and updated mine and refinery separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 54},"identity": ["silver-gold mine operation with refinery","silver","RoW","kilogram"],"inventory_sha256": "8e97f237dbb8a18e8202f90e6312af6bc54e0b1594b2ed2fce47d0b917bc95ad","metadata_sha256": "be2fd2a5a40ced0a0c9f242505fdf4cb7c64193308cf2ef582b2e8e35cc3f1d2","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","GLO","kilogram"],"inventory_sha256": "a51ec29a037839a293ee3d8294155111405ed0aeada1195586193e8880df1e47","metadata_sha256": "d2ba4b76b17962352caf77bac295d089e5b50f9fbd373f38b99688b1e31c4853","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 15},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","CL","kilogram"],"inventory_sha256": "755aef2aa7173921c7b04bd02fb0d718422e4362a80d517696c1b6e6ff1e2c5f","metadata_sha256": "27e99b3c5a94998fa5bd2b961edf4c92a8cf74da9024e3a47073a00c68bb7cf9","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -412624,13 +412662,21 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for gold, unrefined","gold, unrefined","GLO","kilogram"],"inventory_sha256": "8da44a265052d5e53f46d7dd3f1cdb48c74638fbe5109db3bef71a557586b5bf","metadata_sha256": "633f39d80e70842dcced5159b23a99ee66df7993bc9a2ec26fab0a22e5a92d20","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, aircraft, unspecified","transport, freight, aircraft, unspecified","GLO","ton kilometer"],"inventory_sha256": "9ec59ad3f8a657910a62d9b7807585b9c2fb8e25b3705bb8cb13ada41572ed96","metadata_sha256": "f3cf0f93d6add48c91bf7f5a7638c13623bf6fd71eb0b67bb08d10ff20334441","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 14},"identity": ["treatment of sulfidic tailing, off-site, high gold content","gold, unrefined","ZA","kilogram"],"inventory_sha256": "88a5abcd3b912653bb9a376ca589e47c388d6270612d11ff2f97cdef5d7922b1","metadata_sha256": "554b2f3404437cacb585f63798cfc56b2e886e7f9a19be3749355d430d221a95","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Mine, gold","Mine, gold","ZA","unit"],"inventory_sha256": "2f5115e4279193fc5d5332d34ac9f8f93e333db445fcd5b7179246182d4612a2","metadata_sha256": "003c49ce0dbe8fca72d5d40ddd72500491898c98397e267b5cbfc097f6e5df85","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "South African gold from different refinery feed mixes",
+      "disposition": "reject",
+      "family": "integrated local gold mine does not represent the refinery feed mix",
       "fingerprint": "71f42055e68d745ab2d5e9704de39ff06131889583758ac0ae0b4dfbdbe57494",
-      "reason": "Both supply refined gold in South Africa. The source models a refinery fed by domestic ore, an unrefined gold market and tailings retreatment, with distinct inbound transport. UVEK models integrated mining and refining. The scope and representativeness of the UVEK feed mix need confirmation.",
+      "reason": "Both supply refined gold, not doré or ore. The source represents a refinery that takes unrefined gold from a global feed market. The South African record also has explicit local mine and tailings-retreatment feeds and separately lists incoming air and road transport. The native South African producer shares the final metal and country, but starts with its own integrated mining route and does not contain the separate feed mix or those refinery delivery legs. Substituting the native inventory would change which mining, recovery and delivery stages are represented. Do not treat unrefined gold delivery, refinery operation, or primary mining as interchangeable. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=85 (section 8.3, historical joint production and updated mine and refinery separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["gold refinery operation","gold","ZA","kilogram"],"inventory_sha256": "a2ea742a7459987077dcfbf6a1bcae1d8dc3fdb7fcfda60776abf21a8f7d462f","metadata_sha256": "167d262ed20141cceac008bad9edb01b45a214a7bca49d6f11c38d1d33a07eeb","reference_outputs": [[1.0,true]]
         },
@@ -421709,8 +421755,39 @@
       }
     },
     "bp-ae516e4f23ddaff3": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for mine infrastructure, gold and silver","mine infrastructure, gold and silver","GLO","unit"],"inventory_sha256": "879f728a385a63229715ea51b17c287c243f226af10f4fb3cb85edb01ad9db99","metadata_sha256": "2de5a5b073343316a20d248d3a31b3bf78a499c54f2e7389e67d73618636fd42","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","AR","kilogram"],"inventory_sha256": "4da9738b835efbd6678fe7e8a4abb3c9d963b3af670b7d2665025043818ce41a","metadata_sha256": "0d2b2bc95fca31c723a4c4f33c5330e5b622b01faa36fb141795a6019da1ceb7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","AU","kilogram"],"inventory_sha256": "86a8371226463d32905871634289b38721cefbc7489d7a6973cc5a700002097c","metadata_sha256": "8d23ba63d99f2772c601d83e3d0dd1035aaad838f244c6b42baaafbae100e2a8","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","BR","kilogram"],"inventory_sha256": "f865731939b1fc8209470279ffce3178512e4d4aeddfffef269d1a0eb00f2035","metadata_sha256": "b0c3ad7ee7106133eedbe1205b659daff9b57794843541653686b5ab827a002b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","CN","kilogram"],"inventory_sha256": "5105fa5fc120aa3a0261161dbdf1a330475998c247932e1fea3f79d8cc2fa5cb","metadata_sha256": "e60f4a5a0cff90b06298871dc8fff960d227a1060a31d24ca956221c90935003","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","CO","kilogram"],"inventory_sha256": "a6dcceccc6f99e1306d644fedac5f487e929f36a7b240e79590c52016a1bb84c","metadata_sha256": "944b15dd7bdc70f316cee5bb8322125b491a5cc72a8ef7489ab6632ae202253b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","KZ","kilogram"],"inventory_sha256": "cf918bf5125d7b1575d8b04da9116678d01352d128ef2b1e2045f50e220421aa","metadata_sha256": "9bd497f0d2a00f1d57e47106d6337dd1b99d4306f7e645e78be22c84ea4232d3","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","MX","kilogram"],"inventory_sha256": "78e66a426fd8bad880f5eea6eeb0a95cbe6e216c4aa8d646ba6a91a24eda4e49","metadata_sha256": "34fab090cf969fd7aab14b5ca2fb926cf43a92f1b43b31ff3de671f36842ac97","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","PE","kilogram"],"inventory_sha256": "6b4aad7dfec6189a4ab06c4a1dd6d11be266080cefc636c220a9ac57162b6bd9","metadata_sha256": "9bbf7e06aac33c081b8898827be8d4773faf4989e437e13de0e0b377ae559f34","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","RU","kilogram"],"inventory_sha256": "1dadf9b4f3b4cfd174602a8d466e7604704d7676c264db3fb61a578473f2269a","metadata_sha256": "8e93855b4c75f36fef5a26e856de325c28c701d513a75475f7f26bc059ff116e","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","RoW","kilogram"],"inventory_sha256": "73c96306819db707c630ef5bbad9bf35d8b37fb44afad8720b0185881a942756","metadata_sha256": "706fb07fbf8abd6e25c039f6be5352cf450520625a1e848b5f13f03c54dc8cab","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from gold mine operation","sulfidic tailings, from gold mine operation","US","kilogram"],"inventory_sha256": "d7cc64c7bbd0fd66bfa3d804f3da7275d4fdf0ed3a6ec65c9aa891961725af3c","metadata_sha256": "c05427aa37dfdd0c30dc04aa9eac958441b16aadb396f02335c412d76122046f","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Mine, gold and silver","Mine, gold and silver","PE","unit"],"inventory_sha256": "d2bdd5c3030335c3f5380eac9c2f410a61f58a7675b522391b86684ec967c027","metadata_sha256": "e2472ea2ab1fe9dff9e9c4b1496d275eb9d1b8e2c8d650aa13f68a6f7a739314","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 15},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","CL","kilogram"],"inventory_sha256": "755aef2aa7173921c7b04bd02fb0d718422e4362a80d517696c1b6e6ff1e2c5f","metadata_sha256": "27e99b3c5a94998fa5bd2b961edf4c92a8cf74da9024e3a47073a00c68bb7cf9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","GLO","kilogram"],"inventory_sha256": "a51ec29a037839a293ee3d8294155111405ed0aeada1195586193e8880df1e47","metadata_sha256": "d2ba4b76b17962352caf77bac295d089e5b50f9fbd373f38b99688b1e31c4853","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 16},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","PE","kilogram"],"inventory_sha256": "adcca8af8f39a2cfeadd671a260bbb0fc8e7824d5fdf7c4d142a4cd87f04148b","metadata_sha256": "317a1ce4eb92736a966a8247997531ab71fc7c14be297c1ddd7aa6a29baa2070","reference_outputs": [[1.0,true]],"role": "target"
         },
@@ -421719,14 +421796,14 @@
         {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 16},"identity": ["Silver, from combined metal production, at refinery","Silver, from combined metal production, at refinery","SE","kilogram"],"inventory_sha256": "2344e44e715531caaaaaf331f9b7841ee6efa1b0aff34c624d79ab9f88c624d2","metadata_sha256": "3efc7ea7c6496a846258d8e6dec062ffb77e94385c4601dd1066b823750e2158","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "rest-of-world silver from a specific legacy model",
-      "fingerprint": "3ab9b7f44e72993a2971761f9c44dd9ea03cded13de20791c533048d81dc2905",
-      "reason": "The source uses an operation based on Peru as a Rest-of-World proxy and has inputs spread across other regions. The UVEK link combines four named countries. Both supply refined silver, but it is unclear whether the blend represents the same joint mining and refining supply as the source proxy.",
+      "disposition": "keep",
+      "family": "regional counterpart of the documented joint gold and silver production model",
+      "fingerprint": "999d8bc1d341457061a2957db36313645cc4c53bf39401079a5fd28afdf236d7",
+      "reason": "The rest-of-world source uses the legacy Peru open-pit gold and silver operation as the model for jointly mining and refining both metals. The native Peru counterpart comes from the same regional operating model and delivers the same positive kilogram of refined silver, not ore, doré or a refining service. This is better supported than the former mixed native global silver producer. This is a match to the legacy rest-of-world model only. The newer named Peruvian mine activity supplies unrefined silver and must not inherit this approval. The native model uses Peru operations, different coproduct allocation, resource-flow accounting and off-site tailings treatment. The source regionalizes some operating inputs and distributes tailings treatment across more countries. This is a medium-confidence process replacement that does not preserve those operating and treatment shares or imply equal impact scores. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=85 (section 8.3, historical joint production and updated mine and refinery separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 58},"identity": ["gold-silver mine operation with refinery","silver","RoW","kilogram"],"inventory_sha256": "ee8594d65e42f660c71cb12d292ff2d34725ba3f6af54ca1339813f42a5fc86c","metadata_sha256": "341def46fb2d8b02a275cc31d35176246ae710eb06e9254bd7293e120113e735","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","GLO","kilogram"],"inventory_sha256": "a51ec29a037839a293ee3d8294155111405ed0aeada1195586193e8880df1e47","metadata_sha256": "d2ba4b76b17962352caf77bac295d089e5b50f9fbd373f38b99688b1e31c4853","reference_outputs": [[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 16},"identity": ["Silver, from combined gold-silver production, at refinery","Silver, from combined gold-silver production, at refinery","PE","kilogram"],"inventory_sha256": "adcca8af8f39a2cfeadd671a260bbb0fc8e7824d5fdf7c4d142a4cd87f04148b","metadata_sha256": "317a1ce4eb92736a966a8247997531ab71fc7c14be297c1ddd7aa6a29baa2070","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -520165,12 +520242,16 @@
     "bp-d92988c8298deb2b": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for gold, unrefined","gold, unrefined","GLO","kilogram"],"inventory_sha256": "8da44a265052d5e53f46d7dd3f1cdb48c74638fbe5109db3bef71a557586b5bf","metadata_sha256": "633f39d80e70842dcced5159b23a99ee66df7993bc9a2ec26fab0a22e5a92d20","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Mine, gold","Mine, gold","AU","unit"],"inventory_sha256": "1d32fe64d7a5862416fab0f31fd6e762512530f982c12cbb8bfe28d4e1ddb6e9","metadata_sha256": "21a07662d8b0957b69ab842fbce091c7a4373c82ca73f46c20f6cf6afd86cf5b","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Australian mine as a Rest-of-World gold proxy",
+      "disposition": "reject",
+      "family": "integrated local gold mine does not represent the refinery feed mix",
       "fingerprint": "4a6d390ad9201b30d2560f6d577e701631cc561ad90792a0aaa52ae2da57e757",
-      "reason": "The source uses a South African refinery model with distributed global inputs of unrefined gold. UVEK supplies refined gold solely from Australian ore production. The final metal is comparable, but the Australian route's representativeness for this source still needs evidence.",
+      "reason": "Both supply refined gold, not doré or ore. The source represents a refinery that takes unrefined gold from a global feed market. The rest-of-world record takes its unrefined feed from the global market, while the native Australian producer supplies metal from one integrated mining route. Substituting the native inventory would change which mining, recovery and delivery stages are represented. Do not treat unrefined gold delivery, refinery operation, or primary mining as interchangeable. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=85 (section 8.3, historical joint production and updated mine and refinery separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 53},"identity": ["gold refinery operation","gold","RoW","kilogram"],"inventory_sha256": "0e28d63ce164cd866d3e95d76239df8157b0b6d6f4846f43dfb6ac52746e09b2","metadata_sha256": "662680c359b78d972013489cf7719e7da82f07a178f967ad01b21ce4a66f146a","reference_outputs": [[1.0,true]]
         },
@@ -591445,10 +591526,22 @@
       }
     },
     "bp-f785cf4d6dfca9bc": {
-      "disposition": "pending",
-      "family": "gold mine infrastructure design capacity",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for conveyor belt","conveyor belt","GLO","meter"],"inventory_sha256": "b08e14d5ff229c30bcb7ed0ede8525ed64c6871b2b9f7ce0c3f6a27fcce9a380","metadata_sha256": "c2855b4628d3eea636a24f3de10d93910468f2df00f025e825c8867ada7e48d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Building, hall","Building, hall","CH","square meter"],"inventory_sha256": "01732855aa89412bc30b74b1d235adee510625523013de3fe9d72fce4cce6126","metadata_sha256": "20789e8b69a0a8452d197e869dd8b9486e380ad97dce6331a8191355c0a83ada","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 24},"identity": ["Building, multi-storey","Building, multi-storey","RER","cubic meter"],"inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548","metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Conveyor belt, at plant","Conveyor belt, at plant","RER","meter"],"inventory_sha256": "5ab557830d7ffc76ea437802a0e406702ebf596cd9abfc0e39f204baa7ea5b1e","metadata_sha256": "f788e6af3581afb4ce9d69e05936c2952f3cbb4f9606162dbccf489503c6cbef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["Industrial machine, heavy, unspecified, at plant","Industrial machine, heavy, unspecified, at plant","RER","kilogram"],"inventory_sha256": "960266b77e04f02159236fa1187d9b7abf499cacb2090378df715583a4cad39d","metadata_sha256": "aab11c7a5baee72f9803eb33f065fdbefa2580a8ac5240af1e440d5c1d4e49ef","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "gold mine construction unit has no verified common capacity basis",
       "fingerprint": "1b41ae8d3117e0db7b8305f7580c7ce7082d6ef7306df466ef4162ce879c1964",
-      "reason": "Both represent gold mine infrastructure, but the source construction design or market links to mines with different machinery, conveyors and land use than the Australian target. The capacity covered by one construction unit needs confirmation.",
+      "reason": "The source and Australian native records both cover construction and occupy land for gold mining, with shared legacy documentation. Their exact conveyor and land-use inventories differ and neither establishes a common design throughput and lifetime for the whole installation. A single mine unit is not a standardized amount of installed mining capacity. Do not divide by conveyor length or silently let this machinery and land-use difference stand in for verified capacity. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=85 (section 8.3, historical joint production and updated mine and refinery separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["mine construction, gold","mine infrastructure, gold","RoW","unit"],"inventory_sha256": "29d05e73d88f8b0b94c669ee741d762f4ab3bdec22bbf8c3b67aae96264cd783","metadata_sha256": "a456c7154050f1aab518a09ecf8a0a9429fa79873d31acfa625be265f8a75493","reference_outputs": [[1.0,true]]
         },
@@ -591668,17 +591761,27 @@
     },
     "bp-f795bc3c57b63093": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for conveyor belt","conveyor belt","GLO","meter"],"inventory_sha256": "b08e14d5ff229c30bcb7ed0ede8525ed64c6871b2b9f7ce0c3f6a27fcce9a380","metadata_sha256": "c2855b4628d3eea636a24f3de10d93910468f2df00f025e825c8867ada7e48d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["mine construction, gold","mine infrastructure, gold","RoW","unit"],"inventory_sha256": "29d05e73d88f8b0b94c669ee741d762f4ab3bdec22bbf8c3b67aae96264cd783","metadata_sha256": "a456c7154050f1aab518a09ecf8a0a9429fa79873d31acfa625be265f8a75493","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["mine construction, gold","mine infrastructure, gold","TZ","unit"],"inventory_sha256": "5f4432fef8b413b07725ed783dba07bc952c414047de7c0328598d4f200ba1a1","metadata_sha256": "ca75dc7c07988d05af9bdf1d2c952b8da7ed5fdec46545a95e4a941c61f90394","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["mine construction, gold","mine infrastructure, gold","US","unit"],"inventory_sha256": "a6e5910c3a7ffabc3ff41b60ea37aa0abd6e14f8734038517676be62a591a5b4","metadata_sha256": "8104ef12a10f2be2bb44ab39edca3abedfa2c99b4d882d30452ac211527d7e8b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Building, hall","Building, hall","CH","square meter"],"inventory_sha256": "01732855aa89412bc30b74b1d235adee510625523013de3fe9d72fce4cce6126","metadata_sha256": "20789e8b69a0a8452d197e869dd8b9486e380ad97dce6331a8191355c0a83ada","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 24},"identity": ["Building, multi-storey","Building, multi-storey","RER","cubic meter"],"inventory_sha256": "91523206eb53cba60a7c53973d8ea7361c92db25aecb8e70e433abf9ce2fa548","metadata_sha256": "54697da7744c65bac470ad27c7667df748df554ce42e739bb242e9ccd29a8b86","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Conveyor belt, at plant","Conveyor belt, at plant","RER","meter"],"inventory_sha256": "5ab557830d7ffc76ea437802a0e406702ebf596cd9abfc0e39f204baa7ea5b1e","metadata_sha256": "f788e6af3581afb4ce9d69e05936c2952f3cbb4f9606162dbccf489503c6cbef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["Industrial machine, heavy, unspecified, at plant","Industrial machine, heavy, unspecified, at plant","RER","kilogram"],"inventory_sha256": "960266b77e04f02159236fa1187d9b7abf499cacb2090378df715583a4cad39d","metadata_sha256": "aab11c7a5baee72f9803eb33f065fdbefa2580a8ac5240af1e440d5c1d4e49ef","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "gold mine infrastructure design capacity",
+      "disposition": "reject",
+      "family": "gold mine construction unit has no verified common capacity basis",
       "fingerprint": "b566e842f161ab5c8ca493eff4a2be9468a721cf6daabf14dd7252e0c1bdbf7f",
-      "reason": "Both represent gold mine infrastructure, but the source construction design or market links to mines with different machinery, conveyors and land use than the Australian target. The capacity covered by one construction unit needs confirmation.",
+      "reason": "The source and Australian native records both cover construction and occupy land for gold mining, with shared legacy documentation. Their exact conveyor and land-use inventories differ and neither establishes a common design throughput and lifetime for the whole installation. The global market pools multiple mine installations without adding freight, and is dominated by the unverified rest-of-world construction unit. A single mine unit is not a standardized amount of installed mining capacity. Do not divide by conveyor length or silently let this machinery and land-use difference stand in for verified capacity. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=85 (section 8.3, historical joint production and updated mine and refinery separation).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for mine infrastructure, gold","mine infrastructure, gold","GLO","unit"],"inventory_sha256": "87dbcd12c4478502a763826b5d2d3dff0c59db44769e42acdb7a8d4fce632eeb","metadata_sha256": "ce99b0f493665636ba55fc2fc3eaa5008ea80639796f60eb62fcd6b515b9761b","reference_outputs": [[1.0,true]]
         },
