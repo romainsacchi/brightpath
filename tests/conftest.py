@@ -111,6 +111,10 @@ def authored_uvek_review(monkeypatch, request):
             "apply_deferred_waste_markets_review",
         ),
         "test_uvek_fuels_311_remaining": ("review_uvek_fuels_311_remaining", "apply_fuels_311_remaining_review"),
+        "test_uvek_fuels_37_rolled_steel": ("review_uvek_fuels_37_services", "apply_fuels_37_services_review"),
+        "test_uvek_fuels_37_sand_hour": ("review_uvek_fuels_37_sand_hour", "apply_fuels_37_sand_hour_review"),
+        "test_uvek_fuels_37_services": ("review_uvek_fuels_37_services", "apply_fuels_37_services_review"),
+        "test_uvek_fuels_37_stocks": ("review_uvek_fuels_38_gas_wood", "apply_fuels_38_gas_wood_review"),
         "test_uvek_fuels_38_nutrients": ("review_uvek_fuels_38_nutrients", "apply_fuels_38_nutrients_review"),
         "test_uvek_generic_cable_39": ("review_uvek_generic_cable_39", "apply_generic_cable_39_review"),
         "test_uvek_heat_38_corrections": (
@@ -127,6 +131,10 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_pilot_pe_collection": ("review_uvek_pilot_pe_collection", "apply_pilot_pe_collection_review"),
         "test_uvek_pilot_polymer_routes": ("review_uvek_pilot_polymer_routes", "apply_pilot_polymer_routes_review"),
         "test_uvek_pilot_purge_handover": ("review_uvek_pilot_purge_handover", "apply_pilot_purge_handover_review"),
+        "test_uvek_pilot_uncontrolled_markets": (
+            "review_uvek_pilot_uncontrolled_markets",
+            "apply_pilot_uncontrolled_market_review",
+        ),
     }
     module_name = request.module.__name__.rsplit(".", 1)[-1]
     original_sign_cases = {
