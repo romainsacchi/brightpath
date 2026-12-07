@@ -505,10 +505,10 @@ Supplier review results
 
 The completed decision pass covers all 26,533 exact ecoinvent 3.12
 cut-off supplier identities. The standard UVEK 2025 route has 5,630
-generally approved direct links and 769 generally approved links through
+generally approved direct links and 685 generally approved links through
 helpers. Another 1,227 identities are approved only for the listed
-foregrounds. Together those are 7,327 medium-confidence and 299
-high-confidence decisions. The other 18,907 identities are rejected for
+foregrounds. Together those are 7,243 medium-confidence and 299
+high-confidence decisions. The other 18,991 identities are rejected for
 the current route. No candidate is left pending. A rejection is not proof
 that no suitable supplier can exist. It means there is no approved
 replacement on the reviewed evidence. It must still block conversion of
@@ -520,6 +520,12 @@ as UVEK-based, publicly documented or an explicitly reviewed input-free
 cut-off stock. Some older helpers passed the supplier review but do not
 yet meet that provenance check. A successful BrightPath conversion
 alone does not establish that a helper's coefficients can be republished.
+The route now blocks 45 bottom-ash treatment helpers that retain direct
+releases from the licensed source inventory, along with 39 market helpers
+that depend on those treatments. Their signed kilogram references were
+verified. What remains missing is an independently documented release
+inventory for the same waste and treatment boundary. A generic landfill,
+or the same recipe with those releases dropped, is not a replacement.
 
 The final supplier-decision replay at ``fae172f`` verified 4,392 of 4,731
 CLIC records individually and 3,700 with their identified foreground

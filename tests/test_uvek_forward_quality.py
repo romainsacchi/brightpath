@@ -9617,7 +9617,6 @@ def test_reviewed_european_pet_group_keeps_signed_demand_and_complete_children()
     "rule_id,recipe_prefix",
     [
         ("bp-589020f3e574cfff", "uncontrolled-disposal-"),
-        ("bp-d7a94a46cfdb03b5", "bottom-ash-market-"),
         ("bp-616869dc2e042b00", "industrial-landfarming-"),
         ("bp-21a2b3b92e5d07fd", "steel-residue-landfill-"),
     ],
@@ -10169,30 +10168,20 @@ def test_reviewed_ae7_market_keeps_three_producer_routes_and_three_delivery_mode
     }
 
 
-def test_starch_bottom_ash_market_preserves_freight_and_treatment_releases():
-    supplier = rule("bp-78e79e422e9a0f0e")["source"]
+@pytest.mark.parametrize("rule_id", ["bp-492a6bd4d9afef90", "bp-78e79e422e9a0f0e", "bp-d7a94a46cfdb03b5"])
+def test_bottom_ash_graphs_reusing_source_releases_block_before_creating_helpers(rule_id):
+    supplier = rule(rule_id)["source"]
     original = foreground(
         {**supplier, "type": "technosphere", "amount": -3},
         {**supplier, "type": "technosphere", "amount": 2},
     )
-    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
-    assert result.succeeded, result.report.to_json()
-    parent, *helpers = result.value.data
-    assert len(helpers) == 2
-    (market,) = [dataset for dataset in helpers if dataset["name"] == parent["exchanges"][1]["name"]]
-    (treatment,) = [dataset for dataset in helpers if dataset is not market]
-    assert [(row["name"], row["amount"]) for row in parent["exchanges"][1:]] == [
-        (market["name"], 3),
-        (market["name"], -2),
-    ]
-    assert {row["name"]: row["amount"] for row in market["exchanges"] if row["type"] == "technosphere"} == {
-        treatment["name"]: 1,
-        "Transport, freight, lorry, fleet average": 0.077,
-    }
-    bod = [row for row in treatment["exchanges"] if row["type"] == "biosphere" and row["name"].startswith("BOD5")]
-    assert sorted(row["amount"] for row in bod) == [2.777e-05, 0.0076935]
-    assert len({tuple(row["categories"]) for row in bod}) == 2
+    before = original.data
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and original.data == before and not result.report.changes
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+    assert "direct releases from the licensed source inventory" in finding.message
+    assert finding.details["matching_paths"] == ("datasets[0].exchanges[1]", "datasets[0].exchanges[2]")
 
 
 def test_reviewed_ribbon_cable_market_keeps_plant_and_both_delivery_modes():
