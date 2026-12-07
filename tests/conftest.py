@@ -155,6 +155,11 @@ def authored_uvek_review(monkeypatch, request):
             "apply_pilot_uncontrolled_market_review",
         ),
         "test_uvek_separator_grids_39": ("review_uvek_separator_grids_39", "apply_separator_grids_39_review"),
+        "test_uvek_ships_312_remaining": ("review_uvek_ships_312_remaining", "apply_ships_312_remaining_review"),
+        "test_uvek_ships_39_market_boundaries": (
+            "review_uvek_ships_39_market_boundaries",
+            "apply_ships_39_market_boundaries_review",
+        ),
     }
     module_name = request.module.__name__.rsplit(".", 1)[-1]
     original_sign_cases = {
