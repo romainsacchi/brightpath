@@ -13530,10 +13530,12 @@ board before carton conversion, but that does not rule out a mineral
 finish applied at the mill. The native board uses kaolin, and an older
 BUWAL inventory with similar pulping and bleaching inputs describes
 surface coating. The KBOB update confirms the continuity of the wood
-inputs, not the exact finish or moisture content. The ecoinvent mill
-references remain pending until their grade and kilogram basis can be
-compared with the native board. The two markets add no delivery, so
-freight is not the reason to reject these substitutions.
+inputs, not the exact finish or moisture content. The unrestricted mill
+links are rejected because the source specifies seven percent moisture and
+the native record does not verify that basis or the exact board finish.
+The two markets add no delivery, so freight is not the reason to reject
+these substitutions. Native soap and sodium hydroxide likewise do not
+verify the active rosin content of a tall-oil refinery sizing coproduct.
 `Werner, historical KBOB wood inventory update, p. 112 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=112>`_,
 `Ökobilanz Papier, section 3.2.5, summarizing the BUWAL inventory <https://doczz.net/doc/5769061/%C3%B6kobilanz-papier>`_,
 `ACE beverage carton guidelines, section 6.3 <https://www.beveragecarton.eu/wp-content/uploads/2022/10/ACE-DesignForRecyclabilityGUIDELINES-25102022-2.pdf#page=30>`_.
@@ -19393,7 +19395,9 @@ the corresponding positive kilogram and plant boundary. Its allocated
 feedstocks and several wastewater flows are about fifteen percent higher
 per kilogram, and it uses different utility suppliers and incoming freight.
 The UVEK label marks an older inventory that is still usable in the 2025
-release. The rest-of-world link remains open because its sourcing differs.
+release. The proposed Solvay soda-plant links for the rest-of-world
+epichlorohydrin and Sichuan rare-earth coproducts are rejected. That
+does not withdraw the matching European epichlorohydrin link.
 `Ecoinvent calcium chloride coproduct documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8494/documentation>`_,
 `CCaLC inventory manual, European calcium chloride routes <https://www.ccalc.org.uk/downloads/Manual_CCaLC_PVC_V2.0.pdf#page=189>`_,
 `ESU-services, UVEK 2025 inventory update labels <https://esu-services.ch/bafu2025/>`_.
@@ -25965,16 +25969,27 @@ and keeps nylon 6,6 distinct. Purified butadiene at the plant matches the
 older aggregated profile, which also covers the steam-cracker feedstock.
 Purified terephthalic acid production preserves oxidation and purification.
 Markets with separate finished-product delivery remain blocked where the
-target ends at the plant. The zeolite slurry link remains open because
-the source properties describe dry mass and the older report describes the
-slurry as 50 percent water. The inherited aggregate inventory does not
-establish how its reference was rescaled.
+target ends at the plant. The unrestricted rest-of-world zeolite slurry
+link is rejected because the source properties describe dry mass and
+the older report describes the slurry as 50 percent water. The inherited
+aggregate inventory does not establish how its reference was rescaled.
+The existing foreground approvals use the quantities actually documented
+in those inventories, not a single factor applied to both bases.
 `Plastics Europe butadiene profile
 <https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=ffa47ff7-ad60-4c90-83a2-bdfb706a8bf6&version=00.00.001>`_,
 `Plastics Europe purified terephthalic acid profile
 <https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=5e3636e6-7674-48d7-a57d-ceb94c891e63&version=00.00.001>`_,
 `Detergent inventory, sections 5.4 and 5.5
 <https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah>`_.
+
+The European monochloroacetic acid market reuses its verified plant as a
+medium-confidence generic purchase. It omits separate finished-product
+delivery, which accounts for about 1.2% of source climate change and at
+most 4.2% across the 16 screened EF 3.1 indicators. The rest-of-world
+market has ocean freight and a wider set of regional road and rail links.
+Its bare plant substitution is rejected. Neither decision changes the
+individual plant approvals or applies to a specified delivery route.
+`NIOSH monochloroacetic acid identity <https://beta.cdc.gov/niosh/docs/2014-151/pdfs/methods/2008.pdf#page=1>`_.
 
 Aluminium and anode plant construction links retain the installation
 capacity, lifetime and decommissioning. The mainly prebaked native

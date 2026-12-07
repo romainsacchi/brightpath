@@ -141441,10 +141441,38 @@
       }
     },
     "bp-3836ac2dbe482318": {
-      "disposition": "pending",
-      "family": "monochloroacetic acid",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 15},"identity": ["chloroacetic acid production","chloroacetic acid","RoW","kilogram"],"inventory_sha256": "b229348419d33d79a20538ef441a458f56296544b3fc7abadd9991092fe1c261","metadata_sha256": "230825dc753180f16a36c644d38bb2a381974881d9e857f7df9d80ffff616e48","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RoW","ton kilometer"],"inventory_sha256": "f81ff6b255853cec89a3d586a53fa604081de370d7bd7025cfa8ec0fec4ffc38","metadata_sha256": "39fdf325bf5670f8f8e73c2d56c7015ea228c1671feaad4854e3afb01ace75ed","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CN","ton kilometer"],"inventory_sha256": "a1b8f59a179913a0cc6d78f12eb49f2281173286f6dcee0455622ec0b1c5aa8a","metadata_sha256": "fbd44bc5b9b7bb317e29dae4f7dccaf898744e83ef7bdfd5ed25a64c8dd6e591","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","IN","ton kilometer"],"inventory_sha256": "a402c238973f8b42419d5cb3d35fa79dc3dfda9814120735c93f233c3e3302ce","metadata_sha256": "e2dd55c5104ea361a0899d34fd7573141c24655893bdf1052ea63b98e05dfb77","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","ZA","ton kilometer"],"inventory_sha256": "2dae9e13f2c5cf0674dba2e5b80c7d4543e2151ce32edbb97d290c3dc60eb638","metadata_sha256": "01848662f60b5b8fb14e9fcd22dc7985d5da38722b63ec2379d4a9adaf138ddd","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "European acid plant does not preserve overseas and regional market delivery",
       "fingerprint": "789d15aa5cf958650b8b28942bc3f1a00ac06028e7e27e141968435f85911a21",
-      "reason": "The source market delivers monochloroacetic acid. The UVEK dataset produces the same acid. The correspondence still needs a check of the producer geography and onward freight.",
+      "reason": "The producer preserves monochloroacetic acid by kilogram at the plant. The rest-of-world market adds separate ocean, barge, road and multiple regional rail legs. The European native plant represents its precursor freight, not that outbound distribution. It contributes 2.0% of the source climate score and up to 7.1% across 16 EF 3.1 indicators (eutrophication: terrestrial). Reject this direct whole-market link. The producer and generic European purchase approvals are distinct. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://beta.cdc.gov/niosh/docs/2014-151/pdfs/methods/2008.pdf#page=1 (monochloroacetic acid identity).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for chloroacetic acid","chloroacetic acid","RoW","kilogram"],"inventory_sha256": "000ed5f6ca782e282d364d583f983c05c9012f54b912ff9a1427e182b8545aeb","metadata_sha256": "d95577c7791dce1cd34aedacae7193ff3dbb184f15be7ab09f83b3bf16006836","reference_outputs": [[1.0,true]]
         },
@@ -169854,10 +169882,10 @@
       }
     },
     "bp-43b6a9f0234e9538": {
-      "disposition": "pending",
-      "family": "salt coproduct recovery not verified for plant growth regulator",
+      "disposition": "reject",
+      "family": "primary salt powder does not verify the modeled recovered coproduct",
       "fingerprint": "dd2d7802845decd4e0fb035d15db26074876709ec1be7be802115c2ee58fc2e4",
-      "reason": "The source reports a theoretical dry sodium chloride coproduct from 1-methylcyclopropene production. The FDA manufacturing notice documents the product finishing but does not identify a recovered salt grade, isolation or sale. Do not infer that salt is either sold or discarded from this notice. The match to primary UVEK powder remains pending. Evidence: exact local source and native references and https://www.fda.gov/media/179101/download#page=8 (GRAS Notice 1155, part 2).",
+      "reason": "The source selects a theoretical sodium chloride coproduct from a plant-growth regulator inventory and reports a dry kilogram. The native powder is produced at a solution-mining site. The FDA notice documents the principal product but does not establish isolated salt, a saleable grade or a route for the coproduct. It does not show that the salt is discarded, either. Reject the primary powder for this process-specific coproduct. Do not replace it with a waste or infer recycling and drying from the stoichiometric output. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.fda.gov/media/179101/download#page=8 (GRAS notice 1155, part 2, does not establish salt recovery).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 21},"identity": ["1-methylcyclopropene production","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "afb43ff7c43cdd21094eb9fd5b9678bee6f2993f12ed3de62d991ba566769a25","metadata_sha256": "3facfac3e2b0818cedcccc9900f6e990f3c88bf06ab464501b6a1039f3e8a843","reference_outputs": [[1.0,true]]
         },
@@ -189011,10 +189039,10 @@
       }
     },
     "bp-4bc726fed3558bb7": {
-      "disposition": "pending",
-      "family": "mass basis of the aggregated zeolite slurry record is unclear",
+      "disposition": "reject",
+      "family": "unrestricted zeolite link cannot choose the active or suspension kilogram",
       "fingerprint": "1602586f2c3d5d26d52afeab68c16101fef73328788e1db8ec37a3b6ed05e3e2",
-      "reason": "The source name and reference properties indicate one kilogram excluding water and the native report specifies a kilogram of the 50 percent slurry. Both inventories are derived from the same aggregated EMPA study, and their exchange totals do not establish a consistent factor of two. Check whether the inherited source inventory was actually renormalized before setting the conversion factor.",
+      "reason": "Both inventories trace to the same historical slurry study. The source now labels the kilogram as excluding water, while the native record describes the wet 50 percent suspension. The linked inventories do not establish that the inherited burden data were rescaled when the source label changed. Earlier foreground checks found two distinct intended bases: original total slurry mass for the reviewed silicon cleaning, and dry zeolite mass in reviewed straw ethanol inputs. Neither authorizes a universal one-to-one or two-to-one conversion for this rest-of-world producer. Reject this unrestricted substitution and keep those documented foreground approvals. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah (section 5.4, slurry versus powder); https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf (published product naming).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["zeolite production, slurry, without water, in 50% solution state","zeolite, slurry, without water, in 50% solution state","RoW","kilogram"],"inventory_sha256": "ee41c5810440778b80a90a4ab313406ebbff3670c8b3bdce134c4681e349bb2a","metadata_sha256": "736bf29aeeba8bff4c71bf7e39d3c9f71ce3cdb096f6a0b5cdcb205c3f69fad2","reference_outputs": [[1.0,true]]
         },
@@ -229137,10 +229165,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["Water, decarbonised, at plant","Water, decarbonised, at plant","RER","kilogram"],"inventory_sha256": "fe8a783eee80996c8750defb54ba76ba2cd9be69a42d31ed30b60f98052a07a5","metadata_sha256": "3b3c70d060d5d803a89532a81752c7abcb2fa515c3436f504023ff456dad5cf9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "nimh-electrolyte-additive-basis",
+      "disposition": "reject",
+      "family": "NiMH electrolyte label masks different lithium additive inventories",
       "fingerprint": "9255655c7b7fafeb09f4265918813c59bf05bc289b94f779b526996137048652",
-      "reason": "The two inventories label the same NiMH electrolyte, but both use a sodium hydroxide proxy for the base and represent the lithium additive through different chemical inputs. The additive equivalence and concentration basis need confirmation.",
+      "reason": "The references share the intended nickel-metal hydride electrolyte and both use a sodium hydroxide supply proxy for the base. The source purchases lithium hydroxide. The native inventory instead purchases elemental lithium and separate oxygen and softened water. It does not document an equivalent lithium hydroxide inventory or confirm an equal electrolyte concentration. Reject the link for the exact electrolyte. Do not convert the lithium input by formula weight or infer a formulation correction from either model. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://doi.org/10.3390/batteries2010003 (electrolyte formulations and function of lithium hydroxide).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["electrolyte production, KOH, LiOH additive","electrolyte, KOH, LiOH additive","GLO","kilogram"],"inventory_sha256": "de27278205481f11d57edc1eecc287f81cf6ab4420ded7134715d3eaa28941e1","metadata_sha256": "b044c48e22904c7eb3901d7f58df007931c8ecf0a6b57be67b121216f90e94e4","reference_outputs": [[1.0,true]]
         },
@@ -249880,17 +249908,17 @@
     },
     "bp-65a0ab4bcd82b8da": {
       "dependency_witnesses": [
-        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":11},"identity":["xx Calcium chloride, from hypochlorination of allyl chloride, at plant","xx Calcium chloride, from hypochlorination of allyl chloride, at plant","RER","kilogram"],"inventory_sha256":"6e2ed8ce2d3b548744dc5952f325d3f768cc423f76051990096974bec33e160b","metadata_sha256":"7976e18995999d3552a3efe256a42556fd1ecfa491f3fecb3d402a241dfdceaa","reference_outputs":[[1.0,true]],"role":"target"
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 11},"identity": ["xx Calcium chloride, from hypochlorination of allyl chloride, at plant","xx Calcium chloride, from hypochlorination of allyl chloride, at plant","RER","kilogram"],"inventory_sha256": "6e2ed8ce2d3b548744dc5952f325d3f768cc423f76051990096974bec33e160b","metadata_sha256": "7976e18995999d3552a3efe256a42556fd1ecfa491f3fecb3d402a241dfdceaa","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "active calcium chloride and de-icing equivalence",
+      "disposition": "reject",
+      "family": "soda-production coproduct does not preserve the named calcium chloride route",
       "fingerprint": "967da2bb716ce691267bc3b096d9cfe9f21715d73dc4debd8877ef43a70f8e74",
-      "reason": "Both references report calcium chloride, but the source is a coproduct of a different route, a regional producer or a delivered market. Dry-product quality, allocation and freight for the nominated Solvay proxy need confirmation. A route-specific legacy native European coproduct exists and fits the European ecoinvent model. It is not a rest-of-world inventory. The source RoW model has a separate non-European heat, power, chlorine and water supply. Review the intended foreground geography before applying that proxy. Evidence: exact read-only models and https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8494/documentation.",
+      "reason": "The source reports an active kilogram of calcium chloride from the slurry coproduct of epichlorohydrin manufacture. The proposed native entry is an economically allocated Solvay soda-plant coproduct. Neither its route nor its outlet grade is verified as the exact source supply. Reject this Solvay candidate. A legacy European entry for the corresponding epichlorohydrin route remains approved for the European source, but is not this proposed link or evidence of the rest-of-world plant and supply. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/8494/documentation (European coproduct); https://www.ccalc.org.uk/downloads/Manual_CCaLC_PVC_V2.0.pdf#page=189 (distinction among European production routes).",
       "witnesses": {
-        "source": {"exchange_counts":{"biosphere":6,"production":1,"technosphere":20},"identity":["epichlorohydrin production from allyl chloride","calcium chloride","RoW","kilogram"],"inventory_sha256":"3388a778d4e5f4ccbcde1486ad93ea447e790e8a5817cb633e0e3b0586ecd586","metadata_sha256":"e45e7369477b736f4ba3514b6fa8684521ebcd955b98d4f3b9d87c368948ea41","reference_outputs":[[1.0,true]]
+        "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["epichlorohydrin production from allyl chloride","calcium chloride","RoW","kilogram"],"inventory_sha256": "3388a778d4e5f4ccbcde1486ad93ea447e790e8a5817cb633e0e3b0586ecd586","metadata_sha256": "e45e7369477b736f4ba3514b6fa8684521ebcd955b98d4f3b9d87c368948ea41","reference_outputs": [[1.0,true]]
         },
-        "target": {"exchange_counts":{"biosphere":14,"production":1,"technosphere":8},"identity":["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256":"ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256":"eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs":[[1.0,true]]
+        "target": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Calcium chloride, CaCl2, at plant","Calcium chloride, CaCl2, at plant","RER","kilogram"],"inventory_sha256": "ca6a42bd24c7f1ee7e182a553d553335b0930ffb664aa60d3eaef422283fbee8","metadata_sha256": "eb78c0bc529d3abdc279188e468a2f33e93a02e130bed6f10b2ad0d608de1a8b","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -282830,10 +282858,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "liquid board mill finish and reference moisture not verified",
+      "disposition": "reject",
+      "family": "liquid packaging board finish and reference moisture are not verified",
       "fingerprint": "40f763835ce5e517631d4ecc6e88c1b3b40b05283c03c0e7dc426016949b55b0",
-      "reason": "Both references supply liquid packaging board before carton conversion. The source is based on the 2018 Nordic mill survey and reports commercial board with seven percent moisture. The native inventory has an older European feedstock mix, plant infrastructure, incoming freight and kaolin, but no polymer or aluminium barriers. A historical BUWAL inventory with similar pulping and bleaching inputs describes a mineral surface finish. The older KBOB update identifies the exact native wood-supply inventory but does not document the native finish or output moisture, and the expanded ACE survey does not establish a single mineral finish. Keep this producer link pending until the grade and nominal kilogram basis are comparable. Evidence: exact local ecoinvent 3.12 and UVEK 2025 references; Werner 2017 historical KBOB update, https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=112; historical BUWAL comparator, https://doczz.net/doc/5769061/%C3%B6kobilanz-papier (section 3.2.5); ACE, https://www.beveragecarton.eu/wp-content/uploads/2022/10/ACE-DesignForRecyclabilityGUIDELINES-25102022-2.pdf#page=30; ecoinvent release documentation, https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=126.",
+      "reason": "Both supply board at the mill before beverage-carton conversion. The source documents seven percent moisture, and the exact native reference supplies no moisture or finish specification. The native kaolin input is consistent with the mineral surface finish described in the related historic inventory, but kaolin does not prove a finish by itself. The source is an aggregated inventory and does not expose a separate coating input. There is no evidence that the native kilogram preserves the same board grade and mass basis. Reject this direct producer link without inferring dry mass, a mineral coat, or downstream barrier layers. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=112 (historical wood supply); https://doczz.net/doc/5769061/%C3%B6kobilanz-papier (section 3.2.5, original BUWAL finish context).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["liquid packaging board production","liquid packaging board","RER","kilogram"],"inventory_sha256": "6c91aa961d34ce4b823d6f07708374c759238377c67e113e9e8ece8246cc04b5","metadata_sha256": "7b3cebf022ddb18ffb7f40a73c546be4834676cbb438dbfb978e15ea730de09f","reference_outputs": [[1.0,true]]
         },
@@ -283581,10 +283609,10 @@
       }
     },
     "bp-72f516b5e0eacada": {
-      "disposition": "pending",
-      "family": "active calcium chloride and de-icing equivalence",
+      "disposition": "reject",
+      "family": "soda-production coproduct does not preserve the named calcium chloride route",
       "fingerprint": "751ee9903becb1bf318b1168b54039ba330569d863495d1bbbc5b4a090962f18",
-      "reason": "Both references report calcium chloride, but the source is a coproduct of a different route, a regional producer or a delivered market. Dry-product quality, allocation and freight for the nominated Solvay proxy need confirmation.",
+      "reason": "The source selects calcium chloride from the Sichuan rare-earth-oxide chain on an active-kilogram basis. The nominated European native entry represents the coproduct of a soda plant and allocates the burdens of that plant. Neither the same salt name nor the dry mass establishes the source coproduct grade or its finishing and handling in the target. Reject the Solvay candidate for this process-specific supply. This does not change approvals for generic calcium chloride purchases. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 23},"identity": ["rare earth oxides production, from rare earth oxide concentrate, 70% REO","calcium chloride","CN-SC","kilogram"],"inventory_sha256": "ce18b1840dd1af9df779c32706d8b76f13afdc7b5cffa281358f12704c2bb230","metadata_sha256": "746372896e4774018745904028db1d1f430defcbc774d6ed96db5122b70d01b7","reference_outputs": [[1.0,true]]
         },
@@ -371834,10 +371862,18 @@
       }
     },
     "bp-9919d80817a53cb9": {
-      "disposition": "pending",
-      "family": "paper production additives",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["market for tall oil, crude","tall oil, crude","GLO","kilogram"],"inventory_sha256": "62c6383aeb6cac28465ec187e0fde211ccbe1b0e63075090078427f606bcbb74","metadata_sha256": "e2fdf34d5b786bd3ff4bffc77e17c77aff2c9d58c296ad86e2249a0a269c79a4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["Soap, at plant","Soap, at plant","RER","kilogram"],"inventory_sha256": "a1ca46aff3ab7fd966f4d5631b7e42b40f30adb00692338d243ff052d72512dc","metadata_sha256": "591f4bdecc50d0a5580315fc39052ff8ad584bb15e5b1cb4692e5408a5412d71","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "generic soap blend does not preserve tall-oil rosin sizing",
       "fingerprint": "a62c4a5bdc3737e81875ff129bc71fed2e4542daea174c253ad6eb10c1a5fd1c",
-      "reason": "The source supplies a rosin-sizing co-product from tall-oil refining. The UVEK sizing inventory uses a formulated soap and sodium hydroxide mixture. Functional equivalence of the formulations and their allocation needs evidence.",
+      "reason": "The source allocates part of the tall-oil refinery to a kilogram of rosin size. The native dataset is an explicitly uncertain formulation proxy made of soap and sodium hydroxide solution. Its linked soap inventory uses vegetable oils and fatty acids, with no identified tall-oil or rosin input. Equal nominal kilograms do not establish equal active rosin content, formulation, sizing performance or allocation. Reject the direct match for this refinery coproduct. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 93,"production": 1,"technosphere": 46},"identity": ["tall oil refinery operation","rosin size, for paper production","GLO","kilogram"],"inventory_sha256": "164cf5ffb54dad7e2eda5340db063edb1dbea1b7ea8df14bed141d94196b4c4e","metadata_sha256": "25b35a20cb790f20f172438654ea9764cab36f43e74d17b6ff0231f8a52d9fd7","reference_outputs": [[1.0,true]]
         },
@@ -392436,10 +392472,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "liquid board mill finish and reference moisture not verified",
+      "disposition": "reject",
+      "family": "liquid packaging board finish and reference moisture are not verified",
       "fingerprint": "81bf208e754cd55b5ec5bcf1204aa4d0c9ef6522cf07c067d193ef8bfbb4a22e",
-      "reason": "Both references supply liquid packaging board before carton conversion. The source is based on the 2018 Nordic mill survey and reports commercial board with seven percent moisture. The native inventory has an older European feedstock mix, plant infrastructure, incoming freight and kaolin, but no polymer or aluminium barriers. A historical BUWAL inventory with similar pulping and bleaching inputs describes a mineral surface finish. The older KBOB update identifies the exact native wood-supply inventory but does not document the native finish or output moisture, and the expanded ACE survey does not establish a single mineral finish. Keep this producer link pending until the grade and nominal kilogram basis are comparable. Evidence: exact local ecoinvent 3.12 and UVEK 2025 references; Werner 2017 historical KBOB update, https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=112; historical BUWAL comparator, https://doczz.net/doc/5769061/%C3%B6kobilanz-papier (section 3.2.5); ACE, https://www.beveragecarton.eu/wp-content/uploads/2022/10/ACE-DesignForRecyclabilityGUIDELINES-25102022-2.pdf#page=30; ecoinvent release documentation, https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=126.",
+      "reason": "Both supply board at the mill before beverage-carton conversion. The source documents seven percent moisture, and the exact native reference supplies no moisture or finish specification. The native kaolin input is consistent with the mineral surface finish described in the related historic inventory, but kaolin does not prove a finish by itself. The source is an aggregated inventory and does not expose a separate coating input. There is no evidence that the native kilogram preserves the same board grade and mass basis. Reject this direct producer link without inferring dry mass, a mineral coat, or downstream barrier layers. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=112 (historical wood supply); https://doczz.net/doc/5769061/%C3%B6kobilanz-papier (section 3.2.5, original BUWAL finish context).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["liquid packaging board production","liquid packaging board","RoW","kilogram"],"inventory_sha256": "ff9c359a7213e91e23ef4ddb55890ccaba18867614b92d34b4f96aed087184d8","metadata_sha256": "f816201dd76242901f5e0e8538e8130e306cb1887b043f01ac306d8b64a8948d","reference_outputs": [[1.0,true]]
         },
@@ -439531,10 +439567,25 @@
       }
     },
     "bp-b63162de09971dca": {
-      "disposition": "pending",
-      "family": "monochloroacetic acid",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["chloroacetic acid production","chloroacetic acid","RER","kilogram"],"inventory_sha256": "df3a0f74048e1f813e7f535a408fe8e897bd912d64bbcaaacf4a53fc5618bffb","metadata_sha256": "c29accf5e0ca72abfe8a36ebdce3c3f91eeb948424ebc88f85be68f4d82b5577","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "European monochloroacetic acid with limited onward delivery omitted",
       "fingerprint": "053d5639c18b322dcda457322fdeb1a3c8d76d1299410989e38c355d62d75556",
-      "reason": "The source market delivers monochloroacetic acid. The UVEK dataset produces the same acid. The correspondence still needs a check of the producer geography and onward freight.",
+      "reason": "The market forwards one kilogram of the same European producer that is already verified against this native plant. Its road, rail and barge distribution is separate. The native plant freight is proportional to the mass of its precursors and does not preserve that finished-product leg. It contributes 1.2% of the source climate score and up to 4.2% across 16 EF 3.1 indicators (land use). Retain the native kilogram as a medium-confidence proxy for generic European purchases, not for a specified delivery route or any different acid. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://beta.cdc.gov/niosh/docs/2014-151/pdfs/methods/2008.pdf#page=1 (monochloroacetic acid identity).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for chloroacetic acid","chloroacetic acid","RER","kilogram"],"inventory_sha256": "78c1235753c583b4b8e95b7e0e34419d12d2c830f119b13b4fd45d815a321944","metadata_sha256": "9e1a68aaa7d54b0f5b79916a0f2d79ea76952c68b845afb5d581d08773406ee2","reference_outputs": [[1.0,true]]
         },

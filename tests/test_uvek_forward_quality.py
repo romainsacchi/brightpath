@@ -2537,8 +2537,8 @@ def test_recycled_newsprint_matches_at_mill_gate_without_approving_delivered_mar
 
 def test_liquid_board_does_not_substitute_an_unverified_mill_finish():
     cases = {
-        "bp-72a3e49fc5a9d8c7": "pending",
-        "bp-a1e3d581e80c4066": "pending",
+        "bp-72a3e49fc5a9d8c7": "reject",
+        "bp-a1e3d581e80c4066": "reject",
         "bp-ccaf010404d79768": "reject",
         "bp-3486ee89b4065047": "reject",
     }
@@ -3619,7 +3619,7 @@ def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gat
     assert doc.data == original
 
     blocked_salts = {
-        "bp-43b6a9f0234e9538": "pending",
+        "bp-43b6a9f0234e9538": "reject",
         "bp-9f6f2adde1016674": "reject",
         "bp-ace00364d9b1230f": "reject",
         "bp-d7d715792d86c05a": "reject",
@@ -7834,7 +7834,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-2d674fadd2e2f6ad", "reject", id="maize-at-harvest-not-dried-grain"),
         pytest.param("bp-8ab1f5d522098eca", "reject", id="organic-pea-harvest-not-national-dried-crop"),
         pytest.param("bp-142d89709609798a", "reject", id="spring-wheat-harvest-not-national-dried-crop"),
-        pytest.param("bp-65a0ab4bcd82b8da", "pending", id="row-epichlorohydrin-calcium-chloride-geography"),
+        pytest.param("bp-65a0ab4bcd82b8da", "reject", id="row-epichlorohydrin-calcium-chloride-geography"),
         pytest.param("bp-41b36451d9fa0f9d", "reject", id="row-deicer-branch-needs-delivery"),
         pytest.param("bp-8a7cb1408b6bb4e2", "reject", id="european-deicer-branch-needs-delivery"),
         pytest.param("bp-3c2b1bb9a5488f86", "reject", id="minas-gerais-eucalyptus-not-swiss-fuelwood"),
@@ -8054,7 +8054,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-049d986e84e0bcff", "reject", id="delivered-butanol-to-factory-gate"),
         pytest.param("bp-55c632e7077bb9d9", "reject", id="named-dead-sea-brine-not-matched"),
         pytest.param("bp-5671484beab0c73f", "reject", id="cold-pressed-cake-to-solvent-extracted-meal"),
-        pytest.param("bp-72a3e49fc5a9d8c7", "pending", id="packaging-board-reference-grade"),
+        pytest.param("bp-72a3e49fc5a9d8c7", "reject", id="packaging-board-reference-grade"),
         pytest.param("bp-dcae5ed875d56036", "reject", id="dense-hou-to-light-solvay-soda"),
         pytest.param("bp-4481f93f7be0c215", "reject", id="electricity-attribute-mix-to-physical-grid"),
         pytest.param("bp-023f7765de659691", "outside_foreground_scope", id="unreviewed-congolese-industrial-grid"),
@@ -18572,4 +18572,46 @@ def test_conflicting_supply_phase_and_missing_distribution_block_conversion():
     }
     assert issues.keys() == reasons.keys()
     for key, reason in reasons.items():
+        assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
+
+
+def test_european_monochloroacetic_acid_market_retains_the_kilograms():
+    original = foreground({**rule("bp-b63162de09971dca")["source"], "type": "technosphere", "amount": 2.75})
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before and len(result.value.data) == 1
+    _, exchange = result.value.data[0]["exchanges"]
+    assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+        "xx Chloroacetic acid, at plant",
+        "RER",
+        "kilogram",
+        2.75,
+    )
+
+
+def test_specialty_chemical_formulations_and_regional_supply_are_not_interchangeable():
+    cases = {
+        "bp-9919d80817a53cb9": "no identified tall-oil or rosin input",
+        "bp-4bc726fed3558bb7": "Neither authorizes a universal",
+        "bp-65a0ab4bcd82b8da": "economically allocated Solvay soda-plant coproduct",
+        "bp-72f516b5e0eacada": "from the Sichuan rare-earth-oxide chain",
+        "bp-43b6a9f0234e9538": "does not establish isolated salt",
+        "bp-5c9bdf4fe5fb4cbb": "instead purchases elemental lithium",
+        "bp-3836ac2dbe482318": "not that outbound distribution",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.75} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, reason in cases.items():
         assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
