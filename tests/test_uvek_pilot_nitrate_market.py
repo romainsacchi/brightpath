@@ -6,7 +6,7 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
-from test_uvek_wool_europe_direct_grid import historical_authoring_stage
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory
 from brightpath.core.policies import MigrationPolicy
@@ -77,7 +77,9 @@ def test_nitrate_does_not_admit_uninspected_source_releases(version):
 
 @pytest.mark.parametrize("change", ["none", "parent", "helper", "component", "leaf_review", "dependency"])
 def test_nitrate_authoring_is_idempotent_and_refuses_drift_before_mutation(change):
-    resource = historical_authoring_stage("nitrate")
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_pilot_nitrate_market", "apply_pilot_nitrate_market_review"
+    )
     parent = next(r for r in resource["replace"] if r["id"] == ROW["rule_id"])
     if change == "parent":
         parent["confidence"] = 0.123

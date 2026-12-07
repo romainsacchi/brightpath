@@ -19,8 +19,8 @@ REVIEW = json.loads((DATA_DIR / "export/uvek_heat_salts_review.json").read_text(
 CORRECTIONS = REVIEW["records"][:2]
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     r = load_uvek_technosphere_resource()
     indexed = {x["id"]: x for x in r["replace"]}
     scopes = tuple(

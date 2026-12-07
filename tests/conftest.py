@@ -157,7 +157,26 @@ def authored_uvek_review(monkeypatch, request):
             "review_uvek_pilot_inert_landfills",
             "apply_pilot_inert_landfill_review",
         ),
+        "test_uvek_heat_compressed_air": ("review_uvek_heat_compressed_air", "apply_heat_compressed_air_review"),
+        "test_uvek_heat_profiles": ("review_uvek_heat_profiles", "apply_heat_profile_review"),
+        "test_uvek_heat_salts": ("review_uvek_heat_salts", "apply_heat_salts_review"),
+        "test_uvek_hydrogen_train_direct_39": (
+            "review_uvek_hydrogen_train_direct_39",
+            "apply_hydrogen_train_direct_39_review",
+        ),
+        "test_uvek_hydrogen_train_plastic_312": (
+            "review_uvek_hydrogen_train_plastic_312",
+            "apply_hydrogen_train_plastic_312_review",
+        ),
+        "test_uvek_pilot_nitrate_cleanfill": (
+            "review_uvek_pilot_nitrate_cleanfill",
+            "apply_pilot_nitrate_cleanfill_review",
+        ),
         "test_uvek_lfp_battery_312": ("review_uvek_lfp_battery_312", "apply_lfp_battery_312_review"),
+        "test_uvek_metals_38_native_services": (
+            "review_uvek_metals_38_native_services",
+            "apply_metals_38_native_services_review",
+        ),
         "test_uvek_metals_38_operating_services": (
             "review_uvek_metals_38_operating_services",
             "apply_metals_38_operating_services_review",
@@ -240,6 +259,12 @@ def authored_uvek_review(monkeypatch, request):
         }
     ):
         step = ("review_uvek_pilot_materials", "apply_european_delivered_water_review")
+    if (
+        module_name == "test_uvek_heat_dependencies"
+        and request.node.originalname == "test_other_release_cannot_borrow_exact_scope"
+        and test_row.get("rule_id") == "bp-f1bc637c4fcf6060"
+    ):
+        step = ("review_uvek_heat_310_utilities", "apply_heat_310_utilities_review")
     if module_name == "test_uvek_fuels_312_dependencies":
         node = request.node.originalname
         rule_id = parameters.get("rid")
@@ -279,6 +304,11 @@ def authored_uvek_review(monkeypatch, request):
         and request.node.originalname == "test_steel_omission_selection_preserves_local_suppliers_and_cached_resource"
     ):
         step = ("review_uvek_steel_39_remaining_residue", "apply_steel_39_remaining_residue_review")
+    if (
+        module_name == "test_uvek_pilot_ng_heat_market"
+        and request.node.originalname == "test_heat_preserves_signed_caller_demand_and_all_supplier_entries"
+    ):
+        step = ("review_uvek_pilot_ng_heat_market", "apply_pilot_ng_heat_market_review")
     if (
         module_name == "test_uvek_pilot_nitrate_goods"
         and request.node.originalname == "test_material_compositions_require_a_separate_review_for_other_releases"
@@ -424,8 +454,8 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_cdr_312_steel_wastewater",
         "test_uvek_complete_patch_boundaries",
         "test_uvek_exact_patch_boundaries",
-        "test_uvek_nutrient_reference_omissions",
         "test_uvek_market_compositions",
+        "test_uvek_nutrient_reference_omissions",
         "test_uvek_processing_compositions",
         "test_uvek_sewer_grids",
         "test_uvek_steel_recovery_omissions",
