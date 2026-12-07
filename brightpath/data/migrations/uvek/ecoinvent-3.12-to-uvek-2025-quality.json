@@ -10615,10 +10615,18 @@
       }
     },
     "bp-0164819c1c332637": {
-      "disposition": "pending",
-      "family": "steam-cracked ethylene feedstock",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for ethane","ethane","TH","kilogram"],"inventory_sha256": "f9fce605cac30a608bce2b4283e97edb3ba1c8020f644e03ce4204ec6f581a8c","metadata_sha256": "c6dffd035f887c6341b2570e926dbfaeb7963b8e189ecc16b2b5faf43adbbfd7","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 113},"identity": ["market for naphtha","naphtha","RoW","kilogram"],"inventory_sha256": "66be9bad686b807addc80823fc466ebe76323dc11d8d9ff8f18cd708dedb6af9","metadata_sha256": "ebfef3a7ff783cae2e01091a5987ce0913e65e5bcc49574e1e03448e81b260c9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for natural gas liquids","natural gas liquids","TH","kilogram"],"inventory_sha256": "db57aaafeaa4eba0ad62474f1dbf69ff9eee204724b2a382204cbd6ffd8ce303","metadata_sha256": "3235e6f05189cb691ef8beeab81af82e99caf459b853faef30d4665aa2e83080","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "reject",
+      "family": "European ethylene average does not verify the Thai mixed-feed model",
       "fingerprint": "d75836eadce34c38fb5687df9670d5468185aa255ba251e00ddbadb4824ae4af",
-      "reason": "The Thailand inventory uses a mixed cracker feed, with naphtha supplying roughly half of the feed and substantial ethane and natural gas liquids. The native European average is based on liquid feeds but does not disclose shares adequate to represent this mixed case. Keep the candidate pending. Neither matching ethylene output nor a similar climate score resolves the feedstock difference. In the supplier-only EF 3.1 screen, native climate, water-use and land-use scores are 115%, 40% and 24% of source, respectively. Evidence: Read-only inspection of the exact ecoinvent 3.12 cut-off and UVEK 2025 inventories, including signed outputs and identifying inputs. Exact read-only source feedstock inputs and native plant technology description, with supplier-only EF 3.1 screening.",
+      "reason": "The source represents the Thai mixed steam-cracking feed, with roughly half the recorded feed mass from naphtha and substantial ethane and natural gas liquids. The native European aggregate generally represents liquid feed and does not disclose an equivalent combination or its coproduct allocation. Its screened climate, water-use and land-use scores were 115 percent, 40 percent and 24 percent of the source, respectively. This shows model differences but does not identify a matching feed basis. Reject the unrestricted substitution and keep the already reviewed naphtha-dominant links separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/ (European ethylene model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 18},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","ethylene","TH","kilogram"],"inventory_sha256": "119825d969a654b1bde0c9a871ba6cda7e3cccac4000b070b1819394f12706aa","metadata_sha256": "e3019ffbb203c816c50cf35dbb2ac6c4c26a5bc677dd6510d0822caf5918720f","reference_outputs": [[1.0,true]]
         },
@@ -29034,10 +29042,10 @@
         {"exchange_counts": {"biosphere": 116,"production": 1,"technosphere": 33},"identity": ["Disposal, wood untreated, 20% water, to sanitary landfill","Disposal, wood untreated, 20% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "07f674c1c95a1c8bbe8a2a4017505bf9c9f5249f01efb28f23a18a9bee8a6d52","metadata_sha256": "a528415e793a3bd905c4cd2a36865a5d24fc50f5a25b54aebbcdb48eec785435","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "trichloroethylene-process-provenance",
+      "disposition": "reject",
+      "family": "legacy trichloroethylene aggregate does not identify the manufacturing release",
       "fingerprint": "5b3c63dfc4308f6d92e1f2b71d59e4874c85eca296088c002598259ee15577a4",
-      "reason": "Both references identify trichloroethylene. Ecoinvent documents a current, disaggregated production process. The UVEK profile gives a cumulated Boustead inventory, whose production route and coverage of the principal formation and release stages need confirmation.",
+      "reason": "Both supply trichloroethylene by kilogram. The source explicitly records the named substance as a manufacturing release. The native cumulated inventory does not report that substance separately or expose the manufacturing route, so it does not show that the source release is covered. This is not a claim that the native producer released none. Reject the unrestricted production link without changing the purchase approved for a named foreground. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 46},"identity": ["trichloroethylene production","trichloroethylene","RoW","kilogram"],"inventory_sha256": "664975e9f4ac8c296787c70a25725f82261fd84f97c74075a22e97ee7e427c74","metadata_sha256": "a0316b106ab602ab65ceddee6e37fcce661f1186cc53732869d9fd000e887856","reference_outputs": [[1.0,true]]
         },
@@ -83570,10 +83578,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "tetrafluoroethylene-inventory-identity",
+      "disposition": "reject",
+      "family": "tetrafluoroethylene label conflicts with PTFE identifier and emissions provenance",
       "fingerprint": "63a975828374e25de92f2d682dee83939066b8f18b36bc66f22e5ac4a3567861",
-      "reason": "The target name, formula and main feed indicate tetrafluoroethylene. Its registry number and several synonyms indicate the polymer PTFE. Establishing the product identity and scope of the cited emissions inventory is necessary before using the link.",
+      "reason": "The native reference name indicates the monomer, while the registry number and synonyms identify the polymer PTFE. The formula is not decisive because the polymer record can use a monomer formula. The reported plant emissions are not documented as monomer-only. Reject the unrestricted match despite the plausible feedstock and preserve the named foreground decisions that used independent evidence. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://cameochemicals.noaa.gov/report?key=CH1580 (monomer identifier); https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE (distinct polymer and monomer formula).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 7},"identity": ["tetrafluoroethylene production","tetrafluoroethylene","RER","kilogram"],"inventory_sha256": "b3a9141f198bd6b0e57bc22581e928b351845f140669bf047c37b01cf2722a87","metadata_sha256": "8027926b729822052bbd7da4bbef6073f5c830bbc656d8ea33d6ad1229fd7ea1","reference_outputs": [[1.0,true]]
         },
@@ -86959,10 +86967,15 @@
       }
     },
     "bp-20aeffe0dbc748b1": {
-      "disposition": "pending",
-      "family": "ethylene oxide production and markets",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 5},"identity": ["ethylene oxide production, ethylene oxidation","ethylene oxide","RU","kilogram"],"inventory_sha256": "c89b6e4ad5ff649b7a90300f7fe4e29396928fe308d061ff87cdbf5846d8b20b","metadata_sha256": "985c8a42b51a367e8892375ebf49c252ca989331998b36493ae2e518b7036f75","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "market is a pure pass-through to the reviewed ethylene oxide producer",
       "fingerprint": "583eb86fa4bc9eec5fab994787c31e0f9a3b54badceccb63f1819f4f4adfb492",
-      "reason": "The source market passes through locally weighted ethylene oxidation producers with no separate delivery. UVEK uses a European model. Its representativeness for the source producers and their ethylene and energy supply still needs evidence.",
+      "reason": "The source market passes through exactly one already approved producer at its plant. It includes no separate freight, loss or competing supply. The plant uses the regionalized European design. Reuse the native European oxidation plant at medium confidence, preserving the positive kilogram and intended at-site use. The native chemical does not preserve Russian ethylene, electricity or oxygen sourcing and does not represent shipped material. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for ethylene oxide","ethylene oxide","RU","kilogram"],"inventory_sha256": "c33967eb9935289dbf908e4d3ea09c4d4b667acff2a60dfb5d6008ea41ea8c75","metadata_sha256": "e06591c57ccb595cfdfcc0bbc71a17b82b11689c5deca9f429eb415d69280385","reference_outputs": [[1.0,true]]
         },
@@ -171363,6 +171376,8 @@
     },
     "bp-444a403f4bd32a2c": {
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, run-of-river","electricity, high voltage","RoW","kilowatt hour"],"inventory_sha256": "1369e2e16fccc33ba69e2829787b2a7daee683cd7fb0e60784f200ed0547ae51","metadata_sha256": "2aa5f3859a0c94241717fce0a366e49b5a4fc0beb7a4ab7950af5bf5de43405f","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for silicon, metallurgical grade","silicon, metallurgical grade","GLO","kilogram"],"inventory_sha256": "2261a85635e1c24de306b8c917eff71c9301a58ec460a8fe3b6c20472225d6b1","metadata_sha256": "ac39c89d5dcb180522b56ed45eb3879ff7d0cc8f92be77f0699f5445694a3bfc","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for silicone factory","silicone factory","GLO","unit"],"inventory_sha256": "4fd5e4934512560521b16e0c0bb3472bf5c93440e47dd79269ad7a48c035f700","metadata_sha256": "8aebdf56b626f6513ef09d2645cdbfbe4c0616f1a57dd081331715e88bc7aad2","reference_outputs": [[1.0,true]],"role": "source"
@@ -171373,6 +171388,8 @@
         },
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["silicon tetrahydride production, silicon hydrochlorination","silicon tetrahydride","GLO","kilogram"],"inventory_sha256": "9cb544fcaac979ae072ef60971142dc297b00a85ce11b772500d9f90834b3592","metadata_sha256": "1f8c38801aad780916450607eb58536db79fa9d9200862129d664ecb0a9dd3f4","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 5},"identity": ["Electricity, at cogen 1MWe lean burn, allocation exergy","Electricity, at cogen 1MWe lean burn, allocation exergy","RER","kilowatt hour"],"inventory_sha256": "1d37e6ed408ab85badee72f05706d65625989c824ae2007432aac281d9ad11e1","metadata_sha256": "f2700e471dd00df453a1225952867abc64811563914d1527771f580e9880685e","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Electricity, hydropower, at run-of-river power plant","Electricity, hydropower, at run-of-river power plant","RER","kilowatt hour"],"inventory_sha256": "11f38adb400cf64abdad6536397a2fe94e4e59556e3674a7a40adbf6619c03c0","metadata_sha256": "831044bf5782394a067a8016140eb727e36a34fd41682a4d43be8d6f4d767ef1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 5},"identity": ["Heat, at cogen 1MWe lean burn, allocation exergy","Heat, at cogen 1MWe lean burn, allocation exergy","RER","megajoule"],"inventory_sha256": "0a50eabe7308330ebd3fe534d6e99033120721d7b03f5ffcd4775c90cc9e0e79","metadata_sha256": "a769f48d7e11b46566608ceec7fab148801040517b2c467a5c69602938b6a687","reference_outputs": [[1.0,true]],"role": "target"
@@ -171382,10 +171399,10 @@
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Silicone plant","Silicone plant","RER","unit"],"inventory_sha256": "5e9cc25bee7452f726b6115ef7710b990f780fc36d857c8b82f8ebb2841829b3","metadata_sha256": "e0a50e9a204a07755a39d89d7e9f5c1ca10e4821583c4503169ae60ce694cd02","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "silicon-tetrahydride-coproduct-system",
+      "disposition": "reject",
+      "family": "silicon tetrahydride candidate does not verify normalization and coproduct boundaries",
       "fingerprint": "5d6ad6de1862f3b1bdae2f18798992526cc67010f34f7ef17d0a2982befae104",
-      "reason": "Both supply silicon tetrahydride and describe a system with a chlorosilane coproduct. The source and native activity descriptions cover the upstream steps differently, and the allocated inputs differ by about an order of magnitude. The boundary and coproduct basis need confirmation.",
+      "reason": "The market forwards one producer without separate delivery or loss. The source and native records identify the same nominal kilogram and list a shared coproduct. They do not establish a common allocation and accounting boundary. The allocated electricity per kilogram differs by roughly a factor of ten and the native model combines different electricity and heat systems. Neither source verifies a reference scaling correction. Reject the current link rather than normalize inputs or presume equal coproduct burdens. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for silicon tetrahydride","silicon tetrahydride","GLO","kilogram"],"inventory_sha256": "78a9e1bc30a300242bf1d92e21067b01721dce5592dd3f705c2452fc326cc5cc","metadata_sha256": "4982f0ac36aa213d7f487d46032f22497046150560f218b6d081463efb6f89f0","reference_outputs": [[1.0,true]]
         },
@@ -251082,10 +251099,14 @@
       }
     },
     "bp-6608003802de6be9": {
-      "disposition": "pending",
-      "family": "liquid sulfur dioxide manufacturing boundary",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 24},"identity": ["Secondary sulphur, at refinery","Secondary sulphur, at refinery","RER","kilogram"],"inventory_sha256": "a2c44921f95262edecef4913cf5181235d277b3fe30ae46906c0edbcef1bdab3","metadata_sha256": "727d4fdbc74ed14f5aaf5a1094b9a446d7ef9f5ed4b876a8eceb02f9bc7b7423","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "dedicated liquid sulfur dioxide model does not represent the zinc coproduct",
       "fingerprint": "adb11a73f97e816e5d67975f3b8c65842c71642e7bf46ad9ca6af7bc89a1a4f2",
-      "reason": "The source provides liquid sulfur dioxide generated alongside zinc smelting. The native process provides liquid sulfur dioxide using secondary sulfur as feed. Comparability of the source coproduct conditioning and purity needs confirmation.",
+      "reason": "The source selects liquid sulfur dioxide produced alongside zinc. The European native supplier uses recovered refinery sulfur as the feed to a standalone model. The inventories confirm the same named liquid, but not the recovery, conditioning, product purity and allocation of the zinc coproduct. Reject the process-specific link without changing approvals for a generic liquid sulfur dioxide purchase. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 49},"identity": ["primary zinc production from concentrate","sulfur dioxide, liquid","CA-QC","kilogram"],"inventory_sha256": "2fa3a0d92ebbc99edbddd1f7b9de010ea0ae81f5c1ba90d3b249fd59bbac7d61","metadata_sha256": "1863ca8b593e3ee1c0e63df031e6d07a69cdf381979a4e9921c6be689a5aa120","reference_outputs": [[1.0,true]]
         },
@@ -292588,10 +292609,10 @@
         {"exchange_counts": {"biosphere": 116,"production": 1,"technosphere": 33},"identity": ["Disposal, wood untreated, 20% water, to sanitary landfill","Disposal, wood untreated, 20% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "07f674c1c95a1c8bbe8a2a4017505bf9c9f5249f01efb28f23a18a9bee8a6d52","metadata_sha256": "a528415e793a3bd905c4cd2a36865a5d24fc50f5a25b54aebbcdb48eec785435","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "trichloroethylene-process-provenance",
+      "disposition": "reject",
+      "family": "legacy trichloroethylene aggregate does not identify the manufacturing release",
       "fingerprint": "2f094e9bd0556bca3766284a5cf418cd3aa91d084ae7ab858242ab7344f39b51",
-      "reason": "Both references identify trichloroethylene. Ecoinvent documents a current, disaggregated production process. The UVEK profile gives a cumulated Boustead inventory, whose production route and coverage of the principal formation and release stages need confirmation.",
+      "reason": "Both supply trichloroethylene by kilogram. The source explicitly records the named substance as a manufacturing release. The native cumulated inventory does not report that substance separately or expose the manufacturing route, so it does not show that the source release is covered. This is not a claim that the native producer released none. Reject the unrestricted production link without changing the purchase approved for a named foreground. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["trichloroethylene production","trichloroethylene","RER","kilogram"],"inventory_sha256": "3d64865bfd7d65a627618787a21fcb7cc2db073087cd745322b395a6d5578ef1","metadata_sha256": "41fb8de31de4201470edd7ba72e5d747a16465e4093cc6c9ef5581b4531829e2","reference_outputs": [[1.0,true]]
         },
@@ -308647,10 +308668,10 @@
       }
     },
     "bp-7ced9ce7b949ea73": {
-      "disposition": "pending",
-      "family": "ammonium chloride substance and production route",
+      "disposition": "reject",
+      "family": "ammonium chloride coproduct grade and allocation differ",
       "fingerprint": "a4c9770c433ce28d95551ae381bc87be3c76993a7ca422acda8c979f948ad3e8",
-      "reason": "The source supplies ammonium chloride as a co-product of a chlorosilane process. The native dataset supplies the same compound through modified Solvay production. The equivalence of the co-product grade and allocation still needs evidence.",
+      "reason": "The source supplies ammonium chloride as a coproduct of a chlorosilane inventory. The nominated native supplier is the coproduct of a soda process with a different allocation. The common chemical name does not verify equivalent conditioning or a saleable grade for the exact source coproduct. Reject this process-specific link without changing generic ammonium chloride supply. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["hexamethyldisilazane production, amination of chlorosilane","ammonium chloride","GLO","kilogram"],"inventory_sha256": "bd6441e1399cd3ad039f9ab312e46060bb2468160d516bccb062206b56e34e74","metadata_sha256": "c8758dc8385af38dd9fad6336c0ac163087a1263aa817077e62b9c04bc087299","reference_outputs": [[1.0,true]]
         },
@@ -365812,10 +365833,27 @@
       }
     },
     "bp-965692d59ea27f4d": {
-      "disposition": "pending",
-      "family": "route-specific hydrochloric acid",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 13},"identity": ["chlor-alkali electrolysis, membrane cell","chlorine, gaseous","CA-QC","kilogram"],"inventory_sha256": "7d0a8e27b24ffad87cb9d77b9f9f5e78c69650e96aec9acd8271233ea424cf9f","metadata_sha256": "7df12e0dacec720ebaf2e44631cd5018b55cc24ca221dc51e7124bc9710c66f2","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 6},"identity": ["hydrochloric acid production, from the reaction of hydrogen with chlorine","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "5ca8d38c0c067bd193bbf9b9c1fbd0158c2e6ccde2fe4d4ec9d5cb86e5074539","metadata_sha256": "9417e5f361d27c84b60e1accc016faf540b645ae039488646b080b2f7ae86535","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 12},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CA-QC","kilowatt hour"],"inventory_sha256": "6252d8ec715998799cadac35f87cd3fae81ba93a27e2da7a2f1ccae286f589a6","metadata_sha256": "9dce2756c0d3ec7b7c4d0b0ad59275cf2d15906c7dceb647f31e234d8c7368fe","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for hydrogen, gaseous, medium pressure, merchant","hydrogen, gaseous, medium pressure, merchant","RoW","kilogram"],"inventory_sha256": "c2ad1d0311a450a36f0ab761c5ff38a780da998ecef14768a1077ecbbe46555d","metadata_sha256": "bf29a49708ea0bf04caf47c87bce19ba8978279350500ebb1bc7ea89a57a6db6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Chlorine, liquid, production mix, at plant","Chlorine, liquid, production mix, at plant","RER","kilogram"],"inventory_sha256": "ad9583a6d573b876ba711aad699c4f771fc659cb404a37dae9a818f134393b95","metadata_sha256": "63a106c6808283b56bf6036bed81036a84d9d2a04c65427f4df67078085ad6d8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrogen, liquid, at plant","Hydrogen, liquid, at plant","RER","kilogram"],"inventory_sha256": "383fb837ce46f39747db5820cd49368fe1b2c3e2961231448a8d8f46252bccc3","metadata_sha256": "7ef635f24bd868b66092afcf4e13eb8b0695896bd50c2edb9af7ac8eacdc5a62","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Québec direct-route hydrochloric acid preserves the active kilogram",
       "fingerprint": "378ced901e4c2ab129719d1fa95500b0d314cbecab11f036bab1d1710d0a674b",
-      "reason": "Both references supply hydrochloric acid from direct hydrogen-chlorine synthesis. The European feedstock and energy model needs evidence as a proxy for the named source region.",
+      "reason": "The Québec reference follows the already reviewed European direct acid route and reports one kilogram of active HCl supplied in a 30 percent solution, not one kilogram of solution. The native positive reference uses the same active basis and precursor quantities. It uses different hydrogen and chlorine supply forms, European electricity and standard inbound freight. Use it as a medium-confidence proxy for the generic plant-gate chemical, not for Québec electricity or the transport of a specified grade of finished solution. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (native acid production context).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["hydrochloric acid production, from the reaction of hydrogen with chlorine","hydrochloric acid, without water, in 30% solution state","CA-QC","kilogram"],"inventory_sha256": "772af31cc677d7c08c2b93faabde1d454e46d01f805af569f833b64af92f0002","metadata_sha256": "58d771af735f9e0d0dc3dc358e62f60aae6b7a62e1098434087acc609a29c4ec","reference_outputs": [[1.0,true]]
         },
@@ -405410,10 +405448,10 @@
       }
     },
     "bp-a6c687a778b5e5be": {
-      "disposition": "pending",
-      "family": "sulfuric acid recovered from viscose",
+      "disposition": "reject",
+      "family": "viscose coproduct does not verify the acid from the cobalt process",
       "fingerprint": "b5a1c5014928c28f4bc6bbf836302cad77031bdc99825fe782dfa01a7acb100f",
-      "reason": "The source is a sulfuric acid reference from cobalt production. UVEK supplies acid recovered from viscose production. The acid grade and the replacement of this co-product’s allocation need further evidence.",
+      "reason": "The exact source selects sulfuric acid as a coproduct of the cobalt supply system. The native supplier is an economically allocated coproduct of viscose fibre production. That record does not establish the acid grade, conditioning or inherited cobalt-system allocation. Do not use the match for this process-specific recovery or change general sulfuric acid procurement decisions. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 83,"production": 1,"technosphere": 237},"identity": ["cobalt production","sulfuric acid","GLO","kilogram"],"inventory_sha256": "52011340bf4dba989ae786089f5d1474755825c54a56265e858312abb21a5a20","metadata_sha256": "0edcef3f46c2f116d9aac54a055e1a2fafa0cb82fd95e2117d04264816c19995","reference_outputs": [[1.0,true]]
         },
@@ -426352,10 +426390,10 @@
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "tetrafluoroethylene-inventory-identity",
+      "disposition": "reject",
+      "family": "tetrafluoroethylene label conflicts with PTFE identifier and emissions provenance",
       "fingerprint": "22ce58f8a5e30da908c82baa4b227d144311d51fa4476fe163b45f13b8bf1e9e",
-      "reason": "The target name, formula and main feed indicate tetrafluoroethylene. Its registry number and several synonyms indicate the polymer PTFE. Establishing the product identity and scope of the cited emissions inventory is necessary before using the link.",
+      "reason": "The native reference name indicates the monomer, while the registry number and synonyms identify the polymer PTFE. The formula is not decisive because the polymer record can use a monomer formula. The reported plant emissions are not documented as monomer-only. Reject the unrestricted match despite the plausible feedstock and preserve the named foreground decisions that used independent evidence. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://cameochemicals.noaa.gov/report?key=CH1580 (monomer identifier); https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE (distinct polymer and monomer formula).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 18},"identity": ["tetrafluoroethylene production","tetrafluoroethylene","RoW","kilogram"],"inventory_sha256": "8796c447401cf6373b011107ffd8da4c3ba6cd2b79b1b5ecb66fdbbbc5d79eee","metadata_sha256": "ddf52f08ad08eebfbc03faf3b7bc495b9bc1211dda4dbc952350228f214c06f2","reference_outputs": [[1.0,true]]
         },
@@ -499920,10 +499958,10 @@
         {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 18},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","TH","kilogram"],"inventory_sha256": "f21748ac10042231c3309d358f2a164e1d43764b29c12f1ddb881a4e2ff2d0bb","metadata_sha256": "2d64b5c8f89e5530588980a244f0162e1c3835ec22da9a40ed72662d223dd849","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "mixed butenes from a mixed cracker feed",
+      "disposition": "reject",
+      "family": "European mixed butene does not verify the allocated mixed-cracker supply",
       "fingerprint": "c0a76c1e4e19362b4c78cb15463abb1fffbc34a3571cad6b15ebf1a1fc34e348",
-      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional supplier uses a mixed feed with substantial ethane and liquid feedstocks. The naphtha-based European aggregate needs further evidence of the allocated C4 burden for this mixed case. The EF 3.1 screen gives 96% of the source climate-change score, 232% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional supplier uses a mixed feed with substantial ethane and liquid feedstocks. The naphtha-based European aggregate does not establish the allocated C4 burden for this mixed case. The EF 3.1 screen gives 96% of the source climate-change score, 232% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Reject the unrestricted substitution. Similar climate scores do not establish the same mixed-feed C4 coproduct or a verified isomer grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/ (European olefin system context).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","TH","kilogram"],"inventory_sha256": "96cd14326a59abde349cf41790a6310783b406e7381ac086903fa3e986cb7850","metadata_sha256": "96d453b241bd455077a17a894d33fe7fb90fd2e241489992daa5adcfc9d9c8d2","reference_outputs": [[1.0,true]]
         },
@@ -551068,10 +551106,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["xx Esterquat, tallow, at plant","xx Esterquat, tallow, at plant","RER","kilogram"],"inventory_sha256": "722c92971e428d6370ad054da38aa7954d0f6622d2be8c62e3243d64c2a10e77","metadata_sha256": "b7be12f4a212b934281b76126a796ef3768ad9190446ad4c49c9a3d67cd469bd","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "esterquat delivery needs independently documented market inputs",
+      "disposition": "reject",
+      "family": "archived esterquat market helper has no independently publishable market recipe",
       "fingerprint": "43722d1120d85173a41c2a9d01b2269c6c3ce0541a64ff706dc7dbcd1ce4cb07",
-      "reason": "The two matched European plants produce the same feedstock-specific kilograms. Zah and Hischier apply standard organic-chemical transport, and both exact UVEK road and rail quantities reconcile to the mass of incoming materials. The ecoinvent plants instead buy precursors from markets, while the esterquat market separately distributes the finished surfactant. Keeping both legs is not in itself a double count. The proposed helper still uses exact ecoinvent market shares and outbound freight inputs without an independently publishable basis identified in this review. Keep it blocked until the mix and outbound freight can be documented for the European supply without reproducing proprietary inventory inputs. Do not substitute a single feedstock route for the market. The two production approvals are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 supplier and freight checks | https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah (section 4.7.3 and tables 4.30–4.31) | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (European default distances for basic chemicals) | https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Fundamentals/dataqualityguideline_ecoinvent_3_20130506.pdf#page=30 (market freight to consumers).",
+      "reason": "The approved European tallow-derived and vegetable-oil-derived producers are distinct supplies. Their native freight serves manufacturing inputs. The original market adds separate finished surfactant distribution. The archived helper relies on exact source market weights and freight. The review has not identified independently publishable values for this mix and its delivery, and the native catalog has no equivalent delivered mix. Reject the archived helper without dropping either branch or using one feedstock as the whole market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah (esterquat manufacturing routes).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for esterquat","esterquat","RER","kilogram"],"inventory_sha256": "e10998c415c5a1d39402c4681aa789a93f8e8ae60350dcb0a4bd8a0a2b346642","metadata_sha256": "dfb34453d31f8c07bb06cee195321eb18427b989192af81f32daf7dbf5d108f3","reference_outputs": [[1.0,true]]
         }
@@ -575712,6 +575750,8 @@
     },
     "bp-f0a13a136ea855fd": {
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 3},"identity": ["electricity production, hydro, run-of-river","electricity, high voltage","RoW","kilowatt hour"],"inventory_sha256": "1369e2e16fccc33ba69e2829787b2a7daee683cd7fb0e60784f200ed0547ae51","metadata_sha256": "2aa5f3859a0c94241717fce0a366e49b5a4fc0beb7a4ab7950af5bf5de43405f","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","CA-QC","megajoule"],"inventory_sha256": "8e767774637ecd0e3deef168a08b674b8734bb533a1394374ce2b35ca48b6c5e","metadata_sha256": "5fbffe58a6c8757ea9a11e1876e3234b5a29aa403d7b3472aa2518ecbc510c38","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 43},"identity": ["market for heat, district or industrial, natural gas","heat, district or industrial, natural gas","RoW","megajoule"],"inventory_sha256": "0de66e85d17d376c44620c3c3605a25500f5f927034c9d51544031491e3e082e","metadata_sha256": "e4d279b127926e16dfac7fee692576aa95ac5ffd30fe89b85b5c996be953dd0b","reference_outputs": [[1.0,true]],"role": "source"
@@ -575730,6 +575770,8 @@
         },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 6},"identity": ["silicone factory construction","silicone factory","RoW","unit"],"inventory_sha256": "805e98db294198638f493a783470d0562411274690426b6f8bcbac86edd68730","metadata_sha256": "d27dc5479016b66ab92bc866a09a481b9c093d9d26e8ce8e0def2ce64acd98b7","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 5},"identity": ["Electricity, at cogen 1MWe lean burn, allocation exergy","Electricity, at cogen 1MWe lean burn, allocation exergy","RER","kilowatt hour"],"inventory_sha256": "1d37e6ed408ab85badee72f05706d65625989c824ae2007432aac281d9ad11e1","metadata_sha256": "f2700e471dd00df453a1225952867abc64811563914d1527771f580e9880685e","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Electricity, hydropower, at run-of-river power plant","Electricity, hydropower, at run-of-river power plant","RER","kilowatt hour"],"inventory_sha256": "11f38adb400cf64abdad6536397a2fe94e4e59556e3674a7a40adbf6619c03c0","metadata_sha256": "831044bf5782394a067a8016140eb727e36a34fd41682a4d43be8d6f4d767ef1","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 5},"identity": ["Heat, at cogen 1MWe lean burn, allocation exergy","Heat, at cogen 1MWe lean burn, allocation exergy","RER","megajoule"],"inventory_sha256": "0a50eabe7308330ebd3fe534d6e99033120721d7b03f5ffcd4775c90cc9e0e79","metadata_sha256": "a769f48d7e11b46566608ceec7fab148801040517b2c467a5c69602938b6a687","reference_outputs": [[1.0,true]],"role": "target"
@@ -575739,10 +575781,10 @@
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["Silicone plant","Silicone plant","RER","unit"],"inventory_sha256": "5e9cc25bee7452f726b6115ef7710b990f780fc36d857c8b82f8ebb2841829b3","metadata_sha256": "e0a50e9a204a07755a39d89d7e9f5c1ca10e4821583c4503169ae60ce694cd02","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "silicon-tetrahydride-coproduct-system",
+      "disposition": "reject",
+      "family": "silicon tetrahydride candidate does not verify normalization and coproduct boundaries",
       "fingerprint": "e59233d77f3ade60a433a5238f37d3e6ea3c856e811b3cd93b4d735f059e5294",
-      "reason": "Both supply silicon tetrahydride and describe a system with a chlorosilane coproduct. The source and native activity descriptions cover the upstream steps differently, and the allocated inputs differ by about an order of magnitude. The boundary and coproduct basis need confirmation.",
+      "reason": "The source and native records identify the same nominal kilogram and list a shared coproduct. They do not establish a common allocation and accounting boundary. The allocated electricity per kilogram differs by roughly a factor of ten and the native model combines different electricity and heat systems. Neither source verifies a reference scaling correction. Reject the current link rather than normalize inputs or presume equal coproduct burdens. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["silicon tetrahydride production, silicon hydrochlorination","silicon tetrahydride","GLO","kilogram"],"inventory_sha256": "9cb544fcaac979ae072ef60971142dc297b00a85ce11b772500d9f90834b3592","metadata_sha256": "1f8c38801aad780916450607eb58536db79fa9d9200862129d664ecb0a9dd3f4","reference_outputs": [[1.0,true]]
         },
@@ -603607,10 +603649,10 @@
         {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 19},"identity": ["unsaturated hydrocarbons production, steam cracking operation, average","C4 hydrocarbon mixture","US","kilogram"],"inventory_sha256": "08befff1a7c5fc49e79c2181f1d8c1668f2a09f8f03deb86f6295acc8f32840d","metadata_sha256": "a6aaf7f97853cdffa722cb670072174491036c49c53b14063dbdc219a45e54cd","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "mixed butenes from a mixed cracker feed",
+      "disposition": "reject",
+      "family": "European mixed butene does not verify the allocated mixed-cracker supply",
       "fingerprint": "188e34f4abe39e0119815c62f2681ec5989a683452f87f012484e9a89cd51930",
-      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional supplier uses a mixed feed with substantial ethane and liquid feedstocks. The naphtha-based European aggregate needs further evidence of the allocated C4 burden for this mixed case. The EF 3.1 screen gives 97% of the source climate-change score, 204% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55 (regional feedstocks and C4 extraction model). | https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72 (legacy European mixed-butene output from naphtha cracking, Table 4.13). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and the EF 3.1 supplier screen.",
+      "reason": "The source defines one kilogram of mixed C4H8 olefins by dry mass. Although the process description mentions butanes in the residual stream, this is a modeled butene reference, not a verified assay of an industrial raffinate. The native documentation lists the four butene isomers but no grade proportions. The regional supplier uses a mixed feed with substantial ethane and liquid feedstocks. The naphtha-based European aggregate does not establish the allocated C4 burden for this mixed case. The EF 3.1 screen gives 97% of the source climate-change score, 204% of its particulate-matter score and less than 1% of its water-use score. These results document model differences, not interchangeability for those indicators. Reject the unrestricted substitution. Similar climate scores do not establish the same mixed-feed C4 coproduct or a verified isomer grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/ (European olefin system context).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["butadiene purification, extractive distillation of C4 hydrocarbon mixture","butene, mixed","US","kilogram"],"inventory_sha256": "54a7d74620d5e261be37a20daad1ef509dba51f9bb1ce10d6dba52d4380ff881","metadata_sha256": "a38b3cf495eac177a12afc2428044e36a1a7768aa5be767eb7c4a73dac9d8efb","reference_outputs": [[1.0,true]]
         },
@@ -606073,10 +606115,14 @@
       }
     },
     "bp-fe3866ff56f1d042": {
-      "disposition": "pending",
-      "family": "liquid sulfur dioxide manufacturing boundary",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 24},"identity": ["Secondary sulphur, at refinery","Secondary sulphur, at refinery","RER","kilogram"],"inventory_sha256": "a2c44921f95262edecef4913cf5181235d277b3fe30ae46906c0edbcef1bdab3","metadata_sha256": "727d4fdbc74ed14f5aaf5a1094b9a446d7ef9f5ed4b876a8eceb02f9bc7b7423","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "dedicated liquid sulfur dioxide model does not represent the zinc coproduct",
       "fingerprint": "1c4b429f604bb77010c448a45668e50a8c79329936cb518958ca860bb3577a09",
-      "reason": "The source provides liquid sulfur dioxide generated alongside zinc smelting. The native process provides liquid sulfur dioxide using secondary sulfur as feed. Comparability of the source coproduct conditioning and purity needs confirmation.",
+      "reason": "The source selects liquid sulfur dioxide produced alongside zinc. The European native supplier uses recovered refinery sulfur as the feed to a standalone model. The inventories confirm the same named liquid, but not the recovery, conditioning, product purity and allocation of the zinc coproduct. Reject the process-specific link without changing approvals for a generic liquid sulfur dioxide purchase. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 355},"identity": ["primary zinc production from concentrate","sulfur dioxide, liquid","RoW","kilogram"],"inventory_sha256": "cba156b39ec7cb6fb9bddb0e6d2b5aa962f10bbf781360e9c9f8788490920da8","metadata_sha256": "778ad8cca659eea45f203cd0f5a5b5789edd24d8840a66b9c70a40ed0dfad40c","reference_outputs": [[1.0,true]]
         },

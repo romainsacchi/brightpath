@@ -1802,7 +1802,7 @@ def test_market_helpers_cannot_add_unverified_second_freight_leg(rule_id, amount
         pytest.param("bp-4e914b8b02eac19a", "reject", id="das1-global-delivery"),
         pytest.param("bp-fdbeaea4cd124403", "reject", id="dsbp-global-delivery"),
         pytest.param("bp-76088d56a8b87431", "reject", id="sodium-persulfate-global-delivery"),
-        pytest.param("bp-e66ca3f5dc8a5e43", "pending", id="esterquat-market-coefficients"),
+        pytest.param("bp-e66ca3f5dc8a5e43", "reject", id="esterquat-market-coefficients"),
     ],
 )
 def test_chemical_market_delivery_requires_separate_review(rule_id, disposition):
@@ -2320,7 +2320,7 @@ def test_naphtha_dominant_ethylene_converts_without_approving_thailands_mixed_fe
     blocked = execute_background_migration(doc, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
     (finding,) = [i for i in blocked.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
-    assert finding.details["rule_id"] == mixed and finding.details["disposition"] == "pending"
+    assert finding.details["rule_id"] == mixed and finding.details["disposition"] == "reject"
     assert "substantial ethane" in finding.message
 
 
@@ -7943,7 +7943,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-9cdf00ddedae1818", "reject", id="row-2014-log-boiler-vintage"),
         pytest.param("bp-e70a2abd7edfb165", "reject", id="ethane-dominant-cracker-to-naphtha-average"),
         pytest.param("bp-6e77604ebec532a8", "outside_foreground_scope", id="copolymer-market-unreviewed-use"),
-        pytest.param("bp-cfdb004f4cbee281", "pending", id="mixed-butene-thai-mixed-feed"),
+        pytest.param("bp-cfdb004f4cbee281", "reject", id="mixed-butene-thai-mixed-feed"),
         pytest.param("bp-fcefb8952c7fb2fb", "reject", id="resin-transfer-to-injection-moulding"),
         pytest.param("bp-96c94a550f560a56", "reject", id="recycled-foam-to-primary-foam"),
         pytest.param("bp-24d4ba4786e139de", "reject", id="sbr-grade-and-wastewater-unit"),
@@ -18688,6 +18688,54 @@ def test_wafer_refrigerant_and_metal_scope_mismatches_block_conversion():
         "bp-c3ec1fbbebe15dd9": "same refining grade",
         "bp-45b288aaf76baa5a": "seven kilograms of inert waste disposal",
         "bp-eaeaec314194e49e": "zinc at regional storage and subtracts zinc concentrate",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, reason in cases.items():
+        assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
+
+
+def test_active_acid_and_ethylene_oxide_keep_their_plant_gate_kilograms():
+    expected = {
+        "bp-965692d59ea27f4d": "Hydrochloric acid, from the reaction of hydrogen with chlorine, at plant",
+        "bp-20aeffe0dbc748b1": "Ethylene oxide, at plant",
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": i} for i, key in enumerate(expected, 2))
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert original.data == before and len(result.value.data) == 1
+    links = result.value.data[0]["exchanges"][1:]
+    assert [(link["name"], link["location"], link["unit"], link["amount"]) for link in links] == [
+        (name, "RER", "kilogram", i) for i, name in enumerate(expected.values(), 2)
+    ]
+
+
+def test_industrial_coproducts_and_conflicting_chemical_references_stay_blocked():
+    cases = {
+        "bp-a6c687a778b5e5be": "economically allocated coproduct of viscose",
+        "bp-7ced9ce7b949ea73": "a saleable grade for the exact source coproduct",
+        "bp-f0a13a136ea855fd": "a common allocation and accounting boundary",
+        "bp-444a403f4bd32a2c": "forwards one producer without separate delivery",
+        "bp-6608003802de6be9": "recovered refinery sulfur",
+        "bp-fe3866ff56f1d042": "recovered refinery sulfur",
+        "bp-1f2e167a767b658c": "identify the polymer PTFE",
+        "bp-b05bb60e6200da3a": "identify the polymer PTFE",
+        "bp-763c96d6213131e2": "does not report that substance separately",
+        "bp-09d727cfea63b5aa": "does not report that substance separately",
     }
     original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in cases))
     before = deepcopy(original.data)

@@ -23665,9 +23665,10 @@ The mapping does not preserve the regional feedstock shares, energy or
 coproduct allocation. In the supplier-only EF 3.1 screen, native climate
 scores ranged from about 93% to 145% of the sources. Native water use was
 about 31–42% and land use about 15–52% of the respective source scores.
-Thailand remains open because its mixed cracker feed includes substantial
-ethane and natural gas liquids. Its similar climate score is not evidence
-that the feedstocks match.
+The Thai mixed-feed candidate is rejected because the source includes
+substantial ethane and natural gas liquids and the native aggregate
+does not establish matching feed shares. A similar climate score is
+not evidence that the feedstocks match.
 
 The same review distinguishes toluene made as a coproduct of direct
 ethylbenzene-to-styrene production. Six regional entries specify that
@@ -23687,8 +23688,9 @@ The legacy European model does not expose the same allocation split. Its
 water-use score is less than 1% of the source score across the screened
 suppliers. This is not impact equivalence.
 Twelve ethane-dominant links are rejected because the native naphtha model
-does not retain their main feedstock route. The US and Thai mixed-feed cases
-remain open. Three propane-dehydrogenation links and one
+does not retain their main feedstock route. The US and Thai mixed-feed
+links are also rejected because the native model does not verify that
+feed or its C4 allocation. Three propane-dehydrogenation links and one
 coal-methanol-to-olefins link are rejected because the native steam-cracker
 inventory does not preserve those specified production routes. The
 existing scoped PVDF approvals are for unspecified mixed-butene market
@@ -23696,6 +23698,23 @@ purchases and do not establish these producer-level matches.
 `Ecoinvent 3.12 change report, section 5.1 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=55>`_,
 `European cracking outputs, Table 4.13 <https://www.oeko.de/oekodoc/323/2006-021-en.pdf#page=72>`_,
 `Raffinate-1 commercial specification <https://hip-petrohemija.com/wp-content/uploads/2025/10/Rafinat-1-tehnicke-informacije-eng.pdf#page=1>`_.
+
+Québec hydrochloric acid can reuse the reviewed native direct-route
+plant on the same active kilogram basis. The hydrogen and chlorine
+supplies, European electricity and inbound freight differ. The Russian
+ethylene oxide market can reuse its already approved producer because it
+adds no separate supply, freight or loss. These are medium-confidence
+plant-gate links, not claims about either regional supply chain.
+
+The tetrafluoroethylene reference is rejected for general use. Its
+name says monomer, but its registry number identifies PTFE, and the
+emissions documentation does not resolve that conflict. In the
+trichloroethylene case the chemical identity agrees, but the native
+aggregate neither identifies the modeled manufacturing release of that
+substance nor documents whether it is included in a broader category.
+The narrower foreground approvals are unchanged.
+`NOAA monomer registry entry <https://cameochemicals.noaa.gov/report?key=CH1580>`_,
+`NIST polymer registry entry <https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE>`_.
 
 The plastics review retains matching European film and pipe extrusion,
 injection moulding, calendering and fleece manufacturing energy. The retained
