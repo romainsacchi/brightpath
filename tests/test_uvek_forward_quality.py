@@ -2633,7 +2633,7 @@ def test_existing_dry_precipitated_carbonate_helper_is_reused_only_for_reviewed_
     assert finding.details["disposition"] == "outside_foreground_scope"
 
     legacy = select_profile_sign_rules(
-        load_uvek_technosphere_resource(), TechnosphereProfile("ecoinvent", "3.9", "cutoff")
+        load_uvek_technosphere_history(), TechnosphereProfile("ecoinvent", "3.9", "cutoff")
     )
     (archived,) = [r for r in legacy["replace"] if r["id"] == key]
     assert archived["target"] == {"recipe_ref": "pcc-39-precipitated-carbonate-row-market"}
