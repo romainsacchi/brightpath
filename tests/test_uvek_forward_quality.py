@@ -7804,10 +7804,10 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-45b288aaf76baa5a", "reject", id="molten-aluminium-inert-waste-scope"),
         pytest.param("bp-1e1bc05dded30f16", "reject", id="electronics-wafer-area-different-thickness"),
         pytest.param("bp-d9521ecfbb6552d6", "outside_foreground_scope", id="lead-free-solder-unreviewed-use"),
-        pytest.param("bp-66a68dd9dc2aab4b", "pending", id="industrial-coproduct-supply-unverified"),
+        pytest.param("bp-66a68dd9dc2aab4b", "reject", id="industrial-coproduct-supply-unverified"),
         pytest.param("bp-e9d800f280161641", "reject", id="tailings-market-collection-omitted"),
         pytest.param("bp-2d3f2389f8956707", "reject", id="offshore-turbine-copper-treatment-omitted"),
-        pytest.param("bp-890a831792cce052", "pending", id="uranium-reference-mass-unverified"),
+        pytest.param("bp-890a831792cce052", "reject", id="uranium-reference-mass-unverified"),
         pytest.param("bp-1dcdeeb013b32a77", "outside_foreground_scope", id="inorganic-proxy-salt-versus-nitrogen-mass"),
         pytest.param("bp-e3a420c9df6e4b09", "outside_foreground_scope", id="r134a-manufacturing-release-basis"),
         pytest.param("bp-6b53adcf9c52f648", "reject", id="skidder-waste-steel-versus-purchased-scrap"),
@@ -7826,8 +7826,8 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-510a67867a4f4539", "pending", id="zinc-concentrate-assay"),
         pytest.param("bp-28c7b95964b6b9bd", "reject", id="cotton-finishing-includes-dyeing"),
         pytest.param("bp-35d107c23927f323", "reject", id="cotton-finishing-market-includes-dyeing"),
-        pytest.param("bp-aa8b741825dce67b", "pending", id="anode-slime-grade-and-allocation"),
-        pytest.param("bp-429ceb894fe308a7", "pending", id="primary-anode-slime-producer-grade"),
+        pytest.param("bp-aa8b741825dce67b", "reject", id="anode-slime-grade-and-allocation"),
+        pytest.param("bp-429ceb894fe308a7", "reject", id="primary-anode-slime-producer-grade"),
         pytest.param("bp-3eed2c93472355ee", "reject", id="uk-coal-not-australian"),
         pytest.param("bp-59d65fbc575ff4ce", "reject", id="row-coal-not-australian"),
         pytest.param("bp-79dd716af64e854c", "reject", id="czech-coal-not-australian"),
@@ -18806,4 +18806,47 @@ def test_factory_gate_coproduct_and_repository_links_preserve_rejections():
     }
     assert issues.keys() == cases.keys()
     for k, (_, reason) in cases.items():
+        assert issues[k].details["disposition"] == "reject" and reason in issues[k].message
+
+
+def test_construction_market_reuses_only_the_reviewed_infrastructure_unit():
+    keys = ("bp-2eeffe7bb18ba877", "bp-b5b268c2cc896170")
+    doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": i} for i, k in enumerate(keys, 1)))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(
+        doc, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Uranium enrichment diffusion plant", "US", "unit", 1),
+        ("Uranium enrichment diffusion plant", "US", "unit", 2),
+    ]
+
+
+def test_no_unrestricted_link_for_unverified_grade_freight_or_reference_basis():
+    cases = {
+        "bp-66a68dd9dc2aab4b": "particular coproduct",
+        "bp-2a2a93ed109f3aac": "industrial eco-profile",
+        "bp-429ceb894fe308a7": "reopen only if the native raw material grade",
+        "bp-aa8b741825dce67b": "reopen only if the native raw material grade",
+        "bp-91897b4ef7d4267c": "does not identify those shipments",
+        "bp-cfe724f093841f8d": "fuel blends differ",
+        "bp-5216bf5280ca52d1": "fuel blends differ",
+        "bp-5ef2f48ac03cb7ab": "Reject the one-to-one match",
+        "bp-27c98cbbd393191d": "Reject the one-to-one match",
+        "bp-890a831792cce052": "Reject the one-to-one match",
+    }
+    doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 2} for k in cases))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for k, reason in cases.items():
         assert issues[k].details["disposition"] == "reject" and reason in issues[k].message

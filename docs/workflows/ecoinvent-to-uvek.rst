@@ -502,6 +502,42 @@ reviewed coverage and are not extended by this canonical bridge.
 Supplier review results
 -----------------------
 
+The completed decision pass covers all 26,533 exact ecoinvent 3.12
+cut-off supplier identities. The standard UVEK 2025 route has 5,630
+generally approved direct links and 769 generally approved links through
+helpers. Another 1,227 identities are approved only for the listed
+foregrounds. Together those are 7,327 medium-confidence and 299
+high-confidence decisions. The other 18,907 identities are rejected for
+the current route. No candidate is left pending. A rejection is not proof
+that no suitable supplier can exist. It means there is no approved
+replacement on the reviewed evidence. It must still block conversion of
+a foreground that needs that supplier.
+
+For example, the proposed raw copper anode-slime supplier remains
+blocked for the five reviewed RAWCLIC records. Published industry
+reports identify raw slime and its use in precious-metal refining,
+but do not verify the grade and moisture of the native reference.
+Modeled resource allocation is not an assay and does not establish a
+quantity conversion between the two products.
+`European non-ferrous-metals BAT report <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf>`_,
+`Aurubis precious-metals lifecycle study <https://www.aurubis.com/dam/jcr%3A94d7abdf-f751-4ffc-8fdb-59b7a73a2401/Aurubis_Report%20LCA%20Silver%20and%20Gold%202024.pdf#page=2>`_.
+
+Reproduce the before-and-after comparison from the repository root.
+The baseline is the original candidate crosswalk, not a set of approved
+links. With the exact local inventories, the audit verified 146,106 recorded
+inventory witnesses without exporting their contents.
+
+.. code-block:: console
+
+   git show 898ff20:brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json > /tmp/brightpath-uvek-baseline.json
+   python -m scripts.audit_uvek_2025_quality \
+     --baseline-crosswalk /tmp/brightpath-uvek-baseline.json \
+     --brightway-root /path/to/local/Brightway3 \
+     --output /tmp/brightpath-uvek-quality-audit.json
+
+Earlier review snapshots
+~~~~~~~~~~~~~~~~~~~~~~~~
+
 The review accounts for all 26,533 supplier identities in the packaged
 ecoinvent 3.12 cut-off catalog. At ``53adabb``, the route to UVEK 2025 had
 5,608 generally approved links, or 21.1% of that catalog. This includes

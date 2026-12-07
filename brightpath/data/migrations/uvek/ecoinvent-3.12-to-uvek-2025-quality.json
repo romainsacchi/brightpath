@@ -102955,10 +102955,10 @@
         {"exchange_counts": {"biosphere": 50,"production": 1,"technosphere": 18},"identity": ["Uranium natural, in yellowcake, at mill","Uranium natural, in yellowcake, at mill","RU","kilogram"],"inventory_sha256": "dfda2c19cf61752eddeeee9ecec8da7e1a09baddc6297e65ae7e37d04735c49c","metadata_sha256": "dea4b395aa5fc40f697bd7a8c70ee6554918c77aeb777159e16420f53619ccab","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "uranium-content-reference-mass",
+      "disposition": "reject",
+      "family": "compound mass and contained-element mass are not interchangeable",
       "fingerprint": "6278438c1871292ade59d923155909101cfa1d0ba30da9dd908636bd98773db1",
-      "reason": "Both provide the same uranium compound from the conversion stage. The source reference says uranium hexafluoride by mass, while the native name specifies the uranium contained in it. The identical legacy process data suggest a shared basis, but the reference definition for the current source needs confirmation before using a one-to-one quantity.",
+      "reason": "The source labels kilograms of the compound. The native label instead counts the uranium contained in it. The source dry-mass property and the similar legacy inventories do not establish whether the source burdens were originally recalculated when the reference was labeled. Reject the one-to-one match rather than inferring a conversion factor or changing the reference. No approval is given for this quantity basis. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 96},"identity": ["uranium hexafluoride production","uranium hexafluoride","RoW","kilogram"],"inventory_sha256": "fea8f285ca98c52feea8e7c10bcca17f75f5384d8fea8d25b7d31122fc9fdc70","metadata_sha256": "298693fb34e6fe425c4db4f9dde02ffa0c14efd7bef47c6fec59d793edcddd4e","reference_outputs": [[1.0,true]]
         },
@@ -108347,10 +108347,10 @@
       }
     },
     "bp-2a2a93ed109f3aac": {
-      "disposition": "pending",
-      "family": "hydrogen cyanide at the plant",
+      "disposition": "reject",
+      "family": "industrial aggregate does not identify the specified producer route",
       "fingerprint": "ad5afda1f6798a9d55ca1cebdc45ebfd6e2efb9a6c7f6946cee5e392a19e04f8",
-      "reason": "Both supply hydrogen cyanide at the plant. The source specifies a route, while UVEK uses an aggregated European industrial model. Production energy, feedstocks and coproduct allocation can differ. Evidence is still needed to use this European production setup for the source geography.",
+      "reason": "The source specifies a particular production route for this chemical. The native reference cites an industrial eco-profile rather than identifying the same process in this geography and its allocation boundary. The chemical and mass alone do not verify the route-specific plant inventory. Reject the current match rather than treating the aggregate as the named supplier. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 57},"identity": ["hydrogen cyanide production, Andrussow process","hydrogen cyanide","RoW","kilogram"],"inventory_sha256": "dd0a6d43cedab6f4a4c526fbff5be3e57874453c8b7d891e047810c3b0200270","metadata_sha256": "da974dc33725ab244f88662cd27488b437da255cf128c5a9616cb2c7ec2a2533","reference_outputs": [[1.0,true]]
         },
@@ -118359,10 +118359,15 @@
       }
     },
     "bp-2eeffe7bb18ba877": {
-      "disposition": "pending",
-      "family": "enrichment facility construction",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 14},"identity": ["uranium enrichment diffusion facility construction","uranium enrichment diffusion facility","US","unit"],"inventory_sha256": "816dbd56856f96b7a36d00aef7162e36f742df5689c1dca3b4f4d870dee2193c","metadata_sha256": "1af8f811d3bd7ceae257013be41943eefb00d2c81ebde8a0a927d7e7528739cc","reference_outputs": [[1.0,true]],"role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same legacy facility construction inventory with regional supplier differences",
       "fingerprint": "c540d68c810579bb394701d6a2f6c4fccaffb95353ef5efa3555d12575f6eeac",
-      "reason": "Both cover construction of one facility and use a shared legacy design. The source distributes construction inputs across several regions and UVEK uses the US plant. A representative regional construction inventory for the source remains unverified.",
+      "reason": "The rest-of-world record uses the same legacy construction inventory as the reviewed US reference. Its grouped construction material and building waste demands match the US record. Reuse the same native construction dataset at medium confidence for the generic infrastructure unit. The native material supply and waste treatment remain its own and do not represent site-specific construction. This approval is limited to construction inventory accounting and does not apply to plant operation or output. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 32},"identity": ["uranium enrichment diffusion facility construction","uranium enrichment diffusion facility","RoW","unit"],"inventory_sha256": "e7302703ac8d8f0e08f0de5e060d4beeb4b8c17703d2e3955fc7dc8abdb5239d","metadata_sha256": "bf8ad4d80243f1b7064ebd9eee0fc360e6cc3566dbc31c340501473f40d17c14","reference_outputs": [[1.0,true]]
         },
@@ -166911,10 +166916,10 @@
         {"exchange_counts": {"biosphere": 1,"production": 1},"identity": ["Resource correction, CuMo, copper, negative","Resource correction, CuMo, copper, negative","GLO","kilogram"],"inventory_sha256": "cf2cf8acaf6b50ce52676ae7afecdfc2c6b745bf43dcd46e285fc92395416b3c","metadata_sha256": "35d5b78b2fc0f5b9589e7c025e95295b197a8cfe52fdb9111c2bee9426bc6ac9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "primary copper anode slime composition needs confirmation",
+      "disposition": "reject",
+      "family": "native copper anode slime does not verify the required grade or wet basis",
       "fingerprint": "2b5f465881f08d1054ec4b75ed910ad574224f58c05ca160297335987b7cda07",
-      "reason": "Both produce anode slime from copper electrorefining at the same plant stage. The source records the individual copper, gold, silver, selenium and tellurium fractions. The candidate uses a different allocation model and mentions a corrected tellurium content. Confirm that the reference slime grade and recoverable contents agree. The 3.10 update revised the copper chain elemental balance, including electrorefining inputs and slag processing. The Swiss process diagram distinguishes dewatered raw slime from the subsequent leached or roasted products, but is not an assay of the native UVEK reference. The exact UVEK reference exchange has no composition or moisture properties. Obtain an assay or material balance for the native kilogram, and clarify its resource corrections before approval. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=116 (copper elemental balancing); https://www.aramis.admin.ch/Default?DocumentID=61245&Load=true#page=65 (FOEN Phase II, figure 16). A read-only cradle-to-gate inventory decomposition resolves the role of the native copper correction: it subtracts copper extraction from the allocated refinery burden, leaving a positive net extraction, not a negative physical input. The direct native tellurium term is about 0.022 kg per kg of its direct silver term, matching the published allocation ratio for tellurium booked via silver. This confirms why that ratio cannot independently validate the raw slime composition. The native reference still lacks an independent silver, gold and selenium assay and moisture basis. Do not use the modeled resource terms to derive a reference-flow conversion factor or strip them from a helper. Evidence: exact UVEK 2025 copper-refinery and negative copper-resource adjustment inventories, read-only cumulative inventory decomposition, and IEA PVPS Task 12 Appendix A (resource allocation via silver).",
+      "reason": "Both produce anode slime from copper electrorefining at the same plant stage. The source records the individual copper, gold, silver, selenium and tellurium fractions. The candidate uses a different allocation model and mentions a corrected tellurium content. Confirm that the reference slime grade and recoverable contents agree. The 3.10 update revised the copper chain elemental balance, including electrorefining inputs and slag processing. The Swiss process diagram distinguishes dewatered raw slime from the subsequent leached or roasted products, but is not an assay of the native UVEK reference. The exact UVEK reference exchange has no composition or moisture properties. Obtain an assay or material balance for the native kilogram, and clarify its resource corrections before approval. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=116 (copper elemental balancing); https://www.aramis.admin.ch/Default?DocumentID=61245&Load=true#page=65 (FOEN Phase II, figure 16). A read-only cradle-to-gate inventory decomposition resolves the role of the native copper correction: it subtracts copper extraction from the allocated refinery burden, leaving a positive net extraction, not a negative physical input. The direct native tellurium term is about 0.022 kg per kg of its direct silver term, matching the published allocation ratio for tellurium booked via silver. This confirms why that ratio cannot independently validate the raw slime composition. The native reference still lacks an independent silver, gold and selenium assay and moisture basis. Do not use the modeled resource terms to derive a reference-flow conversion factor or strip them from a helper. Evidence: exact UVEK 2025 copper-refinery and negative copper-resource adjustment inventories, read-only cumulative inventory decomposition, and IEA PVPS Task 12 Appendix A (resource allocation via silver). The European BAT inventory reports wet anode slime as a stream for further metal recovery. Aurubis reports applying economic allocation to its copper-electrolysis slime before modeling precious-metal refining. Neither gives a physical assay or moisture basis for this exact native reference. The candidate is rejected for the current release. Keep the missing supplier evidence explicit, and reopen only if the native raw material grade and quantity basis can be verified. Do not infer product composition from the modeled resource allocation. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf (wet slime stream); https://www.aurubis.com/dam/jcr%3A94d7abdf-f751-4ffc-8fdb-59b7a73a2401/Aurubis_Report%20LCA%20Silver%20and%20Gold%202024.pdf#page=2 (allocation, not a physical assay).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 6},"identity": ["electrorefining of copper, anode","anode slime from electrorefining of copper, anode","GLO","kilogram"],"inventory_sha256": "3cba1e34f137c25fff9cbdafb91cfe6c8fa6c3759ce8a70714aa60bdbbb2d0a7","metadata_sha256": "a653d11b69f006fa53be896f5fee753e301478fc6efe94fb6a24bcf1ce4f042f","reference_outputs": [[1.0,true]]
         },
@@ -203277,10 +203282,10 @@
         {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 12},"identity": ["U enriched 4.0%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.0%, in fuel element for LWR, at nuclear fuel fabrication plant","DE","kilogram"],"inventory_sha256": "15eee19ff6a807d13f4f07cf6e0457bd5b023584a5ba5cbe01eecb328d84a189","metadata_sha256": "c7172b10bb31981b4a9969098e23d9441524417d54fa8c95dad06f2dca000f99","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "civilian reactor fuel blend regional composition unresolved",
+      "disposition": "reject",
+      "family": "German civilian reactor fuel inventory has a different blend",
       "fingerprint": "9989c1e383d34bac861dc8fd7d3cd34d61da582867d6e4ed9f4e910adbb6cf28",
-      "reason": "Both references use the same reactor class, with different blend proportions. The native national mix needs verification for the source plant group.",
+      "reason": "The references describe fuel for the same civilian reactor class. Exact inventory comparison confirms that their fuel blends differ. A kilogram of the German blend cannot stand in for the specified source blend and regional supply chain. Reject this candidate. The separately reviewed Germany-to-Germany link remains intact. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["nuclear fuel element production, for boiling water reactor, UO2 4.0% & MOX","nuclear fuel element, for boiling water reactor, UO2 4.0% & MOX","UCTE without Germany","kilogram"],"inventory_sha256": "7aa278efb306fdb403a45b91d9babfb6e279fa09bf7122c379a0ddd30995fa09","metadata_sha256": "fdc8ac6b0f1cdc2ec9dcae1ece8568766519bc4f8b4eb4f082a3cb0825100779","reference_outputs": [[1.0,true]]
         },
@@ -234693,10 +234698,10 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Uranium natural, in yellowcake, at mill","Uranium natural, in yellowcake, at mill","UA","kilogram"],"inventory_sha256": "4946400f2164711ec6ebcad239bf45a3f6a15adff0ad4d19af9b5cbaed2a9523","metadata_sha256": "25d6375c0c51110c86c559fbd248be3f9e800c2add36691a036e6848302fd509","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "uranium-content-reference-mass",
+      "disposition": "reject",
+      "family": "compound mass and contained-element mass are not interchangeable",
       "fingerprint": "7c6533899fe4dd34a37413c63b5bef96b5c00a934dba8d4c21443d309fc16123",
-      "reason": "Both provide the same uranium compound from the conversion stage. The source reference says uranium hexafluoride by mass, while the native name specifies the uranium contained in it. The identical legacy process data suggest a shared basis, but the reference definition for the current source needs confirmation before using a one-to-one quantity.",
+      "reason": "The source labels kilograms of the compound. The native label instead counts the uranium contained in it. The source dry-mass property and the similar legacy inventories do not establish whether the source burdens were originally recalculated when the reference was labeled. Reject the one-to-one match rather than inferring a conversion factor or changing the reference. No approval is given for this quantity basis. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 14},"identity": ["uranium hexafluoride production","uranium hexafluoride","CN","kilogram"],"inventory_sha256": "baaaab10da35a2ff736231223aa80d2c05505010cab5c65ababa6920cbbc316b","metadata_sha256": "a86a05567d43d0faf317f9daa331c8842dbd871cd2b2c5982a8219663e19c36f","reference_outputs": [[1.0,true]]
         },
@@ -253727,10 +253732,10 @@
         {"exchange_counts": {"biosphere": 93,"production": 1,"technosphere": 20},"identity": ["Disposal, wood untreated, 20% water, to municipal incineration","Disposal, wood untreated, 20% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "c4d6ccf9e2d1fae9887ee89ddaeb1803f4f64f4a7b3777c07a08add10a1b6a6f","metadata_sha256": "22b3349571f29ee2e5917c18060594352dc801ed80930f161d7819d0a5283017","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hydrogen-cyanide-coproduct",
+      "disposition": "reject",
+      "family": "industrial aggregate does not verify the named coproduct allocation",
       "fingerprint": "c6f97b0c238ffe1afc69ebe18885a5129b8fd5694406a974704ce9b2a236a97d",
-      "reason": "The source supplies hydrogen cyanide allocated from a named acrylonitrile coproduct process. The UVEK dataset is aggregated and identifies an industry eco-profile. The share of this coproduct route and the allocation of its burdens in that profile still require confirmation.",
+      "reason": "The source selects a hydrogen cyanide coproduct from the named acrylonitrile inventory. The native reference is an industry eco-profile that does not identify the amount and allocated burden of that particular coproduct. Matching the positive kilogram of chemical does not verify the process-specific inventory. Reject the unrestricted substitution without changing any separate procurement approvals. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 9},"identity": ["acrylonitrile production, Sohio process","hydrogen cyanide","RER","kilogram"],"inventory_sha256": "97c5b27cc7bd188d98ebd86043ce2860e016d6bb734eeb2554ee365036011456","metadata_sha256": "9333dc343790c1c1502a120a387bafa1f74eb30d7d122f79728d6dae0b5511f3","reference_outputs": [[1.0,true]]
         },
@@ -336068,10 +336073,10 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 8},"identity": ["Uranium natural, in yellowcake, at mill","Uranium natural, in yellowcake, at mill","UA","kilogram"],"inventory_sha256": "4946400f2164711ec6ebcad239bf45a3f6a15adff0ad4d19af9b5cbaed2a9523","metadata_sha256": "25d6375c0c51110c86c559fbd248be3f9e800c2add36691a036e6848302fd509","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "uranium-content-reference-mass",
+      "disposition": "reject",
+      "family": "compound mass and contained-element mass are not interchangeable",
       "fingerprint": "780966c125007d64b41b448f27ffd82f78074682dc0866608865b4165c487797",
-      "reason": "Both provide the same uranium compound from the conversion stage. The source reference says uranium hexafluoride by mass, while the native name specifies the uranium contained in it. The identical legacy process data suggest a shared basis, but the reference definition for the current source needs confirmation before using a one-to-one quantity.",
+      "reason": "The source labels kilograms of the compound. The native label instead counts the uranium contained in it. The source dry-mass property and the similar legacy inventories do not establish whether the source burdens were originally recalculated when the reference was labeled. Reject the one-to-one match rather than inferring a conversion factor or changing the reference. No approval is given for this quantity basis. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 14},"identity": ["uranium hexafluoride production","uranium hexafluoride","US","kilogram"],"inventory_sha256": "631dce6de7735e29e768f44528f18f1dd4a2f85aad316c7b3a899a9db7c8a8b7","metadata_sha256": "a72d5432baa9e4359c3ea9f4075d3bd958e80f8a2bd61eac509a875aebfeb2ff","reference_outputs": [[1.0,true]]
         },
@@ -355697,10 +355702,10 @@
         {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "verify the stage of freight in the native plant inventory",
+      "disposition": "reject",
+      "family": "plant inventory does not verify the added road and rail stages",
       "fingerprint": "e4dd3446e9ccdc583f92402625fd966494329c9158cb5ae0ded5b71e9f874ef4",
-      "reason": "The exact records describe the same named industrial product and share a legacy plant model. Verify whether the native road and rail links beyond waste collection carry raw materials, packaging or finished product before approving the plant-to-plant crosswalk.",
+      "reason": "The two inventory names describe the same industrial product at the plant. The source records separate waste collection. The native inventory includes that service and additional road and rail freight, but does not identify those shipments as incoming materials or finished product. Reject the unrestricted plant-to-plant substitution without removing the freight or adding it to a helper. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 112},"identity": ["explosive production, tovex","explosive, tovex","RoW","kilogram"],"inventory_sha256": "c67e615384eda8bc11452a8ff0b74d7309719e572e423bcbdfe45bfdc4b42081","metadata_sha256": "7fff715b331c9d5c2a4bd9a7c6d0e94477c312ac230fc5b1067ce2dd6641d931","reference_outputs": [[1.0,true]]
         },
@@ -413191,10 +413196,10 @@
         {"exchange_counts": {"biosphere": 1,"production": 1},"identity": ["Resource correction, CuMo, copper, negative","Resource correction, CuMo, copper, negative","GLO","kilogram"],"inventory_sha256": "cf2cf8acaf6b50ce52676ae7afecdfc2c6b745bf43dcd46e285fc92395416b3c","metadata_sha256": "35d5b78b2fc0f5b9589e7c025e95295b197a8cfe52fdb9111c2bee9426bc6ac9","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "primary copper anode slime composition needs confirmation",
+      "disposition": "reject",
+      "family": "native copper anode slime does not verify the required grade or wet basis",
       "fingerprint": "c248f7c3d0288b79192ed81a088794ec8975d8b9cece821735500bb24d02ca38",
-      "reason": "Both suppliers provide raw anode slime from primary copper electrorefining on a positive kilogram basis. The source global market takes one producer at its gate and adds no delivery, so transport is not the gap. The exact source producer states the mass fractions of copper, gold, silver, selenium and tellurium. UVEK uses a different allocated copper chain and corrects a tellurium resource flow using silver ore. This is not a physical assay; downstream allocated slime inputs do not establish the grade either. The five RAWCLIC records use already allocated slime masses and keep their Chinese refining stage separate. The indicative substitution in the matched technosphere demand reduces climate change by about 39%, raises the metal/mineral resource score to about forty times the original, and raises freshwater eutrophication nearly sixfold. This is not a full foreground calculation: direct refining emissions are excluded. Silver and tellurium resource flows account for over 99% of the replacement supplier metal/mineral score. Resolve the physical grade, moisture basis and the treatment of those metal resource flows under the respective allocations before approving a replacement. The native supplier records the two resource flows directly on the raw slime process: around 57% of its characterized metals-and-minerals score comes from silver and 43% from tellurium. The ecoinvent market records neither flow directly; they enter through its upstream chain. This isolates the resource-accounting difference but does not establish equivalent raw-slime assays or justify removing those resource flows. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/23565 (source producer documentation); https://zenodo.org/records/15075067 (Au, Se, Ag and Te copper-anode-slime sheets); https://iea-pvps.org/wp-content/uploads/2022/03/Report_IEA_PVPS_T12-22-2022-ResourceUseFootprintsResidentialPV.pdf (Appendix A, allocation of tellurium resource extraction); exact ecoinvent 3.12 cut-off and UVEK 2025 read-only EF 3.1 comparison. The ecoinvent 3.7 market and exchange renames confirm that the legacy primary-copper slime is the predecessor of the current supply, but the same update revised the copper and recovery inventories and added gold and selenium to the downstream model. Published raw-slime assays from multiple refineries show variable composition; the survey average does not specify this native producer. The only other explicitly named UVEK anode slime uses Swedish electronic waste, not primary copper. The older CLIC screening result does not validate the current strict crosswalk. Additional evidence: https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=54 (section 7.2.1 and exchange renames); https://doi.org/10.3390/su18126273 (section 2.1, raw anode slime); https://clic.psi.ch/datasets/tellurium-production-from-copper-anode-slime-processing-in-china/ (published 16 November 2026 screening). The 3.10 update revised the copper chain elemental balance, including electrorefining inputs and slag processing. The Swiss process diagram distinguishes dewatered raw slime from the subsequent leached or roasted products, but is not an assay of the native UVEK reference. The exact UVEK reference exchange has no composition or moisture properties. Obtain an assay or material balance for the native kilogram, and clarify its resource corrections before approval. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=116 (copper elemental balancing); https://www.aramis.admin.ch/Default?DocumentID=61245&Load=true#page=65 (FOEN Phase II, figure 16). A read-only cradle-to-gate inventory decomposition resolves the role of the native copper correction: it subtracts copper extraction from the allocated refinery burden, leaving a positive net extraction, not a negative physical input. The direct native tellurium term is about 0.022 kg per kg of its direct silver term, matching the published allocation ratio for tellurium booked via silver. This confirms why that ratio cannot independently validate the raw slime composition. The native reference still lacks an independent silver, gold and selenium assay and moisture basis. Do not use the modeled resource terms to derive a reference-flow conversion factor or strip them from a helper. Evidence: exact UVEK 2025 copper-refinery and negative copper-resource adjustment inventories, read-only cumulative inventory decomposition, and IEA PVPS Task 12 Appendix A (resource allocation via silver).",
+      "reason": "Both suppliers provide raw anode slime from primary copper electrorefining on a positive kilogram basis. The source global market takes one producer at its gate and adds no delivery, so transport is not the gap. The exact source producer states the mass fractions of copper, gold, silver, selenium and tellurium. UVEK uses a different allocated copper chain and corrects a tellurium resource flow using silver ore. This is not a physical assay; downstream allocated slime inputs do not establish the grade either. The five RAWCLIC records use already allocated slime masses and keep their Chinese refining stage separate. The indicative substitution in the matched technosphere demand reduces climate change by about 39%, raises the metal/mineral resource score to about forty times the original, and raises freshwater eutrophication nearly sixfold. This is not a full foreground calculation: direct refining emissions are excluded. Silver and tellurium resource flows account for over 99% of the replacement supplier metal/mineral score. Resolve the physical grade, moisture basis and the treatment of those metal resource flows under the respective allocations before approving a replacement. The native supplier records the two resource flows directly on the raw slime process: around 57% of its characterized metals-and-minerals score comes from silver and 43% from tellurium. The ecoinvent market records neither flow directly; they enter through its upstream chain. This isolates the resource-accounting difference but does not establish equivalent raw-slime assays or justify removing those resource flows. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/23565 (source producer documentation); https://zenodo.org/records/15075067 (Au, Se, Ag and Te copper-anode-slime sheets); https://iea-pvps.org/wp-content/uploads/2022/03/Report_IEA_PVPS_T12-22-2022-ResourceUseFootprintsResidentialPV.pdf (Appendix A, allocation of tellurium resource extraction); exact ecoinvent 3.12 cut-off and UVEK 2025 read-only EF 3.1 comparison. The ecoinvent 3.7 market and exchange renames confirm that the legacy primary-copper slime is the predecessor of the current supply, but the same update revised the copper and recovery inventories and added gold and selenium to the downstream model. Published raw-slime assays from multiple refineries show variable composition; the survey average does not specify this native producer. The only other explicitly named UVEK anode slime uses Swedish electronic waste, not primary copper. The older CLIC screening result does not validate the current strict crosswalk. Additional evidence: https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=54 (section 7.2.1 and exchange renames); https://doi.org/10.3390/su18126273 (section 2.1, raw anode slime); https://clic.psi.ch/datasets/tellurium-production-from-copper-anode-slime-processing-in-china/ (published 16 November 2026 screening). The 3.10 update revised the copper chain elemental balance, including electrorefining inputs and slag processing. The Swiss process diagram distinguishes dewatered raw slime from the subsequent leached or roasted products, but is not an assay of the native UVEK reference. The exact UVEK reference exchange has no composition or moisture properties. Obtain an assay or material balance for the native kilogram, and clarify its resource corrections before approval. Evidence: https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=116 (copper elemental balancing); https://www.aramis.admin.ch/Default?DocumentID=61245&Load=true#page=65 (FOEN Phase II, figure 16). A read-only cradle-to-gate inventory decomposition resolves the role of the native copper correction: it subtracts copper extraction from the allocated refinery burden, leaving a positive net extraction, not a negative physical input. The direct native tellurium term is about 0.022 kg per kg of its direct silver term, matching the published allocation ratio for tellurium booked via silver. This confirms why that ratio cannot independently validate the raw slime composition. The native reference still lacks an independent silver, gold and selenium assay and moisture basis. Do not use the modeled resource terms to derive a reference-flow conversion factor or strip them from a helper. Evidence: exact UVEK 2025 copper-refinery and negative copper-resource adjustment inventories, read-only cumulative inventory decomposition, and IEA PVPS Task 12 Appendix A (resource allocation via silver). The European BAT inventory reports wet anode slime as a stream for further metal recovery. Aurubis reports applying economic allocation to its copper-electrolysis slime before modeling precious-metal refining. Neither gives a physical assay or moisture basis for this exact native reference. The candidate is rejected for the current release. Keep the missing supplier evidence explicit, and reopen only if the native raw material grade and quantity basis can be verified. Do not infer product composition from the modeled resource allocation. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf (wet slime stream); https://www.aurubis.com/dam/jcr%3A94d7abdf-f751-4ffc-8fdb-59b7a73a2401/Aurubis_Report%20LCA%20Silver%20and%20Gold%202024.pdf#page=2 (allocation, not a physical assay).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for anode slime from electrorefining of copper, anode","anode slime from electrorefining of copper, anode","GLO","kilogram"],"inventory_sha256": "4f68e27da44e14943d013d5ea88fddc46f0ef5ec76a88fdf9dda56e65120fbfe","metadata_sha256": "951ca346a0300b0cbe49c5b2a23a26ca316e493306240458ab146f1acc8ab029","reference_outputs": [[1.0,true]]
         },
@@ -438002,16 +438007,17 @@
       }
     },
     "bp-b5b268c2cc896170": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 14},"identity": ["uranium enrichment diffusion facility construction","uranium enrichment diffusion facility","US","unit"],"inventory_sha256": "816dbd56856f96b7a36d00aef7162e36f742df5689c1dca3b4f4d870dee2193c","metadata_sha256": "1af8f811d3bd7ceae257013be41943eefb00d2c81ebde8a0a927d7e7528739cc","reference_outputs": [[1.0,true]],"role": "source"
-        },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 32},"identity": ["uranium enrichment diffusion facility construction","uranium enrichment diffusion facility","RoW","unit"],"inventory_sha256": "e7302703ac8d8f0e08f0de5e060d4beeb4b8c17703d2e3955fc7dc8abdb5239d","metadata_sha256": "bf8ad4d80243f1b7064ebd9eee0fc360e6cc3566dbc31c340501473f40d17c14","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 14},"identity": ["uranium enrichment diffusion facility construction","uranium enrichment diffusion facility","US","unit"],"inventory_sha256": "816dbd56856f96b7a36d00aef7162e36f742df5689c1dca3b4f4d870dee2193c","metadata_sha256": "1af8f811d3bd7ceae257013be41943eefb00d2c81ebde8a0a927d7e7528739cc","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "enrichment facility construction",
+      "disposition": "keep",
+      "family": "construction market combines two reviewed versions of the same inventory",
       "fingerprint": "39c59cbb6c8ded276eb5be7b245749a982bb65766bea948733767ae0a6837462",
-      "reason": "The source market blends two locations, using linked construction activities with the same basic design. UVEK supplies one US plant. The suitability of that plant's regional inputs as a stand-in for the source market blend needs confirmation.",
+      "reason": "The source market combines the US and rest-of-world versions of the same legacy construction inventory. Both are separately verified against the same native construction unit, and the market adds no separate freight or service. Use the native unit at medium confidence for generic infrastructure accounting. The regional supplier and disposal mixes are not preserved. This is not an approval for an operating process. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for uranium enrichment diffusion facility","uranium enrichment diffusion facility","GLO","unit"],"inventory_sha256": "2ebcb0ee4af1d1a514a8b2265ddd460602d46ea39187f1e8925150a3bc54edc0","metadata_sha256": "1fabebb0a9795a5cba781abbadb1c95fae478ed5fabf8a89fb9a33025399602d","reference_outputs": [[1.0,true]]
         },
@@ -500092,10 +500098,10 @@
         {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 12},"identity": ["U enriched 4.0%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.0%, in fuel element for LWR, at nuclear fuel fabrication plant","DE","kilogram"],"inventory_sha256": "15eee19ff6a807d13f4f07cf6e0457bd5b023584a5ba5cbe01eecb328d84a189","metadata_sha256": "c7172b10bb31981b4a9969098e23d9441524417d54fa8c95dad06f2dca000f99","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "civilian reactor fuel blend regional composition unresolved",
+      "disposition": "reject",
+      "family": "German civilian reactor fuel inventory has a different blend",
       "fingerprint": "4f1cd9ab178c354dce8303ff199030c482b049644b1c5a104872e27941f62a52",
-      "reason": "Both references use the same reactor class, with different blend proportions. The native national mix needs verification for the source plant group.",
+      "reason": "The references describe fuel for the same civilian reactor class. Exact inventory comparison confirms that their fuel blends differ. A kilogram of the German blend cannot stand in for the specified source blend and regional supply chain. Reject this candidate. The separately reviewed Germany-to-Germany link remains intact. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["nuclear fuel element production, for boiling water reactor, UO2 4.0% & MOX","nuclear fuel element, for boiling water reactor, UO2 4.0% & MOX","RoW","kilogram"],"inventory_sha256": "53d2f960997b1d5e42e27672501fb13d95e87443ede75d6622ada7f36046b917","metadata_sha256": "c3ed9d99dd16472a2c6656c970c66225385a176fd21113b64168aa4b82105d88","reference_outputs": [[1.0,true]]
         },
@@ -551546,10 +551552,10 @@
       }
     },
     "bp-e69b03bd8e24b8ad": {
-      "disposition": "pending",
-      "family": "hydrogen cyanide at the plant",
+      "disposition": "reject",
+      "family": "industrial aggregate does not identify the specified producer route",
       "fingerprint": "87859cceed3f81c1a348b19519ca990f705c5ff432c5e0386a982b73ad7ed4c2",
-      "reason": "Both supply hydrogen cyanide at the plant. The source specifies a route, while UVEK uses an aggregated European industrial model. Production energy, feedstocks and coproduct allocation can differ. Evidence is still needed to use this European production setup for the source geography.",
+      "reason": "The source specifies a particular production route for this chemical. The native reference cites an industrial eco-profile rather than identifying the same process in this geography and its allocation boundary. The chemical and mass alone do not verify the route-specific plant inventory. Reject the current match rather than treating the aggregate as the named supplier. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 57},"identity": ["hydrogen cyanide production, BMA process","hydrogen cyanide","RoW","kilogram"],"inventory_sha256": "15b20b71aa7fcef9a92f9a7920af2b1dbd3f3e6cb2d325e9755f0e57e6b75261","metadata_sha256": "f5e04add4deedf80160e15add7a0f416e25b4021b288286bc1c1f5726d0d6939","reference_outputs": [[1.0,true]]
         },
@@ -581678,10 +581684,10 @@
       }
     },
     "bp-f347ba6569cc0387": {
-      "disposition": "pending",
-      "family": "hydrogen cyanide at the plant",
+      "disposition": "reject",
+      "family": "industrial aggregate does not identify the specified producer route",
       "fingerprint": "118940be27041d499aae46e19e7da38e14ecc97c0c801fac3b006b55fc769b8d",
-      "reason": "Both supply hydrogen cyanide at the plant. The source specifies a route, while UVEK uses an aggregated European industrial model. Production energy, feedstocks and coproduct allocation can differ. Evidence is still needed to use this European production setup for the source geography.",
+      "reason": "The source specifies a particular production route for this chemical. The native reference cites an industrial eco-profile rather than identifying the same process in this geography and its allocation boundary. The chemical and mass alone do not verify the route-specific plant inventory. Reject the current match rather than treating the aggregate as the named supplier. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 36},"identity": ["hydrogen cyanide production, Shawinigan process","hydrogen cyanide","RoW","kilogram"],"inventory_sha256": "ba0c64e1ad26fdddd7aa9a545ac4ccb939086b3d51131c006c8c1a548406ef68","metadata_sha256": "278b149e96c812e9b2a1f4e89107ec0b289d5666f9d85c0d3523167d233ccc1b","reference_outputs": [[1.0,true]]
         },
@@ -585296,10 +585302,10 @@
         {"exchange_counts": {"biosphere": 93,"production": 1,"technosphere": 20},"identity": ["Disposal, wood untreated, 20% water, to municipal incineration","Disposal, wood untreated, 20% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "c4d6ccf9e2d1fae9887ee89ddaeb1803f4f64f4a7b3777c07a08add10a1b6a6f","metadata_sha256": "22b3349571f29ee2e5917c18060594352dc801ed80930f161d7819d0a5283017","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hydrogen-cyanide-coproduct",
+      "disposition": "reject",
+      "family": "industrial aggregate does not verify the named coproduct allocation",
       "fingerprint": "64dce803faf350147ab5d2d8d04c6742ec9c5b95811576564a33891d16eff744",
-      "reason": "The source supplies hydrogen cyanide allocated from a named acrylonitrile coproduct process. The UVEK dataset is aggregated and identifies an industry eco-profile. The share of this coproduct route and the allocation of its burdens in that profile still require confirmation.",
+      "reason": "The source selects a hydrogen cyanide coproduct from the named acrylonitrile inventory. The native reference is an industry eco-profile that does not identify the amount and allocated burden of that particular coproduct. Matching the positive kilogram of chemical does not verify the process-specific inventory. Reject the unrestricted substitution without changing any separate procurement approvals. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 42},"identity": ["acrylonitrile production, Sohio process","hydrogen cyanide","RoW","kilogram"],"inventory_sha256": "e818fdbe7bad04cc22fffcbfe0e1b01e6b9033269b5389ce935a49d8ccba2aa6","metadata_sha256": "0169d72a82f98f65af05cd0eea38d8e0400a5709bfbc78189567c8abd24f58e2","reference_outputs": [[1.0,true]]
         },
