@@ -2266,8 +2266,10 @@ def test_potassium_carrier_mix_preserves_k2o_without_approving_distinct_compound
         "bp-428885e31ee9f115",
         "bp-993679aa85601eed",
         "bp-ce71d020471db047",
+        "bp-16c147abe22b322b",
+        "bp-48cf1ddbc15bef79",
+        "bp-98273ea5ce2b8f5c",
     )
-    pending = ("bp-16c147abe22b322b", "bp-48cf1ddbc15bef79", "bp-98273ea5ce2b8f5c")
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in approved))
@@ -2279,14 +2281,14 @@ def test_potassium_carrier_mix_preserves_k2o_without_approving_distinct_compound
     ] * len(approved)
     assert doc.data == original
 
-    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in rejected + pending))
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.25} for key in rejected))
     blocked = execute_background_migration(doc, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
     assert {
         i.details["rule_id"]: i.details["disposition"]
         for i in blocked.report.issues
         if i.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(rejected, "reject") | dict.fromkeys(pending, "pending")
+    } == dict.fromkeys(rejected, "reject")
 
 
 def test_naphtha_dominant_ethylene_converts_without_approving_thailands_mixed_feed():
@@ -3707,10 +3709,10 @@ def test_withdrawn_thiocyanate_market_scope_cannot_execute_after_312_normalizati
     assert doc.data == before
 
 
-def test_regional_glacial_acetic_acid_requires_a_confirmed_native_grade():
+def test_regional_glacial_acetic_acid_rejects_unverified_grade_and_coproduct_substitution():
     expected = {
-        "acetic acid grade unconfirmed for native butane oxidation": 5,
-        "acetic acid grade unconfirmed for native acetaldehyde oxidation": 5,
+        "legacy butane-oxidation acid has no verified glacial acetic-acid grade": 5,
+        "glacial acid route is not anhydride-driven coproduct inventory": 5,
     }
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     cases = {key: entry for key, entry in decisions.items() if entry.get("family") in expected}
@@ -3723,7 +3725,7 @@ def test_regional_glacial_acetic_acid_requires_a_confirmed_native_grade():
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(cases, "pending")
+    } == dict.fromkeys(cases, "reject")
     assert original.data == before
 
 
@@ -7869,7 +7871,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-cfaaba11d054ec79", "reject", id="engine-production-adds-end-of-life"),
         pytest.param("bp-b6d9dc529be86e84", "reject", id="rock-mass-to-phosphorus-equivalent"),
         pytest.param("bp-2eaef702065355c8", "reject", id="recovered-slag-stock-to-steelmaking"),
-        pytest.param("bp-510a67867a4f4539", "pending", id="zinc-concentrate-assay"),
+        pytest.param("bp-510a67867a4f4539", "reject", id="zinc-concentrate-assay"),
         pytest.param("bp-28c7b95964b6b9bd", "reject", id="cotton-finishing-includes-dyeing"),
         pytest.param("bp-35d107c23927f323", "reject", id="cotton-finishing-market-includes-dyeing"),
         pytest.param("bp-aa8b741825dce67b", "reject", id="anode-slime-grade-and-allocation"),
@@ -7962,7 +7964,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-d12604282fb2d2ff", "reject", id="cargo-cooling-to-ordinary-freight"),
         pytest.param("bp-2e187f74681aeb13", "reject", id="frozen-barge-freight-to-road"),
         pytest.param("bp-9c499d38e80b1eb4", "reject", id="all-lorry-sizes-to-one-weight-class"),
-        pytest.param("bp-830dabe2a370d5c9", "pending", id="swiss-lorry-for-brazilian-freight"),
+        pytest.param("bp-830dabe2a370d5c9", "reject", id="swiss-lorry-for-brazilian-freight"),
         pytest.param("bp-7085ee0670b7d3ea", "reject", id="nitrotoluene-to-toluene"),
         pytest.param("bp-12b23b4822d314ef", "reject", id="fishing-vessel-to-stationary-generator"),
         pytest.param("bp-db280c2ea7e24d9a", "reject", id="brazilian-delivered-kerosene-to-refinery"),
@@ -7975,17 +7977,17 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-3b891dcb97531d0d", "reject", id="no-till-drilling-market-to-conventional"),
         pytest.param("bp-6b40aa10eebc78ab", "reject", id="asparagus-fr-nursery-to-delivered"),
         pytest.param("bp-e552415a15dda2e9", "reject", id="asparagus-row-nursery-to-delivered"),
-        pytest.param("bp-dfbe906dab680ed5", "pending", id="asparagus-market-delivery-and-crown"),
+        pytest.param("bp-dfbe906dab680ed5", "reject", id="asparagus-market-delivery-and-crown"),
         pytest.param("bp-4db920c873b5258f", "reject", id="strawberry-mixed-market-to-unheated-nursery"),
         pytest.param("bp-08343f53da322af8", "reject", id="green-asparagus-market-to-cultivation"),
         pytest.param("bp-b29bf27c32f3f2aa", "reject", id="white-asparagus-market-to-cultivation"),
-        pytest.param("bp-5a7832a71391a35c", "pending", id="swiss-green-asparagus-grade-and-storage"),
+        pytest.param("bp-5a7832a71391a35c", "reject", id="swiss-green-asparagus-grade-and-storage"),
         pytest.param("bp-142872ec5b1a645d", "reject", id="white-asparagus-fr-undocumented-target-grade"),
         pytest.param("bp-147f6815647188a7", "reject", id="white-asparagus-row-undocumented-target-grade"),
         pytest.param("bp-54f59fc92712b738", "reject", id="white-asparagus-cn-undocumented-target-grade"),
         pytest.param("bp-82c5f692866fdca9", "reject", id="quebec-barite-unverified-plant-grade"),
         pytest.param("bp-efd70ebe8230741e", "reject", id="row-barite-unverified-plant-grade"),
-        pytest.param("bp-2226fca042c3267f", "pending", id="south-african-maize-feed-delivery"),
+        pytest.param("bp-2226fca042c3267f", "reject", id="south-african-maize-feed-delivery"),
         pytest.param("bp-1b97cd518d39c6e5", "reject", id="swiss-2014-log-heater-vintage"),
         pytest.param("bp-e7663bf9f7fe9304", "reject", id="row-2014-log-heater-vintage"),
         pytest.param("bp-51895fa30b9f9b85", "reject", id="swiss-2014-log-boiler-vintage"),
@@ -8110,13 +8112,13 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-625500b8ac93c30a", "reject", id="cooling-tower-landfill-market-loses-collection"),
         pytest.param("bp-a9a94478dd0ce084", "reject", id="high-speed-track-loses-lifecycle-stages"),
         pytest.param("bp-e1e9b2785ec13107", "reject", id="dry-screed-to-cured-floor"),
-        pytest.param("bp-d507a39992b3b5f1", "pending", id="global-barley-seed-moisture"),
+        pytest.param("bp-d507a39992b3b5f1", "reject", id="global-barley-seed-moisture"),
         pytest.param("bp-1824e49db175bc6e", "outside_foreground_scope", id="reinforcement-steel-sorting-freight"),
         pytest.param("bp-42192a588e3c87ba", "reject", id="calcium-nitrate-plant-to-fertiliser-nitrogen"),
         pytest.param("bp-ac280b60e4d953bf", "reject", id="ferrochromium-55-to-68-percent"),
         pytest.param("bp-3f2306d42e4ea3b9", "reject", id="pv-electrical-installation-capacity"),
         pytest.param("bp-4b5463088eceb034", "outside_foreground_scope", id="acrylic-binder-wet-mass-to-active-basis"),
-        pytest.param("bp-7ff672604adf00b7", "pending", id="acrylic-filler-solids-basis"),
+        pytest.param("bp-7ff672604adf00b7", "reject", id="acrylic-filler-solids-basis"),
         pytest.param("bp-29fc79a3a4f85e0d", "reject", id="offset-ink-gains-carrier-oil"),
         pytest.param("bp-205c5c0f21315d1f", "reject", id="whey-protein-concentrate-loses-delivery"),
         pytest.param("bp-518c921b0044e8a2", "reject", id="mechanical-oil-purification-gains-esterification"),
@@ -8128,7 +8130,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-d9aed37a6d25789d", "reject", id="ae-over-20-to-ae3"),
         pytest.param("bp-3b242b7a01d7508e", "reject", id="quebec-network-loses-medium-voltage"),
         pytest.param("bp-2b66618ff0c10885", "reject", id="photovoltaic-import-to-generic-grid-import"),
-        pytest.param("bp-a46ed29e0244d02e", "pending", id="wired-mouse-overseas-freight-scope"),
+        pytest.param("bp-a46ed29e0244d02e", "reject", id="wired-mouse-overseas-freight-scope"),
     ],
 )
 @pytest.mark.parametrize("kind", ["technosphere", "substitution"])
@@ -10103,7 +10105,7 @@ def test_building_service_and_hydropower_reference_mismatches_stop_migration(rul
     [
         ("bp-0fc05584697fef77", "reject", "assumes the lint cotton is supplied separately"),
         ("bp-341d84c3642db0f9", "reject", "only the sanforizing step"),
-        ("bp-d5621b218557d47e", "pending", "Verify the loom and fabric specification"),
+        ("bp-d5621b218557d47e", "reject", "without an established loom or fabric weight"),
     ],
 )
 def test_textile_stage_mismatches_stop_migration(rule_id, disposition, reason):

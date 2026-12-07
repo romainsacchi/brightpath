@@ -47,7 +47,6 @@ EXPECTED = {
 }
 SOURCE = BackgroundContext(TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BiosphereProfile("ecoinvent", "3.12"))
 SILICA_MARKET = "bp-dbd744f486420f56"
-SILICA_RECIPE = "train-312-silica-sand-market"
 TARGETS = {
     "2025": BackgroundContext(TechnosphereProfile("uvek", "2025", "cutoff"), BiosphereProfile("ecoinvent", "3.10")),
     "2026": BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026")),
@@ -83,7 +82,7 @@ def document(rule):
         "location": "GLO",
         "unit": "unit",
     }
-    if rule["id"] == "bp-dbd744f486420f56":
+    if rule["id"] == SILICA_MARKET:
         # The direct silica approval includes the CLIC sandblasting service.
         dataset_metadata["code"] = "acb0385488a72574e636e571a77ef702"
         process = {
@@ -134,11 +133,8 @@ def test_consent_selects_exact_supplier_preserving_type2_and_original_profile(
     assert original.context == context and original.context.background == SOURCE
     assert original.data == before
     exchange = result.value.data[0]["exchanges"][1]
-    if rule_id == SILICA_MARKET:
-        helper = next(row for row in result.value.data[1:] if row["code"] == exchange["input"][1])
-        assert helper["brightpath_conversion"]["recipe_id"] == SILICA_RECIPE
-    else:
-        assert {k: exchange[k] for k in ["name", "reference product", "location", "unit"]} == EXPECTED[rule_id]
+    assert len(result.value.data) == 1
+    assert {k: exchange[k] for k in EXPECTED[rule_id]} == EXPECTED[rule_id]
     assert all(
         exchange[k] == value
         for k, value in before[0]["exchanges"][1].items()
@@ -226,7 +222,7 @@ def test_resource_retains_explicit_heuristic_boundaries(candidate_resource):
     assert candidate_resource["target_profile"] == {"family": "uvek", "version": "2025", "system_model": "cutoff"}
     assert candidate_resource["source_profiles"] == [
         {"family": "ecoinvent", "version": version, "system_model": system}
-        for version in ["3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12"]
+        for version in ["3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12"]
         for system in ["cutoff"]
     ] + [{"family": "ecoinvent", "version": version, "system_model": "cutoff"} for version in ["3.9.1", "3.10.1"]]
 

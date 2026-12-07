@@ -92,8 +92,11 @@ def test_explicit_model_profile_keeps_omission_owner_and_separate_helper_context
     assert boundaries[0].to_dict()["details"]["inventory_source_profile"] == MODEL
 
 
+@pytest.mark.parametrize("archived", [False, True], ids=["active-recipe", "archived-recipe"])
 @pytest.mark.parametrize("changed_profile", [None, "caller_source_profile", "inventory_source_profile"])
-def test_historical_helper_replays_only_its_reviewed_biosphere_binding(historical_proxy, monkeypatch, changed_profile):
+def test_historical_helper_replays_only_its_reviewed_biosphere_binding(
+    historical_proxy, monkeypatch, changed_profile, archived
+):
     target_profile = {"family": "uvek", "version": "2026"}
     source_flow = {"name": "Original release", "categories": ["air"], "unit": "kilogram"}
     target_flow = {**source_flow, "name": "Reviewed native release"}
@@ -116,6 +119,9 @@ def test_historical_helper_replays_only_its_reviewed_biosphere_binding(historica
     assert metadata["inventory_source_profile"] == MODEL
     if changed_profile:
         metadata[changed_profile] = {**metadata[changed_profile], "version": "3.8"}
+    if archived:
+        monkeypatch.setattr(uvek_import, "load_uvek_technosphere_resource", lambda: {**historical_proxy, "recipes": {}})
+        monkeypatch.setattr(uvek_import, "load_uvek_technosphere_history", lambda: historical_proxy)
     data = [{"exchanges": deepcopy(owner["exchanges"])}]
     result = uvek_import.apply_reviewed_recipe_biosphere_bindings(
         data, [owner], target_profile, {("Reviewed native release", ("air",), "kilogram")}, MigrationPolicy.strict()
