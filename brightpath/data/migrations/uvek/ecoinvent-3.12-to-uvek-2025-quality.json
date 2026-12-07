@@ -8091,10 +8091,10 @@
         {"exchange_counts": {"biosphere": 1066,"production": 1},"identity": ["toluene diisocyanate production, ISOPA","toluene diisocyanate, ISOPA","RER","kilogram"],"inventory_sha256": "c88c769033ffacc5c96ab0f4424171c50d2ecec23d16ef5bd6c0c4262f384588","metadata_sha256": "9128c0b9709001ef70b1d63f6d1dd0cf7c8c679cf3e216adff9270853e1b3dd3","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "toluene diisocyanate production",
+      "disposition": "reject",
+      "family": "generic European TDI is not verified as the named ISOPA 2021 profile",
       "fingerprint": "d647881a48c1f6f4443f0aa371389a4137cb700c262529d694314625719e008e",
-      "reason": "The source explicitly uses the ISOPA 2021 pre-allocated industry profile. UVEK supplies the same chemical but the inspected record does not establish its profile version or allocation. Its equivalence to the named source profile remains open. The source market passes through the stated production inventory without extra delivery.",
+      "reason": "This market adds no delivery or loss to its one producer. The source explicitly specifies the 2021 ISOPA industry profile and its pre-allocation. UVEK names PlasticsEurope but does not identify that version or allocation. The recorded air inventories differ materially, including more than fivefold for fossil methane. Matching the molecule does not establish that UVEK implements the named release and acid-coproduct accounting. Reject this named-profile replacement while retaining the separately reviewed generic TDI links. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.isopa.org/wp-content/uploads/2022/09/ISOPA_Eco-profile_TDI_MDI_2021.pdf#page=6 (published 2021 allocation basis).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for toluene diisocyanate, ISOPA","toluene diisocyanate, ISOPA","RER","kilogram"],"inventory_sha256": "245ad42cc7ec123f8b90488a9fc370ee5c100a949b4496041c917c3191ca0d6d","metadata_sha256": "da49b0c025409790348d25dce3d72b2ed928c84b105b4105c9de361ceabee6cb","reference_outputs": [[1.0,true]]
         },
@@ -29968,10 +29968,10 @@
       }
     },
     "bp-0a6306fc72d4b965": {
-      "disposition": "pending",
-      "family": "phosgenation acid recovery or allocation unresolved",
+      "disposition": "reject",
+      "family": "native generic acid does not preserve the named recovered coproduct",
       "fingerprint": "97494341e6d4e8b23c3ff5a7eab7bfc73123f877b525edbb4d7a2e51a9688827",
-      "reason": "The source reaction produces hydrogen chloride, but its inventory does not establish the absorbed product quality or its merchant recovery boundary. Phosgenation HCl can be recovered for sale, recycled or further purified. Confirm which is represented before adopting the finished acid candidate. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 195% of the source climate-change score, 202% of acidification and 250% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://emis.vito.be/sites/emis.vito.be/files/pages/1125/2017/BREF_LVOC_final_draft_02-2017.pdf#page=514 (phosgenation HCl recovery and reuse).",
+      "reason": "The source labels a kilogram of active hydrochloric acid from the phenyl isocyanate process. This record does not independently verify that the coproduct is recovered and supplied as the same merchant acid. UVEK represents generic plant-gate acid, not the source recovery or allocation. Reject the process-specific substitution without inferring how hydrogen chloride is finished, sold or reused. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.isopa.org/wp-content/uploads/2022/09/ISOPA_Eco-profile_TDI_MDI_2021.pdf#page=6 (scope and importance of acid coproduct allocation in a separate industry model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 6},"identity": ["phenyl isocyanate production","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "2d9fcebf3de71708d7c62ac80a4e4c7004df39dfd6d21333f5379aa565c9515e","metadata_sha256": "5062cb442926ec400529770b4edcf0188b7d123dc2ebd7edf3d8f6ef2d54ce80","reference_outputs": [[1.0,true]]
         },
@@ -62774,10 +62774,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "boundary of the legacy unspecified active-ingredient supply needs confirmation",
+      "disposition": "reject",
+      "family": "regional storehouse freight cannot be separated from factory-gate production",
       "fingerprint": "22ce3daa0e9a3fc0a786b3d6c3c72002f9eae23dc975947c12b753e270fd7277",
-      "reason": "The generic native production recipe closely matches the active-ingredient basis of the source production links. Check whether the native storehouse freight includes the delivery of the finished ingredient or only upstream freight. For the source market, also check the functional scope after adding a specific active-ingredient supplier and separate downstream freight.",
+      "reason": "Both records use the same generic active-ingredient family and share key manufacturing assumptions. The ecoinvent producer does not add separate freight for the finished material. The native record ends at a regional storehouse and includes generic road and rail exchanges with no named endpoints. The appending of distinct delivery in the ecoinvent markets does not establish what the native storehouse already covers. Reject the unrestricted factory-gate link without removing freight or assuming it is all for incoming raw materials. This does not approve a specific formulated product or a delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions, not exact storehouse freight endpoints).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 153,"production": 1,"technosphere": 283},"identity": ["pesticide production, unspecified","pesticide, unspecified","RoW","kilogram"],"inventory_sha256": "b506d620d63cd58b0ae6bda138095e3f4f98d89e6fd4f4d030522311d262ac41","metadata_sha256": "6bd76f36e00134c2cd90e781e4e8ddf2a27ed81cf4e096d3bb89ec15f874e822","reference_outputs": [[1.0,true]]
         },
@@ -64146,10 +64146,18 @@
       }
     },
     "bp-17f973962331ca4d": {
-      "disposition": "pending",
-      "family": "liquid chlorine supply and recovery",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 16},"identity": ["Chlorine, gaseous, diaphragm cell, at plant","Chlorine, gaseous, diaphragm cell, at plant","RER","kilogram"],"inventory_sha256": "b38344ea77ab5e8fdd345d0caf3f7139299864396a6c37e8e3b73390641bb828","metadata_sha256": "e2cabf9f8226ebbd3a43e1f235b01f08cc30d7102c9a804d79c71360e9af50c1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 15},"identity": ["Chlorine, gaseous, membrane cell, at plant","Chlorine, gaseous, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "b996584acfd72058a47a5d463e8c815740d5e6544138d36dde4808e82cd46f1c","metadata_sha256": "18b4944155c294af7cde3390302f2a5af18d82f86175b7b635d53b62c880b652","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 16},"identity": ["Chlorine, gaseous, mercury cell, at plant","Chlorine, gaseous, mercury cell, at plant","RER","kilogram"],"inventory_sha256": "5b3b4a83b331237f67830229bae3508023e9573816f71adaa043e8082ebd739f","metadata_sha256": "17f59da0f89d59324f208653fbf4415f87fefad1705d0086d28ce4064b11365e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native liquid chlorine mix does not preserve the magnesium coproduct",
       "fingerprint": "99637d3e5988a2cb29aada738b6a4e5d3d13622a388df667f931191085abdae6",
-      "reason": "The source supplies liquid chlorine as a magnesium electrolysis coproduct. UVEK liquefies chlorine produced by primary chlor-alkali routes. Suitability of the allocated proxy for this coproduct is still open.",
+      "reason": "Both identify liquid chlorine, but the exact source selects the coproduct of magnesium electrolysis. The native inventory supplies a chlor-alkali mix with a separate liquefaction burden. It does not establish the same magnesium recovery, conditioning or coproduct basis. Reject this route-specific mapping without changing reviewed generic liquid chlorine procurement. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 10},"identity": ["magnesium production, electrolysis","chlorine, liquid","RoW","kilogram"],"inventory_sha256": "ad397fed0e0c3dd5d5a0e3432800abe522f7a5061b13809cf334d7d758658083","metadata_sha256": "e6461348ace5c7f3a29a90e7b0b045d00df10192f1e1db520f10b46ca185ba7c","reference_outputs": [[1.0,true]]
         },
@@ -81963,6 +81971,8 @@
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 5},"identity": ["nuclear spent fuel conditioning facility construction","nuclear spent fuel conditioning facility","CN","unit"],"inventory_sha256": "de76ea910cfec053bd715d04bdb23560150dba9976c3a13581d72d398e46891c","metadata_sha256": "56042a0590093990dcdab01285341a9c51b9c2220f49e182e7c1fa0205204fb2","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 22},"identity": ["treatment of high level radioactive waste for final repository","high level radioactive waste for final repository","RoW","cubic meter"],"inventory_sha256": "d8cf4a9b142fc9e6c0eed9fcbf240b43643a4ac68639e87fb5c1fb0eb2a0fd65","metadata_sha256": "1b8e22acf46833972c7c8a8255627a137abf2a4d91aae61496e0d831aef1320c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 6},"identity": ["welding, arc, steel","welding, arc, steel","RER","meter"],"inventory_sha256": "672c7dad77edd5ff9f8235df645e0bb211b6dda9d476f930a3496189d03629e9","metadata_sha256": "0c467bb0ed557a683e9da8990aa230ac86717b22d70cb3665389c0c651f97a04","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 7},"identity": ["Nuclear spent fuel conditioning plant","Nuclear spent fuel conditioning plant","CH","unit"],"inventory_sha256": "cf8094a560d48a0c9328844ec790cdf545ba3dea81722a832e53f0fc0b7d4b41","metadata_sha256": "c1917701c01a0cae3714ae92a7553e880b9e7c1cf6f8d79bd1a9e047ba61bdd1","reference_outputs": [[1.0,true]],"role": "target"
@@ -81978,10 +81988,10 @@
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Welding, arc, steel","Welding, arc, steel","RER","meter"],"inventory_sha256": "7f2387cc4fe65ecbd079fa864f5f916a8b68e8a0b954f8e7896294347c0073f3","metadata_sha256": "8725318220996199da948fe82566225cf8bd63cafcb8af8e5e32d8bd07b042d0","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "spent fuel haul and repository boundary need verification",
+      "disposition": "reject",
+      "family": "spent-fuel conditioning does not verify the same haul and repository reach",
       "fingerprint": "b4ae6b9b0570d10033cc984c6aa58bd533668ac2cdab11809dc9e0e1fc9eb68e",
-      "reason": "Both name the same conditioning function and corresponding repository stage. The current source describes incoming spent-fuel haul but has no separate haul in the treatment node. The native inventory includes explicit freight. Verify where that leg sits in the current ecoinvent supply chain and whether the native disposal branch covers the same conditioned waste.",
+      "reason": "The two inventories describe conditioning for geological disposal. The current source mentions inbound haul, but neither its conditioning exchanges nor its linked repository treatment has a separate freight leg. The native inventory includes explicit conditioning freight and a repository with its own separate freight. The narratives do not establish whether these native legs preserve the current source coverage or add a regional chain that should be modeled separately. Reject the unrestricted replacement without deleting freight, changing waste class or extending the named Swiss foreground approval. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.satw.ch/fileadmin/user_upload/documents/02_Themen/05_Energie/SATW-Energy-Performance-Switzerland-Report-EN.pdf#page=47 (Swiss lifecycle disposal accounting).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 51},"identity": ["treatment of spent nuclear fuel, conditioning","spent nuclear fuel","RoW","kilogram"],"inventory_sha256": "80fcfb3bbbbc092d5bfa1a5325e56dd250f02992d35f2e7585a0aa00a4b633c4","metadata_sha256": "e746abf2bf61920565705ab7a2cc328c745b65ff5d16e32b25e7a714ab0e6fed","reference_outputs": [[-1.0,true]]
         },
@@ -110884,14 +110894,15 @@
       }
     },
     "bp-2b306af8eaa5571c": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 62},"identity": ["toluene diisocyanate production","toluene diisocyanate","RoW","kilogram"],"inventory_sha256": "4615a9400d7d469a1b6221b4191fba05cc97de18e2995408a9db56ef4d1660dd","metadata_sha256": "13fa4137034e7fe3fbf90581e8dfaf6da868a5b9cc297a0c9af869030284591a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "toluene diisocyanate production",
+      "disposition": "keep",
+      "family": "TDI market passes through its already reviewed generic producer",
       "fingerprint": "f8a3d9190cf9f763891774c187a844712e8795bae479fbae63727c2a3ca290c3",
-      "reason": "Both references supply the same chemical. The source explicitly represents a regional toluene supply and a valuable hydrochloric acid co-product. The representativeness of the European profile for that regional production and allocation remains open. The source market passes through the stated production inventory without extra delivery.",
+      "reason": "The rest-of-world market forwards exactly one already reviewed plant-gate producer without separate freight, distribution losses or a second supply. The native European inventory matches the generic chemical kilogram at the plant. Its supply chain and accounting for the acid coproduct differ. Use it as a medium-confidence technology proxy, not as a regional impact estimate or as a substitute for the explicitly named ISOPA 2021 profile. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for toluene diisocyanate","toluene diisocyanate","RoW","kilogram"],"inventory_sha256": "8340c069a79fe973486bb41e14068bbe0884fd696ac1c6872468dec22af9713b","metadata_sha256": "c0bea423d4525a9b5168fa5e3cc9330a4787b370edbdc5d3a9c4d96283268b45","reference_outputs": [[1.0,true]]
         },
@@ -187029,10 +187040,10 @@
       }
     },
     "bp-4af2eb9c651a3a5f": {
-      "disposition": "pending",
-      "family": "phosgenation acid recovery or allocation unresolved",
+      "disposition": "reject",
+      "family": "native generic acid does not preserve the named recovered coproduct",
       "fingerprint": "9c63e3407980212ab9174c48d399a194ec678b247059a11cfcd5469491784239",
-      "reason": "The source reaction produces hydrogen chloride, but its inventory does not establish the absorbed product quality or its merchant recovery boundary. Phosgenation HCl can be recovered for sale, recycled or further purified. Confirm which is represented before adopting the finished acid candidate. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 146% of the source climate-change score, 154% of acidification and 286% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://emis.vito.be/sites/emis.vito.be/files/pages/1125/2017/BREF_LVOC_final_draft_02-2017.pdf#page=514 (phosgenation HCl recovery and reuse).",
+      "reason": "The source labels a kilogram of active hydrochloric acid from the phenyl isocyanate process. This record does not independently verify that the coproduct is recovered and supplied as the same merchant acid. UVEK represents generic plant-gate acid, not the source recovery or allocation. Reject the process-specific substitution without inferring how hydrogen chloride is finished, sold or reused. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.isopa.org/wp-content/uploads/2022/09/ISOPA_Eco-profile_TDI_MDI_2021.pdf#page=6 (scope and importance of acid coproduct allocation in a separate industry model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 14},"identity": ["phenyl isocyanate production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "ee4af37903b697f1d689ba997f6dd559f8c16373cb8f675316ffb503f8fc72e2","metadata_sha256": "9c8e4b7a6aaede61d23c89fbd9957efbdb4501b7c277fd39277a1123ac3c90d8","reference_outputs": [[1.0,true]]
         },
@@ -285805,10 +285816,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "pyridine compound factory gate linked to regional storehouse",
+      "disposition": "reject",
+      "family": "regional storehouse freight cannot be separated from factory-gate production",
       "fingerprint": "535038349b873a9f3ebba2dd043bf656755432c5441c986102537447aeb11994",
-      "reason": "The inventory roots agree on the active-ingredient group and several principal reagents. The native storehouse model embeds aggregate freight. Equivalent factory-gate scope remains unverified because the record does not identify which shipments are for materials and which are for the finished active ingredient.",
+      "reason": "Both records use the same generic active-ingredient family and share key manufacturing assumptions. The ecoinvent producer does not add separate freight for the finished material. The native record ends at a regional storehouse and includes generic road and rail exchanges with no named endpoints. The appending of distinct delivery in the ecoinvent markets does not establish what the native storehouse already covers. Reject the unrestricted factory-gate link without removing freight or assuming it is all for incoming raw materials. This does not approve a specific formulated product or a delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions, not exact storehouse freight endpoints).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 22},"identity": ["pyridine-compound production","pyridine-compound","RER","kilogram"],"inventory_sha256": "1dd6d5262f587d499a817562ef2b52a2d296e12e3a4235a356941c57420e869e","metadata_sha256": "3b32777ed87857a99dc53cfbcfa60cf18e0922828672b2de8c36103ecba64ba3","reference_outputs": [[1.0,true]]
         },
@@ -366301,10 +366312,22 @@
       }
     },
     "bp-968bed93fbc55002": {
-      "disposition": "pending",
-      "family": "sulfonylurea delivery boundary requires confirmation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for chlorine, liquid","chlorine, liquid","RoW","kilogram"],"inventory_sha256": "9547b7c05d22e6531413b580d2c4c16a7acc66f1d89224ab8821502559c70da3","metadata_sha256": "daa5918ebc0dffc94839321712c4392667e4a1f6a7bc48ac7bc0f6a65641480b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for chlorine, liquid","chlorine, liquid","US","kilogram"],"inventory_sha256": "feb73388619eab47be635369dd01d48b81298b3eb242897a4219ec05635da979","metadata_sha256": "d0e30438751871e76a6ceb86847185752270e223cad53342f60d00288a4080b8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Chlorine, liquid, production mix, at plant","Chlorine, liquid, production mix, at plant","RER","kilogram"],"inventory_sha256": "ad9583a6d573b876ba711aad699c4f771fc659cb404a37dae9a818f134393b95","metadata_sha256": "63a106c6808283b56bf6036bed81036a84d9d2a04c65427f4df67078085ad6d8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "regional storehouse freight cannot be separated from factory-gate production",
       "fingerprint": "c552edc565db74b474ca2c6c9ad9f95e92bd4919336088a377f4f3367d8c7eeb",
-      "reason": "The native inventory shares the source manufacturing model and key chemical inputs. It describes a regional storehouse and lists standard freight without specifying which leg those entries represent. The extent of delivery covered at the source and target interfaces remains open.",
+      "reason": "Both records use the same generic active-ingredient family and share key manufacturing assumptions. The ecoinvent producer does not add separate freight for the finished material. The native record ends at a regional storehouse and includes generic road and rail exchanges with no named endpoints. The appending of distinct delivery in the ecoinvent markets does not establish what the native storehouse already covers. Reject the unrestricted factory-gate link without removing freight or assuming it is all for incoming raw materials. This does not approve a specific formulated product or a delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions, not exact storehouse freight endpoints).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 147},"identity": ["[sulfonyl]urea-compound production","[sulfonyl]urea-compound","RoW","kilogram"],"inventory_sha256": "df409aa8058610941b5466ec53522a02845fb46093aacd775ebf9b69b08aa246","metadata_sha256": "5c6d43da3b805fadda9e8d5511c18b4945b5ddec7b627cf5e7d9205a329699aa","reference_outputs": [[1.0,true]]
         },
@@ -380420,10 +380443,10 @@
       }
     },
     "bp-9c81f373f5a46f9e": {
-      "disposition": "pending",
-      "family": "phosgenation acid recovery or allocation unresolved",
+      "disposition": "reject",
+      "family": "native generic acid does not preserve the named recovered coproduct",
       "fingerprint": "2769ca069ac4a8a9b7a650e67f50beee21b31466ce6a6562d83f9811e6cdefe6",
-      "reason": "The source explicitly describes a saleable acid coproduct, but the native proxy would replace the very low allocated source burdens. Confirm the regional finishing and allocation before adopting it. Both references use one kilogram of active HCl, not one kilogram of 30% solution. The UVEK plant-gate mix uses Mannheim and direct synthesis, not the original coproduct allocation. The UVEK supplier screen gives 524% of the source climate-change score, 369% of acidification and 1158% of water use. These are supplier scores, not impact equivalence. Evidence: Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 inventories and EF 3.1 supplier comparison. | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf (unit basis of UVEK hydrochloric acid). | https://emis.vito.be/sites/emis.vito.be/files/pages/1125/2017/BREF_LVOC_final_draft_02-2017.pdf#page=514 (phosgenation HCl recovery and reuse).",
+      "reason": "The source describes a saleable hydrochloric acid coproduct and records an active kilogram, not a kilogram of solution. The native acid is a plant-gate mix of other production routes and does not allocate its inventory to recovered acid from this process. It cannot stand in for that specific coproduct and its conditioning. Reject the generic mix for this source without changing approved acid purchases. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.isopa.org/wp-content/uploads/2022/09/ISOPA_Eco-profile_TDI_MDI_2021.pdf#page=6 (scope and importance of acid coproduct allocation in a separate industry model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 27},"identity": ["isophorondiisocyanate production","hydrochloric acid, without water, in 30% solution state","RoW","kilogram"],"inventory_sha256": "e16601081a9945ed6e8b1b7b9daec29e483799f58799ef7e0c6150f3c080afbb","metadata_sha256": "e642b8d54f0d61d7983b4910bac17c2cedd0ad71ad065c49cd8c05220cfa99df","reference_outputs": [[1.0,true]]
         },
@@ -409281,10 +409304,20 @@
       }
     },
     "bp-a8be2f7f33e17cdc": {
-      "disposition": "pending",
-      "family": "sulfonylurea delivery boundary requires confirmation",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for chlorine, liquid","chlorine, liquid","RER","kilogram"],"inventory_sha256": "62c940ec99512d0e089118553be482a2001fe609d34c7cef7fc921ca61a5c85a","metadata_sha256": "69e83aef8a99578364e99cca00d99db3f9cc8334987d626b45ff9a27b43d8cb0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Chlorine, liquid, production mix, at plant","Chlorine, liquid, production mix, at plant","RER","kilogram"],"inventory_sha256": "ad9583a6d573b876ba711aad699c4f771fc659cb404a37dae9a818f134393b95","metadata_sha256": "63a106c6808283b56bf6036bed81036a84d9d2a04c65427f4df67078085ad6d8","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "regional storehouse freight cannot be separated from factory-gate production",
       "fingerprint": "b6952ddf4b908668e7c641ab3223d3d0fb49512e3663efea9374176bf063abde",
-      "reason": "The native inventory shares the source manufacturing model and key chemical inputs. It describes a regional storehouse and lists standard freight without specifying which leg those entries represent. The extent of delivery covered at the source and target interfaces remains open.",
+      "reason": "Both records use the same generic active-ingredient family and share key manufacturing assumptions. The ecoinvent producer does not add separate freight for the finished material. The native record ends at a regional storehouse and includes generic road and rail exchanges with no named endpoints. The appending of distinct delivery in the ecoinvent markets does not establish what the native storehouse already covers. Reject the unrestricted factory-gate link without removing freight or assuming it is all for incoming raw materials. This does not approve a specific formulated product or a delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions, not exact storehouse freight endpoints).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 48},"identity": ["[sulfonyl]urea-compound production","[sulfonyl]urea-compound","RER","kilogram"],"inventory_sha256": "0daada2b9d6326c1262d98ef3f22e6b35cb72a2d67f3bb9b81508ea7bba53d1a","metadata_sha256": "4c00affc9f311443d2e89659317137b1f67959198e3fc8e9e4fa31f24cad32ea","reference_outputs": [[1.0,true]]
         },
@@ -456078,16 +456111,22 @@
       }
     },
     "bp-bd6915c9bdfd9628": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Natural gas, liquefied, at liquefaction plant","Natural gas, liquefied, at liquefaction plant","DZ","cubic meter"],"inventory_sha256": "1b38fd15a73d0226e83559a40babd09e86c587667f77dc405f6531350fef42c2","metadata_sha256": "9faff26469ac3367260417675848f0715f3c31d8c84e8246f873c3323428005a","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, tanker for liquefied natural gas, heavy fuel oil","transport, freight, sea, tanker for liquefied natural gas, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "bc8701a87236f40471ad110f26bb0a49ad4abba06aac8976e93f1bdc61b4080c","metadata_sha256": "c32a9a6073c03a8af616fe8aa94690ce4fdf189c32b2650ecbdf2353340db74a","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["natural gas production, liquefied","natural gas, liquefied","DZ","cubic meter"],"inventory_sha256": "f787fce2ff940ace1b23541f227bf8edf5a1ed4b5e25fe9de6335d4fd16a824f","metadata_sha256": "e6feb52ada7bf4677572fff4674db1ee01f99db940a6308df91bf2fe3ac6798d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Natural gas, liquefied, at liquefaction plant","Natural gas, liquefied, at liquefaction plant","DZ","cubic meter"],"inventory_sha256": "1b38fd15a73d0226e83559a40babd09e86c587667f77dc405f6531350fef42c2","metadata_sha256": "9faff26469ac3367260417675848f0715f3c31d8c84e8246f873c3323428005a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["Transport, liquefied natural gas DZ, freight ship","Transport, liquefied natural gas DZ, freight ship","OCE","ton kilometer"],"inventory_sha256": "2b26767c4c27e6b75bc6f519fb8cd7d2e58ae2c5e0af7e44c1fc87096601b46e","metadata_sha256": "791571b26a14f860c9ce3934b8007311884da7d6f2e325e01357a4dfa64517e3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "LNG origin, shipping and gas-volume basis",
-      "fingerprint": "92b2637381477d636c546aaeb48a036f46760211d214c4dad3b00cc9fed63d48",
-      "reason": "Both inventories cover Algerian liquefied gas shipped to Europe. The earlier UVEK model uses 37.2 MJ and 0.76 kg per cubic metre, while ecoinvent uses 36 MJ and 0.735 kg. The one-for-one factor needs a documented physical basis.",
+      "disposition": "keep",
+      "family": "same Algeria-to-Europe shipment on equal net-energy basis",
+      "fingerprint": "ec092e0bf70a5fafbd3f2b30028c4235cf53c77773c9b50dc64fbc51e163b2ae",
+      "net_energy_basis": {"source_mj_per_cubic_meter":36,"target_mj_per_cubic_meter":37.2},
+      "reason": "Both inventories use gas-equivalent cubic metres from Algerian liquefaction through tanker shipment, before receiving-side regasification. The exact source cubic metre represents 36 net megajoules. The native chain explicitly cites the 2021 report, whose gas basis is 37.2 net megajoules per cubic metre. Apply 36 divided by 37.2 native cubic metres per source cubic metre. The two freight demands imply the same modeled tanker distance on their published density bases, and the energy conversion preserves the modeled cargo mass and freight work within 0.1 percent. Keep the link at medium confidence. Do not use the factor for liquid tank volume or another origin or shipping route. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://esu-services.ch/fileadmin/download/publicLCI/bussa-2021-LCI%20for%20the%20gas%20distribution.pdf (Table 3.1, native net energy and density); https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf (updated ecoinvent transport boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["natural gas, liquefied, import from DZ","natural gas, liquefied","RoE","cubic meter"],"inventory_sha256": "92c3fe67b8b3a3d22c51d41ca8454427c4c5e4e6b744050aec81d2fa69557d03","metadata_sha256": "a05e2c44134e937e54aa5515af4a84b6e3b6b9136d7cd64d6fd710a22d32dbdc","reference_outputs": [[1.0,true]]
         },
@@ -462563,10 +462602,18 @@
       }
     },
     "bp-bfcb28d73ef1b328": {
-      "disposition": "pending",
-      "family": "liquid chlorine supply and recovery",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 16},"identity": ["Chlorine, gaseous, diaphragm cell, at plant","Chlorine, gaseous, diaphragm cell, at plant","RER","kilogram"],"inventory_sha256": "b38344ea77ab5e8fdd345d0caf3f7139299864396a6c37e8e3b73390641bb828","metadata_sha256": "e2cabf9f8226ebbd3a43e1f235b01f08cc30d7102c9a804d79c71360e9af50c1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 15},"identity": ["Chlorine, gaseous, membrane cell, at plant","Chlorine, gaseous, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "b996584acfd72058a47a5d463e8c815740d5e6544138d36dde4808e82cd46f1c","metadata_sha256": "18b4944155c294af7cde3390302f2a5af18d82f86175b7b635d53b62c880b652","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 16,"production": 1,"technosphere": 16},"identity": ["Chlorine, gaseous, mercury cell, at plant","Chlorine, gaseous, mercury cell, at plant","RER","kilogram"],"inventory_sha256": "5b3b4a83b331237f67830229bae3508023e9573816f71adaa043e8082ebd739f","metadata_sha256": "17f59da0f89d59324f208653fbf4415f87fefad1705d0086d28ce4064b11365e","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native liquid chlorine mix does not preserve the magnesium coproduct",
       "fingerprint": "b8d9aa7c62d912304654346ef37a4f259a29cb43e31e455b72cf6a0f9d417712",
-      "reason": "The source supplies liquid chlorine as a magnesium electrolysis coproduct. UVEK liquefies chlorine produced by primary chlor-alkali routes. Suitability of the allocated proxy for this coproduct is still open.",
+      "reason": "Both identify liquid chlorine, but the exact source selects the coproduct of magnesium electrolysis. The native inventory supplies a chlor-alkali mix with a separate liquefaction burden. It does not establish the same magnesium recovery, conditioning or coproduct basis. Reject this route-specific mapping without changing reviewed generic liquid chlorine procurement. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 7},"identity": ["magnesium production, electrolysis","chlorine, liquid","IL","kilogram"],"inventory_sha256": "99581d691e2fe83e97bf988373c9da7d68aec61ae28514aa81d646a1f690b12c","metadata_sha256": "4bc8da623805a43eb7cca3094dcbe98c39586c8ba33ade7130b2fe053b4746a3","reference_outputs": [[1.0,true]]
         },
@@ -480127,11 +480174,15 @@
     },
     "bp-c7114730f8d2f843": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for chlorine, liquid","chlorine, liquid","RER","kilogram"],"inventory_sha256": "62c940ec99512d0e089118553be482a2001fe609d34c7cef7fc921ca61a5c85a","metadata_sha256": "69e83aef8a99578364e99cca00d99db3f9cc8334987d626b45ff9a27b43d8cb0","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for sodium hydroxide, without water, in 50% solution state","sodium hydroxide, without water, in 50% solution state","RER","kilogram"],"inventory_sha256": "738e80874c28009df98d9870e2398899c777438bdda614ec686a47dfe8d3538b","metadata_sha256": "e02864605e239d2058ae9cad53080632f9838e6545935ed84ebca2f33fb66856","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","RER","ton kilometer"],"inventory_sha256": "952b481ce6997d15ad12197f47d58ca3f54eff6fb07012e957af0b16a4af2004","metadata_sha256": "db7d811d6515902affccb2873949ed5a73f50a426e04636ec92a264efab8b993","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Chlorine, liquid, production mix, at plant","Chlorine, liquid, production mix, at plant","RER","kilogram"],"inventory_sha256": "ad9583a6d573b876ba711aad699c4f771fc659cb404a37dae9a818f134393b95","metadata_sha256": "63a106c6808283b56bf6036bed81036a84d9d2a04c65427f4df67078085ad6d8","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
         },
@@ -480146,10 +480197,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "nitro-compound-proxy-delivery-scope",
+      "disposition": "reject",
+      "family": "regional storehouse freight cannot be separated from factory-gate production",
       "fingerprint": "aa70f835932b1eb1ade30cb3b1b6b7e24487a941cc607097d2eeb40fad7e5968",
-      "reason": "Both use the same generic production proxy for unspecified nitro compounds. The UVEK stock dataset contains standard freight, but its documentation does not identify which legs serve finished compounds. The two ecoinvent sources respectively include explicit distribution and stop at production.",
+      "reason": "Both records use the same generic active-ingredient family and share key manufacturing assumptions. The ecoinvent producer does not add separate freight for the finished material. The native record ends at a regional storehouse and includes generic road and rail exchanges with no named endpoints. The appending of distinct delivery in the ecoinvent markets does not establish what the native storehouse already covers. Reject the unrestricted factory-gate link without removing freight or assuming it is all for incoming raw materials. This does not approve a specific formulated product or a delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions, not exact storehouse freight endpoints).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 115,"production": 1,"technosphere": 78},"identity": ["nitro-compound production","nitro-compound","RER","kilogram"],"inventory_sha256": "a7f422e52705cdbaaedbad830350d47cfd5674a8a6952d36dbdc532c9b04125e","metadata_sha256": "5fdadd88dd16a6f632825cc2a5ff00980c15cfc83cfe5d1ab6fa158fdb0ab618","reference_outputs": [[1.0,true]]
         },
@@ -506754,10 +506805,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "pyridine compound factory gate linked to regional storehouse",
+      "disposition": "reject",
+      "family": "regional storehouse freight cannot be separated from factory-gate production",
       "fingerprint": "608d6a34700d3df4455df5a9694ee73c5517a07a8251c551c34e4421daf4dc62",
-      "reason": "The inventory roots agree on the active-ingredient group and several principal reagents. The native storehouse model embeds aggregate freight. Equivalent factory-gate scope remains unverified because the record does not identify which shipments are for materials and which are for the finished active ingredient.",
+      "reason": "Both records use the same generic active-ingredient family and share key manufacturing assumptions. The ecoinvent producer does not add separate freight for the finished material. The native record ends at a regional storehouse and includes generic road and rail exchanges with no named endpoints. The appending of distinct delivery in the ecoinvent markets does not establish what the native storehouse already covers. Reject the unrestricted factory-gate link without removing freight or assuming it is all for incoming raw materials. This does not approve a specific formulated product or a delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions, not exact storehouse freight endpoints).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 45},"identity": ["pyridine-compound production","pyridine-compound","RoW","kilogram"],"inventory_sha256": "09475229f45237add7ab55beb2a147a411be22568c2164aab580c0e7f12a4992","metadata_sha256": "f853469cddb6453a7fc7802467026f2c05cbe80e25a34850c66100654b7b4859","reference_outputs": [[1.0,true]]
         },
@@ -512448,10 +512499,10 @@
       }
     },
     "bp-d5c825b3935ae915": {
-      "disposition": "pending",
-      "family": "toluene diisocyanate production",
+      "disposition": "reject",
+      "family": "generic European TDI is not verified as the named ISOPA 2021 profile",
       "fingerprint": "4fc3dd8681207509d36365e4eabc25aab04a16e6806a6058c84c946ee79c9e56",
-      "reason": "The source explicitly uses the ISOPA 2021 pre-allocated industry profile. UVEK supplies the same chemical but the inspected record does not establish its profile version or allocation. Its equivalence to the named source profile remains open.",
+      "reason": "The source explicitly specifies the 2021 ISOPA industry profile and its pre-allocation. UVEK names PlasticsEurope but does not identify that version or allocation. The recorded air inventories differ materially, including more than fivefold for fossil methane. Matching the molecule does not establish that UVEK implements the named release and acid-coproduct accounting. Reject this named-profile replacement while retaining the separately reviewed generic TDI links. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.isopa.org/wp-content/uploads/2022/09/ISOPA_Eco-profile_TDI_MDI_2021.pdf#page=6 (published 2021 allocation basis).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1066,"production": 1},"identity": ["toluene diisocyanate production, ISOPA","toluene diisocyanate, ISOPA","RER","kilogram"],"inventory_sha256": "c88c769033ffacc5c96ab0f4424171c50d2ecec23d16ef5bd6c0c4262f384588","metadata_sha256": "9128c0b9709001ef70b1d63f6d1dd0cf7c8c679cf3e216adff9270853e1b3dd3","reference_outputs": [[1.0,true]]
         },
@@ -524592,10 +524643,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "boundary of the legacy unspecified active-ingredient supply needs confirmation",
+      "disposition": "reject",
+      "family": "regional storehouse freight cannot be separated from factory-gate production",
       "fingerprint": "9aca4855713dd77dfaee9f074fba85ebc0a0c001fe67583b7fc5ceefac752daf",
-      "reason": "The generic native production recipe closely matches the active-ingredient basis of the source production links. Check whether the native storehouse freight includes the delivery of the finished ingredient or only upstream freight. For the source market, also check the functional scope after adding a specific active-ingredient supplier and separate downstream freight.",
+      "reason": "Both records use the same generic active-ingredient family and share key manufacturing assumptions. The ecoinvent producer does not add separate freight for the finished material. The native record ends at a regional storehouse and includes generic road and rail exchanges with no named endpoints. The appending of distinct delivery in the ecoinvent markets does not establish what the native storehouse already covers. Reject the unrestricted factory-gate link without removing freight or assuming it is all for incoming raw materials. This does not approve a specific formulated product or a delivered market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions, not exact storehouse freight endpoints).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 153,"production": 1,"technosphere": 106},"identity": ["pesticide production, unspecified","pesticide, unspecified","RER","kilogram"],"inventory_sha256": "7f3b287e1dd3e58f27e6fd2f85f1797aaea65f5e72859a06e106dafca1eb96af","metadata_sha256": "fa10fad37e2b39708f62d35cf9dc865d1a47567c9ffa42cdec12aa968124326b","reference_outputs": [[1.0,true]]
         },
@@ -526287,6 +526338,8 @@
         },
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 5},"identity": ["nuclear spent fuel conditioning facility construction","nuclear spent fuel conditioning facility","CN","unit"],"inventory_sha256": "de76ea910cfec053bd715d04bdb23560150dba9976c3a13581d72d398e46891c","metadata_sha256": "56042a0590093990dcdab01285341a9c51b9c2220f49e182e7c1fa0205204fb2","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 22},"identity": ["treatment of high level radioactive waste for final repository","high level radioactive waste for final repository","RoW","cubic meter"],"inventory_sha256": "d8cf4a9b142fc9e6c0eed9fcbf240b43643a4ac68639e87fb5c1fb0eb2a0fd65","metadata_sha256": "1b8e22acf46833972c7c8a8255627a137abf2a4d91aae61496e0d831aef1320c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 6},"identity": ["welding, arc, steel","welding, arc, steel","RER","meter"],"inventory_sha256": "672c7dad77edd5ff9f8235df645e0bb211b6dda9d476f930a3496189d03629e9","metadata_sha256": "0c467bb0ed557a683e9da8990aa230ac86717b22d70cb3665389c0c651f97a04","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 7},"identity": ["Nuclear spent fuel conditioning plant","Nuclear spent fuel conditioning plant","CN","unit"],"inventory_sha256": "34d8836e9f6358635ca8685abe2ee228a6730ee18f4aff435f6c062243e70275","metadata_sha256": "52ace40dacd9d99408aba98c75c38aa1b2950b8c9af8c41439bede42ab5f65b8","reference_outputs": [[1.0,true]],"role": "target"
@@ -526304,10 +526357,10 @@
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 8},"identity": ["Welding, arc, steel","Welding, arc, steel","RER","meter"],"inventory_sha256": "7f2387cc4fe65ecbd079fa864f5f916a8b68e8a0b954f8e7896294347c0073f3","metadata_sha256": "8725318220996199da948fe82566225cf8bd63cafcb8af8e5e32d8bd07b042d0","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "spent fuel haul and repository boundary need verification",
+      "disposition": "reject",
+      "family": "spent-fuel conditioning does not verify the same haul and repository reach",
       "fingerprint": "560ac5917f8e51211885cb78c7265984f3c86d4e364f50d5e72fe657d304777b",
-      "reason": "Both name the same conditioning function and corresponding repository stage. The current source describes incoming spent-fuel haul but has no separate haul in the treatment node. The native inventory includes explicit freight. Verify where that leg sits in the current ecoinvent supply chain and whether the native disposal branch covers the same conditioned waste.",
+      "reason": "The two inventories describe conditioning for geological disposal. The current source mentions inbound haul, but neither its conditioning exchanges nor its linked repository treatment has a separate freight leg. The native inventory includes explicit conditioning freight and a repository with its own separate freight. The narratives do not establish whether these native legs preserve the current source coverage or add a regional chain that should be modeled separately. Reject the unrestricted replacement without deleting freight, changing waste class or extending the named Swiss foreground approval. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.satw.ch/fileadmin/user_upload/documents/02_Themen/05_Energie/SATW-Energy-Performance-Switzerland-Report-EN.pdf#page=47 (Swiss lifecycle disposal accounting).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["treatment of spent nuclear fuel, conditioning","spent nuclear fuel","CN","kilogram"],"inventory_sha256": "9016aedb2e40bf4bb771cdc689f95ce3b1e507ef0c16dffa60e1049c9b69b799","metadata_sha256": "8e652e3429cadb65b86afac890dfab8443b7370e05c9fa2eb09d21c969e4a95e","reference_outputs": [[-1.0,true]]
         },

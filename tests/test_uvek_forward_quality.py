@@ -4651,6 +4651,9 @@ def test_packaged_quality_review_covers_the_source_catalog():
         assert row["after"] == "direct"
         assert row["mass_basis"]["source_mass_fraction"] == 0.979
         assert row["mass_basis"]["target_mass_fraction"] == 1
+    (lng,) = (row for row in audit["records"] if row["rule_id"] == "bp-bd6915c9bdfd9628")
+    assert lng["after"] == "direct"
+    assert lng["net_energy_basis"] == {"source_mj_per_cubic_meter": 36, "target_mj_per_cubic_meter": 37.2}
 
 
 @pytest.mark.parametrize(
@@ -8010,7 +8013,6 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-5e7c6b4a20944271", "reject", id="subzero-cooling-to-chilled-water"),
         pytest.param("bp-f213645e93d8945d", "reject", id="foreign-gas-cogeneration-to-swiss-power-plant"),
         pytest.param("bp-c6fff7eac5f8eadc", "reject", id="liquefied-gas-target-omits-tanker-freight"),
-        pytest.param("bp-bd6915c9bdfd9628", "pending", id="algerian-liquefied-gas-volume-basis"),
         pytest.param("bp-6c1bfc3c83c0152f", "reject", id="south-african-heavy-fuel-oil-coal-route"),
         pytest.param("bp-333cf74abb0d212c", "reject", id="lubricating-oil-additive-grade"),
         pytest.param("bp-94a09d9a7d2e2fa9", "reject", id="row-sodium-borate-concentrate-not-mined-mineral"),
@@ -18750,3 +18752,58 @@ def test_industrial_coproducts_and_conflicting_chemical_references_stay_blocked(
     assert issues.keys() == cases.keys()
     for key, reason in cases.items():
         assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
+
+
+def test_algerian_lng_preserves_net_energy_and_generic_tdi_preserves_mass():
+    gas, tdi = ("bp-bd6915c9bdfd9628", "bp-2b306af8eaa5571c")
+    doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 3.0} for k in (gas, tdi)))
+    before = deepcopy(doc.data)
+    result = execute_background_migration(
+        doc, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before and len(result.value.data) == 1
+    _, gas_link, tdi_link = result.value.data[0]["exchanges"]
+    assert (gas_link["name"], gas_link["location"], gas_link["unit"]) == (
+        "Natural gas, liquefied, at freight ship",
+        "DZ",
+        "cubic meter",
+    )
+    assert gas_link["amount"] * 37.2 == pytest.approx(3.0 * 36.0)
+    assert (tdi_link["name"], tdi_link["location"], tdi_link["unit"], tdi_link["amount"]) == (
+        "Toluene diisocyanate, at plant",
+        "RER",
+        "kilogram",
+        3.0,
+    )
+
+
+def test_factory_gate_coproduct_and_repository_links_preserve_rejections():
+    cases = {
+        "bp-a8be2f7f33e17cdc": (1, "generic road and rail exchanges with no named endpoints"),
+        "bp-c7114730f8d2f843": (1, "generic road and rail exchanges with no named endpoints"),
+        "bp-dae4c7f94ce27931": (1, "generic road and rail exchanges with no named endpoints"),
+        "bp-73f1988d0d13d138": (1, "generic road and rail exchanges with no named endpoints"),
+        "bp-d5c825b3935ae915": (1, "does not identify that version or allocation"),
+        "bp-001031736762df88": (1, "does not identify that version or allocation"),
+        "bp-9c81f373f5a46f9e": (1, "not a kilogram of solution"),
+        "bp-0a6306fc72d4b965": (1, "does not independently verify"),
+        "bp-bfcb28d73ef1b328": (1, "a chlor-alkali mix with a separate liquefaction burden"),
+        "bp-dbd4ac0824521113": (-1, "a repository with its own separate freight"),
+        "bp-1e59a8c73287ca30": (-1, "a repository with its own separate freight"),
+    }
+    doc = foreground(
+        *({**rule(k)["source"], "type": "technosphere", "amount": sign} for k, (sign, _) in cases.items())
+    )
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    assert doc.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for k, (_, reason) in cases.items():
+        assert issues[k].details["disposition"] == "reject" and reason in issues[k].message

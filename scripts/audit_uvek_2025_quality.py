@@ -10,7 +10,7 @@ import sqlite3
 from collections import Counter, defaultdict
 from contextlib import ExitStack, closing
 from functools import cache
-from math import isclose
+from math import isclose, isfinite
 from pathlib import Path
 
 from brightpath import DATA_DIR
@@ -80,6 +80,14 @@ def candidate_kind(candidates):
     if operation == "disaggregate":
         return "disaggregation"
     return "helper" if "recipe_ref" in rule["target"] else "direct"
+
+
+def _valid_net_energy_basis(basis):
+    return (
+        isinstance(basis, dict)
+        and basis.keys() == {"source_mj_per_cubic_meter", "target_mj_per_cubic_meter"}
+        and all(type(value) in (int, float) and isfinite(value) and value > 0 for value in basis.values())
+    )
 
 
 def audit_quality(baseline_crosswalk=None):
@@ -171,6 +179,17 @@ def audit_quality(baseline_crosswalk=None):
                     ):
                         raise ValueError(f"Invalid mass-basis evidence for {rule_id}.")
                     expected_factor *= basis["source_mass_fraction"] / basis["target_mass_fraction"]
+                if "net_energy_basis" in decision:
+                    basis = decision["net_energy_basis"]
+                    if (
+                        "recipe_ref" in target
+                        or "mass_basis" in decision
+                        or identity[3] != "cubic meter"
+                        or target_unit != "cubic meter"
+                        or not _valid_net_energy_basis(basis)
+                    ):
+                        raise ValueError(f"Invalid net-energy basis evidence for {rule_id}.")
+                    expected_factor *= basis["source_mj_per_cubic_meter"] / basis["target_mj_per_cubic_meter"]
                 factor = rule.get("conversion_factor", 1.0)
                 if factor * expected_factor <= 0 or (
                     identity[3] == target_unit and not isclose(factor, expected_factor, rel_tol=1e-12)
@@ -221,7 +240,13 @@ def audit_quality(baseline_crosswalk=None):
                 **({"foregrounds": foregrounds} if foregrounds else {}),
                 **{
                     key: decisions[rule_id][key]
-                    for key in ("native_alternative", "recipe_alternative", "foreground_quantity_basis", "mass_basis")
+                    for key in (
+                        "native_alternative",
+                        "recipe_alternative",
+                        "foreground_quantity_basis",
+                        "mass_basis",
+                        "net_energy_basis",
+                    )
                     if key in decisions.get(rule_id, {})
                 },
             }

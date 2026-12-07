@@ -23716,6 +23716,14 @@ The narrower foreground approvals are unchanged.
 `NOAA monomer registry entry <https://cameochemicals.noaa.gov/report?key=CH1580>`_,
 `NIST polymer registry entry <https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE>`_.
 
+The generic rest-of-world TDI market adds no burden to its approved
+producer and retains the same native kilogram. The explicitly named
+ISOPA 2021 producer and market are different cases. The native aggregate
+does not verify the 2021 profile or its allocation to the acid coproduct.
+Its recorded fossil methane is more than five times that of the stated
+profile. The unrestricted named-profile links are rejected.
+`ISOPA 2021 allocation and reference scope <https://www.isopa.org/wp-content/uploads/2022/09/ISOPA_Eco-profile_TDI_MDI_2021.pdf#page=6>`_.
+
 The plastics review retains matching European film and pipe extrusion,
 injection moulding, calendering and fleece manufacturing energy. The retained
 fabrication links supply processing separately from bulk resin. A generic
@@ -24714,9 +24722,13 @@ accompany the packaged recipes in
 The candidate for Algerian LNG shipped to Japan is rejected. It names
 the same liquefaction origin, but the native tanker work per recorded
 cubic metre is less than half the source amount and its gas-volume
-convention is not independently verified. The separate link to Europe is still
-pending because the older UVEK reference uses different gas density and
-heating-value assumptions per cubic metre. See the
+convention is not independently verified. The separate link from Algeria
+to Europe is approved on an equal net-energy basis. Multiply the source
+gas-equivalent volume by 36 divided by 37.2 to get the native volume.
+The two inventories then agree within 0.1% on modeled cargo mass and
+tanker freight. Neither volume is a cubic metre of liquid. The factor is
+specific to this route and does not extend to terminal storage or
+regasification. See the
 `ecoinvent fuels documentation <https://support.ecoinvent.org/fuels>`_, the
 `ecoinvent change report, section 5.3.3.4 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=73>`_,
 `earlier UVEK gas transport report, Table 3.1 <https://esu-services.ch/fileadmin/download/publicLCI/bussa-2021-LCI%20for%20the%20gas%20distribution.pdf>`_,
