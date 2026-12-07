@@ -53,6 +53,16 @@ def test_archiving_is_atomic_and_preserves_all_executable_values(drift):
         assert resource == again
 
 
+def test_historical_stage_keeps_a_card_that_is_still_referenced():
+    first = next(iter(ARCHIVED))
+    resource = {"replace": [{"review_ref": first}], "reviews": deepcopy(ARCHIVED)}
+    archive_unreferenced_reviews(resource, retain_referenced=True)
+    assert resource["reviews"] == {first: ARCHIVED[first]}
+    resource["replace"].clear()
+    archive_unreferenced_reviews(resource)
+    assert resource["reviews"] == {}
+
+
 @pytest.mark.parametrize("reference", [None, "profile", "dependency", "quality", "changed"])
 def test_recipe_archival_checks_profile_dependencies_and_quality_alternatives(reference):
     archive = json.loads((DATA_DIR / "export/uvek_archived_unreferenced_recipes.json").read_text())["recipes"]

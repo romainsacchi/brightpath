@@ -1693,7 +1693,8 @@ def apply_pilot_reviews(technosphere: dict) -> None:
     else:
         from archive_uvek_unreferenced_reviews import archive_unreferenced_reviews
 
-    archive_unreferenced_reviews(technosphere)
+    # Historical reviews can still use cards that are retired only in a later stage.
+    archive_unreferenced_reviews(technosphere, retain_referenced=True)
     if __package__:
         from scripts.review_uvek_fuels_312_dependencies import apply_clic_tap_water_review
     else:

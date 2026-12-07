@@ -98,21 +98,21 @@ def referenced_review_ids(resource):
     return references
 
 
-def archive_unreferenced_reviews(resource, root=ROOT):
-    """Remove only frozen, unreferenced cards after checking all candidates."""
+def archive_unreferenced_reviews(resource, root=ROOT, *, retain_referenced=False):
+    """Remove frozen, unreferenced cards, optionally keeping cards used by an earlier review stage."""
     raw = (root / ARCHIVE_PATH).read_bytes()
     if hashlib.sha256(raw).hexdigest() != ARCHIVE_SHA256:
         raise ValueError("Archived review evidence changed; repeat review.")
     archived = json.loads(raw)["reviews"]
     references = referenced_review_ids(resource)
     reviews = resource.get("reviews", {})
-    if set(archived) & references:
+    if not retain_referenced and set(archived) & references:
         raise ValueError("An archived review is referenced; retain it and repeat review.")
     if set(reviews) - references - set(archived):
         raise ValueError("Additional unreferenced reviews need independent archival review.")
     if any(key in reviews and reviews[key] != expected for key, expected in archived.items()):
         raise ValueError("A retired review changed; repeat review before archiving.")
-    resource["reviews"] = {key: value for key, value in reviews.items() if key not in archived}
+    resource["reviews"] = {key: value for key, value in reviews.items() if key not in archived or key in references}
 
 
 def archive_unreferenced_recipes(resource, decisions, root=ROOT):
