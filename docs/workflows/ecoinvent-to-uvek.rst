@@ -523,9 +523,11 @@ untouched. Scoped approvals still run for their listed foregrounds.
 Supplier approval and helper provenance are separate checks. The CLIC
 audit only counts a generated helper when its full recipe tree is verified
 as UVEK-based, publicly documented or an explicitly reviewed input-free
-cut-off stock. Some older helpers passed the supplier review but do not
-yet meet that provenance check. A successful BrightPath conversion
-alone does not establish that a helper's coefficients can be republished.
+cut-off stock. Some older helpers passed the supplier review before
+that provenance check. Those without independent evidence no longer run.
+The regression test verifies the complete recipe tree for every approved
+default helper and every approved foreground-specific recipe, including
+helpers that the CLIC archive does not use.
 The route now blocks 45 bottom-ash treatment helpers that retain direct
 releases from the licensed source inventory, along with 39 market helpers
 that depend on those treatments. Their signed kilogram references were
@@ -569,12 +571,26 @@ market with either plant-gate treatment by default.
 `UK geothermal LCA, section 2.5 <https://discovery.ucl.ac.uk/id/eprint/10086951/5/Paulillo_Geothermal%20energy%20in%20the%20UK_AAM.pdf#page=9>`_,
 `Underground thermal-energy storage LCA, section 232.2 <https://research-portal.uu.nl/files/8255375/chp_3A10.1007_2F978_3_319_09048_1_232.pdf#page=3>`_.
 
-The final supplier-decision replay at ``fae172f`` verified 4,392 of 4,731
-CLIC records individually and 3,700 with their identified foreground
-dependencies. Both counts include 317 records already on UVEK 2025.
-All four workbook dependencies passed. The final decisions did not change
-which inventories passed. Five RAWCLIC records changed from pending to
-rejected because their anode-slime reference could not be established.
+The final replay after the helper provenance review at ``764ad06``
+verified 4,392 of 4,731 CLIC records individually and 3,700 with their
+identified foreground dependencies. Both counts include 317 records
+already on UVEK 2025. All four workbook dependencies passed. No record's
+individual or dependency-aware pass result changed compared with the
+supplier-decision replay at ``fae172f``. That earlier review rejected
+five previously pending RAWCLIC records because their anode-slime
+reference could not be established.
+
+To repeat the archive-wide verification, use CLIC release 24278693 and
+the original workbooks for the separately recorded vehicle and Premise
+dependencies:
+
+.. code-block:: console
+
+   python -m scripts.audit_clic_uvek_2025 /path/to/clic/archive \
+     --scope all --dry-runs \
+     --vehicle-workbooks /path/to/original/vehicle/workbooks \
+     --premise-workbooks /path/to/original/premise/workbooks \
+     --output /tmp/brightpath-clic-uvek-audit.json
 
 For example, the proposed raw copper anode-slime supplier remains
 blocked for the five reviewed RAWCLIC records. Published industry
