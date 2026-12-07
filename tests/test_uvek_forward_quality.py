@@ -8011,7 +8011,9 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-c6fff7eac5f8eadc", "reject", id="liquefied-gas-target-omits-tanker-freight"),
         pytest.param("bp-bd6915c9bdfd9628", "pending", id="algerian-liquefied-gas-volume-basis"),
         pytest.param("bp-6c1bfc3c83c0152f", "reject", id="south-african-heavy-fuel-oil-coal-route"),
-        pytest.param("bp-333cf74abb0d212c", "pending", id="lubricating-oil-additive-grade"),
+        pytest.param("bp-333cf74abb0d212c", "reject", id="lubricating-oil-additive-grade"),
+        pytest.param("bp-7ff672604adf00b7", "reject", id="european-acrylic-filler-binder-basis"),
+        pytest.param("bp-c36eac320e27b89d", "reject", id="row-acrylic-filler-binder-basis"),
         pytest.param("bp-c8a821585aba5f93", "reject", id="spent-cartridge-to-printed-toner"),
         pytest.param("bp-3e43100f56430f0c", "outside_foreground_scope", id="paperboard-treatment-unreviewed-use"),
         pytest.param("bp-a441e15838352c80", "reject", id="pellet-furnace-hardware-capacity"),
@@ -18319,13 +18321,15 @@ def test_named_coproduct_routes_and_chemical_grades_block_generic_proxies():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
 
 
-def test_reviewed_silicon_and_metals_preserve_supply_quantities():
+def test_reviewed_material_and_blend_links_preserve_supply_quantities():
     endpoints = {
         "bp-8f1f329ac84afcfe": ("Silicon, electronic grade, at plant", "DE"),
         "bp-9c64d2de82f56926": ("Lead concentrate, at beneficiation", "GLO"),
         "bp-ae516e4f23ddaff3": ("Silver, from combined gold-silver production, at refinery", "PE"),
         "bp-1c9c82f3ed085976": ("Gold, from combined gold-silver production, at refinery", "CL"),
         "bp-2322c6e4612155ec": ("Silver, from combined gold-silver production, at refinery", "CL"),
+        "bp-33cbe77f23a30696": ("Soybean meal, at oil mill", "BR"),
+        "bp-34b936b601292dfc": ("Petrol, two-stroke blend, at regional storage", "CH"),
     }
     original = foreground(
         *({**rule(key)["source"], "type": "technosphere", "amount": 2.25, "formula": "mass"} for key in endpoints)

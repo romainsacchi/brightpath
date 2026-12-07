@@ -943,6 +943,23 @@ links remain blocked because the proposed native mines do not match their
 feeds and recovery boundaries. A gold mine infrastructure unit also cannot
 be treated as interchangeable without a common capacity and lifetime basis.
 
+Material formulation and delivery
+--------------------------------
+
+The Brazilian soybean meal market uses the reviewed Brazilian mill at
+medium confidence for generic feed. The mill-gate proxy omits the separate
+farm delivery leg, which is small across the screened indicators. The
+global market for generic two-stroke fuel pools previously reviewed blends
+without any added market delivery. The native Swiss depot keeps the blend
+proportions, but not the source petrol supply mix.
+
+The general European lubricating oil link does not preserve the additive
+package on the source formulated oil. This rejection does not withdraw
+existing foreground-specific approvals for the generic oil proxy. Both
+general acrylic filler links are rejected because the same nominal binder
+input refers to wet binder in the source and dry acrylate in the native
+recipe. Scaling the filler itself would change the other ingredients.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

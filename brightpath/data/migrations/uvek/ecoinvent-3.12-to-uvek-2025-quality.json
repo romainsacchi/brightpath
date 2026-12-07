@@ -129331,10 +129331,30 @@
       }
     },
     "bp-333cf74abb0d212c": {
-      "disposition": "pending",
-      "family": "lubricating oil grade and distribution",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for alkylbenzene sulfonate, linear, petrochemical","alkylbenzene sulfonate, linear, petrochemical","GLO","kilogram"],"inventory_sha256": "697e08687ef84aeb04bdf0e5a98c575aa74dc2213036305de14cb153aded1734","metadata_sha256": "1da82726db2f34c30a47386010b7fb26c67297a3d3852b59a26907230bed5173","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for n-olefins","n-olefins","GLO","kilogram"],"inventory_sha256": "18263a054ce0c2301f084d715059bf36af485563181ea8dfe554972744ebfffe","metadata_sha256": "9e9b893d0ed7d15a8732e8cbb6555ac0379268b740d964072cc4b468a709b7d0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for synthetic rubber","synthetic rubber","GLO","kilogram"],"inventory_sha256": "ba656cdc0ccff4e68972e0043cf128ffc80e423f23233618c9d7a20a64cbfd36","metadata_sha256": "c6dd20fa0543ccda70ae411fde95e1d583749e7760d1a125dc4a3269a3f30a16","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for zinc oxide","zinc oxide","GLO","kilogram"],"inventory_sha256": "dbacec0d73a76dffdce7fdaec6825a6177ec9f802c02b4f4e9731318e4fa5a40","metadata_sha256": "627fd5c6bb5de51e8ae8f1636068194ca0ac109cd9a0d9955100f4b874773c78","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for diesel","diesel","RER","kilogram"],"inventory_sha256": "ef14f62ceb059a8ec25b5c7bcb8477f7c73cd961cbd277a8473d276fb5489c74","metadata_sha256": "90ccb61f799828537270e384a8b57487863bfcd6c3b59a5ca75d4804200eeb37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Chemical plant, organics","Chemical plant, organics","RER","unit"],"inventory_sha256": "a3fb03d807728075a8272837a874f366990d35aef384d3030dd50dafc004266e","metadata_sha256": "37c3203255909050a9d0e8723887bcf18a0a09348c07c392fc305c369240a7c6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 15},"identity": ["Diesel, at regional storage","Diesel, at regional storage","RER","kilogram"],"inventory_sha256": "f8c9d27404f9cfc654d66bf4eae7f60f36346cba61ae0060e78836ae37930325","metadata_sha256": "8eda5190e1d47b751c75697a0883e051595d3da2cca104bf4cc05b7194ed0d0a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, natural gas, at industrial furnace 1MW","Heat, natural gas, at industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "5ccd8c8ebfd7965c28c9f08d631ff76a8a7f690b8601ea01b53881204f9a9634","metadata_sha256": "ecc0e6d7b597513548e48b939c38cb33430f8a120188d66af4d6ee1950a0ce52","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "legacy diesel-derived lubricant does not represent the formulated oil",
       "fingerprint": "3fd7ce9b5c0e302d44f95c3b5a699f8525c25f481df56d7a0c0dd6ca41b5fd7f",
-      "reason": "The source supplies a formulated oil with named additives. UVEK uses a diesel-feedstock model. The lubricant grade and additive coverage need evidence before treating the plant outputs as equivalent.",
+      "reason": "Both references supply a liquid lubricant at the plant. The current European source explicitly includes an additive package with viscosity modifiers, dispersants, detergents and antioxidants in addition to the base oil. The legacy native inventory only models diesel feed, utilities and infrastructure. It has no additive feed or evidence that the formulation is otherwise included. Reject the general link without withdrawing the separately reviewed generic lubricant uses. Do not treat this as a measured equivalent for a specified engine oil or dose the legacy inventory with proprietary source exchange quantities. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://iris.polito.it/handle/11583/2496955 (Raimondi et al., importance of formulation versus base-oil proxy).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 15},"identity": ["lubricating oil production","lubricating oil","RER","kilogram"],"inventory_sha256": "57c55ba1ea5bd6ed734b2ca71ed2da1617782c0e69c565ceb846d49406156eeb","metadata_sha256": "46544cd7c9649cd00d2161ad9fcd12f8ab1d1c5aaca46e335a42f5ac5b952932","reference_outputs": [[1.0,true]]
         },
@@ -130631,10 +130651,25 @@
       }
     },
     "bp-33cbe77f23a30696": {
-      "disposition": "pending",
-      "family": "delivered crop product mapped to mill or plant gate",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, >32 metric ton, diesel, EURO 3","transport, freight, lorry, >32 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "2ad2aeb29b29dcfc3f60323da2e7cc594f14ae4d9737b5af32e28a02911d189e","metadata_sha256": "a0cec853b77bdac37f6e79717fc818f65a88a9e0e3160e50a4ea5e5f61f42077","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["soybean meal and crude oil production","soybean meal","BR","kilogram"],"inventory_sha256": "0ab27af4d91ff7f59bcfa5e6dd6de98b80379b5ff129484c80997b0eab74b65c","metadata_sha256": "2328b2a001a55fe6e6a0f9a451e8392e96cd97c1164a5e4534f56ab888596184","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 26,"production": 1,"technosphere": 22},"identity": ["Soybeans, at farm","Soybeans, at farm","BR","kilogram"],"inventory_sha256": "ca322fe5b3116ffccbeedb60d6262858981f466478bca366a33efbc81a79a664","metadata_sha256": "b7abd8401bb634231bb02b587381071836553e0e7d46d04635bf09239b6d2a5d","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Transport, freight, lorry, 7.5t-16t gross weight, fleet average","Transport, freight, lorry, 7.5t-16t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "b2aa9a21198382352ab75615cfc063f57e1b55328f25dcad7170a5c3e4846478","metadata_sha256": "41ea03ca11b58336b4de19849416eb8c2a152dc909f64cd532d45c0629c44e2a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "Brazilian soybean meal with a small omitted farm delivery leg",
       "fingerprint": "773416af49235dbb8de0d4afbb61f26d36dcbfd887bea296873e4d1f841df917",
-      "reason": "The ecoinvent source includes transport for delivering the product. The candidate represents production at the mill or plant and lists internal or raw-material freight. Evidence for the corresponding delivered service remains open.",
+      "reason": "The market supplies one mill product, Brazilian soybean meal including hulls, with no losses. Its producer already maps to this same native Brazilian mill product. The native endpoint includes its own soybean supply, mill allocation and incoming freight, but not the one outgoing road delivery to farms. That delivery accounts for about 0.07% of the source climate change score and less than 0.5% in each of 16 screened EF 3.1 categories. Retain the original positive kilogram for generic meal supply at medium confidence. Do not use this proxy for a specified moisture, protein or farm-delivery requirement or conflate plant freight with farm delivery. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for soybean meal","soybean meal","BR","kilogram"],"inventory_sha256": "b755a3ee50741809365c3fd96ab640084a7a53e1c0bbaf7e3cf66f63f7e8fce2","metadata_sha256": "fc577adbe4e0ed25751b0cabd0ea7ce7c3dcd965ac31cbffad8e9fb0e7c9b6c9","reference_outputs": [[1.0,true]]
         },
@@ -132776,10 +132811,25 @@
       }
     },
     "bp-34b936b601292dfc": {
-      "disposition": "pending",
-      "family": "two-stroke engine petrol blend",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["petrol blending for two-stroke engines","petrol, two-stroke blend","CH","kilogram"],"inventory_sha256": "b0f1bb931753587b457fe5ecc995a9e294c689d0e275639b797405c300a5311d","metadata_sha256": "40a750843e90fedcc88311126d00dae0603148f4c53cb52d68169c6857df69f8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["petrol blending for two-stroke engines","petrol, two-stroke blend","Europe without Switzerland","kilogram"],"inventory_sha256": "5ecff441046572b28d43ce1719d939d55eb2d833e891132af15e2f797a408b73","metadata_sha256": "4cbdf44b6f7c2474226bd2500eb45e6d569ae925a712329810c7ac6d06731683","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["petrol blending for two-stroke engines","petrol, two-stroke blend","RoW","kilogram"],"inventory_sha256": "381b5984601054ed0ae4db4a337871f7e9ddbf542155e575118d57b6a6aec387","metadata_sha256": "ab6710239c2344d2a09921c35d2f0477ab90be818ed4dcca041bf9d6bcfd08ca","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["Lubricating oil, at plant","Lubricating oil, at plant","RER","kilogram"],"inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e","metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 19},"identity": ["Petrol, at regional storage","Petrol, at regional storage","CH","kilogram"],"inventory_sha256": "d2c5b3809eeca8949535ef906e392f37066c69e3115f1151f2ba5565fb5beb00","metadata_sha256": "0128204173811992b82cfeb0a65bfa3773b6b67761a3b0abb2770869021d41a9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "two-stroke market contains only reviewed generic blends",
       "fingerprint": "afce967d092b21d223843dda5d9c8ab029712c2c24ce818a6b7c73044b50670c",
-      "reason": "The global market combines three regional sources of the two-stroke blend. The UVEK blend uses Swiss petrol supply. The Swiss market is a small share of the source and a stand-alone proxy for the global mix still needs evidence.",
+      "reason": "The market pools the same petrol and oil blend from three already reviewed blending references. There is no extra market delivery stage, loss or other fuel. The Swiss native regional stock retains the blend proportions, its own depot petrol and inbound oil delivery. It does not retain the source regional petrol sourcing or a grade-specific lubricant formulation. This is a medium-confidence match for generic two-stroke fuel by mass, not a distinct lubricant, leaner fuel blend, or combustion process. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for petrol, two-stroke blend","petrol, two-stroke blend","GLO","kilogram"],"inventory_sha256": "5ec0cdeee4452369fd0e1589bc9e8f66e63783eca22c454fd79b65414ce4a058","metadata_sha256": "d0341ecd72547fb95b0aa4bf98f99c45b1de0277538c860dfb07449fe116eab1","reference_outputs": [[1.0,true]]
         },
@@ -314601,10 +314651,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "ready-to-use acrylic filler composition needs confirmation",
+      "disposition": "reject",
+      "family": "same legacy acrylic filler recipe on different binder mass bases",
       "fingerprint": "cd99ec28efa046bf91b46d35f9347ca2e2797495b366a53731ac2efa79748300",
-      "reason": "The fillers have the same nominal input recipe, output application and plant boundary. Figure 6.9 of Kellenberger et al. identifies the native binder quantity as pure acrylate, while the source links an aqueous binder and has a separately estimated finished solids fraction. Confirm the actual solids and binder formulation in the finished references before enabling a one-to-one mapping.",
+      "reason": "The legacy filler recipes have matching nominal binder, sand, pigment and added-water entries. However, the current source binder reference explicitly records 54% dry binder per wet kilogram. The exact native binder inventory and its original recipe table book the same nominal input as dry acrylate, despite the solution wording in its name. The native ready-to-apply filler has no documented basis that reconciles the active binder and water differences. Reject the unadjusted filler link for either region. Scaling the whole filler for binder alone would also change the filler, pigment and added-water loads. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=544 (legacy acrylic filler recipe table and dry acrylate basis).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["acrylic filler production","acrylic filler","RER","kilogram"],"inventory_sha256": "649b0a254fbaa2d187c95de3c7cd99eac22cdd0bcc9dad6e6bc62a1be179426b","metadata_sha256": "5e25a4cb15237f4d23201d8a3863ad8c577493791f5974823ffbd7cb8152aa32","reference_outputs": [[1.0,true]]
         },
@@ -471088,10 +471138,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "ready-to-use acrylic filler composition needs confirmation",
+      "disposition": "reject",
+      "family": "same legacy acrylic filler recipe on different binder mass bases",
       "fingerprint": "58e91685114cb04ab4838539248909098f62c7662d464382e0d7bbbfe43fec9c",
-      "reason": "The fillers have the same nominal input recipe, output application and plant boundary. Figure 6.9 of Kellenberger et al. identifies the native binder quantity as pure acrylate, while the source links an aqueous binder and has a separately estimated finished solids fraction. Confirm the actual solids and binder formulation in the finished references before enabling a one-to-one mapping.",
+      "reason": "The legacy filler recipes have matching nominal binder, sand, pigment and added-water entries. However, the current source binder reference explicitly records 54% dry binder per wet kilogram. The exact native binder inventory and its original recipe table book the same nominal input as dry acrylate, despite the solution wording in its name. The native ready-to-apply filler has no documented basis that reconciles the active binder and water differences. Reject the unadjusted filler link for either region. Scaling the whole filler for binder alone would also change the filler, pigment and added-water loads. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=544 (legacy acrylic filler recipe table and dry acrylate basis).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 19},"identity": ["acrylic filler production","acrylic filler","RoW","kilogram"],"inventory_sha256": "bbb69caad0187bbbc2beb4237e45f242c1095de3022432fffb3d4d0d54315ff2","metadata_sha256": "cb5efbd95df4efa3e788ed51de8fa4d05b5a44880a55f678d65772a726f9f53a","reference_outputs": [[1.0,true]]
         },
