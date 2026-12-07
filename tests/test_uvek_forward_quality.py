@@ -3142,6 +3142,10 @@ def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_
         "bp-f4b7dff27a9740e7",  # Rest-of-world sealing tape
         "bp-d5621b218557d47e",  # Indian air-jet cotton weaving
         "bp-bec50cb6f1963eed",  # Rest-of-world air-jet cotton weaving
+        "bp-12f2d69b8ac67ec6",  # S500MC electric steel
+        "bp-a9dcbc52f98c769d",  # Quebec forge stock
+        "bp-16f3db49dd3d2e90",  # Chinese Pidgeon magnesium
+        "bp-a1075bec8f097292",  # Israeli carnallite magnesium
     )
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in rejected))
     before = deepcopy(doc.data)

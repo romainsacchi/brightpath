@@ -25460,6 +25460,20 @@ does not change.
 `IBO building-services inventories, sealing tape
 <https://nachhaltigwirtschaften.at/resources/hdz_pdf/endbericht_1217_baubookplus_ibo.pdf#page=53>`_.
 
+The metals review separates specific grades and processes from the
+corresponding averages. The European mixed electric steel inventory
+does not establish the specified S500MC strength and microalloy grade.
+Swiss steel for reinforcing bar also does not represent the large
+cast ingots made for forging in Quebec. The native European magnesium
+inventory is an assumed average. It does not document either the
+Chinese dolomite and ferrosilicon reduction route or the Israeli
+carnallite electrolysis route. The four production-specific candidates
+remain blocked during conversion.
+`FOEN steel inventories, sections 5.6.3 and 5.6.8
+<https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_,
+`DLR magnesium inventory, sections 3.1 and 3.3
+<https://elib.dlr.de/140926/1/2020-10-30_IMA_LCA-Study_Report_Update.pdf>`_.
+
 The road and farm review retains the same road maintenance service per
 metre-year, the manufacture and shredding of the compact car glider, and
 field operations such as manure spreading and rotary windrowing. UVEK
