@@ -22480,10 +22480,26 @@ corresponding waste markets stay blocked because they also collect the
 waste. UVEK's cement freight belongs to landfill operations. The review
 also distinguishes inert from sanitary landfill for gypsum and keeps
 unreinforced concrete sorting where both inventories send the same
-fraction to the same landfill type. Gypsum plasterboard sorting stays open
-where the placement of the UVEK truck trip needs confirmation.
+fraction to the same landfill type. The original gypsum plasterboard
+sorting inventory confirms that the UVEK truck exchange covers both
+delivery to the sorter and transport onward to landfill. The ecoinvent
+Swiss activity starts at the sorting gate, so the unchanged UVEK link
+would add collection. The rest-of-world plaster-cardboard service also
+uses a different disposal mix. For Swiss wiring waste, the native
+disposal includes a short truck haul, not the market's full road and
+rail collection. Those three direct links are blocked.
 `Doka, Residual and slag landfill models, section 7
-<https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf>`_
+<https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf>`_,
+`Doka, Building material disposal, tables 3.21–3.22
+<https://www.doka.ch/13_V_building_material_disposal.pdf>`_.
+
+The rest-of-world untreated wood sanitary landfill can use the Swiss
+sanitary landfill as a medium-confidence proxy. The published natural
+wood composition confirms the wet-mass basis behind the rounded UVEK
+label. UVEK uses its own gas and leachate treatment. The link preserves
+the whole wet kilogram and does not add waste collection.
+`Doka, Waste treatment services, Table A.4
+<https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=80>`_.
 
 The review keeps the matching incineration services for bilge oil at 90
 percent water and mineral oil at 10 percent water. It blocks the link that

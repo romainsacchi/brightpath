@@ -43501,10 +43501,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "gypsum sorting freight endpoint needs confirmation",
+      "disposition": "reject",
+      "family": "native plasterboard sorting combines inbound and outbound waste freight",
       "fingerprint": "1e5357aadcf7f0af45078b0f75f1ebaa70961d141b29a87ad9f45691ef6097af",
-      "reason": "Sorting equipment and the share sent to sanitary landfill match. The source begins at the sorting gate and links directly to a landfill process without freight. The native sorting module includes a trip to disposal facilities. Confirm whether that trip starts at the sorting line or includes collection of unsorted plasterboard.",
+      "reason": "The two Swiss processes sort the same gypsum plasterboard and send the same fraction to sanitary landfill. Doka table 3.21 identifies two truck legs in the combined native exchange: collection to the sorting plant and transfer of the disposed fraction to landfill. The source starts at the sorting gate and has no direct freight exchange. A direct substitution would add collection, which can duplicate foreground freight, as well as the explicit landfill trip. The matching sorting operation does not establish a direct service match. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.doka.ch/13_V_building_material_disposal.pdf (sections 3.4.4–3.4.5, tables 3.21–3.22).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 5},"identity": ["treatment of waste gypsum plasterboard, sorting plant","waste gypsum plasterboard","CH","kilogram"],"inventory_sha256": "b9c3c6cafc966065d74cb793b0716000b6039847a6260685050238bf85bc96a3","metadata_sha256": "037ad59f9ab3b01f458d35aa5e628898e5fa90877104c7c6c9b008b71690231f","reference_outputs": [[-1.0,true]]
         },
@@ -58748,13 +58748,23 @@
     },
     "bp-1624148d964ae6a2": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","CH","ton kilometer"],"inventory_sha256": "0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23","metadata_sha256": "f4a2e2c5a67773c519dee2b6a81bec6454ca781f496c9285b55bed312cee2cd2","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of waste electric wiring, collection for final disposal","waste electric wiring","CH","kilogram"],"inventory_sha256": "089c028065468b5edcf8533f7e6d779e963c9cbcb1649be9372680b8b330dbf3","metadata_sha256": "f47463033b90b7e6c9a4fa15eca03d721f5f97cad584ed7d2f8645c8456dbc07","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 5},"identity": ["Disposal, copper, 0% water, to municipal incineration","Disposal, copper, 0% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "fc5174618c5a3acf5b54ab04c43f63f4bcfea29944dd74d8e8ba2915f1c0ed74","metadata_sha256": "f91b1723e82a0184068c563a3c2b26fabae1f80ed3726f6492e45189897ca1f4","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, wire plastic, 3.55% water, to municipal incineration","Disposal, wire plastic, 3.55% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "44ff974d00fd2d3919b06ceb7d0560cb44fa8a291025f64166216578b1aeeb57","metadata_sha256": "a336a58325fc5099ba800c548f57c9ea11cdcf3b976ad42076a7b1a3b9f37f0b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "waste market collection boundary",
+      "disposition": "reject",
+      "family": "native cable incineration omits part of separately modelled Swiss waste collection",
       "fingerprint": "cce175b4e346c69ac99fbce20e8ed5e9424dbca988438365cef5f2d66f0bc427",
-      "reason": "The target has a matching treatment stage, with local road transport. The source market also includes outbound rail collection. It remains unclear whether the native road stage serves the same route from waste generator to treatment.",
+      "reason": "The native facility sends the matching cable insulation and copper fractions to incineration. Doka table 3.22 identifies its road trip as the direct haul from dismantling to disposal. The source market has separate road and rail collection before its treatment activity. The native road leg is a different and shorter collection model; it does not account for the explicit rail or complete road haul. Do not replace the whole Swiss treatment market with the unchanged disposal module. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.doka.ch/13_V_building_material_disposal.pdf (sections 3.4.4–3.4.5, tables 3.21–3.22).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste electric wiring","waste electric wiring","CH","kilogram"],"inventory_sha256": "c300def70a469edc4731031fa40f6e1e496181f277a4e78cd06b10cae22c4ae3","metadata_sha256": "ccdc1ce1aa6ee873451cf31a77bdfa447032fd216ff1386564a115557e8b9ab7","reference_outputs": [[-1.0,true]]
         },
@@ -86686,6 +86696,7 @@
       }
     },
     "bp-208ca3ac5bafc0dd": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 3},"identity": ["market for leachate, SLF, waste wood, untreated","leachate, SLF, waste wood, untreated","RoW","cubic meter"],"inventory_sha256": "1889a1bf675fb9db4357231090f1789d01806de13b2cfdf26daf8c5f08798795","metadata_sha256": "4616d11b95ff8a648ab7ff36cdbba10d861253cafaeffb1ec6cb97acea342804","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -86710,10 +86721,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "natural waste wood moisture at sanitary landfill needs verification",
+      "disposition": "keep",
+      "family": "same untreated wood sanitary landfill and wet mass basis",
       "fingerprint": "34073a77d290f5b4fc2440c6bdfb65eed1727ddd4ed73576c1b2450870c403c9",
-      "reason": "Both inventories use a sanitary landfill and treat the leachate. That also resolves the inconsistent source description of an unsanitary site. Verify whether the native waste mass uses the rounded water description or a different moisture basis before accepting.",
+      "reason": "Both references treat one wet kilogram of untreated natural wood in a sanitary landfill and account for leachate. The source moisture property matches the natural-wood composition in the report; the native 20% water name is a rounded description, not a separate feed recipe. The source has an inconsistent sentence recommending unsanitary landfill, but it includes sanitary landfill infrastructure and sanitary landfill leachate conditioning. The native Swiss model uses its own disposal utilities, gas and leachate treatment. Preserve the wet kilogram as a positive treatment demand. Do not use this for treated wood, open dumping or waste collection. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=80 (Table A.4, solid waste compositions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 77,"production": 1,"technosphere": 56},"identity": ["treatment of waste wood, untreated, sanitary landfill","waste wood, untreated","RoW","kilogram"],"inventory_sha256": "dd7efcc6d6c9a8038374fe5760e43c4b3c5b2b1ed7a66fcf82f72673b3decca5","metadata_sha256": "ef201680e979d4004ebff4e485b503cef2a926a4d8b44d1c321f0f5f9e82e38e","reference_outputs": [[-1.0,true]]
         },
@@ -583967,10 +583978,22 @@
       }
     },
     "bp-f4851bb114682b50": {
-      "disposition": "pending",
-      "family": "plaster-cardboard waste sorting",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste gypsum","waste gypsum","Europe without Switzerland","kilogram"],"inventory_sha256": "e4326ba45240312e0ea6d805e9529abf2e3cf0258239599c373c2acb5051ac9f","metadata_sha256": "a1353483d885c351ac6166ddeb3b38be1558962470f2db013a8c7b1b78482bc9","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste gypsum","waste gypsum","RoW","kilogram"],"inventory_sha256": "2714126ecb19cf4c173a0c26887e32a5dd4325e20202627d3a00aa7c9f73be7f","metadata_sha256": "c0deda7f3fab03c7329f7677d68a93df13f0654e4a61be2780fea26aec919a7c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 25},"identity": ["Disposal, gypsum, 19.4% water, to sanitary landfill","Disposal, gypsum, 19.4% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "980270911710ccc8d391b80fc30e6ca5333621393a7fc20a15e984fd91911451","metadata_sha256": "c56a19fe44ad6db265bcbad612e5cdeea06ee119edf0997de69696f01b5643a1","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 82,"production": 1,"technosphere": 20},"identity": ["Disposal, packaging cardboard, 19.6% water, to municipal incineration","Disposal, packaging cardboard, 19.6% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "64c7b27ed6920a6ec2d7b010b394adc7451ff5429e50b1679b191bf90fb36286","metadata_sha256": "b27c2736f5e971d823dcf9180a32f61bd16b34db72e36b452bda75879990d304","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "fixed Swiss plaster-cardboard disposal does not preserve regional destination mix",
       "fingerprint": "4e853be71e4773fc2f5031c189e36913992654cecd991ea798a3cb4e3f8c3719",
-      "reason": "The source sorts the same materials and then routes the gypsum and cardboard through regional waste markets. The fixed Swiss landfill and incineration routes need evidence as a proxy for the regional waste management mix.",
+      "reason": "Both references sort the same gypsum and cardboard waste. The rest-of-world module starts at the sorting gate and sends the disposed portions through regional gypsum and waste treatment links. The native module includes pre-sorting collection and transfers the disposed material to named Swiss sanitary landfill and incineration services. These built-in transport and disposal choices do not establish a matching rest-of-world endpoint. Reject the unchanged combined module, not the physical sorting operation. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.doka.ch/13_V_building_material_disposal.pdf (sections 3.4.4–3.4.5, tables 3.21–3.22).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 22},"identity": ["treatment of waste plaster-cardboard sandwich, sorting plant","waste plaster-cardboard sandwich","RoW","kilogram"],"inventory_sha256": "87bc854e80adb63ce4e859d79406863e86d39573ca9c5c21ad25caacbf3e770e","metadata_sha256": "42d61d554f70bf73489a388709829b16b806728a9e37d8bc113ac268a0f63bd3","reference_outputs": [[-1.0,true]]
         },

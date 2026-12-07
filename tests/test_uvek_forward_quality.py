@@ -608,6 +608,34 @@ def test_inert_sanitary_landfill_keeps_treatment_mass_without_approving_collecti
     assert not blocked.succeeded and blocked.value is market_doc
 
 
+def test_untreated_wood_sanitary_landfill_preserves_wet_mass():
+    key = "bp-208ca3ac5bafc0dd"
+    assert uvek_quality.load_uvek_quality_review()["decisions"][key]["confidence"] == "medium"
+    doc = foreground({**rule(key)["source"], "type": "technosphere", "amount": -2.5})
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    _, exc = out["exchanges"]
+    assert exc["name"] == "Disposal, wood untreated, 20% water, to sanitary landfill"
+    assert (exc["location"], exc["unit"], exc["amount"]) == ("CH", "kilogram", 2.5)
+    assert doc.data == original
+
+
+def test_waste_transport_does_not_fall_back_to_mismatched_collection_or_treatment():
+    keys = ("bp-1065225b399d986b", "bp-1624148d964ae6a2", "bp-f4851bb114682b50")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": -2.5} for key in keys))
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(keys, "reject")
+    assert doc.data == original
+
+
 def test_historical_zambian_tailings_approval_cannot_bypass_current_foreground_scope():
     from brightpath import DATA_DIR
 
