@@ -87,9 +87,12 @@ def _compiled_authoring_stage(module_name, function_name, before=False):
 
     resource = deepcopy(_authoring_base())
 
-    def capture(resource):
+    def capture(resource, *args, **kwargs):
+        # CLIC reviews also apply subsets from earlier authoring stages.
+        if function_name == "apply_clic_supplier_endpoints" and (args or kwargs):
+            return original(resource, *args, **kwargs)
         if not before:
-            original(resource)
+            original(resource, *args, **kwargs)
         raise StageCaptured
 
     setattr(module, function_name, capture)

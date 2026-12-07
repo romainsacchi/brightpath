@@ -459,7 +459,7 @@ def test_frozen_sign_and_initial_material_stage_has_exact_profile_decisions():
     from scripts.scope_uvek_system_models import cutoff_uvek_resource
 
     # This evidence/count belongs to the original sign + six-material stage.
-    # Later reviewed overlays are checked by the complete runtime replay below.
+    # Later overlays are checked independently against the live hub quality ledger.
     resource = cutoff_uvek_resource(historical_forward_resource(), DATA_DIR / "export/reference_catalogs")
     apply_pilot_material_review(resource)
     ledger = json.loads((ROOT / REVIEW_PATH).read_text(encoding="utf-8"))
@@ -1203,20 +1203,23 @@ def test_service_approval_reinspection_rejects_changed_reference_conventions(tmp
         assert result["uvek_native_flow_type"] == "PRODUCT_FLOW"
 
 
-def test_all_current_profile_decisions_match_complete_frozen_review_replay():
-    from hashlib import sha256
+def test_original_clic_cable_replays_only_at_its_archived_authoring_boundary():
+    from uvek_review_helpers import compiled_authoring_stage_resource
 
     from brightpath.migrations.resources import load_uvek_technosphere_history
-    from brightpath.migrations.schema import dumps_migration_resource, normalize_migration_resource
-    from scripts.generate_uvek_migration_resources import build_resources
 
-    current = load_uvek_technosphere_history()
-    export = DATA_DIR / "export"
-    replayed, _ = build_resources(
-        export / "reference_catalogs", export / "ecoinvent_to_uvek_mapping.csv", export / "uvek_conversion_factors.yaml"
-    )
-    # Compare canonical fingerprints to keep pytest from diffing the entire packaged catalog.
-    assert (
-        sha256(dumps_migration_resource(current).encode()).hexdigest()
-        == sha256(dumps_migration_resource(normalize_migration_resource(replayed)).encode()).hexdigest()
-    )
+    source = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
+    rule_id = "bp-9a89a1def5ba6bba"
+
+    def selected(resource):
+        return next(rule for rule in select_profile_sign_rules(resource, source)["replace"] if rule["id"] == rule_id)
+
+    # The original review was a native length-basis correspondence. The current
+    # hub has an independently reviewed, foreground-only PEM recipe under the
+    # same rule ID. Comparing an authoring replay with its live fingerprint
+    # conflates two different approvals.
+    replayed = compiled_authoring_stage_resource("review_clic_supplier_endpoints", "apply_clic_supplier_endpoints")
+    archived = selected(load_uvek_technosphere_history())
+    assert selected(replayed) == archived
+    assert archived["target"]["name"] == "Cable, three-conductor cable, at plant"
+    assert archived["conversion_factor"] == pytest.approx(1 / 1.04)

@@ -265,6 +265,11 @@ def authored_uvek_review(monkeypatch, request):
         and test_row.get("rule_id") == "bp-f1bc637c4fcf6060"
     ):
         step = ("review_uvek_heat_310_utilities", "apply_heat_310_utilities_review")
+    if (
+        module_name == "test_uvek_remaining_electricity_grids_39"
+        and request.node.originalname == "test_signed_uncertain_product_demand_keeps_native_inventory_and_final_freight"
+    ):
+        step = ("review_uvek_remaining_electricity_grids_39", "apply_remaining_electricity_grids_39_review")
     if module_name == "test_uvek_fuels_312_dependencies":
         node = request.node.originalname
         rule_id = parameters.get("rid")
@@ -455,6 +460,8 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_complete_patch_boundaries",
         "test_uvek_exact_patch_boundaries",
         "test_uvek_market_compositions",
+        "test_uvek_modal_transport",
+        "test_uvek_regional_freight",
         "test_uvek_nutrient_reference_omissions",
         "test_uvek_processing_compositions",
         "test_uvek_sewer_grids",
