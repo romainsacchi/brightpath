@@ -174660,10 +174660,31 @@
       }
     },
     "bp-45c5f9fd02d8beca": {
-      "disposition": "pending",
-      "family": "glued laminated timber",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["board, softwood, raw, kiln drying to u=20%","sawnwood, board, softwood, raw, dried (u=20%)","CA-QC","cubic meter"],"inventory_sha256": "71480b1c3457edb53d625e9770fe628dd0811a6187b9dbb03a56e4ddee84e475","metadata_sha256": "9bad42becab5bc30125cd899e298327924539c9b26dfa63cd92d687d3da5872d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for phenolic resin","phenolic resin","RoW","kilogram"],"inventory_sha256": "9b7c6a9dd1c22cd82d2e0ca43fced069de796b7c9d758844b4fc82e9ea9442f6","metadata_sha256": "699e42ae9893e744f86efec4992d7b2c2506c0c75edb4f3a26a06913cd258307","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for polyurethane, rigid foam","polyurethane, rigid foam","RoW","kilogram"],"inventory_sha256": "c6dcf031121dc3229edafc90c70b61b7dbddb25e3754592215eb3a1e99118cbf","metadata_sha256": "5ae546288b79629b8141f6cb82bae9198ca582097f69d1192e2f2960c638fc69","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["planing, board, softwood, u=20%","sawnwood, board, softwood, dried (u=20%), planed","CA-QC","cubic meter"],"inventory_sha256": "34e5ac7f77347636d0ccd4e4cdb6303d29f8155328bbec38c2c64c1bc9409f51","metadata_sha256": "8f7f02fd260ff700533fbd4dabea545b73a3f4080e2221282030e106e5612d9b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 15},"identity": ["Glued laminated timber, MUF adhesive, at plant","Glued laminated timber, MUF adhesive, at plant","CH","cubic meter"],"inventory_sha256": "d1a576ec60be1c49863d92163bd536fa49d3a9bf4d6c5d11021f05b26abfddae","metadata_sha256": "c5822df1d927d9ccda8dc6e73d3b146edfa70e7739951fa306c77f422581ef8a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 12},"identity": ["Glued laminated timber, PUR adhesive, at plant","Glued laminated timber, PUR adhesive, at plant","CH","cubic meter"],"inventory_sha256": "0dfb442669b3dd243b3138c6539e00e279ad801539a6106a31c50d91778aaaa9","metadata_sha256": "16aff075ce3c3f5b532804fa7ead8686982fb9ef31d49289f64097b991162aaa","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Methylene diphenyl diisocyanate, at plant","Methylene diphenyl diisocyanate, at plant","RER","kilogram"],"inventory_sha256": "13dab75178eb71ef48da7a0c567884e71b45e13f8a4d51905d8b268791c2febe","metadata_sha256": "5c0fc3110bc50f98f98a7ef22c2154410889be7972cd7f1efa4105548c8c991e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, dried (u=10%), at sawmill","Sawnwood, board, softwood, raw, dried (u=10%), at sawmill","RER","cubic meter"],"inventory_sha256": "3a85743ceeb1d6621e46f738f93cd1706efd7a602b2d2b5b9f6e4c88be664374","metadata_sha256": "2fb053686aa06431c9569e0d31fa0cddc5abf6b1db60fd3fbbdedeffc7dfd831","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 6},"identity": ["Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","Sawnwood, board, softwood, raw, kiln dried (u=10%), at sawmill","CH","cubic meter"],"inventory_sha256": "65f83311e6d9cabaef46e34f9e0336eaaaecea06d22758f856ddd1225ca989d4","metadata_sha256": "8cde4aca8a47750ad616c03e4d066db6c89ccbef90eb78479f450d270490a296","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "generic finished softwood glulam with predominantly polyurethane-based bonding",
       "fingerprint": "1bfc6098117790da398bb254b466541ded3408de8111274aba510451e02b7b6e",
-      "reason": "Both references supply structural glued laminated timber. UVEK uses a Swiss mix dominated by PUR adhesive. The source uses a different regional wood and adhesive inventory. Its represented adhesive mix needs confirmation.",
+      "reason": "The exact Québec record supplies factory-gate softwood glulam and identifies its dominant polyurethane input as resin even though it uses rigid foam as a background proxy. Its minor phenolic input is phenol-resorcinol-formaldehyde. The native Swiss mix is dominated by polyurethane glulam with a smaller MUF share, using a different chemical-inventory basis and comparable softwood feed volume. Mill heat, wood sources, feed drying and adhesive modelling differ. Preserve the finished structural timber volume for an unspecified glue mix. Do not infer matching adhesive quantities, exact layup, strength class, exposure class or regional forestry. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/23595 (same Québec mill and coproduct system).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 14},"identity": ["glued laminated timber production, average glue mix","glued laminated timber, average glue mix","CA-QC","cubic meter"],"inventory_sha256": "efa76e12338d1031594f8c77ce898cefc949db530c87ab2e3d2d2bb42c8f5156","metadata_sha256": "1cd3b851bdcb280c6b1a3393b1c824746078730f2957e8a1cc87dff3392a3ba5","reference_outputs": [[1.0,true]]
         },
@@ -311684,6 +311705,7 @@
       }
     },
     "bp-7e9acd563f4ca634": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sawlog and veneer log, softwood, with bark, green, measured as green volume under bark","sawlog and veneer log, softwood, with bark, green, measured as green volume under bark","CA-QC","cubic meter"],"inventory_sha256": "f3526497ac4bb4e4a0c63ffd39f391aad9c1b391f2fed735463f62bb1d68d852","metadata_sha256": "17f3ddfcd9484f4ff4a3fee6f4ba20da81a9af47c2b51b6f8e8b6b39747628bf","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -311702,12 +311724,14 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 13},"identity": ["sawing, softwood","sawnwood, softwood, raw","RoW","cubic meter"],"inventory_sha256": "c18e5d7f94c3675fdc9fa8560fa8fd7cbde475015841633ba5800ae2177159bd","metadata_sha256": "1ed6b94b4b414b3434f255d47292345a9127130c9eaabf7327e7ec111d1628e5","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","Sawlog and veneer log, softwood, sustainable forest management, measured as solid wood under bark, at forest road","CH","cubic meter"],"inventory_sha256": "ac272d5dda8a16be86cbfbfa5030c4f8730e00427495d9fc4e3eda501887f8bf","metadata_sha256": "9937559f6aefe9c3fdda26951f9db2f2c7851172d5504ab67a7c3168f2b38c06","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "global sawmill softwood mix uses a Swiss mill",
+      "disposition": "keep",
+      "family": "raw softwood market contains only reviewed mill-gate supply",
       "fingerprint": "8bac303c208455edda0fda5aa166c4f56ff04d0a41fff61a968059c6a7dc3c2e",
-      "reason": "The source market has no separate delivery. Both supply the same raw sawnwood, but the source blends four mill geographies and the native dataset uses Swiss log sourcing. The suitability of that geographic proxy remains open.",
+      "reason": "The global market supplies rough green sawn softwood by positive cubic metre before drying or planing. It contains no delivery or losses and all four mills already resolve to the same native sawmill. Their intended product and volume basis agree. The native Swiss model retains incoming log freight and uses Swiss log sourcing and its own electricity, fuel and allocation rather than the market-weighted regional burdens. Use for generic raw stock at the saw, not dried or planed timber or a geographically representative forestry mix. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf (section 3.1, sawmilling boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for sawnwood, softwood, raw","sawnwood, softwood, raw","GLO","cubic meter"],"inventory_sha256": "e75ba50ed6b3afe7bd293fd4e4f7768b0e2074305560001ee06bc55e89ce7dc6","metadata_sha256": "df7369b9f955f30f8d1006235cc8e0ea7c3288c1fbdbc917e4435725c9352615","reference_outputs": [[1.0,true]]
         },
@@ -447680,15 +447704,23 @@
     },
     "bp-b9fb547aeffa9b84": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for barium carbonate","barium carbonate","GLO","kilogram"],"inventory_sha256": "8d9e338a593ef00b42695160196b5f25bcfda185b79403b6a3d12321019cbf7d","metadata_sha256": "99ef41f4edd2f3d953617b3f77cf0a5ed743c66c1904c351dfa8f0050078a527","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for spent solvent mixture","spent solvent mixture","RoW","kilogram"],"inventory_sha256": "b289b107c2ce7b93ef87ffc9a6549b84e1602f721c4abbd71d2c1e6144d87704","metadata_sha256": "1a7cb6d90234d4b0e70668c2464de3aac1c644b68d6fc475bcecae6769ec4eee","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for waste mineral oil","waste mineral oil","RoW","kilogram"],"inventory_sha256": "e05af2e8a74b59d9a73a055f56b557b2df4d56bcae159b93ec50474faa80d7ce","metadata_sha256": "6aa1bfc69898adcd1dc3824d806fa335f86b7d2ad8f79b21522d5789d2d49ea5","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["shale quarry operation","shale","CA-QC","kilogram"],"inventory_sha256": "f951d50bd76cd3b11d17af5aa68910108230731eee18cf46faae80ca94630d86","metadata_sha256": "de33487586036f8ccb85c85bcff19ba51b40d1193e657342d651f080e9916d88","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 2},"identity": ["Clay, at mine","Clay, at mine","CH","kilogram"],"inventory_sha256": "0993e953439048ae41c9db8208e1ead9abb8309ad22158e141c824df54612006","metadata_sha256": "15038bb631ea472b24487f2f21fb3f97dab40ce3601636131dfabc5d44dda9a3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["EUR-flat pallet","EUR-flat pallet","RER","unit"],"inventory_sha256": "0ecbfdc2b270db957674beb49d10b4100fa342d7ad0c55a0cbfbd7fdb039df45","metadata_sha256": "e36c08488689eb8935539758e5bfed0073d928fad506eaabf4af118b054bff90","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "shale versus clay brick technical class",
+      "disposition": "reject",
+      "family": "the generic clay brick does not establish the Quebec shale facing-brick grade",
       "fingerprint": "cc89c43344eaa7bae885f50a45c32885280731f861d91e803ef32089fa29e99f",
-      "reason": "The materials and plant models differ. Verify that the clay brick model represents the strength, density and intended use of this shale brick per kilogram.",
+      "reason": "The Quebec activity is the local shale brick producer and the rest-of-world record extrapolates that inventory. The contemporary government records identify the sole Quebec factory with shale building and facing bricks, principally facing brick. The native European model covers generic extruded fired clay brick and includes packing. It does not establish a matching facing-brick output, exterior finish or frost grade, and does not use the documented Quebec shale and preparation inputs. The shared extrusion and firing steps establish the broad material family, not interchangeability for this named shale brick. Do not assume matched coverage per kilogram or add a generic packing helper. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.patrimoine-culturel.gouv.qc.ca/detail.do?id=190928&methode=consulter&type=bien (Quebec factory and facing-brick production); https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=165 (Part IV, Table 7.3 and brick classes).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 21},"identity": ["shale brick production","shale brick","CA-QC","kilogram"],"inventory_sha256": "f32b34c32cd038db1d549c366c85a07ce5eba5cbd42d66ee8a82536a9ea5c128","metadata_sha256": "c3ccaa051501fb6eaf01cf3cff8c1eb14aca3267e5a71f74252ad62fd813d4f1","reference_outputs": [[1.0,true]]
         },
@@ -506241,10 +506273,25 @@
       }
     },
     "bp-d3537bdd86ee0b1d": {
-      "disposition": "pending",
-      "family": "carton-board box converting service",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 15},"identity": ["carton board box production service, with offset printing","carton board box production, with offset printing","CA-QC","kilogram"],"inventory_sha256": "f4cc8b94fa8d8c55d42282d1a9feae9d5c7a263dec3b05dbbc796cc285d7468f","metadata_sha256": "3648c0def182211c77e802bac6293e15fe86db2cbdde0cd622f947addd03fd7f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 15},"identity": ["carton board box production service, with offset printing","carton board box production, with offset printing","CH","kilogram"],"inventory_sha256": "a0e48b38350de248c15089272a773159eed15ed6920a40cb15fe1d64225025bb","metadata_sha256": "f242b6541ba3030094a59ed553220d159ba753b0d6a9025d3bf9f0e68ad3ccff","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 45},"identity": ["carton board box production service, with offset printing","carton board box production, with offset printing","RoW","kilogram"],"inventory_sha256": "d37cf40d48b1f38c52c60b6f4f018d12e9cfa1c4a6dfbfc955f808eb1fb1e2d8","metadata_sha256": "c8f8156d65e3a91a9766b1feb0adf036a7a1a529775bff982e745bd4d231dc92","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for printing ink, offset, without solvent, in 47.5% solution state","printing ink, offset, without solvent, in 47.5% solution state","RER","kilogram"],"inventory_sha256": "5ac0c46abf4a6e91df587bbdb2d44f71753a9d11bc29e874d987d69d9ab74d39","metadata_sha256": "7ed65d918e633ed507c365b60ebc9909d2b03df83be0511d715cd59a40c88e09","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for printing ink, offset, without solvent, in 47.5% solution state","printing ink, offset, without solvent, in 47.5% solution state","RoW","kilogram"],"inventory_sha256": "d094827b81beabbc67f50ceca2a5d61af3ee17c2c2e057d505efc87f093a38b5","metadata_sha256": "f142113cd33d9f8392f3c56857b8068b0bb5a15b298272d88ff79af1ccf8b110","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 14},"identity": ["Printing colour, offset, 47.5% solvent, at plant","Printing colour, offset, 47.5% solvent, at plant","RER","kilogram"],"inventory_sha256": "ce23450ed43a7997e49a8fc7578697afabbb18bae4b7220de22d6cf189839aef","metadata_sha256": "539c02614e75d363b65908c8c5436c6223d65ee5d103b7168c2fb594990178c2","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "market contains only reviewed offset box-converting services",
       "fingerprint": "31b84dc0ada67c3e88b9a3123336449a634aca2086ac27b3c7aa965d96b6c754",
-      "reason": "The global market passes through offset carton-board converting services. Evidence is needed that the Swiss process and its background inventories represent the heavily non-Swiss service mix.",
+      "reason": "The market has no freight or losses in the actual exchange table. Each of its three producers has been reviewed against the same native Swiss offset service. The linked producers use offset ink and the documented offset converting yield even though the generic market description incorrectly says gravure and mentions freight. Keep the processing mass and purchase the carton-board stock separately. UVEK uses Swiss plant power, waste and heat assumptions. This does not supply finished boxes, board stock, shipping or gravure printing. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.9.1/undefined/dataset/269351/documentation (original Swiss offset service).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for carton board box production, with offset printing","carton board box production, with offset printing","GLO","kilogram"],"inventory_sha256": "5ee522fea24ff8ad4b484c60ef4bc120dc23beaf7109607663212d093d0d78ac","metadata_sha256": "fc1cafc978e4ffab2b9bbb8ca96e5834904ce7e35985943f93ce793cf7d7185b","reference_outputs": [[1.0,true]]
         },
@@ -583118,6 +583165,10 @@
     },
     "bp-f3f81e727f1f402d": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for barium carbonate","barium carbonate","GLO","kilogram"],"inventory_sha256": "8d9e338a593ef00b42695160196b5f25bcfda185b79403b6a3d12321019cbf7d","metadata_sha256": "99ef41f4edd2f3d953617b3f77cf0a5ed743c66c1904c351dfa8f0050078a527","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for shale","shale","GLO","kilogram"],"inventory_sha256": "df6f72a3957417943f3f25de914deeed9d15c9e4c7450e935d00fed826638550","metadata_sha256": "649a11cb1e3d4bfd47a29d615fbecdc42e4a8ec4dd86cb8f372ea9b54c5e6ae1","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for spent solvent mixture","spent solvent mixture","CH","kilogram"],"inventory_sha256": "16c7a4ad4ca7deb56a7f190a3111920cb9142229acc190ed55d62f8eda855fdf","metadata_sha256": "05f5de78fb9b3d0d2189a3c69836959fd9f8258a9c0b56cfc945d5dcf7059017","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for spent solvent mixture","spent solvent mixture","Europe without Switzerland","kilogram"],"inventory_sha256": "b269170989dea01a8c654ab3a38bcb46f8674a825f91ca4026c0d6f36702fdc2","metadata_sha256": "0aa8c9c05eab032500440471307f05d0920505f5821f80a77b2659d2d1724ce6","reference_outputs": [[-1.0,true]],"role": "source"
@@ -583129,12 +583180,16 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste mineral oil","waste mineral oil","Europe without Switzerland","kilogram"],"inventory_sha256": "aa615e91b4e35bd4f65420b17a2290cc229530010d671c71b080692b030a309f","metadata_sha256": "8042aa28fc6a14f3deda20ab817eb390edd32869761a057647247737d8fe6326","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for waste mineral oil","waste mineral oil","RoW","kilogram"],"inventory_sha256": "e05af2e8a74b59d9a73a055f56b557b2df4d56bcae159b93ec50474faa80d7ce","metadata_sha256": "6aa1bfc69898adcd1dc3824d806fa335f86b7d2ad8f79b21522d5789d2d49ea5","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 2},"identity": ["Clay, at mine","Clay, at mine","CH","kilogram"],"inventory_sha256": "0993e953439048ae41c9db8208e1ead9abb8309ad22158e141c824df54612006","metadata_sha256": "15038bb631ea472b24487f2f21fb3f97dab40ce3601636131dfabc5d44dda9a3","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["EUR-flat pallet","EUR-flat pallet","RER","unit"],"inventory_sha256": "0ecbfdc2b270db957674beb49d10b4100fa342d7ad0c55a0cbfbd7fdb039df45","metadata_sha256": "e36c08488689eb8935539758e5bfed0073d928fad506eaabf4af118b054bff90","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "shale versus clay brick technical class",
+      "disposition": "reject",
+      "family": "the generic clay brick does not establish the Quebec shale facing-brick grade",
       "fingerprint": "09fb23f53763926e0e64ac390fbad71b8b20c62fe7cf8d47b005972d218add86",
-      "reason": "The materials and plant models differ. Verify that the clay brick model represents the strength, density and intended use of this shale brick per kilogram.",
+      "reason": "The Quebec activity is the local shale brick producer and the rest-of-world record extrapolates that inventory. The contemporary government records identify the sole Quebec factory with shale building and facing bricks, principally facing brick. The native European model covers generic extruded fired clay brick and includes packing. It does not establish a matching facing-brick output, exterior finish or frost grade, and does not use the documented Quebec shale and preparation inputs. The shared extrusion and firing steps establish the broad material family, not interchangeability for this named shale brick. Do not assume matched coverage per kilogram or add a generic packing helper. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.patrimoine-culturel.gouv.qc.ca/detail.do?id=190928&methode=consulter&type=bien (Quebec factory and facing-brick production); https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=165 (Part IV, Table 7.3 and brick classes).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 45},"identity": ["shale brick production","shale brick","RoW","kilogram"],"inventory_sha256": "d1bf642170f414941a4e82e0b99a8d023cfb3d2ffa76d44bf98f86fca94c4bac","metadata_sha256": "09b88a1064e2b52071a73593ffdbac5315ee9bffb062575a29b9c509d7e183ab","reference_outputs": [[1.0,true]]
         },
@@ -591642,10 +591697,23 @@
       }
     },
     "bp-f7b9b462eb0fc8b9": {
-      "disposition": "pending",
-      "family": "double-sided coating service",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["coating service, melamine impregnated paper, double-sided","coating, with melamine impregnated paper","RER","square meter"],"inventory_sha256": "57086b41240801702988d30cf8976deee410b21409c8190e92ce48443d17937f","metadata_sha256": "57885ea3f42d6192281f283a04e973318708333447cc7226818e4734ca2f1972","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 18},"identity": ["coating service, melamine impregnated paper, double-sided","coating, with melamine impregnated paper","RoW","square meter"],"inventory_sha256": "f096cb8546d7d55a6cc2589ff954cc8b588eb5bc16aff3e50bd900a4a387f0ed","metadata_sha256": "8d981d0eeccfc343a2148477bb6bb2961fb16ea535029bd0b05f42386cb162ec","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for paper, melamine impregnated","paper, melamine impregnated","RER","kilogram"],"inventory_sha256": "b77639114a95952aae0d14e22e8086f2a6a53d5b7d609991d9ed0fdce6edcbd1","metadata_sha256": "91568872b2fa10b943915b8fdc1fb614ab7f9dadb98525aedf4e3d616556949f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for paper, melamine impregnated","paper, melamine impregnated","RoW","kilogram"],"inventory_sha256": "7b499b4558a0f656c2e5bf359b9a78e6c34f7688b68791c9c486791881008472","metadata_sha256": "257aecef1a035900f2a3ba3671fdcb1d8c8b9517c2f32c04d9f6cb2b7134460e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 12},"identity": ["Paper, melamine impregnated, at plant","Paper, melamine impregnated, at plant","RER","kilogram"],"inventory_sha256": "99a8a5811713b1746cdc169278c96bfac70691a9a9690ce0c1db6e29116d931c","metadata_sha256": "88ae6ea6ce2f64c7f760860fe06df850f41193b094587eec693da5d31e1d080b","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same double-sided coating service without substrate or market delivery",
       "fingerprint": "138f353a6d1d38abf76f77ccf57ee37f40b2f178fa8ce9dec8712847e3bc2878",
-      "reason": "The source market passes through regional double-sided coating services. The separate regional heat and coating stock assumptions need evidence before applying a single European proxy.",
+      "reason": "Both regional producers in the global service market already map to the same native coating process. They and the native supplier use the same impregnated paper demand for one square metre of board coated on both sides. The board is purchased separately. The market adds neither freight nor losses. Use the same treated board area, not the sum of the two faces. Native heat, electricity, upstream paper suppliers and packaging waste differ. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=145 (coating inventory, compare Table 4-9 and the implemented annex).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for coating, with melamine impregnated paper","coating, with melamine impregnated paper","GLO","square meter"],"inventory_sha256": "ed4394f0796732dbeb5ffaeb272bcdc468bb723533873469908aab50edc51956","metadata_sha256": "54d3a24a1c49bd6f3925a6e13e6496c810b8ec0dd477c5c7d23c792eb70cf2a3","reference_outputs": [[1.0,true]]
         },

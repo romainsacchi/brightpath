@@ -866,6 +866,20 @@ calculates sulfate mass from stoichiometry and documents crystallisation,
 but does not verify a finished anhydrous solid. No drying factor or
 helper is assumed.
 
+Sawmill, converting and fired-brick boundaries
+-----------------------------------------------
+
+The global markets for raw sawn softwood, double-sided melamine-paper
+coating and offset carton-box converting contain only already reviewed
+producers and add no separate delivery. Each maps to the corresponding
+native product or service at the original quantity. The wood-based
+board for coating and the carton board for box converting remain separate
+inputs. The Québec glulam producer maps to the Swiss average glue mix
+for generic structural softwood volume, without treating the adhesive
+recipes, mill energy or wood sourcing as equivalent. The Québec shale
+brick and its rest-of-world extrapolation remain blocked because the
+generic fired-clay target does not verify the shale facing-brick grade.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

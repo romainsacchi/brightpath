@@ -3187,6 +3187,8 @@ def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_
         "bp-325fde56dac75ff8",  # Anhydrous sulfate from viscose
         "bp-18080be1c2c37275",  # Chinese spodumene anhydrous sulfate
         "bp-91d9cc5180d583e9",  # Rest-of-world spodumene anhydrous sulfate
+        "bp-b9fb547aeffa9b84",  # Québec shale facing brick
+        "bp-f3f81e727f1f402d",  # Extrapolated Québec shale facing brick
         "bp-67aa7f1502f9cbf5",  # Swiss label-certified wind electricity
     )
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in rejected))
@@ -3331,8 +3333,34 @@ def test_generic_mineral_coproducts_and_cutoff_bagasse_ash_keep_mass():
     (out,) = outcome.value.data
     assert [
         (e["name"], e["reference product"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]
-    ] == [
-        (name, name, location, "kilogram", amount) for _, name, location, amount in cases
+    ] == [(name, name, location, "kilogram", amount) for _, name, location, amount in cases]
+    assert doc.data == original
+
+
+def test_reviewed_wood_and_converting_markets_preserve_their_service_units():
+    cases = (
+        ("bp-7e9acd563f4ca634", "Sawnwood, softwood, raw, at saw", "CH", "cubic meter", 1.5),
+        ("bp-45c5f9fd02d8beca", "Glued laminated timber, average glue mix, at plant", "CH", "cubic meter", 2.5),
+        ("bp-f7b9b462eb0fc8b9", "Coating, with melamine impregnated paper, double-sided", "RER", "square meter", 3.0),
+        (
+            "bp-d3537bdd86ee0b1d",
+            "xx Production of carton board boxes, offset printing, at plant",
+            "CH",
+            "kilogram",
+            4.0,
+        ),
+    )
+    quality = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(quality[key]["confidence"] == "medium" for key, *_ in cases)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, _, amount in cases)
+    )
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (name, location, unit, amount) for _, name, location, unit, amount in cases
     ]
     assert doc.data == original
 
