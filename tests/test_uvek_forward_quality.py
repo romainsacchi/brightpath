@@ -4657,6 +4657,34 @@ def test_packaged_quality_review_covers_the_source_catalog():
     assert lng["net_energy_basis"] == {"source_mj_per_cubic_meter": 36, "target_mj_per_cubic_meter": 37.2}
 
 
+def test_every_withheld_supplier_is_blocked_by_the_live_route_in_permissive_mode():
+    rows = [
+        row
+        for row in audit_quality()["records"]
+        if row["after"] in {"reject", "scoped", "pending", "unresolved", "stale"}
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    original = foreground(
+        *({**dict(zip(fields, row["source"], strict=True)), "type": "technosphere", "amount": 1} for row in rows)
+    )
+    before = original.data
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and original.data == before and not result.report.changes
+    blocked = {
+        tuple(issue.details["source"]): (issue.details["disposition"], issue.path)
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    expected = {
+        tuple(row["source"]): (
+            uvek_quality.OUTSIDE_FOREGROUND_SCOPE if row["after"] == "scoped" else row["after"],
+            f"datasets[0].exchanges[{index}]",
+        )
+        for index, row in enumerate(rows, start=1)
+    }
+    assert blocked == expected
+
+
 @pytest.mark.parametrize(
     "candidates, kind",
     [

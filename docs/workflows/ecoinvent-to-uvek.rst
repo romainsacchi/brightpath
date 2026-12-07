@@ -514,6 +514,12 @@ that no suitable supplier can exist. It means there is no approved
 replacement on the reviewed evidence. It must still block conversion of
 a foreground that needs that supplier.
 
+The route tests execute all 6,004 links approved for general use. A
+separate test tries all 19,278 rejected suppliers and all 1,251
+scope-limited suppliers from an unreviewed foreground. It verifies that
+permissive mode reports each blocked exchange and leaves the input
+untouched. Scoped approvals still run for their listed foregrounds.
+
 Supplier approval and helper provenance are separate checks. The CLIC
 audit only counts a generated helper when its full recipe tree is verified
 as UVEK-based, publicly documented or an explicitly reviewed input-free
