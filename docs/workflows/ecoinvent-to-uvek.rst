@@ -25235,11 +25235,16 @@ Swiss drilling waste market includes both of those treatments and collection.
 `Building material disposal, sections 3.4.4 and 3.4.5
 <https://www.doka.ch/13_V_building_material_disposal.pdf>`_.
 
-Conventional packed clay roof tiles retain the matching factory process.
+Conventional clay roof tiles retain the matching factory process. The
+Ecuadorian unglazed producer can also use it for generic tile mass,
+with different fuels and factory packing. This does not establish
+equivalent dimensions, installed roof coverage or glazing.
 Glazed tiles and markets that deliver finished tiles remain blocked against
 it. Wet filament winding and hand lay-up are processing services. The native
 candidates cover fibre handling or supply a complete composite with its raw
-materials. `ecoinvent filament winding documentation
+materials. `Ecuadorian construction materials study
+<https://doi.org/10.3390/su17051775>`_,
+`ecoinvent filament winding documentation
 <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/92747/documentation>`_.
 
 The battery-material review retains matching plant processes for Chilean
@@ -25568,6 +25573,28 @@ freight substitutions remain blocked.
 <https://sicv.acv.ibict.br/datasetdetail/process.xhtml?lang=en&uuid=5d7a220d-280a-471b-a972-bd1e698ce403&version=03.01.000>`_,
 `HBEFA 5.1 geographic coverage
 <https://download.hbefa.net/helpfiles/HBEFA51_help_en.pdf#page=5>`_.
+
+The Nepal onshore wind inventory can use the Swiss farm as a generic
+generation proxy. Installed capacity per kilowatt-hour is in the same
+range, although the native mix includes larger turbines and different
+yield and maintenance assumptions. The European farm cannot replace
+Swiss label-certified electricity because the native link represents
+physical generation only.
+`Swiss and European wind inventories
+<https://digitalcollection.zhaw.ch/items/b3a4822f-40fc-4ee1-b753-def28e78c0e1>`_,
+`Ecoinvent certified electricity inventories
+<https://www.dora.lib4ri.ch/psi/islandora/object/psi%3A11180/datastream/PDF/Treyer-2016-Life_cycle_inventories_of_electricity-%28published_version%29.pdf#page=5>`_.
+
+The general road construction candidate lacks matching end-of-life
+treatment of road layers and waste steel. Its separate disposal
+inventory models excavation and haulage but excludes recycling.
+The native viscose coproduct is also blocked as a replacement for
+anhydrous sodium sulfate. The reference does not establish whether
+it includes the additional step from hydrated to anhydrous salt.
+`Road infrastructure inventory structure
+<https://www.research-collection.ethz.ch/server/api/core/bitstreams/933b54b5-d04e-4982-b749-8301874402b4/content#page=5>`_,
+`Viscose plant inventory, hydrate recovery and anhydrous finishing
+<https://environmentclearance.nic.in/writereaddata/Online/TOR/18_Jul_2018_15252378372HGY7RUPFR.pdf#page=18>`_.
 
 The metals review separates specific grades and processes from the
 corresponding averages. The European mixed electric steel inventory

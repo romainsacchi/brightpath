@@ -3183,6 +3183,9 @@ def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_
         "bp-eb1f33c49f26cd40",  # US manure agitation and spreading
         "bp-ae9e77c91eb25df9",  # Specified thin Quebec strand board
         "bp-3dfde9cf9b938c69",  # Unbalanced rest-of-world ethyl acetate
+        "bp-243245b46c977317",  # Road infrastructure with wider material disposal
+        "bp-325fde56dac75ff8",  # Anhydrous sulfate from viscose
+        "bp-67aa7f1502f9cbf5",  # Swiss label-certified wind electricity
     )
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in rejected))
     before = deepcopy(doc.data)
@@ -3283,6 +3286,26 @@ def test_turbine_and_palm_variants_cannot_gain_additional_fuel_or_crop_delivery(
         for issue in outcome.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(keys, "reject")
+    assert doc.data == original
+
+
+def test_generic_wind_generation_and_unglazed_tile_keep_reference_quantities():
+    cases = (
+        ("bp-eb7df61cf86db3e2", "Electricity, at wind farm", "CH", "kilowatt hour", 2.5),
+        ("bp-f3ea92616b7f46b8", "Roof tile, at plant", "RER", "kilogram", 1.7),
+    )
+    quality = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(quality[key]["confidence"] == "medium" for key, *_ in cases)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, _, amount in cases)
+    )
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (name, location, unit, amount) for _, name, location, unit, amount in cases
+    ]
     assert doc.data == original
 
 

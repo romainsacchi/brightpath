@@ -95724,13 +95724,15 @@
         },
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, road","Disposal, road","RER","meter-year"],"inventory_sha256": "40c37881b3e1ba2851218d591012a475d9b1b485f97521b23f27acbefb0ea40e","metadata_sha256": "100160658b80cadf386eda91a2841dcc63379a795a037e616f4d493a3cc33b48","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 17},"identity": ["Gravel, crushed, at mine","Gravel, crushed, at mine","CH","kilogram"],"inventory_sha256": "cae8d5c8677ab05c362fb75461b896d63e08f8ba9c7558377c3cdbbb3b3a5288","metadata_sha256": "1be6d1ecc48d2475593cd5e30a31ee0afe71bdbd3a94f07062b5f7e128c849ef","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "road-decommissioning-boundary",
+      "disposition": "reject",
+      "family": "native road infrastructure does not cover the same end-of-life package",
       "fingerprint": "7da9981d78ecc789ca344823c5e9c82ffdce5f4e76176ce886b4deebc11b52bb",
-      "reason": "Both cover road, tunnel and bridge infrastructure per metre-year. The source explicitly accounts for the eventual disposal of the road layers and waste steel. The target has a much smaller inert waste link and no separate waste steel input, despite similar road construction materials. Trace which decommissioning and renewal operations that native disposal includes before using either inventory to replace the other.",
+      "reason": "Both references provide average road, bridge and tunnel infrastructure per positive metre-year. The source includes treatment of the removed road-layer material and waste steel. The native road contains a much smaller construction landfill demand and no distinct waste-steel fate. Its separate road-disposal service models excavation and haulage, and explicitly excludes recycling of excavated materials. Neither the unchanged road dataset nor a simple addition of that disposal service has a verified matching material-treatment boundary. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.research-collection.ethz.ch/server/api/core/bitstreams/933b54b5-d04e-4982-b749-8301874402b4/content#page=5 (construction, operation and disposal).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 29},"identity": ["road construction","road","RoW","meter-year"],"inventory_sha256": "dfbca40a6ba099843ee708eda0fa639f51703210fddbb76c3f57c62c46101ae4","metadata_sha256": "45da5c645e0f7ef2b170feb42617f87e0db7df71d44cd2c0c28a239cb17fc8c1","reference_outputs": [[1.0,true]]
         },
@@ -127073,10 +127075,34 @@
       }
     },
     "bp-325fde56dac75ff8": {
-      "disposition": "pending",
-      "family": "viscose sodium sulfate grade and hydration basis unresolved",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for carbon disulfide","carbon disulfide","GLO","kilogram"],"inventory_sha256": "fa027394a077cf5ab7aafb6d53d6ed72cbe04f3c611af348624566da37e7d1a6","metadata_sha256": "685d0541dcab20b0312b7251ede47f8c02ba4a677dcc88bc0621e117f12a14c3","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for sodium chloride, powder","sodium chloride, powder","GLO","kilogram"],"inventory_sha256": "995f175682f9d42a2a10326d7d34dcfac3317448ca4d4fa5d72a9d6c372f9d74","metadata_sha256": "727b11ad09f664629a8e5f9d0087d51d821df299fd173885c7144d16048b45ce","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for sodium hydroxide, without water, in 50% solution state","sodium hydroxide, without water, in 50% solution state","RER","kilogram"],"inventory_sha256": "738e80874c28009df98d9870e2398899c777438bdda614ec686a47dfe8d3538b","metadata_sha256": "e02864605e239d2058ae9cad53080632f9838e6545935ed84ebca2f33fb66856","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for sodium hydroxide, without water, in 50% solution state","sodium hydroxide, without water, in 50% solution state","RoW","kilogram"],"inventory_sha256": "80881007bd8d484406c280922059f74ffd111c4cdabaa4efec3858e75454cab0","metadata_sha256": "0ce2ff455ce58b9564ac9b8b3bf490c90e14816cff93e0ecc15b3fd150dae3e5","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sodium hydroxide, without water, in 50% solution state","sodium hydroxide, without water, in 50% solution state","US","kilogram"],"inventory_sha256": "b30beb67b751039c52497c44fc274cd4064917c4c4551556b1bace2638e1ff83","metadata_sha256": "f098ce270f7ba0c0da88dd7fe9d73e4af0ea673db7b8b99663e8ac645d1f1cf6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for sodium hypochlorite, without water, in 15% solution state","sodium hypochlorite, without water, in 15% solution state","RER","kilogram"],"inventory_sha256": "5e74d6f90077bb9e1311deae20009c5e6d8e12de873b4b324189827f637a789f","metadata_sha256": "194179d6d392fe79bf4b7af26b8d5283af4ea7bea730cb6a549c625ee685bf85","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for sodium hypochlorite, without water, in 15% solution state","sodium hypochlorite, without water, in 15% solution state","RoW","kilogram"],"inventory_sha256": "be3698d37147adcc1ea054c77d3dae0ec481b89174aaa01e14a856475dbc5e68","metadata_sha256": "a0da8f133d9a4abb660c7cd7f12a859cef6608792be063aec26f49c7b826b229","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 8},"identity": ["Carbon disulfide, at plant","Carbon disulfide, at plant","GLO","kilogram"],"inventory_sha256": "e4cfd1245da2a43e3bad7b5861037bd5c361a45287f20e23bac9fa84d7bc4158","metadata_sha256": "9996490d2b66ad8196f4f0a40eccf9bd6f1d2d926bba72d2238fa85a6bbeeece","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 10},"identity": ["Sodium chloride, powder, at plant","Sodium chloride, powder, at plant","RER","kilogram"],"inventory_sha256": "61dea0c85c784c619ccc9c0c00e15a10cdb7c67640415cfdc2dfb193e1e862d9","metadata_sha256": "15a8d258f1b40f9b24e4f056256a51c6d325734260ed0e33c5d0cb950f19d022","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["Sodium hypochlorite, 15% in H2O, at plant","Sodium hypochlorite, 15% in H2O, at plant","RER","kilogram"],"inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f","metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "viscose salt recovery does not establish an anhydrous UVEK product",
       "fingerprint": "01efb32b274726f7cc80dcb32d4ea29c22ac5a8e7db52cd3ed773d902572c41c",
-      "reason": "Both processes recover sodium sulfate during viscose manufacturing. The ecoinvent reference specifies anhydrous salt. The native inventory needs verification of its hydration basis and allocates pulp differently.",
+      "reason": "The source supplies a positive kilogram of dry anhydrous sodium sulfate as a viscose coproduct. The UVEK description and original viscose inventory describe salt recovery and economic allocation, but do not document the salt moisture or a separate anhydrous finishing step. Public plant documentation distinguishes recovery as hydrated Glauber salt from drying to anhydrous sulfate. The shared coproduct origin and mass unit are insufficient to establish this particular dry reference. Reject the unchanged link without assuming either hydration state or applying a factor. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.researchgate.net/publication/289532630_Life_Cycle_Inventories_of_Renewable_Materials (Table 6.2); https://environmentclearance.nic.in/writereaddata/Online/TOR/18_Jul_2018_15252378372HGY7RUPFR.pdf#page=18 (separate hydrate and anhydrous stages).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 51},"identity": ["fibre production, viscose","sodium sulfate, anhydrite","GLO","kilogram"],"inventory_sha256": "71ecdcbd98c097a8d3ef04cf4e5d8affd7909bec302efe3fc4362a84657465a5","metadata_sha256": "3a48c6a67a068f96de41ef88a14ed7a993714f2aaee49b1d574bf505832e272d","reference_outputs": [[1.0,true]]
         },
@@ -255229,13 +255255,17 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 35},"identity": ["Substation, 200MW onshore wind farm","Substation, 200MW onshore wind farm","RER","unit"],"inventory_sha256": "2aa0981ed4546204db2b70a943480b1f418d7ec7fae8fcbe11ec9a72e40ad4a4","metadata_sha256": "4b7d1221eed5e7cb1f3886c12df6fa730b21470ccb19400cd437deff8dfee272","reference_outputs": [[1.0,true]],"role": "target"
         },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["Wind turbine 2.3MW, onshore, foundation","Wind turbine 2.3MW, onshore, foundation","CH","unit"],"inventory_sha256": "0f6d2840a238c60f3000d7ef510f09eae1d47a5b5893b6dbafd6c288d00e7a9a","metadata_sha256": "68eb27394d364d4f0d882df232ce9982c4bcd316ae63262537b4b6b29928a892","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["Wind turbine 2.3MW, onshore, moving parts","Wind turbine 2.3MW, onshore, moving parts","CH","unit"],"inventory_sha256": "dace54058ed615ddbd5f2506b50a2d0d85f7c94097583e7efd07230b9a96b01f","metadata_sha256": "2ca80fbf051f4d9fd7769a4b5a25d684d06a9636d3034dbdece9d74c72f65980","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["Wind turbine 2.3MW, onshore, tower, steel","Wind turbine 2.3MW, onshore, tower, steel","CH","unit"],"inventory_sha256": "7edaa218158badd768d1f9928d712da7056b6213fef3c815cb0331b099db7c6b","metadata_sha256": "b3eccae785eae23ca40cda0cc50c2565dc7a0a5067272711dccefe3a38882b47","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "certified wind supply eligibility unresolved",
+      "disposition": "reject",
+      "family": "physical wind generation does not supply the Swiss certified electricity product",
       "fingerprint": "18c28f81ac4e1030f26acc879cc050e4fd91a4e533d26668a840c79f67718613",
-      "reason": "Both models use onshore turbines in the same capacity class and account for the network connection. The native dataset describes a European wind farm, and its fit for the source certified Swiss wind supply needs confirmation.",
+      "reason": "Both produce high-voltage electricity from an onshore turbine in the 1–3 MW range. The source is the separate Swiss label-certified electricity product. The native European farm models physical generation and does not establish a Swiss certified supply, certificates or the corresponding accounting boundary. A matching turbine size is not enough. Keep physical and certified electricity links separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.dora.lib4ri.ch/psi/islandora/object/psi%3A11180/datastream/PDF/Treyer-2016-Life_cycle_inventories_of_electricity-%28published_version%29.pdf#page=5 (separate label-certified supply); https://digitalcollection.zhaw.ch/items/b3a4822f-40fc-4ee1-b753-def28e78c0e1 (Swiss and European wind models).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["electricity production, wind, 1-3MW turbine, onshore, renewable energy products","electricity, high voltage, renewable energy products","CH","kilowatt hour"],"inventory_sha256": "38b64d1b9f95a1e57484c5f71c0232c2f15c55c50a189c5b5e26ac2183fd0956","metadata_sha256": "4470ea830e5957dc156ab7d0cc6b78ebdf7447426702200fd86a9d1a10457d42","reference_outputs": [[1.0,true]]
         },
@@ -561599,28 +561629,39 @@
       }
     },
     "bp-eb7df61cf86db3e2": {
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for wind turbine, 2MW, onshore","wind turbine, 2MW, onshore","GLO","unit"],"inventory_sha256": "3ad634b6b0c33db712b61c11778853d9fe70d4be66c71839f1daf48fcbb76c62","metadata_sha256": "86dbef670fa0862e927632b7edd5542e403b8748ceec28dca9b88fbec9ef28b9","reference_outputs": [[1.0,true]],"role": "source"
+        {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for lubricating oil","lubricating oil","RoW","kilogram"],"inventory_sha256": "0029bd451a5b0d5a6501a64dad2f262cdaf492b2ef55c4a38371e3a1e1e1e8b1","metadata_sha256": "4a19576b678a6ee60e8f3cb43bcec0199899b96a7fc2892611d573381309411f","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for wind turbine network connection, 2MW, onshore","wind turbine network connection, 2MW, onshore","GLO","unit"],"inventory_sha256": "5d85485abd288cbdb4344f894a733a64f94ba6d3b21388265fa8db56de8317e5","metadata_sha256": "817101f833c2f3af24034b18d57c598adb127a6c1f5eeffa56196d75b5d40a3a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for wind turbine, 2MW, onshore","wind turbine, 2MW, onshore","GLO","unit"],"inventory_sha256": "3ad634b6b0c33db712b61c11778853d9fe70d4be66c71839f1daf48fcbb76c62","metadata_sha256": "86dbef670fa0862e927632b7edd5542e403b8748ceec28dca9b88fbec9ef28b9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["Array and export cables, 33kV/110kV, onshore wind farm","Array and export cables, 33kV/110kV, onshore wind farm","RER","kilometer"],"inventory_sha256": "a37f506141595bedf0d7d5aecbcab112f1f24c5dcb09e296ccad4abe9f7c5c69","metadata_sha256": "16a2adfc7004fd69911e5f16071a66245ff401b95f4992f9290e704dee390aa5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["Lubricating oil, at plant","Lubricating oil, at plant","RER","kilogram"],"inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e","metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 35},"identity": ["Substation, 200MW onshore wind farm","Substation, 200MW onshore wind farm","RER","unit"],"inventory_sha256": "2aa0981ed4546204db2b70a943480b1f418d7ec7fae8fcbe11ec9a72e40ad4a4","metadata_sha256": "4b7d1221eed5e7cb1f3886c12df6fa730b21470ccb19400cd437deff8dfee272","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["Wind turbine 2.3MW, onshore, foundation","Wind turbine 2.3MW, onshore, foundation","CH","unit"],"inventory_sha256": "0f6d2840a238c60f3000d7ef510f09eae1d47a5b5893b6dbafd6c288d00e7a9a","metadata_sha256": "68eb27394d364d4f0d882df232ce9982c4bcd316ae63262537b4b6b29928a892","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["Wind turbine 2.3MW, onshore, moving parts","Wind turbine 2.3MW, onshore, moving parts","CH","unit"],"inventory_sha256": "dace54058ed615ddbd5f2506b50a2d0d85f7c94097583e7efd07230b9a96b01f","metadata_sha256": "2ca80fbf051f4d9fd7769a4b5a25d684d06a9636d3034dbdece9d74c72f65980","reference_outputs": [[1.0,true]],"role": "target"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["Wind turbine 2.3MW, onshore, tower, concrete","Wind turbine 2.3MW, onshore, tower, concrete","CH","unit"],"inventory_sha256": "f938014c4a812154ff75c0b8efcf56727e215c6d15135dc6ff95c958e41cc6e0","metadata_sha256": "52d0688476dead4d5525abc699dc07530c82dd93552b8d59bdf614126d917059","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["Wind turbine 2.3MW, onshore, tower, steel","Wind turbine 2.3MW, onshore, tower, steel","CH","unit"],"inventory_sha256": "7edaa218158badd768d1f9928d712da7056b6213fef3c815cb0331b099db7c6b","metadata_sha256": "b3eccae785eae23ca40cda0cc50c2565dc7a0a5067272711dccefe3a38882b47","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 32},"identity": ["Wind turbine 3.4MW, onshore, foundation","Wind turbine 3.4MW, onshore, foundation","RER","unit"],"inventory_sha256": "c875cc481cca7dfd162e4ee151dc8cc140e4940e59b71c648a2dc25245551ee9","metadata_sha256": "e9934c9d7ee461dd2bc4c5bfbb48c82165d73befa2c4f31393eb55a31663953e","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 39},"identity": ["Wind turbine 3.4MW, onshore, moving parts","Wind turbine 3.4MW, onshore, moving parts","RER","unit"],"inventory_sha256": "d55056f4dc2e618cb911c60e5c40d62aca36e1d6461ed0f003cad15965db3c22","metadata_sha256": "01ff81192768b79f804bd699045ad1fa14783cdf4624936365bf9283312b2f2d","reference_outputs": [[1.0,true]],"role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 17},"identity": ["Array and export cables, 33kV/110kV, onshore wind farm","Array and export cables, 33kV/110kV, onshore wind farm","RER","kilometer"],"inventory_sha256": "a37f506141595bedf0d7d5aecbcab112f1f24c5dcb09e296ccad4abe9f7c5c69","metadata_sha256": "16a2adfc7004fd69911e5f16071a66245ff401b95f4992f9290e704dee390aa5","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 35},"identity": ["Substation, 200MW onshore wind farm","Substation, 200MW onshore wind farm","RER","unit"],"inventory_sha256": "2aa0981ed4546204db2b70a943480b1f418d7ec7fae8fcbe11ec9a72e40ad4a4","metadata_sha256": "4b7d1221eed5e7cb1f3886c12df6fa730b21470ccb19400cd437deff8dfee272","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 25},"identity": ["Wind turbine 3.4MW, onshore, tower","Wind turbine 3.4MW, onshore, tower","RER","unit"],"inventory_sha256": "602d1fc5459b857b4b86dc5d18361a927558ad02027c6b241650a055f0af8fa6","metadata_sha256": "5b8967422b5e4072992ba70a850fcd5950bcbbe839462a68c37780db9f241dcb","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "onshore wind turbine class and wind resource",
+      "disposition": "keep",
+      "family": "generic onshore wind at plant with comparable infrastructure allocation",
       "fingerprint": "8cbcc038c2327ce8eefadf25f0e3374b19a8a44bf4a3cd48cc795fcb16a36c60",
-      "reason": "The source models the 1–3 MW onshore turbine class from generic data. UVEK uses the Swiss farm average including some generation from larger 3.4 MW turbines. The suitability of this wind resource and turbine mix for the original class still needs evidence.",
+      "reason": "Both provide positive kilowatt-hours of ordinary onshore wind generation, with turbine and connection infrastructure, operation and maintenance. The Nepal source uses the same generic 2 MW hardware as the previously reviewed Swiss source. Its installed capacity per generated kilowatt-hour is close to the prior Swiss decision and to the native farm once the two native turbine sizes are counted. The Swiss farm mix includes larger turbines and uses a different yield, life, maintenance and infrastructure model. Use it for the generic production service, not a precise Nepal yield study, specified turbine inventory or certified wind supply. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://digitalcollection.zhaw.ch/items/b3a4822f-40fc-4ee1-b753-def28e78c0e1 (Swiss and European wind models).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["electricity production, wind, 1-3MW turbine, onshore","electricity, high voltage","NP","kilowatt hour"],"inventory_sha256": "d88d69807e9b112bfa2920c4d8db75d53900260b718e51213c87b0bdd4a52a04","metadata_sha256": "04b80274a8e9306a548cdd78b213091a6e72f5aed03f390f17e6b46c59621ade","reference_outputs": [[1.0,true]]
         },
@@ -582934,6 +582975,7 @@
       }
     },
     "bp-f3ea92616b7f46b8": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for clay","clay","RoW","kilogram"],"inventory_sha256": "b9ad1b0c6140d466e54f76caf674cd4f139c527047c77f96fda813426e446ca2","metadata_sha256": "3dacee0d5eaf187db40738590375668da4267d7a0ff1a1eec408d89dfe0f44af","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -582960,10 +583002,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 109},"identity": ["Transport, passenger car, fleet average","Transport, passenger car, fleet average","RER","kilometer"],"inventory_sha256": "05ae6a7b3f337bdf642cd69de5c163d96650345dd5751b7e71aba72125f2e339","metadata_sha256": "3b31d15dd238b301dabbd708021214683bf2f2c9e709779fcafbc9122a1c110c","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Ecuadorian unglazed tile reference and packing need verification",
+      "disposition": "keep",
+      "family": "generic unglazed clay roof tile by kiln-gate mass",
       "fingerprint": "2a879d3875d14280769cdd4366e5dff519e37af87328522c7dd73d19b5baa9dc",
-      "reason": "Both supply unglazed fired roofing tiles by mass. The source describes a measured product geometry and stops before packing. The native average uses a different kiln and packages the tiles. Verify equivalent roofing coverage and grade per kilogram before using the legacy European supplier.",
+      "reason": "The exact Ecuadorian activity is the unglazed clay tile producer, distinct from the extra-fired glazed product. The native European kiln also supplies unglazed impermeable fired clay roofing tiles by positive kilogram. The wood-fired Ecuadorian kiln and native fuel and waste-heat models differ. UVEK also includes packing at the plant, whereas the source ends before packing. Use for generic unglazed tile mass, not as a match for the named profile, square metres of installed roof coverage, regional kiln impacts or delivery. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://doi.org/10.3390/su17051775 (Ecuador kiln and unglazed/glazed distinction); https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=173 (roof tile, Table 7.9).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 9},"identity": ["clay roof tile production","clay roof tile","EC","kilogram"],"inventory_sha256": "257996755239a629b31d9dbc9c08972347b785f4e098be53e3ee39919ee0e280","metadata_sha256": "669a7321e58e87bb10ce778d4c6582cb41d9580c5d484319f932ba49aa02d0a5","reference_outputs": [[1.0,true]]
         },
