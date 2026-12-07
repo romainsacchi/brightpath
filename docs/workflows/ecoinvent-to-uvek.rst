@@ -23930,6 +23930,26 @@ Its bounds differ from the existing approval for the named European
 vehicles, and the native dataset does not document a separate handoff of
 the removed catalyst.
 
+Review a market helper down to its final treatment links. The proposed
+reefer helper used a rejected steel-disposal route. The global cooking-oil
+helper would give its Quebec purification branch a product that already
+contains methyl esters. The airport-gravel helper kept the global freight
+but replaced the longer regional road haul inside the disposal branch.
+The electronics-scrap helper kept freight for whole control units but did
+not preserve the separate road and rail network for the dismantled
+boards. Reject these helpers without changing the narrower approvals
+for the branches that were verified.
+
+The reference label also needs to agree with the chemistry. Two source
+records called isopropyl acetate actually use straight-chain 1-propanol.
+UVEK uses isopropanol to make the branched ester. Equal molecular
+weight does not make them interchangeable. Likewise, a native supply
+of the same molecule does not establish that it represents an explicitly
+selected recovered benzene, cumene, or acetone coproduct and its
+allocation. Generic chemical markets are reviewed separately.
+`NIST straight-chain propyl acetate <https://webbook.nist.gov/cgi/cbook.cgi?ID=C109604>`_,
+`NIST isopropyl acetate <https://webbook.nist.gov/cgi/cbook.cgi?ID=C108214>`_.
+
 The review blocks substitutions
 that change a pure voltage step into a delivered grid market, replace a
 specified electricity origin with a grid mix, or assign an unrelated product to

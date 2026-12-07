@@ -22207,6 +22207,8 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"inventory_sha256": "453e9b1d2238ce3eedd062f73537b0df992ab601de111555d16540deadbb68d0","metadata_sha256": "fce8856b8b846a566d1709d5076b32fdb06a8ea884438fdc8f45a4550bc5d669","reference_outputs": [[-1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for low level radioactive waste","low level radioactive waste","GLO","cubic meter"],"inventory_sha256": "6dc699904802ae261ab21b921e366cf059527dbc06e3533eb3bca721a2800f18","metadata_sha256": "d49f0aec6cbd544c239b89dbcea357c72a460ce2350da4af9909f855a196856a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for nuclear spent fuel reprocessing facility","nuclear spent fuel reprocessing facility","GLO","unit"],"inventory_sha256": "65aa2491997d76b5390c58ee2824507a0eb02a75abac602de68fcac42ceb66dd","metadata_sha256": "187a78b7231a84f99003e378ff708cf146a67e0f4a98fa319bd1feab0a87800d","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
@@ -22221,7 +22223,13 @@
         },
         {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"
         },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 2},"identity": ["Low active radioactive waste","Low active radioactive waste","CH","cubic meter"],"inventory_sha256": "caf603e15b15767e6342c16fe95a6e720027204adc5182193e1b890d527f957c","metadata_sha256": "b9ebf350b4283bed6f6dc12c981e13e3f100a644c961bba825ada367a0f59883","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 16},"identity": ["Nuclear spent fuel reprocessing plant","Nuclear spent fuel reprocessing plant","RER","unit"],"inventory_sha256": "15524bc2e426483e135527e19fc6ffc07551151d332499cc90fd8784013ee244","metadata_sha256": "c66f1714dbdcdf93471233e3341f7fbee255d660ea69c72ac9d2748afb03feb9","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Radioactive waste, in interim storage, for final repository LLW","Radioactive waste, in interim storage, for final repository LLW","CH","cubic meter"],"inventory_sha256": "aea3e3e54bb3f629745c07b730ec88b74650b96bbd0b0d524ad8d7c2d1fc11b5","metadata_sha256": "ba77533eada1ee7f9bc0c9983058b597fbb844aa4e9a8dc4bf6eed521ec3bc4a","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Radioactive waste, in interim storage, for final repository SF, HLW, and ILW","Radioactive waste, in interim storage, for final repository SF, HLW, and ILW","CH","cubic meter"],"inventory_sha256": "bf1a98f2d5167019c1bbcf4df57d2551507f9a56c504ab5e8c27e6e56cac3d48","metadata_sha256": "a2e189a9f47ce89d2418145a079092ea1877429a82b1f8d5f6f514c65e64f639","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 33},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","CH","ton kilometer"],"inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1","metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222","reference_outputs": [[1.0,true]],"role": "target"
         },
@@ -22230,10 +22238,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "reprocessing waste transport and conditioning boundary need verification",
+      "disposition": "reject",
+      "family": "reprocessing replacement does not preserve low-level waste routes",
       "fingerprint": "447f6c2620a2b75b672076b7bccab8cf5e4835a211533caa8f8a8b345b121962",
-      "reason": "Both inventories describe the same category of reprocessing service. The native freight is explicit. Verify the distinction between input material transport and spent-fuel haul in the current source, together with representation of the separately linked conditioned waste.",
+      "reason": "The reprocessing operations share the same historical La Hague process and THORP plant-size assumptions. The exact source links low-level waste to a mix of interim storage, surface or trench disposal and plasma incineration. The native operation links separate low-activity disposal and Swiss interim storage leading to a final low-level repository. It also includes direct lorry and rail freight for which there is no stand-alone equivalent in the current source activity. The service label does not establish equivalent downstream waste routing or haul boundaries. Reject the unrestricted substitution, without inventing an equivalent low-level-waste route. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://www.satw.ch/fileadmin/user_upload/documents/02_Themen/05_Energie/SATW-Energy-Performance-Switzerland-Report-EN.pdf#page=47 (Swiss waste-chain and repository model).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 63},"identity": ["treatment of spent nuclear fuel, reprocessing","spent nuclear fuel","RoW","kilogram"],"inventory_sha256": "bbe1c008bec4fc8ebd1dec1705ed64b0ebbd0f74a58f29ec8708cb28717f79dd","metadata_sha256": "1348278c42c6c9e541868beca36c1f480cdeaedf30cab0316be587d5efdaad65","reference_outputs": [[-1.0,true]]
         },
@@ -83029,10 +83037,10 @@
       }
     },
     "bp-1ee58b612daa5f30": {
-      "disposition": "pending",
-      "family": "chemical identity and physical form",
+      "disposition": "reject",
+      "family": "European aggregate acetone does not preserve the resorcinol coproduct route",
       "fingerprint": "b89d1a335f29455867b5709740f28477c985a399d5e9d2399238c8dc0dfd6d6b",
-      "reason": "The source documents separated acetone as a coproduct. Its identifier in the shared description refers to resorcinol. UVEK supplies acetone through a European aggregate inventory. Its representativeness for the worldwide resorcinol recovery route remains open.",
+      "reason": "The source represents the separated, positive kilogram of liquid acetone from the resorcinol route. The registry number in the shared source narrative identifies resorcinol, not the selected acetone. The native European acetone is an aggregated industry profile with no separate resorcinol recovery branch or verifiable allocation for that branch. The molecule and phase match, but the exact source route does not. Reject this process-specific substitution without changing approvals for generic acetone. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 48},"identity": ["resorcinol production, hydroperoxidation of meta-diisopropylbenzene","acetone, liquid","GLO","kilogram"],"inventory_sha256": "e448f3a0a055c63a01c7c737a21114df9f8ee651baff05488ec8796699cdb786","metadata_sha256": "dcb5b0328f74ddeba493c26e3bdc647b72a461ca57475e188a17326ac8b16d20","reference_outputs": [[1.0,true]]
         },
@@ -110064,10 +110072,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "isopropyl acetate reference contradicts the documented propyl acetate route",
+      "disposition": "reject",
+      "family": "straight-chain propyl acetate inventory conflicts with its isopropyl label",
       "fingerprint": "52a70886321293eb5a33fe7d821a0a95208e3710892966e912be154e68dcc22c",
-      "reason": "The selected ecoinvent output is labelled isopropyl acetate, but its documented esterification uses straight-chain 1-propanol. Straight-chain propyl acetate is a different isomer from the product of the UVEK isopropanol route. Confirm whether the source product or the precursor inventory is mislabelled.",
+      "reason": "Ecoinvent labels this reference isopropyl acetate, but the exact inventory consumes 1-propanol and describes the straight-chain ester. The native record uses isopropanol and specifies the branched ester. These are distinct compounds with the same molecular formula. The UVEK introductory wording also contains an inconsistent name, but its registry number and actual input agree on isopropyl acetate. Reject the direct match until the source identity is corrected. Do not change the input, relabel the source or convert the mass to reconcile the two. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://webbook.nist.gov/cgi/cbook.cgi?ID=C108214 and https://webbook.nist.gov/cgi/cbook.cgi?ID=C109604 (the two separate acetate isomers).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 13},"identity": ["propyl acetate production","isopropyl acetate","RoW","kilogram"],"inventory_sha256": "1cec6359983ad902ad29eb200b2b67d8975ee7cf9f624242e334fd0f76533073","metadata_sha256": "b707ffba2ea50dee223b9b21357451427a9d0ff5010ae27e7836f09caafdebc7","reference_outputs": [[1.0,true]]
         },
@@ -155241,10 +155249,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for p-diisopropylbenzene, crude","p-diisopropylbenzene, crude","GLO","kilogram"],"inventory_sha256": "611a5dcff2e0d8c7585189fa2b67fa3c09b9221befa1da023784c5b4e7b95fc3","metadata_sha256": "a953ecb371dea468b432486a11114937de23fa1fea725cd796a722cecc884ab1","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical identity and physical form",
+      "disposition": "reject",
+      "family": "generic production does not preserve recovered benzene from aromatic purification",
       "fingerprint": "e3c209ec0effe76e59ae8cd4813c37bd75df104f82b9ccb3ee4ae3be051b0981",
-      "reason": "The source supplies benzene recovered during p-diisopropylbenzene separation. The identifier in the shared description belongs to the main product. UVEK supplies the same named substance in Europe. The use of its generic production model for the Rest-of-World recovery route remains unresolved.",
+      "reason": "The source reference is recovered benzene from distillation of a mixed crude aromatic feed, not the main para-diisopropylbenzene output named in the shared process description. UVEK supplies the same molecule through an aggregated European industry profile. That candidate has no identified share from this recovery step or corresponding coproduct allocation. Reject this process-specific substitution while leaving generic chemical supply decisions unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["p-diisopropylbenzene purification, distillation of crude p-diisopropylbenzene","benzene","RoW","kilogram"],"inventory_sha256": "0871857ac999835c6ac6c4be4ea262b1e2777bd5b9fdb1bc161df0973320850f","metadata_sha256": "38792ec1e55af1a69199f8459825b6b09e447982e39db304389d9d2688bf232d","reference_outputs": [[1.0,true]]
         },
@@ -178352,6 +178360,10 @@
     },
     "bp-478558bb4cdfeb49": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for inert waste, for final disposal","inert waste, for final disposal","CH","kilogram"],"inventory_sha256": "2b734fa931ea87b6a15b28308e87362919e80741e56266b3fa1fe2c38c3ec57e","metadata_sha256": "af1a7436c8aa8cc1ccb1588561571ae0302a75cc395db9c1767741b2ae1173cf","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"inventory_sha256": "453e9b1d2238ce3eedd062f73537b0df992ab601de111555d16540deadbb68d0","metadata_sha256": "fce8856b8b846a566d1709d5076b32fdb06a8ea884438fdc8f45a4550bc5d669","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
@@ -178369,10 +178381,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "helper treatment or internal freight scope under review",
+      "disposition": "reject",
+      "family": "airport gravel helper changes regional haul to landfill",
       "fingerprint": "46b0d6955f919866c1e106189c7afa6bb659be3bdad5ea3622ab562adb415ab0",
-      "reason": "The helper preserves the excavation volume and mass of contaminated gravel. The source sends that gravel to an inert-waste treatment market. The proposed Swiss type-B disposal and its separate transport need confirmation for the original regional destinations.",
+      "reason": "The existing helper retains the excavation, mineral waste and the separate road and rail exchanges at the global market. Inside the two treatment branches, it sends both gravel streams through the same Swiss Type B service. That service includes a short road haul. The European source branch uses road and rail to final disposal, and the larger rest-of-world branch uses appreciably more road freight through three regional providers. Those are separate from the global market legs. The Swiss service is a closer approximation for the former than the latter. Reject this complete market helper rather than silently substituting the latter haul. The individual airport-treatment decisions are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for decommissioned airport infrastructure, contaminated gravel","decommissioned airport infrastructure, contaminated gravel","GLO","unit"],"inventory_sha256": "201eac229fff7a2a1b91756f072a8341cfb80672f965f13b6a67aeefb1b68733","metadata_sha256": "cabf773148b9c4256aa07c2ed684774d1b56d63f7ac1565db37485a6eeb2e3ad","reference_outputs": [[-1.0,true]]
         }
@@ -186148,10 +186160,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "isopropyl acetate reference contradicts the documented propyl acetate route",
+      "disposition": "reject",
+      "family": "straight-chain propyl acetate inventory conflicts with its isopropyl label",
       "fingerprint": "9a4dd8568bacd6ce38178777220988ec69abbbe1a820d7b63e221bda48090e0a",
-      "reason": "The selected ecoinvent output is labelled isopropyl acetate, but its documented esterification uses straight-chain 1-propanol. Straight-chain propyl acetate is a different isomer from the product of the UVEK isopropanol route. Confirm whether the source product or the precursor inventory is mislabelled.",
+      "reason": "Ecoinvent labels this reference isopropyl acetate, but the exact inventory consumes 1-propanol and describes the straight-chain ester. The native record uses isopropanol and specifies the branched ester. These are distinct compounds with the same molecular formula. The UVEK introductory wording also contains an inconsistent name, but its registry number and actual input agree on isopropyl acetate. Reject the direct match until the source identity is corrected. Do not change the input, relabel the source or convert the mass to reconcile the two. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://webbook.nist.gov/cgi/cbook.cgi?ID=C108214 and https://webbook.nist.gov/cgi/cbook.cgi?ID=C109604 (the two separate acetate isomers).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 7},"identity": ["propyl acetate production","isopropyl acetate","RER","kilogram"],"inventory_sha256": "b353dd2247589f4bc03b1e7968774723116a2e50f1a6249980793f0ca377df45","metadata_sha256": "778052575fcff690d68408a557bd52824fc50299c69c76f280779917034268bd","reference_outputs": [[1.0,true]]
         },
@@ -228564,10 +228576,10 @@
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 6},"identity": ["Hexane, at plant","Hexane, at plant","RER","kilogram"],"inventory_sha256": "f0433f50318356714bd3e2c8980d543a7330f32d9b09605063dc2736b1dccda6","metadata_sha256": "8056cc3b2343c96dc89337a1d6c7c120d6302abe923120302f77e416bd9e565b","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "hydrocarbon separation versus synthesis",
+      "disposition": "reject",
+      "family": "isohexane label does not verify a specific separated isomer",
       "fingerprint": "0dd434d7c85bb4e0688572fb502a4679ff749481826ffd42f60d9eb7b99030a4",
-      "reason": "Both name isohexane at the plant. The source separates it from naphtha, while UVEK synthesizes it from hexane. The geographic and grade representativeness of the European synthesis model for this supply need confirmation. A native molecular-sieve 2-methylpentane candidate exists, but the exact source lists the 2-methylpentane registry number alongside the name and reference-property registry number of 3-methylpentane. The older solvent study also mixes the names and registry numbers. Do not infer which isomer is intended from the common label isohexane. Evidence: https://webbook.nist.gov/cgi/cbook.cgi?ID=C107835 (2-methylpentane) | https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2007/carfg07/appe.pdf#page=22 (both isomers) | https://files01.core.ac.uk/download/pdf/159146513.pdf (Table 1) | Exact local ecoinvent 3.12 cut-off product metadata and reference exchange.",
+      "reason": "Both name isohexane at the plant. The source separates it from naphtha, while UVEK synthesizes it from hexane. The geographic and grade representativeness of the European synthesis model for this supply need confirmation. A native molecular-sieve 2-methylpentane candidate exists, but the exact source lists the 2-methylpentane registry number alongside the name and reference-property registry number of 3-methylpentane. The older solvent study also mixes the names and registry numbers. Do not infer which isomer is intended from the common label isohexane. Reject this European synthesis link for the exact naphtha-separation reference. A matching generic solvent name does not authorize choosing one of the source registry identities. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://webbook.nist.gov/cgi/cbook.cgi?ID=C107835 and https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2007/carfg07/appe.pdf#page=22 (separate methylpentane isomers); https://files01.core.ac.uk/download/pdf/159146513.pdf (older solvent study, Table 1).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 18},"identity": ["hydrocarbons purification, molecular sieve separation of naphtha","isohexane","RoW","kilogram"],"inventory_sha256": "890b85065795a6a9f7b133aa7d471b055e82e1ae132652b56670da9290b0bd22","metadata_sha256": "750a7e3445ed6cc8703a2d465c94a07c5608ffe9c58ea854fd2cd428cc87aa6e","reference_outputs": [[1.0,true]]
         },
@@ -241935,12 +241947,16 @@
     "bp-628ad287fffd9bb5": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for p-diisopropylbenzene, crude","p-diisopropylbenzene, crude","GLO","kilogram"],"inventory_sha256": "611a5dcff2e0d8c7585189fa2b67fa3c09b9221befa1da023784c5b4e7b95fc3","metadata_sha256": "a953ecb371dea468b432486a11114937de23fa1fea725cd796a722cecc884ab1","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Benzene, at plant","Benzene, at plant","RER","kilogram"],"inventory_sha256": "d9d73f53e2555517e14a6af82e1c19d44deb14fd08f66a06be5d80148bed2a60","metadata_sha256": "1abe9e168614dfdc0a7614ccbabda9bc2e5b8b870dc3cec7aceaa15c341e37fc","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Propylene, at plant","Propylene, at plant","RER","kilogram"],"inventory_sha256": "a87f204212e5683a8204ee6e31a4b9a5a44fb001a468bd65ebd4b1d0bff9732b","metadata_sha256": "cf5770722308e907000dc365ac0a1db9ecbc96b6da0c7aaefc88e896da1f8882","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical identity and physical form",
+      "disposition": "reject",
+      "family": "generic production does not preserve recovered cumene from aromatic purification",
       "fingerprint": "f52bf4c7bf502ac51560d868f6f37e3d1f8056b254303aaa58a54435dee2e669",
-      "reason": "The source supplies cumene recovered during p-diisopropylbenzene separation. The identifier in the shared description belongs to the main product. UVEK supplies the same named substance in Europe. The use of its generic production model for the Rest-of-World recovery route remains unresolved.",
+      "reason": "The source reference is recovered cumene from distillation of a mixed crude aromatic feed, not the main para-diisopropylbenzene output named in the shared process description. UVEK supplies the same molecule through European synthesis from benzene and propylene. That candidate has no identified share from this recovery step or corresponding coproduct allocation. Reject this process-specific substitution while leaving generic chemical supply decisions unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 11},"identity": ["p-diisopropylbenzene purification, distillation of crude p-diisopropylbenzene","cumene","RoW","kilogram"],"inventory_sha256": "d34cac649128ab545fa8ffe0493f8194a8b996c9d204084d05ecc5462897e8ad","metadata_sha256": "64f816b3958c10473d608982ccb20bbe6d637baaf15a701ed16c15ae9b1b932a","reference_outputs": [[1.0,true]]
         },
@@ -262103,9 +262119,19 @@
     },
     "bp-6a41568fcdb40cf8": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for used printed wiring boards","used printed wiring boards","GLO","kilogram"],"inventory_sha256": "5697699b073bf2e4d08b0877862a5e3e0aa578cea5c1af5079b494b01eb59aee","metadata_sha256": "24f67d515a163478aa9d6eb586eac56a16ff1f5031fe249417847d9a362e56fc","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["treatment of electronics scrap from control units","electronics scrap from control units","RER","kilogram"],"inventory_sha256": "ed32f68a7d738b909aab004c8c2e1d45120f8819a31d00d4aa29dc33728efb57","metadata_sha256": "1a18e934a15e19bbe6b1b86d016f4c3dc9be2e02dd8e06ff0fe01cd72c4ab6b4","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["treatment of electronics scrap from control units","electronics scrap from control units","RoW","kilogram"],"inventory_sha256": "d67cf4bb8704e11b85fcf1006303e98b7f6ccf7add0583af3b346d2b2dd09699","metadata_sha256": "90a27f2b40b5614706534212d12e2920a084b7b12f477f3362d3f216f75d102b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["treatment of scrap printed wiring boards, shredding and separation","used printed wiring boards","CA-QC","kilogram"],"inventory_sha256": "6a0d7d31d5e77e394062330131b843a52444eaf4eaaa27224b7d490e8dc93f8c","metadata_sha256": "6551ff18c71769e5e3f40057040b550d7685bf037afb7571fb0cb5db7ad7fa56","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["treatment of scrap printed wiring boards, shredding and separation","used printed wiring boards","RoW","kilogram"],"inventory_sha256": "d7eca8c2d39006dfe5984235b5798d65d17079e3df001d6d42e5a3fb88946b8d","metadata_sha256": "2e8fc89bae362945f139b0886ec23f05e0ddb60501828d8f2f8fdb669ac3ec6d","reference_outputs": [[-1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 3},"identity": ["Disposal, treatment of printed wiring boards","Disposal, treatment of printed wiring boards","GLO","kilogram"],"inventory_sha256": "0b5a5a7bd0396f6d1d4771763b8948850befaec3ca8858fdf5a898b182b84412","metadata_sha256": "a2420b30e4ea059911650bf28b6bacbc5ad34887ad7c61d73e8f58a00eed033d","reference_outputs": [[1.0,true]],"role": "target"
         },
@@ -262118,10 +262144,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "control unit scrap collection and treatment overlap needs confirmation",
+      "disposition": "reject",
+      "family": "control-unit market helper omits the separate board-collection stage",
       "fingerprint": "b79add388cfa7bed9c8daa527146e6aada608fbb194d3006fe64c4906d6a64bd",
-      "reason": "The complete helper has the source road, rail, inland water and sea distances and combines the two regional control-unit treatments. Those treatments use a different native preparation of the wiring-board fraction. Confirm the boundary of that preparation and the original collection before treating the matched fractions as the same service.",
+      "reason": "The top-level helper retains transport of whole control units. Both source dismantling branches separately send the recovered boards through a global board market with road and rail before shredding and separation. The helper replaces that board market with a native preparation process that takes the treatment allocation and has its own estimated road freight. It does not retain the separate board-market freight and the native record does not identify an equivalent route. Matching the board mass and the top-level collection does not account for that separate leg. Reject the unrestricted market helper and leave the named application approvals for control-unit treatment intact. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/code%20of%20practice_ecoinvent%20version%202.pdf#page=30 (electronics dismantling and downstream treatment context).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for electronics scrap from control units","electronics scrap from control units","GLO","kilogram"],"inventory_sha256": "6587d8fd9d5ed92c613f0b34ca0071f50a7bb6094361d24840321f6eb1bbb615","metadata_sha256": "abd9ccf99668804c07052559479bfecd09c5bf08e2584f0f2e700668b7c157bc","reference_outputs": [[-1.0,true]]
         }
@@ -467106,10 +467132,10 @@
         {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 10},"identity": ["Vegetable oil, from waste cooking oil, at plant","Vegetable oil, from waste cooking oil, at plant","FR","kilogram"],"inventory_sha256": "86c2b2593b1a0499338c3993c8c246e69ea5818c50c2255afad54da44fcf2f81","metadata_sha256": "ce5e32726c46fbbe1d80ea30431ae246ab27b7d2555c7a317ea1a4f5534b06f2","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "helper treatment or internal freight scope under review",
+      "disposition": "reject",
+      "family": "oil market helper adds esterification to a purification-only supply branch",
       "fingerprint": "16bd500d7f0c5fb73396aacdc45ed150ad66ac5489674f4e471d51bb27471f21",
-      "reason": "The helper preserves delivery and the two reviewed European purification branches. The Quebec and global source branches use different upstream oil and regional supply assumptions. Their allocated purification stages and the coverage of the native freight need confirmation.",
+      "reason": "The helper includes the four original supplies and separate finished-oil freight. The small Quebec branch supplies purified oil at the entrance to a separate esterification plant. Its native substitution is the same rejected Swiss link that already models partial esterification. Retaining that branch weight does not preserve its product stage. Reject the exact composite helper rather than dropping the Quebec branch, substituting esterified oil silently, or extending the individual Swiss, French and rest-of-world approvals to the entire market. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for used vegetable cooking oil, purified","used vegetable cooking oil, purified","GLO","kilogram"],"inventory_sha256": "23857fe5dc8396e23adef52e48e111d22ea3601a62e2b24738e1c8411be75cd9","metadata_sha256": "88075aff48d20425515ad8599c0b7313aacb08c1d485c629526d804c9c79a8e8","reference_outputs": [[1.0,true]]
         }
@@ -468750,10 +468776,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "helper treatment or internal freight scope under review",
+      "disposition": "reject",
+      "family": "reefer disposal market wraps a rejected dismantling helper",
       "fingerprint": "5808220f280c7a14c6e997d714f41accf27ca94a67c84243def32a9b455ece02",
-      "reason": "The helper expands one dismantled refrigeration container into loose material treatments. The native plastic and steel services include building-waste handling and the recipe adds road and rail. The extent of overlap with the original dismantling and downstream transport needs confirmation.",
+      "reason": "The market sends one refrigerated shipping container to one dismantling inventory and has no independent market freight. Its helper invokes the same rejected dismantling recipe. The largest steel fractions go mainly to inert landfill in the exact source. The recipe substitutes building deconstruction and construction-waste sorting for those fractions. It therefore changes the handling of the separated steel rather than preserving the container treatment. Reject the market wrapper as well as the already rejected treatment. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for used reefer, intermodal shipping container, 40-foot, high-cube","used reefer, intermodal shipping container, 40-foot, high-cube","GLO","unit"],"inventory_sha256": "1b8533b5af1cd4c6f1a45e5c071d04fc748f8e6276e5ea2c15af70cefa0f2592","metadata_sha256": "0f99ad7229d621aba4f9aa96daf0006f458b011fd89981d474d824a7f07fa732","reference_outputs": [[-1.0,true]]
         }

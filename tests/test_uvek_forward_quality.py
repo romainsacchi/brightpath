@@ -18509,3 +18509,34 @@ def test_empty_mixed_plastic_cutoff_stock_does_not_add_treatment():
         ("xx Recycling mixed plastics", "RER", "kilogram", 1.75),
         ("xx Recycling mixed plastics", "RER", "kilogram", -1.25),
     ]
+
+
+def test_unverified_treatment_and_chemical_routes_cannot_execute():
+    cases = {
+        "bp-478558bb4cdfeb49": (-1, "three regional providers"),
+        "bp-6a41568fcdb40cf8": (-1, "does not retain the separate board-market freight"),
+        "bp-c256cfd5b6a06b97": (-1, "same rejected dismantling recipe"),
+        "bp-c17a429c72e02106": (1, "already models partial esterification"),
+        "bp-070e9052d0bafbf9": (-1, "surface or trench disposal and plasma incineration"),
+        "bp-4a88ca3b0294dfe2": (1, "consumes 1-propanol"),
+        "bp-2adfa984b0540abc": (1, "consumes 1-propanol"),
+        "bp-3d8ac1efef63ccc5": (1, "recovered benzene"),
+        "bp-628ad287fffd9bb5": (1, "recovered cumene"),
+        "bp-1ee58b612daa5f30": (1, "no separate resorcinol recovery branch"),
+        "bp-5c638625e0bad2bf": (1, "one of the source registry identities"),
+    }
+    original = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": sign} for key, (sign, _) in cases.items())
+    )
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, (_, reason) in cases.items():
+        assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
