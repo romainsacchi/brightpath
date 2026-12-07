@@ -175,6 +175,20 @@ def authored_uvek_review(monkeypatch, request):
         resource = request.module.factory_markets_authoring_resource()
     elif module_name == "test_uvek_ferrosilicon_last_supplies":
         resource = request.module.ferrosilicon_last_supplies_authoring_resource()
+    elif (
+        module_name
+        in {
+            "test_uvek_complete_patch_boundaries",
+            "test_uvek_exact_patch_boundaries",
+        }
+        and request.node.originalname
+        == "test_exact_patch_profiles_preserve_stock_uncertainty_and_audit_every_omitted_handoff"
+    ):
+        # These assertions include the later steel recovery review, which
+        # withheld the patch-specific handoffs that the earlier sign snapshot omitted.
+        from brightpath.migrations.resources import load_uvek_technosphere_history
+
+        resource = load_uvek_technosphere_history()
     elif use_original_sign_case or module_name in {
         "test_uvek_cdr_312_steel_wastewater",
         "test_uvek_complete_patch_boundaries",
