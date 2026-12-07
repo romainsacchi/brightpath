@@ -9593,7 +9593,10 @@ def test_retired_waste_graph_runs_only_the_independently_reviewed_native_alterna
 
 
 def test_kept_waste_recipe_dependencies_cannot_reach_retired_source_graphs():
+    from scripts.audit_clic_uvek_2025 import reviewed_helper_provenance, unreviewed_recipe_roots
+
     resource = load_uvek_technosphere_resource()
+    unverified = unreviewed_recipe_roots(resource, reviewed_helper_provenance(resource))
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     candidates = uvek_quality.reviewed_candidates(resource, UVEK_IMPORT_SOURCE)
     primary = {
@@ -9610,6 +9613,7 @@ def test_kept_waste_recipe_dependencies_cannot_reach_retired_source_graphs():
             "bottom-ash helper requires independently sourced release inventory",
             "waste helper requires independently sourced release inventory",
             "market shares or freight require an independent source",
+            "helper coefficients require an independent source",
         }
     }
     assert retired
@@ -9627,8 +9631,10 @@ def test_kept_waste_recipe_dependencies_cannot_reach_retired_source_graphs():
             continue
         if key in primary and not decision.get("alternatives_only"):
             assert not reaches_retired(primary[key]), key
+            assert primary[key] not in unverified, key
         for alternate in uvek_quality.reviewed_recipe_alternatives(decision):
             assert not reaches_retired(alternate["recipe_id"]), key
+            assert alternate["recipe_id"] not in unverified, key
 
 
 @pytest.mark.parametrize(
@@ -10143,26 +10149,6 @@ def test_delivered_markets_cannot_use_an_at_gate_supplier(rule_id, amount, reaso
     assert reason in finding.message
 
 
-def test_reviewed_ae7_market_keeps_three_producer_routes_and_three_delivery_modes():
-    original = foreground({**rule("bp-92c5d186d8e2543e")["source"], "type": "technosphere", "amount": 2})
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert result.succeeded, result.report.to_json()
-    converted, helper = result.value.data
-    assert converted["exchanges"][1]["amount"] == 2
-    links = {edge["name"]: edge for edge in helper["exchanges"] if edge["type"] == "technosphere"}
-    assert {name for name, edge in links.items() if edge["unit"] == "kilogram"} == {
-        "Ethoxylated alcohols (AE7), coconut oil, at plant",
-        "Ethoxylated alcohols (AE7), palm kernel oil, at plant",
-        "Ethoxylated alcohols (AE7), petrochemical, at plant",
-    }
-    freight = {name: edge["amount"] for name, edge in links.items() if edge["unit"] == "ton kilometer"}
-    assert freight == {
-        "Transport, barge": pytest.approx(0.0219),
-        "Transport, freight, lorry, fleet average": pytest.approx(0.1713),
-        "Transport, freight, rail": pytest.approx(0.0438),
-    }
-
-
 @pytest.mark.parametrize("rule_id", ["bp-492a6bd4d9afef90", "bp-78e79e422e9a0f0e", "bp-d7a94a46cfdb03b5"])
 def test_bottom_ash_graphs_reusing_source_releases_block_before_creating_helpers(rule_id):
     supplier = rule(rule_id)["source"]
@@ -10179,21 +10165,14 @@ def test_bottom_ash_graphs_reusing_source_releases_block_before_creating_helpers
     assert finding.details["matching_paths"] == ("datasets[0].exchanges[1]", "datasets[0].exchanges[2]")
 
 
-def test_reviewed_ribbon_cable_market_keeps_plant_and_both_delivery_modes():
+def test_ribbon_cable_market_requires_the_reviewed_native_alternative():
     rule_id = "bp-4f9f0bb31d6d8487"
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.5}
     original = foreground(demand)
-    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
-    assert result.succeeded, result.report.to_json()
-    converted, helper = result.value.data
-    assert converted["exchanges"][1]["amount"] == 2.5
-    assert converted["exchanges"][1]["name"] == helper["name"]
-    assert {row["name"]: (row["location"], row["unit"], row["amount"]) for row in helper["exchanges"][1:]} == {
-        "Cable, ribbon cable, 20-pin, with plugs, at plant": ("GLO", "kilogram", 1),
-        "Transport, freight, lorry, fleet average": ("RER", "ton kilometer", pytest.approx(0.02)),
-        "Transport, freight, rail": ("RER", "ton kilometer", pytest.approx(0.02)),
-    }
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == uvek_quality.OUTSIDE_FOREGROUND_SCOPE
 
     alternative = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["native_alternative"]
     assert len(alternative["foregrounds"]) == 8
@@ -10226,25 +10205,6 @@ def test_decommissioning_helper_with_copper_sent_to_concrete_is_blocked(rule_id)
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
     assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
     assert "copper" in finding.message and "concrete" in finding.message
-
-
-def test_glass_disposal_market_keeps_collection_and_uses_the_plant_gate():
-    supplier = rule("bp-1472e083e5590d89")["source"]
-    original = foreground({**supplier, "type": "technosphere", "amount": -3})
-    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
-    assert result.succeeded, result.report.to_json()
-    parent, *helpers = result.value.data
-    demand = parent["exchanges"][1]
-    assert demand["amount"] == 3
-    market = next(helper for helper in helpers if helper["name"] == demand["name"])
-    supply = [row for row in market["exchanges"] if row["type"] == "technosphere"]
-    (collection,) = [row for row in supply if row["unit"] == "ton kilometer"]
-    assert collection["name"] == "Transport, freight, lorry, fleet average"
-    assert collection["amount"] == pytest.approx(0.077)
-    (incineration,) = [row for row in supply if "municipal incineration" in row["name"]]
-    assert incineration["name"] == "Disposal, glass, 0% water, to municipal incineration"
-    assert incineration["amount"] == pytest.approx(0.126083373)
 
 
 @pytest.mark.parametrize(
@@ -10361,22 +10321,6 @@ def test_swiss_rail_freight_links_to_native_sbb_average_and_preserves_signed_qua
     ]
 
 
-def test_road_decommissioning_keeps_signed_demand_and_the_excavation_service():
-    supplier = rule("bp-1d1861caf2f60e22")["source"]
-    original = foreground({**supplier, "type": "technosphere", "amount": -2})
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert result.succeeded, result.report.to_json()
-    parent, helper = result.value.data
-    assert (parent["exchanges"][1]["name"], parent["exchanges"][1]["amount"]) == (helper["name"], 2)
-    assert helper["unit"] == "meter-year"
-    (excavation,) = [row for row in helper["exchanges"] if row["type"] == "technosphere"]
-    assert (excavation["name"], excavation["unit"], excavation["amount"]) == (
-        "Excavation, skid-steer loader",
-        "cubic meter",
-        pytest.approx(0.062),
-    )
-
-
 def test_sawnwood_producer_matches_sawmill_but_delivered_market_is_blocked():
     producer = rule("bp-3d48a441dbb368f1")
     market = rule("bp-4f6ad2f18d18cdbd")
@@ -10401,6 +10345,25 @@ def test_sawnwood_producer_matches_sawmill_but_delivered_market_is_blocked():
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
     assert finding.details["disposition"] == "reject"
     assert "product delivery" in finding.message
+
+
+@pytest.mark.parametrize(
+    "rule_id,amount,disposition",
+    [
+        ("bp-92c5d186d8e2543e", 2, "outside_foreground_scope"),
+        ("bp-1472e083e5590d89", -3, "outside_foreground_scope"),
+        ("bp-1d1861caf2f60e22", -2, "reject"),
+        ("bp-0e06c5c52d7be464", -2, "reject"),
+    ],
+)
+def test_helpers_with_unverified_coefficients_block_the_base_route(rule_id, amount, disposition):
+    document = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
+    before = document.data
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is document and document.data == before and not result.report.changes
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, disposition)
+    assert "do not independently establish those coefficients" in finding.message
 
 
 @pytest.mark.parametrize(
@@ -12684,7 +12647,7 @@ def test_reviewed_offshore_oil_platform_uses_its_published_material_and_disposal
         issue.details["rule_id"]
         for issue in blocked.report.issues
         if issue.details.get("disposition") == "outside_foreground_scope"
-    } == material_suppliers.keys()
+    } == {*material_suppliers, waste_rule}
 
 
 def test_clic_cdte_recycling_keeps_the_plant_gate_alkali_and_archived_grid():
@@ -16999,31 +16962,6 @@ def test_reviewed_foreground_purchases_preserve_quantity(rule_id, owner_name, am
     outside = document.replace(data=[{**dataset, "code": "unreviewed-scenario-use"}])
     blocked = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
     assert not blocked.succeeded
-
-
-def test_tiam_drilling_waste_reuses_treatment_recipe_with_service_sign():
-    rule_id = "bp-0e06c5c52d7be464"
-    owner = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"][0]
-    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    dataset = {
-        **identity,
-        "code": owner["code"],
-        "exchanges": [
-            {**identity, "type": "production", "amount": 1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": -2},
-        ],
-    }
-    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
-    result = execute_background_migration(
-        document, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
-    )
-    assert result.succeeded, result.report.to_json()
-    parent, helper = result.value.data
-    exchange = parent["exchanges"][1]
-    assert (exchange["reference product"], exchange["amount"]) == (helper["reference product"], 2)
-    assert helper["brightpath_conversion"]["recipe_id"] == "geothermal-36-drilling-waste"
-    for dependency in helper["exchanges"][1:]:
-        assert dependency["product"] == dependency["reference product"]
 
 
 def test_colombian_tap_water_uses_native_delivery_with_only_the_grid_exchanged():

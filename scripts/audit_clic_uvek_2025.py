@@ -136,6 +136,23 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "market-composition-a87eca11cd88f6b5da72": "390b601e5a6732950fbdf37eb06992a0b9d2dcd435bf4124a126fc621f181150",
     "market-composition-f55a989e81b9930d4f7a": "f6b754ac6404eceed5348e907ccb225f21b4ba56ce874d6f35c7901f3a11dbf0",
     "market-composition-48fcbf0054a1258a8d83": "c35d7de80a046caa95e340d2d400ade6132a1cd8c13c9d85d45dd64927790313",
+    # One signed material handoff to verified input-free cut-off stock.
+    "steel-312-recovery-handoff-be4841ca7aea2cc2": "c1a6807ba91bbc4bba2c506ea2f161e9fba8633ca853524cdb9c798d7f2f225f",
+    "steel-312-recovery-handoff-f30d412c1215c5b3": "0262230631bdd5ca0ee19796c2b9de927400ee707581a5e207050cef93fa6019",
+    "steel-312-recovery-handoff-26d9a4e5919fbd2f": "f78f886452f1858bc7742392877bd1429bb88b632bbe47f5fefd4cd1b4866fc3",
+    "steel-312-recovery-handoff-5c217771c04f21c3": "19a905fc2a370a5866f020d36a06d97d355765b4ddb9ffa715f4da4768f615f8",
+    "steel-312-recovery-handoff-e3787b71e999dd66": "7739705f7a20d53e4e88d179438377309e424e4983b98dbf7bd9ffb1f63db9b3",
+    "steel-312-recovery-handoff-6357875a5812fc1b": "92712f036488f70a4c489aba7b7d330bca468ae24ec2f9dc07651998d6a3de0d",
+    "steel-312-recovery-handoff-f0326ff94722ab2f": "d3c07986be7e74bbe2bbab217e074f3a432ad9120bca148aea95a8bf7b23834b",
+    # Complete venting per kilogram, plus a separate waste-accounting indicator.
+    "venting-r12-waste-indicator": "729a584df7c0f398e650e10d61ac0ea12fd81ea851a436d2625798f8d4ea4f51",
+    "venting-r134a-waste-indicator": "8f6c3ddbf90fd34d42b707a3959a0ee7c4b685c520749d25e333c5496433f75f",
+    "venting-r600a-waste-indicator": "1daefbc5ff4a14ffb9a06a545f40331bc12e2590d221ccf893c3b77cf9bbc2e6",
+    # Grid correction using the native UVEK water inventory's own electricity quantity.
+    "colombia-312-tap-water-grid-correction": "e600373a10a5f5f26f7e551d7ea06f1121e65de1103f7c63ac995bc76d97434b",
+    # Published battery materials and energy, plus the documented recovery proxy.
+    "clic-sodium-nickel-chloride-battery": "8de01b4f9fa1c4c959608c8782da3b76fde1a6adb8905abbc78108cce06d7146",
+    "clic-sodium-nickel-chloride-battery-recovery": "eb501b993ab50a87dc552525f5a70311db5cc7a2447f52b7883311b83b53a935",
     "clic-nf3-class-3-sewer-with-swiss-concrete-recovery": "d8f5e562149b5b2fec9dd3ef12d04701d776f8ec27418ec3e410088a8f5d087d",
     "clic-capacitor-barium-carbonate": "c9f3166a7de7440e56c7cb9515da528160ebb00df694da9d64b799594428f417",
     "clic-battery-vinylene-carbonate": "0a17aade3e78ef5aa09074f59493d63f1d82e5406ee550c94e04618febc26eea",

@@ -3128,7 +3128,7 @@ def test_supplier_screen_respects_a_direct_approval_for_a_lossy_market():
     scopes = decisions[rule_id]["native_alternative"]["foregrounds"]
     unreviewed = audit.unreviewed_recipe_roots(resource, audit.reviewed_helper_provenance(resource))
 
-    assert audit.screen_uvek_supplier(resource, candidate, decisions, unreviewed) == (audit.INFORMATION_LOSS, rule_id)
+    assert audit.screen_uvek_supplier(resource, candidate, decisions, unreviewed) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
     assert scopes
     for scope in scopes:
         feeder = {**dict(zip(audit.FIELDS, scope["identity"], strict=True)), "code": scope["code"]}
@@ -3138,7 +3138,7 @@ def test_supplier_screen_respects_a_direct_approval_for_a_lossy_market():
         )
         assert audit.screen_uvek_supplier(
             resource, candidate, decisions, unreviewed, foreground={**feeder, "code": "unreviewed"}
-        ) == (audit.INFORMATION_LOSS, rule_id)
+        ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
 
 
 def test_workbook_supplier_rename_preserves_the_signed_inventory(tmp_path, monkeypatch):

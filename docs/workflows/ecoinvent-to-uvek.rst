@@ -505,10 +505,10 @@ Supplier review results
 
 The completed decision pass covers all 26,533 exact ecoinvent 3.12
 cut-off supplier identities. The standard UVEK 2025 route has 5,630
-generally approved direct links and 412 generally approved links through
-helpers. Another 1,234 identities are approved only for the listed
-foregrounds. Together those are 6,977 medium-confidence and 299
-high-confidence decisions. The other 19,257 identities are rejected for
+generally approved direct links and 374 generally approved links through
+helpers. Another 1,251 identities are approved only for the listed
+foregrounds. Together those are 6,956 medium-confidence and 299
+high-confidence decisions. The other 19,278 identities are rejected for
 the current route. No candidate is left pending. A rejection is not proof
 that no suitable supplier can exist. It means there is no approved
 replacement on the reviewed evidence. It must still block conversion of
@@ -541,6 +541,15 @@ one kilogram of the same product with no added market exchanges. Those
 unit pass-throughs remain approved.
 Replaying the 54 affected CLIC records and their dependencies preserved
 the prior pass or fail result for all 204 records in that check.
+The remaining provenance review retained 13 independently supported
+recipes, including unit recovery handoffs, complete refrigerant venting,
+a correction using native UVEK electricity quantities, and two
+published-data battery models for specific workbooks. It blocked 40
+other recipes whose operating, treatment or delivery quantities did not
+have an independent basis. Nineteen of those links still have a reviewed
+native alternative for the listed foregrounds. The retired geothermal
+drilling-waste recipe has no such alternative, so a scenario using that
+link now needs a separately documented replacement.
 
 The final supplier-decision replay at ``fae172f`` verified 4,392 of 4,731
 CLIC records individually and 3,700 with their identified foreground

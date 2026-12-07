@@ -4025,7 +4025,7 @@
       "disposition": "keep",
       "family": "Colombian delivered tap water with native grid correction",
       "fingerprint": "629a89876b95db94f51714d91724d1a0563fdbce2a59def6b7c406f0c656094b",
-      "reason": "The exact Colombian 3.12 market supplies municipal tap water at the user, including distribution. The native Colombian UVEK at-user inventory preserves that product and already includes treatment, pumping and network. Its only direct grid input links to Peru. Keep one kilogram of the native Colombian supply, subtract its exact Peruvian medium-voltage electricity input and add the same quantity of the separately verified Colombian medium-voltage grid supply. That quantity comes entirely from UVEK. Do not add a second network or use source inventory amounts. The generic UVEK treatment, generation technology proxies, and water withdrawal and return flows do not reproduce the Colombian plant mix or named river and groundwater flows of the source. Evidence: Exact local source and target records, including the two national grid chains and the original UVEK power link. | https://support.ecoinvent.org/water-supply (tap-water distribution and industrial water grades). | https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31 (regionalised tap-water methodology).",
+      "reason": "The substituted grid quantity comes entirely from the unchanged native UVEK water activity. Its treatment and distribution stay in that reference. Earlier physical review: The exact Colombian 3.12 market supplies municipal tap water at the user, including distribution. The native Colombian UVEK at-user inventory preserves that product and already includes treatment, pumping and network. Its only direct grid input links to Peru. Keep one kilogram of the native Colombian supply, subtract its exact Peruvian medium-voltage electricity input and add the same quantity of the separately verified Colombian medium-voltage grid supply. That quantity comes entirely from UVEK. Do not add a second network or use source inventory amounts. The generic UVEK treatment, generation technology proxies, and water withdrawal and return flows do not reproduce the Colombian plant mix or named river and groundwater flows of the source. Evidence: Exact local source and target records, including the two national grid chains and the original UVEK power link. | https://support.ecoinvent.org/water-supply (tap-water distribution and industrial water grades). | https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf#page=31 (regionalised tap-water methodology).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 7},"identity": ["market for tap water","tap water","CO","kilogram"],"inventory_sha256": "44f59aad493bbd1b8a8e70cfcff43f305a8b2f7b1a03b9b004fdb817876d14cb","metadata_sha256": "6e5ddcb5d77c8fee5eb9d27cc5859332ff1e85821da177637ea6443489e81219","reference_outputs": [[1.0,true]]
         }
@@ -6319,7 +6319,7 @@
       "disposition": "keep",
       "family": "steel residue recovery handoff with explicit stock credit",
       "fingerprint": "1b2cb326fb2229dbcc3641a9ea3e7debcea117a3dcfd9fb045c2de92e9b69de8",
-      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "reason": "The handoff contains only a unit-magnitude credit to the same material's verified input-free stock. No operating inventory is reproduced. Earlier physical review: The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -6398,7 +6398,7 @@
       "disposition": "keep",
       "family": "steel residue recovery handoff with explicit stock credit",
       "fingerprint": "919b7eeff6c7718d22c00a3ea7014a6d00ddb21b6b446881136592eeb555a13e",
-      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "reason": "The handoff contains only a unit-magnitude credit to the same material's verified input-free stock. No operating inventory is reproduced. Earlier physical review: The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -6449,7 +6449,7 @@
       "disposition": "keep",
       "family": "steel residue recovery handoff with explicit stock credit",
       "fingerprint": "3482c7b1666686922eff119bf3b7f97615c72ee8dd77c9738cfc5d40c34f14eb",
-      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "reason": "The handoff contains only a unit-magnitude credit to the same material's verified input-free stock. No operating inventory is reproduced. Earlier physical review: The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -6556,7 +6556,7 @@
       "disposition": "keep",
       "family": "steel residue recovery handoff with explicit stock credit",
       "fingerprint": "355454ad543cb6ef44a99a408fc4891adc6f6c2bef21bf6a21b20d09225a9483",
-      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "reason": "The handoff contains only a unit-magnitude credit to the same material's verified input-free stock. No operating inventory is reproduced. Earlier physical review: The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -6635,7 +6635,7 @@
       "disposition": "keep",
       "family": "steel residue recovery handoff with explicit stock credit",
       "fingerprint": "59a881cdb84e51ca587808d0a81aa69f291481aad7e91edb0b908b9735b96393",
-      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "reason": "The handoff contains only a unit-magnitude credit to the same material's verified input-free stock. No operating inventory is reproduced. Earlier physical review: The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -6686,7 +6686,7 @@
       "disposition": "keep",
       "family": "steel residue recovery handoff with explicit stock credit",
       "fingerprint": "8c95923e34116788e91249eb72d21d4cbf25feb3e09e63e1cd3937c17a8b0fdc",
-      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "reason": "The handoff contains only a unit-magnitude credit to the same material's verified input-free stock. No operating inventory is reproduced. Earlier physical review: The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -6737,7 +6737,7 @@
       "disposition": "keep",
       "family": "steel residue recovery handoff with explicit stock credit",
       "fingerprint": "f26f7222f6144a294614721f110675f581d007013b7e95ba558eed60290617d5",
-      "reason": "The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
+      "reason": "The handoff contains only a unit-magnitude credit to the same material's verified input-free stock. No operating inventory is reproduced. Earlier physical review: The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -18408,6 +18408,7 @@
       }
     },
     "bp-05200779ee64a17f": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 24},"identity": ["heat production, at hard coal industrial furnace 1-10MW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "dd1e30e372e39a67d81a36d2d643b7c45c996ca5cc8c2ff40ead34c243b25794","metadata_sha256": "33ae062681711fff3462e098814fd3cb2e56e09625f92e3426e0a17aa6e34d3d","reference_outputs": [[1.0,true]],"role": "source"
@@ -18452,7 +18453,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "steam for chemical-plant heat with source water balance",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "d9e582c62481e90e096e98fbeac0650f54dc39b1193e81a3dd87109f398d668d",
       "native_alternative": [
         {"evidence": ["Lai et al., original Shehong inventory workbooks, https://zenodo.org/records/15075067/files/Li_LCIs_BW_Final_v1.xlsx","Workbook sheets PR4 and PR5, Shehong carbonate activity row 27 and hydroxide activity row 1","Tianqi Lithium, lithium chemical production routes, https://www.hkexnews.hk/listedco/listconews/sehk/2022/0929/2022092900874.pdf"],"foregrounds": [{"code": "rawclic-reviewed-0324","identity": ["lithium carbonate production, battery grade, shehong plant","lithium carbonate, battery grade","CN","kilogram"]},{"code": "rawclic-reviewed-0327","identity": ["lithium hydroxide production, battery grade, shehong plant","lithium hydroxide, battery grade","CN","kilogram"]}],"reason": "The Shehong carbonate and hydroxide inventories buy chemical-plant steam heat by megajoule. The plant records the direct hard-coal firing and the process water separately. Use the full native European chemical-plant steam heat supply for the purchased utility. Its fuel mix and condensate and makeup-water assumptions differ. Keep all observed heat and process-water exchanges and their roles.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]]}
@@ -18462,7 +18463,7 @@
         {"evidence": ["https://zenodo.org/records/24278693 (records 1159, 1244, 1601, 1602, 3878, 3879, 3880, 4736)","Exact ecoinvent 3.12 and UVEK 2025 reference flows checked read-only"],"foregrounds": [{"code": "a2f48bfd70e336ce313c1e15e8918370","identity": ["trimethylchlorosilane production, for LiS battery","trimethylchlorosilane","GLO","kilogram"]},{"code": "c33166e29aa963668d95fc29be2e262e","identity": ["lithium iron phosphate [LiFePO4]","Lithium iron phosphate [LiFePO4]","JP","kilogram"]},{"code": "63682d66aa80ae4b9af74e661f77d2bd","identity": ["refining of vegetable oil from oil palm","Refining of vegetable oil from oil palm","ID","kilogram"]},{"code": "21e004a23279f9fef5889a76ca845382","identity": ["biodiesel production, via transesterification, from palm oil, energy allocation","biodiesel, from palm oil","ID","kilogram"]},{"code": "19586f62bf0959f9b42a38fcaf295026","identity": ["tributyl phosphate production","tributyl phosphate","GLO","kilogram"]},{"code": "b6e4cede98d25b9f8aabb31b01e14753","identity": ["extractant production, Cyanex 272","extractant, Cyanex 272","GLO","kilogram"]},{"code": "66adfd71206e5821bace788e446b26f5","identity": ["nickel sulfate production, supply sensitivity, low case","nickel sulfate","CA","kilogram"]},{"code": "rawclic-reviewed-0412","identity": ["nickel sulfate production, multiproduct hydrometallurgical route","nickel sulfate","GLO","kilogram"]}],"reason": "The eight reviewed records purchase generic useful heat from steam in megajoules for chemical production, cathode production, oil refining or biodiesel conversion. Their exchanges specify no delivered steam mass or pressure. The existing closed-loop chemical-plant heat supplies the recorded energy. Retain separate water, fuel-specific heat, other utilities and foreground emissions. Source steam production models boiler water and releases, while the native proxy uses its own fuel, water and operating assumptions.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Heat, unspecific, in chemical plant","Heat, unspecific, in chemical plant","RER","megajoule"],"inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825","metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The helper supplies chemical-plant process heat per megajoule and preserves the source steam make-up water quantities and water releases. The native model uses a different mix of fuels and provides water through UVEK supply. European chemical-plant heat and Swiss tap-water supply serve as regional proxies.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The helper supplies chemical-plant process heat per megajoule and preserves the source steam make-up water quantities and water releases. The native model uses a different mix of fuels and provides water through UVEK supply. European chemical-plant heat and Swiss tap-water supply serve as regional proxies.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for heat, from steam, in chemical industry","heat, from steam, in chemical industry","RoW","megajoule"],"inventory_sha256": "58e70f96fc9e1dc9ba36213da6f19b17e4281aa176302fefc594650124155d04","metadata_sha256": "df627453d1506c5a525d4980c5ffee4074d60104d26f251fcc2dfad5aac04493","reference_outputs": [[1.0,true]]
         }
@@ -28846,7 +28847,6 @@
       }
     },
     "bp-09d08ae7bc883c67": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 3},"identity": ["process-specific burdens, slag landfill","process-specific burdens, slag landfill","CH","kilogram"],"inventory_sha256": "380e51c8a26f08a767f6f7d4a92cd52e7fae6dba910d18434a1107822e0395fc","metadata_sha256": "4189b7f5b944b8d6f6f84c47dd75db05065551f49b99972781226d6eea585f92","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -28857,10 +28857,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 18},"identity": ["Slag compartment","Slag compartment","CH","unit"],"inventory_sha256": "8752f7e96d1b90a45e6d929223072ca2bbcf51d9127539ded15544641c5f2417","metadata_sha256": "ae69bcb7d94a75ad359688b2a2e20ab9eefd8f1b1aa2742d9ff2624851ed34c8","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "landfill operation, waste-specific flows and collection",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "8c22180de47dca9de3152872b0ebb8178fe5d123b0d401dfb70ba7d7057642e2",
-      "reason": "The helper uses the matching landfill type and preserves the inventory amounts for landfill operation and construction and the waste-specific elementary flows for copper-bearing ash in a sealed slag compartment.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper uses the matching landfill type and preserves the inventory amounts for landfill operation and construction and the waste-specific elementary flows for copper-bearing ash in a sealed slag compartment.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["treatment of bottom ash, MSWI[F], waste copper, slag compartment","bottom ash, MSWI[F], waste copper","CH","kilogram"],"inventory_sha256": "35934e4b4e4267787f1e1274cbee525e726ba686174feb0c5a7604f7c12237e6","metadata_sha256": "1fb4eb1af5dd7b5ea7a187da12b196ad68402ee7431282f19130ef106bfac114","reference_outputs": [[-1.0,true]]
         }
@@ -32560,7 +32560,6 @@
       }
     },
     "bp-0b7dee0adedc775b": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for liquid manure spreading, by vacuum tanker","liquid manure spreading, by vacuum tanker","GLO","cubic meter"],"inventory_sha256": "da66ae5111a10f602d83cceeecb7af28f2476ea7b687ae64e79e8c8e35ba89ae","metadata_sha256": "459a261b0f1840f3b4961d91fd26f54a2b3e20b1446a0c98caf24de52be81c19","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -32573,10 +32572,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "waste collection and regional treatment mix",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "f71b72ebb8c93997005e32df1fd9f285139d4de76cd449800ec86c8c6fd5677b",
-      "reason": "The helper retains the source’s material reference, treatment or stock shares and delivery. The nested recipes and native suppliers use the independently reviewed quantities and models.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper retains the source’s material reference, treatment or stock shares and delivery. The nested recipes and native suppliers use the independently reviewed quantities and models.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sewage sludge, 97% water, WWT-SLF, waste packaging paper","sewage sludge, 97% water, WWT-SLF, waste packaging paper","GLO","kilogram"],"inventory_sha256": "e8813bdc8bf3efecb178062b84110809319600e1bfe006f752cb4850ca261f35","metadata_sha256": "f94bc4c7426b24a120b7f24fab3987384692b73ebff8cc50ab869e46662ee4bf","reference_outputs": [[-1.0,true]]
         }
@@ -38555,7 +38554,6 @@
       }
     },
     "bp-0e06c5c52d7be464": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 1},"identity": ["Disposal, drilling waste, 71.5% water, to landfarming","Disposal, drilling waste, 71.5% water, to landfarming","CH","kilogram"],"inventory_sha256": "15bcd3056f032298df15912ed038ad028b48698c644b87028ec445c2e534d034","metadata_sha256": "3c37d50eafa2e8e7fc8c53f9b6a2ee0c5a244d9dfe6e505e1db6bdadb4815a9b","reference_outputs": [[1.0,true]],"role": "target"
         },
@@ -38568,38 +38566,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Transport, freight, rail, diesel","Transport, freight, rail, diesel","US","ton kilometer"],"inventory_sha256": "6c3a3a7967e503d7ec8e67f0a02d26b5678d38785adf5097fac54db8548d750b","metadata_sha256": "2ef01f09150b303576d30707b5505e5353917db6123f82a29ad0b4970f7d3124","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "c6297f9f762a9df51918bff5b9cc040895ad0fe87ba02e52aed9c5e4c2ad6058",
-      "foreground_scope_evidence": [
-        "Premise premise-CLIC-UVEK, lci-geothermal.xlsx sha256 48e303e16bf9d1a1efce0bcf2762c860481f05908f75a343fb97dc585b7a37fe"
-      ],
-      "foregrounds": [
-        {"code": "e2caafaf11cbc3ffaea09d0264db014f50aafc206c0f3f398dece33254a3ae0b","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RAS","meter"]
-        },
-        {"code": "858b00b93d7e7ac0506941573cb34caed21c3fa2c24ea04a9b1cfb23ce328a02","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","GLO","meter"]
-        },
-        {"code": "0d87b8983394b333eb1bfeb05d70847fc6b90b884340d50e183cb0ddadb13aa9","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RAF","meter"]
-        },
-        {"code": "f4d06f7d7a66faadb72a33ea984767fcf5406a7fcb01a8e1918826f1f02f256d","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RME","meter"]
-        },
-        {"code": "696272f2cee159e7a4d48d090a3c6e7decf69c3bdccdde06173cb48717457411","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RLA","meter"]
-        },
-        {"code": "245fb852bd62e476421c7cac42f41d7f9b7c0bfe3d53c500c741e25e1eedeb99","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RU","meter"]
-        },
-        {"code": "da33c0d1fa6cb36de753c70414e8bbc78d9841e91b93f8ea42cc052d05547eec","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","CA","meter"]
-        },
-        {"code": "df8043537f82f734acb13e3ab932b52e513f49d5c7a700f9644003cb5f98999c","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","JP","meter"]
-        },
-        {"code": "2c6ee1e39f0d88be0d66e29472bb402d89289ed09ebba9cdc7902f60a52ee192","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","US","meter"]
-        },
-        {"code": "0e88721b8686886223739cbbf2b881152e50211f564ccdc4feccc9cd6186df68","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","IN","meter"]
-        },
-        {"code": "2d526c38aafcbd6b58242d8c03536b37d65008c7ffcdbc64c6fb327301e61f0e","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","CN","meter"]
-        },
-        {"code": "812259463f140a95cacd70a290b10eec569fdaab3bb4f6b2fc54322069958912","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RER","meter"]
-        }
-      ],
-      "reason": "The retained geothermal workbook purchases the same reviewed drilling-waste treatment. The original 3.6 composition is retained through the 3.12 hub for these precise uses. The exact hub market retains the negative waste reference and both treatment options, with different freight. Keep the workbook's mass and sign-convert once to the existing UVEK treatment service.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The retained geothermal workbook purchases the same reviewed drilling-waste treatment. The original 3.6 composition is retained through the 3.12 hub for these precise uses. The exact hub market retains the negative waste reference and both treatment options, with different freight. Keep the workbook's mass and sign-convert once to the existing UVEK treatment service.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for drilling waste","drilling waste","RoW","kilogram"],"inventory_sha256": "cf1c3fb4b4b885518099bc87de469f6c5346dc86358851a9b1c9de114701f0ab","metadata_sha256": "f3a0e0cb4a34a74c9d2387996b0f3eab28a30460f1389349744a92d7d87753f9","reference_outputs": [[-1.0,true]]
         }
@@ -39109,7 +39079,6 @@
       }
     },
     "bp-0e4be9c9bfb8d765": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 2747,"production": 1},"identity": ["burnt shale production","burnt shale","DE","kilogram"],"inventory_sha256": "ca2543caa73b7d01fa774347c00a004460bce392c705ea8da3ab6c03c6ddd7ac","metadata_sha256": "3fe859ea5c49922b99c8ba462b4cafca9c0d43caa042c09b1e0f79a559561794","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -39138,10 +39107,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "Swiss blended cement and original delivery",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "13939bff97ac5cb026a3bd9d034b47bad1ba1716aef0eb9054766919c56804d3",
-      "reason": "The helper keeps the Swiss CEM II/B plant supply and the original road and rail delivery. The native plant supplies the same broad cement class with updated blend and manufacturing inputs.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper keeps the Swiss CEM II/B plant supply and the original road and rail delivery. The native plant supplies the same broad cement class with updated blend and manufacturing inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for cement, CEM II/B","cement, CEM II/B","CH","kilogram"],"inventory_sha256": "000db54e720fadedf05db33af459e69e01f644f5827258f684cef83a2968419c","metadata_sha256": "f584a6e4665604874f84cbd6df048bf18ff5d45a0ebc5c7ae3fdb06d5d9dd03d","reference_outputs": [[1.0,true]]
         }
@@ -39849,7 +39818,6 @@
       }
     },
     "bp-0ea5b98196a64ada": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -39866,10 +39834,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "wire plastic incineration and collection",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "6be449af184369b232b7f7ad13cedf3c71f538d4e362852c20c80b16a5d4a84b",
-      "reason": "The helper keeps the same wet kilogram of wiring plastic, municipal incineration and the original collection freight. The native incinerator freight moves residues and plant supplies. The source uses fly-ash extraction. The native incinerator uses its own ash management and recovery model.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper keeps the same wet kilogram of wiring plastic, municipal incineration and the original collection freight. The native incinerator freight moves residues and plant supplies. The source uses fly-ash extraction. The native incinerator uses its own ash management and recovery model.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste wire plastic","waste wire plastic","CH","kilogram"],"inventory_sha256": "62e2b933de1486e4616edf3b52ca721eb2a220d11ec858572ab746de0ffe1db4","metadata_sha256": "6e2faffa4960e5986080a4d22682b8b36b707eb374182bd9c32a254af162d27f","reference_outputs": [[-1.0,true]]
         }
@@ -51510,6 +51478,7 @@
       }
     },
     "bp-1308b656f1d6a3e7": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
@@ -51548,13 +51517,13 @@
         }
       ],
       "disposition": "keep",
-      "family": "regional disposal mix with verified unmanaged treatment branches",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "6ecc8619844eb34073a5cc0d732314dc6d717fb673c5b2caffc535902deb5e39",
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/24278693 (road-tank records 3763, 3766)","https://www.bafu.admin.ch/en/waste-disposal-methods","https://www.bafu.admin.ch/dam/bafu/de/dokumente/abfall/uv-umwelt-vollzug/entsorgungstabelle-bauabfaelle.pdf.download.pdf/de_BAFU_UV-1826_VVEA_Modul_Bauabfaelle_Anhang_3_bf.pdf","Exact UVEK 2025 Swiss treatment inventory"],"foregrounds": [{"code": "clic-aa54846b6e8b43beadbe8d05e352f4a1","identity": ["treatment of used hydrogen fuel tank, truck, 350 bar, qualified dry reference","used hydrogen fuel tank, truck, 350 bar, dry reference","GLO","kilogram"]},{"code": "clic-3795a98686654ad5a9f5cd0423e73bc4","identity": ["hydrogen fuel tank production, truck, cylinder, 350 bar","hydrogen fuel tank, truck, cylinder, 350 bar","GLO","unit"]}],"reason": "The truck tank inventories treat the separate flexible polyurethane foam component and its fabrication rejects as waste polyurethane. The Swiss municipal incinerator models thermal disposal of the same polymer on a kilogram basis, with its own moisture, energy and residue model. Preserve both archived masses and convert the waste sign once. This scenario replaces the rest-of-world treatment mix and generic incoming collection, and uses no new recovery credit, deconstruction or building-waste sorting. Actual foam grade and disposal plant are unspecified.","target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, polyurethane, 0.2% water, to municipal incineration","Disposal, polyurethane, 0.2% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "f6cc2b29d6fc8f9376248351cbebe5bb2a960d7f39a1fe4812b10f366592ab20","metadata_sha256": "46b53805ef6053e40a867129713d38554d51e2e86cc264ba7b8290a14056ba1b","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The helper keeps the treatment shares for waste polyurethane, including open burning, open dumping, unsanitary landfilling and mixed municipal incineration. The unmanaged branches retain the source elementary flow quantities and compartments, and the original collection is included. The native incinerator uses Swiss supplies and carries the freight for plant inputs and residues.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The helper keeps the treatment shares for waste polyurethane, including open burning, open dumping, unsanitary landfilling and mixed municipal incineration. The unmanaged branches retain the source elementary flow quantities and compartments, and the original collection is included. The native incinerator uses Swiss supplies and carries the freight for plant inputs and residues.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for waste polyurethane","waste polyurethane","RoW","kilogram"],"inventory_sha256": "283e4c961f257a35c2f825ab0f98fb4817cee05a2dd63ec3de7c17bfceca08dc","metadata_sha256": "9c3381ea95091f9abe4a91252bdfa8ecce4448688bb32b78a266ed87b22b3cbc","reference_outputs": [[-1.0,true]]
         }
@@ -54773,6 +54742,7 @@
       }
     },
     "bp-1472e083e5590d89": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
@@ -54811,13 +54781,13 @@
         }
       ],
       "disposition": "keep",
-      "family": "regional disposal mix with verified unmanaged treatment branches",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "25f58bebb1a4db8e213ed1e54d419b8f4edd6a1ad634841bc2d06858c9955ff0",
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/24278693 (road-tank records 3763, 3766)","https://www.bafu.admin.ch/en/waste-disposal-methods","https://www.bafu.admin.ch/dam/bafu/de/dokumente/abfall/uv-umwelt-vollzug/entsorgungstabelle-bauabfaelle.pdf.download.pdf/de_BAFU_UV-1826_VVEA_Modul_Bauabfaelle_Anhang_3_bf.pdf","Exact UVEK 2025 Swiss treatment inventory"],"foregrounds": [{"code": "clic-aa54846b6e8b43beadbe8d05e352f4a1","identity": ["treatment of used hydrogen fuel tank, truck, 350 bar, qualified dry reference","used hydrogen fuel tank, truck, 350 bar, dry reference","GLO","kilogram"]},{"code": "clic-3795a98686654ad5a9f5cd0423e73bc4","identity": ["hydrogen fuel tank production, truck, cylinder, 350 bar","hydrogen fuel tank, truck, cylinder, 350 bar","GLO","unit"]}],"reason": "The two truck-tank inventories assign the modelled mineral glass fibre and its fabrication rejects to waste glass treatment. Their separate carbon fibre and epoxy flows remain in hazardous incineration. The native glass disposal inventory includes reinforcement glass fibres in its stated scope. Use its Swiss mineral landfill scenario for this separately counted glass stream, without changes to the archived kilograms or a material recovery credit. Convert the negative waste to positive treatment once. Native transport and landfill assumptions replace the foreign market mix. This is a disposal scenario for the named material; actual landfill acceptance is unspecified.","target_witness": {"exchange_counts": {"biosphere": 23,"production": 1,"technosphere": 18},"identity": ["Disposal, glass, 0% water, to construction waste landfill","Disposal, glass, 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "6ab259a106ba4e07c9d42ca95cd0f2c563285e70304d7a393700c2dd87773ecd","metadata_sha256": "b4464d4b1576763bad221a33d4a09a5911fbe917abd4fb6c03cc122671616cba","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The helper keeps the treatment shares for waste glass, including open burning, open dumping, unsanitary landfilling and mixed municipal incineration. The unmanaged branches retain the source elementary flow quantities and compartments, and the original collection is included. The native incinerator uses Swiss supplies and carries the freight for plant inputs and residues. The native incinerator uses a different moisture assumption for the same waste class.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The helper keeps the treatment shares for waste glass, including open burning, open dumping, unsanitary landfilling and mixed municipal incineration. The unmanaged branches retain the source elementary flow quantities and compartments, and the original collection is included. The native incinerator uses Swiss supplies and carries the freight for plant inputs and residues. The native incinerator uses a different moisture assumption for the same waste class.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for waste glass","waste glass","RoW","kilogram"],"inventory_sha256": "489b061e13e862fa4db5ee4b4f9862e50f494434e25d03d9165117eedac90588","metadata_sha256": "b48ebed4176ef3efb6249a39e42138e924e128245b437e7bfc039b6a57cb82bc","reference_outputs": [[-1.0,true]]
         }
@@ -64344,7 +64314,6 @@
       }
     },
     "bp-1815265485db6e44": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["cement production, CEM II/A","cement, CEM II/A","CH","kilogram"],"inventory_sha256": "b17ddfedb908caf86352fc9928204174ee865b4cab774b002d0dd8d5de213b85","metadata_sha256": "81f691ddab72af48360301af18421176520e71ba29c04a9b37bdfd348725deca","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -64369,10 +64338,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "Swiss blended cement and original delivery",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "36d64c4db70d2fc6993e985a5c62c423ba196f4ad89fd380a35d6d9bc52895ca",
-      "reason": "The helper keeps the Swiss CEM II/A plant supply and the original road and rail delivery. The native plant supplies the same broad cement class with updated blend and manufacturing inputs.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper keeps the Swiss CEM II/A plant supply and the original road and rail delivery. The native plant supplies the same broad cement class with updated blend and manufacturing inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for cement, CEM II/A","cement, CEM II/A","CH","kilogram"],"inventory_sha256": "27a5f8451eddab745ea779da7e9bc753461a10daa30081268e24d7b3c7a648e4","metadata_sha256": "3eb766f15c68563798518df2453289615922585c72e762f7bc6f4731ecf274c9","reference_outputs": [[1.0,true]]
         }
@@ -72862,6 +72831,7 @@
       }
     },
     "bp-1b65914b2f33ba7b": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {
@@ -73099,7 +73069,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "manufactured stock and separate freight",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "ecef74832c6760f8b51f5193ca6df628c859af2615545132084b7b5875eb1121",
       "native_alternative": [
         {
@@ -73502,7 +73472,7 @@
         },
         {"evidence":["https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Energy/174-Update_Inverter_IEA_PVPS_v1.1.pdf#page=11 (Table 3.2, 5 kW inverter manufacturing)","https://clic.psi.ch/datasets/inverter-production-5kw/ (record 1370)","Exact UVEK 2025 European average 5 kW inverter and each directly linked native reference."],"foregrounds":[{"code":"clic-d16950406f414f11a5c78bc7109c8ddc","identity":["inverter production, 5kw","inverter, 5kW","RER","unit"]}],"reason":"The original 5 kW inverter foreground and its exact native counterpart specify LDPE packaging film at the European factory gate and report transport separately. Restore the native film grade and gate boundary. Retain the recorded mass, freight and distinct film disposal. Do not substitute the generic successor market or add its delivery.","target_witness":{"exchange_counts":{"production":1,"technosphere":4},"identity":["Packaging film, LDPE, at plant","Packaging film, LDPE, at plant","RER","kilogram"],"inventory_sha256":"bec56438e770849fddda5cf814419001da9d5c88d8da278ec3c39e3f50c95d0d","metadata_sha256":"70cec854ed491ee674e769dd97e94c5a8186deeb48b2ce9e01c1eed70ed75a01","reference_outputs":[[1.0,true]]}}
       ],
-      "reason": "Both inventories supply packaging film made by extruding LDPE. The producer records share the same documented conversion and raw polymer mass. The native European plant stands in for both regional producers. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both inventories supply packaging film made by extruding LDPE. The producer records share the same documented conversion and raw polymer mass. The native European plant stands in for both regional producers. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -77343,7 +77313,6 @@
       }
     },
     "bp-1d1861caf2f60e22": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 5},"identity": ["excavation, skid-steer loader","excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "f2e01687f1d5cc8e683b19b7a5ce776e184d13491a3558e50def72a251f59271","metadata_sha256": "7e64732f0a08f79ded618ad7c8f4120a9eb95bb3866c030ea47dfdb161bc81ed","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -77354,10 +77323,10 @@
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "road decommissioning through one excavation operation",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "313b4d3fa569e0dd31c833352645a0c16155349c3d1fa92848d7d763a2e0cbc7",
-      "reason": "The helper preserves the signed road decommissioning reference and its sole operation, skid-steer excavation by volume. The original market has two suppliers based on the same Swiss off-road machinery inventory and adds no delivery. The native European excavator represents that operation.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper preserves the signed road decommissioning reference and its sole operation, skid-steer excavation by volume. The original market has two suppliers based on the same Swiss off-road machinery inventory and adds no delivery. The native European excavator represents that operation.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["treatment of decommissioned road","decommissioned road","RoW","meter-year"],"inventory_sha256": "172184b5967303e1a572a86e8efd6d9e54638eac73c991e7427fa642b21e7a98","metadata_sha256": "4d642139ad19f721e16dc636fb8e45224d3da156154f7dbaf04b8d389e69484a","reference_outputs": [[-1.0,true]]
         }
@@ -125226,12 +125195,11 @@
       }
     },
     "bp-319ba35cd29ed60a": {
-      "confidence": "medium",
       "dependency_witnesses": [{"exchange_counts":{"biosphere":5,"production":1,"technosphere":58},"identity":["ethanol production from maize","Distiller's Dried Grains with Solubles","RoW","kilogram"],"inventory_sha256":"a647cb76205dbc1b41a7223ccd4218bae78e22a85e462529a6b7d7ecc07b39c9","metadata_sha256":"5c9bf8a8c26c98ed1e52e264a1a30edf711103518663bd2855b62ad1cc75538e","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":5,"production":1,"technosphere":11},"identity":["ethanol production from maize","Distiller's Dried Grains with Solubles","US","kilogram"],"inventory_sha256":"9756feb745a200b91180204acabd602a01fab97e50196dbbbf84ccae7e2e82a0","metadata_sha256":"1b84ed2a7bd38071ee8d28252dfcad254b0db9cc72c70678d5eb4e4e6e3103f9","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":4,"production":1,"technosphere":93},"identity":["ethanol production from potatoes","Distiller's Dried Grains with Solubles","RoW","kilogram"],"inventory_sha256":"d641c7407ae7d33f911cd3000108f75c1826ef0caf0c81a55246b35d8a36b774","metadata_sha256":"9928deb4b190db7616fb8f72a3fc351f8a7e399e6eea0e57b06c76eafbae4106","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":5,"production":1,"technosphere":12},"identity":["ethanol production from rye","Distiller's Dried Grains with Solubles","RER","kilogram"],"inventory_sha256":"5d861a72b432bdd1abc98f8b0196dc9111c3b7c3dd8332d31def6982f18c4846","metadata_sha256":"b8597fdc6fe1ad36d882b81965642ab2157e1f2a1d9524636729cfaf6b4514f8","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":5,"production":1,"technosphere":52},"identity":["ethanol production from rye","Distiller's Dried Grains with Solubles","RoW","kilogram"],"inventory_sha256":"8b28cef722e0b5464b3e8a364a2173cfe2e776cd0ed678121febfb5ffd2642c8","metadata_sha256":"61eb4f6c8d03de1c0be732100e38fc84c8d919a00777b8031a39a37221122ab7","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"production":1,"technosphere":4},"identity":["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256":"baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256":"afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"production":1,"technosphere":6},"identity":["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256":"d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256":"01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs":[[1.0,true]],"role":"source"},{"exchange_counts":{"production":1,"technosphere":4},"identity":["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256":"22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256":"1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"biosphere":56,"production":1,"technosphere":10},"identity":["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256":"4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256":"bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"biosphere":2,"production":1,"technosphere":15},"identity":["xx DDGS, from corn, at distillery","xx DDGS, from corn, at distillery","US","kilogram"],"inventory_sha256":"86ba4a5909f8b0781bd889fc458a73fb707302f2f71e170340b2f54503946405","metadata_sha256":"da4b09872573cac7edfc4630b7695c8235afdee1498d5bd14960a79bbe2caeb4","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"biosphere":2,"production":1,"technosphere":14},"identity":["xx DDGS, from potatoes, at distillery","xx DDGS, from potatoes, at distillery","CH","kilogram"],"inventory_sha256":"f3da98616c9c45fa49dad47177768789866736a27342435ffe62a070a0b0ce24","metadata_sha256":"eb6e40cd925bef7c8f5391221985a944044d4fe9a9e922de0023e968d28b94f8","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"biosphere":2,"production":1,"technosphere":14},"identity":["xx DDGS, from rye, at distillery","xx DDGS, from rye, at distillery","RER","kilogram"],"inventory_sha256":"89e6c806f765c51027b8449ac540fb4cd874d34735ce2373bea9bb6af642edf3","metadata_sha256":"c27e7e275ca406a7521337c283f6e8592d4a803e1071610a63fa0a67b7533ee6","reference_outputs":[[1.0,true]],"role":"target"}],
-      "disposition": "keep",
-      "family": "delivered DDGS with confirmed moisture and freight",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "69ac78a8ae762af3ea124cb2967539561ed5c6c41000c224642e73e0d287a41d",
-      "reason": "The exact market recipe retains all five source maize, rye and potato producer shares and both freight modes. The reviewed producers now establish that the finished maize and rye products carry the same eight percent moisture as their respective sources, and the potato product the same ten percent. As-supplied kilograms, freight and the two separate maize and rye source shares are retained. The ordinary unspecified rail leg uses the native mixed-traction European proxy only inside this recipe, without extending the direct rail approval. UVEK uses different production allocation, geography, energy and freight fleets. The market does not imply equivalent nutrient content. Evidence: https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (Tables 12.43–12.45, 14.11 and 14.15–14.18; individual dried distillers-grain inventories in chapter 14). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and dependency witnesses.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The exact market recipe retains all five source maize, rye and potato producer shares and both freight modes. The reviewed producers now establish that the finished maize and rye products carry the same eight percent moisture as their respective sources, and the potato product the same ten percent. As-supplied kilograms, freight and the two separate maize and rye source shares are retained. The ordinary unspecified rail leg uses the native mixed-traction European proxy only inside this recipe, without extending the direct rail approval. UVEK uses different production allocation, geography, energy and freight fleets. The market does not imply equivalent nutrient content. Evidence: https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (Tables 12.43–12.45, 14.11 and 14.15–14.18; individual dried distillers-grain inventories in chapter 14). | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 references and dependency witnesses.",
       "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":7},"identity":["market for Distiller's Dried Grains with Solubles","Distiller's Dried Grains with Solubles","GLO","kilogram"],"inventory_sha256":"19c95ce6addba5e8575b1963060e4d7f784c3b392e46644cd9c9622c942db692","metadata_sha256":"dfd4a06ea391f8897bfde5730282b1c038854403bf16d4cdfc4b79a4e175c007","reference_outputs":[[1.0,true]]}}
     },
     "bp-319bca4137156d22": {
@@ -126530,11 +126498,10 @@
       }
     },
     "bp-321b394c1575526b": {
-      "confidence": "medium",
-      "disposition": "keep",
-      "family": "sour gas flaring and source releases",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "14737ad0be8967290bc8ddb4608262eb6b4e5879ca7f822bea6e0b1b62dca081",
-      "reason": "The helper preserves the signed treatment of one megajoule of sour waste gas in a production flare. It reproduces the original elementary flows and the source has no separate plant or transport supply.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper preserves the signed treatment of one megajoule of sour waste gas in a production flare. It reproduces the original elementary flows and the source has no separate plant or transport supply.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 10,"production": 1},"identity": ["treatment of waste natural gas, sour, burned in production flare","waste natural gas, sour","GLO","megajoule"],"inventory_sha256": "e648e69aa14db9fff8c6c0da7ceeb667faa445165987c90b32108b62df041cbd","metadata_sha256": "ec70fc7d1f19abef7c88bd50335595b05c386ead9424ba644ebe03d5f621e323","reference_outputs": [[-1.0,true]]
         }
@@ -131720,17 +131687,16 @@
       }
     },
     "bp-3445d44e14e226b1": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for liquid manure spreading, by vacuum tanker","liquid manure spreading, by vacuum tanker","GLO","cubic meter"],"inventory_sha256": "da66ae5111a10f602d83cceeecb7af28f2476ea7b687ae64e79e8c8e35ba89ae","metadata_sha256": "459a261b0f1840f3b4961d91fd26f54a2b3e20b1446a0c98caf24de52be81c19","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 4},"identity": ["Slurry spreading, by vacuum tanker","Slurry spreading, by vacuum tanker","CH","cubic meter"],"inventory_sha256": "cfec3b09c67bd1f5c8c409eae959bc1ac79c552f299fd8b5ebd4d908393564c2","metadata_sha256": "dc58f4c46005669b6eef8cba4a94ea057e89ff12b4e9170b2d3c75ebe85bf785","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "waste-specific landfarming",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "2f2cfd9740f0e0bf625caa5a10e8e448a464fce01cbd5071b8cac7352439ff25",
-      "reason": "The helper preserves the inspected waste reference, landfarming operations and direct releases. The operating and transport links retain their reviewed models and regional approximations.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper preserves the inspected waste reference, landfarming operations and direct releases. The operating and transport links retain their reviewed models and regional approximations.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 39,"production": 1,"technosphere": 1},"identity": ["treatment of sewage sludge, 97% water, WWT-SLF, waste packaging paper, landfarming","sewage sludge, 97% water, WWT-SLF, waste packaging paper","GLO","kilogram"],"inventory_sha256": "e444929a28b150b76f99bc49d7472c5d30d458c9d89fd11648a5abcd90fde20d","metadata_sha256": "9e99a9c7cbb3fc8fbc09732f9fd6a2ee13478cc2db4d443aa3557742ae43f907","reference_outputs": [[-1.0,true]]
         }
@@ -142416,6 +142382,7 @@
       }
     },
     "bp-38a8afc636bbea5a": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
@@ -142454,7 +142421,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "regional disposal mix with verified unmanaged treatment branches",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "a890dedf7c259e02cdc88e89fb85175278de8112efe6d35ef43f282b9d7305d8",
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/24278693 (road-tank records 3763, 3764, 3766, 3768)","https://www.bafu.admin.ch/en/waste-disposal-methods","https://www.bafu.admin.ch/dam/bafu/de/dokumente/abfall/uv-umwelt-vollzug/entsorgungstabelle-bauabfaelle.pdf.download.pdf/de_BAFU_UV-1826_VVEA_Modul_Bauabfaelle_Anhang_3_bf.pdf","Exact UVEK 2025 Swiss treatment inventory"],"foregrounds": [{"code": "clic-aa54846b6e8b43beadbe8d05e352f4a1","identity": ["treatment of used hydrogen fuel tank, truck, 350 bar, qualified dry reference","used hydrogen fuel tank, truck, 350 bar, dry reference","GLO","kilogram"]},{"code": "clic-d0d4782e3626460cbc17b12f2ca8768e","identity": ["treatment of used hydrogen fuel tank, bus, 350 bar, qualified dry reference","used hydrogen fuel tank, bus, 350 bar, dry reference","GLO","kilogram"]},{"code": "clic-3795a98686654ad5a9f5cd0423e73bc4","identity": ["hydrogen fuel tank production, truck, cylinder, 350 bar","hydrogen fuel tank, truck, cylinder, 350 bar","GLO","unit"]},{"code": "clic-da81392181fd421e97fc548a38fa1004","identity": ["hydrogen fuel tank production, bus, type 4 cylinder, 350 bar","hydrogen fuel tank, bus, type IV cylinder, 350 bar","GLO","unit"]}],"reason": "The four road-tank inventories assign the HDPE liner and its fabrication rejects to waste polyethylene treatment. The waste balances match the installed liner and the separate 5 percent fabrication losses. The native low-moisture polyethylene incinerator represents Swiss thermal treatment for the discarded material in this qualified disposal scenario. It replaces the rest-of-world treatment mix and generic incoming collection. Preserve the archived kilograms and convert the negative waste to positive treatment once. The foreground has no PE recovery credit. The actual receiving plant and collection are unspecified.","target_witness": {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]]}
@@ -142464,7 +142431,7 @@
         {"evidence": ["https://zenodo.org/records/24278693 (records 1370 and 1622, methodology notes and signed packaging exchanges)"],"foregrounds": [{"code": "clic-d16950406f414f11a5c78bc7109c8ddc","identity": ["inverter production, 5kw","inverter, 5kW","RER","unit"]},{"code": "a593467f25d5a5cf120aa01a54af064a","identity": ["EV charger, level 3, plugin, 200 kW","EV charger, level 3, plugin, 200 kW","RER","unit"]}],"reason": "The charger installation assigns delivery packaging to waste polyethylene. The inverter assigns the same mass as its purchased LDPE film. Use the existing low-moisture polyethylene incinerator on the recorded waste kilograms. This Swiss plant-gate disposal proxy uses native energy and residue accounting. Incoming collection and alternative unmanaged routes are outside the representative treatment.","target_witness": {"exchange_counts": {"biosphere": 111,"production": 1,"technosphere": 20},"identity": ["Disposal, polyethylene, 0.4% water, to municipal incineration","Disposal, polyethylene, 0.4% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "df8804d8b365d945c54f638639944231c12ec0dadd66e58c6657b39591e32d9e","metadata_sha256": "7908e6acae7d1e0e73f21691d3e6d4d663c2e4171112f1d26d3bcca5105c148e","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The helper keeps the treatment shares for waste polyethylene, including open burning, open dumping, unsanitary landfilling and mixed municipal incineration. The unmanaged branches retain the source elementary flow quantities and compartments, and the original collection is included. The native incinerator uses Swiss supplies and carries the freight for plant inputs and residues.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The helper keeps the treatment shares for waste polyethylene, including open burning, open dumping, unsanitary landfilling and mixed municipal incineration. The unmanaged branches retain the source elementary flow quantities and compartments, and the original collection is included. The native incinerator uses Swiss supplies and carries the freight for plant inputs and residues.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for waste polyethylene","waste polyethylene","RoW","kilogram"],"inventory_sha256": "0d9534469c461dff55322975fbaf0b5cb798b9f879cdad99a9a132f0d090232f","metadata_sha256": "fa9497fa89074a3f88900014f883e8fd0450104ad3f12a78e4fc55a9f6883413","reference_outputs": [[-1.0,true]]
         }
@@ -147086,7 +147053,6 @@
       }
     },
     "bp-3a7c7e2d1db3389e": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["anaerobic digestion plant construction, for sewage sludge","anaerobic digestion plant, for sewage sludge","CH","unit"],"inventory_sha256": "91c4769d7ed0ca3684e844fe785317189aee1aab05239412d386038acb468824","metadata_sha256": "642aa75373950f7b326c9b88dd3fead9f3c5e7e4d34a0a9df14e80e507789b23","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -147105,10 +147071,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "sewage sludge digestion without gas-production reassignment",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "cc82b382648edac51026a23bb28b4fd8bd616efc39a703c3160a81cdd6734bc0",
-      "reason": "The helper preserves anaerobic digestion per cubic metre of sewage sludge, including the digester plant, energy, chemicals and recorded direct emissions. The waste indicator retains its recorded quantity and is independent of the cubic metre reference.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper preserves anaerobic digestion per cubic metre of sewage sludge, including the digester plant, energy, chemicals and recorded direct emissions. The waste indicator retains its recorded quantity and is independent of the cubic metre reference.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 4},"identity": ["treatment of sewage sludge by anaerobic digestion","sewage sludge","CH","cubic meter"],"inventory_sha256": "e77da1230ec24cad5adb3ff1190af8cd8e631e10edc136a7f12bbf3afae77328","metadata_sha256": "b13e8d01f2792bdfaa3814f851c600d9f19e28d9bff3500f96d3ae9ad10c6e39","reference_outputs": [[-1.0,true]]
         }
@@ -157121,7 +157087,7 @@
       "disposition": "keep",
       "family": "refrigerant venting releases and waste inventory indicator",
       "fingerprint": "32beb5a2802c8c8121aecf1ba41ac062fb125fa954ca8b122c9e53a0a9f44fce",
-      "reason": "The helper preserves the signed venting service, the recorded refrigerant release to air and the separate waste inventory indicator. The source has no linked treatment inputs.",
+      "reason": "Complete venting releases the full incoming kilogram. The other row is a waste-accounting indicator, not another physical release. Earlier physical review: The helper preserves the signed venting service, the recorded refrigerant release to air and the separate waste inventory indicator. The source has no linked treatment inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1},"identity": ["treatment of used refrigerant R12, venting","used refrigerant R12","GLO","kilogram"],"inventory_sha256": "03b3321e38de7031125c855e83449273a7c83bf7684e28b242f2c6b40f029ace","metadata_sha256": "2e2157c91fa0666aa022674ae3b539aeb27761cf426a2737e703f7c8c0988b71","reference_outputs": [[-1.0,true]]
         }
@@ -166304,15 +166270,14 @@
       }
     },
     "bp-426790365994a052": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 10,"production": 1},"identity": ["treatment of waste natural gas, sour, burned in production flare","waste natural gas, sour","GLO","megajoule"],"inventory_sha256": "e648e69aa14db9fff8c6c0da7ceeb667faa445165987c90b32108b62df041cbd","metadata_sha256": "ec70fc7d1f19abef7c88bd50335595b05c386ead9424ba644ebe03d5f621e323","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "keep",
-      "family": "sour gas flaring and source releases",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "bc31b5175fb24ea9ae3b5d414068a1641b84660abdd2635ae34aff804ffd1674",
-      "reason": "The helper preserves the signed treatment of one megajoule of sour waste gas in a production flare. It reproduces the original elementary flows and the source has no separate plant or transport supply.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper preserves the signed treatment of one megajoule of sour waste gas in a production flare. It reproduces the original elementary flows and the source has no separate plant or transport supply.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for waste natural gas, sour","waste natural gas, sour","GLO","megajoule"],"inventory_sha256": "b83ba30b3a801b1de1cc380a11cabc28bb228dc2e2baea3a9b666aed027955cf","metadata_sha256": "22bdc5239cc3337a0657f1a2de9f325bae84ecce18d824d086ac74d49fe1f019","reference_outputs": [[-1.0,true]]
         }
@@ -172896,7 +172861,6 @@
       }
     },
     "bp-44f5b32d2b6edbcb": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for anaerobic digestion plant, for sewage sludge","anaerobic digestion plant, for sewage sludge","GLO","unit"],"inventory_sha256": "136c930cc5a3b38cc0af085b06eb93b13b380fea60db407dc8e23913cd5ece2b","metadata_sha256": "b3d7464c7ab7b4ae204f559b731a0d99edcbf6cf15c06c3738985f096236b50c","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -172935,10 +172899,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","RU","kilowatt hour"],"inventory_sha256": "aa31032538863f29e65bfd96ec2f5bf4f85006afac26ae31c0d234d80e3cc8ed","metadata_sha256": "69c951e96f2d2847204a41af1a23121dfa12a0797a25d99245e46a8744864788","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "sewage sludge digestion without gas-production reassignment",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "bc3b737acce394252cfcd50584664e48c422c3ac758ddb646aebc0ed939199c4",
-      "reason": "The helper preserves anaerobic digestion per cubic metre of sewage sludge, including the digester plant, energy, chemicals and recorded direct emissions. The waste indicator retains its recorded quantity and is independent of the cubic metre reference. The market has a single digestion input and adds no collection. The native recipe uses a Swiss plant and heat inventory. Electricity is represented by regional equivalents where available and by the Swiss grid for two linked inputs.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper preserves anaerobic digestion per cubic metre of sewage sludge, including the digester plant, energy, chemicals and recorded direct emissions. The waste indicator retains its recorded quantity and is independent of the cubic metre reference. The market has a single digestion input and adds no collection. The native recipe uses a Swiss plant and heat inventory. Electricity is represented by regional equivalents where available and by the Swiss grid for two linked inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sewage sludge","sewage sludge","RoW","cubic meter"],"inventory_sha256": "f01abc7026e62054620fbd78b0fccd914d5ed5a92f9266d5f37543154b7e0354","metadata_sha256": "739c1e5c4e1b818a6347b759f7aa0a0cd91f2488658a28283b6d1b2da628bbdf","reference_outputs": [[-1.0,true]]
         }
@@ -176561,6 +176525,7 @@
       }
     },
     "bp-46961b2d2543df96": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
@@ -176583,7 +176548,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "polyvinylfluoride with the original delivery legs",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "941eb485252119ada7b3aed2d41753793aeb7cd7a32586a7020325efbd37e781",
       "native_alternative": [
         {"evidence": ["https://clic.psi.ch/datasets/cathode-paste-lfp/versions/1.0.0/","https://doi.org/10.1021/acs.est.8b05313 (Schmidt et al., stationary battery inventories)","Exact UVEK 2025 Cathode paste, LFP inventory and native polyvinylfluoride plant","https://clic.psi.ch/datasets/anode-paste-lto/versions/1.0.2/"],"foregrounds": [{"code": "48974e80d11a0c7ed131e1c50b4dcb3b","identity": ["cathode paste, LFP","Cathode paste, LFP","JP","kilogram"]},{"code": "d79aabf94a8d7716c4f46a00f4a3b113","identity": ["anode paste, LTO","Anode paste, LTO","JP","kilogram"]}],"reason": "The native LFP cathode paste uses the US polyvinylfluoride plant for the same binding polymer proxy at the same mass. Keep that archived model choice and separate paste ingredients. The plant ends before finished resin distribution. The direct link covers this paste only. The exact UVEK LTO anode paste uses the same polyvinylfluoride supply for its recorded binding-polymer mass.","target_witness": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Polyvinylfluoride, at plant","Polyvinylfluoride, at plant","US","kilogram"],"inventory_sha256": "96b9e42dbac40c76ac4ee98c33c4a0352ad7499f7c44b143829d4aef0d49ee27","metadata_sha256": "63b8302d42fa4207021a9c98eeea6fe20d98b2612b29390e510ea7c555b82b77","reference_outputs": [[1.0,true]]}
@@ -176597,7 +176562,7 @@
         {"evidence": ["Premise lci-co-firing-power-plants.xlsx sha256 80af935faa719c965a7a4130ddef10a7ec5b1adb0a2d5f4a53a27e76ee7080cc","Existing reviewed native US polyvinyl fluoride inventory and exact ecoinvent 3.12 material reference."],"foregrounds": [{"code": "fdc05bb2a46391a08058d0183a643e25ba17ade2c7a1382ce246f5b7241d71ba","identity": ["electricity production, at co-firing wood and coal power plant, 50-50","electricity, high voltage","RER","kilowatt hour"]},{"code": "84d9a21a39f10d676741b19b59d8ae70a7f2338fc96a1644212b9c7313fc1d24","identity": ["electricity production, at co-firing wood and coal power plant, 80-20","electricity, high voltage","RER","kilowatt hour"]}],"reason": "Use the exact native US polyvinyl fluoride producer for the two retained CARMA generation purchases, on the same kilogram basis. The archive does not specify the polymer application or delivery route. The native supply includes polymerisation and its own feed and utility requirements. Finished-resin market delivery is outside its plant-gate boundary.","target_witness": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Polyvinylfluoride, at plant","Polyvinylfluoride, at plant","US","kilogram"],"inventory_sha256": "96b9e42dbac40c76ac4ee98c33c4a0352ad7499f7c44b143829d4aef0d49ee27","metadata_sha256": "63b8302d42fa4207021a9c98eeea6fe20d98b2612b29390e510ea7c555b82b77","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "Both source suppliers use the same cumulative polymerisation model and the same vinyl fluoride feed per kilogram as the native US plant. UVEK uses different heat and upstream electricity assumptions, and uses the US plant for the global fallback branch. The recipe retains all original road, rail and sea delivery to the customer.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both source suppliers use the same cumulative polymerisation model and the same vinyl fluoride feed per kilogram as the native US plant. UVEK uses different heat and upstream electricity assumptions, and uses the US plant for the global fallback branch. The recipe retains all original road, rail and sea delivery to the customer.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for polyvinylfluoride","polyvinylfluoride","GLO","kilogram"],"inventory_sha256": "7384a3a5abe464884b4c573d7dde4fb596aca38ffd1c626557b9b14d1d6c4036","metadata_sha256": "7fe1efa29944dea1c11d2faea61d842089191a20f6229a27c83b8d11dbc7a296","reference_outputs": [[1.0,true]]
         }
@@ -197496,6 +197461,7 @@
       }
     },
     "bp-4f9f0bb31d6d8487": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 40},"identity": ["cable production, ribbon cable, 20-pin, with plugs","cable, ribbon cable, 20-pin, with plugs","GLO","kilogram"],"inventory_sha256": "759618b9ece64e74bcbf3fb6de91b4be47ead14b09861e0eee9c6ec57c1ed092","metadata_sha256": "6d09d690b432976a027a965a914f7c0c790da555b9fcc520bf1b73d650dfd47c","reference_outputs": [[1.0,true]],"role": "source"
@@ -197512,7 +197478,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "manufactured stock and separate freight",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "b47e0326502947cab352cf66defc0e6db7a4b2eff50bdae8db7109b7096ed9db",
       "native_alternative": {
         "evidence": ["https://clic.psi.ch/datasets/charging-feeder-cable-production-10-m/versions/1.0.0/","https://github.com/polca/premise/blob/850286212ca71e44ebbc0c90909640a5c5db62ae/premise/data/additional_inventories/lci-trucks.xlsx","Premise engineering workbook test rows 5817–5831, 10 m feeder cable reference","Exact ecoinvent 3.12 and UVEK 2025 HDPE resin and wire drawing inventories","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf","FOEN ICT inventories, section 8.5.7","https://zenodo.org/records/24278693 (CLIC purchases in records 1148, 1189, 1211, 1254, 3656, 3750, 4088, 4090)","Read-only EF 3.1 screen of original cable delivery"
@@ -197523,7 +197489,7 @@
         "target_witness": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 18},"identity": ["Cable, ribbon cable, 20-pin, with plugs, at plant","Cable, ribbon cable, 20-pin, with plugs, at plant","GLO","kilogram"],"inventory_sha256": "a3a747f9ee07a2e42548c6d9028212d879b18ae1a401b782ba6161800d06b3d6","metadata_sha256": "c2bc80f3e933b673362c93617061c2fe7c9b98ff66b109ea7611d27aa9a8d023","reference_outputs": [[1.0,true]]
         }
       },
-      "reason": "Both plants supply the same 20-pin ribbon cable with plugs and specify the same cable dimensions and weight. UVEK uses European freight inventories as proxies for the generic global road and rail legs. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both plants supply the same 20-pin ribbon cable with plugs and specify the same cable dimensions and weight. UVEK uses European freight inventories as proxies for the generic global road and rail legs. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for cable, ribbon cable, 20-pin, with plugs","cable, ribbon cable, 20-pin, with plugs","GLO","kilogram"],"inventory_sha256": "ad234e5018c623dd7e13b4b76eca9bfd6e400cad4c969474f4eb5c91d13d4c02","metadata_sha256": "ca76cc494ce378794d27b597e6dc846585b939a1087ddab4a56012a85e5e8845","reference_outputs": [[1.0,true]]
         }
@@ -210660,6 +210626,7 @@
       }
     },
     "bp-555e0c3ac464c43f": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
@@ -210686,7 +210653,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "packed rock wool with complete delivery modes",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "7f6448c3fa90591ac2e37aefb38c3bf6386c50920b4bfb31f81f6e56e014104a",
       "native_alternative": {
         "evidence": ["https://doi.org/10.1016/j.ijggc.2013.03.003","https://clic.psi.ch/datasets/pipeline-supercritical-carbon-dioxide/","https://chemrxiv.org/engage/api-gateway/chemrxiv/assets/orp/resource/item/60c7593a4c8919c972ad4d29/original/si-life-cycle-assessment-of-direct-air-carbon-capture-and-storage-with-low-carbon-energy-sources.pdf","The corresponding UVEK 2025 pipeline construction inventory and its direct suppliers","https://www.doka.ch/CCSDiplomaWildbolz07.pdf","https://zenodo.org/records/24278693 (records 3, 46, 50, 75, 78 and 1842, packed stone wool by mass)","https://clic.psi.ch/datasets/electric-storage-heater-production-5-kw/ (storage heater)","Exact UVEK 2025 packed rock wool at plant and read-only EF 3.1 market delivery comparison"
@@ -210697,7 +210664,7 @@
         "target_witness": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["Rock wool, packed, at plant","Rock wool, packed, at plant","CH","kilogram"],"inventory_sha256": "137950105070d3d2cb27bd01db07a15ed1c69cf46689b757f8428eb6da27e6db","metadata_sha256": "9327165ffd4dc272d1b77a7d89a2d16f67c3d703590b1cc09dcef81d6a3d2d37","reference_outputs": [[1.0,true]]
         }
       },
-      "reason": "The helper retains both verified producer shares and the source road, light-commercial, barge and rail quantities. UVEK uses the Swiss packed factory and native vehicle and barge models with different geography and load assumptions. Its electric and diesel rail proxy replaces the global fleet with about 0.6 percent steam traction on the rail leg.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The helper retains both verified producer shares and the source road, light-commercial, barge and rail quantities. UVEK uses the Swiss packed factory and native vehicle and barge models with different geography and load assumptions. Its electric and diesel rail proxy replaces the global fleet with about 0.6 percent steam traction on the rail leg.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for stone wool, packed","stone wool, packed","GLO","kilogram"],"inventory_sha256": "05192589377c959bbe558e1efdd5535aa4d5c9f8210fd0917bc942c3ca6ab902","metadata_sha256": "a35fcd2fbae8ec3ee5b053bf74f291c53038197e8a99c271e78d9756a50a4535","reference_outputs": [[1.0,true]]
         }
@@ -221371,6 +221338,7 @@
       }
     },
     "bp-5a066f5db7e68d53": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["glass fibre reinforced plastic production, polyester resin, hand lay-up","glass fibre reinforced plastic, polyester resin, hand lay-up","RER","kilogram"],"inventory_sha256": "56146365ff8363e8ac3e88a4b763197c40cf97fd714e19a7e1db198942456308","metadata_sha256": "82c436ae5b43bdf54d8b80f87f51e3edc1306984b63f446590b3041023f51bed","reference_outputs": [[1.0,true]],"role": "source"
@@ -221399,7 +221367,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "hand-laid glass-fibre polyester with separate product delivery",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "48bbecc4fb79c76d04073c3c38f32d03b7936acb004f3e3907085d57e971fc69",
       "native_alternative": [
         {"evidence": ["https://clic.psi.ch/datasets/pantograph-contact-dome-and-support-production-charging-station/versions/1.0.0/","https://downloads.ctfassets.net/4y40wxcxzkmz/5p6HLqNvy0A1ri6P2wiEl3/f4d26e0191c19967ddf5420968203be7/vehiclelca_psi_2023.pdf","https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf","Exact ecoinvent 3.12 cut-off market and UVEK 2025 European factory, read-only","https://zenodo.org/records/24278693 (records 1251, 3718, 3720, 3722, 3724, 3726, 3728, 3730, 3732, 3739, 3740, 3741, 3787)","Premise premise-CLIC-UVEK 3227bdbd, lci-battery-capacity.xlsx, market for electricity storage capacity, battery, high power, fuel cell passenger car","Premise premise-CLIC-UVEK 3227bdbd, lci-battery-capacity.xlsx, market for electricity storage capacity, battery, high power, fuel cell truck","Premise premise-CLIC-UVEK, lci-battery-capacity.xlsx sha256 ce5a8af7677894f5f408e5b142798078cab14d87197edb30f9294b12d759bd22, market for electricity storage capacity, battery, lithium-ion, lfp, hydrogen train"],"foregrounds": [{"code": "clic-6a4d3e518aab40d7a235ee0ea7531d3a","identity": ["pantograph contact dome and support production, charging station","pantograph contact dome and support, charging station","GLO","unit"]},{"code": "25392232a2a6e49758c07014a234a8f1","identity": ["non-cell battery assembly production, lithium-ion, NMC622 reference","non-cell battery assembly, lithium-ion, NMC622 reference","GLO","kilogram"]},{"code": "clic-d2e56c76c6d4481da86b2d6c5275268a","identity": ["battery pack production, lithium-ion, lfp, without electronics","battery pack, Li-ion, LFP, without electronics","GLO","kilogram"]},{"code": "clic-085d2ed71bbc41d6b4dbb84ad4f7d278","identity": ["battery pack production, lithium-ion, nmc111, retained existing cell, without electronics","battery pack, Li-ion, NMC111, retained existing cell, without electronics","GLO","kilogram"]},{"code": "clic-65263be021b4448186c097299e5d9417","identity": ["battery pack production, lithium-ion, nmc532, without electronics","battery pack, Li-ion, NMC532, without electronics","GLO","kilogram"]},{"code": "clic-e4ff5b7f8c92469bb5c3e466aead9173","identity": ["battery pack production, lithium-ion, nmc622, without electronics","battery pack, Li-ion, NMC622, without electronics","GLO","kilogram"]},{"code": "clic-5b5edf71b88542c6baf309db25519b2b","identity": ["battery pack production, lithium-ion, nmc955, without electronics","battery pack, Li-ion, NMC955, without electronics","GLO","kilogram"]},{"code": "clic-d76ab33c2aa74791847e3b5f32f12b1b","identity": ["battery pack production, lithium-ion, nmc811, retained existing cell, without electronics","battery pack, Li-ion, NMC811, retained existing cell, without electronics","GLO","kilogram"]},{"code": "clic-30e92ccd26c8417a810790522c22bf90","identity": ["battery pack production, lithium-ion, nca, retained existing cell, without electronics","battery pack, Li-ion, NCA, retained existing cell, without electronics","GLO","kilogram"]},{"code": "clic-17ae651351cd44b491c11308c61a36e5","identity": ["battery pack production, lithium-ion, limn2o4, without electronics","battery pack, Li-ion, LiMn2O4, without electronics","GLO","kilogram"]},{"code": "clic-991c720c73db40d6b5984154e276ff1a","identity": ["battery pack production, all-solid-state battery, polymer, without central controls","battery pack, ASSB, polymer, without central controls","GLO","kilogram"]},{"code": "clic-6e925d3b152a4be1bf10da00ea2ee7d5","identity": ["battery pack production, all-solid-state battery, oxidic, without central controls","battery pack, ASSB, oxidic, without central controls","GLO","kilogram"]},{"code": "clic-80e0868f27514f8baad98390bb360251","identity": ["battery pack production, all-solid-state battery, sulfidic, without central controls","battery pack, ASSB, sulfidic, without central controls","GLO","kilogram"]},{"code": "clic-7c7ef97a6ea045d992a0e05bea54149a","identity": ["battery pack component production and end-of-life treatment, lithium-ion, lto, without cells and controls","battery pack component provision, Li-ion, LTO, without cells and controls","GLO","kilowatt hour"]},{"code": "1578b9f6f1508c0aa26bfae6b0e3654542fb6da27dc803020b20b0753ee73616","identity": ["market for electricity storage capacity, battery, high power, fuel cell passenger car","electricity storage capacity, high power, fuel cell passenger car","GLO","kilowatt hour"]},{"code": "6b1577ece6b2ff1bbc852da29a77363997960224c7f870a7f64fc46481a31058","identity": ["market for electricity storage capacity, battery, high power, fuel cell truck","electricity storage capacity, high power, fuel cell truck","GLO","kilowatt hour"]},{"code": "1271808213dffee62ba5adfdea66fc5191e09edc9af86a79ffc3e3cbc33b153f","identity": ["market for electricity storage capacity, battery, lithium-ion, lfp, hydrogen train","electricity storage capacity, Li-ion, LFP, hydrogen train","GLO","kilowatt hour"]}],"reason": "The published pantograph contact dome uses a generic finished hand-laid glass-fibre polyester composite in its bill of materials. The native European plant supplies the same kind of composite with glass fibre, unsaturated resin and production offcuts. Use its positive kilograms per contact dome. Factory input freight follows UVEK. The global market also models post-factory road and ocean freight, and the foreground specifies no delivery route for this component. The selected CLIC battery assemblies purchase finished hand-laid glass-fibre polyester by kilogram. In the all-solid-state variants the archive explicitly uses it as an engineering proxy for insulation. Use the native European composite model for those positive finished-material quantities. It includes glass fibre, unsaturated polyester, factory input freight and offcut treatment. The delivered source market adds finished composite freight, which represented at most 10% in each screened EF 3.1 category. The UVEK material ends at the factory gate. Preserve all separate foreground forming, freight and treatment. The retained fuel-cell buffer battery worksheets purchase the same finished hand-laid glass-fibre polyester by kilogram. Use the native plant-gate material and note the boundary difference for finished delivery. The retained rail LFP capacity converter also purchases this same finished hand-laid composite for the pack hardware. Use the existing plant-gate basis and retain the recorded material mass.","target_witness": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Glass fibre reinforced plastic, polyester resin, hand lay-up, at plant","Glass fibre reinforced plastic, polyester resin, hand lay-up, at plant","RER","kilogram"],"inventory_sha256": "37ace5bda3625614f48eff16cd18680f315122ea7df132db3b64c8e0d2d988d7","metadata_sha256": "f3839ae8ee49c3663b811b540871c6653a3799c2b072e044e4da042957716db9","reference_outputs": [[1.0,true]]}
@@ -221407,7 +221375,7 @@
         {"evidence": ["https://zenodo.org/records/24278693 (records 3713, archived positive material demand)","https://library.e.abb.com/public/f0dd73990f0242ab9a0e88dbf6090edd/PEP_EPD_ACS6080_33AXD10002395301_RevA_EN_05122024.pdf"],"foregrounds": [{"code": "clic-7c68c6dd676448c49e63df7276114a99","identity": ["traction converter production, rail, medium voltage","traction converter, rail, medium voltage","GLO","kilogram"]}],"reason": "The ABB reference lists glass-fibre reinforced polyester as 1.7% of packaged mass. The archived input scales the composite to installed mass. Reuse the native hand-lay-up material by positive kilogram. The ABB declaration is marked draft and gives no forming route, so hand lay-up remains the foreground proxy. The European factory includes resin, fibre and offcut treatment and ends before finished-composite freight.","target_witness": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Glass fibre reinforced plastic, polyester resin, hand lay-up, at plant","Glass fibre reinforced plastic, polyester resin, hand lay-up, at plant","RER","kilogram"],"inventory_sha256": "37ace5bda3625614f48eff16cd18680f315122ea7df132db3b64c8e0d2d988d7","metadata_sha256": "f3839ae8ee49c3663b811b540871c6653a3799c2b072e044e4da042957716db9","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "Both source suppliers and the European native plant use hand lay-up with the same glass fibre and unsaturated polyester resin quantities. All model the same mass of mineral-wool offcuts sent to inert landfill. The helper preserves the road and ocean delivery of the composite. The native plant models inbound material freight separately and uses its own waste delivery boundary.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both source suppliers and the European native plant use hand lay-up with the same glass fibre and unsaturated polyester resin quantities. All model the same mass of mineral-wool offcuts sent to inert landfill. The helper preserves the road and ocean delivery of the composite. The native plant models inbound material freight separately and uses its own waste delivery boundary.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for glass fibre reinforced plastic, polyester resin, hand lay-up","glass fibre reinforced plastic, polyester resin, hand lay-up","GLO","kilogram"],"inventory_sha256": "5f94c08fcf44cf5141a807876aa58ee5b6a11c2c92f6059f76c62b18c240f7cf","metadata_sha256": "9ceefb01b35c4632696ae3d628346ab8bf8e4b97d5c105a0d7b4d85c87c416eb","reference_outputs": [[1.0,true]]
         }
@@ -228075,6 +228043,7 @@
       }
     },
     "bp-5c29c14c8825b76f": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RoW","ton kilometer"],"inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9","metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba","reference_outputs": [[1.0,true]],"role": "source"
@@ -228113,13 +228082,13 @@
         }
       ],
       "disposition": "keep",
-      "family": "regional disposal mix with verified unmanaged treatment branches",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "ddf242295320f1b7900ac2c192654c2b772a4fe526a0eee1cc1062b8b7c04db1",
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/24278693 (record 1622)","https://library.e.abb.com/public/35fb1940743f42df9cfd7bcea4c14318/Environmental%20Product%20Declaration%20%28EPD%29%20T184%20CE.pdf (page 6, packaging mass)","https://www.bafu.admin.ch/en/organic-wood-waste","https://www.doka.ch/13_V_building_material_disposal.pdf (Table 3.22)","https://zenodo.org/records/24278693 (record 3706)","https://library.e.abb.com/public/38ade840ed494fa4864fdb705fed986a/Self-Declared_Environmental_Claim_ACS880-01_R6_3AXD10002202569_RevB_EN_20240619.pdf (pp. 8–9 and installation waste indicators)","https://revisol.fi/receiving-waste/wood-waste/ (commercial packaging collection and controlled energy recovery)","https://www.metsagroup.com/contentassets/a8523a58d22c4f00831390ad8a4369ad/packaging_recycling_instructions.pdf"],"foregrounds": [{"code": "a593467f25d5a5cf120aa01a54af064a","identity": ["EV charger, level 3, plugin, 200 kW","EV charger, level 3, plugin, 200 kW","RER","unit"]},{"code": "clic-132c817849504200bd1d95a380d5658e","identity": ["motor drive production, industrial, 75 kw","motor drive, industrial, 75 kW","GLO","unit"]}],"reason": "The depot charger discards the untreated packing wood after delivery. The archived wood mass reconciles with the product declaration after the documented power and lifetime scaling. Use native Swiss collected incineration as the representative managed disposal scenario for separated, discarded wood packaging. The supplier includes road collection and the incinerator's moisture and energy assumptions. It represents Swiss disposal rather than the original generic regional route mix. Keep the separate plastics disposal. Apply the same managed thermal disposal proxy to the industrial drive's separate wood packaging demand. Finnish industry documents energy recovery of discarded packaging wood, including plywood packaging. Use the archived untreated-wood basis and preserve its mass. The Swiss service collects by road and treats wood at its own moisture and incineration conditions. The declaration gives no installation-specific route split, and the native wood proxy leaves plywood-specific resin and emissions unresolved.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, building, waste wood, untreated, to final disposal","Disposal, building, waste wood, untreated, to final disposal","CH","kilogram"],"inventory_sha256": "26c0a717f986fe2c47a8d5e626b66fc710f68d8f5dd534f19353ff9664915f32","metadata_sha256": "0847e4930d7d69c6d07dd88cade07eeace5aaea8fc3acc8ebeddd143ee76b302","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The helper keeps the treatment shares for untreated waste wood, including open burning, open dumping, unsanitary landfilling and mixed municipal incineration. The unmanaged branches retain the source elementary flow quantities and compartments, and the original collection is included. The native incinerator uses Swiss supplies and carries the freight for plant inputs and residues. The native incinerator uses a different moisture assumption for the same waste class.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The helper keeps the treatment shares for untreated waste wood, including open burning, open dumping, unsanitary landfilling and mixed municipal incineration. The unmanaged branches retain the source elementary flow quantities and compartments, and the original collection is included. The native incinerator uses Swiss supplies and carries the freight for plant inputs and residues. The native incinerator uses a different moisture assumption for the same waste class.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 13},"identity": ["market for waste wood, untreated","waste wood, untreated","RoW","kilogram"],"inventory_sha256": "0a260518ac86a0621e6a25a63c573aae7a9dfcd9fadf78a0e093d31cff2e24b5","metadata_sha256": "a7c1d68a18009c89fd7a18442528696db43066132575b94a207cc132ca4de83c","reference_outputs": [[-1.0,true]]
         }
@@ -279045,6 +279014,7 @@
       }
     },
     "bp-70f5ef67585d19b9": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, tanker for petroleum, heavy fuel oil","transport, freight, sea, tanker for petroleum, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "f71cb9018cc0f7efdaced40b6d78d97898f8231cd64520849f3df37d0036bc57","metadata_sha256": "025eac5a0f80d86ad383aa9e8ad635dac1943f26d6a3444f1d800c749527e583","reference_outputs": [[1.0,true]],"role": "source"
@@ -279075,7 +279045,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "paraffin from common mass-allocated production with delivery",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "32db1eb8de0ff2f49fd55f1b926c5dada16bff02a58fbedcf49d3cbb8798f30f",
       "native_alternative": [
         {"evidence": ["https://doi.org/10.1007/s11367-021-02018-5 (SM-B, row 67)","https://zenodo.org/records/24278693 (six Rönnskär foreground allocations)"],"foregrounds": [{"code": "rawclic-reviewed-0181","identity": ["copper cathode production and refining, pyrometallurgical","copper, cathode","SE","kilogram"]},{"code": "rawclic-reviewed-0308","identity": ["lead production and refining, pyrometallurgical","lead, refined","SE","kilogram"]},{"code": "rawclic-reviewed-0599","identity": ["selenium production and refining, pyrometallurgical","selenium, refined","SE","kilogram"]},{"code": "rawclic-reviewed-0620","identity": ["silver production and refining, pyrometallurgical","silver, refined","SE","kilogram"]},{"code": "rawclic-reviewed-0635","identity": ["copper telluride production and refining, pyrometallurgical","copper telluride","SE","kilogram"]},{"code": "rawclic-reviewed-0708","identity": ["zinc clinker production, from copper smelting, pyrometallurgical, in sweden","zinc clinker","SE","kilogram"]}],"reason": "The original study models electrode paste through a refinery wax and paraffin proxy. Use the native refinery paraffin at the plant gate for the recorded positive mass. The source reports a separate wax purchase and no dedicated finished-product freight or paste formulation.","target_witness": {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Paraffin, at plant","Paraffin, at plant","RER","kilogram"],"inventory_sha256": "507d30d82baafa3f687e361e65f1578e9e0b5758e6fefdfd77ef321cae445e79","metadata_sha256": "09990d817cc0868b0fc1f5724468070e5ea30abfbfc1084a4d0fad00ef7185c4","reference_outputs": [[1.0,true]]}
@@ -279083,7 +279053,7 @@
         {"evidence": ["https://zenodo.org/records/24278693 (record 3738, published material input)","https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-024-02355-1/MediaObjects/11367_2024_2355_MOESM2_ESM.xlsx (Scenario 1, row 25)"],"foregrounds": [{"code": "clic-519cd6934cde41d591e80c28ff9dffba","identity": ["battery cell production, all-solid-state battery, sulfidic","battery cell, ASSB, sulfidic","GLO","kilogram"]}],"reason": "The casing recipe explicitly purchases generic refinery paraffin by mass. Reuse the native European refinery supply for that purchase, keeping the separate cleaning solvent, process energy and waste treatment. The factory-gate model omits the generic market delivery.","target_witness": {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Paraffin, at plant","Paraffin, at plant","RER","kilogram"],"inventory_sha256": "507d30d82baafa3f687e361e65f1578e9e0b5758e6fefdfd77ef321cae445e79","metadata_sha256": "09990d817cc0868b0fc1f5724468070e5ea30abfbfc1084a4d0fad00ef7185c4","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The two source plants and the European UVEK plant use the same documented ECOSOL production model and mass allocation. The source plants differ in the geography of upstream suppliers. UVEK includes its own plant logistics and uses different wastewater representation. The market retains both shares and all four product freight modes.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The two source plants and the European UVEK plant use the same documented ECOSOL production model and mass allocation. The source plants differ in the geography of upstream suppliers. UVEK includes its own plant logistics and uses different wastewater representation. The market retains both shares and all four product freight modes.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for paraffin","paraffin","GLO","kilogram"],"inventory_sha256": "cf5ae214f8c17e92ff6c21b7e38c29b7a074ca6179008bd2ea90719f289a26d0","metadata_sha256": "e8e9e75a954993dee689889ec04739f51132b4d5ff2c519cf96e7edc8ebe30ef","reference_outputs": [[1.0,true]]
         }
@@ -282149,7 +282119,6 @@
       }
     },
     "bp-72617af500e68ceb": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for diesel, burned in building machine","diesel, burned in building machine","GLO","megajoule"],"inventory_sha256": "69ac1fdb749b2de0bd9f296c41de38e7a918e7a4d04035d8eafdeb88857cee91","metadata_sha256": "4fe81fbfb914c9a1a8a407b36514badd15f92c557446cdd07cbe3d9fc92667d5","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -282160,10 +282129,10 @@
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "source-specific unmanaged waste treatment",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "252c2aff2fca49d57ab70f10d2bdc36069f312fd231bd9e5ea0ac9ba0b5b8a1f",
-      "reason": "The exact helper retains the signed waste treatment service and its original physical releases. Native operating dependencies, where required, supply the reviewed complete service. All elementary links in this recipe resolve in the canonical biosphere.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The exact helper retains the signed waste treatment service and its original physical releases. Native operating dependencies, where required, supply the reviewed complete service. All elementary links in this recipe resolve in the canonical biosphere.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 2},"identity": ["treatment of waste yarn and waste textile, unsanitary landfill","waste yarn and waste textile","RoW","kilogram"],"inventory_sha256": "b6df1f40b49de565ae126b3dc54b6578ef5854af3d2ad6b2f4f982292d2bac5d","metadata_sha256": "de9c73a38ed2d87c1754a40f063309706eec98fdd9c288784593cf63a6bd53e5","reference_outputs": [[-1.0,true]]
         }
@@ -286999,6 +286968,7 @@
       }
     },
     "bp-746b4e34afee8858": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
@@ -287025,7 +286995,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "zirconium oxide from a common zircon process with delivery",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "c8ba2ea558b551e0c505da90c49f1c236517e09f799b1b7f5f1c660345ac63c1",
       "native_alternative": [
         {"evidence": ["https://clic.psi.ch/datasets/calcium-zirconate-production-for-capacitors/versions/1.0.0/","Exact UVEK 2025 zirconium oxide reference and comparison of source and target zircon conversion functions"],"exchange_match": {"amount": 0.6872430967266967,"comment": null},"foregrounds": [{"code": "clic-b7d05f66b48f4f3ebad19406df195682","identity": ["calcium zirconate production, for capacitors","calcium zirconate, for capacitors","GLO","kilogram"]}],"reason": "The calcium zirconate engineering inventory buys bulk zirconium oxide as a nominally pure solid reactant. Use the native zircon conversion process by kilogram and leave the modelled ceramic milling separate. The native Australian plant represents a different production geography and uses a plant-gate boundary. The market delivery and regional manufacturing shares differ.","target_witness": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 14},"identity": ["Zirconium oxide, at plant","Zirconium oxide, at plant","AU","kilogram"],"inventory_sha256": "fd5827bce4ac016b62deb2c5806266ea6f45b0b996fff68fc306d1ae664faf47","metadata_sha256": "84a84baccc49bf24ae3e6075cfe6e5990becffe83ed36ef1be3fb0a2c69629de","reference_outputs": [[1.0,true]]}},
@@ -287035,7 +287005,7 @@
         {"evidence":["https://clic.psi.ch/datasets/electrolyzer-production-1mwe-soec-stack/versions/1.0.1/ (materials documentation and revision record)","https://zenodo.org/records/24278693 (exact CLIC record 2068)","Exact local zirconium oxide market and UVEK Australian plant on the signed kilogram basis."],"exchange_match":{"amount":160.01991086063632,"comment":"blocking layer"},"foregrounds":[{"code":"5746ef45df2ea5f605ccac7c7de8fdff","identity":["electrolyzer production, 1MWe, SOEC, stack","electrolyzer, 1MWe, SOEC, Stack","RER","unit"]}],"reason":"The revised CLIC solid oxide stack explicitly separates zirconium dioxide and yttrium oxide. Their molar ratio reproduces the specified 8 mol% yttria composition. This exchange buys the zirconium dioxide precursor, not finished stabilized zirconia, and is separate from the cerium-based material, forming and stack assembly. Use the native Australian zircon conversion inventory on the original positive oxide mass. The plant uses its own precursor, energy and emissions model and omits the global market delivery. It does not establish a powder-size specification or supply a finished stabilized ceramic.","target_witness":{"exchange_counts":{"biosphere":12,"production":1,"technosphere":14},"identity":["Zirconium oxide, at plant","Zirconium oxide, at plant","AU","kilogram"],"inventory_sha256":"fd5827bce4ac016b62deb2c5806266ea6f45b0b996fff68fc306d1ae664faf47","metadata_sha256":"84a84baccc49bf24ae3e6075cfe6e5990becffe83ed36ef1be3fb0a2c69629de","reference_outputs":[[1.0,true]]}},
         {"evidence":["https://zenodo.org/records/8250228 (2050 SOFC-bat assembled workbook, SOFC rows 45–46 and 62–64)","https://zenodo.org/records/24278693 (exact CLIC record 4314)","Exact local zirconium oxide market and UVEK Australian plant on the signed kilogram basis."],"exchange_match":{"amount":95.80548,"comment":"Input to solid oxide fuel cell anode and electrolyte manufacture and yttria stabilized zirconia manufacture."},"foregrounds":[{"code":"b3f415b4d0c0089b80affd961202a4dc","identity":["solid oxide fuel cell plant production, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","solid oxide fuel cell plant, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","GLO","unit"]}],"reason":"The GENESIS SOFC workbook has a separate bulk zirconium dioxide purchase and a per-kilogram yttria-stabilized-zirconia recipe. Flattening that recipe reproduces the archived oxide mass and its separate yttria charge. Replace only the zirconium dioxide input. Keep the separate foreground ceramic manufacture and its electricity and water. Use the native Australian zircon conversion inventory on the original positive oxide mass. The plant uses its own precursor, energy and emissions model and omits the global market delivery. It does not establish a powder-size specification or supply a finished stabilized ceramic.","target_witness":{"exchange_counts":{"biosphere":12,"production":1,"technosphere":14},"identity":["Zirconium oxide, at plant","Zirconium oxide, at plant","AU","kilogram"],"inventory_sha256":"fd5827bce4ac016b62deb2c5806266ea6f45b0b996fff68fc306d1ae664faf47","metadata_sha256":"84a84baccc49bf24ae3e6075cfe6e5990becffe83ed36ef1be3fb0a2c69629de","reference_outputs":[[1.0,true]]}}
       ],
-      "reason": "Both source suppliers and the native Australian supplier use the same documented zircon conversion model and the same zircon and caustic feed basis. Regional electricity, freight and waste handling differ inside the plant model. The helper preserves the production shares and the original final delivery to the zirconium oxide market.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both source suppliers and the native Australian supplier use the same documented zircon conversion model and the same zircon and caustic feed basis. Regional electricity, freight and waste handling differ inside the plant model. The helper preserves the production shares and the original final delivery to the zirconium oxide market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for zirconium oxide","zirconium oxide","GLO","kilogram"],"inventory_sha256": "d75b55ca8175e5bbe0a9a30f5f6bedfcf72f0f39241b7d4c53b84e487aa24314","metadata_sha256": "7c411ebf2332886f90eaefb7069f62768ea70d1a99eaa9480f4a96ca4668056d","reference_outputs": [[1.0,true]]
         }
@@ -295694,7 +295664,6 @@
       }
     },
     "bp-778c221696505170": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -295717,10 +295686,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "landfill operation, waste-specific flows and collection",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "86e36cdbd63130e558925644cfb379e3e572c17100a5029a3a3b32d7265fc4df",
-      "reason": "The helper uses the matching landfill type and preserves the inventory amounts for landfill operation and construction and the waste-specific elementary flows for copper-bearing ash in a sealed slag compartment. It keeps the source road and any rail collection.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper uses the matching landfill type and preserves the inventory amounts for landfill operation and construction and the waste-specific elementary flows for copper-bearing ash in a sealed slag compartment. It keeps the source road and any rail collection.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for bottom ash, MSWI[F], waste copper","bottom ash, MSWI[F], waste copper","CH","kilogram"],"inventory_sha256": "48afc75bc0e4bfc0db4b225584312ce1d2142c4aca8149a5c7077a24161de773","metadata_sha256": "c1c4725f74ff94298ac59e2cacb6fced68abd6dc29236ed5eb9862d7579d85af","reference_outputs": [[-1.0,true]]
         }
@@ -302374,7 +302343,7 @@
         {"code": "1ed0fc61a23f27c0277307f937fb152fee7ebda127f9aa2d63db90bd191400e0","identity": ["market for battery capacity, Sodium-Nickel-Chloride, Na-NiCl, stationary","electricity storage capacity","GLO","kilowatt hour"]
         }
       ],
-      "reason": "The two capacity records require sodium-nickel chloride packs by mass. Use the published bill of materials for a commercial tubular sodium-nickel chloride pack. Count nickel, steel, insulation, battery controls, and the published rolling, sintering and salt-melt energy. Use native alumina for the separator precursor and bulk silica for the insulation materials. The published electrolyte salt is represented by sodium chloride and the detailed additives, supplier-specific assembly energy and atomisation are unquantified. Preserve capacity, battery mass and the separate retirement exchange.",
+      "reason": "Published pack materials and manufacturing-energy estimates in Nikolic et al., section 3.2.1 and Table 2. Remains limited to the two reviewed capacity workbooks. Earlier physical review: The two capacity records require sodium-nickel chloride packs by mass. Use the published bill of materials for a commercial tubular sodium-nickel chloride pack. Count nickel, steel, insulation, battery controls, and the published rolling, sintering and salt-melt energy. Use native alumina for the separator precursor and bulk silica for the insulation materials. The published electrolyte salt is represented by sodium chloride and the detailed additives, supplier-specific assembly energy and atomisation are unquantified. Preserve capacity, battery mass and the separate retirement exchange.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for battery, Na-NiCl, rechargeable","battery, Na-NiCl, rechargeable","GLO","kilogram"],"inventory_sha256": "fe5bc8f529c3b1cddcb3a9a7cee704b613654dfa64c342a2e49155fbb330e109","metadata_sha256": "8061d513398a6af8bc75976856bb81f232c83b5b6242258343603fd83a842eb4","reference_outputs": [[1.0,true]]
         }
@@ -318793,6 +318762,7 @@
       }
     },
     "bp-8185695a8558088a": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["argon production, liquid","argon, liquid","RER","kilogram"],"inventory_sha256": "3ade5cb5c5165d5b72be28af65de433595eb729181f023dddb8e13edfe162b83","metadata_sha256": "f5f52c13118d2a401e44df01d589da61238261305a2347a5a8b0d6258b974c17","reference_outputs": [[1.0,true]],"role": "source"
@@ -318809,7 +318779,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "manufactured stock and separate freight",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "1ce7ec10f0a8b09a198b7eb37a60cf233843b1564876cc66afd4bfd86cd9b03a",
       "native_alternative": [
         {"evidence": ["https://clic.psi.ch/datasets/dysprosium-production-calcium-reduction/","https://doi.org/10.31276/VJSTE.2023.0012","https://zenodo.org/records/24278693","Exact ecoinvent 3.12 and UVEK 2025 liquid argon and read-only midpoint comparison"],"foregrounds": [{"code": "clic-2b1585015ee6405985eae9df6dd95c09","identity": ["holmium production, calcium reduction","holmium","GLO","kilogram"]},{"code": "clic-8e4be536f0764b13b9c6a4b2cdd763d3","identity": ["terbium production, calcium reduction","terbium","GLO","kilogram"]},{"code": "clic-c1af494557bb4af58cbd9e23822c95a0","identity": ["dysprosium production, calcium reduction","dysprosium","GLO","kilogram"]}],"reason": "Three rare-earth calcium reduction recipes count gas for a protective atmosphere and purchase liquid argon on a mass basis as its supply proxy. Use the European native liquid argon, which includes cryogenic air separation and purification. Keep the recorded argon mass. The native production model and allocation differ and end at the factory gate. The archived cases specify no liquid argon delivery leg and the checked freight has a small effect at the recorded demands. The approval covers the liquid argon purchase.","target_witness": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Argon, liquid, at plant","Argon, liquid, at plant","RER","kilogram"],"inventory_sha256": "3de7b1948f565fcba2950937dc6527be59110474a69bff6f8e7311a4e6a174b7","metadata_sha256": "d7e46fb35701a02caac2addee5919fe06039f112a4623104e663e0e18208da6f","reference_outputs": [[1.0,true]]}
@@ -318817,7 +318787,7 @@
         {"evidence": ["https://zenodo.org/records/24278693 (reviewed European argon purchases in records 339–346, 2156–2158, 2246, 2247, 2251, 3655, 3734, 4348, 4353 and 4382)","Exact ecoinvent 3.12 and UVEK 2025 European liquid argon supply"],"foregrounds": [{"code": "0aca51ed1c95d8cfd50ff983bf96f000","identity": ["PECVD of thin film layer, for perovskite","cell, perovskite, to sputter","DE","unit"]},{"code": "665244f5d66eecdb63267ad32ed49a7d","identity": ["sputter process 1, perovskite cell","perovskite cell, sputtered 1","DE","unit"]},{"code": "beb1291f72881768bb87ab88226f9cdb","identity": ["sputter process 2, perovskite cell","perovskite cell, sputtered 2","DE","unit"]},{"code": "8aec250b3d5c9e3b423c2275825dc213","identity": ["perovskite cell zinc oxide deposition","zinc oxide deposited perovskite cell","DE","unit"]},{"code": "ff87d431b478dd674dfde46dc7e9f3ba","identity": ["sputter process 3, perovskite cell","perovskite cell, sputtered 3","DE","unit"]},{"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]},{"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]},{"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]},{"code": "bf53ba184e572c2f093bbb704db52055","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","RER","unit"]},{"code": "b2a37c0a1c605374b04c5a7395352f48","identity": ["inventory service package, inherited EPR enrichment reference","inventory service, inherited EPR enrichment reference","FR","unit"]},{"code": "c89e7f8a766d1fec87a635bd8cdcd7af","identity": ["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},{"code": "clic-5e28ebd189984b358337878625a6f31a","identity": ["ferritic steel production, grade 430, charger enclosure","ferritic steel, grade 430, charger enclosure","GLO","kilogram"]},{"code": "clic-5d85e308facf451993d15bfd869dcf0d","identity": ["polymer electrolyte production, polyethylene oxide-lithium bis(trifluoromethanesulfonyl)imide, for all-solid-state battery","polymer electrolyte, PEO-LiTFSI, for ASSB","GLO","kilogram"]},{"code": "rawclic-reviewed-0024","identity": ["refining of aluminium ingot","aluminium, ingot","IAI Area, EU27 & EFTA","kilogram"]},{"code": "rawclic-reviewed-0029","identity": ["refining of aluminium ingot","aluminium, ingot","IAI Area, Russia & RER w/o EU27 & EFTA","kilogram"]},{"code": "rawclic-reviewed-0058","identity": ["aluminium ingot production and refining","aluminium, ingot","IAI Area, EU27 & EFTA","kilogram"]}],"reason": "The reviewed European argon purchases cover photovoltaic coating, power and associated service inventories, steel and electrolyte manufacture, and aluminium refining. The archived coating rows explicitly convert gas volume to mass and use liquid argon as their supply. The other rows already specify the liquid supplier by positive kilogram. The existing European native liquid argon covers cryogenic air separation and purification on that mass basis. Preserve the published demand, including any separate releases, utilities and equipment. The native supply uses its own production and allocation and ends at the plant. The source market includes delivery. The archive specifies no supplier trip or special argon grade for these rows.","target_witness": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Argon, liquid, at plant","Argon, liquid, at plant","RER","kilogram"],"inventory_sha256": "3de7b1948f565fcba2950937dc6527be59110474a69bff6f8e7311a4e6a174b7","metadata_sha256": "d7e46fb35701a02caac2addee5919fe06039f112a4623104e663e0e18208da6f","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The source and native plant supply liquid argon in Europe. The native inventory links to crude liquid argon and models purification separately. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The source and native plant supply liquid argon in Europe. The native inventory links to crude liquid argon and models purification separately. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for argon, liquid","argon, liquid","RER","kilogram"],"inventory_sha256": "811b801676a51d9cdd3956b7474efa64de22527452dec5f5c4ce8dfa1f7ca46f","metadata_sha256": "f67a4727c12e74eff639dfef850497d9181b3c72cdf347ce528afa5b199e0b31","reference_outputs": [[1.0,true]]
         }
@@ -347260,7 +347230,6 @@
       }
     },
     "bp-8deb6bdb171ea387": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1},"identity": ["digester sludge, Recycled Content cut-off","digester sludge","GLO","kilogram"],"inventory_sha256": "20cc1886b580fe18ca1392af8fd7e668fb3b43eec3e54fffe1cb7f6c8d451906","metadata_sha256": "9ec0a00ba1f2aebb0cf55d0943f4e1ec430b08412564d5b693796f724fb65298","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -347273,9 +347242,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "73cdaac0cde0c548fa3fb682022859c75a8d8061b8f690068946bc08d61c224d",
-      "reason": "This market delivers the exact same allocated stock per positive reference unit. One market recipe and one independently verified stock recipe preserve the full original market inventory, including every delivery mode and tonne-kilometre coefficient. The proxy uses Swiss 2020 diesel fleet weights across European lorry classes, while the original geography, load, EURO classes and duty cycles can differ.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: This market delivers the exact same allocated stock per positive reference unit. One market recipe and one independently verified stock recipe preserve the full original market inventory, including every delivery mode and tonne-kilometre coefficient. The proxy uses Swiss 2020 diesel fleet weights across European lorry classes, while the original geography, load, EURO classes and duty cycles can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for digester sludge","digester sludge","RoW","kilogram"],"inventory_sha256": "81dcd68fe1226d2ec373595a94a21d62f02c3e4e00c708eaaf2320965e244159","metadata_sha256": "b58f5a411e460fa5b389ceaf8d329b9ebea31f0224dbf8ba924a2a656b11d6da","reference_outputs": [[1.0,true]]
         }
@@ -357960,6 +357930,7 @@
       }
     },
     "bp-92c5d186d8e2543e": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 7},"identity": ["ethoxylated alcohol (AE7) production, coconut oil","ethoxylated alcohol (AE7)","RER","kilogram"],"inventory_sha256": "c68a5d346033b2699399c5573b00b247210012e901cb53399030f742590461de","metadata_sha256": "1fcdec9a1a1faf27afea65e1fad1323807a75e9c1dc8a541bb2eab7da515e7ef","reference_outputs": [[1.0,true]],"role": "source"
@@ -357988,7 +357959,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "AE7 market preserving its three production routes and delivery",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "64064f672d83371879eb2cd1e153cdc642cd720c8b4aaea5f12e2065e6a0b054",
       "native_alternative": {
         "evidence": ["https://zenodo.org/records/24278693","https://clic.psi.ch/datasets/aluminium-zinc-silicon-coating-production-hot-dip-on-distribution-pipe/versions/1.0.0/","https://clic.psi.ch/datasets/aluminium-zinc-silicon-coating-production-hot-dip-on-transmission-pipe/versions/1.0.0/","https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-12/FMP%20BREF_Final%20Version.pdf","https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah","Read-only check of the dominant technology and the exact native AE7 product"
@@ -357999,7 +357970,7 @@
         "target_witness": {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 9},"identity": ["Ethoxylated alcohols (AE7), petrochemical, at plant","Ethoxylated alcohols (AE7), petrochemical, at plant","RER","kilogram"],"inventory_sha256": "f2256c189be3678693cbe35e5c66edde133b54678497227ca202ce371f3ee4da","metadata_sha256": "4df567bbdeb83e335e6f04c48c15d3b2c0238ac7df3e1edca746cc72779a884f","reference_outputs": [[1.0,true]]
         }
       },
-      "reason": "The helper retains the original three European AE7 producer shares and all three delivery modes. Each native plant supplies the same AE7 route. Its separate road input is an older organic-chemical production assumption. Upstream fuels, precursor delivery and emissions can differ.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The helper retains the original three European AE7 producer shares and all three delivery modes. Each native plant supplies the same AE7 route. Its separate road input is an older organic-chemical production assumption. Upstream fuels, precursor delivery and emissions can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for ethoxylated alcohol (AE7)","ethoxylated alcohol (AE7)","RER","kilogram"],"inventory_sha256": "b666cf1417ccd4debd067768733de623d5a50d78b4b4e47d5fd547bb54e48751","metadata_sha256": "6253f6c1635ee648a1f432b9244880e32d93c09816705f00c1b9b568377e2b5b","reference_outputs": [[1.0,true]]
         }
@@ -375239,7 +375210,6 @@
       }
     },
     "bp-9a8a6701cc4db3f8": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for excavation, skid-steer loader","excavation, skid-steer loader","GLO","cubic meter"],"inventory_sha256": "8fce35cf09bece4d203e24e768257e265793887b92c417b0776ef9e4393decf5","metadata_sha256": "710137fd6adbbc9bea83e471137db1a5b3fd896106412614f34a3ceb42804322","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -375254,10 +375224,10 @@
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "Zurich airport excavation and inert mineral waste disposal",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "d1bc505cfab11507a13ed8aea115911e53b61547c9b09b03ff225ee6b2ae2647",
-      "reason": "The source models Zurich airport decommissioning with skid-steer excavation and inert disposal of the excavated gravel. The helper preserves the excavation volume and waste mass. The native Type B process includes inert mineral disposal and its own road delivery. The original inert-waste market uses regional collection assumptions.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The source models Zurich airport decommissioning with skid-steer excavation and inert disposal of the excavated gravel. The helper preserves the excavation volume and waste mass. The native Type B process includes inert mineral disposal and its own road delivery. The original inert-waste market uses regional collection assumptions.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of decommissioned airport infrastructure, contaminated gravel","decommissioned airport infrastructure, contaminated gravel","RoW","unit"],"inventory_sha256": "7eb6d41b2585488a78ee75578d1aef1eb50c37fd9fb1f4f58c688deb36af3efc","metadata_sha256": "03b2987d40cc3d2aab54c58ac6c080e54dda6a15037239da94c4119aa89b59d4","reference_outputs": [[-1.0,true]]
         }
@@ -393487,6 +393457,7 @@
       }
     },
     "bp-a269f28fe24da747": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["fluorspar production, 97% purity","fluorspar, 97% purity","GLO","kilogram"],"inventory_sha256": "c32a248fc4bd3630eb848ced76d199329f515e1db848d2ba4000b79ae5b55a66","metadata_sha256": "2f72fb8d9d8c250d05269c8169bcd009d684b0a9fbe42f53cdbef05570c0d447","reference_outputs": [[1.0,true]],"role": "source"
@@ -393513,13 +393484,13 @@
         }
       ],
       "disposition": "keep",
-      "family": "manufactured stock and separate freight",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "5db384d66744180bdc59abc86fe2422fe9f1331eca55d4104b3274baa8a5ab28",
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/24278693 (record 3655, published material purchase)","https://doi.org/10.1002/srin.202100852","https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, row 20)","https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel, row 45)"],"foregrounds": [{"code": "clic-5e28ebd189984b358337878625a6f31a","identity": ["ferritic steel production, grade 430, charger enclosure","ferritic steel, grade 430, charger enclosure","GLO","kilogram"]},{"code": "rawclic-reviewed-0286","identity": ["refining of steel","steel","TR","kilogram"]},{"code": "rawclic-reviewed-0686","identity": ["vanadium slag production and refining","vanadium slag","CN","kilogram"]}],"reason": "The grade-430 recipe books 97% fluorspar as a separate refining flux. The native plant supplies the same commercial grade. Keep the product kilograms and separate lime, refining operations and slag. UVEK uses a historical processing model and ends before finished-product delivery. The Turkish steel and Chinese vanadium slag refining workbooks purchase the same 97% flux. Keep the archived product kilograms and their separate refining exchanges. The native plant ends before market delivery.","target_witness": {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 4},"identity": ["Fluorspar, 97%, at plant","Fluorspar, 97%, at plant","GLO","kilogram"],"inventory_sha256": "b80c531a476d377ee35b3e6aedd1c86ccf5f91211a46de4c4763ad0a79156a34","metadata_sha256": "fd320e248a03cea8fdc6b48e00a0121c0f87662441c189f6882d6dfe15b6b48e","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "Both cover fluorspar at 97% purity. The main fluorspar plant shares the legacy model with the native dataset. The helper uses it for the small source share recovered as a rare-earth tailings coproduct, which changes the allocated production burdens. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both cover fluorspar at 97% purity. The main fluorspar plant shares the legacy model with the native dataset. The helper uses it for the small source share recovered as a rare-earth tailings coproduct, which changes the allocated production burdens. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for fluorspar, 97% purity","fluorspar, 97% purity","GLO","kilogram"],"inventory_sha256": "ae75e41c58df57ac2fe5c53e0b0071d712653b4b43f58f552e5f181fab65881a","metadata_sha256": "615f9bbd4e62cfa26e3f9d884515643afbf536ee0d5f3fc0d437e70ff23e4078","reference_outputs": [[1.0,true]]
         }
@@ -415473,6 +415444,7 @@
       }
     },
     "bp-ab62d13201980583": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
@@ -415489,13 +415461,13 @@
         }
       ],
       "disposition": "keep",
-      "family": "manufactured stock and separate freight",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "259a4483401c9232089c574dd9dd62d0bac2bd93027e78912e7b90502b674455",
       "native_alternative": [
         {"evidence": ["https://zenodo.org/records/24278693 (records 3759 and 3760)","https://www.belfuse.com/media/datasheets/products/power-supplies/ds-BPS-350DNG40-24-8.pdf","https://www.belfuse.com/resources/datasheets/powersolutions/ds-BPS-700DNG40-24-series.pdf","Read-only source market delivery screen"],"foregrounds": [{"code": "clic-fce7c6e4cce54e6da88c6863b36ffa54","identity": ["converter production, heavy-duty vehicle, auxiliary dc, 400 v to 24 v","converter, heavy-duty vehicle, auxiliary DC, 400 V to 24 V","GLO","unit"]},{"code": "clic-0857a52c28a647bc8c7bc5179177e482","identity": ["converter production, heavy-duty vehicle, auxiliary dc, 800 v to 24 v","converter, heavy-duty vehicle, auxiliary DC, 800 V to 24 V","GLO","unit"]}],"reason": "Both heavy-duty auxiliary DC converters explicitly use finished large wired through-hole transistors as their power-device manufacturing proxy. The native process supplies that same class by mass and includes component packaging. Preserve the positive kilograms per converter and its independent board, capacitors, housing and assembly. Specific part technology is unspecified. The plant gate omits generic finished-product delivery. The local screen found its contribution at most ten percent for each of the 16 EF 3.1 headline indicators.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["Transistor, wired, big size, through-hole mounting, at plant","Transistor, wired, big size, through-hole mounting, at plant","GLO","kilogram"],"inventory_sha256": "e161516c267058f0e396894bd39d278716266d8e42293311fbea02d45583ac29","metadata_sha256": "ce3d4ff7fc77618495548f38474b6baaa1885f40b602374aec8749bcd2ddb01c","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "Both inventories supply wired large transistors for through-hole mounting and use the same reference component weight. The helper models the generic global road and rail legs using European freight inventories. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both inventories supply wired large transistors for through-hole mounting and use the same reference component weight. The helper models the generic global road and rail legs using European freight inventories. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transistor, wired, big size, through-hole mounting","transistor, wired, big size, through-hole mounting","GLO","kilogram"],"inventory_sha256": "333c0600c65232eea45bfa25bfcf2d7920b4c9a66caf4e86f76068a5f54af5b9","metadata_sha256": "88c9899e647d4440badf04298f5279333431f2d8e61c367c123afd5ae7cce750","reference_outputs": [[1.0,true]]
         }
@@ -450405,7 +450377,7 @@
       "disposition": "keep",
       "family": "refrigerant venting releases and waste inventory indicator",
       "fingerprint": "8b6b2c475e7f2a1dc0112f09b233497cda7bae274031fde1aea9de0af3074442",
-      "reason": "The helper preserves the signed venting service, the recorded refrigerant release to air and the separate waste inventory indicator. The source has no linked treatment inputs.",
+      "reason": "Complete venting releases the full incoming kilogram. The other row is a waste-accounting indicator, not another physical release. Earlier physical review: The helper preserves the signed venting service, the recorded refrigerant release to air and the separate waste inventory indicator. The source has no linked treatment inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1},"identity": ["treatment of used refrigerant R134a, venting","used refrigerant R134a","GLO","kilogram"],"inventory_sha256": "4cc0b1710df53a5011798a21b7732b511986eba925ad54f1d7ec515d09c4cb02","metadata_sha256": "d21c5d1336c32b400b16b3082e6c2a3f3df61005712a3ddf5bf19aa095bce540","reference_outputs": [[-1.0,true]]
         }
@@ -493116,6 +493088,7 @@
       }
     },
     "bp-ccb4c597048fe936": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
@@ -493136,7 +493109,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "manufactured stock and separate freight",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "3ab693e480befbfe3b9f24ac2bc35c74927af8c7520c9106ae5cbf04c3f00547",
       "native_alternative": [
         {"evidence": ["https://link.springer.com/article/10.1007/s11367-021-02011-y","https://www.research.ed.ac.uk/files/65126131/IJLCA_Postprint_Supplementary_Info.pdf","https://pvc.org/sustainability/eco-profiles-epds/"],"foregrounds": [{"code": "6db8668a721dcc8372de7b3c2481c809","identity": ["SF6 MV circuit breaker production","SF6 MV circuit breaker","RER","unit"]},{"code": "668d6ddaac6774bb279b037e0d068144","identity": ["wave energy converter platform production","wave energy converter platform","GB","unit"]}],"reason": "The two Pelamis inventories use suspension-polymerised PVC by mass with no specific resin grade, producer or supply route. The old global market splits into five regional purchases for the same bulk resin. The native European plant supplies suspension PVC before forming. Keep the combined resin mass and the platform's separate extrusion. The native model uses its own production mix and omits finished-resin distribution.","target_witness": {"exchange_counts": {"biosphere": 398,"production": 1,"technosphere": 15},"identity": ["Polyvinylchloride, suspension polymerised, at plant","Polyvinylchloride, suspension polymerised, at plant","RER","kilogram"],"inventory_sha256": "aec3d48b7dfa8c21c6db218fb89ef3d34942a0abc4ad9e509a635a19ff1c7ba1","metadata_sha256": "6ae2ad804b3986e8db434cc1824262e36677d48d8fe9eb0d57cf9898cf0b803a","reference_outputs": [[1.0,true]]}
@@ -493152,7 +493125,7 @@
         {"evidence": ["https://zenodo.org/records/24278693 (records 1385, 1387, 1389 and 1390)","https://doi.org/10.1021/acs.est.8b02073 (supporting information, Tables S15, S17, S21 and S22)","https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=0a149b76-27a3-4209-9b00-0207ca1a44a2&version=00.00.001","Exact local UVEK 2025 suspension PVC production"],"foregrounds": [{"code": "7e3915b64d4671cc17e2215764e23378","identity": ["pumps assembly, for VRFB system","pumps, for VRFB system","RER","kilogram"]}],"reason": "Weber Table S22 records generic suspension PVC resin in the scaled pump and gives separate freight. Use the existing European suspension resin on the same positive kilogram basis. The proxy replaces the source geographic mix and its embedded delivery with European factory-gate supply.","target_witness": {"exchange_counts": {"biosphere": 398,"production": 1,"technosphere": 15},"identity": ["Polyvinylchloride, suspension polymerised, at plant","Polyvinylchloride, suspension polymerised, at plant","RER","kilogram"],"inventory_sha256": "aec3d48b7dfa8c21c6db218fb89ef3d34942a0abc4ad9e509a635a19ff1c7ba1","metadata_sha256": "6ae2ad804b3986e8db434cc1824262e36677d48d8fe9eb0d57cf9898cf0b803a","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "Both plants supply European suspension-polymerised PVC. The native inventory uses an aggregate industry model with its own allocation, energy supply and emissions. The published suspension grade profile confirms the product and has the same copied coverage wording and distinguishing flow amounts. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both plants supply European suspension-polymerised PVC. The native inventory uses an aggregate industry model with its own allocation, energy supply and emissions. The published suspension grade profile confirms the product and has the same copied coverage wording and distinguishing flow amounts. The helper preserves every outbound freight mode and quantity. The vehicle and regional fleet assumptions can differ.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyvinyl chloride, suspension polymerised","polyvinyl chloride, suspension polymerised","RER","kilogram"],"inventory_sha256": "6e435ea4d6a678912f71ec98185b79d89ad40c7f49803a625a35a24d289b8689","metadata_sha256": "d86971dbaf62afa60a9ead778d93ef18aa21b87e43fb5951260db971010c6700","reference_outputs": [[1.0,true]]
         }
@@ -528696,7 +528669,7 @@
       "disposition": "keep",
       "family": "refrigerant venting releases and waste inventory indicator",
       "fingerprint": "1ee6fe1b3d6a3be0a8592930ff0d657d881357853f94eb6b915a527039bea8ff",
-      "reason": "The helper preserves the signed venting service, the recorded refrigerant release to air and the separate waste inventory indicator. The source has no linked treatment inputs.",
+      "reason": "Complete venting releases the full incoming kilogram. The other row is a waste-accounting indicator, not another physical release. Earlier physical review: The helper preserves the signed venting service, the recorded refrigerant release to air and the separate waste inventory indicator. The source has no linked treatment inputs.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 2,"production": 1},"identity": ["treatment of used refrigerant R600a, venting","used refrigerant R600a","GLO","kilogram"],"inventory_sha256": "4dd50d0f4257553e0e25db41ff59f10ae847961be63d52ac10d805a227d0102f","metadata_sha256": "577e7837c21c339b500fe10e109db6ad80336598d16b585d9335f16f6eecba49","reference_outputs": [[-1.0,true]]
         }
@@ -539492,7 +539465,6 @@
       }
     },
     "bp-e14abde4070d56b8": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1},"identity": ["digester sludge, Recycled Content cut-off","digester sludge","GLO","kilogram"],"inventory_sha256": "20cc1886b580fe18ca1392af8fd7e668fb3b43eec3e54fffe1cb7f6c8d451906","metadata_sha256": "9ec0a00ba1f2aebb0cf55d0943f4e1ec430b08412564d5b693796f724fb65298","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -539507,10 +539479,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail, electricity with shunting","Transport, freight, rail, electricity with shunting","CH","ton kilometer"],"inventory_sha256": "b60972f0c81d9b12b23e72591392c82b50fb30b3bc1184e20ac11ef840d95436","metadata_sha256": "c93cca6de97d726be7a6fa61bda63e1dabac806467cbc63cde18525c67ea68f1","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "digester sludge cut-off stock and original delivery",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "25782e379c656efb061c3a95519f63a53f03fb22347fcbfab6e7fccfbf4bfb17",
-      "reason": "The market supplies a kilogram of allocated digester sludge plus the original lorry and rail delivery. The linked sludge stock has a production exchange only. The rail helper retains the Swiss traction split.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The market supplies a kilogram of allocated digester sludge plus the original lorry and rail delivery. The linked sludge stock has a production exchange only. The rail helper retains the Swiss traction split.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for digester sludge","digester sludge","CH","kilogram"],"inventory_sha256": "2bbbd8aac681db7949a47355472caf47219d013e5bf88706f9423fc1ceee2b8a","metadata_sha256": "ca108c11f7a141f19575c87d328b06cec9e9b3c8b5f4fffba729aac24ca240c2","reference_outputs": [[1.0,true]]
         }
@@ -546088,7 +546060,6 @@
       }
     },
     "bp-e440abf5631209dc": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 5},"identity": ["anaerobic digestion plant construction, for sewage sludge","anaerobic digestion plant, for sewage sludge","CH","unit"],"inventory_sha256": "91c4769d7ed0ca3684e844fe785317189aee1aab05239412d386038acb468824","metadata_sha256": "642aa75373950f7b326c9b88dd3fead9f3c5e7e4d34a0a9df14e80e507789b23","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -546109,10 +546080,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, low voltage, at grid","Electricity, low voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "cbc7e2b72f58d99b9016ae5693b4570f38ccee6b8c6b920cf8c444572ceb6185","metadata_sha256": "325f27bc6ed93d6b40301870cfc10e56aefe699b929c286efa38793f3ec57aff","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "sewage sludge digestion without gas-production reassignment",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "44f1a61a2de0dde100fd8d8333405c49716941fde1af5bd95cf029c0e6346c16",
-      "reason": "The helper preserves anaerobic digestion per cubic metre of sewage sludge, including the digester plant, energy, chemicals and recorded direct emissions. The waste indicator retains its recorded quantity and is independent of the cubic metre reference. The market has a single digestion input and adds no collection.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper preserves anaerobic digestion per cubic metre of sewage sludge, including the digester plant, energy, chemicals and recorded direct emissions. The waste indicator retains its recorded quantity and is independent of the cubic metre reference. The market has a single digestion input and adds no collection.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sewage sludge","sewage sludge","CH","cubic meter"],"inventory_sha256": "c333b0a9daf8b51a3d26f423a76c4bd8504efd7bcd34514984c10241a1f2f688","metadata_sha256": "c093958f957761cf5fb9d999ed8d920cb17803286eb9bf4153866152862d6525","reference_outputs": [[-1.0,true]]
         }
@@ -548500,7 +548471,6 @@
       }
     },
     "bp-e53254381ad841e1": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 5},"identity": ["excavation, skid-steer loader","excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "f2e01687f1d5cc8e683b19b7a5ce776e184d13491a3558e50def72a251f59271","metadata_sha256": "7e64732f0a08f79ded618ad7c8f4120a9eb95bb3866c030ea47dfdb161bc81ed","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -548515,10 +548485,10 @@
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "Zurich airport excavation and inert mineral waste disposal",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "fa944fa5c24d83b96ac3f595307e6b8e84e95b9c743aef60d7e26e720d8ac896",
-      "reason": "The source models Zurich airport decommissioning with skid-steer excavation and inert disposal of the excavated gravel. The helper preserves the excavation volume and waste mass. The native Type B process includes inert mineral disposal and its own road delivery. The original inert-waste market uses regional collection assumptions.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The source models Zurich airport decommissioning with skid-steer excavation and inert disposal of the excavated gravel. The helper preserves the excavation volume and waste mass. The native Type B process includes inert mineral disposal and its own road delivery. The original inert-waste market uses regional collection assumptions.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["treatment of decommissioned airport infrastructure, contaminated gravel","decommissioned airport infrastructure, contaminated gravel","RER","unit"],"inventory_sha256": "88677485db81d30a09c1ec6897928c9c84a865f02431b7f25909f3cc26ac57dc","metadata_sha256": "142adbdf0883ffc5168c95495498f523d2f2693be04446fd205c4ee3bd0c5ab0","reference_outputs": [[-1.0,true]]
         }
@@ -558673,6 +558643,7 @@
       }
     },
     "bp-ea131e9abe8941ab": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"inventory_sha256": "453e9b1d2238ce3eedd062f73537b0df992ab601de111555d16540deadbb68d0","metadata_sha256": "fce8856b8b846a566d1709d5076b32fdb06a8ea884438fdc8f45a4550bc5d669","reference_outputs": [[-1.0,true]],"role": "source"
@@ -558689,7 +558660,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "market for one 100-year sea and inland port construction inventory",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "42cb6d787d2a426a3205fa9c6388c1ba7398efb9c1224e52d904e571c4fdcfd0",
       "native_alternative": {
         "evidence": ["https://zenodo.org/records/24278693","https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Water-Transport-Services-v2.0.pdf","Exact UVEK 2025 Port facilities and the existing whole-port inventory review"
@@ -558700,7 +558671,7 @@
         "target_witness": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 11},"identity": ["Port facilities","Port facilities","RER","unit"],"inventory_sha256": "107130c093dc34921f1f973384efc8bd73b00e7d8dcd643e6870892aed583266","metadata_sha256": "11ae2fa16ead782dc7458ac8efb5dea6954fd98fb7d26f2d37bd8463d12902c4","reference_outputs": [[1.0,true]]
         }
       },
-      "reason": "Both branches supply civil works for the same sea and inland port model, with matching materials, equipment, lifetime and inert waste mass. The native European port represents both branches and uses its own bundled construction and disposal freight, gravel supply and landfill model.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: Both branches supply civil works for the same sea and inland port model, with matching materials, equipment, lifetime and inert waste mass. The native European port represents both branches and uses its own bundled construction and disposal freight, gravel supply and landfill model.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for port facilities","port facilities","GLO","unit"],"inventory_sha256": "9c0c890b81a963846c0b48357f77f7a5a888381074e83595e4d157a11e1afd7c","metadata_sha256": "11889936adbcf5ff22f7a428ac64efa0c9a296937b790aa6f0fc5b9597c9db66","reference_outputs": [[1.0,true]]
         }
@@ -559705,7 +559676,6 @@
       }
     },
     "bp-ea8033015034347e": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -559720,10 +559690,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "keep",
-      "family": "wire plastic incineration and collection",
+      "disposition": "reject",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "9c591f45fca35d239cc8512647a00ea2b21987c07caf4d07acfb39cb334c8baf",
-      "reason": "The helper keeps the same wet kilogram of wiring plastic, municipal incineration and the original collection freight. The native incinerator freight moves residues and plant supplies. The native incinerator uses Swiss operating assumptions for the global treatment reference.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. A generic dataset or a recipe with the unverified operations removed does not preserve the supplied function. Earlier physical review: The helper keeps the same wet kilogram of wiring plastic, municipal incineration and the original collection freight. The native incinerator freight moves residues and plant supplies. The native incinerator uses Swiss operating assumptions for the global treatment reference.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste wire plastic","waste wire plastic","RoW","kilogram"],"inventory_sha256": "05c137ee5459d7c2011eb6ef41626a0df65fa74d03497ee9f126d764f432f2c9","metadata_sha256": "4228f8d20a36a0889807017f2c4e864a089bdfcb2e4ddcfbc7041055f9521828","reference_outputs": [[-1.0,true]]
         }
@@ -603959,6 +603929,7 @@
       }
     },
     "bp-fd5d40ffb213b293": {
+      "alternatives_only": true,
       "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["inert material landfill construction","inert material landfill","CH","unit"],"inventory_sha256": "5df5a06a91042a9f15822aeed79614359f53d65989d1c08bff7b4cb376244c21","metadata_sha256": "76299cc7ac7e80d8fdc64725fa2152b42a96d80e4e4b3b9b5e5df1c60c05e5a6","reference_outputs": [[1.0,true]],"role": "source"
@@ -603971,7 +603942,7 @@
         }
       ],
       "disposition": "keep",
-      "family": "landfill operation, waste-specific flows and collection",
+      "family": "helper coefficients require an independent source",
       "fingerprint": "f10465415e0fb46edc95ee33a4f36d06e32ef2c4b49d508b5944f84880650bf0",
       "native_alternative": [
         {"evidence": ["https://esu-services.ch/fileadmin/download/publicLCI/meili-2021-LCI%20for%20the%20oil%20and%20gas%20extraction.pdf","Meili et al. (2021), offshore crude oil platform bill of materials, table 6.4","https://www.doka.ch/05_InertLandfillsDoka2020.pdf","Doka (2020), table 5.1, identifies the successor inventory for this concrete disposal","https://www.bafu.admin.ch/de/mineralische-rueckbaumaterialien"],"foregrounds": [{"code": "223bb7db95ef2c24a4cf32ae0ddaa23c","identity": ["platform, crude oil, offshore","platform, crude oil, offshore","OCE","unit"]}],"reason": "The platform study sends its discarded concrete to Swiss inert landfill. The original landfill model author identifies the native Swiss construction landfill as the successor for this waste. It adds modelled landfill emissions and includes site construction and operation. Preserve the published as-received concrete mass and apply the positive native disposal demand to the original negative waste reference.","target_witness": {"exchange_counts": {"biosphere": 95,"production": 1,"technosphere": 18},"identity": ["Disposal, concrete, 5% water, to construction waste landfill","Disposal, concrete, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "4ebc8f42e8887c84445dcd6842eab21dda452abf97e972b2ee299006ae5dbdf0","metadata_sha256": "d1788c5b9fd954d2f21f4506ea016b2045f78d8658e873ab725783d869fec165","reference_outputs": [[1.0,true]]}
@@ -603981,7 +603952,7 @@
         {"evidence": ["https://esu-services.ch/fileadmin/download/publicLCI/meili-2021-LCI%20for%20the%20oil%20and%20gas%20extraction.pdf","Meili et al. (2021), offshore crude oil platform bill of materials, table 6.4","https://www.doka.ch/05_InertLandfillsDoka2020.pdf","Doka (2020), table 5.1, identifies the successor inventory for this concrete disposal","https://www.bafu.admin.ch/de/mineralische-rueckbaumaterialien","https://zenodo.org/records/24278693 (record 65, original concrete landfill label and amount)","Exact UVEK 2025 reference and exchange counts for both landfill entries","https://zenodo.org/records/24278693 (records 65, 66 and 68, foundation concrete and inert landfill)"],"foregrounds": [{"code": "ebcb20c484bbeaf72d2910dd806df4c2","identity": ["SNG from wood, production plant","SNG from wood, production plant","RER","unit"]},{"code": "dce2b7ecc41a984836e239958477c0ff","identity": ["SNG production plant","SNG production plant","RER","unit"]},{"code": "f720eb9bbcb6fd3a4080d3028179186d","identity": ["syngas production plant","Syngas production plant","RER","unit"]}],"reason": "The wood-to-gas plant specifies Swiss inert landfill for discarded concrete with 5 percent water. Use the reviewed Swiss construction waste landfill for that same concrete disposal at reception. The old-name global compatibility entry contains no treatment exchanges. Keep the recorded mass as a positive treatment demand. Swiss landfill operation, leachate and infrastructure follow UVEK. The SNG and syngas plant inventories explicitly keep the same Swiss material or disposal service and the recorded quantity used in the wood-to-gas plant.","target_witness": {"exchange_counts": {"biosphere": 95,"production": 1,"technosphere": 18},"identity": ["Disposal, concrete, 5% water, to construction waste landfill","Disposal, concrete, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "4ebc8f42e8887c84445dcd6842eab21dda452abf97e972b2ee299006ae5dbdf0","metadata_sha256": "d1788c5b9fd954d2f21f4506ea016b2045f78d8658e873ab725783d869fec165","reference_outputs": [[1.0,true]]}
         }
       ],
-      "reason": "The helper uses the matching landfill type and preserves the inventory amounts for landfill operation and construction and the waste-specific elementary flows for discarded concrete in an inert-waste landfill.",
+      "reason": "The archived helper retains operating quantities, market shares, freight, or direct releases from a licensed ecoinvent inventory, either directly or through a nested helper. The reviewed native catalog and available public evidence do not independently establish those coefficients for this exact product or treatment boundary. Use only the independently reviewed native alternatives for their exact listed foregrounds. Earlier physical review: The helper uses the matching landfill type and preserves the inventory amounts for landfill operation and construction and the waste-specific elementary flows for discarded concrete in an inert-waste landfill.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 2},"identity": ["treatment of waste concrete, inert material landfill","waste concrete","CH","kilogram"],"inventory_sha256": "ddfcd7d72de8d9cee5090a1062546b8d9a7cbb784a5a5227153e1b2e6420aba0","metadata_sha256": "f666b1ec8f67f73901eaa4398684b214ca40a5e62f5eb31a3e3aca776d2c3de0","reference_outputs": [[-1.0,true]]
         }
