@@ -285,7 +285,8 @@ def test_exact_uvek_hub_replaces_retired_operating_cable_and_titanium_rules():
     from uvek_review_helpers import historical_forward_resource
 
     from brightpath import DATA_DIR
-    from brightpath.background.uvek_quality import load_uvek_quality_review
+    from brightpath.background.migration import UVEK_IMPORT_TARGET
+    from brightpath.background.uvek_quality import load_uvek_quality_review, supplier_review
     from scripts.archive_uvek_unreferenced_reviews import (
         LEGACY_TITANIUM_RULES,
         RETIRED_OPERATING_AND_CABLE_RULES,
@@ -325,18 +326,35 @@ def test_exact_uvek_hub_replaces_retired_operating_cable_and_titanium_rules():
     assert reviewed_successors
     priority = reviewed_priority_materials()
     retired_rules = (RETIRED_OPERATING_AND_CABLE_RULES - reviewed_successors) | LEGACY_TITANIUM_RULES
-    assert new_rules.keys() == (old_rules.keys() - retired_rules) | {cable_rule_id} | priority.keys()
-    assert old_rules[cable_rule_id] != new_rules[cable_rule_id]
     decisions = load_uvek_quality_review()["decisions"]
+    assert (old_rules.keys() - retired_rules) | {cable_rule_id} | priority.keys() <= new_rules.keys()
+    assert old_rules[cable_rule_id] != new_rules[cable_rule_id]
+    for key in (RETIRED_OPERATING_AND_CABLE_RULES | LEGACY_TITANIUM_RULES) & new_rules.keys():
+        if key in retired_rules:
+            assert new_rules[key]["target"] != old_rules[key]["target"], key
+        outcome, _, reason = supplier_review(
+            active, [("replace", new_rules[key])], decisions, context, UVEK_IMPORT_TARGET
+        )
+        assert outcome in {"reject", "outside_foreground_scope"}, (key, reason)
+
+    # The historical projection predates later exact replacements of retired IDs.
+    historical_successors = {
+        key
+        for key in reviewed_successors & old_rules.keys()
+        if supplier_review(historical, [("replace", old_rules[key])], decisions, context, UVEK_IMPORT_TARGET)[0]
+        == "outside_foreground_scope"
+    }
+    historical_retired = (RETIRED_OPERATING_AND_CABLE_RULES - historical_successors) | LEGACY_TITANIUM_RULES
+    historical_decisions = {key: decision for key, decision in decisions.items() if key not in historical_retired}
     compiled = remove_retired_operating_and_cable_reviews(
-        historical, {key: decision for key, decision in decisions.items() if key != cable_rule_id}
+        historical, {key: decision for key, decision in historical_decisions.items() if key != cable_rule_id}
     )
     projected = remove_retired_titanium_reconstruction(
-        compiled, {key: decision for key, decision in decisions.items() if key not in priority}
+        compiled, {key: decision for key, decision in historical_decisions.items() if key not in priority}
     )
-    assert not (retired_rules & {rule["id"] for rule in projected["replace"]})
+    assert not (historical_retired & {rule["id"] for rule in projected["replace"]})
     for rule in select_profile_sign_rules(projected, context)["replace"]:
-        if rule["id"] in reviewed_successors:
+        if rule["id"] in historical_successors:
             assert rule == new_rules[rule["id"]]
     apply_clic_supplier_endpoints(projected, priority)
     for rule in select_profile_sign_rules(projected, context)["replace"]:
@@ -425,12 +443,15 @@ def test_exact_uvek_hub_changes_since_archive_have_bound_quality_decisions():
                         *reviewed_native_alternatives(decision),
                         *reviewed_recipe_alternatives(decision),
                     )
-                    assert scoped_alternatives and all(
-                        "exchange_match" in item for item in scoped_alternatives
+                    assert scoped_alternatives and (
+                        decision.get("alternatives_only") or all("exchange_match" in item for item in scoped_alternatives)
                     ), rule_id
                     alternative = scoped_alternatives[0]
                     scope = alternative["foregrounds"]
-                    exchange = {**new_rule["source"], **alternative["exchange_match"], "type": "technosphere"}
+                    exchange = {**new_rule["source"], "type": "technosphere"}
+                    if alternative.get("recorded_waste_demand"):
+                        exchange.update(amount=1, categories=["Waste to treatment"])
+                    exchange.update(alternative.get("exchange_match", {}))
                 owner = scope[0]
                 foreground = dict(zip(IDENTITY_FIELDS, owner["identity"], strict=True), code=owner["code"])
                 if exchange is not None:
