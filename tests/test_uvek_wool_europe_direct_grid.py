@@ -10,10 +10,11 @@ import pytest
 from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_wool_europe_direct_grid import (
     apply_wool_europe_direct_grid_review,
 )
+
+pytestmark = pytest.mark.archive_replay
 
 
 def review():
@@ -46,7 +47,9 @@ def test_direct_european_grid_preserves_every_original_input_statistic():
 
 
 def test_direct_european_grid_replay_is_idempotent():
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_wool_europe_direct_grid", "apply_wool_europe_direct_grid_review"
+    )
     before = deepcopy(resource)
     apply_wool_europe_direct_grid_review(resource)
     assert resource == before
