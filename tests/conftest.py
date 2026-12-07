@@ -146,6 +146,17 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_packaging_38_complete": ("review_uvek_packaging_38_complete", "apply_packaging_38_complete_review"),
         "test_uvek_partial_paperboard": ("review_uvek_partial_paperboard", "apply_partial_paperboard_review"),
         "test_uvek_passenger_car_310": ("review_uvek_passenger_car_310", "apply_passenger_car_310_review"),
+        "test_uvek_passenger_car_38": ("review_uvek_passenger_car_310", "apply_passenger_car_310_review"),
+        "test_uvek_passenger_car_39": ("review_uvek_passenger_car_39", "apply_passenger_car_39_review"),
+        "test_uvek_passenger_car_direct_37": ("review_uvek_passenger_car_310", "apply_passenger_car_310_review"),
+        "test_uvek_passenger_car_remaining_312": (
+            "review_uvek_passenger_car_remaining_312",
+            "apply_passenger_car_remaining_312_review",
+        ),
+        "test_uvek_passenger_car_services_312": (
+            "review_uvek_passenger_car_services_312",
+            "apply_passenger_car_services_312_review",
+        ),
         "test_uvek_pilot_nitrate_goods": ("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review"),
         "test_uvek_pilot_pe_collection": ("review_uvek_pilot_pe_collection", "apply_pilot_pe_collection_review"),
         "test_uvek_pilot_polymer_routes": ("review_uvek_pilot_polymer_routes", "apply_pilot_polymer_routes_review"),
@@ -169,8 +180,9 @@ def authored_uvek_review(monkeypatch, request):
             "test_caller_can_reject_proxy_information_loss_transactionally",
         },
     }
-    source_version = getattr(getattr(request.node, "callspec", None), "params", {}).get("version")
-    test_row = getattr(getattr(request.node, "callspec", None), "params", {}).get("row", {})
+    parameters = getattr(getattr(request.node, "callspec", None), "params", {})
+    source_version = parameters.get("version")
+    test_row = parameters.get("row", {})
     use_original_sign_case = request.node.originalname in original_sign_cases.get(module_name, ()) or (
         module_name == "test_uvek_chemical_heat_runtime" and source_version == "3.12"
     )
@@ -229,6 +241,11 @@ def authored_uvek_review(monkeypatch, request):
         and request.node.originalname != "test_high_voltage_312_approvals_replay_from_the_ledger"
     ):
         step = ("review_uvek_pulp_heat_energy", "apply_pulp_heat_energy_review")
+    if (
+        module_name == "test_uvek_passenger_car_direct_312"
+        and parameters.get("review_file") != "uvek_passenger_car_quicklime_312_review.json"
+    ):
+        step = ("review_uvek_hydrogen_train_direct_39", "apply_hydrogen_train_direct_39_review")
     if (
         module_name == "test_uvek_deferred_materials"
         and request.node.originalname == "test_restored_material_keeps_signed_quantity_and_uncertainty"
