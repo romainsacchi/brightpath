@@ -14064,8 +14064,16 @@ both records (3658 and 3780). The native record's formula and CAS label
 suggest trisodium phosphate, but its original inventory and its use in
 the UVEK tripolyphosphate chain identify a mixed orthophosphate liquor.
 That mixture cannot stand in for the specified cleaner ingredient.
-The archived chemical and water quantities are unchanged. The
-petrochemical AE7 plant provides the specified surfactant grade. It
+The archived chemical and water quantities are unchanged. In the
+full 4,731-inventory replay, the change from ``83bbff1`` to ``da303c6``
+reduced individual passes from 4,394 to 4,392 and passes with all
+foreground dependencies from 3,707 to 3,700. The two coatings were the
+only individual losses. The five additional downstream losses were
+records 2033, 2034, 2035, 2038 and 2074. Each still passed individually,
+but required one or both coatings. The archive, workbook evidence
+and foreground rename evidence were unchanged.
+
+The petrochemical AE7 plant provides the specified surfactant grade. It
 represents the main source production route and omits outbound delivery
 and the oil-derived fraction. The high-pressure gas link converts
 standard cubic metres to megajoules of supplied gas using the native
@@ -14099,9 +14107,22 @@ bound water entering the coating bath. A helper still needs a finishing
 balance for the dry product or evidence that the original recipe used
 hydrate on an active-mass basis and accounted for its water. Neither
 balance justifies reinstating the current link.
+The Hongwang environmental assessment supplies an independent check on
+dry product grade. Its phosphorus balance is consistent with a 98%
+anhydrous product. But it reports that salt as one output of a joint
+industrial phosphoric acid line. The heat, sodium hydroxide and waste
+balances are for the line, which also produces other products. The
+combination does not establish a standalone or allocated kilogram of
+trisodium phosphate. An anhydrous route disclosed in a patent likewise
+does not report a plant-level balance for solvent recovery, utilities
+and waste. Neither is used as a helper.
 `US EPA process balance and Figure 6-18
 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100371W.TXT>`_,
 `Surakarta process design <https://eprints.ums.ac.id/51615/>`_,
+`Hongwang environmental assessment, section 3.8.2 and phosphorus balance
+<https://www.huaihua.gov.cn/sthjj/c115426/202310/30854a0536124f81bee7fac2a511ffef/files/97bc483772544c69aa1e56a496954a45.pdf#page=87>`_,
+`Anhydrous trisodium phosphate patent
+<https://patents.google.com/patent/CN113003554B/en>`_,
 `EU specification for trisodium phosphate
 <https://eur-lex.europa.eu/eli/reg/2012/231/2025-04-27/eng/pdf#page=108>`_.
 
