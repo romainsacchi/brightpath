@@ -20,8 +20,9 @@ back if a required step fails.
 
 The direct route uses the existing 3.12 decisions in
 ``brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json``, including signed
-factors and recipe graphs. Older direct decisions remain in the resource as
-review evidence.
+factors and recipe graphs. Older direct decisions are kept in the separate
+``brightpath/data/migrations/uvek/archive/ecoinvent-to-uvek-2025.json.gz``
+resource as review evidence and do not run as direct routes.
 The case studies below describe the profiles originally inspected for each
 decision. During conversion, a case uses the mapping selected for its 3.12
 supplier after any ecoinvent release migration.
@@ -524,7 +525,12 @@ quantity conversion between the two products.
 
 Reproduce the before-and-after comparison from the repository root.
 The baseline is the original candidate crosswalk, not a set of approved
-links. With the exact local inventories, the audit verified 146,106 recorded
+links. It classified the same 26,533 identities as 24,743 direct candidates,
+796 helper candidates, 356 omissions and 638 unresolved. The reviewed
+counts above replace those candidate classifications. They measure supplier
+coverage, not how many CLIC inventories convert. A foreground can need
+several approved suppliers and can still be blocked by its own data.
+With the exact local inventories, the audit verified 146,106 recorded
 inventory witnesses without exporting their contents.
 
 .. code-block:: console

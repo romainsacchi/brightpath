@@ -41,6 +41,11 @@ def replay_historical_uvek_reviews(request):
     name = module.__name__.rsplit(".", 1)[-1]
     if name in {"test_uvek_copper_cathode", "test_uvek_mdea_312", "test_uvek_stainless_stock"}:
         return  # These modules exercise the supported 3.12 hub route.
+    if (
+        name == "test_uvek_migration_resources"
+        and request.node.originalname == "test_every_unrestricted_reviewed_forward_rule_runs_from_the_hub_catalog"
+    ):
+        return  # Exercise the active review ledger and runtime, not the historical authoring snapshot.
     if name == "test_uvek_cutoff_feed_products":
         version = getattr(getattr(request.node, "callspec", None), "params", {}).get("version")
         signed_products = "test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and_components"
