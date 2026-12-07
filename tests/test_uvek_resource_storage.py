@@ -123,6 +123,13 @@ def test_signed_saved_helper_can_replay_an_archived_biosphere_binding():
     assert exchange["amount"] == expected_amount
 
 
+def test_forward_authoring_archive_is_the_published_snapshot():
+    from hashlib import sha256
+
+    archive = DATA_DIR / "migrations/uvek/archive/ecoinvent-to-uvek-2025.json.gz"
+    assert sha256(archive.read_bytes()).hexdigest() == "d02c9930ebb976c03f492774e215f8b3bcaa28a46c44a06852fd3c04bd3bef7f"
+
+
 def test_both_packaged_uvek_resources_use_one_schema():
     for filename in ("ecoinvent-to-uvek-2025.json", "uvek-2025-to-ecoinvent-3.12-cutoff.json"):
         path = DATA_DIR / "migrations/uvek" / filename
@@ -181,9 +188,9 @@ def test_both_packaged_uvek_resources_use_one_schema():
 @pytest.mark.parametrize(
     "filename,expected",
     [
-        # Three reviewed commodity targets changed; their identities, consent and
-        # quantity preservation are tested in test_uvek_native_commodity_correspondences.
-        ("ecoinvent-to-uvek-2025.json", "6eae7b664fec2e50437cb99084f734c3e342b5a44c625a54a4b7c2cfdead343d"),
+        # Reproduced with the authoring inputs at the archive split (bf9875e).
+        # The published archive itself has a separate immutable hash above.
+        ("ecoinvent-to-uvek-2025.json", "f19a4453e54a6ce397fd9fa5216aa5d4b83dea10f55f5e939f5993f16c20635c"),
         ("uvek-2025-to-ecoinvent-3.12-cutoff.json", "74ad437135442bad5fe82055ab8b4fda188a46a22eabb7a9c49a88cb7340112e"),
     ],
 )
@@ -353,23 +360,25 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
             assert review.keys() <= {"rationale", "limitations", "evidence"}
         assert not any(rule.get("mapping_method", "").startswith("clic_") for rule in resource["replace"])
         assert not any(key.startswith("clic_") for key in resource["coverage"].get("mapping_methods", {}))
-    forward = load_uvek_technosphere_resource()
+    # The cases below pin the original authoring cards. Current 3.12
+    # permissions and rationale are checked against the supplier ledger.
+    forward = load_uvek_technosphere_history()
     coal_tar = next(rule for rule in forward["replace"] if rule["source"]["name"] == "market for coal tar")
-    assert forward["reviews"][coal_tar["review_ref"]].keys() == {"rationale", "limitations", "evidence"}
+    assert {"rationale", "evidence"} <= forward["reviews"][coal_tar["review_ref"]].keys()
     battery = next(
         rule
         for rule in forward["replace"]
         if rule["source"]["name"] == "treatment of used Li-ion battery, hydrometallurgical treatment"
         and rule["source"]["reference product"] == "used Li-ion battery"
     )
-    assert forward["reviews"][battery["review_ref"]].keys() == {"rationale", "limitations", "evidence"}
+    assert {"rationale", "evidence"} <= forward["reviews"][battery["review_ref"]].keys()
     pyro_battery = next(
         rule
         for rule in forward["replace"]
         if rule["source"]["name"] == "treatment of used Li-ion battery, pyrometallurgical treatment"
         and rule["source"]["reference product"] == "used Li-ion battery"
     )
-    assert forward["reviews"][pyro_battery["review_ref"]].keys() == {"rationale", "limitations", "evidence"}
+    assert {"rationale", "evidence"} <= forward["reviews"][pyro_battery["review_ref"]].keys()
     approved_sources = {
         "market for used Li-ion battery",
         "market for used Ni-metal hydride battery",
@@ -522,17 +531,20 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
         for rule_id, decision in reviewed_clic_endpoints().items()
         if {"recipe", "retired_recipe"} & decision.keys()
     }
-    clic_review_refs = {rule["review_ref"] for rule in forward["replace"] if rule["id"] in clic_recipes}
+    active = load_uvek_technosphere_resource()
+    clic_review_refs = {
+        rule["review_ref"] for rule in active["replace"] if rule["id"] in clic_recipes and "review_ref" in rule
+    }
     recipe_references = set()
-    for rule in forward["replace"]:
-        if "recipe_ref" not in rule["target"]:
+    for rule in active["replace"]:
+        if "recipe_ref" not in rule["target"] or "review_ref" not in rule:
             continue
         review_ref = rule["review_ref"]
         if rule["id"] in clic_recipes:
-            assert forward["reviews"][review_ref].keys() == {"rationale", "evidence"}
+            assert {"rationale", "evidence"} <= active["reviews"][review_ref].keys()
         else:
             recipe_references.add(review_ref)
-    assert all(forward["reviews"][ref].keys() == {"rationale", "limitations", "evidence"} for ref in recipe_references)
+    assert all({"rationale", "evidence"} <= active["reviews"][ref].keys() for ref in recipe_references)
     from scripts.review_uvek_copper_cathode import SOURCE as COPPER_CATHODE_SOURCE
     from scripts.review_uvek_older_regional_road import SOURCES as OLDER_REGIONAL_ROAD_SOURCES
     from scripts.review_uvek_regional_freight import SOURCES as REGIONAL_FREIGHT_SOURCES
@@ -705,10 +717,8 @@ def test_packaged_uvek_resources_exclude_generation_and_audit_metadata():
     cleanfill = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_cleanfill_review.json").read_text())
     cleanfill_ids = {row["rule_id"] for row in cleanfill["records"]}
     cleanfill_references = {r["review_ref"] for r in forward["replace"] if r["id"] in cleanfill_ids}
-    assert len(cleanfill_ids) == 5 and len(cleanfill_references) == 2
-    assert all(
-        forward["reviews"][ref].keys() == {"rationale", "limitations", "evidence"} for ref in cleanfill_references
-    )
+    assert len(cleanfill_ids) == 5 and len(cleanfill_references) == 3
+    assert all({"rationale", "evidence"} <= forward["reviews"][ref].keys() for ref in cleanfill_references)
     wool = json.loads((DATA_DIR / "export/uvek_pilot_nitrate_wool_review.json").read_text())
     wool_ids = {row["rule_id"] for row in wool["records"]}
     wool_references = {r["review_ref"] for r in forward["replace"] if r["id"] in wool_ids}

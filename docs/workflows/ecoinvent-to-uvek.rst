@@ -514,6 +514,20 @@ that no suitable supplier can exist. It means there is no approved
 replacement on the reviewed evidence. It must still block conversion of
 a foreground that needs that supplier.
 
+Supplier approval and helper provenance are separate checks. The CLIC
+audit only counts a generated helper when its full recipe tree is verified
+as UVEK-based, publicly documented or an explicitly reviewed input-free
+cut-off stock. Some older helpers passed the supplier review but do not
+yet meet that provenance check. A successful BrightPath conversion
+alone does not establish that a helper's coefficients can be republished.
+
+The final supplier-decision replay at ``fae172f`` verified 4,392 of 4,731
+CLIC records individually and 3,700 with their identified foreground
+dependencies. Both counts include 317 records already on UVEK 2025.
+All four workbook dependencies passed. The final decisions did not change
+which inventories passed. Five RAWCLIC records changed from pending to
+rejected because their anode-slime reference could not be established.
+
 For example, the proposed raw copper anode-slime supplier remains
 blocked for the five reviewed RAWCLIC records. Published industry
 reports identify raw slime and its use in precious-metal refining,
