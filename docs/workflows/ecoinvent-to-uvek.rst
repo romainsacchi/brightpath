@@ -15441,10 +15441,18 @@ reclamation exchange separately. Its quantity is consistent with
 dividing the source lime entry by gold output and applying allocation,
 but the source tables give reclamation its own reference flow. Verify
 the reclamation activity per kilogram of gold and the lime grade
-before choosing a supplier. The acid-water treatment entry needs
-its own lime-grade and quantity evidence.
+before choosing a supplier. The larger acid-water treatment entry is also
+blocked. The published mine assessment identifies milled quicklime before
+on-site slaking. Ingwersen's original inventory lists one tenth of the lime
+reported in the later compilation. The archived workbook reproduces the
+larger figure after normalization, while adjacent acid-water treatment
+inputs use the same normalization and have unchanged source figures.
+Confirm the intended quantity before substituting for the recorded lime.
+Neither the quantity nor the separate leaching or reclamation lime is changed.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit rows 11 and 61 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
-`González-Campo et al., Tables 1 and 2 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_.
+`González-Campo et al., Tables 1 and 2 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_,
+`Ingwersen, Appendix B, Table B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`Yanacocha mine assessment, China Linda lime <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139>`_.
 
 The Australian gold and silver inventories (4543 and 4942) and the
 South African gold inventory (4545) use the lime quantities in Andrae

@@ -2157,6 +2157,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ],
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
+        (4539, 6740, [2, 52], ["tenfold-different lime quantities", "reclamation is included per kilogram"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
         (3881, 6082, [12], ["a negative waste-treatment reference"]),
         (
@@ -2236,6 +2237,9 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
     if consumer_id == 4509:
         other_amount = {**exchanges[0], "amount": 1}
+        assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
+    if consumer_id == 4539:
+        other_amount = {**exchanges[0], "amount": exchanges[0]["amount"] / 10}
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
 
 

@@ -6879,6 +6879,42 @@
       "archived_amount": 0.025
     },
     {
+      "archived_amount": 830.0642089990904,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "market for lime, packed",
+        "lime, packed",
+        "RoW",
+        "kilogram"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff"
+        }
+      ],
+      "basis": "The original Yanacocha acid-water inventory reports 7.96 billion grams of loose lime. The later compilation cites that inventory, retains the same water and adjacent treatment inputs, but reports 79.6 billion grams of lime. The workbook and CLIC reproduce the larger quantity at the same normalization as the neighboring iron chloride, polymer and electricity. Later site documentation identifies milled quicklime before on-site slaking, making loose quicklime the relevant supply candidate, not packed limestone. Confirm which of the tenfold-different lime quantities the study intended before binding this exchange. Do not divide the archived amount automatically or change the separate hydrated leaching lime or reclamation input.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Table B-12, original acid-water inventory)",
+        "https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3 (González-Campo et al., Table 1, later normalization basis)",
+        "https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139 (Yanacocha, China Linda quicklime and on-site slaking)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 11–15)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 2)"
+      ]
+    },
+    {
       "archived_amount": 1.042794232410917e-08,
       "archived_amount_sign": 1,
       "archived_identity": [
