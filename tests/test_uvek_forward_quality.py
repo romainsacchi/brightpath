@@ -3216,6 +3216,41 @@ def test_regional_fleece_conversion_and_hot_rolling_preserve_separate_service_de
     assert doc.data == original
 
 
+def test_regional_petrol_blends_and_mine_power_preserve_products_and_amounts():
+    cases = (
+        ("bp-91bd8f18ca0fbab3", "RER", "kilogram", 1.1),
+        ("bp-d7659449dca69472", "RER", "kilogram", 2.2),
+        ("bp-908ac31c82c7af8c", "CN", "kilowatt hour", 3.3),
+    )
+    quality = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(quality[key]["confidence"] == "medium" for key, *_ in cases)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, amount in cases)
+    )
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (rule(key)["target"]["name"], location, unit, amount) for key, location, unit, amount in cases
+    ]
+    assert doc.data == original
+
+
+def test_brazilian_and_south_african_freight_do_not_fall_back_to_swiss_duties_and_fleets():
+    keys = ("bp-6549df099cc16ebf", "bp-830dabe2a370d5c9", "bp-8c9ea634a6f58f36", "bp-f1b06903c98b44af")
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in keys))
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(keys, "reject")
+    assert doc.data == original
+
+
 def test_regional_timber_housing_and_lignite_approvals_preserve_demand():
     cases = (
         ("bp-1faabdc0b3570340", "RER", "cubic meter", 0.7),

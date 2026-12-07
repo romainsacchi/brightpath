@@ -247760,15 +247760,23 @@
     },
     "bp-6549df099cc16ebf": {
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 15},"identity": ["market for diesel, low-sulfur","diesel, low-sulfur","BR","kilogram"],"inventory_sha256": "462492194008267c0b7506605914359eaf8ea43fafc64fe2aac25e3ce2fbb9cf","metadata_sha256": "949f500f94af00200242e55d3e4d8ba2901683e8993a5334fa1dac139853cc8f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for fatty acid methyl ester","fatty acid methyl ester","BR","kilogram"],"inventory_sha256": "da0ace42d806da095eb06a77fba2787e7bdde68c46620e2c0cb7c0562e68ed71","metadata_sha256": "5da3d15046c0a0c406eda90d47854a403b9d9490166e0e0681508636f49ccd32","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for lorry, 28 metric ton","lorry, 28 metric ton","RoW","unit"],"inventory_sha256": "94d1ff77a56b9638cae16d57ba24a9e5293024671b6b9d112872f1bc06b9b40c","metadata_sha256": "29518115fbe4d1f33b3ac20fed112d7a5da767b1f8d0f39f1a8f2e444bdc270d","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 9},"identity": ["transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","BR","ton kilometer"],"inventory_sha256": "b3bd3d660338e4fa0fe17db24854716942993d58b82c7ca42c8664f75365aa93","metadata_sha256": "fa0b8ec1241ca518210e2f4bf0c20f8af541f6fef7ac95f771750378f84fe550","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Fuel supply for diesel vehicles","Fuel supply for diesel vehicles","CH","kilogram"],"inventory_sha256": "f3adf9ef730a736a9bfd5fa4652a2a1091ecabb376fca95d6ad9a5ece988708b","metadata_sha256": "335e2b03f1046b015b879bc842d13909c3b27bb84b0b7c3b9899f7710d5c1758","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"production": 1,"technosphere": 16},"identity": ["Medium duty truck, diesel, 18t gross weight, 2010, EURO-V, long haul","Medium duty truck, diesel, 18t gross weight, 2010, EURO-V, long haul","RER","unit"],"inventory_sha256": "8b072094e80201b11b2c609d0ebc46c931f2c17d2e47f609f6c4eeb39f8a105c","metadata_sha256": "ea6467535d20ec21a6cb2d7bfc8a152e0c5a6c255efb7efa936e14b4e23cf34e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "regional representative diesel lorry freight",
+      "disposition": "reject",
+      "family": "Swiss long-haul truck does not represent Brazilian P7 freight duty",
       "fingerprint": "466626d7eb723325aa4f759a2e6f189bfd3cd8086ad66131957658d174693efe",
-      "reason": "Both supply EURO V diesel freight within the broad 16–32-tonne class. UVEK uses a smaller 18-tonne Swiss long-haul vehicle while the source vehicle basis is 28 tonnes. The claimed proxy still needs evidence for the source geography’s freight duty, payload and fuel supply. The source explicitly uses Brazil-specific loading and biodiesel assumptions.",
+      "reason": "Both provide one tonne-kilometre in the broad Euro V diesel truck class. The Brazilian adaptation explicitly models domestic loading, biodiesel, regulated emissions and the use of a 28-tonne vehicle inventory. The native candidate is a Swiss 18-tonne long-haul model with a different payload, driving duty and fuel supply. The national model is not the same duty specified by the native proxy. The source market passes through the Brazilian service without extra delivery. Reject the unchanged substitution for the Brazilian service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://sicv.acv.ibict.br/datasetdetail/process.xhtml?lang=en&uuid=5d7a220d-280a-471b-a972-bd1e698ce403&version=03.01.000 (Brazilian adaptation); https://carculator-truck.readthedocs.io/en/latest/modeling.html (vehicle size and duty assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","BR","ton kilometer"],"inventory_sha256": "d2d9a254cbb411883d2e004215723f43183eec590d7f851d7be145fde12737e8","metadata_sha256": "43aa4122a6d2d46bc28c2e743f5e52232fd8fbf774fd35c49bfb2312ce72169b","reference_outputs": [[1.0,true]]
         },
@@ -322285,13 +322293,21 @@
     },
     "bp-830dabe2a370d5c9": {
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 15},"identity": ["market for diesel, low-sulfur","diesel, low-sulfur","BR","kilogram"],"inventory_sha256": "462492194008267c0b7506605914359eaf8ea43fafc64fe2aac25e3ce2fbb9cf","metadata_sha256": "949f500f94af00200242e55d3e4d8ba2901683e8993a5334fa1dac139853cc8f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for fatty acid methyl ester","fatty acid methyl ester","BR","kilogram"],"inventory_sha256": "da0ace42d806da095eb06a77fba2787e7bdde68c46620e2c0cb7c0562e68ed71","metadata_sha256": "5da3d15046c0a0c406eda90d47854a403b9d9490166e0e0681508636f49ccd32","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for lorry, 28 metric ton","lorry, 28 metric ton","RoW","unit"],"inventory_sha256": "94d1ff77a56b9638cae16d57ba24a9e5293024671b6b9d112872f1bc06b9b40c","metadata_sha256": "29518115fbe4d1f33b3ac20fed112d7a5da767b1f8d0f39f1a8f2e444bdc270d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Fuel supply for diesel vehicles","Fuel supply for diesel vehicles","CH","kilogram"],"inventory_sha256": "f3adf9ef730a736a9bfd5fa4652a2a1091ecabb376fca95d6ad9a5ece988708b","metadata_sha256": "335e2b03f1046b015b879bc842d13909c3b27bb84b0b7c3b9899f7710d5c1758","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 16},"identity": ["Medium duty truck, diesel, 18t gross weight, 2010, EURO-V, long haul","Medium duty truck, diesel, 18t gross weight, 2010, EURO-V, long haul","RER","unit"],"inventory_sha256": "8b072094e80201b11b2c609d0ebc46c931f2c17d2e47f609f6c4eeb39f8a105c","metadata_sha256": "ea6467535d20ec21a6cb2d7bfc8a152e0c5a6c255efb7efa936e14b4e23cf34e","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "regional representative diesel lorry freight",
+      "disposition": "reject",
+      "family": "Swiss long-haul truck does not represent Brazilian P7 freight duty",
       "fingerprint": "6cca01e36ecafaccfd7d6d3455a0d5c3439569d6a70ac87960d989d2cb7982c7",
-      "reason": "Both supply EURO V diesel freight within the broad 16–32-tonne class. UVEK uses a smaller 18-tonne Swiss long-haul vehicle while the source vehicle basis is 28 tonnes. The claimed proxy still needs evidence for the source geography’s freight duty, payload and fuel supply. The source explicitly uses Brazil-specific loading and biodiesel assumptions.",
+      "reason": "Both provide one tonne-kilometre in the broad Euro V diesel truck class. The Brazilian adaptation explicitly models domestic loading, biodiesel, regulated emissions and the use of a 28-tonne vehicle inventory. The native candidate is a Swiss 18-tonne long-haul model with a different payload, driving duty and fuel supply. The national model is not the same duty specified by the native proxy. Reject the unchanged substitution for the Brazilian service. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://sicv.acv.ibict.br/datasetdetail/process.xhtml?lang=en&uuid=5d7a220d-280a-471b-a972-bd1e698ce403&version=03.01.000 (Brazilian adaptation); https://carculator-truck.readthedocs.io/en/latest/modeling.html (vehicle size and duty assumptions).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 9},"identity": ["transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","transport, freight, lorry, 16-32 metric ton, diesel, EURO 5","BR","ton kilometer"],"inventory_sha256": "b3bd3d660338e4fa0fe17db24854716942993d58b82c7ca42c8664f75365aa93","metadata_sha256": "fa0b8ec1241ca518210e2f4bf0c20f8af541f6fef7ac95f771750378f84fe550","reference_outputs": [[1.0,true]]
         },
@@ -344292,10 +344308,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Transport, freight, lorry, 7.5t-16t gross weight, fleet average","Transport, freight, lorry, 7.5t-16t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "b2aa9a21198382352ab75615cfc063f57e1b55328f25dcad7170a5c3e4846478","metadata_sha256": "41ea03ca11b58336b4de19849416eb8c2a152dc909f64cd532d45c0629c44e2a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "country-specific diesel lorry fleet representation unresolved",
+      "disposition": "reject",
+      "family": "Swiss lorry fleet does not represent the source unregulated and early-standard fleets",
       "fingerprint": "6dd1eeecc41985bd83c87754fa4d6d8bf29c4629e27123581d27d5641bbb442f",
-      "reason": "Both suppliers represent diesel lorry freight across weight classes. The source models a country-specific fleet with a substantial unregulated component. The European proxy needs verification for vehicle and emissions standards coverage.",
+      "reason": "Both provide diesel lorry transport per positive tonne-kilometre over multiple truck sizes. The Brazilian market weights its own emission-standard fleet explicitly, including unregulated and early-standard vehicles. The four native weight classes roll up Swiss 2020 shares and do not include those classes. This is a fleet composition difference, not extra delivery on a transport service. Reject the whole-fleet substitution. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/transport (regional fleet data); https://download.hbefa.net/helpfiles/HBEFA51_help_en.pdf#page=5 (regional scope).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","BR","ton kilometer"],"inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188","metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b","reference_outputs": [[1.0,true]]
         },
@@ -352526,7 +352542,30 @@
       }
     },
     "bp-908ac31c82c7af8c": {
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 6},"identity": ["market for hard coal","hard coal","AU","kilogram"],"inventory_sha256": "a3dbff33cf260c94991d53e380be0989b821b05466ea976d0b3345c7855a05c1","metadata_sha256": "163628473b9be5d8d4be6ac56a0852251c7f0da92f9156c1b51b7d6591884ce4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 11},"identity": ["market for hard coal","hard coal","ID","kilogram"],"inventory_sha256": "0496a9f13711c7407775f9af976ca619f33a73c7145798e39a313a51fff91f51","metadata_sha256": "39e2cbab1b9c1e933e5263d8688b1fa21eaf76a0e89643a63017d88c5a46a2e4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","IN","kilogram"],"inventory_sha256": "602cb70191a589da8fcb992874090305310b903e484be7b8317ec465ef07fdf4","metadata_sha256": "76f57f47393f1da8d0b794fe22d1ee7a7d3eb6c1716508fc82d459dbbc547507","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","JP","kilogram"],"inventory_sha256": "52e783fc099be8270e748afe5faa37e9640200347ff86b03e5d4738d7c25ca74","metadata_sha256": "c542cfa7ce50f8eed8591320d05ace238cbda613732ddeafb329a32abc366a68","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 12},"identity": ["market for hard coal","hard coal","KR","kilogram"],"inventory_sha256": "fafa71e09b0aa300b56abef1f505c64be786e6bba89cfaf5c0aef6bd3d784b91","metadata_sha256": "ce9dfcd9baa9ebef6c8af0cf4e9d2614f48cb29f6718d60a7a6d70d4c46bcbf0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 8},"identity": ["market for hard coal","hard coal","RLA","kilogram"],"inventory_sha256": "85d54578b25a60c14862ea15f3fdeeeae611c6e43b0a8557db12cb760309e1bb","metadata_sha256": "a4f5e8f788ec24a5a769c05b9b482086acf729aa8bc72231fd0373da128e516c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 9},"identity": ["market for hard coal","hard coal","RNA","kilogram"],"inventory_sha256": "f28c2e35d2fc1b8ccafb5e2d1bef66eadb7bd0c8dc79ebbf0607dc1f27b40112","metadata_sha256": "b87309c708d7086abe71b627f17993e428c9d302b223ca2ef4f6fc544b440f2f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 6},"identity": ["market for hard coal","hard coal","RU","kilogram"],"inventory_sha256": "6bff27d1ce0ea7d0636afdd4d8e2db3b6b802dbcd65e32f8079ec370d2ee65f2","metadata_sha256": "010abb29eed9799f673010044052b13f55eccca51364d674d2a88cdfb34b0d28","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 96},"identity": ["market for hard coal","hard coal","RoW","kilogram"],"inventory_sha256": "bc9e76808b007f3d2d80d7dfd9cedd00f56d8cfea87172b2f0b90b36a3a26a88","metadata_sha256": "709966577b7883d047c93317374db2a163f24a24cb05c29a7caecf140ab1a79a","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 8},"identity": ["market for hard coal","hard coal","ZA","kilogram"],"inventory_sha256": "f9fdaca9199ee83e3cf25a9883f994d5a751dd0b939089da0f79cb6cbcee2ec6","metadata_sha256": "26f389e7af72fa9f690b4f6c6918011300a0867712933efedaecf09b91e9282d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 22},"identity": ["market group for hard coal","hard coal","RER","kilogram"],"inventory_sha256": "d487f1dbfdd38dc77915f2fddc1cba4b44a9cc187c71ddc1d6fa2a8de98dc03c","metadata_sha256": "ecba2f5d436ba9d6f100cfff333f462194facda6ced7f15bf7f263bee1052d9a","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 71,"production": 1,"technosphere": 2},"identity": ["Disposal, hard coal ash, 0% water, to residual material landfill","Disposal, hard coal ash, 0% water, to residual material landfill","PL","kilogram"],"inventory_sha256": "69db3fdd9c581e1c614b98b6eceacd72d8e9e863c5687dd40381b5fb10da96f8","metadata_sha256": "76557b89b55ef9764267f3cf032aae5ac9f99f77326c53c03dfcf54d4703eeda","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 10},"identity": ["Hard coal, at mine","Hard coal, at mine","CN","kilogram"],"inventory_sha256": "e72970668efc0f8c2c95791318066f377616e6df227d97074410ab98e34314ef","metadata_sha256": "0d301ba49c888b97a258a6f1d941275b4cd67c5cb743608b443fd5768384b756","reference_outputs": [[1.0,true]],"role": "target"
@@ -352534,10 +352573,10 @@
         {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 10},"identity": ["Hard coal, burned in coal mine power plant","Hard coal, burned in coal mine power plant","CN","megajoule"],"inventory_sha256": "ea30194951d5ad70ac4c4ddc154aaec6218a3b793f92d88891323df78426b9ef","metadata_sha256": "181c8c67924ece3bbd9b1484c366e6be35ae5733b9a85e339e7d684388afd8cc","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "regional coal mine self-generation unresolved",
+      "disposition": "keep",
+      "family": "same 20 MW coal-mine self-generation model at the plant",
       "fingerprint": "87acbc4f7dc6c6f8c1d25842b0265ffc99c418498090a58d4860576063386aec",
-      "reason": "Both inventories use hard-coal generation for mine operations. The native model is for Chinese mines. The source draws from several mining regions and the fit of the China model for those fuels and operations is unclear.",
+      "reason": "The source extrapolates the Chinese coal-mine self-generation technology to the rest of the world. The native wrapper says 300 MW, but its sole linked combustion activity documents the same 20 MW mine-use model from the same Chinese plants. Scaling that combustion activity to one kilowatt-hour reproduces the source fossil carbon dioxide, sulfur dioxide and nitrogen oxides. UVEK uses a different coal origin, ash disposal and water model. Preserve generic mine self-generation per kilowatt-hour, not a location-specific plant or grid electricity. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.11/apos/dataset/2169 (original mine-use model); https://support.ecoinvent.org/fuels (raw coal for mine-use generation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 53},"identity": ["electricity production, hard coal, at coal mine power plant","electricity, high voltage, for internal use in coal mining","RoW","kilowatt hour"],"inventory_sha256": "432abe668617d6f89a52c3aba688c13a4ec792044df33fa669186355cd0b9b77","metadata_sha256": "76d43a444533968b890ba43d9509d148547415ccac4a67cd66d628806d96d1f5","reference_outputs": [[1.0,true]]
         },
@@ -355564,10 +355603,21 @@
       }
     },
     "bp-91bd8f18ca0fbab3": {
-      "disposition": "pending",
-      "family": "petrol blending with bioethanol-derived ETBE",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for ethyl tert-butyl ether","ethyl tert-butyl ether","GLO","kilogram"],"inventory_sha256": "ef790c3c4a56c52d28342871fc654db305c2c6d80ad9765bc84af848a4b721f6","metadata_sha256": "e65b35a070116fe191551de941a71dcdd975ac3beb435ef572153a6c58251d99","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 44},"identity": ["market for petrol, low-sulfur","petrol, low-sulfur","RoW","kilogram"],"inventory_sha256": "ea5ad49a97dfac0aaef3e33d4ba22f17f5ee0ae17702cbda3c1e27b4db1a7265","metadata_sha256": "94c2ed3a54ab8cf3be9ade16a142cdcaca5aa339a6d95d8a1cb75b071b1e237b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["Ethyl tert-butyl ether, from bioethanol, at plant","Ethyl tert-butyl ether, from bioethanol, at plant","RER","kilogram"],"inventory_sha256": "094b57509198ad3216975c85732efc611bba99eca91339f53f8acebdd171f0a1","metadata_sha256": "771fae15c4c54a05588a51e0c75bafab78eaedb5d8996c0ddf4ab307a8e61964","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 124,"production": 1,"technosphere": 33},"identity": ["Petrol, at refinery","Petrol, at refinery","RER","kilogram"],"inventory_sha256": "0b3f439c82148a64e73d83052d96a9dfd9db7293d457c9d841137de936239255","metadata_sha256": "d078f6262c8c08c3a0fbc8461512f27f92379af71a4a916e3bd5c4763c517f32","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same refinery-gate petrol blend with biomass-derived ETBE at specified volume share",
       "fingerprint": "3bd5865681361bccc595af8be7abdd10148aff7f54251746569e0c2efb2f5197",
-      "reason": "Both references model a 15% by volume ETBE blend at the refinery. The source petrol comes from the rest-of-world market. The European UVEK fuel supply still needs evidence of representativeness for that market.",
+      "reason": "The rest-of-world inventory retains the same refinery blend as the reviewed European variant. The two blendstocks have matching proportions, and both descriptions specify 15% by volume ETBE, derived from bioethanol, with low-sulfur gasoline and the same fossil and biogenic carbon declaration. The European UVEK process uses an alternative gasoline and ETBE upstream supply. Use it for the same generic blend at the refinery gate, not for delivered petrol or a specific regional supply result. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (sections 16.12.3 and 16.12.4).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["petrol production, 15% ETBE additive by volume, with ethanol from biomass","petrol, 15% ETBE additive by volume, with ethanol from biomass","RoW","kilogram"],"inventory_sha256": "a768aaefd2fc8a6f41220de1ef35b0e359f694590875fcc016e9642f9f10d091","metadata_sha256": "e52112a40d100c6db76478cb7d4d89aee8d1ba084dd11c9d66dd1304fce2de4e","reference_outputs": [[1.0,true]]
         },
@@ -515218,10 +515268,21 @@
       }
     },
     "bp-d7659449dca69472": {
-      "disposition": "pending",
-      "family": "petrol blending with bioethanol-derived ETBE",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for ethyl tert-butyl ether","ethyl tert-butyl ether","GLO","kilogram"],"inventory_sha256": "ef790c3c4a56c52d28342871fc654db305c2c6d80ad9765bc84af848a4b721f6","metadata_sha256": "e65b35a070116fe191551de941a71dcdd975ac3beb435ef572153a6c58251d99","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 10,"production": 1,"technosphere": 44},"identity": ["market for petrol, low-sulfur","petrol, low-sulfur","RoW","kilogram"],"inventory_sha256": "ea5ad49a97dfac0aaef3e33d4ba22f17f5ee0ae17702cbda3c1e27b4db1a7265","metadata_sha256": "94c2ed3a54ab8cf3be9ade16a142cdcaca5aa339a6d95d8a1cb75b071b1e237b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["Ethyl tert-butyl ether, from bioethanol, at plant","Ethyl tert-butyl ether, from bioethanol, at plant","RER","kilogram"],"inventory_sha256": "094b57509198ad3216975c85732efc611bba99eca91339f53f8acebdd171f0a1","metadata_sha256": "771fae15c4c54a05588a51e0c75bafab78eaedb5d8996c0ddf4ab307a8e61964","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 124,"production": 1,"technosphere": 33},"identity": ["Petrol, at refinery","Petrol, at refinery","RER","kilogram"],"inventory_sha256": "0b3f439c82148a64e73d83052d96a9dfd9db7293d457c9d841137de936239255","metadata_sha256": "d078f6262c8c08c3a0fbc8461512f27f92379af71a4a916e3bd5c4763c517f32","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same refinery-gate petrol blend with biomass-derived ETBE at specified volume share",
       "fingerprint": "d45c53bfae12dc94e8e050ba713d278b27938b3f48af9485004bf723c23e4a12",
-      "reason": "Both references model a 4% by volume ETBE blend at the refinery. The source petrol comes from the rest-of-world market. The European UVEK fuel supply still needs evidence of representativeness for that market.",
+      "reason": "The rest-of-world inventory retains the same refinery blend as the reviewed European variant. The two blendstocks have matching proportions, and both descriptions specify 4% by volume ETBE, derived from bioethanol, with low-sulfur gasoline and the same fossil and biogenic carbon declaration. The European UVEK process uses an alternative gasoline and ETBE upstream supply. Use it for the same generic blend at the refinery gate, not for delivered petrol or a specific regional supply result. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf (sections 16.12.3 and 16.12.4).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["petrol production, 4% ETBE additive by volume, with ethanol from biomass","petrol, 4% ETBE additive by volume, with ethanol from biomass","RoW","kilogram"],"inventory_sha256": "6c8e862ce950e82f864dec0a00f441c65b1c0f116a1cfeb9e962327baaffc2cf","metadata_sha256": "26ee42a8584b3aa071db5b5c367808b7db0808ab3eb0d4d67c2dfc76ccabd282","reference_outputs": [[1.0,true]]
         },
@@ -577452,10 +577513,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Transport, freight, lorry, 7.5t-16t gross weight, fleet average","Transport, freight, lorry, 7.5t-16t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "b2aa9a21198382352ab75615cfc063f57e1b55328f25dcad7170a5c3e4846478","metadata_sha256": "41ea03ca11b58336b4de19849416eb8c2a152dc909f64cd532d45c0629c44e2a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "country-specific diesel lorry fleet representation unresolved",
+      "disposition": "reject",
+      "family": "Swiss lorry fleet does not represent the source unregulated and early-standard fleets",
       "fingerprint": "d41b06659c145c494baa3322e5a4fa640dd8f8f82a7e8acdd77e1251d51e7b40",
-      "reason": "Both suppliers represent diesel lorry freight across weight classes. The source models a country-specific fleet with a substantial unregulated component. The European proxy needs verification for vehicle and emissions standards coverage.",
+      "reason": "Both provide diesel lorry transport per positive tonne-kilometre over multiple truck sizes. The South African market weights its own emission-standard fleet explicitly, including unregulated and early-standard vehicles. The four native weight classes roll up Swiss 2020 shares and do not include those classes. This is a fleet composition difference, not extra delivery on a transport service. Reject the whole-fleet substitution. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/transport (regional fleet data); https://download.hbefa.net/helpfiles/HBEFA51_help_en.pdf#page=5 (regional scope).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","ZA","ton kilometer"],"inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1","metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7","reference_outputs": [[1.0,true]]
         },

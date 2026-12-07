@@ -25528,6 +25528,31 @@ farm-gate link is unchanged.
 `Oil palm inventory, section 6.7
 <https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_.
 
+The rest-of-world 4% and 15% ETBE petrol blends can use the matching
+native refinery-gate blends. The original blending model and
+the fuel proportions agree. UVEK uses its own base petrol and
+bioethanol-derived additive supply. Coal-mine self-generation can
+also use the native Chinese plant model for generic mine use. Although
+the native electricity description says 300 MW, its linked combustion
+activity is the same 20 MW mine-use model and reproduces three major
+stack emissions per kilowatt-hour. The coal, water and ash systems
+still differ.
+`Bioenergy inventory, sections 16.12.3–16.12.4
+<https://esu-services.ch/fileadmin/download/jungbluth-2007-17_Bioenergy.pdf>`_,
+`Ecoinvent coal-mine power documentation
+<https://ecoquery.ecoinvent.org/3.11/apos/dataset/2169>`_.
+
+The Brazilian Euro V freight links cannot use the Swiss 18-tonne
+long-haul truck. The Brazilian adaptation specifies its own loads,
+vehicle and biodiesel supply. The generic Brazilian and South African
+fleet markets also include unregulated and early-standard vehicles
+that the Swiss fleet proxy does not represent. The four unchanged
+freight substitutions remain blocked.
+`Brazilian national LCI freight inventory
+<https://sicv.acv.ibict.br/datasetdetail/process.xhtml?lang=en&uuid=5d7a220d-280a-471b-a972-bd1e698ce403&version=03.01.000>`_,
+`HBEFA 5.1 geographic coverage
+<https://download.hbefa.net/helpfiles/HBEFA51_help_en.pdf#page=5>`_.
+
 The metals review separates specific grades and processes from the
 corresponding averages. The European mixed electric steel inventory
 does not establish the specified S500MC strength and microalloy grade.
