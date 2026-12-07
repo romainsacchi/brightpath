@@ -130,6 +130,8 @@ def authored_uvek_review(monkeypatch, request):
             "apply_fuels_38_chemical_heat_review",
         ),
         "test_uvek_fuels_38_nutrients": ("review_uvek_fuels_38_nutrients", "apply_fuels_38_nutrients_review"),
+        "test_uvek_fuels_38_ph_agent": ("review_uvek_fuels_38_ph_agent", "apply_fuels_38_ph_agent_review"),
+        "test_uvek_fuels_38_services": ("review_uvek_fuels_38_services", "apply_fuels_38_services_review"),
         "test_uvek_generic_cable_39": ("review_uvek_generic_cable_39", "apply_generic_cable_39_review"),
         "test_uvek_heat_38_corrections": (
             "review_uvek_heat_38_corrections",
@@ -141,6 +143,7 @@ def authored_uvek_review(monkeypatch, request):
             "review_uvek_metals_38_operating_services",
             "apply_metals_38_operating_services_review",
         ),
+        "test_uvek_packaging_38_complete": ("review_uvek_packaging_38_complete", "apply_packaging_38_complete_review"),
         "test_uvek_pilot_nitrate_goods": ("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review"),
         "test_uvek_pilot_pe_collection": ("review_uvek_pilot_pe_collection", "apply_pilot_pe_collection_review"),
         "test_uvek_pilot_polymer_routes": ("review_uvek_pilot_polymer_routes", "apply_pilot_polymer_routes_review"),
@@ -210,6 +213,11 @@ def authored_uvek_review(monkeypatch, request):
     ):
         step = ("review_uvek_polymer_carton_39", "apply_polymer_carton_39_review")
     if (
+        module_name == "test_uvek_fuels_39_material_markets"
+        and request.node.originalname == "test_prior_nickel_312_selection_and_direct_native_output_are_unchanged"
+    ):
+        step = ("review_uvek_fuels_39_material_markets", "apply_fuels_39_material_markets_review")
+    if (
         module_name == "test_uvek_deferred_materials"
         and request.node.originalname == "test_restored_material_keeps_signed_quantity_and_uncertainty"
         and test_row.get("rule_id") == "bp-7c580ffe9daa9693"
@@ -260,6 +268,7 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_complete_patch_boundaries",
         "test_uvek_exact_patch_boundaries",
         "test_uvek_nutrient_reference_omissions",
+        "test_uvek_processing_compositions",
         "test_uvek_sewer_grids",
         "test_uvek_steel_recovery_omissions",
     }:
@@ -284,6 +293,7 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_hydrogen_train_ferrosilicon_312",
         "test_uvek_nmc532_battery_312",
         "test_uvek_passenger_car_37_corrections",
+        "test_uvek_primary_aluminium_adapter_38",
     }:
         from uvek_review_helpers import pre_clic_review_resource
 
