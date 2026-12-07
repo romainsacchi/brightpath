@@ -8012,6 +8012,8 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-bd6915c9bdfd9628", "pending", id="algerian-liquefied-gas-volume-basis"),
         pytest.param("bp-6c1bfc3c83c0152f", "reject", id="south-african-heavy-fuel-oil-coal-route"),
         pytest.param("bp-333cf74abb0d212c", "reject", id="lubricating-oil-additive-grade"),
+        pytest.param("bp-94a09d9a7d2e2fa9", "reject", id="row-sodium-borate-concentrate-not-mined-mineral"),
+        pytest.param("bp-abf30d3b662532fb", "reject", id="us-sodium-borate-concentrate-not-mined-mineral"),
         pytest.param("bp-7ff672604adf00b7", "reject", id="european-acrylic-filler-binder-basis"),
         pytest.param("bp-c36eac320e27b89d", "reject", id="row-acrylic-filler-binder-basis"),
         pytest.param("bp-c8a821585aba5f93", "reject", id="spent-cartridge-to-printed-toner"),

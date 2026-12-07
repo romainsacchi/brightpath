@@ -361670,10 +361670,34 @@
       }
     },
     "bp-94a09d9a7d2e2fa9": {
-      "disposition": "pending",
-      "family": "borate hydrate identity",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for conveyor belt","conveyor belt","GLO","meter"],"inventory_sha256": "b08e14d5ff229c30bcb7ed0ede8525ed64c6871b2b9f7ce0c3f6a27fcce9a380","metadata_sha256": "c2855b4628d3eea636a24f3de10d93910468f2df00f025e825c8867ada7e48d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for mine infrastructure, open cast, non-ferrous metal","mine infrastructure, open cast, non-ferrous metal","GLO","unit"],"inventory_sha256": "eb5c62cd24e7cd80bc92eb8596c9a0986634d308c5cb013ec9c361c44fbeffab","metadata_sha256": "047416f1b1f675540227be747f0e13533fa551e4273352fa85b5a2611a62cef8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for recultivation, iron mine","recultivation, iron mine","GLO","square meter"],"inventory_sha256": "e8a9d055c3b9152945c347b42212c8694236bf723fa30da9006c6a499d6d3670","metadata_sha256": "f86462f4fa4308b7ea84cb272af70ef6a54c164385ce40a06a759ebb79da0e3f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","CA-QC","cubic meter"],"inventory_sha256": "7f75d19a8fda102520226d19875014cf5dd0cbbe4f5e655a2131ada46ec08ffc","metadata_sha256": "0ec426d7df2e6abaed532736f0de7ea31f22d96dbf5ae0d4f93b934cc5e2d6b7","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","CH","cubic meter"],"inventory_sha256": "0d1b35f24838cba08cb47cd86ea4b3a4a7bd0e13ce6a291b6d9a8d29b6e23b6d","metadata_sha256": "451672a753f0acab0697de1287e536a52383860df1a63423277e3daedd6cb441","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","Europe without Switzerland","cubic meter"],"inventory_sha256": "981c4bc3e0cc7d13be4fe2caebaea7aca442db25fdb2286602c23affe29da270","metadata_sha256": "1c8bf211735260d2764b89cf538781eabfc7ad428744e74d37982724e515068c","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Conveyor belt, at plant","Conveyor belt, at plant","RER","meter"],"inventory_sha256": "5ab557830d7ffc76ea437802a0e406702ebf596cd9abfc0e39f204baa7ea5b1e","metadata_sha256": "f788e6af3581afb4ce9d69e05936c2952f3cbb4f9606162dbccf489503c6cbef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, light fuel oil, at industrial furnace 1MW","Heat, light fuel oil, at industrial furnace 1MW","RER","megajoule"],"inventory_sha256": "624eef3b73e210cb19d71983107bec31668e8f16e3c735c7efd536fae3f81c41","metadata_sha256": "1d49007b8c7e693523701580ac273c746068983868166388734fb6c92df394cd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Mine, iron","Mine, iron","GLO","unit"],"inventory_sha256": "5d90d94b954f7b58a2c19c64387a8b7018ef5d0a774d67d8155b6d6a4b36e0a3","metadata_sha256": "d97bcbe369035f84ad6e404a0a1115b67318441041c1757a772ddc31a1a925e5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 1},"identity": ["Recultivation, iron mine","Recultivation, iron mine","GLO","square meter"],"inventory_sha256": "53e812d53821dc6bc96051d5d23bd9572795f32de8049a478540ab2dc2e18990","metadata_sha256": "bdc4a6bfd135126077f9bf82d6694cc301b07ef6df2763598ff8de3a6b843edd","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native mined sodium borates do not verify updated concentrate beneficiation",
       "fingerprint": "12b5a3a81ca4a09c892014cc7659da32bc9be03c2cffd32f2d1620de49ad44e4",
-      "reason": "The source produces borax concentrate from hydrated sodium borate deposits. The native reference gives a generic sodium borates product. The hydrate, concentration and material basis need confirmation.",
+      "reason": "The source is a dry kilogram at the plant gate of borax concentrate from surface mining, with documented elemental boron content and with dissolution, screening and drying in the beneficiation boundary. The native American candidate fingerprints to the original California extracted-mineral model, which estimates mining and two mechanical size-reduction steps using iron mining and limestone processes. Its borax resource entry is an assumed mining yield, not a concentrate assay. The native kilogram does not establish equivalent solution beneficiation, concentrate chemistry, or hydration. Reject the generic link even though some inherited mine inputs agree. Do not infer a mass correction from the resource entry or reuse the distinct anhydrous powder route. The rest-of-world source extrapolates the updated US model. That does not restore the native missing stage or assay. Evidence: exact local source and native reference flows and connected mining inputs. | https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (ecoinvent report 8, sections 16.4–16.5, Figure 16.1 and Table 16.2). | https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/part3.pdf#page=88 (boron processing, separation of the mined mineral and downstream borate products).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 20},"identity": ["sodium borates mine operation and beneficiation","sodium borates","RoW","kilogram"],"inventory_sha256": "3da62c6aba1e4893398ac13046e49ffc73a9e822149b922ae3b8f5d6475ca165","metadata_sha256": "3bd8ec572198246ff53615ca606a7a9f5adbfb0ce89677d3afa4088af40cf7f8","reference_outputs": [[1.0,true]]
         },
@@ -416593,10 +416617,28 @@
       }
     },
     "bp-abf30d3b662532fb": {
-      "disposition": "pending",
-      "family": "borate hydrate identity",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for conveyor belt","conveyor belt","GLO","meter"],"inventory_sha256": "b08e14d5ff229c30bcb7ed0ede8525ed64c6871b2b9f7ce0c3f6a27fcce9a380","metadata_sha256": "c2855b4628d3eea636a24f3de10d93910468f2df00f025e825c8867ada7e48d9","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for mine infrastructure, open cast, non-ferrous metal","mine infrastructure, open cast, non-ferrous metal","GLO","unit"],"inventory_sha256": "eb5c62cd24e7cd80bc92eb8596c9a0986634d308c5cb013ec9c361c44fbeffab","metadata_sha256": "047416f1b1f675540227be747f0e13533fa551e4273352fa85b5a2611a62cef8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for recultivation, iron mine","recultivation, iron mine","GLO","square meter"],"inventory_sha256": "e8a9d055c3b9152945c347b42212c8694236bf723fa30da9006c6a499d6d3670","metadata_sha256": "f86462f4fa4308b7ea84cb272af70ef6a54c164385ce40a06a759ebb79da0e3f","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["Conveyor belt, at plant","Conveyor belt, at plant","RER","meter"],"inventory_sha256": "5ab557830d7ffc76ea437802a0e406702ebf596cd9abfc0e39f204baa7ea5b1e","metadata_sha256": "f788e6af3581afb4ce9d69e05936c2952f3cbb4f9606162dbccf489503c6cbef","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, light fuel oil, at industrial furnace 1MW","Heat, light fuel oil, at industrial furnace 1MW","RER","megajoule"],"inventory_sha256": "624eef3b73e210cb19d71983107bec31668e8f16e3c735c7efd536fae3f81c41","metadata_sha256": "1d49007b8c7e693523701580ac273c746068983868166388734fb6c92df394cd","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Mine, iron","Mine, iron","GLO","unit"],"inventory_sha256": "5d90d94b954f7b58a2c19c64387a8b7018ef5d0a774d67d8155b6d6a4b36e0a3","metadata_sha256": "d97bcbe369035f84ad6e404a0a1115b67318441041c1757a772ddc31a1a925e5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 1},"identity": ["Recultivation, iron mine","Recultivation, iron mine","GLO","square meter"],"inventory_sha256": "53e812d53821dc6bc96051d5d23bd9572795f32de8049a478540ab2dc2e18990","metadata_sha256": "bdc4a6bfd135126077f9bf82d6694cc301b07ef6df2763598ff8de3a6b843edd","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "native mined sodium borates do not verify updated concentrate beneficiation",
       "fingerprint": "2d947cb0f4917f1b6fa65f97388f2a0f963180d16e7c06b2fe7ecd3743d7cc97",
-      "reason": "The source produces borax concentrate from hydrated sodium borate deposits. The native reference gives a generic sodium borates product. The hydrate, concentration and material basis need confirmation.",
+      "reason": "The source is a dry kilogram at the plant gate of borax concentrate from surface mining, with documented elemental boron content and with dissolution, screening and drying in the beneficiation boundary. The native American candidate fingerprints to the original California extracted-mineral model, which estimates mining and two mechanical size-reduction steps using iron mining and limestone processes. Its borax resource entry is an assumed mining yield, not a concentrate assay. The native kilogram does not establish equivalent solution beneficiation, concentrate chemistry, or hydration. Reject the generic link even though some inherited mine inputs agree. Do not infer a mass correction from the resource entry or reuse the distinct anhydrous powder route. Evidence: exact local source and native reference flows and connected mining inputs. | https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (ecoinvent report 8, sections 16.4–16.5, Figure 16.1 and Table 16.2). | https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/part3.pdf#page=88 (boron processing, separation of the mined mineral and downstream borate products).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 9},"identity": ["sodium borates mine operation and beneficiation","sodium borates","US","kilogram"],"inventory_sha256": "50c8fee5130ab3b30e9a8214010299eaae4ee95d8cc7bebba8aa3ada638fc248","metadata_sha256": "09354a373892f47c291821a36d35f86e9e90cbb0f97918507487e8904e185dbb","reference_outputs": [[1.0,true]]
         },

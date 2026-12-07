@@ -960,6 +960,12 @@ general acrylic filler links are rejected because the same nominal binder
 input refers to wet binder in the source and dry acrylate in the native
 recipe. Scaling the filler itself would change the other ingredients.
 
+The two sodium borate concentrate links remain blocked. The legacy
+native mining inventory uses a mechanical crushing and milling proxy.
+It does not verify the source concentrate's solution beneficiation or
+boron content. The separate reviewed anhydrous borax powder links are
+unchanged.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 
