@@ -24873,11 +24873,28 @@ The chemical review retains matching factory-gate production routes for
 acetaldehyde, maleic anhydride and selected other chemicals. It blocks heat
 from chemical recovery steam where the proposed link would use dedicated
 heat generation. Hypochlorite links remain open while the mass of the
-active ingredient is reconciled with the mass of the solution. Phosgene
-links remain open because the UVEK name and description specify different
-physical phases.
+active ingredient is reconciled with the mass of the solution. The
+phosgene links are rejected for the current UVEK record. The reference
+name says liquid and the description says gaseous. The local catalog
+has no second native reference or independent phase property to resolve
+the conflict. The gas markets each forward a different regional supply
+of gas, so their lack of separate freight does not resolve that conflict.
 `ecoinvent chemical inventory, report 8
 <https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals>`_
+
+The global battery-module packaging market includes sea freight and
+delivery-van freight after manufacture. The native manufacturing record
+has a different freight mix, and the published module inventory does not
+identify its air freight as delivery of the finished component. The
+global methyl formate market has separate road, rail, barge and sea
+transport. Together those source legs account for about 2.5% of climate
+change and up to 10.6% of the 16 screened EF 3.1 indicators. The native
+plant does not document comparable product distribution. The two global
+active-ingredient markets for pyridine and benzimidazole compounds also
+have separate delivery legs not established by their native storehouse
+records. Reject the whole-market links without changing approved
+manufacturing links.
+`Crenna et al., Supplement 2, NMC111 rows 66–78 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_.
 
 The European liquid propylene glycol market can use the native plant as
 a generic purchase. Both use the same undiluted product and production

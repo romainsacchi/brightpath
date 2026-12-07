@@ -22251,17 +22251,29 @@
     },
     "bp-070ff1cbdc61181c": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 7},"identity": ["methyl formate production","methyl formate","RER","kilogram"],"inventory_sha256": "fe9241cc56cade087ec8ad4322cde249ba932cb2bb42cdfd66d2f3f6ec8c056f","metadata_sha256": "b1b3f562b8c96a5f2e09083587372f5951a579d59659f0ea0bc74241b5fcf839","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 29},"identity": ["methyl formate production","methyl formate","RoW","kilogram"],"inventory_sha256": "c03570b8f205e976109877c5577c0713b199424024fa15eb8aeb4aae22a523ad","metadata_sha256": "beabd2d73489cdc1fd1952fb44d4e5206bd7a496eff80b0a2e673003c109d398","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 19,"production": 1,"technosphere": 12},"identity": ["Methanol, at plant","Methanol, at plant","GLO","kilogram"],"inventory_sha256": "abe81b43ad12e655ea216f697faed83dcf81dc35d61ab610917619041a0b5e1b","metadata_sha256": "4e7d05a1cdd1615d0a08a1bd1dea950c6389f24de03069c53b88c49f800f5f87","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "chemical market versus production boundary",
+      "disposition": "reject",
+      "family": "methyl formate plant omits the global market delivery",
       "fingerprint": "ff01977edc8259b232e391482e9f231ca426a227704fe01116c8115d2a060a61",
-      "reason": "The UVEK name, formula and methanol input support methyl formate. The description gives the CAS number for butyl formate. The source delivers a global mix. The suitability of the European production inventory for that endpoint remains open.",
+      "reason": "The reference is methyl formate despite the conflicting chemical identifier in the native note. Both source plants have qualified production links. Their global market adds heavy road, rail, barge and overseas container freight. The native European factory uses its own standard freight assumptions and does not document those product distribution legs. In the source inventory screen those legs account for 2.5% of climate change and up to 10.6% across the 16 EF 3.1 indicators (eutrophication: terrestrial). Reject the bare global-market link without changing the individual production decisions. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://webbook.nist.gov/cgi/cbook.cgi?ID=107313 (methyl formate); https://webbook.nist.gov/cgi/cbook.cgi?ID=C592847 (butyl formate).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for methyl formate","methyl formate","GLO","kilogram"],"inventory_sha256": "696b3af3d8b23937fff06380e052e232f0afaa17872e68d504693b13f822a091","metadata_sha256": "76924963a1b4c9b05953b3c60308eaafde88fdc0177b232896ee07b230836570","reference_outputs": [[1.0,true]]
         },
@@ -184943,10 +184955,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "pyridine compound market delivery at the native storehouse unclear",
+      "disposition": "reject",
+      "family": "regional storehouse does not cover global active-ingredient distribution",
       "fingerprint": "15244b206cab2f6979b933d7b6b2a0af1ae26d6b26c5889042bca5a40142985b",
-      "reason": "The source explicitly includes distribution of the finished group of active ingredients. The native regional storehouse includes freight in aggregate, without an identified finished-product leg or a delivery endpoint for comparison.",
+      "reason": "The pyridine-compound market has two regional producers and explicit finished-product freight by van, lorry, train and sea. The native regional storehouse only has standard lorry and rail entries, without a documented equivalent shipment to end users or an ocean leg. Matching the active-ingredient family and kilogram does not establish the delivered service. Reject the direct global market substitution without assuming that all native transport is inbound or changing the individual factory-gate decisions. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions do not identify the exact stage of the native rows).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for pyridine-compound","pyridine-compound","GLO","kilogram"],"inventory_sha256": "4be5d97c749c83da73d6b2d4bbcca6379399dd3b90637c8605f720999d6eda25","metadata_sha256": "0911ba5ac6b78031f95e45d17f0fd64c04ae99ce86953db48e8b613b3bab4213","reference_outputs": [[1.0,true]]
         },
@@ -189155,10 +189167,10 @@
         {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 8},"identity": ["phosgene production, liquid","phosgene, liquid","RER","kilogram"],"inventory_sha256": "7502894317dfc47788bd4862b95677e50e21e507371fed3ce6cc5ce1279ebdca","metadata_sha256": "330251bad8124326768961b5fb660bedd982bebe9a470c31d153a60439d363c2","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "gas-phase service is not verified by the ambiguous native product",
       "fingerprint": "68afe536515cbce6ca6a73a15bdb9aeccbb86c82d27a4aab4362ecac114484c4",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The source explicitly distinguishes the gas-phase activity from the upstream liquid supply. The proposed native record only identifies a liquid product in the name while the unit-process description says gaseous. There is no separate native candidate or reference property that confirms the same stage. Reject the link rather than infer the phase or add a helper from the disputed record. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["phosgene production, gaseous, from evaporation of phosgene, liquid","phosgene, gaseous","RER","kilogram"],"inventory_sha256": "8660eaf76910253e7c675904dba2eb58b4a6e86a19b831703634da348b90613b","metadata_sha256": "d8f50f3cb736d441661153b194fb41bd0516b5f88418146ff98b6903eb945857","reference_outputs": [[1.0,true]]
         },
@@ -362531,10 +362543,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["phosgene production, gaseous, from evaporation of phosgene, liquid","phosgene, gaseous","US","kilogram"],"inventory_sha256": "906542bb858f2e668305698fed77fbb89a3f058ed7f2b36c7d7d8eb8c7221db9","metadata_sha256": "77c81a4e180ac3cfff0d80e309566a6cd9b1bb279b1ca2cb5b4f2c6d7a7091ea","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "gaseous market requires an identifiable gas-phase reference",
       "fingerprint": "1e4da8bada1166a624e5551e04f6264e28541e2322ad3aef7a76b6b6b8d340c5",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The gas market forwards the entire kilogram from one gas-phase activity without separate market freight. This does not make that supply interchangeable with the only native candidate. The UVEK name says liquid and the unit-process description says gaseous. The native record supplies no independent reference property to resolve that conflict. Reject the market link until the database provider establishes the phase and functional boundary of that reference. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for phosgene, gaseous","phosgene, gaseous","US","kilogram"],"inventory_sha256": "05719268d76e0c757f42100682199c78a065a97a7d55a92943c526f5d287eb6e","metadata_sha256": "12d356610bf268ca20884cb3b4e3f7b9581a3367c0043ad01f2474d673e8194e","reference_outputs": [[1.0,true]]
         },
@@ -406851,12 +406863,26 @@
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["battery module packaging production, Li-ion","battery module packaging, Li-ion","CN","kilogram"],"inventory_sha256": "442cc0d83219698e9dc691854f3c570a2bd295ca0195a05cba9829d5b8de1bf0","metadata_sha256": "3cb2d558b9f6455350b7591d6980a65ec088db6eb0a7a6dcf3e79b0a8de713a6","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["battery module packaging production, Li-ion","battery module packaging, Li-ion","RoW","kilogram"],"inventory_sha256": "170d239a510a53c675b751b86542257cdf87ebeecf529d3c866a8739eabfee14","metadata_sha256": "ce663a75ece9022b06e8f8ecf92050c3389a64f504d86e4d3f58d718d4a60211","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 5},"identity": ["Transport, aircraft, freight","Transport, aircraft, freight","RER","ton kilometer"],"inventory_sha256": "48fbaa6e3873f04123115b3b5ed40356d647777f499858167cea61feffc47859","metadata_sha256": "d644449b36db60004e99d0823380a33e4bb811901e59ea741608d47335037fcb","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average","Transport, freight, lorry, 32t-40t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b","metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "component market freight scope unclear",
+      "disposition": "reject",
+      "family": "module packaging production does not preserve distribution by sea and local delivery",
       "fingerprint": "4c636752050037d740869101941395b9fb1652b0aaaf4e92c79266eb0209fde8",
-      "reason": "The market supplies the same component and adds outbound transport. The UVEK inventory includes different freight. Whether its freight covers delivery of the finished component requires confirmation. The native records air freight while the source includes separate light road freight.",
+      "reason": "The market adds sea, rail, heavy road and delivery-van transport after module-packaging production. The native inventory includes air, rail and heavy road freight. The cited Crenna module-packaging table describes the component manufacture but does not identify those native freight entries as delivery of finished packaging. The explicit source sea and delivery-van legs are not retained. Reject the direct whole-market match. The separately approved production links still cover the enclosure, terminals, spacers and electronics by kilogram. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://doi.org/10.1016/j.resconrec.2021.105619 (Supplement 2, NMC111 rows 66–78); https://clic.psi.ch/datasets/packaging-production-for-li-ion-battery-module/versions/1.0.2/ (module-packaging manufacturing scope).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery module packaging, Li-ion","battery module packaging, Li-ion","GLO","kilogram"],"inventory_sha256": "627b4335791e3caf9abfc6b8163b95ce108a787887fdce565aa0730be9638261","metadata_sha256": "3fffabe518838ccfd2d2efe4898da2a6ac1f42efc4478b72efc97f165e9354aa","reference_outputs": [[1.0,true]]
         },
@@ -454025,10 +454051,10 @@
         {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 14},"identity": ["phosgene production, liquid","phosgene, liquid","RoW","kilogram"],"inventory_sha256": "9616eb4920457bb1fcba160357c881b441ccb08bba187391c8fd5d34a8df5bb4","metadata_sha256": "e641daf72017fb7a8f8b09999e7d441aa5c9012ab2f244f840b4a69a68f1ff34","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "gas-phase service is not verified by the ambiguous native product",
       "fingerprint": "db7fd5d276e02907114c8ee8674a79bfcd16a6ea1855635dd2b317a1ea6c146f",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The source explicitly distinguishes the gas-phase activity from the upstream liquid supply. The proposed native record only identifies a liquid product in the name while the unit-process description says gaseous. There is no separate native candidate or reference property that confirms the same stage. Reject the link rather than infer the phase or add a helper from the disputed record. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["phosgene production, gaseous, from evaporation of phosgene, liquid","phosgene, gaseous","RoW","kilogram"],"inventory_sha256": "1cf4e857a1c1fdec575cd349373dff04cf207e5d735222fcc7bbef995a2211bd","metadata_sha256": "c6b03014372194d6d5b1e45c66f459655a97a5b1d59500eea66f969241bc7f99","reference_outputs": [[1.0,true]]
         },
@@ -472628,10 +472654,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "benzimidazole market delivery in native storehouse uncertain",
+      "disposition": "reject",
+      "family": "regional storehouse does not cover global active-ingredient distribution",
       "fingerprint": "812f89a897eee1ab3f9c54bbe3ebd540370e8cae34fcd51cb75e2e02b4e3f039",
-      "reason": "The source explicitly models finished-product road, rail and sea distribution. The native storehouse inventory uses aggregate freight. The share representing delivery of finished active ingredient and the endpoint of delivery remain unverified.",
+      "reason": "The benzimidazole-compound market has two regional producers and explicit finished-product freight by van, lorry, train and sea. The native regional storehouse only has standard lorry and rail entries, without a documented equivalent shipment to end users or an ocean leg. Matching the active-ingredient family and kilogram does not establish the delivered service. Reject the direct global market substitution without assuming that all native transport is inbound or changing the individual factory-gate decisions. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/overview_methodology_ecoinvent%20version%202.pdf#page=22 (generic transport assumptions do not identify the exact stage of the native rows).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for benzimidazole-compound","benzimidazole-compound","GLO","kilogram"],"inventory_sha256": "cd00699182bac6ce6da3e54707d225b1756ba5b21ad8baafd65d4d5f82d2f2eb","metadata_sha256": "627146905d480fcb536e7a93b10fbca5e3ed922ed744134db7d2653923cdc3b4","reference_outputs": [[1.0,true]]
         },
@@ -475615,10 +475641,10 @@
       }
     },
     "bp-c57deb1162396b35": {
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "native liquid name conflicts with the documented gaseous phase",
       "fingerprint": "a5e4a0263e12e84b4cd423e59341b7007c40afc815c02eda50c0c7db265993fe",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The source specifies a liquid product. UVEK also names the reference liquid, but the unit-process description says gaseous. The native reference has no independent phase property and no second candidate resolves the conflict. Matching mass and label does not demonstrate that the source receives the same physical form. Reject the link pending authoritative correction or documentation of the native reference. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 7},"identity": ["phosgene production, liquid","phosgene, liquid","US","kilogram"],"inventory_sha256": "4504b7add2a11c494af1c315af6577731b26461c30f721de3784d26a18dccb8d","metadata_sha256": "a2bfa4bcca788484bc1fbc0e350212b36431725669bda17335d0647d6efa423e","reference_outputs": [[1.0,true]]
         },
@@ -503407,10 +503433,10 @@
       }
     },
     "bp-d1a63bc971f930f2": {
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "native liquid name conflicts with the documented gaseous phase",
       "fingerprint": "6ec142fa879413ffd7f10818647e6604d59425d5d78d90f7d2ffddc69d115905",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The source specifies a liquid product. UVEK also names the reference liquid, but the unit-process description says gaseous. The native reference has no independent phase property and no second candidate resolves the conflict. Matching mass and label does not demonstrate that the source receives the same physical form. Reject the link pending authoritative correction or documentation of the native reference. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 8},"identity": ["phosgene production, liquid","phosgene, liquid","RER","kilogram"],"inventory_sha256": "7502894317dfc47788bd4862b95677e50e21e507371fed3ce6cc5ce1279ebdca","metadata_sha256": "330251bad8124326768961b5fb660bedd982bebe9a470c31d153a60439d363c2","reference_outputs": [[1.0,true]]
         },
@@ -508526,10 +508552,10 @@
       }
     },
     "bp-d40aa1c9e62e5b27": {
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "native liquid name conflicts with the documented gaseous phase",
       "fingerprint": "a792893d54f89d68c1f47349d70434b18c1968669ebcbc3c7e86198ae2367446",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The source specifies a liquid product. UVEK also names the reference liquid, but the unit-process description says gaseous. The native reference has no independent phase property and no second candidate resolves the conflict. Matching mass and label does not demonstrate that the source receives the same physical form. Reject the link pending authoritative correction or documentation of the native reference. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 14},"identity": ["phosgene production, liquid","phosgene, liquid","RoW","kilogram"],"inventory_sha256": "9616eb4920457bb1fcba160357c881b441ccb08bba187391c8fd5d34a8df5bb4","metadata_sha256": "e641daf72017fb7a8f8b09999e7d441aa5c9012ab2f244f840b4a69a68f1ff34","reference_outputs": [[1.0,true]]
         },
@@ -516628,10 +516654,10 @@
         {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 7},"identity": ["phosgene production, liquid","phosgene, liquid","US","kilogram"],"inventory_sha256": "4504b7add2a11c494af1c315af6577731b26461c30f721de3784d26a18dccb8d","metadata_sha256": "a2bfa4bcca788484bc1fbc0e350212b36431725669bda17335d0647d6efa423e","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "gas-phase service is not verified by the ambiguous native product",
       "fingerprint": "72c3416b652e4975bda222377ad6482a6cb4e173f181a6b8cdd89bbbb7bfe362",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The source explicitly distinguishes the gas-phase activity from the upstream liquid supply. The proposed native record only identifies a liquid product in the name while the unit-process description says gaseous. There is no separate native candidate or reference property that confirms the same stage. Reject the link rather than infer the phase or add a helper from the disputed record. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["phosgene production, gaseous, from evaporation of phosgene, liquid","phosgene, gaseous","US","kilogram"],"inventory_sha256": "906542bb858f2e668305698fed77fbb89a3f058ed7f2b36c7d7d8eb8c7221db9","metadata_sha256": "77c81a4e180ac3cfff0d80e309566a6cd9b1bb279b1ca2cb5b4f2c6d7a7091ea","reference_outputs": [[1.0,true]]
         },
@@ -552524,10 +552550,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["phosgene production, gaseous, from evaporation of phosgene, liquid","phosgene, gaseous","RoW","kilogram"],"inventory_sha256": "1cf4e857a1c1fdec575cd349373dff04cf207e5d735222fcc7bbef995a2211bd","metadata_sha256": "c6b03014372194d6d5b1e45c66f459655a97a5b1d59500eea66f969241bc7f99","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "gaseous market requires an identifiable gas-phase reference",
       "fingerprint": "0358b72d2bcbd94c96ca48fe91ff2b458bbb2b0dd4569f4cc5237e17332ec15b",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The gas market forwards the entire kilogram from one gas-phase activity without separate market freight. This does not make that supply interchangeable with the only native candidate. The UVEK name says liquid and the unit-process description says gaseous. The native record supplies no independent reference property to resolve that conflict. Reject the market link until the database provider establishes the phase and functional boundary of that reference. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for phosgene, gaseous","phosgene, gaseous","RoW","kilogram"],"inventory_sha256": "ab915d085f7d38d1514c65ca21f319c2e59da23ca74366a213d96d67f93213dd","metadata_sha256": "e55496ff5c108c9d25ab75dc1fb5fe8e229f1641d99c287bc45f184c8d2434c6","reference_outputs": [[1.0,true]]
         },
@@ -601989,10 +602015,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["phosgene production, gaseous, from evaporation of phosgene, liquid","phosgene, gaseous","RER","kilogram"],"inventory_sha256": "8660eaf76910253e7c675904dba2eb58b4a6e86a19b831703634da348b90613b","metadata_sha256": "d8f50f3cb736d441661153b194fb41bd0516b5f88418146ff98b6903eb945857","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "native chemical physical phase label conflicts with documentation",
+      "disposition": "reject",
+      "family": "gaseous market requires an identifiable gas-phase reference",
       "fingerprint": "1146bbbfd0b8003a66fe1b76d9c78ff9b4c4aa8066ff22cee3fbcaf00a0ba77c",
-      "reason": "The UVEK reference name says liquid, while its unit-process description says gaseous. Ecoinvent explicitly distinguishes the two, including a separate conversion step in the supply to gas users. Confirm the actual native physical phase and the process boundary before using either correspondence.",
+      "reason": "The gas market forwards the entire kilogram from one gas-phase activity without separate market freight. This does not make that supply interchangeable with the only native candidate. The UVEK name says liquid and the unit-process description says gaseous. The native record supplies no independent reference property to resolve that conflict. Reject the market link until the database provider establishes the phase and functional boundary of that reference. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 records. ",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for phosgene, gaseous","phosgene, gaseous","RER","kilogram"],"inventory_sha256": "890196146b3c94214404efb91de57862aeb517e98de635e06c1d97fc818e9321","metadata_sha256": "fb3abfa58f8e8a31892ec85295a45b85910c4a0f7a5a3892d90be252835ea23e","reference_outputs": [[1.0,true]]
         },

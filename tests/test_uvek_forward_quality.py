@@ -10112,7 +10112,7 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
     "rule_id,disposition,reason",
     [
         ("bp-e34a0a81f4b9a854", "reject", "counts active NaOCl"),
-        ("bp-d1a63bc971f930f2", "pending", "unit-process description says gaseous"),
+        ("bp-d1a63bc971f930f2", "reject", "unit-process description says gaseous"),
         ("bp-a1a3d337aa03c0c5", "reject", "entirely wet oil-separator sludge"),
     ],
 )
@@ -18539,4 +18539,37 @@ def test_unverified_treatment_and_chemical_routes_cannot_execute():
     }
     assert issues.keys() == cases.keys()
     for key, (_, reason) in cases.items():
+        assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
+
+
+def test_conflicting_supply_phase_and_missing_distribution_block_conversion():
+    cases = {
+        "unit-process description says gaseous": (
+            "bp-fc72ef125f4018e0",
+            "bp-e7426eaf2fc237a0",
+            "bp-94f326c8ae6df9e2",
+            "bp-4bd1768f4f78c776",
+            "bp-bc4086f972b8b3f1",
+            "bp-d7a4441ac7e6c1fb",
+            "bp-d1a63bc971f930f2",
+            "bp-d40aa1c9e62e5b27",
+            "bp-c57deb1162396b35",
+        ),
+        "explicit source sea and delivery-van legs": ("bp-a770388f8dc9114f",),
+        "without a documented equivalent shipment to end users": ("bp-c431646586d34823", "bp-4a486ab4e9c09f52"),
+        "does not document those product distribution legs": ("bp-070ff1cbdc61181c",),
+    }
+    reasons = {key: reason for reason, keys in cases.items() for key in keys}
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2} for key in reasons))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == reasons.keys()
+    for key, reason in reasons.items():
         assert issues[key].details["disposition"] == "reject" and reason in issues[key].message
