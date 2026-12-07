@@ -57,6 +57,11 @@ def _uses_archived_uvek_review(item):
         and item.originalname == "test_live_route_refuses_to_omit_antifouling_emissions"
     ):
         return False
+    if (
+        name == "test_uvek_resolved_child_markets"
+        and item.originalname == "test_live_route_does_not_restore_retired_eaf_dust_market_helpers"
+    ):
+        return False
     if name == "test_uvek_sewer_grids" and item.originalname in {
         "test_grid_landfill_mismatch_blocks_conversion",
         "test_grid_rejection_does_not_block_owned_foreground",
@@ -105,6 +110,7 @@ def authored_uvek_review(monkeypatch, request):
             "review_uvek_deferred_waste_markets",
             "apply_deferred_waste_markets_review",
         ),
+        "test_uvek_fuels_311_remaining": ("review_uvek_fuels_311_remaining", "apply_fuels_311_remaining_review"),
         "test_uvek_fuels_38_nutrients": ("review_uvek_fuels_38_nutrients", "apply_fuels_38_nutrients_review"),
         "test_uvek_generic_cable_39": ("review_uvek_generic_cable_39", "apply_generic_cable_39_review"),
         "test_uvek_heat_38_corrections": (
@@ -118,6 +124,9 @@ def authored_uvek_review(monkeypatch, request):
             "apply_metals_38_operating_services_review",
         ),
         "test_uvek_pilot_nitrate_goods": ("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review"),
+        "test_uvek_pilot_pe_collection": ("review_uvek_pilot_pe_collection", "apply_pilot_pe_collection_review"),
+        "test_uvek_pilot_polymer_routes": ("review_uvek_pilot_polymer_routes", "apply_pilot_polymer_routes_review"),
+        "test_uvek_pilot_purge_handover": ("review_uvek_pilot_purge_handover", "apply_pilot_purge_handover_review"),
     }
     module_name = request.module.__name__.rsplit(".", 1)[-1]
     original_sign_cases = {
@@ -145,7 +154,24 @@ def authored_uvek_review(monkeypatch, request):
         use_original_sign_case = (
             request.node.originalname != "test_paint_manufacturing_survives_and_only_retained_inventory_is_exported"
         )
+    if module_name == "test_uvek_resolved_child_markets" and source_version == "3.12":
+        # The original 3.12 market recipes include freight. Later reviews
+        # replaced two dust markets with treatment-only endpoints.
+        use_original_sign_case = True
     step = legacy_authoring_steps.get(module_name)
+    if module_name == "test_uvek_fuels_312_dependencies":
+        node = request.node.originalname
+        rule_id = getattr(getattr(request.node, "callspec", None), "params", {}).get("rid")
+        original_fuel_rules = {"bp-7fe8308839f735bb", "bp-76fe8c58029110f6", "bp-cf83bb724223e5b7"}
+        if node in {
+            "test_delivered_gas_retains_explicit_36_mj_source_basis_and_pressure",
+            "test_historical_hydrogen_keeps_a_market_interface",
+            "test_replay_is_idempotent_and_preserves_prior_selected_targets_and_signs",
+            "test_changed_decisions_are_refused_before_mutation",
+        } or (
+            node == "test_reviewed_profiles_keep_caller_sign_and_normal_uncertainty" and rule_id in original_fuel_rules
+        ):
+            step = ("review_uvek_fuels_312_dependencies", "apply_fuels_312_dependencies_review")
     if (
         module_name == "test_uvek_deferred_materials"
         and request.node.originalname == "test_restored_material_keeps_signed_quantity_and_uncertainty"
@@ -196,6 +222,7 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_cdr_312_steel_wastewater",
         "test_uvek_complete_patch_boundaries",
         "test_uvek_exact_patch_boundaries",
+        "test_uvek_nutrient_reference_omissions",
         "test_uvek_sewer_grids",
         "test_uvek_steel_recovery_omissions",
     }:

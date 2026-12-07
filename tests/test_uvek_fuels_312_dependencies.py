@@ -127,11 +127,14 @@ def test_ae7_retains_all_three_feedstocks_and_three_freight_quantities():
     assert [e["amount"] for e in freight] == [0.0219, 0.1713, 0.0438]
 
 
-def test_zinc_is_complete_metal_and_hydrogen_keeps_a_market_interface():
+def test_zinc_is_complete_metal():
     result, _ = migrate(SCOPED_ZINC, -2)
     edge = result.data[0]["exchanges"][1]
     assert edge["name"] == "Zinc, primary, at regional storage" and edge["amount"] == -2
     assert "concentrate" not in edge["name"].casefold()
+
+
+def test_historical_hydrogen_keeps_a_market_interface():
     result, _ = migrate("bp-cf83bb724223e5b7")
     ds = helper(result)
     assert ds["reference product"] == "hydrogen, gaseous, low pressure" and ds["unit"] == "kilogram"
