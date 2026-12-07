@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
-from uvek_review_helpers import reference_sign_review_resource
+from uvek_review_helpers import historical_forward_resource, reference_sign_review_resource
 
 from brightpath import BrightwayInventory
 from brightpath.core.policies import MigrationPolicy, PolicyAction
@@ -168,8 +168,8 @@ def test_stale_full_boundary_witnesses_refuse(change):
 
 
 def test_complete_component_and_collection_bindings_are_frozen():
-    review.validate_bindings(BASE)
-    resource = deepcopy(BASE)
+    resource = historical_forward_resource()
+    review.validate_bindings(resource)
     source = next(
         tuple(b["source"])
         for row in review.SOURCES.values()

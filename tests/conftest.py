@@ -262,6 +262,20 @@ def authored_uvek_review(monkeypatch, request):
         # The original 3.12 market recipes include freight. Later reviews
         # replaced two dust markets with treatment-only endpoints.
         use_original_sign_case = True
+    if (
+        module_name == "test_uvek_modal_transport"
+        and request.node.originalname == "test_modal_proxies_preserve_signed_tkm_uncertainty_formulas_and_modes"
+        and parameters.get("label") == "ecoinvent-3.12-cutoff"
+    ) or (
+        source_version == "3.12"
+        and request.node.originalname
+        in {
+            "test_complete_road_services_and_swiss_rail_shares_preserve_caller_state",
+            "test_all_424_affected_parent_profiles_keep_signed_demand_and_complete_graph",
+            "test_every_propagated_parent_retains_its_reference_sign_and_complete_recipe_graph",
+        }
+    ):
+        use_original_sign_case = True
     step = legacy_authoring_steps.get(module_name)
     if (
         module_name == "test_uvek_heat_38_profiles"
@@ -296,6 +310,11 @@ def authored_uvek_review(monkeypatch, request):
         and request.node.originalname == "test_country_authoring_replay_is_atomic_and_rejects_changed_evidence"
     ):
         step = ("review_uvek_pilot_nitrate_pe_country", "apply_pilot_nitrate_pe_country_review")
+    if (
+        module_name == "test_uvek_pilot_nitrate_sand"
+        and request.node.originalname == "test_sand_refuses_uninspected_source_versions"
+    ):
+        step = ("review_uvek_pilot_nitrate_sand", "apply_pilot_nitrate_sand_review")
     if module_name == "test_uvek_fuels_312_dependencies":
         node = request.node.originalname
         rule_id = parameters.get("rid")
@@ -507,8 +526,6 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_complete_patch_boundaries",
         "test_uvek_exact_patch_boundaries",
         "test_uvek_market_compositions",
-        "test_uvek_modal_transport",
-        "test_uvek_regional_freight",
         "test_uvek_nutrient_reference_omissions",
         "test_uvek_processing_compositions",
         "test_uvek_sewer_grids",

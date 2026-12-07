@@ -10,7 +10,7 @@ from test_uvek_refrigerant_disposal import target_context
 from brightpath import BrightwayInventory
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_history
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from scripts import review_uvek_whole_freight as review
 from scripts.review_uvek_market_compositions import composition_recipe
 
@@ -95,7 +95,7 @@ def test_every_propagated_parent_retains_its_reference_sign_and_complete_recipe_
     else:
         result = inventory.migrate_background(target_context(release), policy=POLICY)
     by_code = {r.get("code"): r for r in result.data[1:]}
-    resource = load_uvek_technosphere_history()
+    resource = load_uvek_technosphere_resource()
     from brightpath import TechnosphereProfile
     from brightpath.background.reference_signs import select_profile_sign_rules
 
