@@ -21954,8 +21954,19 @@ For actual concentrate purchases, the ecoinvent reference contains
 59% zinc by mass. The published inventory matching the UVEK inputs
 traces to a legacy beneficiation model with roughly 50% zinc
 concentrate. A kilogram-for-kilogram match would not preserve zinc
-content. The generic rule remains open and does not affect the
+content. The generic zinc mine link is rejected without changing the
 specific zinc oxide corrections above.
+
+The bulk lead–zinc links are also rejected. They assign the mixed
+concentrate to the lead and zinc markets on a dry contained-metal basis.
+They do not model separation at the mine. Their supplier moves the
+mixed concentrate to a smelter by road, rail, inland waterway and sea.
+The two proposed UVEK inventories supply separate beneficiated
+concentrates and do not represent that delivered bulk stream. For lead,
+the native reference gives no assay and moisture basis to verify a
+mass conversion. For zinc, the grades differ as described above.
+`Ecoinvent 3.6 change report, section 8.8, bulk concentrate market and linking activity
+<https://forum.ecoinvent.org/files/change_report_v3_6_20190912_.pdf#page=90>`_,
 `Treeze, Table A.7.2 <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/670_LCA_constructionMaterials_1.5C_v2.0.pdf#page=155>`_,
 `Legacy joint zinc and lead beneficiation model <https://ecoquery.ecoinvent.org/3.3/undefined/dataset/135810>`_.
 

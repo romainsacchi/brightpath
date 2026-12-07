@@ -200421,52 +200421,20 @@
       }
     },
     "bp-510a67867a4f4539": {
-      "disposition": "pending",
-      "family": "zinc concentrate metal content",
-      "fingerprint": "1d2d9d7abee919d52054e48a4f1621ea8e887361afb8df5bf179ad7f2ef1d41e",
-      "reason": "The ecoinvent concentrate supplies 59% zinc by mass. The exact local UVEK inputs match the legacy joint lead–zinc beneficiation inventory in the treeze report, Table A.7.2. The corresponding legacy model describes a concentrate of roughly 50% zinc. The extracted zinc resource in the inventory is not the product assay. A 1:1 match would not preserve zinc mass, while adjusting on approximate metal content would also change gangue and process burdens. Keep the generic mapping pending until a specific use and defensible grade basis are established. The reviewed CLIC syngas sorbent correction is separate. Evidence: https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/670_LCA_constructionMaterials_1.5C_v2.0.pdf#page=155 and https://ecoquery.ecoinvent.org/3.3/undefined/dataset/135810.",
-      "witnesses": {
-        "source": {
-          "exchange_counts": {
-            "biosphere": 135,
-            "production": 1,
-            "technosphere": 159
-          },
-          "identity": [
-            "zinc mine operation",
-            "zinc concentrate",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "e463b8632fb10ac949c7339031f4f811a4ba83c04db34454cb5344da4d29378f",
-          "metadata_sha256": "a71b45323abfd2733fc7dc17fefbbc6e32a588234e330e4690e7655e6179ee0e",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 1},"identity": ["Blasting","Blasting","RER","kilogram"],"inventory_sha256": "ea8295ce3de1336ed0b1b7c9ca7acb7c0fcd915b80ef2cb06d6f2ffb2d1d2336","metadata_sha256": "7cdfb07440d228e38bac0587a00d3577c74db9b4181070848748feab1ead28a5","reference_outputs": [[1.0,true]],"role": "target"
         },
-        "target": {
-          "exchange_counts": {
-            "biosphere": 34,
-            "production": 1,
-            "technosphere": 14
-          },
-          "identity": [
-            "Zinc concentrate, at beneficiation",
-            "Zinc concentrate, at beneficiation",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "acb78947838f2d464fc43e37e09e4ef2c02f7b65f179078250e3820557ddffaf",
-          "metadata_sha256": "e5337e2f20d0138b2c1ebc18caa9112d2bf3a07ea7a8fd0e2f59c74c943bf723",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "legacy zinc concentrate does not preserve the modern mine product grade",
+      "fingerprint": "1d2d9d7abee919d52054e48a4f1621ea8e887361afb8df5bf179ad7f2ef1d41e",
+      "reason": "The source supplies dry separated concentrate with 59% zinc. The native mine matches the legacy beneficiation model, whose zinc concentrate was around 50% metal. Matching kilograms would change the contained zinc. Scaling a generic inventory by approximate grade would change the gangue mass and the associated supply burdens and is not a grade-matched conversion. Reject this unrestricted plant-stage link. No change to the separate CLIC zinc oxide supplier corrections. Evidence: exact 3.12 cut-off and UVEK 2025 inventories; https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/670_LCA_constructionMaterials_1.5C_v2.0.pdf#page=155 (Table A.7.2); https://ecoquery.ecoinvent.org/3.3/undefined/dataset/135810 (legacy joint beneficiation).",
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 135,"production": 1,"technosphere": 159},"identity": ["zinc mine operation","zinc concentrate","GLO","kilogram"],"inventory_sha256": "e463b8632fb10ac949c7339031f4f811a4ba83c04db34454cb5344da4d29378f","metadata_sha256": "a71b45323abfd2733fc7dc17fefbbc6e32a588234e330e4690e7655e6179ee0e","reference_outputs": [[1.0,true]]
+        },
+        "target": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 14},"identity": ["Zinc concentrate, at beneficiation","Zinc concentrate, at beneficiation","GLO","kilogram"],"inventory_sha256": "acb78947838f2d464fc43e37e09e4ef2c02f7b65f179078250e3820557ddffaf","metadata_sha256": "e5337e2f20d0138b2c1ebc18caa9112d2bf3a07ea7a8fd0e2f59c74c943bf723","reference_outputs": [[1.0,true]]
         }
       }
     },
@@ -298321,10 +298289,28 @@
       }
     },
     "bp-78e1198dde9f16be": {
-      "disposition": "pending",
-      "family": "bulk concentrate conversion equivalence",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for bulk lead-zinc concentrate","bulk lead-zinc concentrate","GLO","kilogram"],"inventory_sha256": "476ea74401b7cba5767c4bce6f21088d763604d8902e86c372c3e91fbf014efa","metadata_sha256": "2c43f86feb67f4dfd100cdcc7425c85a33f3c12036a33c040767fe4067893815","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "6f3e37e0c3f3580d1a3283318c33bb85fe9433e0716ea2afa5ade4512e69849d","metadata_sha256": "d6eb90cad77f81932514587075a6c48f9eb9476889dc00a2254d5e6c62fc6658","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 135,"production": 1,"technosphere": 159},"identity": ["zinc mine operation","bulk lead-zinc concentrate","GLO","kilogram"],"inventory_sha256": "76a9602c68a5d9ba2265f213222b49b281ae891f5f6834051557147fa5a766c5","metadata_sha256": "1ddb1e19d78bf71816b90813934fa8ada16a93e54a1d60cda04c50bda72beee0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 1},"identity": ["Blasting","Blasting","RER","kilogram"],"inventory_sha256": "ea8295ce3de1336ed0b1b7c9ca7acb7c0fcd915b80ef2cb06d6f2ffb2d1d2336","metadata_sha256": "7cdfb07440d228e38bac0587a00d3577c74db9b4181070848748feab1ead28a5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "dry concentrate equivalent is a delivered bulk stream, not separate beneficiation",
       "fingerprint": "87366f6427cb08fab59e43d76c9c10b27449f0b11f470b9e56972a216a4d5b11",
-      "reason": "The source transforms bulk lead-zinc concentrate into the equivalent zinc concentrate market quantity without physically separating the ore. The target produces separate beneficiated zinc concentrate. The contained zinc basis needs confirmation.",
+      "reason": "The source one-kilogram reference represents a dry concentrate equivalent at 59% zinc. It is bookkeeping for a mixed bulk flotation product, not physical separation. The underlying market delivers bulk concentrate to the smelter by road, rail, inland waterway and sea. The native zinc concentrate is the legacy, lower-grade product. The UVEK producer separately beneficiates concentrate and does not include that delivered bulk supply. Neither matching kilograms nor adding freight alone preserves both boundaries. Reject this substitution without extending the decision to separately reviewed lead producer mappings. Evidence: exact 3.12 cut-off and UVEK 2025 inventories; https://forum.ecoinvent.org/files/change_report_v3_6_20190912_.pdf#page=90 (creation of the linking activity and market); https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/670_LCA_constructionMaterials_1.5C_v2.0.pdf#page=155 (native zinc producer inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["bulk lead-zinc concentrate to generic markets for zinc concentrate and lead concentrate","zinc concentrate","GLO","kilogram"],"inventory_sha256": "15fc3dadd1538890d3e04de1584976cb8850cc03a1ada87d01609cdc999315cb","metadata_sha256": "eecef3b1ef21b5f62c14f026efc0a691d5251ca263ac666a1747e3f2eafed23d","reference_outputs": [[1.0,true]]
         },
@@ -588764,10 +588750,28 @@
       }
     },
     "bp-f6bab24df4107e65": {
-      "disposition": "pending",
-      "family": "bulk concentrate conversion equivalence",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for bulk lead-zinc concentrate","bulk lead-zinc concentrate","GLO","kilogram"],"inventory_sha256": "476ea74401b7cba5767c4bce6f21088d763604d8902e86c372c3e91fbf014efa","metadata_sha256": "2c43f86feb67f4dfd100cdcc7425c85a33f3c12036a33c040767fe4067893815","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","transport, freight, sea, bulk carrier for dry goods, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "6f3e37e0c3f3580d1a3283318c33bb85fe9433e0716ea2afa5ade4512e69849d","metadata_sha256": "d6eb90cad77f81932514587075a6c48f9eb9476889dc00a2254d5e6c62fc6658","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 135,"production": 1,"technosphere": 159},"identity": ["zinc mine operation","bulk lead-zinc concentrate","GLO","kilogram"],"inventory_sha256": "76a9602c68a5d9ba2265f213222b49b281ae891f5f6834051557147fa5a766c5","metadata_sha256": "1ddb1e19d78bf71816b90813934fa8ada16a93e54a1d60cda04c50bda72beee0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 1},"identity": ["Blasting","Blasting","RER","kilogram"],"inventory_sha256": "ea8295ce3de1336ed0b1b7c9ca7acb7c0fcd915b80ef2cb06d6f2ffb2d1d2336","metadata_sha256": "7cdfb07440d228e38bac0587a00d3577c74db9b4181070848748feab1ead28a5","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "dry concentrate equivalent is a delivered bulk stream, not separate beneficiation",
       "fingerprint": "d723e044ec3d8563978441ab8856f577ec3d2f665bfbc4d37f67d9875e8e1826",
-      "reason": "The source transforms bulk lead-zinc concentrate into the equivalent lead concentrate market quantity without physically separating the ore. The target produces separate beneficiated lead concentrate. The contained lead basis needs confirmation.",
+      "reason": "The source one-kilogram reference represents a dry concentrate equivalent at 62% lead. It is bookkeeping for a mixed bulk flotation product, not physical separation. The underlying market delivers bulk concentrate to the smelter by road, rail, inland waterway and sea. The native lead reference does not report the metal fraction or moisture basis needed to verify equal contained lead. The UVEK producer separately beneficiates concentrate and does not include that delivered bulk supply. Neither matching kilograms nor adding freight alone preserves both boundaries. Reject this substitution without extending the decision to separately reviewed lead producer mappings. Evidence: exact 3.12 cut-off and UVEK 2025 inventories; https://forum.ecoinvent.org/files/change_report_v3_6_20190912_.pdf#page=90 (creation of the linking activity and market); https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/670_LCA_constructionMaterials_1.5C_v2.0.pdf#page=155 (native zinc producer inputs).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["bulk lead-zinc concentrate to generic markets for zinc concentrate and lead concentrate","lead concentrate","GLO","kilogram"],"inventory_sha256": "c1887a73e2c9a47306acb514967278c291e29fe869feb64920de65c60628fb40","metadata_sha256": "2d9ba6de977ed25d2a5d474ca55849e62152db89da1c2f739741ce4cd63fb145","reference_outputs": [[1.0,true]]
         },

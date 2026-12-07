@@ -332,6 +332,28 @@ def test_parana_pine_preserves_forest_mill_and_port_boundaries_without_approving
     } == dict.fromkeys(rejected, "reject")
 
 
+def test_concentrate_links_do_not_replace_delivered_bulk_or_change_zinc_grade():
+    approved = {**rule("bp-1d22f6343ee70bd2")["source"], "type": "technosphere", "amount": 2}
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(foreground(approved), TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    _, output = result.value.data[0]["exchanges"]
+    assert (output["name"], output["unit"], output["amount"]) == ("Lead concentrate, at beneficiation", "kilogram", 2)
+
+    rejected = ("bp-f6bab24df4107e65", "bp-78e1198dde9f16be", "bp-510a67867a4f4539")
+    doc = foreground(approved, *({**rule(key)["source"], "type": "technosphere", "amount": 3} for key in rejected))
+    before = deepcopy(doc.data)
+    blocked = execute_background_migration(doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is doc and not blocked.report.changes
+    assert doc.data == before
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in blocked.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_burnt_shale_is_not_approved_by_the_finished_cement_mapping():
     approved = {**rule("bp-621b20ba8a27193a")["source"], "type": "technosphere", "amount": 2}
     provider = PackageCatalogProvider()
