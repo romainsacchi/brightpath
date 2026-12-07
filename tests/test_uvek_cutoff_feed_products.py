@@ -39,7 +39,6 @@ DIRECT_312_PRODUCERS = {
     "ethanol production from rye",
     "ethanol production from whey",
 }
-DIRECT_312_MARKETS = {"market for Distiller's Dried Grains with Solubles"}
 DIRECT_312_DRY_FIBRE = {"biogas production from grass", "ethanol production from grass"}
 
 
@@ -53,7 +52,9 @@ def batch(amount, version="3.12", *, current_route=False):
     active_markets = list(MARKETS)
     if current_route:
         active_products = [source for source in active_products if source[0] in DIRECT_312_PRODUCERS]
-        active_markets = [source for source in active_markets if source[0] in DIRECT_312_MARKETS]
+        # The former DDGS market recipe is archived. Its final review
+        # rejects the licensed market-share reconstruction as a live rule.
+        active_markets = []
     for source in [*active_products, *active_markets]:
         for kind, uncertainty in [("technosphere", 2), ("substitution", 3)]:
             part = consumer(dict(zip(FIELDS, source, strict=True)), amount, uncertainty, kind)
@@ -84,7 +85,7 @@ def test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and
         target_context(release), policy=POLICY
     )
     helpers = {tuple(d[f] for f in FIELDS): d for d in result.data[1:]}
-    expected_helpers = 1 if version == "3.12" else 5
+    expected_helpers = 0 if version == "3.12" else 5
     assert len(helpers) == expected_helpers and len(result.data) == expected_helpers + 1
     bridge = None
     if release != "2025":
@@ -135,11 +136,7 @@ def test_physical_coproducts_and_markets_keep_signed_kg_uncertainty_formulas_and
 
 @pytest.mark.parametrize(
     "source",
-    [
-        source
-        for source in [*PRODUCTS, *MARKETS]
-        if source[0] not in DIRECT_312_PRODUCERS | DIRECT_312_MARKETS | DIRECT_312_DRY_FIBRE
-    ],
+    [source for source in [*PRODUCTS, *MARKETS] if source[0] not in DIRECT_312_PRODUCERS | DIRECT_312_DRY_FIBRE],
 )
 def test_direct_312_does_not_execute_the_superseded_or_scoped_feed_approvals(source):
     demand = consumer(dict(zip(FIELDS, source, strict=True)), 2)
@@ -152,7 +149,12 @@ def test_direct_312_does_not_execute_the_superseded_or_scoped_feed_approvals(sou
         if source[0] == "beet sugar production"
         else "migration.uvek_supplier_quality_blocked"
     )
-    assert any(issue.code == expected_code for issue in error.value.report.issues)
+    findings = [issue for issue in error.value.report.issues if issue.code == expected_code]
+    assert findings
+    if source[0] == "market for Distiller's Dried Grains with Solubles":
+        (finding,) = findings
+        assert finding.details["disposition"] == "reject"
+        assert "licensed ecoinvent inventory" in finding.message
     assert inventory.data == original
 
 
