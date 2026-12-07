@@ -14074,6 +14074,25 @@ classification and treatment routes remain unspecified.
 `European Commission ferrous metals processing BREF, chapter 5 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-12/FMP%20BREF_Final%20Version.pdf>`_,
 `ESU gas distribution inventory, chapter 5 <https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf>`_.
 
+Two public production balances were checked for a replacement trisodium
+phosphate supplier. The US EPA example covers the dodecahydrate and
+documents phosphorus releases and wastewater, but does not give a
+product-specific utility balance. The Surakarta plant design gives
+steam and electricity for the dodecahydrate. Its rotary dryer finishes
+hydrated crystals, so those utilities do not represent production of
+the anhydrous salt. One kilogram of the ideal dodecahydrate contains
+about 0.431 kilograms of anhydrous-equivalent salt. Rescaling by that
+fraction accounts for active mass, not for dehydration or the extra
+bound water entering the coating bath. A helper still needs a finishing
+balance for the dry product or evidence that the original recipe used
+hydrate on an active-mass basis and accounted for its water. Neither
+balance justifies reinstating the current link.
+`US EPA process balance and Figure 6-18
+<https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100371W.TXT>`_,
+`Surakarta process design <https://eprints.ums.ac.id/51615/>`_,
+`EU specification for trisodium phosphate
+<https://eur-lex.europa.eu/eli/reg/2012/231/2025-04-27/eng/pdf#page=108>`_.
+
 The hydrogen distribution and transmission pipe construction inventories
 use European multi-storey concrete building volume as a proxy for
 manufacturing infrastructure. The native UVEK inventory represents the
