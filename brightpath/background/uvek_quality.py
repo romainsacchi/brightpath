@@ -97,6 +97,15 @@ def load_uvek_quality_review():
                 )
             )
             or ("foregrounds" in decision and (disposition != "keep" or not _valid_foreground_scope(foregrounds)))
+            or (
+                "alternatives_only" in decision
+                and (
+                    decision["alternatives_only"] is not True
+                    or disposition != "keep"
+                    or "foregrounds" in decision
+                    or not ("native_alternative" in decision or "recipe_alternative" in decision)
+                )
+            )
             or ("native_alternative" in decision and not _valid_native_alternative(decision))
             or ("recipe_alternative" in decision and not _valid_recipe_alternative(decision))
             or ("foreground_quantity_basis" in decision and not _valid_foreground_quantity_basis(decision))
@@ -525,6 +534,9 @@ def supplier_review(
             if not _check_recipe_alternative(resource, operation, rule, source, target, decision, recipe_alternative):
                 return "stale", rule_id, "The foreground recipe or its reference evidence changed since review."
             return "keep", rule_id, recipe_alternative["reason"]
+        if decision.get("alternatives_only"):
+            # None of the reviewed alternatives matched. Never use the base candidate.
+            return OUTSIDE_FOREGROUND_SCOPE, rule_id, decision["reason"]
         if exchange_only or (scope and owner not in scope):
             if owner in decision.get("provisional_foregrounds", ()):
                 provisional_recipe = decision.get("provisional_recipe")

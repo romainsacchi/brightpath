@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from copy import deepcopy
 from dataclasses import replace
+from functools import cache
 from itertools import product
 
 import pytest
@@ -7217,9 +7218,9 @@ def test_pan_migration_preserves_methyl_acrylate_branch_quantities():
             None,
         ),
         (
-            "PET packaging",
+            "PET packaging material",
             (("bp-e7d2c2cbd99a3a86", 0.035), ("bp-67f651b7065701f4", 0.05)),
-            ("bp-da992b1f068a16c9", -0.003),
+            None,
         ),
         (
             "Photovoltaic control cabinet",
@@ -7464,7 +7465,7 @@ def test_pan_migration_preserves_methyl_acrylate_branch_quantities():
     ],
     ids=[
         "timber",
-        "pet-packaging-with-treatment",
+        "pet-packaging-material",
         "photovoltaic-cabinet",
         "concrete-with-treatment",
         "rooftop-pv",
@@ -8471,25 +8472,6 @@ def test_reviewed_ash_market_keeps_landfill_and_freight():
     )
     assert (freight["name"], freight["unit"]) == ("Transport, freight, lorry, fleet average", "ton kilometer")
     assert freight["amount"] > 0
-
-
-def test_reviewed_steel_residue_market_keeps_the_landfill_share_and_freight():
-    selected = rule("bp-07f9085bfc8dbc65")
-    original = foreground({**selected["source"], "type": "technosphere", "amount": -2})
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert result.succeeded, result.report.to_json()
-    parent = result.value.data[0]
-    supplier = parent["exchanges"][1]
-    assert supplier["amount"] == 2
-    market = next(dataset for dataset in result.value.data[1:] if dataset["name"] == supplier["name"])
-    _, landfill, freight = market["exchanges"]
-    assert "residual material landfill" in landfill["name"]
-    assert landfill["amount"] == pytest.approx(0.8900718609803939)
-    assert (freight["name"], freight["unit"], freight["amount"]) == (
-        "Transport, freight, lorry, fleet average",
-        "ton kilometer",
-        0.077,
-    )
 
 
 def test_reviewed_tailings_preserve_the_treatment_and_signed_quantity():
@@ -9592,48 +9574,88 @@ def test_reviewed_concrete_recycling_preserves_waste_demand_and_credit():
     assert [exchange["amount"] for exchange in original.data[0]["exchanges"][1:]] == [-3, 2]
 
 
-def test_reviewed_european_pet_group_keeps_signed_demand_and_complete_children():
-    supplier = rule("bp-da992b1f068a16c9")["source"]
-    original = foreground({**supplier, "type": "technosphere", "amount": -2})
-    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
-    assert result.succeeded, result.report.to_json()
-    foreground_data, *helpers = result.value.data
-    assert foreground_data["exchanges"][1]["amount"] == 2
-    assert original.data[0]["exchanges"][1]["amount"] == -2
-    (parent,) = [
-        helper
-        for helper in helpers
-        if helper["location"] == "RER" and helper["brightpath_conversion"]["recipe_id"].startswith("pet-market-group-")
-    ]
-    inputs = [exchange for exchange in parent["exchanges"] if exchange["type"] == "technosphere"]
-    assert {exchange["location"] for exchange in inputs} == {"CH", "Europe without Switzerland"}
-    assert sum(exchange["amount"] for exchange in inputs) == pytest.approx(1)
-    assert any(exchange["type"] == "biosphere" for helper in helpers for exchange in helper["exchanges"])
-    assert not any(issue.code == "migration.recipe_input_omission" for issue in result.report.issues)
-
-
 @pytest.mark.parametrize(
-    "rule_id,recipe_prefix",
-    [
-        ("bp-589020f3e574cfff", "uncontrolled-disposal-"),
-        ("bp-616869dc2e042b00", "industrial-landfarming-"),
-        ("bp-21a2b3b92e5d07fd", "steel-residue-landfill-"),
-    ],
+    "rule_id",
+    ["bp-589020f3e574cfff", "bp-616869dc2e042b00", "bp-21a2b3b92e5d07fd", "bp-07f9085bfc8dbc65", "bp-da992b1f068a16c9"],
 )
-def test_reviewed_waste_helpers_keep_releases_and_the_original_sign(rule_id, recipe_prefix):
+def test_waste_graphs_with_licensed_releases_do_not_generate_helpers(rule_id):
     original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -3})
-    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
-    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
-    assert result.succeeded, result.report.to_json()
-    converted, *helpers = result.value.data
-    demand = converted["exchanges"][1]
-    assert demand["amount"] == 3
-    assert original.data[0]["exchanges"][1]["amount"] == -3
-    (parent,) = [helper for helper in helpers if helper["code"] == demand["input"][1]]
-    assert parent["brightpath_conversion"]["recipe_id"].startswith(recipe_prefix)
-    assert any(exchange["type"] == "biosphere" for helper in helpers for exchange in helper["exchanges"])
-    assert not any(issue.code == "migration.recipe_input_omission" for issue in result.report.issues)
+    before = original.data
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and original.data == before and not result.report.changes
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+    assert "direct releases from the licensed ecoinvent inventory" in finding.message
+
+
+@pytest.mark.parametrize("rule_id", ["bp-ac80759fd73b6c6d", "bp-70c0f1e1bcc8e6a1"])
+def test_retired_waste_graph_runs_only_the_independently_reviewed_native_alternative(rule_id):
+    supplier = rule(rule_id)["source"]
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    alternative = decision["native_alternative"]
+    owner = alternative["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    exchange = {**supplier, "type": "technosphere", "amount": -3}
+    row = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+    }
+    original = foreground(exchange).replace(data=[row])
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    converted = execute_background_migration(original, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    (converted_owner,) = converted.value.data
+    linked = converted_owner["exchanges"][1]
+    assert tuple(linked[key] for key in ("name", "reference product", "location")) == tuple(
+        alternative["target_witness"]["identity"][:3]
+    )
+    assert linked["amount"] == 3
+    unreviewed = original.replace(data=[{**row, "code": "unreviewed"}])
+    denied = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not denied.succeeded and denied.value is unreviewed and not denied.report.changes
+    (finding,) = [issue for issue in denied.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == uvek_quality.OUTSIDE_FOREGROUND_SCOPE
+    assert "direct releases from the licensed ecoinvent inventory" in finding.message
+
+
+def test_kept_waste_recipe_dependencies_cannot_reach_retired_source_graphs():
+    resource = load_uvek_technosphere_resource()
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    candidates = uvek_quality.reviewed_candidates(resource, UVEK_IMPORT_SOURCE)
+    primary = {
+        candidate["id"]: candidate["target"]["recipe_ref"]
+        for choices in candidates.values()
+        for operation, candidate in choices
+        if operation == "replace" and "recipe_ref" in candidate["target"]
+    }
+    retired = {
+        primary[key]
+        for key, decision in decisions.items()
+        if key in primary
+        and decision.get("family") in {
+            "bottom-ash helper requires independently sourced release inventory",
+            "waste helper requires independently sourced release inventory",
+        }
+    }
+    assert retired
+
+    @cache
+    def reaches_retired(recipe):
+        return recipe in retired or any(
+            reaches_retired(exchange["recipe"])
+            for exchange in resource["recipes"][recipe]["inputs"]
+            if "recipe" in exchange
+        )
+
+    for key, decision in decisions.items():
+        if decision["disposition"] != "keep":
+            continue
+        if key in primary and not decision.get("alternatives_only"):
+            assert not reaches_retired(primary[key]), key
+        for alternate in uvek_quality.reviewed_recipe_alternatives(decision):
+            assert not reaches_retired(alternate["recipe_id"]), key
 
 
 @pytest.mark.parametrize(

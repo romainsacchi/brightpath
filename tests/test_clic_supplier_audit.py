@@ -296,7 +296,7 @@ def test_sofc_aircraft_slag_stays_blocked_until_the_quantity_basis_is_reconciled
     owner["exchanges"] = [exchange]
 
     assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=exchange) == (
-        audit.INFORMATION_LOSS,
+        audit.OUTSIDE_FOREGROUND_SCOPE,
         rule_id,
     )
 
