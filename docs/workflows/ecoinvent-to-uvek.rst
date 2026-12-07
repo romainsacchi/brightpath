@@ -10547,9 +10547,16 @@ monoxide without a complete carbon balance. The Ontario design reports
 oxide equivalents. That denominator includes oxide sent on to make
 hydroxide. Dividing plant-wide utilities by that throughput still assigns
 hydroxide-stage loads to the oxide. The utility split, oxide-stage
-exhaust and delivery boundary remain unverified.
+exhaust and delivery boundary remain unverified. The Green Chemistry
+supplement labels the oxide inventory as an adaptation from Ullmann
+and uses ecoinvent modelling guidance or data for several inputs and
+releases. It is not an independent kiln inventory. The US EPA also
+describes a carbon-assisted commercial route, but does not quantify
+that standalone oxide plant. Neither source supplies the missing
+utility and emissions balance for a reusable helper.
 `Green Chemistry, supplementary Table S3 <https://www.rsc.org/suppdata/c6/gc/c6gc00646a/c6gc00646a1.pdf#page=2>`_,
-`Ontario Ministry of Northern Development and Mines, IMBP016, Tables 26, 27 and 40 <https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/IMBP016/IMBP016.pdf>`_.
+`Ontario Ministry of Northern Development and Mines, IMBP016, Tables 26, 27 and 40 <https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/IMBP016/IMBP016.pdf>`_,
+`US EPA, industrial sources of barium emissions <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9101IO40.TXT>`_.
 
 Three ferrochromium routes and one chromium-metal route use the
 reviewed generic sulfidic tailings impoundment. Their signed
@@ -10847,7 +10854,11 @@ Polish shaft-furnace study, by contrast, explicitly names sodium
 lignosulfonate. Do not reuse that interpretation for the Chinese plant.
 For a confirmed cumenesulfonate purchase, the public ERASM inventory is
 a cradle-to-gate benchmark, not a set of foreground inputs that can be
-linked to UVEK without also including its background inventory.
+linked to UVEK. The downloaded process refers to 517 exchanges, of
+which 502 reference flow definitions absent from the archive. Its
+metadata also specifies copyright and GaBi internal-use terms rather
+than permission to redistribute the inventory. Keep this as a
+benchmark, not a packaged UVEK supplier.
 `RAWCLIC lead workbook, PR2_Pb_CN_South row 37 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_.
 `RAWCLIC source trace, supplement 3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
 `Gao et al., South China lead smelter <https://doi.org/10.1016/j.jclepro.2023.137796>`_,
@@ -13450,11 +13461,16 @@ nor AE11 is a substitute for that longer-chain ethoxylate.
 ERASM describes the corresponding C16–C18 grade and publishes an
 aggregate European footprint. Those figures cannot be used to
 separate the plant's feeds, utilities and releases for a UVEK-linked
-helper. The historical candidate remains rejected until there is
-adequate inventory evidence for producing the correct grade.
+helper. The downloadable ILCD process is also an aggregated inventory,
+with 565 of its 584 exchange references missing flow definitions in
+the archive and the same restrictive GaBi metadata as the
+cumenesulfonate record. It does not provide a standalone,
+redistributable supplier. The historical candidate remains rejected
+until there is adequate inventory evidence for the correct grade.
 `GENESIS 2050 PEMFC-bat workbook, production of battery Li-S, rows 19, 28, 55 and 86 <https://zenodo.org/records/8250228>`_,
 `Wang et al., nanotube treatment proxy, Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S095965262031386X-mmc2.docx>`_,
 `ERASM, C16–C18 AE>20 grade <https://www.erasm.org/wp-content/uploads/2022/07/14-ERASM-Environmental-fact-Sheet-C16-18-AE20.pdf>`_,
+`ERASM SLE ILCD download <https://www.erasm.org/publication/erasm-sle-project-ilcd-compliant-dataset-2/>`_,
 `Schowanek et al., corrected aggregate results, Table 4 <https://doi.org/10.1007/s11367-018-1437-9>`_.
 
 Four inputs to the graphene-sulfur composite repeat the published
