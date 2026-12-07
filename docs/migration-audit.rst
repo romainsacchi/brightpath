@@ -1,6 +1,30 @@
 Migration regression audit
 ==========================
 
+When checks run
+---------------
+
+Routine pull-request CI runs the full live test suite on Linux, in shards.
+Windows and macOS check package installation, the command line, imports,
+and the Brightway and SimaPro file adapters. Release CI retains the full
+cross-platform and historical checks.
+
+CI builds and installs the wheel before checking the audit cache. Both
+migration audits must previously have passed for the same wheel contents,
+audit programs, baselines, Python, runner image, and installed dependency
+metadata. A miss runs both audits. Use the **fresh_audits** option on a
+manual CI run to re-run the audits regardless of the cache. GitHub limits
+which branches can read each cache, so the first run on a branch can still
+need both audits even when another branch has already run them. Release
+audits always run fresh.
+
+The separate **Archived UVEK reviews** workflow replays changed historical
+tests and their review dependencies. A shared replay or archive change, or
+a review artifact that cannot be attributed to specific tests, runs the
+full archive. A manual run also replays the full archive. These tests
+preserve the evidence for historical decisions and do not grant approval
+on the live route.
+
 Purpose and scope
 -----------------
 
