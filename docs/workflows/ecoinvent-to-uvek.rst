@@ -25478,6 +25478,29 @@ does not change.
 `IBO building-services inventories, sealing tape
 <https://nachhaltigwirtschaften.at/resources/hdz_pdf/endbericht_1217_baubookplus_ibo.pdf#page=53>`_.
 
+Two regional services can reuse earlier direct decisions. The
+rest-of-world polyester fleece process uses the same conversion
+energy quantities as its approved peers. The European UVEK service
+supplies heat and electricity, not PET feedstock. The Austrian steel
+process can use Swiss hot rolling as a generic service. Austria receives
+mostly hot billets from upstream casting. The Swiss inventory represents
+more reheating and a different steel loss allowance, but neither
+rolling service supplies the full steel input.
+
+Other regional variants remain blocked. The Swiss slurry-spreading
+process does not document the separate pit agitation in the Quebec
+and US services. The European OSB average does not establish the
+specified thin Quebec panel. The rest-of-world ethyl acetate route
+does not document enough acetic acid for its stated product mass.
+The existing generic spreading, European OSB and European ethyl
+acetate approvals are unchanged.
+`Swiss slurry-spreading inventory
+<https://carbotech.ch/cms/wp-content/uploads/Technical_Report_Biogas.pdf#page=13>`_,
+`Quebec OSB reference
+<https://cdn-contenu.quebec.ca/cdn-contenu/forets/documents/entreprises/aide-financiere/PICB/PR_GES_quantification_emissions.pdf#page=41>`_,
+`Ethyl acetate source documentation
+<https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/9178/documentation>`_.
+
 The metals review separates specific grades and processes from the
 corresponding averages. The European mixed electric steel inventory
 does not establish the specified S500MC strength and microalloy grade.

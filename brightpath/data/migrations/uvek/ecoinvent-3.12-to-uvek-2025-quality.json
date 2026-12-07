@@ -156096,10 +156096,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "ethyl acetate source feed normalization needs verification",
+      "disposition": "reject",
+      "family": "rest-of-world ethyl acetate acid input does not balance the stated ethanol route",
       "fingerprint": "81cb9e6fbe2c42a341b98225c9c470c3fce33c3ae1fe2491ee995bf803c70573",
-      "reason": "Both inventories describe the ethanol route to ethyl acetate. The rest-of-world source assigns less acetic acid per reference kilogram than both the European source and the legacy native process, and the acid input is numerically identical to the ethanol input. Verify the concentration or allocation used for the rest-of-world reference before accepting.",
+      "reason": "The source and native references identify one positive kilogram of ethyl acetate from ethanol at the factory gate. The native and reviewed European inventories account for the acid requirement at approximately the reaction mass basis. The rest-of-world inventory repeats its ethanol amount on the acetic acid exchange, leaving less acid than required on the declared dry product basis, even at pure feed concentration. No alternative route, allocation, or documented mass-basis correction explains this shortfall. Do not use the unchanged direct substitution without resolving the source balance. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/9178/documentation (source route); https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter (ethyl acetate report).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 14},"identity": ["ethyl acetate production","ethyl acetate","RoW","kilogram"],"inventory_sha256": "b4ffabdb2500b18ac7ac182085d4616322ca3f111af0e37597fac6b88259ecdc","metadata_sha256": "8f02a8b3eba941c3617f2e8c2c5e4dd066331087c310d13e17f7ce2656b44de0","reference_outputs": [[1.0,true]]
         },
@@ -362349,10 +362349,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 23},"identity": ["Tractor, production","Tractor, production","CH","kilogram"],"inventory_sha256": "a7bdf6c4c4013c5e87d5d383e7c75ad1b8303560fceae3577d40093c0de81073","metadata_sha256": "11896585e86b7e32cfef73b1f8a2c42dc04d9e54dafc0e827c5cdcd58625f730","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "slurry agitation before loading in North American services",
+      "disposition": "reject",
+      "family": "native pumping and spreading does not establish the separate pit agitation service",
       "fingerprint": "103ed3790aa6323caaa919000728511eabe59385ff1006a15c9af8b2dfe3cf5d",
-      "reason": "Both pump and spread one cubic metre of slurry and exclude the slurry itself and its field emissions. The source also explicitly mixes slurry in the pit and uses a larger tanker with low-height spraying. Confirm whether the native field service includes equivalent agitation. The diesel difference alone does not determine equivalence.",
+      "reason": "Both supply field spreading by vacuum tanker on a positive cubic metre basis, excluding the slurry and its direct field emissions. The source explicitly mixes the slurry in the pit before pumping and uses a larger tanker with low-height spraying. The Swiss model begins with pumping from the container and does not document that additional mixing stage. Do not substitute the unchanged pumping and spreading inventory for this specified combined service. The decision is not based on the diesel difference alone, and the approved standard Swiss and rest-of-world spreading services remain separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://carbotech.ch/cms/wp-content/uploads/Technical_Report_Biogas.pdf#page=13 (Swiss reference).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["liquid manure spreading, by vacuum tanker","liquid manure spreading, by vacuum tanker","CA-QC","cubic meter"],"inventory_sha256": "10a109e02ef830498f0976c549cff1f4b9c72f9f0dbb61c8096d8c859a704403","metadata_sha256": "54219d6644bf4e8df25ea86379866528fb2f323bd7f1ae4fdeb05bc6e5970301","reference_outputs": [[1.0,true]]
         },
@@ -421912,11 +421912,15 @@
     },
     "bp-ae9e77c91eb25df9": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for furnace, wood chips, hardwood storage area, 300kW","furnace, wood chips, hardwood storage area, 300kW","GLO","unit"],"inventory_sha256": "7cef235b3c915715fdc40928b3d4d30b4c6a34175bbbfaf42665b6e9b72818fe","metadata_sha256": "d516c734c3cecc5e36cec25cb11dce04c9ace5bd7299bdeccc4842323ce615f2","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for paraffin","paraffin","GLO","kilogram"],"inventory_sha256": "cf5ae214f8c17e92ff6c21b7e38c29b7a074ca6179008bd2ea90719f289a26d0","metadata_sha256": "e8e9e75a954993dee689889ec04739f51132b4d5ff2c519cf96e7edc8ebe30ef","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for phenolic resin","phenolic resin","RoW","kilogram"],"inventory_sha256": "9b7c6a9dd1c22cd82d2e0ca43fced069de796b7c9d758844b4fc82e9ea9442f6","metadata_sha256": "699e42ae9893e744f86efec4992d7b2c2506c0c75edb4f3a26a06913cd258307","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for pulpwood, hardwood, with bark, green, measured as green volume under bark","pulpwood, hardwood, with bark, green, measured as green volume under bark","RoW","cubic meter"],"inventory_sha256": "8887880c7dd5c0dc8a5da57c3c8978b617ef88d416f83467e40335ecae8b5361","metadata_sha256": "4358641f14a6e05b56ac13dc2935cfd6ecdbdf6aae1e02a92ccf82b716e5f3f0","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 20},"identity": ["Furnace, wood chips, mixed, 1000kW","Furnace, wood chips, mixed, 1000kW","CH","unit"],"inventory_sha256": "37b0908f938a98ffaede2158185972b84988c4ff63b35722bcaf124a6c94dfa0","metadata_sha256": "619f25de8a8f933ad79cdc771725fc0fe56a0073f8bb089535b2f78372499dcd","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Methylene diphenyl diisocyanate, at plant","Methylene diphenyl diisocyanate, at plant","RER","kilogram"],"inventory_sha256": "13dab75178eb71ef48da7a0c567884e71b45e13f8a4d51905d8b268791c2febe","metadata_sha256": "5c0fc3110bc50f98f98a7ef22c2154410889be7972cd7f1efa4105548c8c991e","reference_outputs": [[1.0,true]],"role": "target"
         },
@@ -421931,10 +421935,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Quebec oriented strand board grade and reference volume need qualification",
+      "disposition": "reject",
+      "family": "European structural panel average does not establish the specified Quebec OSB grade",
       "fingerprint": "5d42c9253954c361cf1b3cec02f287870287ccb863ee4640d8da82fcddc193d3",
-      "reason": "The source represents a specified thin panel from Canadian mills using hardwood and phenolic binder. The native European average uses softwood and MDI. Verify the common structural grade and mass per declared cubic metre before substitution.",
+      "reason": "Both supply a factory-gate cubic metre of structural OSB. The Quebec record covers a specified thin board and uses hardwood and phenolic resin. The European native average uses a different wood and binder system and is not documented for that panel thickness and grade. Similar density alone does not establish functional equivalence for this specific board. The approved generic European model and its regional extrapolation remain separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://cdn-contenu.quebec.ca/cdn-contenu/forets/documents/entreprises/aide-financiere/PICB/PR_GES_quantification_emissions.pdf#page=41 (Quebec inventory description).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 47,"production": 1,"technosphere": 13},"identity": ["oriented strand board production","oriented strand board","CA-QC","cubic meter"],"inventory_sha256": "3438af370bc2b0d7ed360d0b1a9a113da52c1ce7041d6f1c9da79e762e590386","metadata_sha256": "a9fc851e2ac73f0ce96f8d4d0135e36007bb56841936d21c34aae15213c51141","reference_outputs": [[1.0,true]]
         },
@@ -498471,10 +498475,35 @@
       }
     },
     "bp-cf8fde5f332eb685": {
-      "disposition": "pending",
-      "family": "polyester fleece manufacturing energy",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AU","kilowatt hour"],"inventory_sha256": "f829b5e6776521cd2787c939600aad3919b4642d42673a35f892ca4b59626bee","metadata_sha256": "66404751bf3a4d98644e370d74afc61492138cc882e4876634cb2c051761bc8b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CI","kilowatt hour"],"inventory_sha256": "567a261a94fcd80a9273325099a250bd7fe1468967e08cf61d166edb228027dd","metadata_sha256": "39dc629c52ca09777868d0aa5d380e354bf8f39134f6b9650f468a4fd3a5f487","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","NZ","kilowatt hour"],"inventory_sha256": "2285564f9b82430eae9de3cb4a8513f1f3c90a3377f1e11fcc2cccb416ee5e88","metadata_sha256": "f9a45f3dcfe5a56aed5977e7873264da57f67a175a0dfe51768f6fa21f8a679c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 188},"identity": ["market for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "c8cbfbcf5aa6dfe7dcbf228bc567990ba811ae68dfb679e5f22509ef8f3a202b","metadata_sha256": "b16b56362cd4bdb7e2559363cba0e5da8f694229108fda75222f4ebff9b04fae","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","Canada without Quebec","kilowatt hour"],"inventory_sha256": "c871f31e367133d49cc509e7b32fea0507a6777e9b096936b27adb5987b1898c","metadata_sha256": "d7e3962e6368c1734e558619106c68a1fa63a927e745c0e5fb7a09af85df5e1d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 29},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAF","kilowatt hour"],"inventory_sha256": "8d67968f07bb57207f62437acae3f3ac8e8be541b038531a8be42bfa8f921517","metadata_sha256": "6c6293374d0281c048ce16058a433816fbbec7c7ba250aa8a6f6d70f4623b7b4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RAS","kilowatt hour"],"inventory_sha256": "01a3bae22dbeb674f4798ac420e7250febf607232671cef113f4b33194f336c4","metadata_sha256": "506ea8fbb618f55bf7050cc1d8a77173f202c830c76a65c64cce851d690d88da","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 24},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","RLA","kilowatt hour"],"inventory_sha256": "935ba393873d462485669de0562fdd2763b0368c42af98abc6cccc84e3408be1","metadata_sha256": "9f9b22a9e54f472fd41e8dcb02d75690e77183e973c993b65910cab777dc308c","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market group for electricity, medium voltage","electricity, medium voltage","US","kilowatt hour"],"inventory_sha256": "944d5e640411549c2ebf38865054ca9a77e1c978990a51e22082bded917e1bee","metadata_sha256": "a0e524d681b74e553559b771debda526aca58f644af06a3b4f7dedd72b17961b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 37,"production": 1,"technosphere": 5},"identity": ["Light fuel oil, burned in industrial furnace 1MW, non-modulating","Light fuel oil, burned in industrial furnace 1MW, non-modulating","RER","megajoule"],"inventory_sha256": "a6228c87cd98033d72a4fbbc447d4a99b24a4929c303ee730ea75a43142e80ba","metadata_sha256": "8f6fd327fbefc405a1b15a1c3d5441cb191282f2965c4f7a13265d11da7f7a5f","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same fleece conversion energy service with regional utilities changed",
       "fingerprint": "833dbc15b794ae3062236d15c599e81edffef0a93f3282162900f090ae1b58f9",
-      "reason": "Both references model the same fleece energy service. The source uses a distinct regional grid and heat supply. The European replacement needs a representative energy proxy for the source region.",
+      "reason": "The rest-of-world producer regionalises the same polyester fleece conversion model as the reviewed Quebec and European rows. The direct electricity and heat totals match the source peers per kilogram of fleece processed. None buys PET feedstock or provides the finished fleece material. The native service uses European electricity and fuel oil heat. The substitution preserves generic conversion per kilogram, not the source regional electricity mix. Previously reviewed equivalent scopes: bp-27cb34fef05c8c5b and bp-af19fe0c64df082a. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www2.mst.dk/udgiv/publications/2002/87-7944-984-0/pdf/87-7944-985-9.pdf#page=26 (Laursen et al. textile inventory, project 369).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["polar fleece production, energy use only","polar fleece, energy use only","RoW","kilogram"],"inventory_sha256": "414e69fc9d69612dfc01396028e64d4a0592cfeec10a3872ccb1f5c168130eb3","metadata_sha256": "a2a2257a92889a3fe9fd95297802523f1633c552754654af4656f7a6f7d86617","reference_outputs": [[1.0,true]]
         },
@@ -529474,10 +529503,31 @@
       }
     },
     "bp-dd40ed938c68d969": {
-      "disposition": "pending",
-      "family": "integrated hot rolling heat supply",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 3},"identity": ["heat production, natural gas, at industrial furnace low-NOx >100kW","heat, district or industrial, natural gas","Europe without Switzerland","megajoule"],"inventory_sha256": "7fa6d6d8699ddcb0718c646044abe219caccc64bd9997e5b2903f81453ed8d0c","metadata_sha256": "ef6d20fad8327b095cf18bc54f150e9675a3da6d303f0866b34463dbeb10f8ef","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 24},"identity": ["market for electricity, high voltage","electricity, high voltage","AT","kilowatt hour"],"inventory_sha256": "72f77200638f647b36c02089f9444e92aacb987544d694c93937534ffee96cca","metadata_sha256": "0d70bb465559e073e82b14e0c73f072ca2a235fe78822013f60c1e29658261e8","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 23},"identity": ["steel production, electric, low-alloyed","steel, low-alloyed","AT","kilogram"],"inventory_sha256": "b3f957b5ba362c6c7b3f582a7fef6389f8baf27bc98e42be61b787513fc0054d","metadata_sha256": "0050fa66c8afa4bf101e3f99553a8f7a78f2e9abccf494e631312241f68e559e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 51,"production": 1,"technosphere": 2},"identity": ["Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","Disposal, dust, unalloyed EAF steel, 15.4% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "aa3eeb7cf1d6ff1317c3ce52eeea0130293b5a85c8a2ceb64ac71ac6c8ac9f84","metadata_sha256": "2718f3346c8f180e0e374ee8b24f2fe8277a9cc672bdc138d4e0b7bfef7c596b","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 30,"production": 1,"technosphere": 6},"identity": ["Disposal, sludge from steel rolling, 20% water, to residual material landfill","Disposal, sludge from steel rolling, 20% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "d8426c48cbfc8172aaa32397af6b2c2da59a3c68057078c9ff728a884b3e34f0","metadata_sha256": "ce193666f6571cc468e8fe0ec91fce7a2e30c2845b45f8b2b9e865481cee3b12","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MW","Natural gas, burned in industrial furnace 1MW","CH","megajoule"],"inventory_sha256": "d860fd5751a71c5b00ed00b2417be28162c487a58ec279c7cb179d7ed1ef7e9f","metadata_sha256": "2af04297c1f97fb7df9c8adb4c0c2043fe1389a3251c2138ffecac53327107ff","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 24},"identity": ["Sheet rolling, steel","Sheet rolling, steel","RER","kilogram"],"inventory_sha256": "2c66daff9aed2e1b59ace0ab2c877e3a82da1aadee0c1ca734a032032d266954","metadata_sha256": "79ab2e53b044bd0b4aa821da2c1678682136853f92072c2542738c43fdaf57a6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 23},"identity": ["Steel, electric, low-alloyed, at plant","Steel, electric, low-alloyed, at plant","CH","kilogram"],"inventory_sha256": "5b1af0236b700950b48c0d09c6e9ddb5cb3d44b2a5acd492e5d740c9fd8baaba","metadata_sha256": "2ba99ed5ff7c3dbe02577cbee97ebdba185eb3215c266859b10d7631068cd2e7","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same standalone hot rolling service with hot charging and reheating differences",
       "fingerprint": "ef1391d84e91f9849821b8cc1541b7cc88e978b4c6cbfc30f242d68d8635acad",
-      "reason": "Both represent hot rolling. The Austrian source receives its billets still hot from the same plant and needs limited reheating. The native represents a generic reheating route. The suitability of that plant boundary and voltage input remains open.",
+      "reason": "Both supply hot rolling per positive kilogram as a separate processing service, not a full kilogram of steel. The Austrian mill typically receives billets still hot from casting upstream. Both include heating and small linked steel quantities, while UVEK uses more heat and its own metal, electricity, freight and waste treatment. That changes the representation of the integrated Austrian mill, but not the generic rolling service. Use only for the standalone rolling demand and keep the supplied steel separate. Previously reviewed native service: bp-1369d9bab7729a9b. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=11 (production-to-rolling boundary).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 8},"identity": ["hot rolling, steel","hot rolling, steel","AT","kilogram"],"inventory_sha256": "06d43ca3b1f35eb57cae98601479dcf94f2aaf005f289a240028874903babbf3","metadata_sha256": "53d3d3b824205b5339e30af5bcd895233141b86e7e256a3bb0433b761e5f46ab","reference_outputs": [[1.0,true]]
         },
@@ -560403,10 +560453,10 @@
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 23},"identity": ["Tractor, production","Tractor, production","CH","kilogram"],"inventory_sha256": "a7bdf6c4c4013c5e87d5d383e7c75ad1b8303560fceae3577d40093c0de81073","metadata_sha256": "11896585e86b7e32cfef73b1f8a2c42dc04d9e54dafc0e827c5cdcd58625f730","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "slurry agitation before loading in North American services",
+      "disposition": "reject",
+      "family": "native pumping and spreading does not establish the separate pit agitation service",
       "fingerprint": "e0bf120e4517bbb909536fef327d0ed9d231fea9aeea5e47f80ec2c39690a4ca",
-      "reason": "Both pump and spread one cubic metre of slurry and exclude the slurry itself and its field emissions. The source also explicitly mixes slurry in the pit and uses a larger tanker with low-height spraying. Confirm whether the native field service includes equivalent agitation. The diesel difference alone does not determine equivalence.",
+      "reason": "Both supply field spreading by vacuum tanker on a positive cubic metre basis, excluding the slurry and its direct field emissions. The source explicitly mixes the slurry in the pit before pumping and uses a larger tanker with low-height spraying. The Swiss model begins with pumping from the container and does not document that additional mixing stage. The US model reuses the Quebec inventory. Do not substitute the unchanged pumping and spreading inventory for this specified combined service. The decision is not based on the diesel difference alone, and the approved standard Swiss and rest-of-world spreading services remain separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://carbotech.ch/cms/wp-content/uploads/Technical_Report_Biogas.pdf#page=13 (Swiss reference).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["liquid manure spreading, by vacuum tanker","liquid manure spreading, by vacuum tanker","US","cubic meter"],"inventory_sha256": "c95aa099764365795b093116b04e6be768826e5283117714ba2f47d0348629ef","metadata_sha256": "7602b5a25f1fe101c15059cbba9c886205e66733ed61042d1554ccd589068baf","reference_outputs": [[1.0,true]]
         },

@@ -3179,6 +3179,10 @@ def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_
         "bp-097bba89aeb5aa2a",  # Rest-of-world benzimidazole at the plant
         "bp-4d7eafd9cb3bb183",  # European benzimidazole at the plant
         "bp-9a2c45c2d82dc2ab",  # Delivered global DN 75 pipe
+        "bp-951b64dcf68997c0",  # Quebec manure agitation and spreading
+        "bp-eb1f33c49f26cd40",  # US manure agitation and spreading
+        "bp-ae9e77c91eb25df9",  # Specified thin Quebec strand board
+        "bp-3dfde9cf9b938c69",  # Unbalanced rest-of-world ethyl acetate
     )
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in rejected))
     before = deepcopy(doc.data)
@@ -3190,6 +3194,26 @@ def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_
         if issue.code == "migration.uvek_supplier_quality_blocked"
     } == dict.fromkeys(rejected, "reject")
     assert doc.data == before
+
+
+def test_regional_fleece_conversion_and_hot_rolling_preserve_separate_service_demands():
+    cases = (
+        ("bp-cf8fde5f332eb685", "Fleece production, polyethylene terephthalate", "RER", 3.0),
+        ("bp-dd40ed938c68d969", "Hot rolling, steel", "CH", 2.0),
+    )
+    quality = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(quality[key]["confidence"] == "medium" for key, *_ in cases)
+    doc = foreground(
+        *({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, _, amount in cases)
+    )
+    original = deepcopy(doc.data)
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (name, location, "kilogram", amount) for _, name, location, amount in cases
+    ]
+    assert doc.data == original
 
 
 def test_cement_bonded_particleboard_producers_keep_factory_gate_volume():
