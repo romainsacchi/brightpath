@@ -3174,6 +3174,11 @@ def test_manufacturing_substitutions_with_incompatible_or_unverified_boundaries_
         "bp-a9dcbc52f98c769d",  # Quebec forge stock
         "bp-16f3db49dd3d2e90",  # Chinese Pidgeon magnesium
         "bp-a1075bec8f097292",  # Israeli carnallite magnesium
+        "bp-4074ef56a51c510c",  # North American PMMA of unspecified form
+        "bp-754318783a2a3b76",  # Asian PMMA of unspecified form
+        "bp-097bba89aeb5aa2a",  # Rest-of-world benzimidazole at the plant
+        "bp-4d7eafd9cb3bb183",  # European benzimidazole at the plant
+        "bp-9a2c45c2d82dc2ab",  # Delivered global DN 75 pipe
     )
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 0.25} for key in rejected))
     before = deepcopy(doc.data)

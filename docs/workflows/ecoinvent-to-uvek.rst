@@ -25716,12 +25716,30 @@ ethoxylated alcohols, both the grade and the fatty alcohol source match.
 The market that mixes three AE3 feedstock routes and delivers the product
 cannot use coconut-based factory production alone. Both databases
 measure the 40 percent polycarboxylate solution by its total mass.
-Several active-ingredient groups remain open while the purpose of the
-freight in the original regional-storehouse inventories is checked.
+The European and rest-of-world benzimidazole factory-gate links are
+blocked against the native storehouse inventories. The latter bundle
+road and rail freight without a verified split between material
+deliveries to the plant and transport of the finished product.
+Several other active-ingredient groups remain open while the purpose
+of their storehouse freight is checked.
 `Petrochemical solvent inventory, section 9
 <https://www.scribd.com/document/1070781198/2007-LCI-Petrochemical-Solvents-Sutter>`_,
 `Detergent inventory, sections 4.5 and 5.3
 <https://www.scribd.com/document/1070780195/2007-LCI-Detergents-Zah>`_.
+
+The North American and Asian generic PMMA producer links do not
+automatically use European beads. The source activity does not specify
+the resin form. The existing CLIC approvals that specifically require
+beads are unchanged. The same DN 75 corrugated polyethylene duct also
+does not make its native factory-gate inventory a replacement for the
+global market. That market adds road, rail, inland-waterway and ocean
+freight for the finished pipe.
+`Ecoinvent 3.11 change report, Table 49
+<https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=105>`_,
+`PlasticsEurope PMMA profile
+<https://www.petrochemistry.eu/wp-content/uploads/2018/01/PMMA-Eco-profile-EPD-1-15-1.pdf>`_,
+`IBO building-services inventories, DN 75 duct
+<https://nachhaltigwirtschaften.at/resources/hdz_pdf/endbericht_1217_baubookplus_ibo.pdf#page=52>`_.
 
 The electronics review preserves the desktop and laptop optical-drive
 designs and the distinct front and rear metallization pastes. The Swiss

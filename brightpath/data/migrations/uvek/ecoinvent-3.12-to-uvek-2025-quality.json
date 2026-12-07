@@ -28160,10 +28160,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "benzimidazole production linked to regional storehouse",
+      "disposition": "reject",
+      "family": "benzimidazole factory production is not the regional-storehouse inventory",
       "fingerprint": "eadc70b0eca92258c43212488b920fd6cb0eb4343781892707f83b78458671a6",
-      "reason": "Both inventories have the same modeled active-ingredient group and close precursor inventories. UVEK records freight within its storehouse inventory. The freight record does not distinguish the finished-product haul from incoming material freight, so equivalent delivery scope for ecoinvent factory-gate production remains unverified.",
+      "reason": "The references serve the same active-ingredient group and use kilograms. The source ends at the factory gate. The native regional-storehouse dataset carries separate lorry and rail burdens, and neither its native exchange comments nor its historical storehouse identity separates incoming precursor freight from onward shipment. Common precursor inputs do not justify taking on the combined logistics or subtracting it from the native inventory. Reject the unchanged general plant-to-storehouse link. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (reference lists Swiss and European regional-storehouse systems).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 116},"identity": ["benzimidazole-compound production","benzimidazole-compound","RoW","kilogram"],"inventory_sha256": "7961517561906efc40436467fc3ea94a4de28cfc9e80603b2dcd775a32eb2ca6","metadata_sha256": "88fe7e6d054a87ca050ec652b728f4bc660130036b54617193aee84df3007931","reference_outputs": [[1.0,true]]
         },
@@ -161670,12 +161670,14 @@
     "bp-4074ef56a51c510c": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for methyl methacrylate","methyl methacrylate","RoW","kilogram"],"inventory_sha256": "4f5631d5e12216328b39607574a033b219ee9b72f213cbb2f7b75958eb6dd98a","metadata_sha256": "54a7a2cd3a1f7c0517c36846e9a4539764b133a862febcd3e4af74d04b515970","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for electricity, low voltage","electricity, low voltage","RNA","kilowatt hour"],"inventory_sha256": "106f1c2a286520d1668ea1bbf994a6585e0988d2f1454c4b397240efc28e52d6","metadata_sha256": "37656d5e05fe50f7b22a3b4c79d3b82890360cec21dc7b861c7968f29c1d5df0","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "polymer resin form",
+      "disposition": "reject",
+      "family": "bead-only resin is not a generic approval for unspecified PMMA form",
       "fingerprint": "aa12d24e21363559135e34223886d2adcb690ab876173ca35747584480b12d45",
-      "reason": "Both inventories name polymethyl methacrylate. UVEK specifies beads, while the source describes polymerization without stating the physical form supplied. The bead product's equivalence remains open.",
+      "reason": "The source is a positive kilogram of generic factory-gate PMMA. The release record shows that separate sheet and bead activities were retired and that the current generic polymerisation activity was added. The source has no finishing step or declared bead form. The native supplier is specifically a European bead product, and the industry report treats beads, granules and finished sheets as distinct outputs. Do not map the unspecified input to beads for all uses. The reviewed CLIC bead-specific approvals are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=105 (section 7.7.2, Table 49); https://www.petrochemistry.eu/wp-content/uploads/2018/01/PMMA-Eco-profile-EPD-1-15-1.pdf#page=3 (resin forms).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 6},"identity": ["polymethyl methacrylate production","polymethyl methacrylate","RNA","kilogram"],"inventory_sha256": "80cdc67a75994a8de65c7a2e2af6acbb11d5d5478d9d7ede9bfa83a3ee11dd05","metadata_sha256": "0944720b419c6e02e6b49a809fdd5ca63c94bf6a4b9c36d2067921db176909fa","reference_outputs": [[1.0,true]]
         },
@@ -192297,10 +192299,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "benzimidazole production linked to regional storehouse",
+      "disposition": "reject",
+      "family": "benzimidazole factory production is not the regional-storehouse inventory",
       "fingerprint": "ce67a6b47b1e0fe4d473a1e47a291698aa9bb448be479a2bb2b61b3c1555c54e",
-      "reason": "Both inventories have the same modeled active-ingredient group and close precursor inventories. UVEK records freight within its storehouse inventory. The freight record does not distinguish the finished-product haul from incoming material freight, so equivalent delivery scope for ecoinvent factory-gate production remains unverified.",
+      "reason": "The references serve the same active-ingredient group and use kilograms. The source ends at the factory gate. The native regional-storehouse dataset carries separate lorry and rail burdens, and neither its native exchange comments nor its historical storehouse identity separates incoming precursor freight from onward shipment. Common precursor inputs do not justify taking on the combined logistics or subtracting it from the native inventory. Reject the unchanged general plant-to-storehouse link. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals (reference lists Swiss and European regional-storehouse systems).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 26},"identity": ["benzimidazole-compound production","benzimidazole-compound","RER","kilogram"],"inventory_sha256": "598791fb76e8c228ab267c6a3ffaf1b06fb230af714a4aac3d03764f10f1136d","metadata_sha256": "e13c8caae6b66b53d9474c42b43fc5cd2847a3f4f048cf4bb78c350b9c4f27a8","reference_outputs": [[1.0,true]]
         },
@@ -290119,12 +290121,14 @@
     "bp-754318783a2a3b76": {
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for methyl methacrylate","methyl methacrylate","RoW","kilogram"],"inventory_sha256": "4f5631d5e12216328b39607574a033b219ee9b72f213cbb2f7b75958eb6dd98a","metadata_sha256": "54a7a2cd3a1f7c0517c36846e9a4539764b133a862febcd3e4af74d04b515970","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 40},"identity": ["market group for electricity, low voltage","electricity, low voltage","RAS","kilowatt hour"],"inventory_sha256": "81b547a6adfeb46f014ce90ddbca53f990c13407f4fa7abc1148756f472c8ea1","metadata_sha256": "7b65c59cdf89e744c28e8fca06bf1094b4e43e1e58b1084bb3de6529c06c00c9","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "pending",
-      "family": "polymer resin form",
+      "disposition": "reject",
+      "family": "bead-only resin is not a generic approval for unspecified PMMA form",
       "fingerprint": "1f2e7fed36c00295f46cb6780b50531baf85ccf7f9bb05ea399d9058c7ccc0b6",
-      "reason": "Both inventories name polymethyl methacrylate. UVEK specifies beads, while the source describes polymerization without stating the physical form supplied. The bead product's equivalence remains open.",
+      "reason": "The source is a positive kilogram of generic factory-gate PMMA. The release record shows that separate sheet and bead activities were retired and that the current generic polymerisation activity was added. The source has no finishing step or declared bead form. The native supplier is specifically a European bead product, and the industry report treats beads, granules and finished sheets as distinct outputs. Do not map the unspecified input to beads for all uses. The reviewed CLIC bead-specific approvals are unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=105 (section 7.7.2, Table 49); https://www.petrochemistry.eu/wp-content/uploads/2018/01/PMMA-Eco-profile-EPD-1-15-1.pdf#page=3 (resin forms).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 6},"identity": ["polymethyl methacrylate production","polymethyl methacrylate","RAS","kilogram"],"inventory_sha256": "a6618503d202d2b3ab96ca47bcf4e96eb91c1337022ab934e8d9233a302a4fa7","metadata_sha256": "a239f5f996dcfba0890d960f5d6a6df0acc65be07983d1c376f93f428fe6d396","reference_outputs": [[1.0,true]]
         },
@@ -373777,10 +373781,30 @@
       }
     },
     "bp-9a2c45c2d82dc2ab": {
-      "disposition": "pending",
-      "family": "corrugated building component",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["polyethylene pipe production, corrugated, DN 75","polyethylene pipe, corrugated, DN 75","RER","meter"],"inventory_sha256": "4c3f610479c7b603f6a71ac35c462ff420dc9ff55ec5de3a817a7a806ff81d6b","metadata_sha256": "c79e2253071ddedb3a9da055a28012fe8b0ce4666ece1342d0b453d3c1acd5eb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 25},"identity": ["polyethylene pipe production, corrugated, DN 75","polyethylene pipe, corrugated, DN 75","RoW","meter"],"inventory_sha256": "18a520f53d517db202673af0dd48f54c5cbdaa6fcad629d2c2d77375f4cdd749","metadata_sha256": "64b2e69225d07cec469d067250e8e0ff0912eae187dd39d13af5b6ffd17791c6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "factory-gate ventilation duct omits global finished-product distribution",
       "fingerprint": "1fefca93ae45c2eea86ffc6697e62bd5b7b55e5ec5eeb382506601198b32e88d",
-      "reason": "The source market supplies the specified DN 75 polyethylene duct. Confirm that the European production inventory represents the market’s regional manufacture and any onward delivery.",
+      "reason": "Both represent the same corrugated DN 75 polyethylene ventilation duct per positive metre. The market purchases European and rest-of-world pipe and has explicit road, rail, inland-waterway and overseas freight. The generic source boundary prose says transport is irrelevant, but the exact market contains those freight exchanges. The native European plant has its own road and rail inputs and does not contain equivalent finished-product distribution. Reject the unchanged direct market link, without conflating it with a factory-gate duct purchase. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://nachhaltigwirtschaften.at/resources/hdz_pdf/endbericht_1217_baubookplus_ibo.pdf#page=52 (DN 75 ventilation duct).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for polyethylene pipe, corrugated, DN 75","polyethylene pipe, corrugated, DN 75","GLO","meter"],"inventory_sha256": "338d81e7cb31b4652cbf3d380d96d1cea32d535a958292b2e34b5676600e33bf","metadata_sha256": "1088bfe7cc8d3640bacf29618d2378d9bb48e5c8e98f85c989c536906548531e","reference_outputs": [[1.0,true]]
         },
