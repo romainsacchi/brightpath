@@ -133,6 +133,12 @@ def authored_uvek_review(monkeypatch, request):
         "test_uvek_fuels_38_ph_agent": ("review_uvek_fuels_38_ph_agent", "apply_fuels_38_ph_agent_review"),
         "test_uvek_fuels_38_services": ("review_uvek_fuels_38_services", "apply_fuels_38_services_review"),
         "test_uvek_generic_cable_39": ("review_uvek_generic_cable_39", "apply_generic_cable_39_review"),
+        "test_uvek_heat_310_closure": ("review_uvek_heat_310_closure", "apply_heat_310_closure_review"),
+        "test_uvek_heat_310_infrastructure": ("review_uvek_heat_310_waste", "apply_heat_310_waste_review"),
+        "test_uvek_heat_310_products": ("review_uvek_heat_310_waste", "apply_heat_310_waste_review"),
+        "test_uvek_heat_310_routes": ("review_uvek_heat_310_routes", "apply_heat_310_routes_review"),
+        "test_uvek_heat_310_utilities": ("review_uvek_heat_310_utilities", "apply_heat_310_utilities_review"),
+        "test_uvek_heat_310_waste": ("review_uvek_heat_310_waste", "apply_heat_310_waste_review"),
         "test_uvek_heat_312_markets": ("review_uvek_heat_312_markets", "apply_heat_312_markets_review"),
         "test_uvek_heat_38_closure": ("review_uvek_heat_38_closure", "apply_heat_38_closure_review"),
         "test_uvek_heat_38_corrections": (

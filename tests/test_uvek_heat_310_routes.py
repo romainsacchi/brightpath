@@ -19,8 +19,8 @@ REVIEW_PATH = DATA_DIR / "export/uvek_heat_310_routes_review.json"
 REVIEW = json.loads(REVIEW_PATH.read_text())
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     indexed = {r["id"]: r for r in resource["replace"]}
     scopes = tuple(
