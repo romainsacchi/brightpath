@@ -165,6 +165,7 @@ def authored_uvek_review(monkeypatch, request):
             "review_uvek_pilot_uncontrolled_markets",
             "apply_pilot_uncontrolled_market_review",
         ),
+        "test_uvek_pulp_heat_urea": ("review_uvek_pulp_heat_urea", "apply_pulp_heat_urea_review"),
         "test_uvek_separator_grids_39": ("review_uvek_separator_grids_39", "apply_separator_grids_39_review"),
         "test_uvek_ships_312_remaining": ("review_uvek_ships_312_remaining", "apply_ships_312_remaining_review"),
         "test_uvek_ships_39_market_boundaries": (
@@ -246,6 +247,16 @@ def authored_uvek_review(monkeypatch, request):
         and parameters.get("review_file") != "uvek_passenger_car_quicklime_312_review.json"
     ):
         step = ("review_uvek_hydrogen_train_direct_39", "apply_hydrogen_train_direct_39_review")
+    if (
+        module_name == "test_uvek_solvent_supply_markets_39"
+        and request.node.originalname == "test_older_permissions_keep_physical_suppliers_authority_and_factor"
+    ):
+        step = ("review_uvek_solvent_supply_markets_39", "apply_solvent_supply_markets_39_review")
+    if (
+        module_name == "test_uvek_sodium_methoxide_market_39"
+        and request.node.originalname == "test_older_38_binding_authority_and_direct_stock_are_preserved"
+    ):
+        step = ("review_uvek_sodium_methoxide_market_39", "apply_sodium_methoxide_market_39_review")
     if (
         module_name == "test_uvek_deferred_materials"
         and request.node.originalname == "test_restored_material_keeps_signed_quantity_and_uncertainty"
