@@ -225,6 +225,11 @@ def authored_uvek_review(monkeypatch, request):
         ):
             step = ("review_uvek_fuels_312_dependencies", "apply_fuels_312_dependencies_review")
     if (
+        module_name == "test_uvek_pilot_fae_routes"
+        and request.node.originalname == "test_fae_refuses_uninspected_source_versions"
+    ):
+        step = ("review_uvek_pilot_fae_routes", "apply_pilot_fae_routes_review")
+    if (
         module_name == "test_uvek_pilot_wastewater_routes"
         and request.node.originalname == "test_wastewater_requires_a_separate_review_for_other_versions"
     ):
