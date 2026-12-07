@@ -880,6 +880,26 @@ recipes, mill energy or wood sourcing as equivalent. The Québec shale
 brick and its rest-of-world extrapolation remain blocked because the
 generic fired-clay target does not verify the shale facing-brick grade.
 
+Planting seed, asparagus, rapeseed meal and fleece
+--------------------------------------------------
+
+The Swiss maize seed producer and the generic sugar beet planting seed
+producer map by nominal fresh kilogram. The maize datasets use the same
+primary drying activity basis but declare different seed moisture.
+Sugar beet seed is cleaned and dressed and supplied from regional
+storage. Its model differs in crop inputs, dressing packaging and
+inbound freight. Existing foreground-specific seed market approvals
+remain separate.
+
+The Swiss conventional asparagus reference does not establish the green
+spear crop sold by the source. The native seedling model also includes
+air and sea transport and differs from the published nursery inventory
+in some freight and pesticide demands. A single European solvent
+extraction model does not reproduce the rest-of-world rapeseed meal
+mixed with Swiss press cake. Native greasy wool remains valid for its
+reviewed meat-oriented supplier, without extending it to a dedicated wool
+farm with a different livestock turnover and coproduct boundary.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 

@@ -106001,10 +106001,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "specialised wool-farm fleece mapped to co-produced fleece",
+      "disposition": "reject",
+      "family": "wool-oriented husbandry versus wool from meat-oriented husbandry",
       "fingerprint": "04895eb83f1161164dc6f8eb29141086093ffdc9a9ea892e385cb5a25bd4bc53",
-      "reason": "Both describe greasy fleece at the farm, but the source models a dedicated wool system with a different amount of live sheep co-produced. Confirm that the same fleece quality and husbandry function warrant using the meat-oriented UVEK model. Similar underlying input ratios alone cannot resolve the specified farming purpose.",
+      "reason": "Both references provide unwashed fleece at the farm gate and use the same nominal annual fleece yield. The wool-oriented system models sheep kept for fleece over several years with a much smaller annual slaughter output. The native reference instead allocates the livestock system for meat and its fleece coproduct. Native allocated grazing land and direct methane per kilogram are roughly half those of the exact wool-oriented source. The difference is tied to the production purpose and livestock turnover, not a different fleece washing boundary or a change of units. Do not transfer the approval for the meat-oriented source to the wool-oriented inventory or infer a generic scaling of one indicator. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.3/undefined/dataset/138460 (wool-oriented system); https://miljogiraff.se/app/uploads/2025/11/Investigating-products-made-from-Swedish-wool-with-LCA-Part-of-the-Swedish-Wool-Initative_Final-report_2025-10-31.pdf#page=19 (comparison of the two production purposes).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 66},"identity": ["sheep production, for wool","sheep fleece in the grease","RoW","kilogram"],"inventory_sha256": "d6d886314253ebc7348fa47084a7205cad10ee236909dd898d7e9328d2e9c77f","metadata_sha256": "3fcf9db6b0ca52ebc2414c5b6d307cab49f13f7d3dddf9b7ef0ac77b74a2caef","reference_outputs": [[1.0,true]]
         },
@@ -200598,6 +200598,8 @@
     },
     "bp-5105cc2ca958d021": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for activated bentonite","activated bentonite","GLO","kilogram"],"inventory_sha256": "4bb5d23093c59f61b8e16c895c49b78cb4a402a18852248b085bbd01be893da0","metadata_sha256": "41634f778b3de930a97a691155224caf21f1866eb151b2a53e5078e363d62345","reference_outputs": [[1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for hexane","hexane","GLO","kilogram"],"inventory_sha256": "a2bf8548a448425c2bd35d506a55715f13e28aa338dca3ad5acaaa9592d000ce","metadata_sha256": "c399375369a861207cdfbf28431422175a454e960dcedd33db68722df7df5ee2","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for oil mill","oil mill","GLO","unit"],"inventory_sha256": "09f4e754f751444333acaf3c5dc7fce41dae844db58d94199c992d255879c560","metadata_sha256": "ee8168927247169a4651a69b513b1d4de482994346cd99bb9bf261c12299bf97","reference_outputs": [[1.0,true]],"role": "source"
@@ -200612,6 +200614,8 @@
         },
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market group for rape seed","rape seed","AU","kilogram"],"inventory_sha256": "c2ccc694a8d008f9fbd21d40e1b15057043aa8bb55014bcae1e587ecc7b55e82","metadata_sha256": "6ba78263a076555a8d434510f1954590877a0bcab5e51b745253ba5ec286f20a","reference_outputs": [[1.0,true]],"role": "source"
         },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 15},"identity": ["Bentonite, at processing","Bentonite, at processing","DE","kilogram"],"inventory_sha256": "18c9f85f10c59f4244e418b6c614cf047b4e1d0af3b369c98a8147866062f349","metadata_sha256": "fa7301617455abc7939171ef5f3924fd53ce235a215e5b1dee14e62d5ad17957","reference_outputs": [[1.0,true]],"role": "target"
+        },
         {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 6},"identity": ["Hexane, at plant","Hexane, at plant","RER","kilogram"],"inventory_sha256": "f0433f50318356714bd3e2c8980d543a7330f32d9b09605063dc2736b1dccda6","metadata_sha256": "8056cc3b2343c96dc89337a1d6c7c120d6302abe923120302f77e416bd9e565b","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 5},"identity": ["Oil mill","Oil mill","CH","unit"],"inventory_sha256": "fdec786dbbe10df0ed08f9c7fb50a30303edb593050365828fb1acffcf60899f","metadata_sha256": "14c680804ae1e77a9d4d5a0b7c8df9048acd47cb39c68bd4a64ac38d913fae4a","reference_outputs": [[1.0,true]],"role": "target"
@@ -200621,10 +200625,10 @@
         {"exchange_counts": {"biosphere": 36,"production": 1,"technosphere": 33},"identity": ["Rape seed conventional, at farm","Rape seed conventional, at farm","DE","kilogram"],"inventory_sha256": "6ba39e32ae5a75abfba06f9e8324b6c35119d59b9b3b4baff362c8eb61e9af03","metadata_sha256": "9be215ef6c2adaacb4a17a8885bc188948ef47e9b5dce257922fe0b8039e85c3","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "rest-of-world rapeseed meal extraction mix ambiguous",
+      "disposition": "reject",
+      "family": "rest-of-world rapeseed meal mixes pressing and solvent extraction",
       "fingerprint": "fe6ecc1ab7350bad3954952aa711a95547f6ce81804c1ce9e90e9a5966959ae4",
-      "reason": "The source summary specifies solvent extraction, but the modeled inventory largely uses Swiss integrated or organic seed and includes only a smaller solvent and refining inventory. Determine whether the composite supplies a material share of cold-pressed cake and how the output grade is represented before treating it as the native European solvent-extracted meal.",
+      "reason": "The source comment names solvent extraction, but most of its allocated seed input comes from the Swiss integrated and organic lines, identified in the legacy inventory as the Swiss cold-press route. Its solvent, bentonite and heat terms are consistent with a minority solvent-extraction branch. The native European reference represents the solvent line alone. Residual oil and feed value can differ between press cake and solvent-extracted meal. Do not replace the mixed output by a single solvent meal or infer finished-meal shares directly from the allocated seed inputs. The reviewed European solvent-only route remains separate. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2007-17_Bioenergy.pdf (sections 17.7.2 and 17.8.2, Swiss pressing and European solvent extraction).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 19},"identity": ["rape oil mill operation","rape meal","RoW","kilogram"],"inventory_sha256": "62b06f6f2127540f6314c8f41c8cfde9714b434efdc56504e0443ce81b6cf74c","metadata_sha256": "bf1221c0aaca5d33255ef1f377cb75a762b3746f0a97d018e5ca4aa5c948d1ff","reference_outputs": [[1.0,true]]
         },
@@ -222324,10 +222328,16 @@
       }
     },
     "bp-5a7832a71391a35c": {
-      "disposition": "pending",
-      "family": "Swiss green asparagus and storage review",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for heat, central or small-scale, other than natural gas","heat, central or small-scale, other than natural gas","GLO","megajoule"],"inventory_sha256": "2db295819adb9b282228ed3cb1719677e51c74e20a3ea90c000d50f6835e3cd4","metadata_sha256": "ac14050397f839f85337aeab6bdf4138b39f8a58de65353364c2bd907d06559d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 17},"identity": ["Asparagus seedling, open field, at production site","Asparagus seedling, open field, at production site","GLO","unit"],"inventory_sha256": "ed190284fb471f679274f7d0e000fcf46f8c6d5a00f9d6a0be2804764212c616","metadata_sha256": "04ddd1276c5d2f6005a23a28bff224f2baefd9bbd7a32afaca6a63ccfd177039","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Swiss conventional asparagus does not verify the green-spear output",
       "fingerprint": "80c34ecba7b30002a91befe9db362e29ea48b3f7e9f9d479297187ca175de343",
-      "reason": "The ecoinvent dataset is Swiss integrated production despite its global label. It supplies green asparagus after a short storage period and includes heated seedling production. The Swiss target models conventional asparagus with open-field seedlings and does not identify the colour or separate cold storage. Confirm the Swiss model represents green asparagus and check whether its storage boundary is suitable before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (sections 2.4.2 and 2.4.6, Appendix A4) and exact read-only local inventories.",
+      "reason": "Despite its global label, the source specifies Swiss integrated green asparagus, with nursery heat and short post-harvest storage. The native Swiss farm models conventional asparagus without identifying green or white spears. Its cited cultivation guidance covers both types, and the inventory has open-field seedlings and no specific harvest storage step. The colour and production boundary are not verified. The Peruvian evidence for green spears represents a distinct irrigation and cultivation regime and does not establish the intended Swiss supply. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf (Swiss farm documentation and inputs); https://www.strickhof.ch/publikationen/kulturblatt-spargel/ (Swiss cultivation guidance).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 48},"identity": ["green asparagus production","green asparagus","GLO","kilogram"],"inventory_sha256": "4e9f8ce85ac12a17b1963f34bf279f025fcd451974fbb57803f23fd90db8e42c","metadata_sha256": "3ceafcaddae51082a0df6a24d694e993f41c697ca894d5b5022aeebd6055394a","reference_outputs": [[1.0,true]]
         },
@@ -378346,10 +378356,17 @@
       }
     },
     "bp-9bf9b4dbaba7a35d": {
-      "disposition": "pending",
-      "family": "maize seed moisture and drying convention",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for drying of bread grain, seed and legumes","drying of bread grain, seed and legumes","GLO","litre"],"inventory_sha256": "229b14f8e16b09760616e11e2055f70843daee2e8ceec5792984cbfd56d79eee","metadata_sha256": "d407fb0ef5c5237e7c845a020d4f8713ff00c88997f911fdd0fb4f0fa2163deb","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 4},"identity": ["Grain drying, low temperature","Grain drying, low temperature","CH","kilogram"],"inventory_sha256": "886c4961b7c4d1c4d0e7fe2b2339e5cad390f88b0d1d5eb368d23fda0a6020de","metadata_sha256": "f8b64fa0c8a5b28bc7bf019b11028c0f2a1d241358d06a3faf54554ac22ce3e5","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "same Swiss integrated maize planting seed after primary drying",
       "fingerprint": "bcbfb2fee60cbe33888dbb7ecaab4c2cf7e01cbcd68ca7e1646ee3a01e79f92b",
-      "reason": "Both provide maize seed at the farm. The source describes 14% moisture at storage and a drying operation. UVEK refers to 12% moisture in Swiss integrated production. The role of drying and the corresponding seed reference need confirmation.",
+      "reason": "Both references offer Swiss integrated maize planting seed after primary grain drying, with the same seed yield and modeled drying service quantity. The global source label does not indicate a different farm geography. The nominal fresh kilogram is preserved. The source declares 14 percent water and the native reference 12 percent, so they are not a match on exact dry matter. Native fertiliser supply, upstream transport and field emissions differ. Use for generic fresh seed purchases, not a strict dry-matter balance, feed grain, or the separately prepared seed sold from a storehouse. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.scribd.com/document/1035785503/ACV-ECOINVENT-AGRICULTURE-200712-frischknecht-jungbluth-overview-methodology-ecoinvent2-001-060 (Nemecek and Kägi, agricultural inventory reference boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 32,"production": 1,"technosphere": 53},"identity": ["maize seed production, at farm","maize seed, at farm","GLO","kilogram"],"inventory_sha256": "c8d432d654c3922d99283efc88f7219316caff28faec714d2b1a5d27f0c30267","metadata_sha256": "dc44035f0ff67c0c52dc7cd5bc82366ecce9e08a15283af406ddb34d2c65a7c4","reference_outputs": [[1.0,true]]
         },
@@ -389028,10 +389045,27 @@
       }
     },
     "bp-a0ae10b1c038114c": {
-      "disposition": "pending",
-      "family": "prepared seed by crop and farming standard",
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for packaging, for pesticides","packaging, for pesticides","GLO","kilogram"],"inventory_sha256": "f58ec7f69a673734053867921dde10c2b0c8c5f69f54f3193198586b0c85d8de","metadata_sha256": "c87cdb50d065b760fac57b182cb4bea3acf46c8f27ab7f10b54b4a740bf09940","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for pesticide, unspecified","pesticide, unspecified","GLO","kilogram"],"inventory_sha256": "d59a8eaa3e82b7eb4f8a9f40e9683b9735fda84b4d46dcf225a4b8ac4fd7a62e","metadata_sha256": "68deaa794d9789eb55d4f7da0666b94ea0e5f67e93be32adce9cf69e3f331e17","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for sugar beet","sugar beet","CH","kilogram"],"inventory_sha256": "65b0add47b1503d63c704a48a3fcc430b3a866e2ede15f1c6e75c659ddde62f5","metadata_sha256": "94d8e5fc2435d02edbc242d54ed2648a8ba7792074cd67f371a7ff05496ddb11","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for sugar beet","sugar beet","RoW","kilogram"],"inventory_sha256": "81a8e093f4c821d3767a9fb5df7d9d13e5e7c8be258750356c9b102a0609b091","metadata_sha256": "bf2320b08bba830be6f50442111bc8aa96d31ae3c223acc9d0edcc59c6c2bab4","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 147,"production": 1,"technosphere": 101},"identity": ["Pesticide unspecified, at regional storehouse","Pesticide unspecified, at regional storehouse","CH","kilogram"],"inventory_sha256": "72ce90428489623c4d8656a882e357bb8ed6998d37e3c4563f8b7f318f83d978","metadata_sha256": "417bbd590e9b99e20336a59d270e99fc7fb925d31dcdf26a460ca392bde5bc2f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 33},"identity": ["Sugar beets IP, at farm","Sugar beets IP, at farm","CH","kilogram"],"inventory_sha256": "66dd0451b967bb54704747a6c8196722fce2f606454397fd02bea259227813e2","metadata_sha256": "6e2c177df96cf7e6d4d3cf93aab75050faf9effa22d243224a218c9c90c2ec56","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "fresh cleaned and dressed sugar beet planting seed at the regional storehouse",
       "fingerprint": "4519dda89fae2b6b34d6e88b2c0c3bfd05f12ecb162d740b76a01f09cc62e230",
-      "reason": "Both references supply seed for sowing. The Swiss sugar beet seed inventory needs evidence as a proxy for the source seed grade and production geography.",
+      "reason": "The exact supplier is the sole producer behind the previously scoped sugar beet seed market. Both references supply fresh seed for sowing after preparation, at the regional storehouse rather than as raw beet or untreated farm seed. Building and dressing-agent quantities agree. The source uses conventional beet and adds a separate pesticide packaging exchange, while the native reference uses Swiss integrated beet and separately represents inbound lorry transport. Preserve the nominal fresh kilogram for generic dressed seed. Do not infer identical seed coatings, pellet weight, moisture specification or packaging impacts. The market approval remains limited to its existing foreground. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.scribd.com/document/1035785503/ACV-ECOINVENT-AGRICULTURE-200712-frischknecht-jungbluth-overview-methodology-ecoinvent2-001-060 (Nemecek and Kägi, agricultural inventory reference boundaries).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 6},"identity": ["sugar beet seed production, for sowing","sugar beet seed, for sowing","GLO","kilogram"],"inventory_sha256": "8472037005f3f142599a8b55894aeaf52700a7514733bcc85bba8e1dec83c12c","metadata_sha256": "a9c0c9320833185441a0157d58ccfc7744bf02bbe71ea11330420c57b3b228bd","reference_outputs": [[1.0,true]]
         },
@@ -397207,10 +397241,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "specialised wool-farm fleece mapped to co-produced fleece",
+      "disposition": "reject",
+      "family": "wool-oriented husbandry versus wool from meat-oriented husbandry",
       "fingerprint": "d1fb863351cc08eec1c4d6824f71290c422e83f126410307ac71afc16886aba4",
-      "reason": "Both describe greasy fleece at the farm, but the source models a dedicated wool system with a different amount of live sheep co-produced. Confirm that the same fleece quality and husbandry function warrant using the meat-oriented UVEK model. Similar underlying input ratios alone cannot resolve the specified farming purpose.",
+      "reason": "Both references provide unwashed fleece at the farm gate and use the same nominal annual fleece yield. The wool-oriented system models sheep kept for fleece over several years with a much smaller annual slaughter output. The native reference instead allocates the livestock system for meat and its fleece coproduct. Native allocated grazing land and direct methane per kilogram are roughly half those of the exact wool-oriented source. The difference is tied to the production purpose and livestock turnover, not a different fleece washing boundary or a change of units. Do not transfer the approval for the meat-oriented source to the wool-oriented inventory or infer a generic scaling of one indicator. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://ecoquery.ecoinvent.org/3.3/undefined/dataset/138460 (wool-oriented system); https://miljogiraff.se/app/uploads/2025/11/Investigating-products-made-from-Swedish-wool-with-LCA-Part-of-the-Swedish-Wool-Initative_Final-report_2025-10-31.pdf#page=19 (comparison of the two production purposes).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 31,"production": 1,"technosphere": 12},"identity": ["sheep production, for wool","sheep fleece in the grease","US","kilogram"],"inventory_sha256": "9d924b5a0253ab41e56433a489f5983957f0b768a6f9219a0bc7f8e7beb535ff","metadata_sha256": "74b8897b7b2eb5fb8338de518f1808a2b886e61ac76d0f43f755820d0bbc2e63","reference_outputs": [[1.0,true]]
         },
@@ -535349,10 +535383,34 @@
       }
     },
     "bp-dfbe906dab680ed5": {
-      "disposition": "pending",
-      "family": "asparagus market crown and delivery review",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 30},"identity": ["asparagus seedling production, for planting","asparagus seedling, for planting","FR","unit"],"inventory_sha256": "62497500760bf13872e47814f7dc9d90b845f6449b756b064dbad23089047571","metadata_sha256": "ebf858168607ab0ba2bfb81b52ebeca5d41670abad1c616c91a3bf821bad3143","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 49,"production": 1,"technosphere": 172},"identity": ["asparagus seedling production, for planting","asparagus seedling, for planting","RoW","unit"],"inventory_sha256": "4c478ef34f512289f822866ed6b96b3a7b1cf29815ef3e8f12bf73201ee03eae","metadata_sha256": "a2286f2ebc22adc25b4cf9df6279c7a638c02549aa9ae389e8ff1fcb763b690e","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for transport, freight, light commercial vehicle, fleet average","transport, freight, light commercial vehicle, fleet average","GLO","ton kilometer"],"inventory_sha256": "996dfc2b04d5387b0d8b57e2cbe46e2a57a3bdc1e6920364dba6f2512a6513c0","metadata_sha256": "7b971a39e281f567526849cafd8441fda4eb33e256e996c4c13a4393f4e6b729","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 147,"production": 1,"technosphere": 101},"identity": ["Pesticide unspecified, at regional storehouse","Pesticide unspecified, at regional storehouse","RER","kilogram"],"inventory_sha256": "0a8e33c0bf10c3296106b11f8845b144748ea911df0e5241a084c47d7e6603d6","metadata_sha256": "cdaee90b347c92ce20885729e0c2e157055cc102c7665eba6c88cb8fed1d3ecf","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 5},"identity": ["Transport, aircraft, freight, long-haul","Transport, aircraft, freight, long-haul","RER","ton kilometer"],"inventory_sha256": "56415299fc4c0e81e3c7e4419fb8f2155867119d7a455d8928f198703b7434bd","metadata_sha256": "624f99d402cdc80488c8bb5e39661f616b39c6e08d8b0c9a873e8cb6f44f69a0","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average","Transport, freight, lorry, 32t-40t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b","metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","CH","ton kilometer"],"inventory_sha256": "0dcfbc7b3fad9bfa100696eda53f9c9fa6a7b004c05152938b41641339b51a65","metadata_sha256": "7da5249d00f42244612354a7970c6d47eef823d021de982935db8dd22b0f84b2","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "plantable asparagus crown market does not match the documented native nursery delivery",
       "fingerprint": "1bdc7739172e7730341768b68245a9c7dedc957dd369a568c2a35cb63d2ab1c3",
-      "reason": "Both models cover a planting unit with delivery. The source market combines French and rest-of-world crown production and allocates delivery to road, train and inland barge. UVEK models a global open-field seedling and transport to the farm using a different set of modes, including aircraft and ocean shipping. Do not assume the two delivery models are interchangeable. Verify the importance and role of the native freight and check that the output is a comparable transplantable crown before approval. Evidence: https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=35 (Figures 5–6) and the exact read-only local inventories.",
+      "reason": "The source supplies a counted transplantable crown from French and rest-of-world nurseries with road, train and inland barge delivery. The native global process counts an open-field seedling and embeds air and ocean freight. Its exact pesticide and some inbound freight demands also differ from the public seedling inventory table. The published report does not reconcile those differences or establish the same nursery and delivery boundary. Do not assume all counted seedlings are equivalent to the documented crowns, modify native exchanges, or layer the source freight on top of the already delivered native record. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories; https://www.bafu.admin.ch/dam/de/sd-web/sVzjkodDvSwz/report_lca_strawberry_asparagus.pdf#page=36 (Figures 5–6, seedling inventory and transport).",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for asparagus seedling, for planting","asparagus seedling, for planting","GLO","unit"],"inventory_sha256": "a813a1c25ff9f48fc762bf8959e0a8ff4a36e36b7b55745414e1e1409f7a3f99","metadata_sha256": "1aab94221d930f8129cabc2003d2055acc1fa6ee27e6c6d3086af4bff2f58756","reference_outputs": [[1.0,true]]
         },

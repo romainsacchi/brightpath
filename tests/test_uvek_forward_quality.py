@@ -3337,6 +3337,41 @@ def test_generic_mineral_coproducts_and_cutoff_bagasse_ash_keep_mass():
     assert doc.data == original
 
 
+def test_seed_producers_map_by_fresh_mass_without_approving_unverified_crop_and_fleece_links():
+    cases = (
+        ("bp-9bf9b4dbaba7a35d", "Maize seed IP, at farm", 2.0),
+        ("bp-a0ae10b1c038114c", "Sugar beet seed IP, at regional storehouse", 3.0),
+    )
+    rejected = (
+        "bp-293ac2c8a797ad8f",
+        "bp-a40962ef1ffdc963",
+        "bp-5105cc2ca958d021",
+        "bp-5a7832a71391a35c",
+        "bp-dfbe906dab680ed5",
+    )
+    quality = uvek_quality.load_uvek_quality_review()["decisions"]
+    assert all(quality[key]["confidence"] == "medium" for key, *_ in cases)
+    doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": amount} for key, _, amount in cases))
+    original = deepcopy(doc.data)
+    policy = MigrationPolicy.permissive()
+    outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert outcome.succeeded, outcome.report.to_json()
+    (out,) = outcome.value.data
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in out["exchanges"][1:]] == [
+        (name, "CH", "kilogram", amount) for _, name, amount in cases
+    ]
+    assert doc.data == original
+
+    blocked = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in rejected))
+    outcome = execute_background_migration(blocked, TARGET, PackageCatalogProvider(), policy)
+    assert not outcome.succeeded and outcome.value is blocked and not outcome.report.changes
+    assert {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in outcome.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    } == dict.fromkeys(rejected, "reject")
+
+
 def test_reviewed_wood_and_converting_markets_preserve_their_service_units():
     cases = (
         ("bp-7e9acd563f4ca634", "Sawnwood, softwood, raw, at saw", "CH", "cubic meter", 1.5),
