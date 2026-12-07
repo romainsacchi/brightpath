@@ -88517,10 +88517,26 @@
       }
     },
     "bp-21396a759bfb685a": {
-      "disposition": "pending",
-      "family": "rare-earth concentrate beneficiation boundary",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for sodium silicate, spray powder, 80%","sodium silicate, spray powder, 80%","RoW","kilogram"],"inventory_sha256": "762d09b683e91b34b1104b283d27509264ac5050b6f06e7878a09ef37f3d8496","metadata_sha256": "3f3e97f92bbe634cccf560869d3237635602fc23801cb4348064880cc46056ae","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, generic","sulfidic tailings, generic","GLO","kilogram"],"inventory_sha256": "3054e6037779363d3adafcb211e8951e293537539927bfc2106fe6e5a6689205","metadata_sha256": "ab9e3f7c273750566749385a41c1dfb5f81a91a4c4080259970cc452722e237a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 28},"identity": ["market for sulfuric acid","sulfuric acid","RoW","kilogram"],"inventory_sha256": "bbea361d7838ac28d3e21616e2626e69e9314ae4c6151493dac603fd82662c17","metadata_sha256": "ff9d2e9e14f420ef1791bc6ab7881a0ed8458b7dcca4d48aa6688b54aea8fffa","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Hydrochloric acid, 30% in H2O, at plant","Hydrochloric acid, 30% in H2O, at plant","RER","kilogram"],"inventory_sha256": "5bf09c2abf0cc6f016914b03964ae13cdd1650de52d638921643ee684430f8d5","metadata_sha256": "107d7b144d4effb58e54c5a694dce49788b6de085b8f049229ac61fea7cbd51f","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 8},"identity": ["Soda, powder, at plant","Soda, powder, at plant","RER","kilogram"],"inventory_sha256": "65e65564999ff101d2849978d7777f9490b482f74da48d152e42289ac146f228","metadata_sha256": "2bc567e12b71bfaf2a80630f16787333bfcc8261d5cd81d41a1a5eb21817f473","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Steam, for chemical processes, at plant","Steam, for chemical processes, at plant","RER","kilogram"],"inventory_sha256": "ba0f7ea2b31a7918ad24cc03d139ec3040c098e1350067c94d14e5c192f4080b","metadata_sha256": "710e73607e36b3601e05fd466a9c398fbc9c0fb0efc7aa0c70c951babe81b2af","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "Sichuan beneficiation not verified by same-grade chemical proxy",
       "fingerprint": "77b525cb7b845d274616031bafd1d08ae7aee8af93dcafb0565465cabde87e4e",
-      "reason": "Both target 70 percent rare-earth oxide concentrate from bastnaesite. The source describes physical separation. The target uses substantial acid, alkali and steam. The stage represented by the chemical treatment needs confirmation.",
+      "reason": "Both endpoints report 70% rare earth oxides in a bastnaesite concentrate. The Sichuan source tracks surface mining, physical beneficiation and separate tailings and process wastewater treatment. The UVEK estimate instead adds hydrochloric acid, soda and steam without explaining the purpose of the acid at this stage and without equivalent waste treatment links. The cited Sichuan process distinguishes its physical beneficiation from downstream chemical extraction. Do not assume a different acid and waste boundary is the same mine and beneficiation service just because both report the same concentrate grade. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.mdpi.com/2071-1050/13/23/13205 (Sichuan beneficiation and downstream extraction, Figure 1).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 41,"production": 1,"technosphere": 11},"identity": ["rare earth element mine operation and beneficiation, bastnaesite ore","rare earth oxide concentrate, 70% REO","CN-SC","kilogram"],"inventory_sha256": "d9cbbe3715a3c8d1e9a170ae6eb264ae51a3927823bb6652905dc275b493d1cc","metadata_sha256": "609d84e74c22b3f3fd0bee9902b5aa07d1a6826990be5dc6351f19d1a1d04fe3","reference_outputs": [[1.0,true]]
         },
@@ -163729,10 +163745,20 @@
       }
     },
     "bp-415c1b892554aba2": {
-      "disposition": "pending",
-      "family": "mineral concentrate specification or mining route",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for mine infrastructure, open cast, ilmenite from hard-rock ore","mine infrastructure, open cast, ilmenite from hard-rock ore","GLO","unit"],"inventory_sha256": "fd971e970e462c2993d040247cec728faf1cc004dde4d3f2974dd9e8755918c2","metadata_sha256": "2092626f8f1fef9c32c4f227bb95d3b47e96def20a9c801c0c497cfccb4500e6","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for recultivation, ilmenite mine","recultivation, ilmenite mine","GLO","square meter"],"inventory_sha256": "47273828dff4c173c6836d08f4b458a3538aae0dd31de6f343d4e847a08a3d56","metadata_sha256": "11bb3221999dabfe4a871158bd6e4b3c6e4b3cbbd6bf57a0560c93436b522484","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 3},"identity": ["Mine, bauxite","Mine, bauxite","GLO","unit"],"inventory_sha256": "2beadba9fca61187185cba21c02c3b743c1970f4e5fa3e558fa7a5f14ea5fd4e","metadata_sha256": "55c33eb0decf9da2f19af0410675c899f1fa20c806fdd36f9e6c527de1c70f17","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 1},"identity": ["Recultivation, bauxite mine","Recultivation, bauxite mine","GLO","square meter"],"inventory_sha256": "9a673a30b55039062759799e981bfcbff5b2c6a711e61bb227e06932556e83fe","metadata_sha256": "7fbac1221735ffe04654b730162ddbbb721b91afba2f71b298364887ad729a26","reference_outputs": [[1.0,true]],"role": "target"
+        }
+      ],
+      "disposition": "reject",
+      "family": "hard-rock ilmenite not equivalent to a heavy-mineral sand operation",
       "fingerprint": "3611537be03cb36adb9d070a09b27e53a25e1b2c139588598cbc9c8028810c07",
-      "reason": "Both give 54 percent titanium dioxide ilmenite. The source is blasted hard-rock ore with magnetite separation. UVEK uses heavy mineral sands. The applicability of the sands model to the specified hard-rock production needs confirmation.",
+      "reason": "Both supply ilmenite of the same nominal titanium dioxide grade. The source models extraction of hard-rock ore and joint recovery with magnetite, including mine blasting and its own land restoration. The native candidate separates ilmenite, rutile and zircon from Australian heavy mineral sands, uses a different mine and land-restoration proxy, and allocates burdens across different coproducts. Matching the nominal grade alone does not preserve the named mining route. The separate approved use of the quarry restoration service remains unchanged. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://pubs.usgs.gov/pp/1802/t/pp1802t.pdf#page=16 (Tellnes and Allard Lake); https://www.ga.gov.au/education/minerals-energy/australian-mineral-facts/titanium (Australian mineral sands).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 16},"identity": ["ilmenite - magnetite mine operation","ilmenite, 54% titanium dioxide","GLO","kilogram"],"inventory_sha256": "966386366cee9b6e74ef7ec0581c0d426aeb913eff9a8f925978b7f58592f167","metadata_sha256": "5cfe3387b9e94e86b699041bfd196e1722284a045b8e358183a6951da1a07610","reference_outputs": [[1.0,true]]
         },
@@ -223051,10 +223077,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "antimony recovery and slag pathways need confirmation",
+      "disposition": "reject",
+      "family": "antimony smelting slag pathways are not a lead slag proxy",
       "fingerprint": "4ee5ac6eb36c7d27b2ceb919d0cfd06ec005514ff71708b2b49204b45912407f",
-      "reason": "Both are estimates of Chinese metallic antimony made from stibnite with a lead smelting proxy. The source sends two distinct antimony slags to treatment and the native inventory sends a surrogate lead slag to residual landfill. Check which recovery and disposal stages each covers and whether the current native proxy remains adequate.",
+      "reason": "Both references supply metallic antimony from a Chinese stibnite model with inherited lead-smelting approximations. The exact source now follows two antimony-specific slag streams, each sent to its own residual landfill treatment through a waste market with collection freight. The native inventory instead disposes of a much smaller single lead-smelter slag stream and does not account for those waste compositions or collection. Reject the unrestricted refinery link, not merely because the slag masses differ. Do not treat these modeled waste streams as metal recovery credits or apply the candidate to antimony oxide. The rest-of-world source inherits the Chinese process basis, including both slag streams. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.sciencedirect.com/science/article/pii/S0048969719323344 (Chinese antimony flow accounting); https://doi.org/10.3390/su151813947 (distinct smelting residues).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 66},"identity": ["antimony production","antimony","RoW","kilogram"],"inventory_sha256": "8d57a66c3e8e5ba4f75da9aad4918801a78cd94f9787da94e511627ebdd12211","metadata_sha256": "9e11f075a983b6c1471e72abb6a87b1429074d1a7e9d58f3f4b65f5b5aa491cb","reference_outputs": [[1.0,true]]
         },
@@ -306038,10 +306064,10 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "toner-magnetite-precipitation",
+      "disposition": "reject",
+      "family": "toner magnetite proxy does not close its iron or effluent balance",
       "fingerprint": "d7b536c7edd6a3fc7dc60ec7faf289089bda2a6bd356ac78d481248f996e616d",
-      "reason": "Both explicitly provide magnetite for use as a magnetic toner carrier. The native inventory uses a rough stoichiometric model with a different sulfate and caustic balance. The handling of the precipitation effluent needs verification.",
+      "reason": "Both references are rough models of magnetite for magnetic toner. The only native iron feed is ferrous sulfate. Even if it is fully anhydrous and all of its iron is recovered, it cannot supply the iron in the stated kilogram of magnetite. The native candidate also does not record the precipitation sulfate effluent found in the source or an equivalent treatment. Reject the literal one-for-one substitute. Do not repair a missing iron and effluent balance with a conversion factor or by treating mineral magnetite as precipitated toner feed. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 8},"identity": ["magnetite production","magnetite","GLO","kilogram"],"inventory_sha256": "124f0430cd6c50571feb309a09af6fa9712360e3ccad1c1e9e2d2fe323a2805d","metadata_sha256": "ce76429a2756eb7ebb5cf91bedd2fcc2c3b10f380cb72f37459a820d5a1ff533","reference_outputs": [[1.0,true]]
         },
@@ -341208,10 +341234,10 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "antimony recovery and slag pathways need confirmation",
+      "disposition": "reject",
+      "family": "antimony smelting slag pathways are not a lead slag proxy",
       "fingerprint": "845f089e111cd894a4b666ea713e12211b35a478946002bdae5e3d7081941b37",
-      "reason": "Both are estimates of Chinese metallic antimony made from stibnite with a lead smelting proxy. The source sends two distinct antimony slags to treatment and the native inventory sends a surrogate lead slag to residual landfill. Check which recovery and disposal stages each covers and whether the current native proxy remains adequate.",
+      "reason": "Both references supply metallic antimony from a Chinese stibnite model with inherited lead-smelting approximations. The exact source now follows two antimony-specific slag streams, each sent to its own residual landfill treatment through a waste market with collection freight. The native inventory instead disposes of a much smaller single lead-smelter slag stream and does not account for those waste compositions or collection. Reject the unrestricted refinery link, not merely because the slag masses differ. Do not treat these modeled waste streams as metal recovery credits or apply the candidate to antimony oxide. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.sciencedirect.com/science/article/pii/S0048969719323344 (Chinese antimony flow accounting); https://doi.org/10.3390/su151813947 (distinct smelting residues).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 11},"identity": ["antimony production","antimony","CN","kilogram"],"inventory_sha256": "02e63965341e26fb4e65150fe88a6d6d1df636cfd7164e4086ac5ca14b028b6f","metadata_sha256": "8767cf21f7d2e9265f3bd2d06bf515cc4c294d02013206462c23e53663553cf8","reference_outputs": [[1.0,true]]
         },
@@ -351183,15 +351209,25 @@
     },
     "bp-8fbce4259e9caaed": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for spent solvent mixture","spent solvent mixture","RoW","kilogram"],"inventory_sha256": "b289b107c2ce7b93ef87ffc9a6549b84e1602f721c4abbd71d2c1e6144d87704","metadata_sha256": "1a7cb6d90234d4b0e70668c2464de3aac1c644b68d6fc475bcecae6769ec4eee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, generic","sulfidic tailings, generic","GLO","kilogram"],"inventory_sha256": "3054e6037779363d3adafcb211e8951e293537539927bfc2106fe6e5a6689205","metadata_sha256": "ab9e3f7c273750566749385a41c1dfb5f81a91a4c4080259970cc452722e237a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 13},"identity": ["rare earth element mine operation and beneficiation, bastnaesite and monazite ore","rare earth oxide concentrate, 50% REO","CN-NM","kilogram"],"inventory_sha256": "64faa1fa5641e42861fd8d8df1e64e0a3a6032628c1ef26a0dd2ae11acddc947","metadata_sha256": "bd1974d1607d53f6b875570c1ccec9f824d37314068dbd35f7de69c020381749","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 20},"identity": ["Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "21fde9602a5331dcf170d88623bdaad806a676c551565466be03caf087e30bfc","metadata_sha256": "026522d6e7b7cb553fa93b51ae80a9c871aa8611cc1e812469d73f8cd1f62f79","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 13},"identity": ["Rare earth concentrate, 70% REO, from bastnasite, at beneficiation","Rare earth concentrate, 70% REO, from bastnasite, at beneficiation","CN","kilogram"],"inventory_sha256": "01e3f8deb9d7e92f6bd5083850e72523db5350a0288eaff5161804cc964c54b1","metadata_sha256": "fd04957c12b775c27c60e08bc77769717baa84055a8fa651b907d4e3e1f6d165","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Bayan Obo separation route unresolved",
+      "disposition": "reject",
+      "family": "native bastnaesite refining is not the specified Bayan Obo mixed-ore route",
       "fingerprint": "01b86de3c0903916caf64a92bc84cbed4b69715bd08bda58b9aa62be45a7261b",
-      "reason": "The plant output is neodymium oxide in both databases. The source models a 50% concentrate from the Bayan Obo bastnasite and monazite ore mix. The native sulphuric-acid model uses 70% bastnasite concentrate. The refining and residue boundary of this proxy has not been verified.",
+      "reason": "The source represents Baotou acid roasting, leaching, chloride conversion, solvent extraction and calcination starting from a 50% oxide concentrate of mixed bastnaesite and monazite. The candidate starts from native 70% bastnaesite concentrate and uses different reagent, delivery, wastewater and residue assumptions. The mineral and coproduct mix differs, and the named source procedure is not an unrestricted oxide commodity. Do not promote the common output name into an approval for this producer route. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.irena.org/-/media/Files/IRENA/Agency/Technical-Papers/IRENA_Rare_Earth_Elements_2022.pdf#page=31 (mixed Bayan Obo ore and product separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 25},"identity": ["rare earth oxides production, from rare earth oxide concentrate, 50% REO","neodymium oxide","CN-NM","kilogram"],"inventory_sha256": "4514a15ebed64672caabaeb2952ae9b0467ceed1b80906d27e38414e31d3307d","metadata_sha256": "c696c23bd8f8c8250c143bb647378b974b5c36374bd6c4208b0d075fdd3d831b","reference_outputs": [[1.0,true]]
         },
@@ -367038,15 +367074,25 @@
     },
     "bp-9718c15b0028305a": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for spent solvent mixture","spent solvent mixture","RoW","kilogram"],"inventory_sha256": "b289b107c2ce7b93ef87ffc9a6549b84e1602f721c4abbd71d2c1e6144d87704","metadata_sha256": "1a7cb6d90234d4b0e70668c2464de3aac1c644b68d6fc475bcecae6769ec4eee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, generic","sulfidic tailings, generic","GLO","kilogram"],"inventory_sha256": "3054e6037779363d3adafcb211e8951e293537539927bfc2106fe6e5a6689205","metadata_sha256": "ab9e3f7c273750566749385a41c1dfb5f81a91a4c4080259970cc452722e237a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 13},"identity": ["rare earth element mine operation and beneficiation, bastnaesite and monazite ore","rare earth oxide concentrate, 50% REO","CN-NM","kilogram"],"inventory_sha256": "64faa1fa5641e42861fd8d8df1e64e0a3a6032628c1ef26a0dd2ae11acddc947","metadata_sha256": "bd1974d1607d53f6b875570c1ccec9f824d37314068dbd35f7de69c020381749","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 20},"identity": ["Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "21fde9602a5331dcf170d88623bdaad806a676c551565466be03caf087e30bfc","metadata_sha256": "026522d6e7b7cb553fa93b51ae80a9c871aa8611cc1e812469d73f8cd1f62f79","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 13},"identity": ["Rare earth concentrate, 70% REO, from bastnasite, at beneficiation","Rare earth concentrate, 70% REO, from bastnasite, at beneficiation","CN","kilogram"],"inventory_sha256": "01e3f8deb9d7e92f6bd5083850e72523db5350a0288eaff5161804cc964c54b1","metadata_sha256": "fd04957c12b775c27c60e08bc77769717baa84055a8fa651b907d4e3e1f6d165","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Bayan Obo separation route unresolved",
+      "disposition": "reject",
+      "family": "native bastnaesite refining is not the specified Bayan Obo mixed-ore route",
       "fingerprint": "80dd2f7bec6df9f2d3733fc8023063375ff54a7d81078739a67fdde099094e47",
-      "reason": "The plant output is lanthanum oxide in both databases. The source models a 50% concentrate from the Bayan Obo bastnasite and monazite ore mix. The native sulphuric-acid model uses 70% bastnasite concentrate. The refining and residue boundary of this proxy has not been verified.",
+      "reason": "The source represents Baotou acid roasting, leaching, chloride conversion, solvent extraction and calcination starting from a 50% oxide concentrate of mixed bastnaesite and monazite. The candidate starts from native 70% bastnaesite concentrate and uses different reagent, delivery, wastewater and residue assumptions. The mineral and coproduct mix differs, and the named source procedure is not an unrestricted oxide commodity. Do not promote the common output name into an approval for this producer route. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.irena.org/-/media/Files/IRENA/Agency/Technical-Papers/IRENA_Rare_Earth_Elements_2022.pdf#page=31 (mixed Bayan Obo ore and product separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 25},"identity": ["rare earth oxides production, from rare earth oxide concentrate, 50% REO","lanthanum oxide","CN-NM","kilogram"],"inventory_sha256": "367b361fd16dfc660cc9829e20242439d572266af5bcf1c1f54042506445c967","metadata_sha256": "0121a9ef31590d544259b809d31aca6bbbed7cadd399ce45d20a8f75d3e60bff","reference_outputs": [[1.0,true]]
         },
@@ -385309,15 +385355,25 @@
     },
     "bp-9f015c97780b21df": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for spent solvent mixture","spent solvent mixture","RoW","kilogram"],"inventory_sha256": "b289b107c2ce7b93ef87ffc9a6549b84e1602f721c4abbd71d2c1e6144d87704","metadata_sha256": "1a7cb6d90234d4b0e70668c2464de3aac1c644b68d6fc475bcecae6769ec4eee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, generic","sulfidic tailings, generic","GLO","kilogram"],"inventory_sha256": "3054e6037779363d3adafcb211e8951e293537539927bfc2106fe6e5a6689205","metadata_sha256": "ab9e3f7c273750566749385a41c1dfb5f81a91a4c4080259970cc452722e237a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 13},"identity": ["rare earth element mine operation and beneficiation, bastnaesite and monazite ore","rare earth oxide concentrate, 50% REO","CN-NM","kilogram"],"inventory_sha256": "64faa1fa5641e42861fd8d8df1e64e0a3a6032628c1ef26a0dd2ae11acddc947","metadata_sha256": "bd1974d1607d53f6b875570c1ccec9f824d37314068dbd35f7de69c020381749","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 20},"identity": ["Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "21fde9602a5331dcf170d88623bdaad806a676c551565466be03caf087e30bfc","metadata_sha256": "026522d6e7b7cb553fa93b51ae80a9c871aa8611cc1e812469d73f8cd1f62f79","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 13},"identity": ["Rare earth concentrate, 70% REO, from bastnasite, at beneficiation","Rare earth concentrate, 70% REO, from bastnasite, at beneficiation","CN","kilogram"],"inventory_sha256": "01e3f8deb9d7e92f6bd5083850e72523db5350a0288eaff5161804cc964c54b1","metadata_sha256": "fd04957c12b775c27c60e08bc77769717baa84055a8fa651b907d4e3e1f6d165","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "mixed rare-earth oxide concentration unresolved",
+      "disposition": "reject",
+      "family": "native bastnaesite refining is not the specified Bayan Obo mixed-ore route",
       "fingerprint": "336f7451fc16c51866aa3ff18595d84c2ec85f603aec2ff83a9f706a875d45b3",
-      "reason": "Both references represent a combined stream of samarium, europium and gadolinium oxides. The UVEK basis is 94% total rare-earth oxide by mass. The grade and oxide proportions of the Bayan Obo reference need verification.",
+      "reason": "The source represents Baotou acid roasting, leaching, chloride conversion, solvent extraction and calcination starting from a 50% oxide concentrate of mixed bastnaesite and monazite. The candidate starts from native 70% bastnaesite concentrate and uses different reagent, delivery, wastewater and residue assumptions. The mineral and coproduct mix differs, and the named source procedure is not an unrestricted oxide commodity. Do not promote the common output name into an approval for this producer route. The native mixed concentrate is specified at 94% total oxides. The two exact inventories do not establish a common total oxide and individual-metal mass basis for the blend. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.irena.org/-/media/Files/IRENA/Agency/Technical-Papers/IRENA_Rare_Earth_Elements_2022.pdf#page=31 (mixed Bayan Obo ore and product separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 25},"identity": ["rare earth oxides production, from rare earth oxide concentrate, 50% REO","samarium-europium-gadolinium oxide","CN-NM","kilogram"],"inventory_sha256": "719593c1057525cdf48495274e4f13011ad07e95232f9a9f13d0a546b7b691a3","metadata_sha256": "0ba58e6859525fe8a9b14f066d042584e1ed128811b4897db77b2d018a210330","reference_outputs": [[1.0,true]]
         },
@@ -533243,15 +533299,25 @@
     },
     "bp-de94ba8b3194486f": {
       "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for spent solvent mixture","spent solvent mixture","RoW","kilogram"],"inventory_sha256": "b289b107c2ce7b93ef87ffc9a6549b84e1602f721c4abbd71d2c1e6144d87704","metadata_sha256": "1a7cb6d90234d4b0e70668c2464de3aac1c644b68d6fc475bcecae6769ec4eee","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, generic","sulfidic tailings, generic","GLO","kilogram"],"inventory_sha256": "3054e6037779363d3adafcb211e8951e293537539927bfc2106fe6e5a6689205","metadata_sha256": "ab9e3f7c273750566749385a41c1dfb5f81a91a4c4080259970cc452722e237a","reference_outputs": [[-1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 43,"production": 1,"technosphere": 3},"identity": ["market for wastewater, average","wastewater, average","RoW","cubic meter"],"inventory_sha256": "3d47aeec16eb705fbcf1fd3f979efb80395b84f5283199ee8888209bbbdb803b","metadata_sha256": "22d9f76e0f9b352c60108c9cc063a72799b05704fea9acce95f5e027119ee05b","reference_outputs": [[-1.0,true]],"role": "source"
+        },
         {"exchange_counts": {"biosphere": 27,"production": 1,"technosphere": 13},"identity": ["rare earth element mine operation and beneficiation, bastnaesite and monazite ore","rare earth oxide concentrate, 50% REO","CN-NM","kilogram"],"inventory_sha256": "64faa1fa5641e42861fd8d8df1e64e0a3a6032628c1ef26a0dd2ae11acddc947","metadata_sha256": "bd1974d1607d53f6b875570c1ccec9f824d37314068dbd35f7de69c020381749","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"biosphere": 52,"production": 1,"technosphere": 20},"identity": ["Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","Disposal, solvents mixture, 16.5% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "21fde9602a5331dcf170d88623bdaad806a676c551565466be03caf087e30bfc","metadata_sha256": "026522d6e7b7cb553fa93b51ae80a9c871aa8611cc1e812469d73f8cd1f62f79","reference_outputs": [[1.0,true]],"role": "target"
+        },
+        {"exchange_counts": {"biosphere": 77,"production": 1},"identity": ["Disposal, sulfidic tailings, off-site","Disposal, sulfidic tailings, off-site","GLO","kilogram"],"inventory_sha256": "59fbf34182ed51b79774799d1b1aa280e6adaa18db6c0a198df90396e1aa0a72","metadata_sha256": "a1f581a4f647aa9807c48eb6a17e44708638582aa50ccf5eb6b5e1b622dee9a5","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 29,"production": 1,"technosphere": 13},"identity": ["Rare earth concentrate, 70% REO, from bastnasite, at beneficiation","Rare earth concentrate, 70% REO, from bastnasite, at beneficiation","CN","kilogram"],"inventory_sha256": "01e3f8deb9d7e92f6bd5083850e72523db5350a0288eaff5161804cc964c54b1","metadata_sha256": "fd04957c12b775c27c60e08bc77769717baa84055a8fa651b907d4e3e1f6d165","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "pending",
-      "family": "Bayan Obo separation route unresolved",
+      "disposition": "reject",
+      "family": "native bastnaesite refining is not the specified Bayan Obo mixed-ore route",
       "fingerprint": "4cf55b1203eb82df910b6e37aa4c4a752010cda90014e9eff608cec08d114972",
-      "reason": "The plant output is praseodymium oxide in both databases. The source models a 50% concentrate from the Bayan Obo bastnasite and monazite ore mix. The native sulphuric-acid model uses 70% bastnasite concentrate. The refining and residue boundary of this proxy has not been verified.",
+      "reason": "The source represents Baotou acid roasting, leaching, chloride conversion, solvent extraction and calcination starting from a 50% oxide concentrate of mixed bastnaesite and monazite. The candidate starts from native 70% bastnaesite concentrate and uses different reagent, delivery, wastewater and residue assumptions. The mineral and coproduct mix differs, and the named source procedure is not an unrestricted oxide commodity. Do not promote the common output name into an approval for this producer route. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories. https://www.irena.org/-/media/Files/IRENA/Agency/Technical-Papers/IRENA_Rare_Earth_Elements_2022.pdf#page=31 (mixed Bayan Obo ore and product separation).",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 14,"production": 1,"technosphere": 25},"identity": ["rare earth oxides production, from rare earth oxide concentrate, 50% REO","praseodymium oxide","CN-NM","kilogram"],"inventory_sha256": "b45fa7a1dbe199a73ae0b7fa577979946b7ad202c99e9ca371c68977900f8d8b","metadata_sha256": "261ac473f0eeb3d8afdfab914b0b02e957b6ac10e9debd40f26616c1f143fe32","reference_outputs": [[1.0,true]]
         },

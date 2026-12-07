@@ -18397,3 +18397,30 @@ def test_gold_refinery_feed_and_mine_capacity_cannot_be_assumed():
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_mineral_candidates_require_compatible_process_and_waste_boundaries():
+    cases = {
+        "bp-8b7e46beaa41d567": "antimony-specific slag streams",
+        "bp-5aa7678a2cda687f": "antimony-specific slag streams",
+        "bp-415c1b892554aba2": "Australian heavy mineral sands",
+        "bp-7bd1cf119aa529a6": "cannot supply the iron",
+        "bp-21396a759bfb685a": "without equivalent waste treatment links",
+        "bp-9718c15b0028305a": "mixed bastnaesite and monazite",
+        "bp-8fbce4259e9caaed": "mixed bastnaesite and monazite",
+        "bp-de94ba8b3194486f": "mixed bastnaesite and monazite",
+        "bp-9f015c97780b21df": "individual-metal mass basis",
+    }
+    original = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 1.0} for key in cases))
+    before = deepcopy(original.data)
+    result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is original and not result.report.changes
+    assert original.data == before
+    issues = {
+        issue.details["rule_id"]: issue
+        for issue in result.report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked"
+    }
+    assert issues.keys() == cases.keys()
+    for key, fragment in cases.items():
+        assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message

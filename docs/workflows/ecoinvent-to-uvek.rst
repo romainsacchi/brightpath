@@ -14128,10 +14128,13 @@ hydrated crystals, so those utilities do not represent production of
 the anhydrous salt. One kilogram of the ideal dodecahydrate contains
 about 0.431 kilograms of anhydrous-equivalent salt. Rescaling by that
 fraction accounts for active mass, not for dehydration or the extra
-bound water entering the coating bath. A helper still needs a finishing
-balance for the dry product or evidence that the original recipe used
-hydrate on an active-mass basis and accounted for its water. Neither
-balance justifies reinstating the current link.
+bound water entering the coating bath. The archived exchange comments
+for both coatings explicitly describe a dry cleaner engineering proxy
+and account for the separate caustic solution's water. They do not
+identify a hydrated trisodium phosphate grade. A helper therefore needs
+a finishing balance for the dry product, or a separately reviewed
+reformulation of the foreground water balance. Neither public balance
+justifies reinstating the current link.
 The Hongwang environmental assessment supplies an independent check on
 dry product grade. Its phosphorus balance is consistent with a 98%
 anhydrous product. But it reports that salt as one output of a joint

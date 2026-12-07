@@ -966,6 +966,15 @@ It does not verify the source concentrate's solution beneficiation or
 boron content. The separate reviewed anhydrous borax powder links are
 unchanged.
 
+The native mineral candidates reviewed for antimony, hard-rock ilmenite,
+toner magnetite and selected rare-earth operations remain blocked. The
+antimony case substitutes lead slag for separate antimony wastes. The
+ilmenite candidate mines mineral sands rather than hard rock. The native
+toner magnetite balance does not supply enough iron from its recorded
+ferrous sulfate and does not account for the precipitation effluent.
+The rare-earth candidates do not verify the Sichuan beneficiation
+boundary or the named Bayan Obo mixed-ore refining route.
+
 Older PET markets and polyester transfer
 ----------------------------------------
 
