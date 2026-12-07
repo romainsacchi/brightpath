@@ -23335,11 +23335,18 @@ some potassium comes from nitrate and compound fertilisers that the
 native mix does not represent. In both cases, the native supplier's
 climate and freshwater eutrophication scores are lower than the
 source's. This is not a substitute for a specified fertiliser grade.
-Eight other country markets do not use this proxy because a larger
-share of their potassium comes from nitrate or compound fertilisers
-with different production and nutrient allocation. Australia, the
-Netherlands and Peru remain open. These decisions change neither the
-amount of K2O requested nor the foreground field application.
+The European average is not used for markets whose potassium supply
+includes a substantial share of nitrate or compound fertilisers with
+different production and nutrient allocation. That includes Australia,
+the Netherlands and Peru. Peru also draws on raw potash salt. UVEK has
+a separate potassium nitrate inventory, but nitrate is not in its
+average and there is no native 15-15-15 compound nutrient inventory.
+Adding nitrate alone would not close the mix. These decisions change
+neither the amount of K2O requested nor the foreground field application.
+`Kägi et al., UVEK nutrient mix inventory
+<https://www.bafu.admin.ch/dam/de/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf#page=40>`_,
+`ecoinvent fertiliser supply boundaries
+<https://support.ecoinvent.org/agriculture-fishery-and-animal-husbandry>`_.
 
 The global 1 MW and 5 MW wood-chip furnace markets and their Swiss and
 rest-of-world producers use the matching Swiss UVEK equipment inventories.
@@ -23581,8 +23588,8 @@ The product review retains matching ammonium chloride and sulfuric acid from
 viscose, documenting differences in inputs, allocation and geography. It
 rejects mappings that substitute vegetables for coffee beans, preservative
 production for wood-treatment operations, and bundled internet use for
-laptop-only operation. The remaining regional potassium fertiliser mixes
-still need evidence that the European proxy preserves their intended use. The deep geothermal drilling
+laptop-only operation. The European potassium fertiliser proxy is
+restricted to the approved generic mixes. The deep geothermal drilling
 links still need evidence that the UVEK borehole inventory from a carbon
 storage study represents the depth and design of the source wells.
 `Volkart, Bauer and Boulet (2013) <https://doi.org/10.1016/j.ijggc.2013.03.003>`__.
