@@ -263,6 +263,10 @@ source flows. The written Excel workbook was read back and checked.
 For 3.10.1 to 3.8 consequential, the in-memory result validated all 20,772
 suppliers and 4,362 elementary flows, with 2,881 local suppliers and 339
 distinct source flows. Neither test omitted a nonzero exchange.
+The 3.13 to 3.1 cut-off stress test also completed in memory without omissions.
+It kept 11,982 suppliers locally and 6,040 distinct flows in the source
+biosphere. All 384,367 exchange amounts and their uncertainty fields survived
+the conversion and link validation.
 
 Older linked formats still need separate attention. The 3.7.1 to 3.1
 cut-off audit found usable local files for 2,126 additional suppliers, but
