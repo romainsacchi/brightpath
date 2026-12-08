@@ -284,3 +284,69 @@ def test_supplier_formatting_keeps_spelling_geography_unit_and_known_product_uui
     other = ("procédé de purification", *new[1:])
     ambiguous = DowngradeCandidates(technosphere=TechnosphereCatalog(profile, {old, other}))
     assert ambiguous.supplier(new) is None
+
+
+def test_documented_passenger_car_reordering_preserves_fuel_class_size_and_role():
+    source = "transport, passenger, car, natural gas, small size, EURO 4"
+    older = "transport, passenger car, small size, natural gas, EURO 4"
+    producer = (older, older, "RER", "kilometer")
+    market = (f"market for {older}", *producer[1:])
+    candidates = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.10.1", "cutoff"), {producer, market})
+    )
+    assert candidates.supplier((source, source, "RER", "kilometer")).identity == producer
+    assert candidates.supplier((f"market for {source}", source, "RER", "kilometer")).identity == market
+    for different in (
+        "petrol, small size, EURO 4",
+        "natural gas, large size, EURO 4",
+        "natural gas, small size, EURO 5",
+    ):
+        changed = "transport, passenger, car, " + different
+        assert candidates.supplier((changed, changed, "RER", "kilometer")) is None
+    assert candidates.supplier((source, source, "RER", "person kilometer")) is None
+    same_release = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.11", "cutoff"), {producer})
+    )
+    assert same_release.supplier((source, source, "RER", "kilometer")) is None
+
+
+def test_documented_small_refrigerated_aggregation_keeps_refrigerant_and_freezing_mode():
+    old_name = "transport, freight, small lorry with refrigeration machine, EURO3, R134a refrigerant, freezing to generic market"
+    new_name = old_name.replace("EURO3", "EURO 3")
+    old_product = "transport, freight, lorry with refrigeration machine, freezing"
+    new_product = "transport, freight, lorry with refrigeration machine, diesel, freezing, fleet average"
+    older = (old_name, old_product, "GLO", "ton kilometer")
+    candidates = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.10.1", "cutoff"), {older})
+    )
+    assert candidates.supplier((new_name, new_product, "GLO", "ton kilometer")).identity == older
+    assert candidates.supplier((new_name, new_product.replace("freezing", "cooling"), "GLO", "ton kilometer")) is None
+    assert candidates.supplier((new_name.replace("R134a", "CO2"), new_product, "GLO", "ton kilometer")) is None
+    assert candidates.supplier((new_name.replace("EURO 3", "EURO 4"), new_product, "GLO", "ton kilometer")) is None
+
+
+def test_documented_helicopter_labels_cannot_mix_hours_with_landing_takeoff_cycles():
+    hours = ("transport, helicopter", "transport, helicopter", "GLO", "hour")
+    cycle_name = "transport, helicopter, LTO cycle"
+    cycles = (cycle_name, cycle_name, "GLO", "unit")
+    candidates = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.10.1", "cutoff"), {hours, cycles})
+    )
+    source = "transport, helicopter, kerosene"
+    assert candidates.supplier((source, source, "GLO", "hour")).identity == hours
+    assert candidates.supplier((source, source, "GLO", "unit")) is None
+    assert candidates.supplier((source + ", LTO cycle", source + ", LTO cycle", "GLO", "unit")).identity == cycles
+
+
+def test_documented_lorry_rename_tolerates_punctuation_only_in_the_service_labels():
+    new_name = (
+        "transport, freight, lorry with refrigeration machine, 7.5-16 ton, diesel, EURO 3,CO2, liq. ref., cooling"
+    )
+    new_product = new_name.replace(",CO2,", ", CO2,")
+    old = "transport, freight, lorry with refrigeration machine, 7.5-16 ton, EURO3, carbon dioxide, liquid refrigerant, cooling"
+    identity = (old, old, "GLO", "ton kilometer")
+    candidates = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.10.1", "cutoff"), {identity})
+    )
+    assert candidates.supplier((new_name, new_product, "GLO", "ton kilometer")).identity == identity
+    assert candidates.supplier((new_name, new_product.replace("cooling", "freezing"), "GLO", "ton kilometer")) is None

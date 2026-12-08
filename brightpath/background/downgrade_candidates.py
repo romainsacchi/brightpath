@@ -353,6 +353,79 @@ def _legacy_transport_label(label):
     return prefix + _LEGACY_TRANSPORT_LABELS.get(suffix, suffix)
 
 
+_PASSENGER_CAR = re.compile(
+    r"transport, passenger, car, (diesel|natural gas|petrol), (small|medium|large) size, (EURO [3-5])"
+)
+_CAR_FLEET = re.compile(r"transport, passenger, (car(?:, EURO [3-5]| with internal combustion engine)?), fleet average")
+_SMALL_REFRIGERATED_LORRY = re.compile(
+    r"transport, freight, small lorry with refrigeration machine, EURO ([3-6]), "
+    r"(CO2|R134a) refrigerant, (cooling|freezing) to generic market"
+)
+_EXTRA_311_TRANSPORT_NAMES = {
+    ("kilometer", "transport, passenger, car, electric"): "transport, passenger car, electric",
+    (
+        "kilometer",
+        "transport, passenger, car, liquefied petroleum gas, medium size, EURO 5",
+    ): "transport, passenger car, medium size, liquefied petroleum gas, EURO 5",
+    (
+        "ton kilometer",
+        "transport, freight, sea, tanker for liquid goods other than petroleum and liquefied natural gas, HFO",
+    ): "transport, freight, sea, tanker for liquid goods other than petroleum and liquefied natural gas",
+    ("person kilometer", "transport, passenger, aircraft, unspecified"): "transport, passenger aircraft, unspecified",
+    (
+        "person kilometer",
+        "transport, passenger, aircraft, all distances to generic market for transport, passenger, aircraft, unspecified",
+    ): "transport, passenger aircraft, all distances to generic market for transport, passenger aircraft, unspecified",
+    **{
+        (
+            "ton kilometer",
+            f"transport, freight, sea, tanker for {cargo}, heavy fuel oil",
+        ): f"transport, freight, sea, tanker for {cargo}"
+        for cargo in ("liquefied natural gas", "liquid goods other than petroleum and liquefied natural gas")
+    },
+}
+
+
+def _legacy_311_transport_gap_labels(name, product, unit):
+    """Reverse narrowly scoped transport renames documented for ecoinvent 3.11."""
+    if unit == "ton kilometer" and (match := _SMALL_REFRIGERATED_LORRY.fullmatch(name)):
+        standard, refrigerant, mode = match.groups()
+        prefix = "transport, freight, lorry with refrigeration machine"
+        if product == f"{prefix}, diesel, {mode}, fleet average":
+            return (
+                f"transport, freight, small lorry with refrigeration machine, EURO{standard}, "
+                f"{refrigerant} refrigerant, {mode} to generic market",
+                f"{prefix}, {mode}",
+            )
+
+    def legacy(label):
+        prefix = next((prefix for prefix in MARKET_PREFIXES if label.startswith(prefix)), "")
+        suffix = label.removeprefix(prefix)
+        if unit == "kilometer":
+            if match := _PASSENGER_CAR.fullmatch(suffix):
+                fuel, size, standard = match.groups()
+                return f"{prefix}transport, passenger car, {size} size, {fuel}, {standard}"
+            if match := _CAR_FLEET.fullmatch(suffix):
+                return f"{prefix}transport, passenger {match[1]}"
+        if unit == "ton kilometer" and suffix.startswith("transport, freight, lorry with refrigeration machine"):
+            corrected = suffix.replace("refrigeration machine. ", "refrigeration machine, ").replace(",CO2,", ", CO2,")
+            if _REFRIGERATED_LORRY.fullmatch(corrected):
+                return prefix + _legacy_transport_label(corrected)
+        if unit == "hour" and suffix == "transport, helicopter, kerosene":
+            return prefix + "transport, helicopter"
+        if unit == "unit" and suffix == "transport, helicopter, kerosene, LTO cycle":
+            return prefix + "transport, helicopter, LTO cycle"
+        return prefix + _EXTRA_311_TRANSPORT_NAMES.get((unit, suffix), suffix)
+
+    older_name, older_product = legacy(name), legacy(product)
+    if (
+        name == product == "transport, passenger, car, liquefied petroleum gas, medium size, EURO 5"
+        and unit == "kilometer"
+    ):
+        older_name = older_name.replace("liquefied petroleum gas,", "liquefied petroleum gas (LPG),")
+    return older_name, older_product
+
+
 def _supplier_label_key(identity):
     name, product, location, unit = identity
     return tuple(unicodedata.normalize("NFC", " ".join(label.split())) for label in (name, product)) + (location, unit)
@@ -458,11 +531,16 @@ class DowngradeCandidates:
                     truncated = self._truncated_markets.get((product, unit, location), ())
                     if len(truncated) == 1:
                         return DowngradeCandidate(truncated[0], "same_product_legacy_truncated_market")
+        if self._legacy_311_labels:
+            return self._documented_311_supplier_rename(identity, extra_transport=True)
         return None
 
-    def _documented_311_supplier_rename(self, identity):
+    def _documented_311_supplier_rename(self, identity, *, extra_transport=False):
         name, product, original_location, unit = identity
-        if unit in {"ton kilometer", "person kilometer", "kilometer"}:
+        if extra_transport:
+            old_name, old_product = _legacy_311_transport_gap_labels(name, product, unit)
+            basis = "documented_transport_rename"
+        elif unit in {"ton kilometer", "person kilometer", "kilometer"}:
             old_name, old_product = map(_legacy_transport_label, (name, product))
             basis = "documented_transport_rename"
         elif unit in {"kilogram", "cubic meter"} and name in _METAL_WASTE_ACTIVITIES:

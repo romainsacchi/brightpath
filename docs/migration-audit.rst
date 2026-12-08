@@ -394,6 +394,20 @@ versus freezing, vehicle class and supplier role remain separate. A legacy
 truncated market name is allowed only if the full reference product and unit
 match and identify a single market in the chosen geography.
 
+A further review of Tables 1 and 2 covers missing fleet-average and
+fuel/size/emission-class passenger cars, small refrigerated lorry
+aggregation activities, and selected aircraft, helicopters and tankers.
+It keeps the service type, unit and any fuel, vehicle or refrigeration
+details used to identify the older service. These rules only fill gaps
+left by the existing rules.
+
+For the adjacent 3.11 → 3.10.1 step, the audit recovered 91 supplier
+identities in each of the four system models, or 364 across the four
+catalogs. None changed the receiving geography or replaced an existing
+decision. The runtime verified these links against the exact older catalogs
+and kept all exchange amounts and recorded uncertainty fields.
+
+
 Another 122 link instances differed only in Unicode composition or
 whitespace. The force option accepts this only for a unique match with the
 same geography and unit, and never overrides a conflicting known product UUID.
