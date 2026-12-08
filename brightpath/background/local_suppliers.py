@@ -1,6 +1,6 @@
 """Attach selected, user-provided linked ecoinvent suppliers before downgrading."""
 
-from collections import deque
+from collections import Counter, deque
 from math import isfinite
 from pathlib import Path
 from uuid import UUID
@@ -13,8 +13,10 @@ from brightpath.background.downgrade_candidates import (
     forced_downgrade_contexts,
 )
 from brightpath.background.forced_downgrade import _choose, _correspondence_maps, _identity, _read_catalog
+from brightpath.core.reports import Issue, Severity, StageKind, StageReport
 from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml, _stable_uuid
 from brightpath.profiles.ecoinvent import ECOSPOLD_SYSTEM_MODELS
+from brightpath.units import normalize_unit
 
 
 def _supplier_directory(directory):
@@ -126,7 +128,23 @@ def attach_local_suppliers(document, directory, target, provider, *, snapshot=Fa
     are eligible. This stage does not apply the migration or copy files elsewhere.
     The snapshot option uses the archived numerical amounts without formulas.
     """
-    source = document.context.background
+    data = document.data
+    files = _attach_local_supplier_data(
+        data,
+        document.database_name,
+        document.context.background,
+        directory,
+        target,
+        provider,
+        snapshot=snapshot,
+        overrides=overrides,
+    )
+    return (document.replace(data=data), files) if files else (document, ())
+
+
+def _attach_local_supplier_data(
+    data, database_name, source, directory, target, provider, *, snapshot, overrides, foreground_targets=()
+):
     if len(forced_downgrade_contexts(source, target)) != 2 or source.technosphere == target.technosphere:
         raise ValueError("Local suppliers require one adjacent technosphere downgrade step.")
     root = _supplier_directory(directory)
@@ -138,8 +156,8 @@ def attach_local_suppliers(document, directory, target, provider, *, snapshot=Fa
         matched.update(rule.source for rule in overrides.replacements if rule.axis == "technosphere")
     model = source.technosphere.system_model
     source_by_reference = {reference: identity for identity, reference in newer.references.items()}
-    data = document.data
     known = {_identity(dataset, "technosphere") for dataset in data}
+    known.update((*key[:-1], normalize_unit(key[-1])) for key in foreground_targets)
     queue = deque(data)
     imported = {}
     files = []
@@ -159,6 +177,12 @@ def attach_local_suppliers(document, directory, target, provider, *, snapshot=Fa
             if not path.is_file():
                 continue
             dataset = _read_supplier(path, key, reference, model, source_by_reference, snapshot=snapshot)
+            if source.biosphere.version != source.technosphere.version and any(
+                exchange["type"] == "biosphere" for exchange in dataset["exchanges"]
+            ):
+                raise ValueError(
+                    "An archive supplier's elementary flows must enter at their original biosphere release."
+                )
             # A linked release can have several files with the same activity UUID
             # but different reference products. Foreground IDs must be unique.
             local_id = _stable_uuid("local-ecoinvent-supplier", source.technosphere.label(), *reference)
@@ -171,12 +195,40 @@ def attach_local_suppliers(document, directory, target, provider, *, snapshot=Fa
             files.append(path.resolve())
 
     if not imported:
-        return document, ()
+        return ()
     for dataset in data:
         for exchange in dataset.get("exchanges", ()):
             if exchange.get("type") not in {"technosphere", "substitution"}:
                 continue
             if reference := imported.get(_identity(exchange, "technosphere")):
                 exchange.pop("input", None)
-                exchange.update(activity=reference[0], flow=reference[1], database=document.database_name)
-    return document.replace(data=data), tuple(files)
+                exchange.update(activity=reference[0], flow=reference[1], database=database_name)
+    return tuple(files)
+
+
+def _local_supplier_stage(data, files, source, target):
+    ignored, snapshot_counts = 0, Counter()
+    for row in data[-len(files) :] if files else ():
+        metadata = row["ecospold2"]
+        ignored += metadata.get("ignored_zero_placeholders", 0)
+        snapshot_counts.update(metadata.get("fixed_amount_snapshot", {}))
+    issues = ()
+    metrics = {
+        "source": source.technosphere.version,
+        "target": target.technosphere.version,
+        "suppliers_carried_forward_as_foreground": len(files),
+        "zero_placeholders_excluded": ignored,
+    }
+    if snapshot_counts:
+        metrics["fixed_amount_snapshot"] = dict(snapshot_counts)
+        issues = (
+            Issue(
+                Severity.WARNING,
+                "migration.local_supplier_fixed_snapshot",
+                "Imported local suppliers use the archived numerical amounts. Formulas and unused zero rows "
+                "with uncertainty are not carried across.",
+                StageKind.RECONCILE,
+                details=dict(snapshot_counts),
+            ),
+        )
+    return StageReport(StageKind.RECONCILE, label="local ecoinvent suppliers", issues=issues, metrics=metrics)

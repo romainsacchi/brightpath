@@ -408,11 +408,14 @@ Background validation and migration
 
 .. autofunction:: brightpath.background.plan_background_migration
 
-.. py:function:: brightpath.background.execute_background_migration(document, target, provider, policy=MigrationPolicy.strict(), *, foreground_technosphere_targets=())
+.. py:function:: brightpath.background.execute_background_migration(document, target, provider, policy=MigrationPolicy.strict(), foreground_technosphere_targets=(), *, local_supplier_archives=None, local_supplier_snapshot=False)
 
    Validate, plan, transactionally execute, and verify one background
    migration. Returns an ``OperationResult`` containing the committed document
-   or the unchanged source on policy failure.
+   or the unchanged source on policy failure. For forced ecoinvent downgrades,
+   ``local_supplier_archives`` maps exact source version strings to extracted
+   linked EcoSpold2 directories. Each archive is used only on its own step.
+   ``local_supplier_snapshot`` uses evaluated amounts for all carried suppliers.
 
 Capability discovery
 --------------------

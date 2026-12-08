@@ -1,4 +1,5 @@
 import json
+import re
 from uuid import UUID
 
 import pytest
@@ -342,3 +343,99 @@ def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch):
     assert sum(artifact["role"] == "local_supplier" for artifact in sidecar["artifacts"]) == 2
     stage = next(stage for stage in sidecar["report"]["stages"] if stage["label"] == "local ecoinvent suppliers")
     assert stage["issues"][0]["code"] == "migration.local_supplier_fixed_snapshot"
+
+
+def test_cli_uses_each_local_archive_only_on_its_adjacent_step(tmp_path, monkeypatch):
+    inventory, first_archive, middle, base = _setup(tmp_path)
+    target = BackgroundContext(
+        TechnosphereProfile("ecoinvent", "3.11", "cutoff"), BiosphereProfile("ecoinvent", "3.11")
+    )
+    final_key = ("legacy input production", "legacy input", "CH", "kilogram")
+    final_ref = (str(UUID(int=21)), str(UUID(int=22)))
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            base.load_technosphere(inventory.context.background.technosphere),
+            TechnosphereCatalog(
+                middle.technosphere, {KEYS[2], final_key}, references={KEYS[2]: REFS[2], final_key: final_ref}
+            ),
+            TechnosphereCatalog(target.technosphere, {final_key}, references={final_key: final_ref}),
+        ],
+        biosphere=[
+            BiosphereCatalog(profile, set())
+            for profile in (
+                inventory.context.background.biosphere,
+                middle.biosphere,
+                target.biosphere,
+            )
+        ],
+    )
+    second_archive = tmp_path / "second"
+    second_archive.mkdir()
+    previous = (first_archive / f"{REFS[1][0]}_{REFS[1][1]}.spold").read_text()
+    substitutions = {
+        REFS[1][0]: REFS[2][0],
+        REFS[1][1]: REFS[2][1],
+        REFS[2][0]: final_ref[0],
+        REFS[2][1]: final_ref[1],
+        KEYS[1][0]: KEYS[2][0],
+        KEYS[1][1]: KEYS[2][1],
+        KEYS[2][1]: final_key[1],
+    }
+    # Replace simultaneously, since the next file uses identifiers already
+    # present as the earlier file's input.
+    new_supplier = re.sub("|".join(map(re.escape, substitutions)), lambda m: substitutions[m[0]], previous)
+    (second_archive / f"{REFS[2][0]}_{REFS[2][1]}.spold").write_text(new_supplier)
+    pipeline = InventoryPipeline(default_adapter_registry(), provider)
+    monkeypatch.setattr(cli, "_application_services", lambda: (pipeline, provider))
+    source, output = tmp_path / "source.xlsx", tmp_path / "target.xlsx"
+    write_brightway_excel(inventory, source)
+    flags = [
+        "migrate-background",
+        str(source),
+        str(output),
+        "--target-technosphere-family",
+        "ecoinvent",
+        "--target-technosphere-version",
+        "3.11",
+        "--target-technosphere-system-model",
+        "cutoff",
+        "--target-biosphere-family",
+        "ecoinvent",
+        "--target-biosphere-version",
+        "3.11",
+        "--force-ecoinvent-downgrade",
+        "--require-complete-downgrade",
+        "--local-suppliers",
+        str(first_archive),
+    ]
+    assert cli.main(flags) == cli.EXIT_MIGRATION
+    assert not output.exists()
+    assert cli.main([*flags, "--local-suppliers-at", "3.10.1", str(second_archive)]) == cli.EXIT_MIGRATION
+    assert not output.exists()
+    assert cli.main([*flags, "--local-suppliers-at", "3.12", str(second_archive)]) == cli.EXIT_SUCCESS
+    result = load_brightway_excel(output)
+    assert [row["name"] for row in result.data] == ["foreground", *(key[0] for key in KEYS)]
+    assert [row["exchanges"][1]["amount"] for row in result.data] == [2, 0.75, 0.75, 0.75]
+    assert result.data[-1]["exchanges"][1]["name"] == final_key[0]
+    sidecar = json.loads(output.with_name(f"{output.name}.downgrade-report.json").read_text())
+    stages = [s["metrics"] for s in sidecar["report"]["stages"] if s["label"] == "local ecoinvent suppliers"]
+    assert [(s["source"], s["target"], s["suppliers_carried_forward_as_foreground"]) for s in stages] == [
+        ("3.13", "3.12", 2),
+        ("3.12", "3.11", 1),
+    ]
+    assert sum(artifact["role"] == "local_supplier" for artifact in sidecar["artifacts"]) == 3
+
+
+def test_explicit_external_foreground_is_not_replaced_by_local_archived_supplier(tmp_path):
+    inventory, archive, target, provider = _setup(tmp_path)
+    policy = MigrationPolicy(force_ecoinvent_downgrade=True, require_complete_downgrade=True)
+    result = execute_background_migration(
+        inventory,
+        target,
+        provider,
+        policy,
+        foreground_technosphere_targets=[(*KEYS[0][:-1], "kg")],
+        local_supplier_archives={"3.13": archive},
+    )
+    assert result.succeeded and result.value.data == inventory.data
+    assert "local_supplier_files" not in result.report.metadata

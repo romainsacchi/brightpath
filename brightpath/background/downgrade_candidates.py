@@ -103,9 +103,12 @@ def forced_downgrade_contexts(source, target):
     route = [source]
     ti = bi = 0
     while ti < len(tech) or bi < len(bio):
-        tech_order = ecoinvent_release_order(tech[ti].version) if ti < len(tech) else ()
-        bio_order = ecoinvent_release_order(bio[bi].version) if bi < len(bio) else ()
         prior = route[-1]
+        # Start together when both axes leave the same release. In particular,
+        # an APOS archive for 3.9.1 still has 3.9.1 elementary flows even
+        # though its next technosphere is 3.8, not 3.9.
+        tech_order = ecoinvent_release_order(prior.technosphere.version) if ti < len(tech) else ()
+        bio_order = ecoinvent_release_order(prior.biosphere.version) if bi < len(bio) else ()
         next_tech = tech[ti] if tech_order and tech_order >= bio_order else prior.technosphere
         next_bio = bio[bi] if bio_order and bio_order >= tech_order else prior.biosphere
         ti += next_tech != prior.technosphere

@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections import Counter
 from contextlib import redirect_stdout
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -14,14 +13,10 @@ from typing import Callable, Iterable, Sequence
 
 from brightpath.adapters import ArtifactKind, default_adapter_registry
 from brightpath.background.catalogs import (
-    CatalogIntegrityError,
-    CatalogNotFoundError,
     CatalogProvider,
     catalog_provider_from_environment,
 )
-from brightpath.background.downgrade_candidates import forced_downgrade_contexts
 from brightpath.background.execution import execute_background_migration
-from brightpath.background.local_suppliers import attach_local_suppliers
 from brightpath.capabilities import capability_snapshot
 from brightpath.core.audit import ArtifactDigest, digest_artifact, write_report_sidecar
 from brightpath.core.context import (
@@ -171,6 +166,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--local-suppliers",
         type=Path,
         help="Carry reachable suppliers with no downgrade match from local linked EcoSpold2 files.",
+    )
+    migrate.add_argument(
+        "--local-suppliers-at",
+        nargs=2,
+        metavar=("VERSION", "DIRECTORY"),
+        action="append",
+        help="Carry reachable suppliers from the linked EcoSpold2 archive for an exact step source. Repeat per step.",
     )
     migrate.add_argument(
         "--local-supplier-snapshot",
@@ -435,10 +437,11 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
         allow_heuristic_mapping=arguments.allow_heuristic_mapping,
         force_ecoinvent_downgrade=arguments.force_ecoinvent_downgrade,
     )
-    if arguments.local_suppliers is not None and not migration_policy.force_ecoinvent_downgrade:
-        raise _UsageError("--local-suppliers requires --force-ecoinvent-downgrade.")
-    if arguments.local_supplier_snapshot and arguments.local_suppliers is None:
-        raise _UsageError("--local-supplier-snapshot requires --local-suppliers.")
+    has_archives = arguments.local_suppliers is not None or bool(arguments.local_suppliers_at)
+    if has_archives and not migration_policy.force_ecoinvent_downgrade:
+        raise _UsageError("Local supplier archives require --force-ecoinvent-downgrade.")
+    if arguments.local_supplier_snapshot and not has_archives:
+        raise _UsageError("--local-supplier-snapshot requires a local supplier archive.")
     override_paths = tuple(path.expanduser().resolve() for path in (arguments.downgrade_overrides or ()))
     if (
         override_paths
@@ -478,71 +481,35 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
 
     document = read_result.value
     reports: tuple[tuple[str, OperationReport], ...] = (("read", read_result.report),)
-    if arguments.local_suppliers is not None:
-        try:
-            route = forced_downgrade_contexts(document.context.background, target)
-            if len(route) < 2:
-                raise ValueError("Local suppliers require an older technosphere target.")
-            document, local_files = attach_local_suppliers(
-                document,
-                arguments.local_suppliers,
-                route[1],
-                provider,
-                snapshot=arguments.local_supplier_snapshot,
-                overrides=migration_policy.overrides_for_downgrade_step(route[0], route[1]),
-            )
-        except (OSError, ValueError, CatalogIntegrityError, CatalogNotFoundError) as error:
-            stage = StageReport(
-                StageKind.RECONCILE,
-                label="local ecoinvent suppliers",
-                issues=(Issue(Severity.ERROR, "migration.local_supplier_invalid", str(error), StageKind.RECONCILE),),
-            )
-            reports += (("local_suppliers", OperationReport(OperationKind.MIGRATE, stages=(stage,))),)
-            report = _combine_reports(OperationKind.MIGRATE, reports, arguments)
-            payload = _operation_payload("migrate-background", reports, None, dry_run=arguments.dry_run)
-            return _finish(arguments, payload, report, EXIT_MIGRATION, artifact_paths=input_artifacts)
+    archive_options = {}
+    if has_archives:
+        archives = {}
+        if arguments.local_suppliers is not None:
+            archives[document.context.background.technosphere.version] = arguments.local_suppliers
+        for version, directory in arguments.local_suppliers_at or ():
+            if version in archives:
+                raise _UsageError(f"Multiple supplier archives were specified for ecoinvent {version}.")
+            archives[version] = Path(directory)
+        archive_options = {
+            "local_supplier_archives": archives,
+            "local_supplier_snapshot": arguments.local_supplier_snapshot,
+        }
+    stock_catalog = _simapro_stock_configuration(arguments, target_format=document.context.format.format_id)
+    migration_result = execute_background_migration(
+        document, target, provider, policy=migration_policy, **archive_options
+    )
+    migration_report = migration_result.report
+    if paths := migration_report.metadata.get("local_supplier_files"):
+        local_files = tuple(dict.fromkeys(map(Path, paths)))
         for output in (arguments.destination if not arguments.dry_run else None, arguments.report):
             if output is not None and output.expanduser().resolve() in local_files:
                 raise _UsageError("The output and report must not overwrite a local supplier file.")
         input_artifacts += tuple(("local_supplier", path) for path in local_files)
-        ignored, snapshot_counts = 0, Counter()
-        for row in document.data[-len(local_files) :] if local_files else ():
-            metadata = row["ecospold2"]
-            ignored += metadata.get("ignored_zero_placeholders", 0)
-            snapshot_counts.update(metadata.get("fixed_amount_snapshot", {}))
-        findings = ()
-        metrics = {
-            "suppliers_carried_forward_as_foreground": len(local_files),
-            "zero_placeholders_excluded": ignored,
-        }
-        if snapshot_counts:
-            metrics["fixed_amount_snapshot"] = dict(snapshot_counts)
-            findings = (
-                Issue(
-                    Severity.WARNING,
-                    "migration.local_supplier_fixed_snapshot",
-                    "Imported local suppliers use the archived numerical amounts. Formulas and unused zero rows "
-                    "with uncertainty are not carried across.",
-                    StageKind.RECONCILE,
-                    details=dict(snapshot_counts),
-                ),
-            )
-        stage = StageReport(
-            StageKind.RECONCILE,
-            label="local ecoinvent suppliers",
-            issues=findings,
-            metrics=metrics,
+        migration_report = replace(
+            migration_report,
+            metadata={key: val for key, val in migration_report.metadata.items() if key != "local_supplier_files"},
         )
-        reports += (("local_suppliers", OperationReport(OperationKind.MIGRATE, stages=(stage,))),)
-
-    stock_catalog = _simapro_stock_configuration(arguments, target_format=document.context.format.format_id)
-    migration_result = execute_background_migration(
-        document,
-        target,
-        provider,
-        policy=migration_policy,
-    )
-    reports += (("migration", migration_result.report),)
+    reports += (("migration", migration_report),)
     if not migration_result.succeeded:
         report = _combine_reports(OperationKind.MIGRATE, reports, arguments)
         payload = _operation_payload(

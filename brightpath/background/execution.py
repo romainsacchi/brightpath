@@ -7,6 +7,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from copy import deepcopy
 from dataclasses import replace
 from itertools import pairwise
+from pathlib import Path
 from typing import Any
 
 from brightpath.background.catalogs import (
@@ -18,6 +19,7 @@ from brightpath.background.catalogs import (
 from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 from brightpath.background.downgrade_candidates import forced_downgrade_contexts
 from brightpath.background.forced_downgrade import apply_forced_downgrade
+from brightpath.background.local_suppliers import _attach_local_supplier_data, _local_supplier_stage
 from brightpath.background.migration import (
     UVEK_IMPORT_SOURCE,
     MigrationAxis,
@@ -91,6 +93,9 @@ def execute_background_migration(
     provider: CatalogProvider,
     policy: MigrationPolicy = _STRICT_POLICY,
     foreground_technosphere_targets: Iterable[TechnosphereIdentity] = (),
+    *,
+    local_supplier_archives: Mapping[str, Path] | None = None,
+    local_supplier_snapshot: bool = False,
 ) -> OperationResult[InventoryDocument]:
     """Validate, plan, execute, and verify one background migration.
 
@@ -105,11 +110,23 @@ def execute_background_migration(
     :param policy: Explicit migration and validation decisions.
     :param foreground_technosphere_targets: Additional foreground identities
         that should not be resolved against a background catalog.
+    :param local_supplier_archives: Extracted linked archives keyed by each
+        exact technosphere source version on a forced downgrade route.
+    :param local_supplier_snapshot: Use fixed archived amounts when carrying
+        local suppliers, dropping their editable formulas and parameters.
     :return: The committed document, or the original document on failure,
         paired with an immutable operation report.
     """
 
-    return _execute_background_migration(document, target, provider, policy, foreground_technosphere_targets)
+    return _execute_background_migration(
+        document,
+        target,
+        provider,
+        policy,
+        foreground_technosphere_targets,
+        local_supplier_archives=local_supplier_archives,
+        local_supplier_snapshot=local_supplier_snapshot,
+    )
 
 
 def _execute_background_migration(
@@ -122,6 +139,8 @@ def _execute_background_migration(
     authored_resources=False,
     exact_uvek_source=False,
     uvek_handoff=False,
+    local_supplier_archives=None,
+    local_supplier_snapshot=False,
 ):
     _validate_arguments(document, target, provider, policy)
     foreground_targets = _foreground_targets(foreground_technosphere_targets)
@@ -132,6 +151,12 @@ def _execute_background_migration(
         return _plan_background_migration(
             source, target, policy, compose_uvek_import=not authored_resources, uvek_handoff=uvek_handoff
         )
+
+    archives = dict(local_supplier_archives or {})
+    if archives and not policy.force_ecoinvent_downgrade:
+        raise ValueError("Local supplier archives require a forced ecoinvent downgrade.")
+    if local_supplier_snapshot and not archives:
+        raise ValueError("A local supplier snapshot requires a source archive.")
 
     if policy.force_ecoinvent_downgrade:
         source_biosphere_databases = {name for _, name in policy.retain_source_biosphere_at}
@@ -153,11 +178,55 @@ def _execute_background_migration(
         stages.append(plan.report)
         if not plan.executable:
             return _result(document, source, target, policy, stages, committed=False)
+        route = forced_downgrade_contexts(source, target)
+        if archives:
+            available_sources = {
+                origin.technosphere.version
+                for origin, destination in pairwise(route)
+                if origin.technosphere != destination.technosphere
+            }
+            if unused := sorted(set(archives) - available_sources):
+                issue = Issue(
+                    Severity.ERROR,
+                    "migration.local_supplier_route_mismatch",
+                    "Local supplier archives must use exact technosphere source versions on the route.",
+                    StageKind.MIGRATION_PLANNING,
+                    details={"version_not_on_route": unused},
+                )
+                stages.append(StageReport(StageKind.MIGRATION_PLANNING, issues=(issue,)))
+                return _result(document, source, target, policy, stages, committed=False)
         if not plan.requires_migration:
             return _result(document, source, target, policy, stages, committed=True)
         data = document.data
-        route = forced_downgrade_contexts(source, target)
+        supplier_files = []
         for origin, destination in pairwise(route):
+            if origin.technosphere != destination.technosphere and origin.technosphere.version in archives:
+                try:
+                    files = _attach_local_supplier_data(
+                        data,
+                        document.database_name,
+                        origin,
+                        archives[origin.technosphere.version],
+                        destination,
+                        provider,
+                        snapshot=local_supplier_snapshot,
+                        overrides=policy.overrides_for_downgrade_step(origin, destination),
+                        foreground_targets=foreground_targets,
+                    )
+                except (OSError, ValueError, CatalogIntegrityError, CatalogNotFoundError) as error:
+                    issue = Issue(
+                        Severity.ERROR,
+                        "migration.local_supplier_invalid",
+                        str(error),
+                        StageKind.RECONCILE,
+                        details={"source": origin.technosphere.version, "target": destination.technosphere.version},
+                    )
+                    stages.append(StageReport(StageKind.RECONCILE, label="local ecoinvent suppliers", issues=(issue,)))
+                    return _result(
+                        document, source, target, policy, stages, committed=False, supplier_files=supplier_files
+                    )
+                supplier_files.extend(files)
+                stages.append(_local_supplier_stage(data, files, origin, destination))
             stage = apply_forced_downgrade(
                 data,
                 origin,
@@ -169,9 +238,9 @@ def _execute_background_migration(
             )
             stages.append(stage)
             if stage.has_errors:
-                return _result(document, source, target, policy, stages, committed=False)
+                return _result(document, source, target, policy, stages, committed=False, supplier_files=supplier_files)
         candidate = document.replace(data=data, context=replace(document.context, background=target))
-        return _result(candidate, source, target, policy, stages, committed=True)
+        return _result(candidate, source, target, policy, stages, committed=True, supplier_files=supplier_files)
 
     # A model mismatch is a route constraint, independent of link validation.
     # Refuse it before loading catalogs or materializing foreground helpers.
@@ -1796,6 +1865,7 @@ def _result(
     stages: Sequence[StageReport],
     *,
     committed: bool,
+    supplier_files: Iterable[Path] = (),
 ) -> OperationResult[InventoryDocument]:
     if not committed:
         stages = tuple(
@@ -1816,6 +1886,7 @@ def _result(
                 "target": _context_details(target),
                 "policy": policy.to_dict(),
                 "committed": committed,
+                **({"local_supplier_files": tuple(str(path) for path in supplier_files)} if supplier_files else {}),
             },
         ),
     )

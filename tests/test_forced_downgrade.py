@@ -454,6 +454,8 @@ def test_force_pinpoints_model_specific_release_boundaries():
     plan = plan_background_migration(start, finish, FORCE)
     assert [s.target_version for s in plan.technosphere_steps] == ["3.8"]
     assert [s.target_version for s in plan.biosphere_steps] == ["3.9", "3.8"]
+    route = forced_downgrade_contexts(start, finish)
+    assert route[1].technosphere.version == "3.8" and route[1].biosphere.version == "3.9"
     assert not plan_background_migration(context("3.1", "cutoff"), context("3.01", "cutoff"), FORCE).executable
 
 

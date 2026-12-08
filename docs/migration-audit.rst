@@ -197,13 +197,31 @@ that have no automatic or reviewed override match in the older release.
 It checks the identifiers and system model against the source catalog,
 follows local dependencies, and records the used files' hashes in the audit.
 You can point to the full extracted source release without replacing
-automatic matches or reviewed overrides with local copies. A source archive
-passed to the CLI applies only to the first adjacent step. To use another
-archive at a later step, supply it in a separate migration starting at the
-version of that archive. The result uses the older background and
+automatic matches or reviewed overrides with local copies. The shorthand
+``--local-suppliers DIRECTORY`` selects the initial source archive. For any
+step, use ``--local-suppliers-at VERSION DIRECTORY`` with the step's exact
+source version. Repeat this option for multiple archives in one transaction.
+For 3.13 → 3.12 → 3.11, for example, the archive versions are 3.13 and 3.12.
+If a later step fails, no partially migrated inventory is written.
+
+Each archive's elementary flows must enter the route at their own release.
+If the input uses different technosphere and biosphere releases, an archive
+supplier with native elementary flows is accepted only when those source
+releases agree at the step where the supplier is imported. The result uses
+the older background and
 retains the supplied newer processes alongside the existing foreground. It
 does not make them native to the older release. Generated inventories can
 contain licensed data and should be kept within the caller's licensed workspace.
+
+A complete two-step cut-off stress test, 3.13 → 3.12 → 3.11, started
+with all 27,400 supplier identities and 9,893 elementary-flow identities
+from 3.13. It carried 699 suppliers from the linked 3.13 archive and 373
+from the linked 3.12 archive, and retained unmatched elementary flows in
+separate source biospheres. The written workbook had no unresolved links,
+and all 57,096 retained exchange amounts were checked on read-back. This
+is a mixed-release inventory, not a native 3.11 inventory or an impact
+comparison.
+
 
 An Excel round trip for 3.13 to 3.12 cut-off retained all 72 new battery
 module and pack producer and market processes as local suppliers. All 564
