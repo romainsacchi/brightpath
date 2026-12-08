@@ -278,7 +278,7 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
             policy,
             issues,
             losses,
-            uvek_handoff=uvek_handoff or source.technosphere.family != target.technosphere.family,
+            uvek_handoff=uvek_handoff or "uvek" in (source.technosphere.family, target.technosphere.family),
         )
     report = StageReport(
         stage=StageKind.MIGRATION_PLANNING,

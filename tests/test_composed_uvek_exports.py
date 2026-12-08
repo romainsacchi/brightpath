@@ -48,6 +48,27 @@ def test_all_advertised_routes_execute_and_preserve_foreground(version):
     assert result.context.background == target
 
 
+@pytest.mark.parametrize("version", ["3.6", "3.7"])
+def test_uvek_biosphere_only_export_keeps_the_reviewed_legacy_handoff(version):
+    source = context("2025", "uvek")
+    target = BackgroundContext(source.technosphere, BiosphereProfile("ecoinvent", version))
+    initial = inventory(
+        source,
+        [
+            {
+                "name": "Carbon dioxide, fossil",
+                "categories": ("air",),
+                "unit": "kilogram",
+                "type": "biosphere",
+                "amount": 2,
+            }
+        ],
+    )
+    migrated = initial.migrate_background(target, policy=POLICY)
+    assert migrated.context.background == target
+    assert migrated.data[0]["exchanges"][1]["amount"] == 2
+
+
 @pytest.mark.parametrize("source,target", [("3.10", "3.10.1"), ("3.10.1", "3.10"), ("3.9", "3.9.1")])
 def test_patch_routes_preserve_amounts_and_uncertainty(source, target):
     flow = {
