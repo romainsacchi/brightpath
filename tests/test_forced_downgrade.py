@@ -74,7 +74,7 @@ def test_retains_verified_source_biosphere_as_a_separate_brightway_key(tmp_path)
             BiosphereCatalog(older.biosphere, {old_flow}),
         ],
     )
-    first = {**bio(source_only[0], source_only[1], 0.03), "uncertainty type": 3, "scale": 0.2}
+    first = {**bio(source_only[0], source_only[1], 0.03), "unit": "kg", "uncertainty type": 3, "scale": 0.2}
     original = document(
         BackgroundContext(target.technosphere, source.biosphere), first, bio(old_flow[0], old_flow[1], 2)
     )
@@ -88,6 +88,7 @@ def test_retains_verified_source_biosphere_as_a_separate_brightway_key(tmp_path)
     assert result.succeeded and not result.lossy and original.data[0]["exchanges"][1] == first
     carried, native = result.value.data[0]["exchanges"][1:]
     assert carried["input"] == (database, uuid)
+    assert carried["unit"] == "kilogram"
     assert carried[SOURCE_BIOSPHERE] == "ecoinvent:3.13"
     assert (carried["amount"], carried["scale"]) == (first["amount"], first["scale"])
     assert SOURCE_BIOSPHERE not in native and "input" not in native

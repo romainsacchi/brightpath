@@ -7,7 +7,7 @@ from uuid import UUID
 
 from lxml import etree
 
-from brightpath.background.downgrade_candidates import forced_downgrade_context_error
+from brightpath.background.downgrade_candidates import _supplier_label_key, forced_downgrade_context_error
 from brightpath.background.forced_downgrade import _identity, _read_catalog
 from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml, _stable_uuid
 from brightpath.profiles.ecoinvent import ECOSPOLD_SYSTEM_MODELS
@@ -25,6 +25,15 @@ def _supplier_file(root, reference):
     return root / f"{activity}_{product}.spold"
 
 
+def _inert_zero_placeholder(exchange):
+    return (
+        exchange["amount"] == 0
+        and not exchange.get("formula")
+        and not exchange.get("variable name")
+        and exchange.get("uncertainty type", 0) in {0, 1}
+    )
+
+
 def _read_supplier(path, identity, reference, model, source_by_reference):
     try:
         root = _parse_xml(path.read_bytes())
@@ -40,23 +49,51 @@ def _read_supplier(path, identity, reference, model, source_by_reference):
         raise ValueError(f"Local supplier {path.name} does not declare the {model} system model.")
     dataset = _parse_dataset(record, path.name)
     productions = [exchange for exchange in dataset["exchanges"] if exchange["type"] == "production"]
-    if len(productions) != 1 or (dataset["activity"], productions[0]["flow"]) != reference:
+    primary = [exchange for exchange in productions if exchange["flow"] == reference[1] and exchange["amount"] != 0]
+    if (
+        dataset["activity"] != reference[0]
+        or len(primary) != 1
+        or any(exchange is not primary[0] and not _inert_zero_placeholder(exchange) for exchange in productions)
+    ):
         raise ValueError(f"Local supplier {path.name} does not have the expected single reference output.")
-    if _identity(dataset, "technosphere") != identity:
+    # Some older linked files leave zero-valued rows for the other products.
+    # The exact output is anchored by the reference product UUID in the filename.
+    dataset.update(unit=primary[0]["unit"])
+    dataset["reference product"] = primary[0]["name"]
+    if _supplier_label_key(_identity(dataset, "technosphere")) != _supplier_label_key(identity):
         raise ValueError(f"Local supplier {path.name} does not match the exact source catalog identity.")
+    name, product, location, unit = identity
+    dataset.update(name=name, location=location, unit=unit)
+    dataset["reference product"] = product
+    primary[0].update(name=product, unit=unit)
+    primary[0]["reference product"] = product
     # The UUID remains in code and ecospold2.activity_id. A top-level
     # 'activity' field is interpreted as a new block by Brightway readers.
     dataset.pop("activity")
+    retained = []
     for exchange in dataset["exchanges"]:
         if not isfinite(exchange["amount"]):
             raise ValueError(f"Local supplier {path.name} contains a non-finite exchange amount.")
+        if exchange["type"] == "production" and exchange is not primary[0]:
+            continue
         if exchange["type"] not in {"technosphere", "substitution"}:
+            retained.append(exchange)
             continue
         key = source_by_reference.get((exchange["activity"], exchange["flow"]))
-        if key is None or _identity({**exchange, "location": key[2]}, "technosphere")[1:] != key[1:]:
+        if key is None or (
+            _supplier_label_key(_identity({**exchange, "location": key[2]}, "technosphere"))[1:]
+            != _supplier_label_key(key)[1:]
+        ):
+            if _inert_zero_placeholder(exchange):
+                continue
             raise ValueError(f"Local supplier {path.name} has an input that cannot be verified in the source catalog.")
         exchange.update(name=key[0], product=key[1], location=key[2], unit=key[3])
         exchange["reference product"] = key[1]
+        retained.append(exchange)
+    ignored = len(dataset["exchanges"]) - len(retained)
+    if ignored:
+        dataset["ecospold2"]["ignored_zero_placeholders"] = ignored
+        dataset["exchanges"] = retained
     return dataset
 
 

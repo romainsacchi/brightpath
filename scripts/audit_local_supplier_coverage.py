@@ -4,6 +4,7 @@ import argparse
 import json
 from collections import Counter, defaultdict, deque
 from pathlib import Path
+from uuid import UUID
 
 from brightpath.background.catalogs import catalog_provider_from_environment
 from brightpath.background.downgrade_candidates import DowngradeCandidates, forced_downgrade_context_error
@@ -12,12 +13,14 @@ from brightpath.background.local_suppliers import _read_supplier, _supplier_dire
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile
 
 
-def audit_local_supplier_coverage(directory, source, target, provider):
+def audit_local_supplier_coverage(directory, source, target, provider, *, retain_source_biosphere=False):
     """Return aggregate coverage and the subset of local files usable together.
 
     Existing automatic matches still use their usual target suppliers. A new
     local supplier must have every input available automatically or through
-    another usable local file. The audit checks links, not calculated impacts.
+    another usable local file. If opted in, source-only elementary flows with
+    verified UUIDs are treated as dependencies on a separate source database.
+    The audit checks links, not calculated impacts.
     """
     error = forced_downgrade_context_error(source, target)
     if error or source.technosphere == target.technosphere:
@@ -36,12 +39,27 @@ def audit_local_supplier_coverage(directory, source, target, provider):
         for key in new.identities
     }
     gaps = {key for key, match in matches.items() if match is None}
+    flows = {
+        key: _choose(index, key, "biosphere", maps["biosphere"], new_bio.references.get(key))
+        for key in new_bio.identities
+    }
+    carry = set()
+    if retain_source_biosphere:
+        for key, ref in new_bio.references.items():
+            if key not in flows or flows[key] is not None:
+                continue
+            try:
+                UUID(ref)
+            except (AttributeError, TypeError, ValueError):
+                continue
+            carry.add(key)
     source_by_reference = {ref: key for key, ref in new.references.items()}
     available_files, blockers = {}, defaultdict(set)
     dependents = defaultdict(set)
     counts = Counter()
     decisions = defaultdict(Counter)
     unmapped_flows = set()
+    ignored_placeholders = {}
     for key in sorted(gaps):
         reference = new.references.get(key)
         if reference is None:
@@ -57,6 +75,7 @@ def audit_local_supplier_coverage(directory, source, target, provider):
             blockers[key].add("invalid_local_file")
             continue
         available_files[key] = path
+        ignored_placeholders[key] = dataset["ecospold2"].get("ignored_zero_placeholders", 0)
         for exchange in dataset["exchanges"]:
             axis = KINDS.get(exchange.get("type"))
             if not axis:
@@ -71,12 +90,14 @@ def audit_local_supplier_coverage(directory, source, target, provider):
                 else:
                     decisions[key][f"technosphere:{matches[identity].basis}"] += 1
             else:
-                match = _choose(index, identity, axis, maps[axis], new_bio.references.get(identity))
-                if match is None:
+                match = flows.get(identity)
+                if match is not None:
+                    decisions[key][f"biosphere:{match.basis}"] += 1
+                elif identity in carry:
+                    decisions[key]["biosphere:carried_source"] += 1
+                else:
                     blockers[key].add("unmapped_elementary_flow")
                     unmapped_flows.add(identity)
-                else:
-                    decisions[key][f"biosphere:{match.basis}"] += 1
 
     direct = set(blockers)
     for reasons in blockers.values():
@@ -104,6 +125,11 @@ def audit_local_supplier_coverage(directory, source, target, provider):
         "direct_blockers": dict(sorted(counts.items())),
         "blocked_by_dependency_only": len(blocked - direct),
         "distinct_unmapped_elementary_flows_in_local_suppliers": len(unmapped_flows),
+        "source_elementary_flow_identities": len(flows),
+        "automatic_elementary_flow_matches": sum(match is not None for match in flows.values()),
+        "elementary_flows_requiring_source_database": len(carry),
+        "unresolved_elementary_flows": sum(match is None for match in flows.values()) - len(carry),
+        "usable_local_zero_placeholders_excluded": sum(ignored_placeholders[key] for key in usable),
         "usable_local_input_decisions": dict(sorted(linked.items())),
     }, used
 
@@ -116,6 +142,11 @@ def main():
     parser.add_argument("--system-model", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--selection-file", type=Path, help="Write usable filenames for selecting files locally.")
+    parser.add_argument(
+        "--retain-source-biosphere",
+        action="store_true",
+        help="Allow the same verified external source-flow bindings as a Brightway downgrade.",
+    )
     args = parser.parse_args()
     if args.selection_file is not None and args.output.resolve() == args.selection_file.resolve():
         parser.error("Use separate report and selection paths.")
@@ -124,7 +155,11 @@ def main():
         for v in (args.source, args.target)
     ]
     report, files = audit_local_supplier_coverage(
-        args.source_directory, source, target, catalog_provider_from_environment()
+        args.source_directory,
+        source,
+        target,
+        catalog_provider_from_environment(),
+        retain_source_biosphere=args.retain_source_biosphere,
     )
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2)

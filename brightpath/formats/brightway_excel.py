@@ -9,6 +9,7 @@ from typing import Iterable
 
 import bw2io
 import xlsxwriter
+from bw2io.extractors.excel import ExcelExtractor
 from bw2io.importers.excel import ExcelImporter
 
 from brightpath.core.context import BackgroundContext, BiosphereProfile, FormatProfile, InventoryContext
@@ -86,6 +87,20 @@ _PARAMETER_FIELD_ORDER = [
 ]
 
 
+class _BrightPathExcelExtractor(ExcelExtractor):
+    @classmethod
+    def extract_sheet(cls, wb, name, strip=True):
+        rows = super().extract_sheet(wb, name, strip=False)
+        if not strip:
+            return rows
+        # Non-breaking spaces can be part of exact ecoinvent catalog keys.
+        return [[cell.strip(" \t\n\r\v\f") if isinstance(cell, str) else cell for cell in row] for row in rows]
+
+
+class _BrightPathExcelImporter(ExcelImporter):
+    extractor = _BrightPathExcelExtractor
+
+
 def load_brightway_excel(
     path: str | Path,
     *,
@@ -107,7 +122,7 @@ def load_brightway_excel(
         format_id=InventoryFormat.BRIGHTWAY_EXCEL.value,
     )
 
-    importer = ExcelImporter(source)
+    importer = _BrightPathExcelImporter(source)
     if "biosphere-2-3-categories" not in bw2io.migrations:
         bw2io.create_core_migrations()
     importer.apply_strategies()

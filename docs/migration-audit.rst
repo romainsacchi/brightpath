@@ -221,6 +221,11 @@ The report contains aggregate counts. The optional selection lists filenames
 to place or link in the directory passed to ``--local-suppliers``. Using this
 subset keeps existing automatic background choices unchanged and avoids
 including local processes whose dependencies could not be resolved.
+Use ``--retain-source-biosphere`` in the audit to allow verified source-flow
+UUIDs when the older biosphere has no match. The resulting selection
+requires the corresponding ``--retain-source-biosphere-in`` option during
+the Brightway downgrade. Both reports count the retained source flows
+separately from matches in the target catalog.
 
 For 3.13 to 3.12 cut-off the automatic mapping covers 26,701 of 27,400
 supplier identities. Linked source files recover 478 of the remaining 699,
@@ -250,6 +255,21 @@ The workbook read-back verified all 48,525 amounts and resolved the 50
 source keys in an isolated Brightway project. Those 50 are not mapped to
 the older catalog. This is a mixed-release inventory, not a native 3.12
 inventory or a validation of its impact scores.
+
+The same mixed-release approach passed full-identity checks on additional
+routes. All 27,400 suppliers and 9,893 elementary flows were represented
+for 3.13 to 3.10.1 cut-off, with 2,271 local suppliers and 4,977 distinct
+source flows. The written Excel workbook was read back and checked.
+For 3.10.1 to 3.8 consequential, the in-memory result validated all 20,772
+suppliers and 4,362 elementary flows, with 2,881 local suppliers and 339
+distinct source flows. Neither test omitted a nonzero exchange.
+
+Older linked formats still need separate attention. The 3.7.1 to 3.1
+cut-off audit found usable local files for 2,126 additional suppliers, but
+2,777 supplier identities remain unresolved. Inert, unlinked zero rows and
+extra zero-valued reference output placeholders can be removed and are
+counted in the audit. Rows with formulas, named variables or a specified
+uncertainty distribution are not dropped as placeholders.
 
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_

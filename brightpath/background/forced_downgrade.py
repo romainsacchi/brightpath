@@ -158,7 +158,10 @@ def _retain_source_flow(exchange, identity, source_profile, source_references, d
             flow_id = str(UUID(reference))
         except (TypeError, ValueError, AttributeError):
             return None
-    exchange.update(database=database, input=(database, flow_id), uuid=flow_id)
+    name, categories, unit = identity
+    exchange.update(
+        name=name, categories=categories, unit=unit, database=database, input=(database, flow_id), uuid=flow_id
+    )
     exchange[SOURCE_BIOSPHERE] = f"ecoinvent:{source_profile.version}"
     if "flow" in exchange:
         exchange["flow"] = flow_id

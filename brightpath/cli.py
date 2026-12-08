@@ -473,10 +473,17 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
             if output is not None and output.expanduser().resolve() in local_files:
                 raise _UsageError("The output and report must not overwrite a local supplier file.")
         input_artifacts += tuple(("local_supplier", path) for path in local_files)
+        ignored = sum(
+            row["ecospold2"].get("ignored_zero_placeholders", 0)
+            for row in (document.data[-len(local_files) :] if local_files else ())
+        )
         stage = StageReport(
             StageKind.RECONCILE,
             label="local ecoinvent suppliers",
-            metrics={"suppliers_carried_forward_as_foreground": len(local_files)},
+            metrics={
+                "suppliers_carried_forward_as_foreground": len(local_files),
+                "zero_placeholders_excluded": ignored,
+            },
         )
         reports += (("local_suppliers", OperationReport(OperationKind.MIGRATE, stages=(stage,))),)
 

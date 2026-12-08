@@ -27,6 +27,8 @@ KEYS = (
     ("test cell production", "test cell", "CH", "kilogram"),
 )
 REFS = tuple((str(UUID(int=i)), str(UUID(int=j))) for i, j in ((1, 4), (2, 4), (3, 5)))
+TEST_FLOW = ("new emission", ("air",), "kilogram")
+TEST_FLOW_ID = str(UUID(int=11))
 
 
 def _setup(tmp_path, *, included_model=TEST_MODEL):
@@ -39,7 +41,10 @@ def _setup(tmp_path, *, included_model=TEST_MODEL):
             TechnosphereCatalog(source.technosphere, set(KEYS), references=dict(zip(KEYS, REFS, strict=True))),
             TechnosphereCatalog(target.technosphere, {KEYS[2]}, references={KEYS[2]: REFS[2]}),
         ],
-        biosphere=[BiosphereCatalog(context.biosphere, set()) for context in (source, target)],
+        biosphere=[
+            BiosphereCatalog(source.biosphere, {TEST_FLOW}, references={TEST_FLOW: TEST_FLOW_ID}),
+            BiosphereCatalog(target.biosphere, set()),
+        ],
     )
     directory = tmp_path / "native"
     directory.mkdir()
@@ -101,6 +106,36 @@ def test_local_suppliers_reject_mixed_system_models(tmp_path):
         attach_local_suppliers(inventory, directory, target, provider)
 
 
+def test_legacy_zero_placeholders_do_not_replace_the_verified_reference_output(tmp_path):
+    inventory, directory, target, provider = _setup(tmp_path)
+    assembly = directory / f"{REFS[1][0]}_{REFS[1][1]}.spold"
+    placeholders = (
+        f'<intermediateExchange amount="0" intermediateExchangeId="{UUID(int=20)}">'
+        "<name>unused output</name><unitName>kilogram</unitName><outputGroup>0</outputGroup></intermediateExchange>"
+        f'<intermediateExchange amount="0" intermediateExchangeId="{UUID(int=21)}">'
+        "<name>unlinked placeholder</name><unitName>kilogram</unitName><inputGroup>5</inputGroup></intermediateExchange>"
+    )
+    original = assembly.read_text(encoding="utf-8")
+    working = original.replace("</flowData>", placeholders + "</flowData>")
+    assembly.write_text(working, encoding="utf-8")
+    attached, _ = attach_local_suppliers(inventory, directory, target, provider)
+    assert attached.data[2]["ecospold2"]["ignored_zero_placeholders"] == 2
+    assert [e["amount"] for e in attached.data[2]["exchanges"]] == [1, 0.75]
+    report, _ = audit_local_supplier_coverage(directory, inventory.context.background, target, provider)
+    assert report["usable_local_zero_placeholders_excluded"] == 2
+    assembly.write_text(working.replace('amount="0"', 'amount="0" mathematicalRelation="a"'), encoding="utf-8")
+    with pytest.raises(ValueError, match="reference output"):
+        attach_local_suppliers(inventory, directory, target, provider)
+
+
+def test_excel_retains_non_breaking_spaces_in_supplier_identities(tmp_path):
+    inventory, _, _, _ = _setup(tmp_path)
+    data = inventory.data
+    data[0]["exchanges"][1]["name"] += "\xa0"
+    output = write_brightway_excel(inventory.replace(data=data), tmp_path / "non-breaking-space.xlsx")
+    assert load_brightway_excel(output).data[0]["exchanges"][1]["name"] == KEYS[0][0] + "\xa0"
+
+
 def test_local_coverage_audit_distinguishes_direct_and_downstream_blockers(tmp_path):
     inventory, directory, target, provider = _setup(tmp_path)
     source = inventory.context.background
@@ -136,6 +171,11 @@ def test_local_coverage_audit_distinguishes_direct_and_downstream_blockers(tmp_p
     assert not files and report["direct_blockers"] == {"unmapped_elementary_flow": 1}
     assert report["distinct_unmapped_elementary_flows_in_local_suppliers"] == 1
     assert report["blocked_by_dependency_only"] == 1
+    augmented, files = audit_local_supplier_coverage(directory, source, target, provider, retain_source_biosphere=True)
+    assert len(files) == 2 and augmented["unresolved_supplier_gaps"] == 0
+    assert augmented["elementary_flows_requiring_source_database"] == 1
+    assert augmented["unresolved_elementary_flows"] == 0
+    assert augmented["usable_local_input_decisions"]["biosphere:carried_source"] == 1
 
 
 def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch):
