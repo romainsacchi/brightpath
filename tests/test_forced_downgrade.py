@@ -235,6 +235,25 @@ def test_force_uses_a_local_catalog_for_an_unbundled_model_and_release(tmp_path)
     assert result.value.context.background == target and not result.report.losses
 
 
+# Publisher release list, including patch releases and model availability.
+PUBLISHED_ECOINVENT = ("3.5", "3.6", "3.7", "3.7.1", "3.8", "3.9", "3.9.1", "3.10", "3.10.1", "3.11", "3.12", "3.13")
+
+
+@pytest.mark.parametrize("model", ["cutoff", "consequential", "apos", "en15804"])
+def test_force_never_skips_a_published_release_for_any_endpoint_pair(model):
+    available = {
+        "cutoff": PUBLISHED_ECOINVENT,
+        "consequential": PUBLISHED_ECOINVENT,
+        "apos": tuple(v for v in PUBLISHED_ECOINVENT if v != "3.9"),
+        "en15804": PUBLISHED_ECOINVENT[4:],
+    }[model]
+    for older, newer in combinations(available, 2):
+        route = forced_downgrade_contexts(context(newer, model), context(older, model))
+        for axis, expected in (("technosphere", available), ("biosphere", PUBLISHED_ECOINVENT)):
+            observed = tuple(dict.fromkeys(getattr(c, axis).version for c in route))
+            assert observed == expected[expected.index(older) : expected.index(newer) + 1][::-1]
+
+
 @pytest.mark.parametrize(("model", "pair_count"), [("cutoff", 45), ("consequential", 28)])
 def test_force_executes_every_packaged_adjacent_pair(model, pair_count):
     provider = PackageCatalogProvider()

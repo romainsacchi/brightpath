@@ -331,6 +331,24 @@ verified all 235,144 amounts after reopening the Excel output. This verifies
 the links and written amounts, not impact scores or equivalence to a native
 3.5 inventory.
 
+The same end-to-end test for consequential 3.13 → 3.5 exercised all 11
+steps using the linked 3.13 archive and local Brightway snapshots for earlier
+releases. It covered all 23,954 source suppliers and 9,893 elementary flows
+without omissions. Excel read-back verified 224,127 amounts. The result
+retained 6,912 local suppliers.
+
+When preparing exact catalogs from the publisher archives, both APOS 3.7
+and 3.8 had one stale entry in the filename lookup. In each case the file was
+absent from the complete archive and the public overview did not list its
+UUID pair. The other linked filename pairs agreed with the overview.
+``--skip-index-only-filename`` allows the catalog builder to exclude such a
+verified stale entry without ignoring any other discrepancy.
+
+Archive exchanges can also spell a flow label differently from the master
+catalog. BrightPath uses the catalog spelling only when the original UUID
+matches and the label differs only in surrounding whitespace. It retains
+the amount and records the number of restored labels in the report.
+
 
 An Excel round trip for 3.13 to 3.12 cut-off retained all 72 new battery
 module and pack producer and market processes as local suppliers. All 564
