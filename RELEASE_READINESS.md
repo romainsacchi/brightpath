@@ -8,6 +8,16 @@ user-facing changes and [the migration audit](docs/migration-audit.rst) for
 the downgrade evidence. The existing redistribution review and final release
 checks below still apply.
 
+- Local checks used Python 3.12 on macOS. Formatting, import sorting, lint,
+  Bandit, the Sphinx build, distribution metadata checks and installed-wheel
+  smoke tests passed. The full cross-platform release matrix is not certified.
+- Both installed-wheel migration audit baselines still describe different
+  migration resources, reference catalogs and schema bytes. Generate reports
+  from the final wheel, review the differences in routes and results, then
+  update the baselines only for accepted changes.
+- The catalog redistribution review remains open. Keep the existing
+  `legal_review_required` markers and do not publish the stable release
+  until that gate is resolved.
 
 ## 1.0.0a17 preparation (2026-11-26)
 
