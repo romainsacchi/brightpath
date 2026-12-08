@@ -7,6 +7,7 @@ from uuid import UUID
 
 from lxml import etree
 
+from brightpath.background.catalogs import CatalogNotFoundError
 from brightpath.background.downgrade_candidates import (
     DowngradeCandidates,
     _supplier_label_key,
@@ -15,7 +16,6 @@ from brightpath.background.downgrade_candidates import (
 from brightpath.background.forced_downgrade import _choose, _correspondence_maps, _identity, _read_catalog
 from brightpath.background.supplier_snapshots import read_snapshot_index, snapshot_dataset
 from brightpath.core.reports import Issue, Severity, StageKind, StageReport
-from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml, _stable_uuid
 from brightpath.profiles.ecoinvent import ECOSPOLD_SYSTEM_MODELS
 from brightpath.units import normalize_unit
 
@@ -42,6 +42,8 @@ def _inert_zero_placeholder(exchange):
 
 
 def _read_supplier(path, identity, reference, model, source_by_reference, *, snapshot=False):
+    from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml
+
     try:
         root = _parse_xml(path.read_bytes())
     except etree.XMLSyntaxError as error:
@@ -143,9 +145,29 @@ def attach_local_suppliers(document, directory, target, provider, *, snapshot=Fa
     return (document.replace(data=data), files) if files else (document, ())
 
 
+def _restore_archived_biosphere_labels(dataset, by_reference):
+    """Restore release spelling for a UUID-verified whitespace-only difference."""
+
+    def clean(identity):
+        return (identity[0].strip(), tuple(part.strip() for part in identity[1]), identity[2])
+
+    count = 0
+    for exchange in dataset["exchanges"]:
+        if exchange["type"] != "biosphere" or not (key := by_reference.get(exchange.get("flow"))):
+            continue
+        original = _identity(exchange, "biosphere")
+        if original != key and clean(original) == clean(key):
+            exchange.update(name=key[0], categories=key[1], unit=key[2])
+            count += 1
+    if count:
+        dataset["ecospold2"]["verified_biosphere_label_restorations"] = count
+
+
 def _attach_local_supplier_data(
     data, database_name, source, directory, target, provider, *, snapshot, overrides, foreground_targets=()
 ):
+    from brightpath.formats.ecospold2 import _stable_uuid
+
     if len(forced_downgrade_contexts(source, target)) != 2 or source.technosphere == target.technosphere:
         raise ValueError("Local suppliers require one adjacent technosphere downgrade step.")
     path = Path(directory).expanduser()
@@ -191,10 +213,19 @@ def _attach_local_supplier_data(
                 dataset = snapshot_dataset(
                     model_snapshot[reference], reference, source_by_reference, source_bio_by_reference
                 )
-            if source.biosphere.version != source.technosphere.version and any(
-                exchange["type"] == "biosphere" for exchange in dataset["exchanges"]
-            ):
-                raise ValueError("A local supplier's elementary flows must enter at their original biosphere release.")
+            if any(exchange["type"] == "biosphere" for exchange in dataset["exchanges"]):
+                if source.biosphere.version != source.technosphere.version:
+                    raise ValueError(
+                        "A local supplier's elementary flows must enter at their original biosphere release."
+                    )
+                if model_snapshot is None:
+                    if source_bio_by_reference is None:
+                        try:
+                            catalog = _read_catalog(provider, "biosphere", source.biosphere)
+                            source_bio_by_reference = {ref: key for key, ref in catalog.references.items()}
+                        except CatalogNotFoundError:
+                            source_bio_by_reference = {}
+                    _restore_archived_biosphere_labels(dataset, source_bio_by_reference)
             # A linked release can have several files with the same activity UUID
             # but different reference products. Foreground IDs must be unique.
             local_id = _stable_uuid("local-ecoinvent-supplier", source.technosphere.label(), *reference)
@@ -219,11 +250,12 @@ def _attach_local_supplier_data(
 
 
 def _local_supplier_stage(data, files, source, target):
-    ignored, brightway_count, snapshot_counts = 0, 0, Counter()
+    ignored, brightway_count, restored_labels, snapshot_counts = 0, 0, 0, Counter()
     for row in data[-len(files) :] if files else ():
         metadata = row["ecospold2"]
         brightway_count += bool(metadata.get("linked_brightway_snapshot"))
         ignored += metadata.get("ignored_zero_placeholders", 0)
+        restored_labels += metadata.get("verified_biosphere_label_restorations", 0)
         snapshot_counts.update(metadata.get("fixed_amount_snapshot", {}))
     issues = ()
     metrics = {
@@ -232,6 +264,8 @@ def _local_supplier_stage(data, files, source, target):
         "suppliers_carried_forward_as_foreground": len(files),
         "zero_placeholders_excluded": ignored,
     }
+    if restored_labels:
+        metrics["verified_biosphere_label_restorations"] = restored_labels
     if snapshot_counts:
         metrics["fixed_amount_snapshot"] = dict(snapshot_counts)
         issues = (

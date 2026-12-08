@@ -562,3 +562,54 @@ def test_reject_unverified_brightway_snapshot_transactionally(tmp_path, corrupti
 def test_snapshot_export_checks_original_exchange_uuids(tmp_path):
     with pytest.raises(ValueError, match="does not match its original UUIDs"):
         _brightway_snapshot(tmp_path, bad_link=True)
+
+
+@pytest.mark.parametrize(
+    "catalog_name,uuid_matches,expected",
+    [("new emission\xa0", True, True), ("new emission\xa0", False, False), ("different emission", True, False)],
+)
+def test_archive_restores_biosphere_whitespace_only_with_matching_uuid(tmp_path, catalog_name, uuid_matches, expected):
+    inventory, directory, target, original = _setup(tmp_path)
+    source = inventory.context.background
+    path = directory / f"{REFS[0][0]}_{REFS[0][1]}.spold"
+    raw = path.read_text()
+    elementary = (
+        f'<elementaryExchange amount="0.125" elementaryExchangeId="{TEST_FLOW_ID}">'
+        "<name>new emission</name><unitName>kg</unitName><outputGroup>4</outputGroup>"
+        "<compartment><compartment>air</compartment><subcompartment>unspecified</subcompartment></compartment>"
+        "</elementaryExchange>"
+    )
+    path.write_text(raw.replace("</flowData>", f"{elementary}</flowData>"))
+    key = (catalog_name, *TEST_FLOW[1:])
+    provider = InMemoryCatalogProvider(
+        technosphere=[original.load_technosphere(c.technosphere) for c in (source, target)],
+        biosphere=[
+            BiosphereCatalog(
+                source.biosphere, {key}, references={key: TEST_FLOW_ID if uuid_matches else str(UUID(int=15))}
+            ),
+            original.load_biosphere(target.biosphere),
+        ],
+    )
+    result = execute_background_migration(
+        inventory,
+        target,
+        provider,
+        MigrationPolicy(
+            force_ecoinvent_downgrade=True,
+            require_complete_downgrade=True,
+            retain_source_biosphere_at={"3.13": "verified-biosphere"},
+        ),
+        local_supplier_archives={"3.13": directory},
+    )
+    assert result.succeeded is expected
+    if not expected:
+        assert result.value is inventory
+        return
+    copied = result.value.data[1]["exchanges"][-1]
+    assert (copied["name"], copied["amount"], copied["input"]) == (
+        catalog_name,
+        0.125,
+        ("verified-biosphere", TEST_FLOW_ID),
+    )
+    stage = next(s for s in result.report.stages if s.label == "local ecoinvent suppliers")
+    assert stage.metrics["verified_biosphere_label_restorations"] == 1
