@@ -169,7 +169,7 @@ def build_parser() -> argparse.ArgumentParser:
     migrate.add_argument(
         "--local-suppliers",
         type=Path,
-        help="Carry reachable suppliers absent from the target as foreground processes from local linked EcoSpold2 files.",
+        help="Carry reachable suppliers with no downgrade match from local linked EcoSpold2 files.",
     )
     migrate.add_argument(
         "--local-supplier-snapshot",
@@ -467,7 +467,12 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
     if arguments.local_suppliers is not None:
         try:
             document, local_files = attach_local_suppliers(
-                document, arguments.local_suppliers, target, provider, snapshot=arguments.local_supplier_snapshot
+                document,
+                arguments.local_suppliers,
+                target,
+                provider,
+                snapshot=arguments.local_supplier_snapshot,
+                overrides=migration_policy.downgrade_overrides,
             )
         except (OSError, ValueError, CatalogIntegrityError, CatalogNotFoundError) as error:
             stage = StageReport(

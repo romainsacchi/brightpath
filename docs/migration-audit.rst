@@ -194,9 +194,11 @@ EcoSpold2 files from the exact source release and system model.
 
 Place the selected linked ``.spold`` files directly in the directory or in
 its ``datasets`` subdirectory. BrightPath only reads reachable suppliers
-that are absent from the target and checks the identifiers and system model
-against the source catalog. It follows local dependencies and records the
-used files' hashes in the audit. The result uses the older background and
+that have no automatic or reviewed override match in the older release.
+It checks the identifiers and system model against the source catalog,
+follows local dependencies, and records the used files' hashes in the audit.
+You can point to the full extracted source release without replacing
+automatic matches or reviewed overrides with local copies. The result uses the older background and
 retains the supplied newer processes alongside the existing foreground. It
 does not make them native to the older release. Generated inventories can
 contain licensed data and should be kept within the caller's licensed workspace.
@@ -263,6 +265,9 @@ source flows. The written Excel workbook was read back and checked.
 For 3.10.1 to 3.8 consequential, the in-memory result validated all 20,772
 suppliers and 4,362 elementary flows, with 2,881 local suppliers and 339
 distinct source flows. Neither test omitted a nonzero exchange.
+Re-running the consequential route with the full extracted archive, without
+preselecting files, used exactly the same 2,881 local suppliers as the audit
+and preserved all 120,865 exchange amounts.
 The 3.13 to 3.1 cut-off stress test also completed in memory without omissions.
 It kept 11,982 suppliers locally and 6,040 distinct flows in the source
 biosphere. All 384,367 exchange amounts and their uncertainty fields survived

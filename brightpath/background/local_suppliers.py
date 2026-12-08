@@ -7,8 +7,12 @@ from uuid import UUID
 
 from lxml import etree
 
-from brightpath.background.downgrade_candidates import _supplier_label_key, forced_downgrade_context_error
-from brightpath.background.forced_downgrade import _identity, _read_catalog
+from brightpath.background.downgrade_candidates import (
+    DowngradeCandidates,
+    _supplier_label_key,
+    forced_downgrade_context_error,
+)
+from brightpath.background.forced_downgrade import _choose, _correspondence_maps, _identity, _read_catalog
 from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml, _stable_uuid
 from brightpath.profiles.ecoinvent import ECOSPOLD_SYSTEM_MODELS
 
@@ -115,11 +119,11 @@ def _read_supplier(path, identity, reference, model, source_by_reference, *, sna
     return dataset
 
 
-def attach_local_suppliers(document, directory, target, provider, *, snapshot=False):
+def attach_local_suppliers(document, directory, target, provider, *, snapshot=False, overrides=None):
     """Return an inventory with reachable local suppliers and the input files used.
 
-    Only exact, model-matched source suppliers absent from the target are
-    eligible. This stage does not apply the migration or copy files elsewhere.
+    Only verified source suppliers with no forced or reviewed target match
+    are eligible. This stage does not apply the migration or copy files elsewhere.
     The snapshot option uses the archived numerical amounts without formulas.
     """
     source = document.context.background
@@ -128,6 +132,11 @@ def attach_local_suppliers(document, directory, target, provider, *, snapshot=Fa
         raise ValueError(scope_error or "Local suppliers require an older technosphere target.")
     root = _supplier_directory(directory)
     newer, older = (_read_catalog(provider, "technosphere", context.technosphere) for context in (source, target))
+    index = DowngradeCandidates(technosphere=older)
+    correspondences = _correspondence_maps(source.technosphere, target.technosphere, "technosphere")
+    matched = set(older.identities)
+    if overrides is not None and (overrides.source, overrides.target) == (source, target):
+        matched.update(rule.source for rule in overrides.replacements if rule.axis == "technosphere")
     model = source.technosphere.system_model
     source_by_reference = {reference: identity for identity, reference in newer.references.items()}
     data = document.data
@@ -140,9 +149,12 @@ def attach_local_suppliers(document, directory, target, provider, *, snapshot=Fa
             if exchange.get("type") not in {"technosphere", "substitution"}:
                 continue
             key = _identity(exchange, "technosphere")
-            if key in known or key in older.identities:
+            if key in known or key in matched:
                 continue
             if not (reference := newer.references.get(key)):
+                continue
+            if _choose(index, key, "technosphere", correspondences, reference) is not None:
+                matched.add(key)
                 continue
             path = _supplier_file(root, reference)
             if not path.is_file():

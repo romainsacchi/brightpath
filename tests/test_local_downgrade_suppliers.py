@@ -5,7 +5,12 @@ import pytest
 
 from brightpath import cli
 from brightpath.adapters import default_adapter_registry
-from brightpath.background import BiosphereCatalog, InMemoryCatalogProvider, TechnosphereCatalog
+from brightpath.background import (
+    BiosphereCatalog,
+    InMemoryCatalogProvider,
+    TechnosphereCatalog,
+    execute_background_migration,
+)
 from brightpath.background.local_suppliers import attach_local_suppliers
 from brightpath.core.context import (
     BackgroundContext,
@@ -14,7 +19,9 @@ from brightpath.core.context import (
     InventoryContext,
     TechnosphereProfile,
 )
+from brightpath.core.downgrade import DowngradeOverrides
 from brightpath.core.pipeline import InventoryPipeline
+from brightpath.core.policies import MigrationPolicy
 from brightpath.formats.brightway_excel import load_brightway_excel, write_brightway_excel
 from brightpath.models import InventoryDocument
 from scripts import audit_local_supplier_coverage as coverage_audit
@@ -99,6 +106,63 @@ def test_local_linked_suppliers_are_attached_only_when_reachable(tmp_path):
     assert appended.data[2]["exchanges"][1]["name"] == KEYS[2][0]
     repeat, files = attach_local_suppliers(appended, directory, target, provider)
     assert not files and repeat.data == appended.data
+
+
+def test_full_source_directory_preserves_automatic_matches_for_dependencies(tmp_path):
+    inventory, directory, target, provider = _setup(tmp_path)
+    source = inventory.context.background
+    old_assembly = ("legacy module assembly", *KEYS[1][1:])
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            provider.load_technosphere(source.technosphere),
+            TechnosphereCatalog(target.technosphere, {KEYS[2], old_assembly}, references={old_assembly: REFS[1]}),
+        ],
+        biosphere=[provider.load_biosphere(p) for p in (source.biosphere, target.biosphere)],
+    )
+    # The archive is complete enough to attach both files, but the assembly
+    # has an older match through its linked activity and product UUIDs.
+    report, selected = audit_local_supplier_coverage(directory, source, target, provider)
+    prepared, used = attach_local_suppliers(inventory, directory, target, provider)
+    assert report["usable_local_suppliers"] == 1
+    assert used == selected
+    assert len(prepared.data) == 2
+    policy = MigrationPolicy(force_ecoinvent_downgrade=True, require_complete_downgrade=True)
+    result = execute_background_migration(prepared, target, provider, policy=policy)
+    assert result.succeeded
+    exchange = result.value.data[1]["exchanges"][1]
+    assert exchange["name"] == old_assembly[0]
+    assert exchange["amount"] == 0.75
+
+
+def test_local_source_directory_preserves_a_route_scoped_override(tmp_path):
+    inventory, directory, target, provider = _setup(tmp_path)
+    overrides = DowngradeOverrides(
+        inventory.context.background,
+        target,
+        [
+            {
+                "axis": "technosphere",
+                "source": KEYS[0],
+                "target": KEYS[2],
+                "rationale": "A synthetic substitute with a defined amount factor.",
+                "amount_factor": 2,
+            }
+        ],
+    )
+    prepared, used = attach_local_suppliers(inventory, directory, target, provider, overrides=overrides)
+    assert not used
+    assert prepared is inventory
+    policy = MigrationPolicy(
+        force_ecoinvent_downgrade=True,
+        require_complete_downgrade=True,
+        downgrade_overrides=overrides,
+    )
+    result = execute_background_migration(prepared, target, provider, policy=policy)
+    assert result.succeeded
+    exchange = result.value.data[0]["exchanges"][1]
+    assert exchange["name"] == KEYS[2][0]
+    assert exchange["amount"] == 4
+    assert inventory.data[0]["exchanges"][1]["amount"] == 2
 
 
 def test_local_suppliers_reject_mixed_system_models(tmp_path):
