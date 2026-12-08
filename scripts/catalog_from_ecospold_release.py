@@ -13,15 +13,10 @@ from lxml import etree
 from brightpath.background.downgrade_candidates import ecoinvent_release_order
 from brightpath.catalogs import catalog_filename, write_background_catalog
 from brightpath.models import BackgroundProfile
+from brightpath.profiles.ecoinvent import ECOSPOLD_SYSTEM_MODELS
 from brightpath.units import normalize_unit
 
 NS = {"es": "http://www.EcoInvent.org/EcoSpold02"}
-SYSTEM_MODELS = {
-    "cutoff": {"allocation, cut-off by classification"},
-    "apos": {"allocation at the point of substitution", "allocation, ecoinvent default"},
-    "consequential": {"substitution, consequential, long-term"},
-    "en15804": {"allocation, cut-off, en15804", "allocation, cut-off, en15804:2012+a2:2019"},
-}
 LOOKUP_NAMES = ("FilenameToActivityLookup.csv", "FilenameToActivtiyLookup.csv")
 
 
@@ -118,7 +113,7 @@ def _technosphere(root, master, system_model):
     models = {
         _uuid(element.get("id"))
         for element in _elements(master, "SystemModels", "systemModel")
-        if _text(element, "es:name").strip().casefold() in SYSTEM_MODELS[system_model]
+        if _text(element, "es:name").strip().casefold() in ECOSPOLD_SYSTEM_MODELS[system_model]
     }
     if not models:
         raise ValueError(f"The archive does not declare the {system_model} system model.")
@@ -179,7 +174,7 @@ def build_catalog(root, profile, output_dir):
     profile = profile.normalized()
     if profile.family != "ecoinvent" or ecoinvent_release_order(profile.version) is None:
         raise ValueError("Provide an exact numeric ecoinvent release.")
-    if profile.system_model not in SYSTEM_MODELS:
+    if profile.system_model not in ECOSPOLD_SYSTEM_MODELS:
         raise ValueError("Provide a supported linked ecoinvent system model.")
     declared = re.match(r"^ecoinvent (\d+(?:\.\d+)*)_", root.name, re.IGNORECASE)
     if declared and declared[1] != profile.version:
@@ -205,7 +200,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("release_dir", type=Path)
     parser.add_argument("--version", required=True)
-    parser.add_argument("--system-model", choices=SYSTEM_MODELS, required=True)
+    parser.add_argument("--system-model", choices=ECOSPOLD_SYSTEM_MODELS, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     profile = BackgroundProfile("ecoinvent", args.version, args.system_model)

@@ -1,0 +1,131 @@
+import json
+from uuid import UUID
+
+import pytest
+
+from brightpath import cli
+from brightpath.adapters import default_adapter_registry
+from brightpath.background import BiosphereCatalog, InMemoryCatalogProvider, TechnosphereCatalog
+from brightpath.background.local_suppliers import attach_local_suppliers
+from brightpath.core.context import (
+    BackgroundContext,
+    BiosphereProfile,
+    FormatProfile,
+    InventoryContext,
+    TechnosphereProfile,
+)
+from brightpath.core.pipeline import InventoryPipeline
+from brightpath.formats.brightway_excel import load_brightway_excel, write_brightway_excel
+from brightpath.models import InventoryDocument
+
+TEST_MODEL = "Allocation, cut-off by classification"
+NS = "http://www.EcoInvent.org/EcoSpold02"
+KEYS = (
+    ("market for test module", "test module", "RoW", "kilogram"),
+    ("assembly of test module", "test module", "CH", "kilogram"),
+    ("test cell production", "test cell", "CH", "kilogram"),
+)
+REFS = tuple((str(UUID(int=i)), str(UUID(int=j))) for i, j in ((1, 4), (2, 4), (3, 5)))
+
+
+def _setup(tmp_path, *, included_model=TEST_MODEL):
+    source, target = (
+        BackgroundContext(TechnosphereProfile("ecoinvent", v, "cutoff"), BiosphereProfile("ecoinvent", v))
+        for v in ("3.13", "3.12")
+    )
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            TechnosphereCatalog(source.technosphere, set(KEYS), references=dict(zip(KEYS, REFS, strict=True))),
+            TechnosphereCatalog(target.technosphere, {KEYS[2]}, references={KEYS[2]: REFS[2]}),
+        ],
+        biosphere=[BiosphereCatalog(context.biosphere, set()) for context in (source, target)],
+    )
+    directory = tmp_path / "native"
+    directory.mkdir()
+    for index, key in enumerate(KEYS[0:2]):
+        name, product, location, unit = key
+        activity, flow = REFS[index]
+        next_activity, next_flow = REFS[index + 1]
+        (directory / f"{activity}_{flow}.spold").write_text(
+            f'<ecoSpold xmlns="{NS}"><childActivityDataset><activityDescription>'
+            f'<activity id="{activity}"><activityName>{name}</activityName></activity>'
+            f"<geography><shortname>{location}</shortname></geography></activityDescription>"
+            f"<modellingAndValidation><representativeness>"
+            f"<systemModelName>{included_model}</systemModelName></representativeness></modellingAndValidation>"
+            f'<flowData><intermediateExchange amount="1" intermediateExchangeId="{flow}">'
+            f"<name>{product}</name><unitName>{unit}</unitName><outputGroup>0</outputGroup></intermediateExchange>"
+            f'<intermediateExchange amount="0.75" intermediateExchangeId="{next_flow}" activityLinkId="{next_activity}">'
+            f"<name>{KEYS[index + 1][1]}</name><unitName>kilogram</unitName><inputGroup>5</inputGroup>"
+            "</intermediateExchange></flowData></childActivityDataset></ecoSpold>",
+            encoding="utf-8",
+        )
+    (directory / "unused.spold").write_text("intentionally invalid", encoding="utf-8")
+    identity = {"name": "foreground", "reference product": "unit service", "location": "CH", "unit": "unit"}
+    exchange = dict(zip(("name", "reference product", "location", "unit"), KEYS[0], strict=True))
+    inventory = InventoryDocument(
+        data=[
+            {
+                **identity,
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1.0},
+                    {**exchange, "type": "technosphere", "amount": 2.0, "database": "newer background"},
+                ],
+            }
+        ],
+        database_name="local inventory",
+        context=InventoryContext(FormatProfile("brightway_excel"), source),
+    )
+    return inventory, directory, target, provider
+
+
+def test_local_linked_suppliers_are_attached_only_when_reachable(tmp_path):
+    inventory, directory, target, provider = _setup(tmp_path)
+    appended, files = attach_local_suppliers(inventory, directory, target, provider)
+    assert len(files) == 2
+    assert len(inventory.data) == 1
+    assert appended.data[0]["exchanges"][1]["database"] == inventory.database_name
+    assert appended.data[1]["exchanges"][1]["amount"] == 0.75
+    assert appended.data[1]["exchanges"][1]["location"] == "CH"
+    assert appended.data[2]["exchanges"][1]["name"] == KEYS[2][0]
+    repeat, files = attach_local_suppliers(appended, directory, target, provider)
+    assert not files and repeat.data == appended.data
+
+
+def test_local_suppliers_reject_mixed_system_models(tmp_path):
+    inventory, directory, target, provider = _setup(tmp_path, included_model="Substitution, consequential, long-term")
+    with pytest.raises(ValueError, match="does not declare the cutoff system model"):
+        attach_local_suppliers(inventory, directory, target, provider)
+
+
+def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch):
+    inventory, directory, _, provider = _setup(tmp_path)
+    pipeline = InventoryPipeline(default_adapter_registry(), provider)
+    monkeypatch.setattr(cli, "_application_services", lambda: (pipeline, provider))
+    source, output = tmp_path / "source.xlsx", tmp_path / "target.xlsx"
+    write_brightway_excel(inventory, source)
+    flags = [
+        "migrate-background",
+        str(source),
+        str(output),
+        "--target-technosphere-family",
+        "ecoinvent",
+        "--target-technosphere-version",
+        "3.12",
+        "--target-technosphere-system-model",
+        "cutoff",
+        "--target-biosphere-family",
+        "ecoinvent",
+        "--target-biosphere-version",
+        "3.12",
+    ]
+    assert cli.main([*flags, "--local-suppliers", str(directory)]) == cli.EXIT_USAGE
+    force = [*flags, "--force-ecoinvent-downgrade", "--require-complete-downgrade"]
+    assert cli.main(force) == cli.EXIT_MIGRATION
+    assert not output.exists()
+    assert cli.main([*force, "--local-suppliers", str(directory)]) == cli.EXIT_SUCCESS
+    result = load_brightway_excel(output)
+    assert result.background_profile.version == "3.12"
+    assert [a["name"] for a in result.data] == ["foreground", KEYS[0][0], KEYS[1][0]]
+    assert [x["exchanges"][1]["amount"] for x in result.data] == [2.0, 0.75, 0.75]
+    sidecar = json.loads(output.with_name(f"{output.name}.downgrade-report.json").read_text(encoding="utf-8"))
+    assert sum(artifact["role"] == "local_supplier" for artifact in sidecar["artifacts"]) == 2

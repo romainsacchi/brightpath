@@ -12,8 +12,14 @@ from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
 from brightpath.adapters import ArtifactKind, default_adapter_registry
-from brightpath.background.catalogs import CatalogProvider, catalog_provider_from_environment
+from brightpath.background.catalogs import (
+    CatalogIntegrityError,
+    CatalogNotFoundError,
+    CatalogProvider,
+    catalog_provider_from_environment,
+)
 from brightpath.background.execution import execute_background_migration
+from brightpath.background.local_suppliers import attach_local_suppliers
 from brightpath.capabilities import capability_snapshot
 from brightpath.core.audit import ArtifactDigest, digest_artifact, write_report_sidecar
 from brightpath.core.context import (
@@ -158,6 +164,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--require-complete-downgrade",
         action="store_true",
         help="Fail the forced downgrade if any external exchange would be omitted.",
+    )
+    migrate.add_argument(
+        "--local-suppliers",
+        type=Path,
+        help="Carry reachable suppliers absent from the target as foreground processes from local linked EcoSpold2 files.",
     )
     _add_source_context_options(migrate)
     _add_common_options(migrate)
@@ -405,6 +416,8 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
         allow_heuristic_mapping=arguments.allow_heuristic_mapping,
         force_ecoinvent_downgrade=arguments.force_ecoinvent_downgrade,
     )
+    if arguments.local_suppliers is not None and not migration_policy.force_ecoinvent_downgrade:
+        raise _UsageError("--local-suppliers requires --force-ecoinvent-downgrade.")
     override_paths = tuple(path.expanduser().resolve() for path in (arguments.downgrade_overrides or ()))
     if override_paths or arguments.require_complete_downgrade:
         try:
@@ -435,17 +448,40 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
         payload = _operation_payload("migrate-background", reports, None, dry_run=arguments.dry_run)
         return _finish(arguments, payload, report, EXIT_READ, artifact_paths=input_artifacts)
 
-    stock_catalog = _simapro_stock_configuration(arguments, target_format=read_result.value.context.format.format_id)
+    document = read_result.value
+    reports: tuple[tuple[str, OperationReport], ...] = (("read", read_result.report),)
+    if arguments.local_suppliers is not None:
+        try:
+            document, local_files = attach_local_suppliers(document, arguments.local_suppliers, target, provider)
+        except (OSError, ValueError, CatalogIntegrityError, CatalogNotFoundError) as error:
+            stage = StageReport(
+                StageKind.RECONCILE,
+                label="local ecoinvent suppliers",
+                issues=(Issue(Severity.ERROR, "migration.local_supplier_invalid", str(error), StageKind.RECONCILE),),
+            )
+            reports += (("local_suppliers", OperationReport(OperationKind.MIGRATE, stages=(stage,))),)
+            report = _combine_reports(OperationKind.MIGRATE, reports, arguments)
+            payload = _operation_payload("migrate-background", reports, None, dry_run=arguments.dry_run)
+            return _finish(arguments, payload, report, EXIT_MIGRATION, artifact_paths=input_artifacts)
+        for output in (arguments.destination if not arguments.dry_run else None, arguments.report):
+            if output is not None and output.expanduser().resolve() in local_files:
+                raise _UsageError("The output and report must not overwrite a local supplier file.")
+        input_artifacts += tuple(("local_supplier", path) for path in local_files)
+        stage = StageReport(
+            StageKind.RECONCILE,
+            label="local ecoinvent suppliers",
+            metrics={"suppliers_carried_forward_as_foreground": len(local_files)},
+        )
+        reports += (("local_suppliers", OperationReport(OperationKind.MIGRATE, stages=(stage,))),)
+
+    stock_catalog = _simapro_stock_configuration(arguments, target_format=document.context.format.format_id)
     migration_result = execute_background_migration(
-        read_result.value,
+        document,
         target,
         provider,
         policy=migration_policy,
     )
-    reports: tuple[tuple[str, OperationReport], ...] = (
-        ("read", read_result.report),
-        ("migration", migration_result.report),
-    )
+    reports += (("migration", migration_result.report),)
     if not migration_result.succeeded:
         report = _combine_reports(OperationKind.MIGRATE, reports, arguments)
         payload = _operation_payload(

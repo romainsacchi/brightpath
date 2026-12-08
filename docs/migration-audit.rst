@@ -179,8 +179,33 @@ inventory tests.
 
 Standalone modules are not mapped to cells or packs. In the linked 3.13
 cut-off archive, all 132 input links of the 12 module production datasets
-had exact 3.12 counterparts. That checks the inputs for a possible local
-module inventory, not the module supplier links themselves.
+had exact 3.12 counterparts. The force option can now carry such suppliers
+as local foreground processes if the caller provides the original linked
+EcoSpold2 files from the exact source release and system model.
+
+.. code-block:: bash
+
+   brightpath migrate-background inventory.xlsx migrated.xlsx \
+     --target-technosphere-family ecoinvent --target-technosphere-version 3.12 \
+     --target-technosphere-system-model cutoff \
+     --target-biosphere-family ecoinvent --target-biosphere-version 3.12 \
+     --force-ecoinvent-downgrade --require-complete-downgrade \
+     --local-suppliers ./selected-linked-spold-files
+
+Place the selected linked ``.spold`` files directly in the directory or in
+its ``datasets`` subdirectory. BrightPath only reads reachable suppliers
+that are absent from the target and checks the identifiers and system model
+against the source catalog. It follows local dependencies and records the
+used files' hashes in the audit. The result uses the older background and
+retains the supplied newer processes alongside the existing foreground. It
+does not make them native to the older release. Generated inventories can
+contain licensed data and should be kept within the caller's licensed workspace.
+
+An Excel round trip for 3.13 to 3.12 cut-off retained all 72 new battery
+module and pack producer and market processes as local suppliers. All 564
+external inputs resolved exactly in 3.12. The written workbook had no
+omissions and retained all 769 exchange amounts and their uncertainty fields
+where present.
 
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
