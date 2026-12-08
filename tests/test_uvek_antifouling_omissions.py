@@ -1,4 +1,4 @@
-"""Unsupported marine paint emissions are omitted, with full exchange provenance."""
+"""Compare archived antifouling omissions with refusal on the current route."""
 
 import hashlib
 import json
@@ -257,3 +257,27 @@ def test_paint_manufacturing_survives_and_only_retained_inventory_is_exported(tm
         inputs = [e for e in inventory.data[0]["exchanges"] if e["type"] == "technosphere"]
         assert len(inputs) == 1 and inputs[0]["amount"] == pytest.approx(2 / 0.60)
         assert not any("antifouling" in e["name"].lower() for e in inventory.data[0]["exchanges"])
+
+
+@pytest.mark.parametrize("target_kind", ["2025", "native2026"])
+def test_live_route_refuses_to_omit_antifouling_emissions(target_kind):
+    data = batch(-1)
+    original = deepcopy(data)
+    inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12"))
+    with pytest.raises(MigrationError) as caught:
+        inventory.migrate_background(target_context(target_kind), policy=MigrationPolicy.permissive())
+
+    report = caught.value.report
+    rejected = {
+        tuple(issue.details["source"]): tuple(issue.details["matching_paths"])
+        for issue in report.issues
+        if issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
+    }
+    # The report groups repeated suppliers, retaining every exchange path.
+    expected = {}
+    for index, exchange in enumerate(original[0]["exchanges"][1:-1], start=1):
+        expected.setdefault(tuple(exchange[field] for field in FIELDS), []).append(f"datasets[0].exchanges[{index}]")
+    assert rejected == {supplier: tuple(paths) for supplier, paths in expected.items()}
+    assert not any(loss.code == "migration.technosphere_omission" for loss in report.losses)
+    assert report.metadata["committed"] is False
+    assert inventory.data == data == original

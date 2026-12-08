@@ -6,6 +6,7 @@ from copy import deepcopy
 import numpy as np
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -154,7 +155,7 @@ def test_other_profiles_do_not_inherit_the_39_omission_scope(version, model):
 def test_replay_keeps_dependency_and_literal_omission_audits_atomic(drift):
     from scripts.review_uvek_eaf_dust_market_39 import apply_eaf_dust_market_39_review
 
-    r = deepcopy(load_uvek_technosphere_resource())
+    r = compiled_authoring_stage_resource("review_uvek_eaf_dust_market_39", "apply_eaf_dust_market_39_review")
     if drift in ("parent", "upstream"):
         rid = ROW["rule_id"] if drift == "parent" else REVIEW["source_rule_dependency_scopes"][0]["rule_id"]
         next(a for a in r["replace"] if a["id"] == rid)["confidence"] = 0.01

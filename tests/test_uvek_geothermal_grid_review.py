@@ -4,20 +4,25 @@ import json
 from copy import deepcopy
 
 import pytest
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_geothermal_36_grids import REVIEW_PATH, apply_geothermal_36_grid_review
+
+pytestmark = pytest.mark.archive_replay
+
+
+def before_review():
+    return compiled_authoring_stage_resource(
+        "review_uvek_geothermal_36_grids", "apply_geothermal_36_grid_review", before=True
+    )
 
 
 def test_geothermal_grid_extension_is_idempotent_and_preserves_39_decision():
     review = json.loads((DATA_DIR.parent.parent / REVIEW_PATH).read_text())
     row = next(r for r in review["records"] if r["resource_action"] == "append_exact_profile")
-    resource = deepcopy(load_uvek_technosphere_resource())
-    rule = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
-    rule.clear()
-    rule.update(deepcopy(row["previous_rule"]))
+    resource = before_review()
     earlier = select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", "3.9", "cutoff"))
     apply_geothermal_36_grid_review(resource)
     assert select_profile_sign_rules(resource, TechnosphereProfile("ecoinvent", "3.9", "cutoff")) == earlier
@@ -32,7 +37,7 @@ def test_geothermal_grid_extension_is_idempotent_and_preserves_39_decision():
 
 
 def test_changed_grid_parent_refuses_without_partial_mutation():
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = before_review()
     review = json.loads((DATA_DIR.parent.parent / REVIEW_PATH).read_text())
     rule = next(r for r in resource["replace"] if r["id"] == review["records"][-1]["rule_id"])
     rule["target"]["location"] = "unreviewed location"

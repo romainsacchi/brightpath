@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -75,7 +76,9 @@ def test_exact_approval_does_not_authorize_another_source_release(row):
 
 @pytest.mark.parametrize("drift", [False, True])
 def test_regional_gas_review_replay_is_atomic(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_steel_39_regional_gas", "apply_steel_39_regional_gas_review"
+    )
     if drift:
         next(r for r in resource["replace"] if r["id"] == REVIEW["records"][0]["rule_id"])["confidence"] = 0.1
     before = deepcopy(resource)
@@ -91,7 +94,9 @@ def test_regional_gas_review_replay_is_atomic(drift):
 def test_historical_selected_resources_are_identical(version):
     from brightpath.background.reference_signs import select_profile_sign_rules
 
-    resource = load_uvek_technosphere_resource()
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_steel_39_regional_gas", "apply_steel_39_regional_gas_review"
+    )
     historical = deepcopy(resource)
     row = REVIEW["records"][0]
     parent = next(r for r in historical["replace"] if r["id"] == row["rule_id"])
@@ -102,7 +107,9 @@ def test_historical_selected_resources_are_identical(version):
 
 
 def test_reused_recipe_drift_is_refused_atomically():
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_steel_39_regional_gas", "apply_steel_39_regional_gas_review"
+    )
     resource["recipes"][REVIEW["reused_recipe_id"]]["inputs"][0]["amount"] = 35
     before = deepcopy(resource)
     with pytest.raises(ValueError, match="recipe changed"):

@@ -10,10 +10,23 @@ from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_factory_markets_39_review.json").read_text())
 ROWS = REVIEW["records"]
+
+
+def factory_markets_authoring_resource():
+    """Replay the defined modules before the later scoped plastics-factory review."""
+    assert not REVIEW["source_rule_dependencies"] and not REVIEW["recipe_dependencies"] and not REVIEW["recipes"]
+    return {
+        **load_uvek_technosphere_history(),
+        "replace": [deepcopy(row["compiled_rule"]) for row in ROWS],
+        "disaggregate": [],
+        "delete": [],
+        "recipes": {},
+        "coverage": {},
+    }
 
 
 def policy(row, approved=True):

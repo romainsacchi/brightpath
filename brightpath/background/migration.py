@@ -30,6 +30,9 @@ from brightpath.migrations.resources import (
 )
 
 _STRICT_MIGRATION_POLICY = MigrationPolicy.strict()
+UVEK_IMPORT_SOURCE = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
+UVEK_IMPORT_TARGET = TechnosphereProfile("uvek", "2025", "cutoff")
+_UVEK_NATIVE_TARGET = TechnosphereProfile("uvek", "2026", "cutoff")
 
 
 class MigrationAxis(str, Enum):
@@ -41,15 +44,14 @@ class MigrationAxis(str, Enum):
 
 @dataclass(frozen=True)
 class MigrationRouteStep:
-    """One packaged resource edge in a background migration plan.
+    """One migration edge backed by packaged resources.
 
     :param axis: Background component affected by this step.
     :param source_version: Source migration series for this directed step.
     :param target_version: Target migration series for this directed step.
     :param direction: ``"forward"`` or ``"backward"`` relative to the
         packaged resource.
-    :param resource_name: Stable resource name, never a machine-specific
-        absolute path.
+    :param resource_name: Stable name of the authored resource.
     :param replacement_rules: Number of replacement rules in the resource.
     :param disaggregation_rules: Number of one-to-many rules in the resource.
     :param deletion_rules: Number of deletion rules in the resource.
@@ -175,6 +177,10 @@ def plan_background_migration(
     :return: An immutable, inspectable migration plan.
     """
 
+    return _plan_background_migration(source, target, policy, compose_uvek_import=True)
+
+
+def _plan_background_migration(source, target, policy, *, compose_uvek_import=False):
     if not isinstance(source, BackgroundContext):
         raise TypeError("source must be a BackgroundContext.")
     if not isinstance(target, BackgroundContext):
@@ -189,24 +195,30 @@ def plan_background_migration(
 
     issues: list[Issue] = []
     losses: list[Loss] = []
-    technosphere_steps = _plan_technosphere(
-        source,
-        target,
-        source_technosphere_resolution,
-        target_technosphere_resolution,
-        policy,
-        issues,
-        losses,
-    )
-    biosphere_steps = _plan_biosphere(
-        source,
-        target,
-        source_biosphere_resolution,
-        target_biosphere_resolution,
-        policy,
-        issues,
-        losses,
-    )
+    route = forward_uvek_contexts(source, target) if compose_uvek_import else ()
+    if route:
+        technosphere_steps, biosphere_steps = _plan_forward_uvek_contexts(route, policy, issues, losses)
+    else:
+        if (
+            compose_uvek_import
+            and source.technosphere.family == "ecoinvent"
+            and target.technosphere.family == "uvek"
+            and source.technosphere.system_model == target.technosphere.system_model == "cutoff"
+        ):
+            _unavailable_issue(
+                issues,
+                MigrationAxis.TECHNOSPHERE,
+                "uvek_route",
+                "The forward UVEK route requires a supported exact ecoinvent cut-off release and UVEK 2025 or 2026.",
+            )
+            technosphere_steps = ()
+        else:
+            technosphere_steps = _plan_technosphere(
+                source, target, source_technosphere_resolution, target_technosphere_resolution, policy, issues, losses
+            )
+        biosphere_steps = _plan_biosphere(
+            source, target, source_biosphere_resolution, target_biosphere_resolution, policy, issues, losses
+        )
     report = StageReport(
         stage=StageKind.MIGRATION_PLANNING,
         label="background migration plan",
@@ -237,6 +249,61 @@ def plan_background_migration(
         biosphere_steps=biosphere_steps,
         report=report,
     )
+
+
+def forward_uvek_contexts(source, target):
+    """Return the exact contexts for the forward UVEK operation, including its authored components."""
+    if (
+        source.technosphere.family != "ecoinvent"
+        or source.technosphere.system_model != "cutoff"
+        or target.technosphere not in (UVEK_IMPORT_TARGET, _UVEK_NATIVE_TARGET)
+    ):
+        return ()
+    resource = load_uvek_technosphere_resource()
+    if source.technosphere not in [TechnosphereProfile(**profile) for profile in resource["source_profiles"]]:
+        return ()
+
+    contexts = [source]
+    if source.technosphere != UVEK_IMPORT_SOURCE:
+        biosphere = source.biosphere
+        if biosphere != target.biosphere and biosphere.family == "ecoinvent":
+            biosphere = BiosphereProfile(UVEK_IMPORT_SOURCE.family, UVEK_IMPORT_SOURCE.version)
+
+        # Start a patch release with the exact identity-validation edge.
+        base_tech = source.technosphere.resolve_migration_series().migration_series
+        base_bio = source.biosphere.resolve_migration_series().migration_series
+        patch_parent = BackgroundContext(
+            (
+                replace(source.technosphere, version=base_tech)
+                if PATCH_VERSIONS.get(base_tech) == source.technosphere.version
+                else source.technosphere
+            ),
+            (
+                replace(source.biosphere, version=base_bio)
+                if source.biosphere != biosphere and PATCH_VERSIONS.get(base_bio) == source.biosphere.version
+                else source.biosphere
+            ),
+        )
+        if patch_parent != source:
+            contexts.append(patch_parent)
+        contexts.append(BackgroundContext(UVEK_IMPORT_SOURCE, biosphere))
+
+    if target.technosphere == _UVEK_NATIVE_TARGET:
+        contexts.append(BackgroundContext(UVEK_IMPORT_TARGET, target.biosphere))
+    contexts.append(target)
+    return tuple(contexts)
+
+
+def _plan_forward_uvek_contexts(contexts, policy, issues, losses):
+    technosphere_steps = []
+    biosphere_steps = []
+    for source, target in zip(contexts[:-1], contexts[1:], strict=True):
+        plan = _plan_background_migration(source, target, policy)
+        issues.extend(plan.report.issues)
+        losses.extend(plan.report.losses)
+        technosphere_steps.extend(plan.technosphere_steps)
+        biosphere_steps.extend(plan.biosphere_steps)
+    return tuple(technosphere_steps), tuple(biosphere_steps)
 
 
 def _plan_technosphere(
@@ -650,8 +717,9 @@ def _plan_uvek_biosphere(
         # release, unit and receiving context. Its historical quality label
         # must not turn these verified correspondences into heuristic consent.
         # Unresolved physical flows remain explicit runtime errors.
-        canonical_biosphere.validate_canonical_biosphere_resource(resource)
-        scoped = canonical_biosphere.select_canonical_biosphere_rules(resource, source_resolution.migration_series)
+        scoped = canonical_biosphere.select_canonical_biosphere_rules(
+            resource, source_resolution.migration_series, copy_rules=False
+        )
         issues.append(
             Issue(
                 severity=Severity.INFO,

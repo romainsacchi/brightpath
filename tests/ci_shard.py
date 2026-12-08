@@ -9,6 +9,7 @@ def pytest_addoption(parser):
     parser.addoption("--ci-shard", nargs=2, type=int, metavar=("INDEX", "TOTAL"), help="Run one CI shard.")
 
 
+@pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(config, items):
     shard = config.getoption("--ci-shard")
     if shard is None:

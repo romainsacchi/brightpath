@@ -2,6 +2,7 @@
 
 import json
 from copy import deepcopy
+from functools import lru_cache
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
@@ -15,6 +16,28 @@ from brightpath.migrations.resources import load_uvek_technosphere_resource
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_chemical_markets_39_review.json").read_text())
 ROWS = REVIEW["records"]
+
+
+@lru_cache(maxsize=1)
+def chemical_markets_authoring_resource():
+    """Compile this self-contained cohort from the frozen nine-rule review."""
+    from brightpath.migrations.resources import load_uvek_technosphere_history
+    from scripts.review_uvek_chemical_markets_39 import apply_chemical_markets_39_review
+
+    # The authoring record has no other rule or recipe dependencies. Replaying
+    # just this cohort also keeps these tests independent of private reviews.
+    assert not REVIEW["source_rule_dependency_scopes"] and not REVIEW["recipe_dependencies"]
+    history = load_uvek_technosphere_history()
+    resource = {
+        **history,
+        "replace": [deepcopy(row["original_rule"]) for row in ROWS],
+        "disaggregate": [],
+        "delete": [],
+        "recipes": {},
+        "coverage": {},
+    }
+    apply_chemical_markets_39_review(resource)
+    return resource
 
 
 def policy(rows=ROWS):

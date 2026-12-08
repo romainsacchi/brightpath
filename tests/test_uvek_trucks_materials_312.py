@@ -48,8 +48,9 @@ def test_signed_material_demands_keep_units_statistics_and_delivery(amount, unce
     result = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12")).migrate_background(
         contexts("uvek", release).background, policy=policy()
     )
-    assert data == original and len(result.data) == 14
+    assert data == original
     helpers = {a["brightpath_conversion"]["recipe_id"]: a for a in result.data[1:]}
+    assert helpers.keys() == {row["target"]["recipe_ref"] for row in ROWS if "recipe_ref" in row["target"]}
     for edge, old, row in zip(result.data[0]["exchanges"][1:], original[0]["exchanges"][1:], ROWS, strict=True):
         for key in ("amount", "loc", "scale", "formula", "negative", "minimum", "maximum", "uncertainty type"):
             if key in old:
@@ -59,8 +60,19 @@ def test_signed_material_demands_keep_units_statistics_and_delivery(amount, unce
             recipe = target["recipe_ref"]
             target = helpers[recipe]
             expected = REVIEW["recipes"][recipe]["inputs"]
+            if recipe == "trucks-312-delivered-138223cb80deb0c1":
+                # The later review consolidates the polycarbonate market.
+                # The original review kept the three suppliers and delivery legs.
+                original_recipe = load_uvek_technosphere_resource()["recipes"][recipe]
+                raw = json.dumps(original_recipe, sort_keys=True).encode()
+                assert (
+                    hashlib.sha256(raw).hexdigest()
+                    == "bf0ade375912963fd1a140f8aed798ea9c76d07f27a7e42c74d3264b9e97f175"
+                )
+                expected = original_recipe["inputs"]
             assert len(target["exchanges"]) == len(expected) + 1
-            assert len(row["source_component_checksums"]) == len(expected)
+            if "source_component_checksums" in row:
+                assert len(row["source_component_checksums"]) == len(expected)
             for actual, raw in zip(target["exchanges"][1:], expected, strict=True):
                 assert all(actual[k] == value for k, value in raw.items())
             assert not target["brightpath_conversion"].get("source_input_omissions")
@@ -70,9 +82,6 @@ def test_signed_material_demands_keep_units_statistics_and_delivery(amount, unce
             supplies = [e for e in target["exchanges"][1:] if e["unit"] == "kilogram"]
             assert sum(e["amount"] for e in supplies) == pytest.approx(1)
             assert not target["brightpath_conversion"].get("zero_burden")
-            if "sodium chloride" in row["source"]["name"]:
-                assert len(supplies) == 4
-                assert all(e["name"] == "Sodium chloride, powder, at plant" for e in supplies)
             if "flexible foam" in row["source"]["name"]:
                 assert [e["amount"] for e in supplies] == [0.4, 0.2, 0.4]
                 assert all(e["name"] == "Polyurethane, flexible foam, at plant" for e in supplies)

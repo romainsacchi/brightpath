@@ -5534,7 +5534,7 @@
       "operation": "replace",
       "mapping_method": "heuristic_similarity",
       "review_path": "export/uvek_reference_flow_sign_review.json",
-      "review_sha256": "ba438a552acf53e82426c1ca3a226b93f6bd352f25dee49a745bd68929696bbc",
+      "review_sha256": "92c77f201172487a18cff2e35dbc0dad53fa29b614c927d7b1b39dde80d31a8d",
       "authorization": "Active shared-Premise all-sector goal and standing auto-approval for independently inspected same-function/product and reference-basis screening proxies. Packaged sign evidence alone does not establish product equivalence; exact 3.12 primary inspection and limitations are recorded here.",
       "inspection": {
         "date": "2026-11-10",

@@ -1,10 +1,14 @@
 """Historical authoring evidence for tests; never used as an executable route."""
 
+import gzip
 import json
 from copy import deepcopy
 from functools import lru_cache
 from importlib import import_module
 from pathlib import Path
+from unittest.mock import patch
+
+import pytest
 
 from scripts.generate_uvek_migration_resources import _build_historical_review_resources
 
@@ -33,6 +37,43 @@ def _authoring_base():
     return cutoff_uvek_resource(_historical_forward(), catalogs)
 
 
+def _historical_cutoff_resource():
+    return deepcopy(_authoring_base())
+
+
+@lru_cache(maxsize=1)
+def reference_sign_review_resource():
+    """Return the cut-off release of the original reference-sign reviews."""
+    from brightpath.migrations.schema import normalize_migration_resource
+
+    return normalize_migration_resource(_historical_cutoff_resource())
+
+
+@lru_cache(maxsize=1)
+def pre_clic_review_resource():
+    """Compile the historical pilot reviews before CLIC-specific decisions supersede them."""
+    from brightpath.migrations.schema import normalize_migration_resource
+    from scripts import (
+        review_clic_supplier_endpoints,
+        review_uvek_deferred_titanium,
+        review_uvek_fuels_312_dependencies,
+    )
+    from scripts.generate_uvek_migration_resources import apply_pilot_reviews
+
+    # This replay always reaches the titanium stage. Apply its existing
+    # missing-evidence skip before repeating any earlier authoring stages.
+    if not (review_uvek_deferred_titanium.ROOT / review_uvek_deferred_titanium.PRIVATE_EVIDENCE_PATH).is_file():
+        pytest.skip("Historical titanium replay requires the private evidence file.")
+
+    resource = _historical_cutoff_resource()
+    with (
+        patch.object(review_uvek_fuels_312_dependencies, "apply_clic_tap_water_review"),
+        patch.object(review_clic_supplier_endpoints, "apply_clic_supplier_endpoints"),
+    ):
+        apply_pilot_reviews(resource)
+    return normalize_migration_resource(resource)
+
+
 @lru_cache(maxsize=3)
 def _compiled_authoring_stage(module_name, function_name, before=False):
     """Capture a real generator stage before later decisions alter its rules."""
@@ -46,9 +87,12 @@ def _compiled_authoring_stage(module_name, function_name, before=False):
 
     resource = deepcopy(_authoring_base())
 
-    def capture(resource):
+    def capture(resource, *args, **kwargs):
+        # CLIC reviews also apply subsets from earlier authoring stages.
+        if function_name == "apply_clic_supplier_endpoints" and (args or kwargs):
+            return original(resource, *args, **kwargs)
         if not before:
-            original(resource)
+            original(resource, *args, **kwargs)
         raise StageCaptured
 
     setattr(module, function_name, capture)
@@ -64,6 +108,54 @@ def _compiled_authoring_stage(module_name, function_name, before=False):
 def compiled_authoring_stage_resource(module_name, function_name, *, before=False):
     """Return independent compiled stage data for historical replay/drift tests."""
     return deepcopy(_compiled_authoring_stage(module_name, function_name, before))
+
+
+@lru_cache(maxsize=1)
+def _archived_stage_deltas():
+    path = Path(__file__).parent / "fixtures/uvek_archived_stage_deltas.json.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def archived_stage_resource(stage):
+    """Restore a manual review snapshot using only its differences from the archive."""
+    from brightpath.migrations.resources import load_uvek_technosphere_history
+
+    resource = deepcopy(load_uvek_technosphere_history())
+    delta = _archived_stage_deltas()[stage]
+    replacements = delta["replace"]
+    resource["replace"] = [
+        deepcopy(replacements[rule["id"]]) if rule["id"] in replacements else rule for rule in resource["replace"]
+    ]
+    resource["recipes"].update(deepcopy(delta["recipes"]))
+    resource["reviews"].update(deepcopy(delta["reviews"]))
+    return resource
+
+
+def recorded_authoring_resource(review, *, rule_ids=None):
+    """Replay portable rules and recipes from a manually recorded authoring stage."""
+    from brightpath.migrations.resources import load_uvek_technosphere_history
+    from brightpath.migrations.schema import intern_review
+
+    resource = deepcopy(load_uvek_technosphere_history())
+    if rule_ids is None:
+        rule_ids = {row["rule_id"] for row in review["records"]}
+    replacements = {row["rule_id"]: row["compiled_rule"] for row in review["records"] if row["rule_id"] in rule_ids}
+    assert replacements.keys() == rule_ids
+    for item in review["reviews"]:
+        intern_review(resource, item)
+    missing_reviews = {rule["review_ref"] for rule in replacements.values() if "review_ref" in rule}
+    missing_reviews -= resource["reviews"].keys()
+    if missing_reviews:
+        # The recycling ledger preserves one inherited tin-plated-sheet review
+        # that was superseded in the final historical package.
+        predecessor = _compiled_authoring_stage("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review")
+        resource["reviews"].update({key: deepcopy(predecessor["reviews"][key]) for key in missing_reviews})
+    resource["replace"] = [
+        deepcopy(replacements[rule["id"]]) if rule["id"] in replacements else rule for rule in resource["replace"]
+    ]
+    resource["recipes"].update(deepcopy(review["recipes"]))
+    return resource
 
 
 @lru_cache(maxsize=2)
@@ -170,57 +262,6 @@ def before_plastic_processing_39_review(resource):
             raise ValueError("Plastic-processing parent changed; repeat review.")
         parent.clear()
         parent.update(deepcopy(row["original_rule"]))
-    return resource
-
-
-def before_fuels_312_review(resource, *, before_wastewater=False):
-    """Restore the prior stage, including parents used as component bindings."""
-    import json
-
-    from brightpath import DATA_DIR
-
-    review = json.loads((DATA_DIR / "export/uvek_fuels_312_dependencies_review.json").read_text())
-    for row in review["records"]:
-        parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
-        parent.clear()
-        parent.update(deepcopy(row["original_rule"]))
-        if "review_ref" in parent:
-            resource["reviews"][parent["review_ref"]] = deepcopy(row["original_review"])
-    if before_wastewater:
-        # These later reviews already superseded three component bindings before
-        # the fuel work. Replay the wastewater stage against its frozen inputs,
-        # not against the final resource containing those later corrections.
-        sources = (
-            ("uvek_pilot_steel_row_routes_review.json", "bp-32fc216e24665d6f"),
-            ("uvek_pilot_ng_heat_market_review.json", "bp-f7dd94e542cba21d"),
-            ("uvek_heat_dependency_batch_review.json", "bp-667e1179d41e1bd5"),
-        )
-        for filename, rule_id in sources:
-            authority = json.loads((DATA_DIR / "export" / filename).read_text())
-            row = next(r for r in authority["records"] if r.get("previous_rule", {}).get("id") == rule_id)
-            parent = next(r for r in resource["replace"] if r["id"] == rule_id)
-            parent.clear()
-            parent.update(deepcopy(row["previous_rule"]))
-            if "review_ref" in parent and row.get("previous_review"):
-                resource["reviews"][parent["review_ref"]] = deepcopy(row["previous_review"])
-    # Earlier authoring stages also freeze component-rule metadata. Restore all
-    # extended parents, then recompute only the summaries changed by that stage.
-    from collections import Counter
-
-    resource["coverage"]["mapping_methods"] = dict(
-        sorted(Counter(r["mapping_method"] for r in resource["replace"]).items())
-    )
-    resource["coverage"]["mean_confidence"] = round(
-        sum(r["confidence"] for r in resource["replace"]) / len(resource["replace"]), 6
-    )
-    dispositions = Counter(
-        "recipe" if "recipe_ref" in r["target"] else r.get("classification", "unclassified")
-        for r in resource["replace"]
-    )
-    dispositions["omitted"] = len(resource["delete"])
-    if resource["coverage"].get("unresolved_identities"):
-        dispositions["unresolved"] = resource["coverage"]["unresolved_identities"]
-    resource["coverage"]["dispositions"] = dict(dispositions)
     return resource
 
 

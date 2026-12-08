@@ -1,4 +1,4 @@
-"""Sewer construction keeps physical length and the inspected capacity class."""
+"""Keep the reviewed sewer capacities separate from the forward disposal rejection."""
 
 from copy import deepcopy
 
@@ -7,9 +7,10 @@ from test_uvek_reference_signs import FIELDS, consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
 
 from brightpath import BrightwayInventory, SimaProInventory
+from brightpath.background.catalogs import PackageCatalogProvider
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_release_resources, load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_sewer_grids import (
     APPROVAL,
     SOURCES,
@@ -18,12 +19,17 @@ from scripts.review_uvek_sewer_grids import (
 )
 
 POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
-VERSIONS = ("3.6", "3.7", "3.8", "3.9", "3.9.1", "3.10", "3.10.1", "3.11", "3.12")
+RESIDENTIAL_PRODUCT = "residential sewer grid, 0.087 km"
+RESIDENTIAL_SOURCES = (
+    ("residential sewer grid construction, 0.087 km", RESIDENTIAL_PRODUCT, "CH", "kilometer"),
+    ("residential sewer grid construction, 0.087 km", RESIDENTIAL_PRODUCT, "RoW", "kilometer"),
+    ("market for residential sewer grid, 0.087 km", RESIDENTIAL_PRODUCT, "GLO", "kilometer"),
+)
 
 
 def batch(amount):
     data = None
-    for source in SOURCES:
+    for source in (*SOURCES, *RESIDENTIAL_SOURCES):
         for kind, uncertainty in (("technosphere", 2), ("substitution", 3)):
             part = consumer(dict(zip(FIELDS, source, strict=True)), amount, uncertainty, kind)
             part[0]["exchanges"][1]["caller_metadata"] = {"keep": [1, 2]}
@@ -44,63 +50,46 @@ def batch(amount):
     return data
 
 
-@pytest.mark.parametrize("version", VERSIONS)
 @pytest.mark.parametrize("release", ("2025", "2026", "native2026"))
 @pytest.mark.parametrize("amount", (-10, 0, 10))
-def test_every_grid_keeps_length_sign_uncertainty_formula_and_capacity_class(version, release, amount):
+def test_grid_landfill_mismatch_blocks_conversion(release, amount):
     data = batch(amount)
     original = deepcopy(data)
-    inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", version))
-    result = inventory.migrate_background(target_context(release), policy=POLICY)
-    assert len(result.data) == 1
-    assert result.data[0]["exchanges"][0] == original[0]["exchanges"][0]
-    assert result.data[0]["exchanges"][-1]["amount"] == 0.5
-    bridge = next(
-        (r for r in load_uvek_release_resources("technosphere") if r["source_profiles"][0]["version"] == "2025"), None
-    )
-    for before, after in zip(original[0]["exchanges"][1:-1], result.data[0]["exchanges"][1:-1], strict=True):
-        expected = SOURCES[tuple(before[f] for f in FIELDS)]["target"]
-        if release != "2025":
-            expected = next(r["target"] for r in bridge["replace"] if r["source"] == expected)
-        assert {f: after[f] for f in FIELDS} == expected
-        assert all(
-            after.get(f) == before.get(f)
-            for f in (
-                "amount",
-                "type",
-                "formula",
-                "uncertainty type",
-                "loc",
-                "scale",
-                "negative",
-                "minimum",
-                "maximum",
-                "caller_metadata",
-            )
+    inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12"))
+    with pytest.raises(MigrationError) as exc:
+        inventory.migrate_background(
+            target_context(release), policy=MigrationPolicy.permissive(), catalog_provider=PackageCatalogProvider()
         )
-    warnings = [i for i in result.last_migration_report.issues if i.code == "migration.technosphere_information_loss"]
-    assert len(warnings) == 30
-    assert all(
-        "capacity class" in i.message and "one kilometre" in i.message and "not wastewater treatment" in i.message
-        for i in warnings
-    )
+    findings = [i for i in exc.value.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert findings, [(issue.code, issue.message) for issue in exc.value.report.issues]
+    assert {i.details["rule_id"] for i in findings} == {
+        rule["id"]
+        for rule in load_uvek_technosphere_resource()["replace"]
+        if tuple(rule["source"][f] for f in FIELDS) in (*SOURCES, *RESIDENTIAL_SOURCES)
+    }
+    for issue in findings:
+        if issue.details["rule_id"] == "bp-540ff97390e0c7e0":
+            assert issue.details["disposition"] == "outside_foreground_scope"
+        else:
+            assert issue.details["disposition"] == "reject"
+            assert "directly to inert construction landfill" in issue.message
     assert inventory.data == data == original
 
 
-def test_grid_proxy_requires_loss_acceptance_and_preserves_owned_foreground():
+def test_grid_rejection_does_not_block_owned_foreground():
     data = batch(-1)
     before = deepcopy(data)
     inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12"))
     with pytest.raises(MigrationError):
         inventory.migrate_background(
-            target_context("2025"), policy=MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+            target_context("2025"), policy=MigrationPolicy.permissive(), catalog_provider=PackageCatalogProvider()
         )
     assert inventory.data == before
-    for source in SOURCES:
+    for source in (*SOURCES, *RESIDENTIAL_SOURCES):
         record = dict(zip(FIELDS, source, strict=True))
         data.append({**record, "exchanges": [{**record, "type": "production", "amount": 1}]})
     result = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12")).migrate_background(
-        target_context("2025"), policy=POLICY
+        target_context("2025"), policy=POLICY, catalog_provider=PackageCatalogProvider()
     )
     assert result.data == data
 
@@ -213,15 +202,12 @@ def test_grid_supplier_projection_rejects_unreviewed_target_or_length_scaling(mu
         approved_grid_rule(rule)
 
 
-@pytest.mark.parametrize("release", ("2025", "native2026"))
-def test_capacity_correct_grid_links_survive_excel_and_simapro(tmp_path, release):
+def test_sewer_inventories_can_roundtrip_formats_without_migration(tmp_path):
     data = batch(-2)
     for e in data[0]["exchanges"][1:-1]:
         e.pop("formula")
         e["type"] = "technosphere"
-    result = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12")).migrate_background(
-        target_context(release), policy=POLICY
-    )
+    result = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12"))
     excel = BrightwayInventory.from_excel(result.write_excel(tmp_path / "grid.xlsx"))
     categorized = deepcopy(result.data)
     categorized[0]["exchanges"][0]["simapro category"] = "Materials/Processing services"

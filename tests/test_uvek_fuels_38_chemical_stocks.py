@@ -7,11 +7,11 @@ from dataclasses import replace
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.policies import MigrationPolicy, PolicyAction
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_fuels_38_chemical_stocks_review.json").read_text())
 ADDITIONAL = json.loads((DATA_DIR / "export/uvek_fuels_38_additional_chemicals_review.json").read_text())
@@ -50,7 +50,9 @@ def test_complete_native_stock_keeps_signed_caller_statistics(rid, amount, uncer
 
 def test_reviews_keep_the_seven_existing_physical_suppliers_and_product_bases():
     assert len(RECORDS) == 7
-    resource = load_uvek_technosphere_resource()
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_acid_surfactant_salts_39", "apply_acid_surfactant_salts_39_review"
+    )
     for rid, row in RECORDS.items():
         current = next(r for r in resource["replace"] if r["id"] == rid)
         extensions = [

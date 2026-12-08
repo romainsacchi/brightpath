@@ -95,7 +95,12 @@ def test_authoring_changes_only_the_reviewed_component_and_replays_idempotently(
     rule.update(deepcopy(REVIEW["previous_rule"]))
     unrelated = [deepcopy(r) for r in resource["replace"] if r["id"] != REVIEW["rule_id"]]
     apply_cogen_heat_exchanger_review(resource)
-    assert rule == current
+    # The CLIC review adds its approval at the 3.12 hub after this historical authoring stage.
+    historical = deepcopy(rule)
+    for candidate in (historical, current):
+        profiles = candidate["reference_flow_sign_review"]["profiles"]
+        profiles[:] = [profile for profile in profiles if profile["source_profile"]["version"] != "3.12"]
+    assert historical == current
     assert [r for r in resource["replace"] if r["id"] != REVIEW["rule_id"]] == unrelated
     before = deepcopy(resource)
     apply_cogen_heat_exchanger_review(resource)

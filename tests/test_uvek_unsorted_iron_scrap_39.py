@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -76,7 +77,7 @@ def test_stock_approval_does_not_expand_market_profile(version, model):
 def test_frozen_replay_is_atomic_and_checks_existing_stock(drift):
     from scripts.review_uvek_unsorted_iron_scrap_39 import apply_unsorted_iron_scrap_39_review
 
-    r = deepcopy(load_uvek_technosphere_resource())
+    r = compiled_authoring_stage_resource("review_uvek_unsorted_iron_scrap_39", "apply_unsorted_iron_scrap_39_review")
     if drift in ("parent", "stock_rule"):
         rid = ROW["rule_id"] if drift == "parent" else next(iter(REVIEW["source_rule_dependencies"]))
         next(x for x in r["replace"] if x["id"] == rid)["confidence"] = 0.01

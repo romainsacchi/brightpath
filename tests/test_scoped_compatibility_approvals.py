@@ -36,7 +36,7 @@ def scope(decision):
 
 @pytest.mark.parametrize("decision", REVIEW["rules"], ids=lambda d: d["label"])
 @pytest.mark.parametrize("target_version", ["2025", "2026"])
-def test_approved_material_can_migrate_without_global_heuristic_consent(decision, target_version):
+def test_approved_material_can_migrate_without_global_heuristic_consent(decision, target_version, authored_uvek_review):
     # The frozen inventory-boundary review supersedes the original lime
     # correction: this milled product is limestone, not calcined quicklime.
     expected = CORRECTIONS.get(decision["rule_id"], decision)
@@ -55,10 +55,11 @@ def test_approved_material_can_migrate_without_global_heuristic_consent(decision
     assert not any(loss.code == "migration.heuristic_mapping" for loss in result.last_migration_report.losses)
 
 
-def test_mixed_inventory_cannot_borrow_approval_from_one_reviewed_material():
+def test_mixed_inventory_cannot_borrow_approval_from_one_reviewed_material(authored_uvek_review):
     decision = next(r for r in REVIEW["rules"] if r["label"] == "fan")
     resource, _, policy = scope(decision)
-    bad = next(r for r in resource["replace"] if r["id"] == "bp-49e229b952f6983c")
+    other = next(r for r in REVIEW["rules"] if r["rule_id"] != decision["rule_id"])
+    bad = next(r for r in resource["replace"] if r["id"] == other["rule_id"])
     data = consumer(decision["source"], -2)
     data[0]["exchanges"].append({**bad["source"], "type": "technosphere", "amount": 0.1})
     inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.9"))
@@ -123,7 +124,7 @@ def test_policy_round_trip_preserves_owned_deduplicated_scopes():
     assert MigrationPolicy.from_json(policy.to_json()) == policy
 
 
-def test_rule_approval_does_not_override_information_loss_policy():
+def test_rule_approval_does_not_override_information_loss_policy(authored_uvek_review):
     decision = REVIEW["rules"][0]
     _, _, allowed = scope(decision)
     inventory = BrightwayInventory.from_data(consumer(decision["source"], 2), context=contexts("ecoinvent", "3.9"))
@@ -134,7 +135,7 @@ def test_rule_approval_does_not_override_information_loss_policy():
     assert any(i.code == "migration.technosphere_information_loss" for i in caught.value.report.issues)
 
 
-def test_rule_approval_does_not_override_unresolved_reference_coordinate():
+def test_rule_approval_does_not_override_unresolved_reference_coordinate(authored_uvek_review):
     decision = next(r for r in REVIEW["rules"] if r["label"] == "fan")
     resource, rule, allowed = scope(decision)
     source = TechnosphereProfile("ecoinvent", "3.11", "cutoff")

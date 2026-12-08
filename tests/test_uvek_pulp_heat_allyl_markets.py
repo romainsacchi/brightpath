@@ -67,7 +67,8 @@ def test_other_profile_or_other_rule_approval_does_not_grant_consent(row):
         BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.9")).migrate_background(
             contexts("uvek", "2026").background, policy=policy(others)
         )
-    for version, model in (("3.6", "cutoff"), ("3.12", "cutoff"), ("3.9", "consequential")):
+    # The 3.12 cut-off route now has its own independent review.
+    for version, model in (("3.6", "cutoff"), ("3.9", "consequential")):
         with pytest.raises(MigrationError):
             BrightwayInventory.from_data(data, context=contexts("ecoinvent", version, model)).migrate_background(
                 contexts("uvek", "2026").background, policy=policy()
@@ -90,7 +91,15 @@ def test_pure_allyl_chloride_is_not_vinyl_chloride_or_hydrochloric_acid_solution
 
 @pytest.mark.parametrize("drift", [None, "parent", "recipe"])
 def test_replay_is_idempotent_or_refuses_atomically(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    # The legacy compiler expects the archived schema and parents, not the current 3.12 overlay.
+    resource = {
+        "replace": [deepcopy(row["original_rule"]) for row in REVIEW["records"]],
+        "recipes": deepcopy(REVIEW["recipe_dependencies"]),
+        "delete": [],
+        "coverage": {},
+    }
+    apply_pulp_heat_allyl_markets_review(resource)
+    assert resource["replace"] == [row["compiled_rule"] for row in REVIEW["records"]]
     if drift == "parent":
         next(r for r in resource["replace"] if r["id"] == REVIEW["records"][-1]["rule_id"])["confidence"] = 0.1
     elif drift == "recipe":

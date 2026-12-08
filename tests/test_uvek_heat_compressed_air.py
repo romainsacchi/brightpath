@@ -16,8 +16,8 @@ from scripts.review_uvek_heat_compressed_air import apply_heat_compressed_air_re
 REVIEW = json.loads((DATA_DIR / "export/uvek_heat_compressed_air_review.json").read_text())
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     rule = next(r for r in resource["replace"] if r["id"] == REVIEW["rule_id"])
     fingerprint = compatibility_rule_fingerprint(

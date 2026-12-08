@@ -17,8 +17,8 @@ from scripts.review_uvek_heat_38_closure import apply_heat_38_closure_review
 REVIEW = json.loads((DATA_DIR / "export/uvek_heat_38_closure_review.json").read_text())
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     indexed = {r["id"]: r for r in resource["replace"]}
     return MigrationPolicy(
@@ -94,6 +94,11 @@ def test_closure_approval_cannot_escape_exact_profile(row, version, model, polic
 @pytest.mark.parametrize("drift", ["none", "rule", "import", "steam"])
 def test_authoring_batch_is_atomic_and_existing_helpers_cannot_drift(drift):
     resource = deepcopy(load_uvek_technosphere_resource())
+    # The later CLIC approval adds 3.12 profiles to these two historical rules.
+    for rule in resource["replace"]:
+        if rule["id"] in {"bp-2be1399569d5de28", "bp-76d8e69be0f742aa"}:
+            profiles = rule["reference_flow_sign_review"]["profiles"]
+            profiles[:] = [p for p in profiles if p["source_profile"]["version"] != "3.12"]
     # Replay the original 3.8 authoring stage, before the independently reviewed
     # 3.9 oxide extension. Current full replay and 3.9 tests cover that extension.
     path = DATA_DIR / "export/uvek_fuels_39_oxide_services_review.json"

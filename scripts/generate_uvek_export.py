@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -516,7 +517,12 @@ def build(root, evidence, lineage=None, *, sign_review=None):
     review_resource = {"reviews": {}}
     lineage = lineage_decisions(root, lineage) if lineage is not None else {}
     target_index = candidate_index(targets)
-    forward = normalize_migration_resource(load(directory / "migrations/uvek/ecoinvent-to-uvek-2025.json"))
+    forward_path = directory / "migrations/uvek/ecoinvent-to-uvek-2025.json"
+    history = forward_path.parent / "archive" / f"{forward_path.name}.gz"
+    # Keep reverse authoring suggestions on their historical forward baseline.
+    forward = normalize_migration_resource(
+        json.loads(gzip.decompress(history.read_bytes())) if history.is_file() else load(forward_path)
+    )
     suggestions = defaultdict(set)
     for rule in forward["replace"]:
         if identity(rule["source"]) in targets:

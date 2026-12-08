@@ -8,9 +8,11 @@ from pathlib import Path
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import historical_forward_resource, reference_sign_review_resource
 
 from brightpath import BrightwayInventory
 from brightpath.core.policies import MigrationPolicy, PolicyAction
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from brightpath.migrations.schema import intern_review, rule_review, validate_migration_resource
 from scripts import review_uvek_waste_concrete_inert as review
 from scripts.review_uvek_venting import compiled_venting_rule
@@ -29,21 +31,22 @@ DRAFT = {
     ],
     "helper_bodies": 12,
 }
-BASE = json.loads((R / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+BASE = load_uvek_technosphere_history()
 POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
 
 
 @pytest.fixture(scope="module")
 def corrected():
+    base = reference_sign_review_resource()
     if all(
         r["mapping_method"] == "reviewed_waste_concrete_inert_reconstruction"
-        for r in BASE["replace"]
+        for r in base["replace"]
         if key(r["source"]) in review.SOURCES
     ):
-        validate_migration_resource(BASE)
+        validate_migration_resource(base)
         # Per-profile assertions cover this cohort; unrelated reviewed helpers may be appended.
-        return deepcopy(BASE)
-    resource = deepcopy(BASE)
+        return deepcopy(base)
+    resource = deepcopy(base)
     changed = []
     for rule in resource["replace"]:
         rows = [r for r in DRAFT["parent_rows"] if key(r["source"]) == key(rule["source"])]
@@ -51,7 +54,7 @@ def corrected():
             continue
         previous = json.loads((R / "brightpath/data/export/uvek_reference_flow_sign_review.json").read_text())[
             "resources"
-        ][BASE["name"]][rule["id"]]
+        ][base["name"]][rule["id"]]
         decision = review.forward_decision(
             rule,
             {(r["profile"]["label"], -1) for r in rows},
@@ -79,9 +82,9 @@ def corrected():
         dispositions["unresolved"] = resource["coverage"]["unresolved_identities"]
     resource["coverage"]["dispositions"] = dict(dispositions)
     validate_migration_resource(resource)
-    assert all(resource["recipes"][rid] == body for rid, body in BASE["recipes"].items())
-    assert len(resource["recipes"]) == len(BASE["recipes"]) + DRAFT["helper_bodies"]
-    before = {r["id"]: r for r in BASE["replace"]}
+    assert all(resource["recipes"][rid] == body for rid, body in base["recipes"].items())
+    assert len(resource["recipes"]) == len(base["recipes"]) + DRAFT["helper_bodies"]
+    before = {r["id"]: r for r in base["replace"]}
     assert all(r == before[r["id"]] for r in resource["replace"] if r["id"] not in changed)
     return resource
 
@@ -165,8 +168,8 @@ def test_stale_full_boundary_witnesses_refuse(change):
 
 
 def test_complete_component_and_collection_bindings_are_frozen():
-    review.validate_bindings(BASE)
-    resource = deepcopy(BASE)
+    resource = historical_forward_resource()
+    review.validate_bindings(resource)
     source = next(
         tuple(b["source"])
         for row in review.SOURCES.values()

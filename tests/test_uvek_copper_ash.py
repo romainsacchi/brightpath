@@ -7,6 +7,7 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import historical_forward_resource
 
 from brightpath import BrightwayInventory
 from brightpath.core.policies import MigrationPolicy, PolicyAction
@@ -118,7 +119,7 @@ def test_stale_copper_ash_evidence_cannot_inherit_approval(change):
 
 @pytest.mark.parametrize("kind", ("operation", "facility", "road", "rail"))
 def test_changed_component_or_collection_rule_cannot_inherit_approval(kind):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = historical_forward_resource()
     review.validate_bindings(resource)
     names = {
         "operation": "process-specific burdens, slag landfill",

@@ -2,7 +2,21 @@ name: CI
 
 on:
   push:
+    branches: [main, "integrate/**"]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      fresh_audits:
+        description: Run both wheel audits even if the same inputs have already passed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
@@ -21,11 +35,11 @@ jobs:
 
       - name: Check formatting
         run: |
-          python -m black --check brightpath tests docs/conf.py scripts/audit_migration_coverage.py
-          python -m isort --check-only brightpath tests docs/conf.py scripts/audit_migration_coverage.py
+          python -m black --check brightpath tests docs/conf.py scripts/audit_migration_coverage.py scripts/ci_audit_key.py scripts/ci_archive_selection.py
+          python -m isort --check-only brightpath tests docs/conf.py scripts/audit_migration_coverage.py scripts/ci_audit_key.py scripts/ci_archive_selection.py
 
       - name: Lint
-        run: python -m ruff check brightpath tests docs/conf.py scripts/audit_migration_coverage.py
+        run: python -m ruff check brightpath tests docs/conf.py scripts/audit_migration_coverage.py scripts/ci_audit_key.py scripts/ci_archive_selection.py
 
       - name: Build documentation
         run: python -m sphinx -W --keep-going -b html docs docs/_build/html
@@ -34,13 +48,11 @@ jobs:
         run: python -m bandit -r brightpath
 
   test:
-    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }}, group ${{ matrix.group }}/8)
-    runs-on: ${{ matrix.os }}
+    name: Linux test (group ${{ matrix.group }}/8)
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: ["ubuntu-latest", "macos-latest", "windows-latest"]
-        python-version: ["3.12"]
         group: [1, 2, 3, 4, 5, 6, 7, 8]
 
     steps:
@@ -48,7 +60,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.12"
 
       - name: Install package and test tools
         run: |
@@ -58,7 +70,36 @@ jobs:
       - name: Run tests
         env:
           PYTHONHASHSEED: "0"
-        run: python -m pytest --cov=brightpath -p tests.ci_shard --ci-shard ${{ matrix.group }} 8
+        run: python -m pytest -m "not archive_replay" --cov=brightpath -p tests.ci_shard --ci-shard ${{ matrix.group }} 8
+
+  portable-smoke:
+    name: Platform smoke test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ["macos-latest", "windows-latest"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package and test tools
+        run: python -m pip install ".[test]"
+
+      - name: Check installed CLI
+        working-directory: ${{ runner.temp }}
+        run: brightpath --help
+
+      - name: Check imports, adapters, and file handling
+        env:
+          PYTHONHASHSEED: "0"
+        run: >-
+          python -m pytest -m "not archive_replay"
+          tests/test_api_consistency.py tests/test_adapter_registry.py
+          tests/test_brightway_inventory.py tests/test_simapro_inventory.py
 
   build:
     runs-on: ubuntu-latest
@@ -77,9 +118,36 @@ jobs:
       - name: Build distributions
         run: python -m build
 
-      - name: Audit installed-wheel migration coverage
+      - name: Install the wheel
+        run: python -m pip install dist/*.whl
+
+      - name: Fingerprint the audited inputs
+        id: inputs
+        run: python scripts/ci_audit_key.py dist/*.whl >> "$GITHUB_OUTPUT"
+
+      - name: Restore a passing audit result
+        if: ${{ !inputs.fresh_audits }}
+        id: audit-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/brightpath-audit-pass
+          key: brightpath-wheel-audits-v1-${{ steps.inputs.outputs.key }}
+
+      - name: Check the cached result
+        id: audit-result
+        if: steps.audit-cache.outputs.cache-hit == 'true'
+        env:
+          AUDIT_KEY: ${{ steps.inputs.outputs.key }}
         run: |
-          python -m pip install dist/*.whl
+          if [[ -f "$RUNNER_TEMP/brightpath-audit-pass" ]] &&
+             [[ "$(cat "$RUNNER_TEMP/brightpath-audit-pass")" == "$AUDIT_KEY" ]]; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+            echo "Both installed-wheel audits passed previously for these exact inputs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Audit installed-wheel migration coverage
+        if: steps.audit-result.outputs.passed != 'true'
+        run: |
           cd "$RUNNER_TEMP"
           python "$GITHUB_WORKSPACE/scripts/audit_migration_coverage.py" \
             --workers 2 \
@@ -87,7 +155,7 @@ jobs:
             --output "$RUNNER_TEMP/migration-audit.json"
 
       - name: Upload migration audit
-        if: always()
+        if: always() && steps.audit-result.outputs.passed != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: migration-audit
@@ -95,6 +163,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Audit installed-wheel UVEK 2026 routes
+        if: steps.audit-result.outputs.passed != 'true'
         run: |
           cd "$RUNNER_TEMP"
           python "$GITHUB_WORKSPACE/scripts/audit_uvek_2026_routes.py" \
@@ -103,9 +172,22 @@ jobs:
             --output "$RUNNER_TEMP/uvek-2026-audit.json"
 
       - name: Upload UVEK 2026 audit
-        if: always()
+        if: always() && steps.audit-result.outputs.passed != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: uvek-2026-audit
           path: ${{ runner.temp }}/uvek-2026-audit.json
           if-no-files-found: warn
+
+      - name: Record both audits as passed
+        if: steps.audit-result.outputs.passed != 'true'
+        env:
+          AUDIT_KEY: ${{ steps.inputs.outputs.key }}
+        run: printf '%s\n' "$AUDIT_KEY" > "$RUNNER_TEMP/brightpath-audit-pass"
+
+      - name: Save the passing audit result
+        if: success() && steps.audit-result.outputs.passed != 'true' && steps.audit-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/brightpath-audit-pass
+          key: brightpath-wheel-audits-v1-${{ steps.inputs.outputs.key }}

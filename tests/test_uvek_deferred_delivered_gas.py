@@ -6,7 +6,7 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
-from uvek_review_helpers import compiled_authoring_stage_resource, reviewed_fuels_312_record
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory
 from brightpath.core.policies import MigrationPolicy
@@ -44,12 +44,6 @@ def test_gas_keeps_caller_volume_and_uncertainty_and_supplies_the_declared_energ
 def test_gas_uninspected_source_releases_remain_refused(row, version):
     inventory = BrightwayInventory.from_data(consumer(row["source"], 1), context=contexts("ecoinvent", version))
     before = deepcopy(inventory.data)
-    later = reviewed_fuels_312_record(row["rule_id"], version)
-    if later is not None:
-        actual = inventory.migrate_background(target_context("2026"), policy=MigrationPolicy.permissive())
-        assert any(a.get("brightpath_conversion", {}).get("recipe_id") == later["new_recipe_id"] for a in actual.data)
-        assert inventory.data == before
-        return
     with pytest.raises(MigrationError):
         inventory.migrate_background(target_context("2026"), policy=MigrationPolicy.permissive())
     assert inventory.data == before

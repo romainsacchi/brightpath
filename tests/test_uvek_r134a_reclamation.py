@@ -156,7 +156,7 @@ def test_empty_cutoff_products_keep_materials_and_warn_without_proxy_loss_or_a_l
         "missing_reason",
         "nonempty_zero",
         "consequential_zero",
-        "negative_reference",
+        "unapproved_negative_reference",
         "missing_profiles",
         "missing_evidence",
         "dependency",
@@ -186,7 +186,10 @@ def test_empty_recipes_require_the_exact_reviewed_positive_cutoff_allocation_bou
         ]
     elif change == "consequential_zero":
         entry["source_profile"]["system_model"] = "consequential"
-    elif change == "negative_reference":
+    elif change == "unapproved_negative_reference":
+        # The schema supports an exact signed waste handoff, but the positive
+        # stock review does not itself approve a negative reference.
+        entry["review"]["status"] = "unresolved"
         entry["review"]["source_sign"] = -1
         entry["conversion_factor"] = -1
     elif change == "missing_profiles":

@@ -5,16 +5,32 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.resources import load_uvek_technosphere_resource
-from scripts.review_uvek_ferrosilicon_stored_fuels import apply_ferrosilicon_stored_fuels_review
+from scripts.review_uvek_ferrosilicon_stored_fuels import (
+    HARD_COAL_312,
+    apply_delivered_hard_coal_312_review,
+    apply_ferrosilicon_stored_fuels_review,
+)
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_ferrosilicon_stored_fuels_review.json").read_text())
 FIELDS = ("name", "reference product", "location", "unit")
+
+
+def test_hard_coal_312_review_replays_from_frozen_parents():
+    resource = load_uvek_technosphere_resource()
+    expected = {rule["id"]: rule for rule in resource["replace"] if rule["id"] in HARD_COAL_312}
+    replay = {
+        **resource,
+        "replace": [deepcopy(row["compiled_rule"]) for row in REVIEW["records"] if row["rule_id"] in HARD_COAL_312],
+    }
+    apply_delivered_hard_coal_312_review(replay)
+    assert {rule["id"]: rule for rule in replay["replace"]} == expected
 
 
 def graph(amount, uncertainty=0):
@@ -87,7 +103,9 @@ def test_every_source_and_native_reference_is_positive_and_nonempty():
 
 @pytest.mark.parametrize("drift", [None, 0, -1])
 def test_replay_is_atomic_and_rejects_parent_drift(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_ferrosilicon_stored_fuels", "apply_ferrosilicon_stored_fuels_review"
+    )
     if drift is not None:
         rid = REVIEW["records"][drift]["rule_id"]
         next(r for r in resource["replace"] if r["id"] == rid)["confidence"] = 0.123

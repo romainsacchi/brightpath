@@ -46,5 +46,7 @@ def select_profile_sign_rules(resource: dict, source_profile: TechnosphereProfil
                 replacement["conversion_factor"] = selected["conversion_factor"]
                 if "target" in selected:
                     replacement["target"] = dict(selected["target"])
+                if "technosphere_information_loss" in selected:
+                    replacement.pop("technosphere_information_loss")
         selected_rules.append(replacement)
     return {**resource, "replace": selected_rules, "delete": deletions}

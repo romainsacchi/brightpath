@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -42,7 +43,9 @@ def test_direct_train_suppliers_keep_reference_quantities_and_uncertainty(amount
 
 
 def test_review_replay_is_atomic_idempotent_and_keeps_eleven_rules_unchanged():
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_hydrogen_train_direct_39", "apply_hydrogen_train_direct_39_review"
+    )
     before = deepcopy(resource)
     apply_hydrogen_train_direct_39_review(resource)
     assert resource == before

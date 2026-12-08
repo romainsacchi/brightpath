@@ -7,11 +7,11 @@ from dataclasses import replace
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.policies import MigrationPolicy, PolicyAction
-from brightpath.migrations.resources import load_uvek_technosphere_resource
 from scripts.review_uvek_fuels_38_chemical_heat import apply_fuels_38_chemical_heat_review, digest
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_fuels_38_chemical_heat_review.json").read_text())
@@ -19,13 +19,13 @@ REVIEW = json.loads((DATA_DIR / "export/uvek_fuels_38_chemical_heat_review.json"
 
 def resource_at_38_refinement_stage():
     """Replay the earlier frozen stage before its explicitly reviewed 3.9 successor."""
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_fuels_38_chemical_heat", "apply_fuels_38_chemical_heat_review"
+    )
     later = json.loads((DATA_DIR / "export/uvek_pcc_last_four_review.json").read_text())
     row = next(r for r in later["records"] if r["rule_id"] == REVIEW["rule_id"])
     parent = next(r for r in resource["replace"] if r["id"] == REVIEW["rule_id"])
-    assert parent == row["compiled_rule"] and row["original_rule"] == REVIEW["compiled_rule"]
-    parent.clear()
-    parent.update(deepcopy(REVIEW["compiled_rule"]))
+    assert parent == row["original_rule"] == REVIEW["compiled_rule"]
     return resource
 
 

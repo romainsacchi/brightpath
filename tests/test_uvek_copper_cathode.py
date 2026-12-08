@@ -10,6 +10,7 @@ from test_uvek_reference_signs import FIELDS, consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
 
 from brightpath import BrightwayInventory
+from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.resources import load_uvek_technosphere_resource
@@ -51,9 +52,22 @@ def test_whole_copper_preserves_mass_sign_uncertainty_formulas_metadata_and_sepa
     assert result.data[0]["exchanges"][-1]["amount"] == 0.5
     assert result.data[0]["exchanges"][-1]["type"] == "biosphere"
     assert original.data == data == before
-    issues = result.last_migration_report.issues
-    assert any(i.code == "migration.technosphere_information_loss" for i in issues)
+    report = result.last_migration_report
+    issues = report.issues
+    (approval,) = [i for i in issues if i.code == "migration.uvek_supplier_quality_approved"]
+    assert approval.details["confidence"] == "medium"
+    assert "German-based sourcing" in approval.message
+    assert any(i.code == "migration.heuristic_mapping" for i in issues)
     assert not any(i.code == "migration.zero_burden_supplier" for i in issues)
+    steps = [(c.before, c.after) for c in report.changes if c.code == "migration.technosphere_step_applied"]
+    crosswalk = steps.index(("3.12", "2025"))
+    if version == "3.12":
+        assert crosswalk == 0
+    else:
+        assert crosswalk > 0
+        assert steps[0][0] == version
+        assert steps[crosswalk - 1][1] == "3.12"
+    assert steps[crosswalk:] == ([("3.12", "2025")] if release == "2025" else [("3.12", "2025"), ("2025", "2026")])
     assert result.migrate_background(target_context(release)).data == result.data
 
 
@@ -148,7 +162,8 @@ def test_projection_is_owned_and_prohibits_unreviewed_purity_or_yield_scaling(mu
 
 def test_reviewed_copper_supply_is_nonempty_with_a_unique_native_mass_product_and_unchanged_reverse():
     resource = load_uvek_technosphere_resource()
-    (rule,) = [r for r in resource["replace"] if r["source"] == SOURCE]
+    selected = select_profile_sign_rules(resource, contexts("ecoinvent", "3.12").background.technosphere)
+    (rule,) = [r for r in selected["replace"] if r["source"] == SOURCE]
     assert rule["target"] == TARGET and rule.get("conversion_factor", 1) == 1
     assert rule["reference_flow_sign_review"]["status"] == "verified"
     assert not any('"Cathode"' in json.dumps(r) for r in resource["recipes"].values())

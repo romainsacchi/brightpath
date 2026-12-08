@@ -25,9 +25,22 @@ def apply_battery_native_materials_39_review(resource, root=ROOT):
     staged = {"reviews": deepcopy(resource.get("reviews", {}))}
     for row in review["records"]:
         parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
-        if parent not in (row["original_rule"], row["compiled_rule"]):
-            raise ValueError("Battery-material parent changed; repeat review.")
-        pending.append((parent, row["compiled_rule"]))
+        compiled = row["compiled_rule"]
+        if parent == row["original_rule"]:
+            pending.append((parent, compiled))
+        else:
+            frozen_sign_review = compiled.get("reference_flow_sign_review", {})
+            current_sign_review = parent.get("reference_flow_sign_review", {})
+            frozen_profiles = [entry["source_profile"] for entry in frozen_sign_review.get("profiles", ())]
+            compared = parent
+            if frozen_profiles and "profiles" in current_sign_review:
+                profiles = [
+                    entry for entry in current_sign_review["profiles"] if entry["source_profile"] in frozen_profiles
+                ]
+                compared = {**parent, "reference_flow_sign_review": {**current_sign_review, "profiles": profiles}}
+            if compared != compiled:
+                raise ValueError("Battery-material parent changed; repeat review.")
+            pending.append((parent, deepcopy(parent)))
     for key, expected in review["recipe_dependencies"].items():
         if resource.get("recipes", {}).get(key) != expected:
             raise ValueError("Battery-material dependency changed; repeat review.")

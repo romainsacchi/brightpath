@@ -48,7 +48,7 @@ def test_slurry_litre_demand_and_credits_keep_sign_uncertainty_formula_and_compo
 
 
 @pytest.mark.parametrize("model", ["cutoff"])
-@pytest.mark.parametrize("version", ["3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.6.1"])
+@pytest.mark.parametrize("version", ["3.7", "3.8", "3.9", "3.10", "3.11", "3.6.1"])
 def test_newer_and_uninspected_slurry_profiles_remain_blocked_transactionally(model, version):
     data = batch(f"ecoinvent-3.6-{model}", -1, definitions=SLURRY)
     before = deepcopy(data)

@@ -1,6 +1,5 @@
 """Old all-size road services retain signed tkm and reviewed parent inventories."""
 
-import json
 from collections import defaultdict
 from copy import deepcopy
 
@@ -13,6 +12,7 @@ from brightpath import BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts import review_uvek_older_regional_road as review
 
 POLICY = MigrationPolicy(on_information_loss=PolicyAction.WARN, on_heuristic_mapping=PolicyAction.WARN)
@@ -20,7 +20,7 @@ VERSIONS = ("3.6", "3.7", "3.8", "3.9", "3.9.1", "3.10", "3.10.1")
 
 
 def resource():
-    return json.loads((review.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    return load_uvek_technosphere_history()
 
 
 def selected(version):

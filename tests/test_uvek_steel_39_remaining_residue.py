@@ -6,6 +6,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -113,7 +114,9 @@ def test_empty_negative_clinker_references_never_use_the_old_native_slag_match(r
 
 @pytest.mark.parametrize("drift", [None, "first", "last", "refused"])
 def test_atomic_replay_rejects_parent_drift(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_steel_39_remaining_residue", "apply_steel_39_remaining_residue_review"
+    )
     if drift:
         row = REVIEW["refused_records"][0] if drift == "refused" else REVIEW["records"][0 if drift == "first" else -1]
         next(r for r in resource["replace"] if r["id"] == row["rule_id"])["confidence"] = 0.123
@@ -153,7 +156,9 @@ def test_source_boundary_counts_and_omission_evidence_are_literal():
 
 
 def test_recipe_drift_is_refused_before_any_mutation():
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_steel_39_remaining_residue", "apply_steel_39_remaining_residue_review"
+    )
     key = next(r["recipe_id"] for r in REVIEW["records"] if r["kind"] == "market")
     resource["recipes"][key]["inputs"][0]["amount"] *= 2
     before = deepcopy(resource)
@@ -172,7 +177,9 @@ def test_negative_empty_reference_cannot_bypass_positive_stock_validation():
 
 
 def test_replay_from_all_original_parents_recreates_the_packaged_resource():
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_steel_39_remaining_residue", "apply_steel_39_remaining_residue_review"
+    )
     expected = deepcopy(resource)
     indexed = {r["id"]: r for r in resource["replace"]}
     for row in REVIEW["records"] + REVIEW["refused_records"]:

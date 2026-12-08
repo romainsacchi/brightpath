@@ -25,9 +25,20 @@ def apply_lmo_cell_39_review(resource, root=ROOT):
     staged = {"reviews": deepcopy(resource.get("reviews", {}))}
     for row in review["records"]:
         parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
-        if parent not in (row["original_rule"], row["compiled_rule"]):
-            raise ValueError("LMO-cell parent changed; repeat review.")
-        pending.append((parent, row["compiled_rule"]))
+        compiled = row["compiled_rule"]
+        if parent == row["original_rule"]:
+            pending.append((parent, compiled))
+        else:
+            current_review = parent.get("reference_flow_sign_review", {})
+            frozen_review = compiled.get("reference_flow_sign_review", {})
+            frozen_profiles = [entry["source_profile"] for entry in frozen_review.get("profiles", ())]
+            profiles = [
+                entry for entry in current_review.get("profiles", ()) if entry["source_profile"] in frozen_profiles
+            ]
+            compared = {**parent, "reference_flow_sign_review": {**current_review, "profiles": profiles}}
+            if compared != compiled:
+                raise ValueError("LMO-cell parent changed; repeat review.")
+            pending.append((parent, deepcopy(parent)))
     for key, expected in review["source_rule_dependencies"].items():
         if next(r for r in resource["replace"] if r["id"] == key) != expected:
             raise ValueError("LMO-cell stock approval changed; repeat review.")

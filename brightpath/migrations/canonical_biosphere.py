@@ -114,47 +114,56 @@ def validate_canonical_biosphere_resource(resource: dict) -> None:
         raise MigrationError("Canonical biosphere unresolved coverage does not match its source inventory.")
 
 
-def select_canonical_biosphere_rules(resource: dict, source_version: str) -> dict:
-    """Return independently owned rules for one inspected biosphere release.
+def select_canonical_biosphere_rules(resource: dict, source_version: str, *, copy_rules: bool = True) -> dict:
+    """Select rules for one inspected biosphere release.
 
     The source profile, not an optional exchange UUID, distinguishes reused
     labels such as manganese. Unsupported physical flows have no replacement.
+    Internal callers that read rules without modifying them may share nested
+    rule values with the original resource.
     """
     if MARKER not in resource:
         return resource
     selected, unresolved = [], []
+    source_profile = {"family": "ecoinvent", "version": source_version}
     for mapped, rows in ((True, resource["replace"]), (False, resource.get("unresolved", []))):
         for row in rows:
             profiles = row[REVIEW]["profiles"] if mapped else row["profiles"]
-            decisions = [
-                p for p in profiles if p["source_profile"] == {"family": "ecoinvent", "version": source_version}
-            ]
+            decisions = [p for p in profiles if p["source_profile"] == source_profile]
             if len(decisions) > 1:
                 raise MigrationError("Duplicate canonical source-release decisions.")
             if not decisions:
                 continue
             decision = decisions[0]
             if decision["status"] == "verified":
-                target = deepcopy(_checked_target(row["source"], decision, row.get("target", {})))
+                target = _checked_target(row["source"], decision, row.get("target", {}))
                 selected.append(
                     {
                         **row,
-                        "target": target,
+                        "target": deepcopy(target) if copy_rules else target,
                         "mapping_method": (
                             "identity" if _key(row["source"]) == _key(target) else "publisher_flow_identity"
                         ),
-                        REVIEW: {**row[REVIEW], "status": "verified", "profiles": [deepcopy(decision)]},
+                        REVIEW: {
+                            **row[REVIEW],
+                            "status": "verified",
+                            "profiles": [deepcopy(decision) if copy_rules else decision],
+                        },
                     }
                 )
             else:
                 unresolved.append(
-                    {"id": row["id"], "source": deepcopy(row["source"]), "profiles": [deepcopy(decision)]}
+                    {
+                        "id": row["id"],
+                        "source": deepcopy(row["source"]) if copy_rules else row["source"],
+                        "profiles": [deepcopy(decision) if copy_rules else decision],
+                    }
                 )
     if not selected and not unresolved:
         raise MigrationError(f"No inspected canonical biosphere identity decisions for release {source_version}.")
     result = {
         **resource,
-        "source_profiles": [{"family": "ecoinvent", "version": source_version}],
+        "source_profiles": [source_profile],
         "replace": selected,
         "unresolved": unresolved,
         "coverage": {

@@ -106,6 +106,24 @@ def test_markets_reuse_real_treatment_children_and_keep_freight_modes_quantities
     assert inventory.data == data == original
 
 
+def test_live_route_does_not_restore_retired_eaf_dust_market_helpers():
+    market = "market for electric arc furnace dust"
+    selected = [
+        source for source in SOURCES if source[0] == market and source[2] in ("Europe without Switzerland", "RoW")
+    ]
+    assert len(selected) == 2
+    for source in selected:
+        data = consumer(dict(zip(FIELDS, source, strict=True)), -1)
+        inventory = BrightwayInventory.from_data(data, context=contexts("ecoinvent", "3.12"))
+        with pytest.raises(MigrationError) as failure:
+            inventory.migrate_background(target_context("2025"), policy=MigrationPolicy.permissive())
+        assert any(
+            issue.code == "migration.uvek_supplier_quality_blocked" and issue.details["disposition"] == "reject"
+            for issue in failure.value.report.issues
+        )
+        assert inventory.data == data
+
+
 @pytest.mark.parametrize("version", VERSIONS)
 def test_nested_market_and_rail_helpers_keep_the_scoped_native_land_binding_on_later_migration(version):
     canonical = BrightwayInventory.from_data(

@@ -1,0 +1,892 @@
+{
+  "inputs": [
+    {
+      "amount": 0.3528,
+      "categories": [
+        "air"
+      ],
+      "loc": -1.041853954849501,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.2027325540540821,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.00021,
+      "categories": [
+        "air"
+      ],
+      "loc": -8.468403027246806,
+      "name": "Nitrogen oxides",
+      "negative": false,
+      "scale": 0.2027325540540821,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4e-05,
+      "categories": [
+        "air"
+      ],
+      "loc": -10.12663110385034,
+      "name": "Particulate Matter, > 2.5 um and < 10um",
+      "negative": false,
+      "scale": 0.2027325540540821,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00015,
+      "categories": [
+        "air"
+      ],
+      "loc": -8.804875263868018,
+      "name": "Sulfur dioxide",
+      "negative": false,
+      "scale": 0.2027325540540821,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00034,
+      "categories": [
+        "water"
+      ],
+      "loc": -7.986564940354067,
+      "name": "Suspended solids, unspecified",
+      "negative": false,
+      "scale": 0.2032656031450811,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00747,
+      "categories": [
+        "water"
+      ],
+      "loc": -4.896860279837411,
+      "name": "Water",
+      "negative": false,
+      "scale": 0.0285208701835984,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    },
+    {
+      "amount": 0.0083,
+      "categories": [
+        "natural resource",
+        "in water"
+      ],
+      "loc": -4.791499764179584,
+      "name": "Water, well, in ground",
+      "negative": false,
+      "scale": 0.0285208701835984,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    },
+    {
+      "amount": 1.54e-10,
+      "loc": -22.59406851351492,
+      "location": "RER",
+      "name": "Aluminium casting, plant",
+      "negative": false,
+      "reference product": "Aluminium casting, plant",
+      "scale": 0.5855284867821391,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "unit"
+    },
+    {
+      "amount": 2.6494e-07,
+      "categories": [
+        "air"
+      ],
+      "loc": -15.143762451690293,
+      "name": "Benzo(a)pyrene",
+      "negative": false,
+      "scale": 0.5495061043447184,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.6290199999999994e-06,
+      "categories": [
+        "water"
+      ],
+      "loc": -12.848899404790163,
+      "name": "COD, Chemical Oxygen Demand",
+      "negative": false,
+      "scale": 0.2096840066385779,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.6039059999999998,
+      "categories": [
+        "air"
+      ],
+      "loc": 0.4724419042357993,
+      "name": "Carbon dioxide, fossil",
+      "negative": false,
+      "scale": 0.0285208701835984,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4.076e-06,
+      "categories": [
+        "air"
+      ],
+      "loc": -12.410394442603792,
+      "name": "Hexafluoroethane",
+      "negative": false,
+      "scale": 0.2032656031450811,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00035664999999999997,
+      "categories": [
+        "water"
+      ],
+      "loc": -7.938755649240227,
+      "name": "Fluoride",
+      "negative": false,
+      "scale": 0.2032656031450811,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 54.58579199999999,
+      "categories": [
+        "air"
+      ],
+      "loc": 3.999773629107598,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.0285208701835984,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.0005298799999999999,
+      "categories": [
+        "air"
+      ],
+      "loc": -7.542859992148215,
+      "name": "Hydrogen fluoride",
+      "negative": false,
+      "scale": 0.2032656031450811,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4.076e-05,
+      "categories": [
+        "air"
+      ],
+      "loc": -10.107809349609752,
+      "name": "Tetrafluoromethane",
+      "negative": false,
+      "scale": 0.2032656031450811,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00044835999999999997,
+      "categories": [
+        "air"
+      ],
+      "loc": -7.70991407681138,
+      "name": "Nitrogen oxides",
+      "negative": false,
+      "scale": 0.2032656031450811,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.298206e-05,
+      "categories": [
+        "air"
+      ],
+      "loc": -11.251942153579673,
+      "name": "PAH, polycyclic aromatic hydrocarbons",
+      "negative": false,
+      "scale": 0.5495061043447184,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.3830799999999997e-06,
+      "categories": [
+        "water"
+      ],
+      "loc": -12.596724020795293,
+      "name": "PAH, polycyclic aromatic hydrocarbons",
+      "negative": false,
+      "scale": 0.5513685516225297,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0006940205199999999,
+      "categories": [
+        "air"
+      ],
+      "loc": -7.273009030171243,
+      "name": "Particulate Matter, < 2.5 um",
+      "negative": false,
+      "scale": 0.5500389404148598,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00016193947999999998,
+      "categories": [
+        "air"
+      ],
+      "loc": -8.728287872777289,
+      "name": "Particulate Matter, > 2.5 um and < 10um",
+      "negative": false,
+      "scale": 0.3477472118141468,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0075406,
+      "categories": [
+        "air"
+      ],
+      "loc": -4.887453524531426,
+      "name": "Sulfur dioxide",
+      "negative": false,
+      "scale": 0.0285208701835984,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0008253899999999998,
+      "categories": [
+        "water"
+      ],
+      "loc": -7.099654556057201,
+      "name": "Suspended solids, unspecified",
+      "negative": false,
+      "scale": 0.208268461037607,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0014265999999999999,
+      "categories": [
+        "air"
+      ],
+      "loc": -6.552461288120337,
+      "name": "Water",
+      "negative": false,
+      "scale": 0.2032656031450811,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    },
+    {
+      "amount": 0.01549899,
+      "categories": [
+        "water"
+      ],
+      "loc": -4.166980418470347,
+      "name": "Water",
+      "negative": false,
+      "scale": 0.0285208701835984,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    },
+    {
+      "amount": 0.0494215,
+      "categories": [
+        "natural resource",
+        "in water"
+      ],
+      "loc": -3.007369726798111,
+      "name": "Water, salt, ocean",
+      "negative": false,
+      "scale": 0.0285208701835984,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    },
+    {
+      "amount": 0.017221099999999996,
+      "categories": [
+        "natural resource",
+        "in water"
+      ],
+      "loc": -4.061619902812522,
+      "name": "Water, well, in ground",
+      "negative": false,
+      "scale": 0.0285208701835984,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    },
+    {
+      "amount": 1.5692599999999999e-10,
+      "loc": -22.575246759274332,
+      "location": "RER",
+      "name": "Aluminium electrolysis, plant",
+      "negative": false,
+      "reference product": "Aluminium electrolysis, plant",
+      "scale": 0.5855284867821391,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "unit"
+    },
+    {
+      "amount": 0.0161002,
+      "loc": -4.1289235847086285,
+      "location": "RER",
+      "name": "Aluminium fluoride, at plant",
+      "negative": false,
+      "reference product": "Aluminium fluoride, at plant",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.9564799999999998,
+      "loc": 0.6711469402802778,
+      "location": "RER",
+      "name": "Aluminium oxide, at plant",
+      "negative": false,
+      "reference product": "Aluminium oxide, at plant",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.44836,
+      "loc": -0.8021587978292426,
+      "location": "RER",
+      "name": "Anode, aluminium electrolysis",
+      "negative": false,
+      "reference product": "Anode, aluminium electrolysis",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.007031099999999999,
+      "loc": -4.957412113138336,
+      "location": "RER",
+      "name": "Cathode, aluminium electrolysis",
+      "negative": false,
+      "reference product": "Cathode, aluminium electrolysis",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0016287696,
+      "loc": -6.419930395829398,
+      "location": "RER",
+      "name": "Cryolite, at plant",
+      "negative": false,
+      "reference product": "Cryolite, at plant",
+      "scale": 0.05352953614670398,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.006929199999999999,
+      "loc": -4.9720109125594885,
+      "location": "CH",
+      "name": "Disposal, asphalt, 0.1% water, to sanitary landfill",
+      "negative": false,
+      "reference product": "Disposal, asphalt, 0.1% water, to sanitary landfill",
+      "scale": 0.05884707140832154,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0013246999999999998,
+      "loc": -6.626569260274059,
+      "location": "CH",
+      "name": "Disposal, filter dust Al electrolysis, 0% water, to residual material landfill",
+      "negative": false,
+      "reference product": "Disposal, filter dust Al electrolysis, 0% water, to residual material landfill",
+      "scale": 0.05884707140832154,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.012533699999999998,
+      "loc": -4.379334262363178,
+      "location": "CH",
+      "name": "Disposal, inert waste, 5% water, to construction waste landfill",
+      "negative": false,
+      "reference product": "Disposal, inert waste, 5% water, to construction waste landfill",
+      "scale": 0.05884707140832154,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.011208999999999998,
+      "loc": -4.491038251943179,
+      "location": "CH",
+      "name": "Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill",
+      "negative": false,
+      "reference product": "Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.36889381488,
+      "categories": [
+        "air"
+      ],
+      "loc": -0.9972464409066193,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.1396106907669571,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.30182910432,
+      "categories": [
+        "soil"
+      ],
+      "loc": -1.197894301512731,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.1396106907669571,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 1.7168747856e-06,
+      "categories": [
+        "air"
+      ],
+      "loc": -13.275004904974926,
+      "name": "Sulfur hexafluoride",
+      "negative": false,
+      "scale": 0.2047285646888508,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 7.674610728000001e-05,
+      "categories": [
+        "air"
+      ],
+      "loc": -9.475007892262068,
+      "name": "Dinitrogen monoxide",
+      "negative": false,
+      "scale": 0.2027325540540821,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.10176889397008,
+      "categories": [
+        "air"
+      ],
+      "loc": 0.7427793206301074,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.1396106907669571,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.1106203041112464,
+      "categories": [
+        "soil"
+      ],
+      "loc": -2.2016516252669125,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.1396106907669571,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 6.9071496552e-05,
+      "categories": [
+        "air"
+      ],
+      "loc": -9.580368407919899,
+      "name": "Ozone",
+      "negative": false,
+      "scale": 0.2027325540540821,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 15.484294604812801,
+      "loc": 2.739826258936675,
+      "location": "IN",
+      "name": "Electricity, hard coal, at power plant",
+      "negative": false,
+      "reference product": "Electricity, hard coal, at power plant",
+      "scale": 0.1057378732232639,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilowatt hour"
+    },
+    {
+      "amount": 0.47889570942720006,
+      "loc": -0.7362724308985977,
+      "location": "RER",
+      "name": "Electricity, hydropower, at reservoir power plant, non alpine regions",
+      "negative": false,
+      "reference product": "Electricity, hydropower, at reservoir power plant, non alpine regions",
+      "scale": 0.1057378732232639,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilowatt hour"
+    },
+    {
+      "amount": 1.0468169032992e-07,
+      "loc": -16.072341611822935,
+      "location": "CH",
+      "name": "Transmission network, electricity, high voltage",
+      "negative": false,
+      "reference product": "Transmission network, electricity, high voltage",
+      "scale": 0.575507483730579,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilometer"
+    },
+    {
+      "amount": 1.7168747856e-06,
+      "loc": -13.275004904974926,
+      "location": "RER",
+      "name": "Sulphur hexafluoride, liquid, at plant",
+      "negative": false,
+      "reference product": "Sulphur hexafluoride, liquid, at plant",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.82026592e-07,
+      "loc": -15.081264472581717,
+      "location": "CH",
+      "name": "Transmission network, electricity, medium voltage",
+      "negative": false,
+      "reference product": "Transmission network, electricity, medium voltage",
+      "scale": 0.575507483730579,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilometer"
+    },
+    {
+      "amount": 0.008152,
+      "loc": -4.809491983061715,
+      "location": "DE",
+      "name": "Refractory, fireclay, packed, at plant",
+      "negative": false,
+      "reference product": "Refractory, fireclay, packed, at plant",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0038721999999999997,
+      "loc": -5.55393245800921,
+      "location": "RER",
+      "name": "Reinforcing steel, at plant",
+      "negative": false,
+      "reference product": "Reinforcing steel, at plant",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.17217023999999997,
+      "loc": -1.7592715242236523,
+      "location": "RER",
+      "name": "Transport, barge",
+      "negative": false,
+      "reference product": "Transport, barge",
+      "scale": 0.3697767766870506,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 0.048514589999999996,
+      "loc": -3.0258907015351224,
+      "location": "RER",
+      "name": "Transport, freight, lorry, fleet average",
+      "negative": false,
+      "reference product": "Transport, freight, lorry, fleet average",
+      "scale": 0.3697767766870506,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 0.09702917999999999,
+      "loc": -2.332743520975176,
+      "location": "RER",
+      "name": "Transport, freight, rail",
+      "negative": false,
+      "reference product": "Transport, freight, rail",
+      "scale": 0.3697767766870506,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 4.7601566,
+      "loc": 1.5602805668618267,
+      "location": "OCE",
+      "name": "Transport, transoceanic freight ship",
+      "negative": false,
+      "reference product": "Transport, transoceanic freight ship",
+      "scale": 0.3697767766870506,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "ton kilometer"
+    },
+    {
+      "amount": 0.065216,
+      "loc": -2.730050441381877,
+      "location": "CH",
+      "name": "Treatment, sewage, to wastewater treatment, class 3",
+      "negative": false,
+      "reference product": "Treatment, sewage, to wastewater treatment, class 3",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    },
+    {
+      "amount": 0.00211,
+      "loc": -6.161067331494162,
+      "location": "RER",
+      "name": "Argon, liquid, at plant",
+      "negative": false,
+      "reference product": "Argon, liquid, at plant",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 5e-05,
+      "loc": -9.903487552536127,
+      "location": "RER",
+      "name": "Chlorine, liquid, production mix, at plant",
+      "negative": false,
+      "reference product": "Chlorine, liquid, production mix, at plant",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0018,
+      "loc": -6.319968614080018,
+      "location": "RER",
+      "name": "Corrugated board, mixed fibre, single wall, at plant",
+      "negative": false,
+      "reference product": "Corrugated board, mixed fibre, single wall, at plant",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0004,
+      "loc": -7.824046010856292,
+      "location": "RER",
+      "name": "Cryolite, at plant",
+      "negative": false,
+      "reference product": "Cryolite, at plant",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.046,
+      "loc": -3.079113882493042,
+      "location": "CH",
+      "name": "Diesel, burned in building machine, average",
+      "negative": false,
+      "reference product": "Diesel, burned in building machine, average",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.0005,
+      "loc": -7.600902459542082,
+      "location": "CH",
+      "name": "Disposal, filter dust Al electrolysis, 0% water, to residual material landfill",
+      "negative": false,
+      "reference product": "Disposal, filter dust Al electrolysis, 0% water, to residual material landfill",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0011,
+      "loc": -6.812445099177812,
+      "location": "CH",
+      "name": "Disposal, inert waste, 5% water, to construction waste landfill",
+      "negative": false,
+      "reference product": "Disposal, inert waste, 5% water, to construction waste landfill",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0006,
+      "loc": -7.418580902748128,
+      "location": "CH",
+      "name": "Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill",
+      "negative": false,
+      "reference product": "Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.098,
+      "loc": -2.322787800311565,
+      "location": "GLO",
+      "name": "Electricity, medium voltage, aluminium industry, at grid",
+      "negative": false,
+      "reference product": "Electricity, medium voltage, aluminium industry, at grid",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilowatt hour"
+    },
+    {
+      "amount": 0.19,
+      "loc": -1.660731206821651,
+      "location": "RER",
+      "name": "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+      "negative": false,
+      "reference product": "Heavy fuel oil, burned in industrial furnace 1MW, non-modulating",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.001349,
+      "loc": -6.608391701756518,
+      "location": "CH",
+      "name": "Natural gas, burned in industrial furnace 1MWth",
+      "negative": false,
+      "reference product": "Natural gas, burned in industrial furnace 1MWth",
+      "scale": 0.0285208701835984,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 0.00022,
+      "loc": -8.421883011611913,
+      "location": "RER",
+      "name": "Nitrogen, liquid, at plant",
+      "negative": false,
+      "reference product": "Nitrogen, liquid, at plant",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 8e-05,
+      "loc": -9.433483923290392,
+      "location": "MY",
+      "name": "Palm oil, at oil mill",
+      "negative": false,
+      "reference product": "Palm oil, at oil mill",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.00011,
+      "loc": -9.115030192171858,
+      "location": "CH",
+      "name": "Rock wool, at plant",
+      "negative": false,
+      "reference product": "Rock wool, at plant",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.0087,
+      "loc": -4.744432253321599,
+      "location": "CH",
+      "name": "Treatment, sewage, to wastewater treatment, class 3",
+      "negative": false,
+      "reference product": "Treatment, sewage, to wastewater treatment, class 3",
+      "scale": 0.03755373624340272,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "cubic meter"
+    }
+  ]
+}

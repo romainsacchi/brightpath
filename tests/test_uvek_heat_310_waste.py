@@ -22,8 +22,8 @@ from scripts.review_uvek_pilot_nitrate_hdpe import apply_pilot_nitrate_hdpe_revi
 REVIEW = json.loads((DATA_DIR / "export/uvek_heat_310_waste_review.json").read_text())
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     indexed = {r["id"]: r for r in resource["replace"]}
     scopes = tuple(

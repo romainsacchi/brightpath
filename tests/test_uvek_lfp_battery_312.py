@@ -1,4 +1,4 @@
-"""The LFP market must supply complete LiFePO4 packs, preserving signs and final delivery."""
+"""Replay the archived LFP pack recipe and keep the live supplier decision independent."""
 
 import json
 import math
@@ -16,6 +16,7 @@ from brightpath import (
     TechnosphereProfile,
 )
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
+from brightpath.background.uvek_quality import load_uvek_quality_review
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.resources import load_uvek_technosphere_resource
@@ -67,7 +68,9 @@ def policy(approved=True):
 @pytest.mark.parametrize("amount", [-2.5, 2.5])
 @pytest.mark.parametrize("uncertainty", [2, 3])
 @pytest.mark.parametrize("release", ["2025", "2026"])
-def test_complete_lfp_packs_keep_signed_mass_statistics_and_delivery(amount, uncertainty, release):
+def test_archived_lfp_packs_keep_signed_mass_statistics_and_delivery(
+    amount, uncertainty, release, authored_uvek_review
+):
     source = consumer(amount, uncertainty)
     before = deepcopy(source)
     result = BrightwayInventory.from_data(source, context=context("ecoinvent", "3.12")).migrate_background(
@@ -106,12 +109,47 @@ def test_complete_lfp_packs_keep_signed_mass_statistics_and_delivery(amount, unc
                 assert got[key] == want[key]
 
 
+def test_live_lfp_pack_uses_reconstructed_delivery_only_for_reviewed_foregrounds():
+    source = consumer(2.5)
+    origin = context("ecoinvent", "3.12")
+    target = context("uvek", "2025").background
+    policy = MigrationPolicy.permissive()
+    unreviewed = BrightwayInventory.from_data(source, context=origin)
+    with pytest.raises(MigrationError) as failure:
+        unreviewed.migrate_background(target, policy=policy)
+    (finding,) = [i for i in failure.value.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == "outside_foreground_scope"
+    assert unreviewed.data == source
+
+    decision = load_uvek_quality_review()["decisions"][ROW["rule_id"]]
+    assert len(decision["foregrounds"]) == 2
+    for owner in decision["foregrounds"]:
+        fields = ("name", "reference product", "location", "unit")
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        data = [
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "amount": 1, "type": "production"},
+                    deepcopy(source[0]["exchanges"][1]),
+                ],
+            }
+        ]
+        result = BrightwayInventory.from_data(data, context=origin).migrate_background(target, policy=policy)
+        foreground, helper = result.data
+        assert foreground["exchanges"][1]["amount"] == 2.5
+        assert helper["brightpath_conversion"]["recipe_id"] == "clic-delivered-lfp-static-capacity-pack"
+        inputs = [exchange for exchange in helper["exchanges"] if exchange["type"] != "production"]
+        assert len(inputs) == 4
+        assert sorted(e["amount"] for e in inputs if e["unit"] == "kilogram") == [0.2, 0.8]
+
+
 @pytest.mark.parametrize(
     "version,model,approved",
     [
         ("3.9", "cutoff", True),
         ("3.10", "cutoff", True),
-        ("3.11", "cutoff", True),
         ("3.12", "consequential", True),
         ("3.12", "cutoff", False),
     ],

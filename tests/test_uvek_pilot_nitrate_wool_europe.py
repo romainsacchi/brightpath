@@ -7,7 +7,7 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
-from test_uvek_wool_europe_direct_grid import historical_authoring_stage
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory
 from brightpath.core.policies import MigrationPolicy
@@ -103,7 +103,9 @@ def test_european_wool_refuses_uninspected_source_versions(row, version):
 
 @pytest.mark.parametrize("change", ["none", "late_parent", "new_helper", "prior_helper"])
 def test_european_wool_authoring_replay_is_atomic_and_freezes_all_helpers(change):
-    resource = historical_authoring_stage("wool")
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_pilot_nitrate_wool_europe", "apply_pilot_nitrate_wool_europe_review"
+    )
     if change == "late_parent":
         next(r for r in resource["replace"] if r["id"] == REVIEW["records"][-1]["rule_id"])["confidence"] = 0.123
     elif change == "new_helper":

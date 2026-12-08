@@ -185,7 +185,7 @@ def test_caller_can_reject_proxy_information_loss_transactionally():
 @pytest.mark.parametrize("version", VERSIONS)
 @pytest.mark.parametrize("release", ("2025", "2026", "native2026"))
 @pytest.mark.parametrize("amount", (-2, 0, 2))
-def test_every_affected_parent_uses_its_reviewed_helper_and_preserves_caller_data(version, release, amount):
+def test_every_affected_parent_uses_its_reviewed_endpoint_and_preserves_caller_data(version, release, amount):
     rows = [p for p in review.APPROVAL["parent_profiles"] if p["label"] == f"ecoinvent-{version}-cutoff"]
     data = consumer(rows[0]["source"], amount)
     data[0]["exchanges"] = data[0]["exchanges"][:1]
@@ -225,6 +225,21 @@ def test_every_affected_parent_uses_its_reviewed_helper_and_preserves_caller_dat
             assert new["loc"] == amount * factor
             assert new["minimum"] == amount * factor - 1
             assert new["maximum"] == amount * factor + 1
+        if version == "3.12" and (row["source"]["name"], row["source"]["location"]) in {
+            ("treatment of electronics scrap from control units", "RER"),
+            ("treatment of electronics scrap from control units", "RoW"),
+        }:
+            # The subsequent 3.12 review replaces these two whole treatment
+            # helpers with the native control-unit treatment service.
+            assert "input" not in new
+            target = "Disposal, electronics for control units"
+            assert (new["name"], new["reference product"], new["location"], new["unit"]) == (
+                target,
+                target,
+                "RER",
+                "kilogram",
+            )
+            continue
         helper = helpers[new["input"][1]]
         expected_recipe = row["target"]["recipe_ref"]
         from scripts.review_uvek_digester_stock import APPROVAL as DIGESTER_APPROVAL

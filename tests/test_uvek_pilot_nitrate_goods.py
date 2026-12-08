@@ -99,6 +99,7 @@ def test_material_compositions_require_a_separate_review_for_other_releases(vers
 
 
 def goods_stage_resource():
+    """Replay the nitrate goods review at the original generator step."""
     return compiled_authoring_stage_resource("review_uvek_pilot_nitrate_goods", "apply_pilot_nitrate_goods_review")
 
 

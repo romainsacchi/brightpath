@@ -67,6 +67,74 @@ the loss. No general physical conversion between these units is assumed.
 All 2025 identities have a correspondence, including the blocked washing-machine
 rule; 200 native 2026 identities have no process correspondence.
 
+Installed-package audit after the ecoinvent 3.12 review
+-------------------------------------------------------
+
+The installed-package audit probes 621,242 cases across 76 routes. Its incoming
+process probes use one supplier at a time, with no reviewed foreground owner.
+They are not a measure of how many real foreground inventories can convert.
+Older cut-off versions first migrate to ecoinvent 3.12, then use the reviewed
+UVEK 2025 mapping and the 2025 to 2026 bridge. The table separates refusals at
+the 3.12 supplier review from other blocks, including unresolved links along
+the release chain, unit changes without a factor and missing native biosphere
+correspondences for generated helpers.
+
+.. list-table:: Incoming process probes with explicit consent to the mapping
+   :header-rows: 1
+   :widths: 22 20 30 28
+
+   * - ecoinvent cut-off
+     - Converted
+     - Blocked at supplier review
+     - Other blocks
+   * - 3.6
+     - 4,608
+     - 12,584
+     - 929
+   * - 3.7
+     - 4,788
+     - 13,513
+     - 827
+   * - 3.8
+     - 4,816
+     - 13,930
+     - 819
+   * - 3.9
+     - 5,069
+     - 15,570
+     - 616
+   * - 3.9.1
+     - 5,069
+     - 15,570
+     - 599
+   * - 3.10 and 3.10.1, each
+     - 5,481
+     - 17,735
+     - 307
+   * - 3.11
+     - 5,751
+     - 19,442
+     - 219
+   * - 3.12
+     - 5,988
+     - 20,529
+     - 16
+
+For ecoinvent 3.12, the supplier gate blocks 19,278 rejected mappings and
+1,251 approvals outside their recorded foreground scope. The remaining 16
+blocks need a native UVEK 2026 biosphere link for a generated helper. All 47
+distinct missing flow identities in those helpers are recorded as unresolved
+in the exact bridge. Successful conversion to UVEK 2025 does not imply native
+UVEK 2026 coverage for those helpers. The audit records no automatic omissions
+on the incoming routes.
+
+Compared with the previous baseline, strict incoming routes still refuse
+every probe at planning, and the diagnostic now reports the reviewed resource
+coverage. The reverse routes to 3.6, 3.7 and 3.8 retain the same support, with
+one corrected acrylic-binder output in each route to preserve active binder
+mass. The two native release directions and all biosphere-only route summaries
+are unchanged.
+
 Seven reviewed process records
 --------------------------------
 
@@ -331,8 +399,11 @@ removed from the exported document. A failed ZIP write leaves the previous
 archive intact. Repeated installed-package checks exposed this independent
 format issue; the reviewed migration resources are unchanged.
 
-Cross-family routes to and from ecoinvent pass through UVEK 2025 and retain
-that route's limits, heuristic findings, proxy policies, and foreground recipes.
+Incoming cross-family conversion uses the direct ecoinvent 3.12 cut-off to
+UVEK 2025 route and retains its supplier decisions, heuristic findings, proxy
+policies and foreground recipes. An incoming operation targeting UVEK 2026
+then applies the explicit 2025 → 2026 bridge. Outgoing conversion uses the
+independently reviewed UVEK 2025 export rules.
 The ``1.0.0a11`` publisher-correspondence expansion supports 1,424 native UVEK
 2026 supplier identities for export to ecoinvent 3.12 cut-off, including 1,070
 new reference-function correspondences. The published ``1.0.0a10`` contains 354.

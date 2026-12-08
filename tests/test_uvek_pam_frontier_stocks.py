@@ -1,6 +1,5 @@
 """Exact allocated scrap stocks preserve caller state without zeroing actual scrap preparation."""
 
-import json
 from collections import defaultdict
 from copy import deepcopy
 
@@ -18,6 +17,7 @@ from brightpath import (
 )
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
+from brightpath.migrations.resources import load_uvek_technosphere_history
 from scripts import review_uvek_pam_frontier_stocks as stocks
 from scripts.review_uvek_cutoff_stocks import stock_recipe
 
@@ -108,7 +108,7 @@ def test_stock_review_rejects_new_processing_releases_negative_empty_roles_or_mi
 
 
 def test_existing_preparation_helpers_keep_their_processing_burdens():
-    resource = json.loads((stocks.ROOT / "brightpath/data/migrations/uvek/ecoinvent-to-uvek-2025.json").read_text())
+    resource = deepcopy(load_uvek_technosphere_history())
     stocks.validate_bindings(resource)
     assert len(stocks.APPROVAL["existing_recipe_bindings"]) == stocks.APPROVAL["existing_recipe_binding_count"]
     assert stocks.APPROVAL["unrelated_existing_same_target_recipe_bodies"] == 19

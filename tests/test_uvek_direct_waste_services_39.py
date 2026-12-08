@@ -11,11 +11,24 @@ from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
-from brightpath.migrations.resources import load_uvek_technosphere_resource
+from brightpath.migrations.resources import load_uvek_technosphere_history, load_uvek_technosphere_resource
 from brightpath.migrations.scaling import scale_exchange
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_direct_waste_services_39_review.json").read_text())
 ROWS = REVIEW["records"]
+
+
+def direct_waste_authoring_resource():
+    """Use the exact older approved cohort, including the superseded Zambia rule."""
+    history = load_uvek_technosphere_history()
+    return {
+        **history,
+        "replace": [deepcopy(row["rule"]) for row in ROWS],
+        "disaggregate": [],
+        "delete": [],
+        "recipes": {},
+        "coverage": {},
+    }
 
 
 def policy(approved=True):
@@ -63,7 +76,7 @@ def test_negative_waste_and_positive_avoided_disposal_demands_keep_service_units
     )
 
 
-def test_all_current_rules_and_exact_fingerprints_are_preserved():
+def test_all_authored_rules_and_exact_fingerprints_are_preserved():
     resource = load_uvek_technosphere_resource()
     for row in ROWS:
         rule = next(r for r in resource["replace"] if r["id"] == row["rule_id"])

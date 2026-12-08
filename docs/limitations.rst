@@ -342,7 +342,7 @@ Migration boundaries
   preserves all signed tonne-kilometres through 424 exact parent profiles and
   retains independently scoped custom freight choices. It creates no individual
   steam-rail substitution, payload normalization or inferred reverse mapping.
-* The ecoinvent 3.6–3.12 to UVEK 2025 route is a heuristic compatibility map,
+* The ecoinvent 3.12 cut-off to UVEK 2025 route is a heuristic compatibility map,
   not an equivalence map. It always reports ``migration.heuristic_mapping`` and
   must be reviewed before assessment results are used.
 * Approved refrigerant-venting mappings create foreground service activities
@@ -877,6 +877,170 @@ No reverse rule or consequential route is inferred. Exact source, complete
 component and freight fingerprints are recorded in
 ``brightpath/data/export/uvek_waste_concrete_inert_review.json``.
 
+
+Generic minerals, bagasse ash and anhydrous sulfate
+---------------------------------------------------
+
+The zinc-mine coproducts for crushed and washed limestone, loose milled
+limestone and natural sand map by positive kilogram to the corresponding
+Swiss production-gate materials. The native inventories use dedicated
+quarrying or aggregate production rather than zinc-mine allocation. The
+Brazilian and rest-of-world niobium coproducts map to native European
+barite as an unqualified mineral commodity. The native record does not
+reproduce the Brazilian flotation route or establish a specialty grade.
+
+Unprocessed sugarcane bagasse combustion ash maps to the Brazilian
+bagasse ash reference. Both records supply ash without production
+burdens. Neither includes field application or delivery. The Chinese and
+rest-of-world spodumene sulfate rules remain blocked. The native model
+calculates sulfate mass from stoichiometry and documents crystallisation,
+but does not verify a finished anhydrous solid. No drying factor or
+helper is assumed.
+
+Sawmill, converting and fired-brick boundaries
+-----------------------------------------------
+
+The global markets for raw sawn softwood, double-sided melamine-paper
+coating and offset carton-box converting contain only already reviewed
+producers and add no separate delivery. Each maps to the corresponding
+native product or service at the original quantity. The wood-based
+board for coating and the carton board for box converting remain separate
+inputs. The Québec glulam producer maps to the Swiss average glue mix
+for generic structural softwood volume, without treating the adhesive
+recipes, mill energy or wood sourcing as equivalent. The Québec shale
+brick and its rest-of-world extrapolation remain blocked because the
+generic fired-clay target does not verify the shale facing-brick grade.
+
+Planting seed, asparagus, rapeseed meal and fleece
+--------------------------------------------------
+
+The Swiss maize seed producer and the generic sugar beet planting seed
+producer map by nominal fresh kilogram. The maize datasets use the same
+primary drying activity basis but declare different seed moisture.
+Sugar beet seed is cleaned and dressed and supplied from regional
+storage. Its model differs in crop inputs, dressing packaging and
+inbound freight. Existing foreground-specific seed market approvals
+remain separate.
+
+The Swiss conventional asparagus reference does not establish the green
+spear crop sold by the source. The native seedling model also includes
+air and sea transport and differs from the published nursery inventory
+in some freight and pesticide demands. A single European solvent
+extraction model does not reproduce the rest-of-world rapeseed meal
+mixed with Swiss press cake. Native greasy wool remains valid for its
+reviewed meat-oriented supplier, without extending it to a dedicated wool
+farm with a different livestock turnover and coproduct boundary.
+
+Fuel, heat, infrastructure and appliance supplies
+-------------------------------------------------
+
+Swiss and European low-sulfur fossil diesel map to the native fossil
+depot stock, which retains distribution without adding a biogenic blend.
+Swiss state-of-the-art pellet heat maps by useful megajoule to the
+native 50 kW boiler, within the documented source capacity class.
+The global sewage-sludge digester market maps to the native built
+digester because its two producers have already been matched to that
+design and the market adds no transport.
+
+Individual regional pipeline services retain their existing approvals,
+but a single country outside the supplier group cannot replace the
+global onshore or offshore market. The Swiss washing-machine and
+retailer aggregates do not document the source equipment and stage
+boundaries. The 300 kW wood-chip furnace market remains blocked after
+checking the concrete imbalance and alternative native installations.
+
+Metal and mineral supply
+------------------------
+
+The global lead concentrate market can use the native global beneficiation
+dataset for generic smelter feed. The main source suppliers already map to
+that dataset. The match does not establish a specific lead content or moisture
+grade. The general electronics-grade silicon link uses the native German
+plant instead of the Asia-Pacific plant because the source model extrapolates
+a European production basis. It does not cover solar-grade silicon or wafers.
+
+The proposed converter steel links for India and rest of world remain blocked
+because alloy input and slag handling differ. European and rest-of-world
+high-coal ferromanganese require a verified smelter slag pathway. The native
+milled graphite proxy does not record graphite resource extraction, so the
+general rest-of-world link is blocked. Previously approved European steel and
+graphite uses remain limited to the reviewed foregrounds.
+
+Three refined gold and silver links now use the native Chilean or Peruvian
+joint-production records where those same open-pit operations underpin the
+source model. The native records use their own coproduct allocation, resource
+accounting and tailings treatment. The general refinery and zinc-coproduct
+links remain blocked because the proposed native mines do not match their
+feeds and recovery boundaries. A gold mine infrastructure unit also cannot
+be treated as interchangeable without a common capacity and lifetime basis.
+
+Material formulation and delivery
+---------------------------------
+
+The Brazilian soybean meal market uses the reviewed Brazilian mill at
+medium confidence for generic feed. The mill-gate proxy omits the separate
+farm delivery leg, which is small across the screened indicators. The
+global market for generic two-stroke fuel pools previously reviewed blends
+without any added market delivery. The native Swiss depot keeps the blend
+proportions, but not the source petrol supply mix.
+
+The general European lubricating oil link does not preserve the additive
+package on the source formulated oil. This rejection does not withdraw
+existing foreground-specific approvals for the generic oil proxy. Both
+general acrylic filler links are rejected because the same nominal binder
+input refers to wet binder in the source and dry acrylate in the native
+recipe. Scaling the filler itself would change the other ingredients.
+
+The two sodium borate concentrate links remain blocked. The legacy
+native mining inventory uses a mechanical crushing and milling proxy.
+It does not verify the source concentrate's solution beneficiation or
+boron content. The separate reviewed anhydrous borax powder links are
+unchanged.
+
+The native mineral candidates reviewed for antimony, hard-rock ilmenite,
+toner magnetite and selected rare-earth operations remain blocked. The
+antimony case substitutes lead slag for separate antimony wastes. The
+ilmenite candidate mines mineral sands rather than hard rock. The native
+toner magnetite balance does not supply enough iron from its recorded
+ferrous sulfate and does not account for the precipitation effluent.
+The rare-earth candidates do not verify the Sichuan beneficiation
+boundary or the named Bayan Obo mixed-ore refining route.
+
+Crop coproducts and bioethanol
+------------------------------
+
+The rest-of-world palm glycerine link uses the native Malaysian esterification
+product. Its crude oil market is supplied by two mill models that already
+map to the same native palm oil mill. This preserves the modelled dry
+coproduct, but not its global energy and upstream freight assumptions.
+The rest-of-world soybean glycerine link remains blocked because no single
+native oil-mill supply represents its broader feed mix.
+
+For the modern Brazilian annexed mill, the native 99.7% ethanol uses
+both cane-juice and molasses supply and includes a dehydration stage.
+It is a generic product proxy with a different mill and coproduct model,
+not a substitute for the source mill's cogeneration output.
+
+The existing stalk and shavings market helpers remain blocked. The stalk
+helper substitutes rainfed jute for irrigated supplies. The shavings helper
+treats unverified glued-timber residues as ordinary untreated shavings.
+
+Coal scrubbing and hazardous waste
+----------------------------------
+
+The general hard-coal wet scrubber links remain blocked. The bare native
+scrubber excludes the gypsum and wastewater treatment included in the
+source. UVEK 2025 labels a direct release chromium VI where ecoinvent
+and the corresponding UVEK 2026 record both use chromium III. The review
+does not change those background releases or withdraw the previously reviewed
+foreground helper. The Indian coal candidates do not verify either the
+washery output or the intended unwashed coal grade.
+
+The source name for several hazardous incineration records describes
+fly ash and scrubber sludge while the inventory models oil-separator
+sludge. The unrestricted links are blocked. For steel rolling sludge,
+the native cement-stabilized disposal service preserves the wet waste
+mass, but its leaching model differs.
 
 Older PET markets and polyester transfer
 ----------------------------------------

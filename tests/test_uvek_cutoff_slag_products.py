@@ -8,7 +8,7 @@ from test_uvek_market_compositions import assert_composition_quantities, batch
 from test_uvek_reference_signs import consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
 from test_uvek_reverse_industrial_gas import native_data
-from uvek_review_helpers import historical_forward_resource
+from uvek_review_helpers import reference_sign_review_resource
 
 from brightpath import BrightwayInventory, FormatProfile, InventoryContext, SimaProInventory
 from brightpath.background.uvek_export import load_uvek_export_resource
@@ -162,7 +162,7 @@ def test_slag_product_boundary_requires_all_inventory_metadata_stock_and_native_
 
 @pytest.mark.parametrize("change", ["component", "recipe"])
 def test_slag_raw_supply_bindings_cannot_change_silently(change):
-    resource = historical_forward_resource()
+    resource = reference_sign_review_resource()
     validate_bindings(resource)
     mutated = deepcopy(resource)
     if change == "recipe":

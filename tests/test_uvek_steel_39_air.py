@@ -5,13 +5,14 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.resources import load_uvek_technosphere_resource
-from scripts.review_uvek_steel_39_air import apply_steel_39_air_review
+from scripts.review_uvek_steel_39_air import apply_delivered_air_312_review, apply_steel_39_air_review
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_steel_39_air_review.json").read_text())
 
@@ -69,7 +70,7 @@ def test_exact_approval_does_not_authorize_another_source_release(row):
 
 @pytest.mark.parametrize("drift", [False, True])
 def test_air_review_replay_is_atomic(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_steel_39_air", "apply_steel_39_air_review")
     if drift:
         next(r for r in resource["replace"] if r["id"] == REVIEW["records"][0]["rule_id"])["confidence"] = 0.1
     before = deepcopy(resource)
@@ -79,3 +80,12 @@ def test_air_review_replay_is_atomic(drift):
     else:
         apply_steel_39_air_review(resource)
     assert resource == before
+
+
+def test_delivered_air_312_replays_from_reviewed_39_parent():
+    published = load_uvek_technosphere_resource()
+    (review,) = REVIEW["records"]
+    expected = next(rule for rule in published["replace"] if rule["id"] == review["rule_id"])
+    replay = {**published, "replace": [deepcopy(review["compiled_rule"])]}
+    apply_delivered_air_312_review(replay)
+    assert replay["replace"] == [expected]

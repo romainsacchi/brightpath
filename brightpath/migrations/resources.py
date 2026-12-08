@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import re
+import zlib
 from functools import lru_cache
 from pathlib import Path
 
@@ -14,6 +16,7 @@ from brightpath.migrations.schema import normalize_migration_resource
 _PROFILE_ID = re.compile(r"^ecoinvent-(?P<version>\d+(?:\.\d+){1,2})-(?P<kind>cutoff|consequential|biosphere)$")
 _UVEK_TECHNOSPHERE_RESOURCE = "ecoinvent-to-uvek-2025.json"
 _UVEK_BIOSPHERE_RESOURCE = "ecoinvent-to-ecoinvent-3.10-biosphere-v2.json"
+_UVEK_TECHNOSPHERE_HISTORY = "archive/ecoinvent-to-uvek-2025.json.gz"
 
 
 @lru_cache(maxsize=4)
@@ -33,6 +36,12 @@ def load_uvek_technosphere_resource() -> dict:
     """Load the active heuristic ecoinvent-to-UVEK technosphere resource."""
 
     return _load_uvek_resource(_UVEK_TECHNOSPHERE_RESOURCE, expected_axis="technosphere")
+
+
+@lru_cache(maxsize=1)
+def load_uvek_technosphere_history() -> dict:
+    """Load the pre-split authoring snapshot for historical reviews and signed helper replay."""
+    return load_migration_resource(DATA_DIR / "migrations" / "uvek" / _UVEK_TECHNOSPHERE_HISTORY)
 
 
 @lru_cache(maxsize=1)
@@ -87,8 +96,9 @@ def load_migration_resource(path: Path) -> dict:
     """
     try:
         raw = path.read_bytes()
-        payload = json.loads(raw.decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        encoded = gzip.decompress(raw) if path.suffix == ".gz" else raw
+        payload = json.loads(encoded.decode("utf-8"))
+    except (EOFError, OSError, UnicodeDecodeError, json.JSONDecodeError, zlib.error) as error:
         raise MigrationError(f"Could not load migration resource {path}.") from error
     if not isinstance(payload, dict):
         raise MigrationError(f"Migration resource {path} must contain an object.")

@@ -2,13 +2,14 @@
 
 import hashlib
 import json
-from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
 from brightpath import TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.migrations.schema import intern_review
+from scripts.archive_uvek_unreferenced_reviews import refresh_forward_coverage
+from scripts.review_clic_supplier_endpoints import _reviewed_premise_cast_iron_waste, apply_clic_supplier_endpoints
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_PATH = "brightpath/data/export/uvek_eaf_dust_market_39_review.json"
@@ -27,9 +28,16 @@ def apply_eaf_dust_market_39_review(resource, root=ROOT):
     staged = {"reviews": deepcopy(resource.get("reviews", {}))}
     for row in review["records"]:
         parent = next(r for r in resource["replace"] if r["id"] == row["rule_id"])
-        if parent not in (row["original_rule"], row["compiled_rule"]):
+        compiled = deepcopy(row["compiled_rule"])
+        current = {"replace": [compiled], "reviews": {}}
+        clic_decision = _reviewed_premise_cast_iron_waste()[row["rule_id"]]
+        apply_clic_supplier_endpoints(current, {row["rule_id"]: clic_decision})
+        if parent == compiled:
+            pending.append((parent, compiled))
+        elif parent in (row["original_rule"], row["compiled_rule"]):
+            pending.append((parent, row["compiled_rule"]))
+        else:
             raise ValueError("EAF-dust-market parent changed; repeat review.")
-        pending.append((parent, row["compiled_rule"]))
     source = TechnosphereProfile(**review["source_profile"])
     target = TechnosphereProfile(**resource["target_profile"])
     for dependency in review["source_rule_dependency_scopes"]:
@@ -51,17 +59,4 @@ def apply_eaf_dust_market_39_review(resource, root=ROOT):
     for parent, compiled in pending:
         parent.clear()
         parent.update(deepcopy(compiled))
-    resource["coverage"]["mapping_methods"] = dict(
-        sorted(Counter(r["mapping_method"] for r in resource["replace"]).items())
-    )
-    resource["coverage"]["mean_confidence"] = round(
-        sum(r["confidence"] for r in resource["replace"]) / len(resource["replace"]), 6
-    )
-    dispositions = Counter(
-        "recipe" if "recipe_ref" in r["target"] else r.get("classification", "unclassified")
-        for r in resource["replace"]
-    )
-    dispositions["omitted"] = sum(r.get("approved_omission", False) for r in resource["delete"])
-    if resource["coverage"].get("unresolved_identities"):
-        dispositions["unresolved"] = resource["coverage"]["unresolved_identities"]
-    resource["coverage"]["dispositions"] = dict(dispositions)
+    refresh_forward_coverage(resource)

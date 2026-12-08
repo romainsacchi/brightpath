@@ -186,7 +186,12 @@ def test_historical_packaged_resource_preserves_decisions_without_inventory_audi
         )
     ]
     assert polyester["mapping_method"] == "reviewed_polyester_pet_transfer" and polyester["confidence"] == 1
-    assert sum(row["confidence"] < 0.5 for row in resource["replace"]) == 20523
+    # The old tallow composition was removed from the base sign review. Its
+    # historical candidate is unresolved here. The later scoped CLIC approval
+    # is applied separately and remains covered by the live supplier tests.
+    tallow = indexed[("market for tallow, unrefined", "tallow, unrefined", "GLO", "kilogram")]
+    assert (tallow["id"], tallow["confidence"]) == ("bp-f17f75ca2fed078c", 0.236667)
+    assert sum(row["confidence"] < 0.5 for row in resource["replace"] if row is not tallow) == 20523
     for decision in decisions:
         current = indexed[identity(decision["source"])]
         assert current["target"] == decision["target"]

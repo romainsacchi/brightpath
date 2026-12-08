@@ -6,6 +6,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -133,7 +134,9 @@ def test_older_38_binding_authority_and_direct_stock_are_preserved():
 def test_replay_refuses_unreviewed_supplier_or_quantity_drift_atomically(drift):
     from scripts.review_uvek_sodium_methoxide_market_39 import apply_sodium_methoxide_market_39_review
 
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_sodium_methoxide_market_39", "apply_sodium_methoxide_market_39_review"
+    )
     if drift == "parent":
         next(r for r in resource["replace"] if r["id"] == ROW["rule_id"])["confidence"] = 0.001
     elif drift == "freight":

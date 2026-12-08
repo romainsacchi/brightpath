@@ -308,43 +308,10 @@
         "metadata_sha256": "363dc3a1dd87a55b2ac70ccec884a9f7c382fd520ae97e26f349ac00b442c3e6"
       },
       "limitations": [
-        "Use the complete native matching polymer/product form per kg: polycarbonate, suspension-polymerised PVC, rigid polyurethane foam or finished LDPE packaging film. Preserve source providers/delivery; do not substitute a different resin, emulsion/acetate, recycled grade or an extrusion-only service. Formulation, density, additives, processing, allocation and regional technology differ; no yield, purity or volume multiplier.",
-        "Only the independently inspected exact ecoinvent 3.12 cut-off source gains new permission. Preserve original caller signs, units, supported uncertainty, formulas and independent operations/emissions. Existing independently approved physical targets, factors and recipe bodies stay unchanged. No inverse, patch or cross-system-model permission is inferred.",
-        "The thirteen market helpers retain every original producer entry and final-delivery leg, its source quantity and marginal uncertainty, without grouping or renormalization. Complete native production replaces source internal technology, energy, feedstock, geography, infrastructure, emissions, allocation and uncertainty. Retaining producer shares does not retain their original allocated burdens, coproduct routes or regional production technology. No extra upstream production, invented recovered-product credit, purity/density/yield/strength/assay correction or added energy calibration.",
-        "Use complete same-mode freight proxies with each original tkm unchanged: native barge, light/heavy road, ocean bulk/container and rail; retain US diesel rail for the US leg and explicit RER/CH/OCE proxies otherwise. Geography, fuel mix, payload, technology, traction, infrastructure, fleet and vintage differ, including Swiss fleet weights inside European road services. No guessed distance, load or transport multiplier and no duplicate upstream delivery.",
-        "Native grade, technology, allocation, background/biosphere exclusions, vintage and internal uncertainty differ. Preserve independent caller operations and emissions. Functional-performance, stochastic and LCI/LCIA equivalence and quantified score differences are not established. No new physical omission or runtime/generator Python change."
-      ],
-      "source_component_checksums": [
-        {
-          "native_input_index": 0,
-          "source_exchange_sha256": "446f678f18d17a0aedccfd5571d013d2f4357449637f26b95811123183a57c7e",
-          "role": "supply"
-        },
-        {
-          "native_input_index": 1,
-          "source_exchange_sha256": "dda45cecfffcc13e549af946bc413ae2072176b6df72b7f8771d265642bf7611",
-          "role": "supply"
-        },
-        {
-          "native_input_index": 2,
-          "source_exchange_sha256": "3b59538108312ee9e59f5eb5f24adbfc83333811435ce283043e602505fd5a3e",
-          "role": "supply"
-        },
-        {
-          "native_input_index": 3,
-          "source_exchange_sha256": "a2a572e88177e341ee60fad3abd634e9121970e9714ba9c95aee5d2830dda4f1",
-          "role": "delivery"
-        },
-        {
-          "native_input_index": 4,
-          "source_exchange_sha256": "123fa2040f5a35f40a1c30c358145f20c1a5ef5736796eee2fd5203cdbb432a6",
-          "role": "delivery"
-        },
-        {
-          "native_input_index": 5,
-          "source_exchange_sha256": "d00e6ef7f841e14d3a5ca07a7c8f0da68dbca2edf0cbb5815a00db6bd4866a79",
-          "role": "delivery"
-        }
+        "Both inventories supply European polycarbonate granulate to a downstream user by kilogram. The helper buys the native European polycarbonate production once and adds the Joint Research Centre's European supplier-to-factory scenario for polymer granulate using native truck, rail and barge services. The production mix, freight distances, fleets and uncertainty follow the target model and public scenario.",
+        "The study uses a representative European freight scenario for solid polymer granulate. It assumes one kilogram of native resin enters delivery per kilogram received.",
+        "https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=c4161063-3fde-4540-ad1c-f2da1828bf7b&version=00.00.000",
+        "https://publications.jrc.ec.europa.eu/repository/handle/JRC125046"
       ],
       "source_producer_witnesses": [
         {
@@ -411,6 +378,38 @@
         "confidence": 0.535605,
         "id": "bp-138223cb80deb0c1",
         "mapping_method": "heuristic_similarity",
+        "reference_flow_sign_review": {
+          "evidence": [
+            "brightpath/data/export/uvek_trucks_materials_312_review.json"
+          ],
+          "profiles": [
+            {
+              "conversion_factor": 1,
+              "review": {
+                "evidence": [
+                  "UVEK 2025 European polycarbonate and freight inventories",
+                  "https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=c4161063-3fde-4540-ad1c-f2da1828bf7b&version=00.00.000",
+                  "https://publications.jrc.ec.europa.eu/repository/handle/JRC125046"
+                ],
+                "reason": "Both inventories supply European polycarbonate granulate to a downstream user by kilogram. The helper buys the native European polycarbonate production once and adds the Joint Research Centre's European supplier-to-factory scenario for polymer granulate using native truck, rail and barge services. The production mix, freight distances, fleets and uncertainty follow the target model and public scenario.",
+                "source_sign": 1,
+                "status": "verified",
+                "target_sign": 1
+              },
+              "source_profile": {
+                "family": "ecoinvent",
+                "system_model": "cutoff",
+                "version": "3.12"
+              },
+              "target": {
+                "recipe_ref": "trucks-312-delivered-138223cb80deb0c1"
+              }
+            }
+          ],
+          "reason": "Only exact independently reviewed source profiles are qualified.",
+          "status": "unresolved"
+        },
+        "review_ref": "r-62a2220c3b31f098",
         "source": {
           "location": "RER",
           "name": "market for polycarbonate",
@@ -422,36 +421,6 @@
           "name": "Polycarbonate, at plant",
           "reference product": "Polycarbonate, at plant",
           "unit": "kilogram"
-        },
-        "review_ref": "r-56d606c682ba8298",
-        "reference_flow_sign_review": {
-          "status": "unresolved",
-          "reason": "Only exact independently reviewed source profiles are qualified.",
-          "evidence": [
-            "brightpath/data/export/uvek_trucks_materials_312_review.json"
-          ],
-          "profiles": [
-            {
-              "source_profile": {
-                "family": "ecoinvent",
-                "version": "3.12",
-                "system_model": "cutoff"
-              },
-              "conversion_factor": 1,
-              "target": {
-                "recipe_ref": "trucks-312-delivered-138223cb80deb0c1"
-              },
-              "review": {
-                "status": "verified",
-                "source_sign": 1,
-                "target_sign": 1,
-                "reason": "Use the complete native matching polymer/product form per kg: polycarbonate, suspension-polymerised PVC, rigid polyurethane foam or finished LDPE packaging film. Preserve source providers/delivery; do not substitute a different resin, emulsion/acetate, recycled grade or an extrusion-only service. Formulation, density, additives, processing, allocation and regional technology differ; no yield, purity or volume multiplier. Only the independently inspected exact ecoinvent 3.12 cut-off source gains new permission. Preserve original caller signs, units, supported uncertainty, formulas and independent operations/emissions. Existing independently approved physical targets, factors and recipe bodies stay unchanged. No inverse, patch or cross-system-model permission is inferred. The thirteen market helpers retain every original producer entry and final-delivery leg, its source quantity and marginal uncertainty, without grouping or renormalization. Complete native production replaces source internal technology, energy, feedstock, geography, infrastructure, emissions, allocation and uncertainty. Retaining producer shares does not retain their original allocated burdens, coproduct routes or regional production technology. No extra upstream production, invented recovered-product credit, purity/density/yield/strength/assay correction or added energy calibration. Use complete same-mode freight proxies with each original tkm unchanged: native barge, light/heavy road, ocean bulk/container and rail; retain US diesel rail for the US leg and explicit RER/CH/OCE proxies otherwise. Geography, fuel mix, payload, technology, traction, infrastructure, fleet and vintage differ, including Swiss fleet weights inside European road services. No guessed distance, load or transport multiplier and no duplicate upstream delivery. Native grade, technology, allocation, background/biosphere exclusions, vintage and internal uncertainty differ. Preserve independent caller operations and emissions. Functional-performance, stochastic and LCI/LCIA equivalence and quantified score differences are not established. No new physical omission or runtime/generator Python change.",
-                "evidence": [
-                  "brightpath/data/export/uvek_trucks_materials_312_review.json"
-                ]
-              }
-            }
-          ]
         }
       }
     },
@@ -2708,103 +2677,50 @@
       ]
     },
     "trucks-312-delivered-138223cb80deb0c1": {
-      "location": "RER",
-      "name": "market for polycarbonate, retained source 3.12 delivery and complete native production",
-      "reference product": "polycarbonate",
-      "unit": "kilogram",
+      "evidence": [
+        "UVEK 2025 European polycarbonate and freight inventories",
+        "https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=c4161063-3fde-4540-ad1c-f2da1828bf7b&version=00.00.000",
+        "https://publications.jrc.ec.europa.eu/repository/handle/JRC125046"
+      ],
       "inputs": [
         {
+          "amount": 1,
           "location": "RER",
           "name": "Polycarbonate, at plant",
           "reference product": "Polycarbonate, at plant",
-          "unit": "kilogram",
           "type": "technosphere",
-          "amount": 0.2500515357658215,
-          "uncertainty type": 0,
-          "loc": 0.2500515357658215
+          "unit": "kilogram"
         },
         {
+          "amount": 0.13,
           "location": "RER",
-          "name": "Polycarbonate, at plant",
-          "reference product": "Polycarbonate, at plant",
-          "unit": "kilogram",
+          "name": "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+          "reference product": "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
           "type": "technosphere",
-          "amount": 0.2500515357658215,
-          "uncertainty type": 0,
-          "loc": 0.2500515357658215
+          "unit": "ton kilometer"
         },
         {
+          "amount": 0.24,
           "location": "RER",
-          "name": "Polycarbonate, at plant",
-          "reference product": "Polycarbonate, at plant",
-          "unit": "kilogram",
-          "type": "technosphere",
-          "amount": 0.499896928468357,
-          "uncertainty type": 0,
-          "loc": 0.499896928468357
-        },
-        {
-          "name": "Transport, barge",
-          "reference product": "Transport, barge",
-          "location": "RER",
-          "unit": "ton kilometer",
-          "type": "technosphere",
-          "amount": 0.0219,
-          "uncertainty type": 2,
-          "loc": -3.8212686421596818,
-          "scale": 0.45825756949558405,
-          "pedigree": {
-            "reliability": 3,
-            "completeness": 5,
-            "temporal correlation": 5,
-            "geographical correlation": 1,
-            "further technological correlation": 4
-          },
-          "scale without pedigree": 0.34641016151377546
-        },
-        {
-          "name": "Transport, freight, lorry, fleet average",
-          "reference product": "Transport, freight, lorry, fleet average",
-          "location": "RER",
-          "unit": "ton kilometer",
-          "type": "technosphere",
-          "amount": 0.1713,
-          "uncertainty type": 2,
-          "loc": -1.7643388736520629,
-          "scale": 0.45825756949558405,
-          "pedigree": {
-            "reliability": 3,
-            "completeness": 5,
-            "temporal correlation": 5,
-            "geographical correlation": 1,
-            "further technological correlation": 4
-          },
-          "scale without pedigree": 0.34641016151377546
-        },
-        {
           "name": "Transport, freight, rail",
           "reference product": "Transport, freight, rail",
-          "location": "RER",
-          "unit": "ton kilometer",
           "type": "technosphere",
-          "amount": 0.0438,
-          "uncertainty type": 2,
-          "loc": -3.128121461599737,
-          "scale": 0.45825756949558405,
-          "pedigree": {
-            "reliability": 3,
-            "completeness": 5,
-            "temporal correlation": 5,
-            "geographical correlation": 1,
-            "further technological correlation": 4
-          },
-          "scale without pedigree": 0.34641016151377546
+          "unit": "ton kilometer"
+        },
+        {
+          "amount": 0.27,
+          "location": "RER",
+          "name": "Transport, barge",
+          "reference product": "Transport, barge",
+          "type": "technosphere",
+          "unit": "ton kilometer"
         }
       ],
-      "rationale": "Retain every inspected source-3.12 producer entry, original signed caller quantity and final-delivery leg with its marginal uncertainty, without regrouping or renormalization. Complete native production replaces source production internals, technology, geography, feedstocks, co-product allocation, emissions and internal uncertainty. Co-product provider shares remain quantities, not their former allocated burdens. Complete same-mode freight proxies retain each tkm. No purity, assay, density, part-count, yield, payload or distance correction or added co-product recovery credit. Grade, technology, region, vintage and score differences remain explicit warnings.",
-      "evidence": [
-        "brightpath/data/export/uvek_trucks_materials_312_review.json"
-      ]
+      "location": "RER",
+      "name": "Polycarbonate granulate, delivered, European supplier-to-factory scenario",
+      "rationale": "Both inventories supply European polycarbonate granulate to a downstream user by kilogram. The helper buys the native European polycarbonate production once and adds the Joint Research Centre's European supplier-to-factory scenario for polymer granulate using native truck, rail and barge services. The production mix, freight distances, fleets and uncertainty follow the target model and public scenario.",
+      "reference product": "polycarbonate",
+      "unit": "kilogram"
     },
     "trucks-312-delivered-1b65914b2f33ba7b": {
       "location": "GLO",
@@ -3930,6 +3846,14 @@
         "Use complete same-mode freight proxies with each original tkm unchanged: native barge, light/heavy road, ocean bulk/container and rail; retain US diesel rail for the US leg and explicit RER/CH/OCE proxies otherwise. Geography, fuel mix, payload, technology, traction, infrastructure, fleet and vintage differ, including Swiss fleet weights inside European road services. No guessed distance, load or transport multiplier and no duplicate upstream delivery.",
         "Native grade, technology, allocation, background/biosphere exclusions, vintage and internal uncertainty differ. Preserve independent caller operations and emissions. Functional-performance, stochastic and LCI/LCIA equivalence and quantified score differences are not established. No new physical omission or runtime/generator Python change."
       ]
+    },
+    {
+      "evidence": [
+        "UVEK 2025 European polycarbonate and freight inventories",
+        "https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?uuid=c4161063-3fde-4540-ad1c-f2da1828bf7b&version=00.00.000",
+        "https://publications.jrc.ec.europa.eu/repository/handle/JRC125046"
+      ],
+      "rationale": "Both inventories supply European polycarbonate granulate to a downstream user by kilogram. The helper buys the native European polycarbonate production once and adds the Joint Research Centre's European supplier-to-factory scenario for polymer granulate using native truck, rail and barge services. The production mix, freight distances, fleets and uncertainty follow the target model and public scenario."
     }
   ],
   "source_rule_dependency_scopes": [],
@@ -4731,7 +4655,7 @@
       "operation": "replace",
       "mapping_method": "curated_legacy",
       "review_path": "export/uvek_reference_flow_sign_review.json",
-      "review_sha256": "ba438a552acf53e82426c1ca3a226b93f6bd352f25dee49a745bd68929696bbc",
+      "review_sha256": "92c77f201172487a18cff2e35dbc0dad53fa29b614c927d7b1b39dde80d31a8d",
       "authorization": "Active shared-Premise all-sector goal and standing auto-approval for independently inspected same-function/product and reference-basis screening proxies. Packaged evidence is supplemented by the exact 3.9 source/native primary inspection recorded here; no name-only or blanket heuristic approval.",
       "inspection": {
         "date": "2026-11-10",

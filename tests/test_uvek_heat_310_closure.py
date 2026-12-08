@@ -18,8 +18,8 @@ REVIEW = json.loads((DATA_DIR / "export/uvek_heat_310_closure_review.json").read
 CONDENSATE = next(row for row in REVIEW["records"] if row["action"] == "reconstruct_market")
 
 
-@pytest.fixture(scope="module")
-def policy():
+@pytest.fixture
+def policy(authored_uvek_review):
     resource = load_uvek_technosphere_resource()
     indexed = {r["id"]: r for r in resource["replace"]}
     scopes = tuple(

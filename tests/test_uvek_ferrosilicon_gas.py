@@ -12,10 +12,26 @@ from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.exceptions import MigrationError
 from brightpath.migrations.resources import load_uvek_technosphere_resource
-from scripts.review_uvek_ferrosilicon_gas import apply_ferrosilicon_gas_review
+from scripts.review_uvek_ferrosilicon_gas import (
+    COUNTRY_GAS_312,
+    apply_country_gas_312_review,
+    apply_ferrosilicon_gas_review,
+)
 
 REVIEW = json.loads((DATA_DIR / "export/uvek_ferrosilicon_gas_review.json").read_text())
 FIELDS = ("name", "reference product", "location", "unit")
+
+
+def test_country_gas_312_profile_approvals_replay_from_the_ledger():
+    published = load_uvek_technosphere_resource()
+    expected = [rule for rule in published["replace"] if rule["id"] in COUNTRY_GAS_312]
+    replay = {**published, "replace": deepcopy(expected)}
+    for rule in replay["replace"]:
+        profiles = rule["reference_flow_sign_review"]["profiles"]
+        profiles[:] = [entry for entry in profiles if entry["source_profile"]["version"] != "3.12"]
+    apply_country_gas_312_review(replay)
+    assert len(expected) == 28
+    assert replay["replace"] == expected
 
 
 def graph(amount, uncertainty=0):
@@ -94,7 +110,16 @@ def test_every_source_and_native_reference_is_positive_and_nonempty():
 
 @pytest.mark.parametrize("drift", [None, 0, -1])
 def test_replay_is_atomic_and_rejects_parent_drift(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    history = load_uvek_technosphere_resource()
+    resource = {
+        **history,
+        "replace": [deepcopy(row["original_rule"]) for row in REVIEW["records"]],
+        "delete": [],
+        "reviews": deepcopy(history["reviews"]),
+        "coverage": {},
+    }
+    apply_ferrosilicon_gas_review(resource)
+    assert resource["replace"] == [row["compiled_rule"] for row in REVIEW["records"]]
     if drift is not None:
         rid = REVIEW["records"][drift]["rule_id"]
         next(r for r in resource["replace"] if r["id"] == rid)["confidence"] = 0.123

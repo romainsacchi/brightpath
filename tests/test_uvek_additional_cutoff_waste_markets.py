@@ -1,4 +1,4 @@
-"""Keep waste-specific treatment, exact omitted handoffs and complete multimodal freight."""
+"""Replay archived waste-market reviews, including their later steel and slag refinements."""
 
 import json
 from collections import defaultdict
@@ -17,6 +17,7 @@ from scripts import review_uvek_additional_cutoff_waste_markets as review
 
 POLICY = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
 VERSIONS = ("3.7", "3.8", "3.9", "3.9.1", "3.10", "3.10.1", "3.11", "3.12")
+# These exact 3.9 refinements were reviewed after the original sign decisions.
 LATER_REVIEWS = tuple(
     json.loads((DATA_DIR / f"export/uvek_{name}_review.json").read_text())
     for name in ("steel_39_remaining_residue", "secondary_metallurgy_slag_39", "eaf_slag_market_39")
@@ -271,6 +272,7 @@ def test_inventory_reference_metadata_patch_and_role_drift_requires_reinspection
 
 def test_child_recipe_mutation_cannot_inherit_parent_approval():
     resource = deepcopy(load_uvek_technosphere_resource())
+    review.validate_bindings(resource)
     rid = next(iter(review.APPROVAL["recipe_dependencies"]))
     next(e for e in resource["recipes"][rid]["inputs"] if e["amount"] != 0)["amount"] *= 2
     with pytest.raises(ValueError):
@@ -279,6 +281,8 @@ def test_child_recipe_mutation_cannot_inherit_parent_approval():
 
 @pytest.mark.parametrize("change", ("treatment", "omission", "sea", "steam", "full_road"))
 def test_changed_treatment_recovery_freight_or_full_service_boundary_is_rejected(monkeypatch, change):
+    resource = load_uvek_technosphere_resource()
+    review.validate_bindings(resource)
     approval = deepcopy(review.APPROVAL)
     if change == "treatment":
         profile = approval["rules"][0]["profiles"][0]
@@ -296,4 +300,4 @@ def test_changed_treatment_recovery_freight_or_full_service_boundary_is_rejected
         approval["full_road_service_proofs"][0]["has_maintenance"] = False
     monkeypatch.setattr(review, "APPROVAL", approval)
     with pytest.raises(ValueError):
-        review.validate_bindings(load_uvek_technosphere_resource())
+        review.validate_bindings(resource)

@@ -1,6 +1,30 @@
 Migration regression audit
 ==========================
 
+When checks run
+---------------
+
+Routine pull-request CI runs the full live test suite on Linux, in shards.
+Windows and macOS check package installation, the command line, imports,
+and the Brightway and SimaPro file adapters. Release CI retains the full
+cross-platform and historical checks.
+
+CI builds and installs the wheel before checking the audit cache. Both
+migration audits must previously have passed for the same wheel contents,
+audit programs, baselines, Python, runner image, and installed dependency
+metadata. A miss runs both audits. Use the **fresh_audits** option on a
+manual CI run to re-run the audits regardless of the cache. GitHub limits
+which branches can read each cache, so the first run on a branch can still
+need both audits even when another branch has already run them. Release
+audits always run fresh.
+
+The separate **Archived UVEK reviews** workflow replays changed historical
+tests and their review dependencies. A shared replay or archive change, or
+a review artifact that cannot be attributed to specific tests, runs the
+full archive. A manual run also replays the full archive. These tests
+preserve the evidence for historical decisions and do not grant approval
+on the live route.
+
 Purpose and scope
 -----------------
 
@@ -362,9 +386,10 @@ an approval to the exact source and target technosphere profiles, resource,
 operation, complete rule, shared reviews and referenced helper-recipe closure,
 including profile-specific target recipes. Changing a supplier, factor, review,
 helper inventory, dependency or profile invalidates the fingerprint. Computing a fingerprint is not evidence
-of scientific approval. Native UVEK 2026 forward conversion uses the UVEK 2025
-compatibility edge followed by its release bridge; approval scopes refer to
-the actual edge. Successful matches retain their fingerprints in reports.
+of scientific approval. Forward approvals bind the direct ecoinvent 3.12 cut-off
+to UVEK 2025 rule. A UVEK 2026 output adds the explicit 2025 → 2026 bridge. An approval
+for a previous ecoinvent release cannot authorize a rule used after the upgrade
+to 3.12. Successful matches retain their fingerprints in reports.
 Biosphere, reference-sign, ambiguity, information-loss, unit, system-model and
 source/target-link checks remain independent. Broad heuristic warning consent
 continues to be a separate policy; it cannot bypass a supplied approval set.

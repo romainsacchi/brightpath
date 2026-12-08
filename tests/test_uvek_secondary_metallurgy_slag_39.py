@@ -6,6 +6,7 @@ from copy import deepcopy
 import numpy as np
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -165,7 +166,9 @@ def test_existing_landfill_rule_recipe_and_effective_source_profile_are_frozen()
 def test_replay_rejects_landfill_or_literal_market_audit_drift_atomically(drift):
     from scripts.review_uvek_secondary_metallurgy_slag_39 import apply_secondary_metallurgy_slag_39_review
 
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource(
+        "review_uvek_secondary_metallurgy_slag_39", "apply_secondary_metallurgy_slag_39_review"
+    )
     if drift in ("parent", "landfill_rule"):
         row = ROWS[0] if drift == "parent" else ROWS[1]
         next(a for a in resource["replace"] if a["id"] == row["rule_id"])["confidence"] = 0.01

@@ -1,0 +1,203 @@
+{
+  "source_commit": "0ff551c0a45ec1ed2190c5097ac7089654dd8981",
+  "rules": [
+    {
+      "confidence": 0.407376,
+      "conversion_factor": 1,
+      "id": "bp-5f15e57a25891a07",
+      "mapping_method": "heuristic_similarity",
+      "reference_flow_sign_review": {
+        "evidence": [
+          "brightpath/data/export/uvek_regional_freight_review.json"
+        ],
+        "profiles": [
+          {
+            "conversion_factor": 1,
+            "review": {
+              "evidence": [
+                "brightpath/data/export/uvek_regional_freight_review.json",
+                "brightpath/data/export/uvek_regional_freight_review.json#ecoinvent-3.11-cutoff/bd1a46abbf98cfce76d971db5d51983d6435adc6e620ef522030cc45d125e603"
+              ],
+              "reason": "Road proxy uses complete RER heavy-diesel class/duty fleet with Swiss 2020 weights; regional fuel, age, emissions and load shares differ. Rail retains exact Swiss electric/diesel coefficients through complete Swiss services; energy intensity, shunting, maintenance, infrastructure, vintage and emissions differ. No LCIA equivalence claim, extra assets, payload/distance normalization or inverse is established.",
+              "source_sign": 1,
+              "status": "verified",
+              "target_sign": 1
+            },
+            "source_profile": {
+              "family": "ecoinvent",
+              "system_model": "cutoff",
+              "version": "3.11"
+            }
+          },
+          {
+            "conversion_factor": 1,
+            "review": {
+              "evidence": [
+                "brightpath/data/export/uvek_regional_freight_review.json",
+                "brightpath/data/export/uvek_regional_freight_review.json#ecoinvent-3.12-cutoff/cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9"
+              ],
+              "reason": "Road proxy uses complete RER heavy-diesel class/duty fleet with Swiss 2020 weights; regional fuel, age, emissions and load shares differ. Rail retains exact Swiss electric/diesel coefficients through complete Swiss services; energy intensity, shunting, maintenance, infrastructure, vintage and emissions differ. No LCIA equivalence claim, extra assets, payload/distance normalization or inverse is established.",
+              "source_sign": 1,
+              "status": "verified",
+              "target_sign": 1
+            },
+            "source_profile": {
+              "family": "ecoinvent",
+              "system_model": "cutoff",
+              "version": "3.12"
+            }
+          }
+        ],
+        "reason": "Select only an exact inspected regional heavy-road profile.",
+        "status": "unresolved"
+      },
+      "review_ref": "r-da3b1af344117862",
+      "source": {
+        "location": "RER",
+        "name": "market for transport, freight, lorry, unspecified",
+        "reference product": "transport, freight, lorry, diesel, unspecified",
+        "unit": "ton kilometer"
+      },
+      "target": {
+        "location": "RER",
+        "name": "Transport, freight, lorry, fleet average",
+        "reference product": "Transport, freight, lorry, fleet average",
+        "unit": "ton kilometer"
+      },
+      "technosphere_information_loss": "Road proxy uses complete RER heavy-diesel class/duty fleet with Swiss 2020 weights; regional fuel, age, emissions and load shares differ. Rail retains exact Swiss electric/diesel coefficients through complete Swiss services; energy intensity, shunting, maintenance, infrastructure, vintage and emissions differ. No LCIA equivalence claim, extra assets, payload/distance normalization or inverse is established."
+    },
+    {
+      "confidence": 0.332376,
+      "conversion_factor": 1,
+      "id": "bp-95e12ca391bcfe93",
+      "mapping_method": "heuristic_similarity",
+      "reference_flow_sign_review": {
+        "evidence": [
+          "brightpath/data/export/uvek_regional_freight_review.json"
+        ],
+        "profiles": [
+          {
+            "conversion_factor": 1,
+            "review": {
+              "evidence": [
+                "brightpath/data/export/uvek_regional_freight_review.json",
+                "brightpath/data/export/uvek_regional_freight_review.json#ecoinvent-3.11-cutoff/045735ec42a2466e83cbed3862d81c397779c8b610730fa657aa0f58fd96e9d6"
+              ],
+              "reason": "Road proxy uses complete RER heavy-diesel class/duty fleet with Swiss 2020 weights; regional fuel, age, emissions and load shares differ. Rail retains exact Swiss electric/diesel coefficients through complete Swiss services; energy intensity, shunting, maintenance, infrastructure, vintage and emissions differ. No LCIA equivalence claim, extra assets, payload/distance normalization or inverse is established.",
+              "source_sign": 1,
+              "status": "verified",
+              "target_sign": 1
+            },
+            "source_profile": {
+              "family": "ecoinvent",
+              "system_model": "cutoff",
+              "version": "3.11"
+            }
+          },
+          {
+            "conversion_factor": 1,
+            "review": {
+              "evidence": [
+                "brightpath/data/export/uvek_regional_freight_review.json",
+                "brightpath/data/export/uvek_regional_freight_review.json#ecoinvent-3.12-cutoff/d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9"
+              ],
+              "reason": "Road proxy uses complete RER heavy-diesel class/duty fleet with Swiss 2020 weights; regional fuel, age, emissions and load shares differ. Rail retains exact Swiss electric/diesel coefficients through complete Swiss services; energy intensity, shunting, maintenance, infrastructure, vintage and emissions differ. No LCIA equivalence claim, extra assets, payload/distance normalization or inverse is established.",
+              "source_sign": 1,
+              "status": "verified",
+              "target_sign": 1
+            },
+            "source_profile": {
+              "family": "ecoinvent",
+              "system_model": "cutoff",
+              "version": "3.12"
+            }
+          }
+        ],
+        "reason": "Select only an exact inspected regional heavy-road profile.",
+        "status": "unresolved"
+      },
+      "review_ref": "r-da3b1af344117862",
+      "source": {
+        "location": "RoW",
+        "name": "market for transport, freight, lorry, unspecified",
+        "reference product": "transport, freight, lorry, diesel, unspecified",
+        "unit": "ton kilometer"
+      },
+      "target": {
+        "location": "RER",
+        "name": "Transport, freight, lorry, fleet average",
+        "reference product": "Transport, freight, lorry, fleet average",
+        "unit": "ton kilometer"
+      },
+      "technosphere_information_loss": "Road proxy uses complete RER heavy-diesel class/duty fleet with Swiss 2020 weights; regional fuel, age, emissions and load shares differ. Rail retains exact Swiss electric/diesel coefficients through complete Swiss services; energy intensity, shunting, maintenance, infrastructure, vintage and emissions differ. No LCIA equivalence claim, extra assets, payload/distance normalization or inverse is established."
+    },
+    {
+      "classification": "proxy",
+      "confidence": 1,
+      "conversion_factor": 1,
+      "id": "bp-d927cae0a698b9b7",
+      "mapping_method": "reviewed_regional_freight_rail_mix",
+      "reference_flow_sign_review": {
+        "evidence": [
+          "brightpath/data/export/uvek_regional_freight_review.json"
+        ],
+        "profiles": [
+          {
+            "conversion_factor": 1,
+            "review": {
+              "evidence": [
+                "brightpath/data/export/uvek_regional_freight_review.json#ecoinvent-3.11-cutoff/6f86db661249d3ec0d8309c1d6aec4607efd649dad20edec4421344345e8f99d"
+              ],
+              "reason": "Retain exact source traction shares and one tonne-kilometre. Use independently reviewed complete Swiss electric-with-shunting and filtered-diesel rail services; no extra assets, normalization or inferred inverse. Background, vintage, energy intensity and emissions differ.",
+              "source_sign": 1,
+              "status": "verified",
+              "target_sign": 1
+            },
+            "source_profile": {
+              "family": "ecoinvent",
+              "system_model": "cutoff",
+              "version": "3.11"
+            },
+            "target": {
+              "recipe_ref": "regional-freight-rail-30575b03f3990117436e"
+            }
+          },
+          {
+            "conversion_factor": 1,
+            "review": {
+              "evidence": [
+                "brightpath/data/export/uvek_regional_freight_review.json#ecoinvent-3.12-cutoff/0decd437b99665ca227eacac02fcaf21aaa6c333c93fced1e6322ef42e4abf23"
+              ],
+              "reason": "Retain exact source traction shares and one tonne-kilometre. Use independently reviewed complete Swiss electric-with-shunting and filtered-diesel rail services; no extra assets, normalization or inferred inverse. Background, vintage, energy intensity and emissions differ.",
+              "source_sign": 1,
+              "status": "verified",
+              "target_sign": 1
+            },
+            "source_profile": {
+              "family": "ecoinvent",
+              "system_model": "cutoff",
+              "version": "3.12"
+            },
+            "target": {
+              "recipe_ref": "regional-freight-rail-c4137c4be8d466622c72"
+            }
+          }
+        ],
+        "reason": "Only the two independently inspected Swiss rail-market profiles are approved; no route or profile fallback.",
+        "status": "unresolved"
+      },
+      "report_correspondence": true,
+      "review_ref": "r-da3b1af344117862",
+      "source": {
+        "location": "CH",
+        "name": "market for transport, freight, train, fleet average",
+        "reference product": "transport, freight, train, fleet average",
+        "unit": "ton kilometer"
+      },
+      "target": {
+        "recipe_ref": "regional-freight-rail-30575b03f3990117436e"
+      },
+      "technosphere_information_loss": "Road proxy uses complete RER heavy-diesel class/duty fleet with Swiss 2020 weights; regional fuel, age, emissions and load shares differ. Rail retains exact Swiss electric/diesel coefficients through complete Swiss services; energy intensity, shunting, maintenance, infrastructure, vintage and emissions differ. No LCIA equivalence claim, extra assets, payload/distance normalization or inverse is established."
+    }
+  ]
+}

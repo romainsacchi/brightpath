@@ -6,6 +6,7 @@ from copy import deepcopy
 import pytest
 from test_uvek_reference_signs import FIELDS, consumer, contexts
 from test_uvek_refrigerant_disposal import target_context
+from uvek_review_helpers import historical_forward_resource
 
 from brightpath import BackgroundContext, BiosphereProfile, BrightwayInventory, TechnosphereProfile
 from brightpath.background.reference_signs import select_profile_sign_rules
@@ -203,12 +204,13 @@ def test_new_stock_authoring_parameter_cannot_authorize_an_unlabelled_energy_or_
 
 
 def test_parent_binding_or_copper_quantity_mutation_cannot_inherit_stock_approval(monkeypatch):
-    review.validate_bindings(load_uvek_technosphere_resource())
+    resource = historical_forward_resource()
+    review.validate_bindings(resource)
     changed = deepcopy(review.APPROVAL["direct_stock_transformations"])
     changed[0]["signed_source_amount"] *= -1
     monkeypatch.setitem(review.APPROVAL, "direct_stock_transformations", changed)
     with pytest.raises(ValueError, match="allocation approval changed"):
-        review.validate_bindings(load_uvek_technosphere_resource())
+        review.validate_bindings(resource)
 
 
 def test_uninspected_profiles_models_and_foreground_suppliers_remain_protected():

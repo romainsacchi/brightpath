@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -79,7 +80,7 @@ def test_39_scope_does_not_expand_to_other_profiles(version, model):
 
 
 def test_complete_fossil_delivery_boundary_and_loss_model_are_explicit():
-    r = load_uvek_technosphere_resource()
+    r = compiled_authoring_stage_resource("review_uvek_petrol_row_39", "apply_petrol_row_39_review")
     assert next(x for x in r["replace"] if x["id"] == ROW["rule_id"]) == ROW["compiled_rule"]
     assert ROW["compiled_rule"]["target"]["name"] == "Petrol, fossil, at regional storage"
     assert ROW["source_witness"]["reference_amounts"] == [1]
@@ -101,7 +102,7 @@ def test_complete_fossil_delivery_boundary_and_loss_model_are_explicit():
 def test_replay_is_atomic_and_does_not_inherit_changed_fuel_boundaries(drift):
     from scripts.review_uvek_petrol_row_39 import apply_petrol_row_39_review
 
-    r = deepcopy(load_uvek_technosphere_resource())
+    r = compiled_authoring_stage_resource("review_uvek_petrol_row_39", "apply_petrol_row_39_review")
     rule = next(a for a in r["replace"] if a["id"] == ROW["rule_id"])
     if drift == "parent":
         rule["confidence"] = 0.01

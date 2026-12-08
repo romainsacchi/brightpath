@@ -1,0 +1,275 @@
+{
+  "excluded_collection_services": [
+    {
+      "location": "CH",
+      "name": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+      "reference product": "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+      "unit": "ton kilometer"
+    },
+    {
+      "location": "CH",
+      "name": "Transport, freight, rail, electricity with shunting",
+      "reference product": "Transport, freight, rail, electricity with shunting",
+      "unit": "ton kilometer"
+    }
+  ],
+  "inputs": [
+    {
+      "amount": 1.4e-06,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -13.47903832134306,
+      "name": "Aluminium III",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.19e-07,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -15.94414234383488,
+      "name": "Antimony ion",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.38e-07,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -15.25099516327494,
+      "name": "Bromine",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 2.38e-08,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -17.55358025626898,
+      "name": "Cadmium II",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.22e-07,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -14.948714291402,
+      "name": "Chlorine",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 5.18e-08,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -16.77587568768097,
+      "name": "Chromium VI",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4.2e-07,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -14.683011125669,
+      "name": "Copper ion",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.2376,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -1.437166691493647,
+      "name": "Heat, waste",
+      "negative": false,
+      "scale": 0.2442900074093355,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "megajoule"
+    },
+    {
+      "amount": 4.83e-06,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -12.24066409029979,
+      "name": "Iron ion",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 4.13e-07,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -14.69981824398538,
+      "name": "Lead II",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.19e-10,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -22.85189762281702,
+      "name": "Mercury II",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.61e-07,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -15.64186147196195,
+      "name": "Nickel II",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.4e-08,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -18.08420850733115,
+      "name": "Phosphorus",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.89e-09,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -20.08668900787486,
+      "name": "Polychlorinated biphenyls",
+      "negative": false,
+      "scale": 0.3850541108480369,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 3.01e-07,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -15.01615557219754,
+      "name": "Tin ion",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 1.309e-06,
+      "categories": [
+        "air",
+        "urban air close to ground"
+      ],
+      "loc": -13.54624707103651,
+      "name": "Zinc II",
+      "negative": false,
+      "scale": 0.2623642644674911,
+      "type": "biosphere",
+      "uncertainty type": 2,
+      "unit": "kilogram"
+    },
+    {
+      "amount": 0.02,
+      "loc": -3.912023005428146,
+      "location": "CH",
+      "name": "Electricity, medium voltage, at grid",
+      "negative": false,
+      "reference product": "Electricity, medium voltage, at grid",
+      "scale": 0.103507084692163,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "kilowatt hour"
+    },
+    {
+      "amount": 8e-10,
+      "loc": -20.94640938826062,
+      "location": "GLO",
+      "name": "Mechanical treatment plant, WEEE scrap",
+      "negative": false,
+      "reference product": "Mechanical treatment plant, WEEE scrap",
+      "scale": 0.3827339210697858,
+      "type": "technosphere",
+      "uncertainty type": 2,
+      "unit": "unit"
+    }
+  ],
+  "inventory_sha256": "4ab56e6aeec0d02306bde65f1bd929870eb2a2d820feb83895f76557cbcfae52",
+  "metadata_sha256": "e6a456e941ef5a2f10639ccfe025fdb321c56481810f0cf3d9746993bfc832a3",
+  "profile": "uvek-2025-cutoff",
+  "source_inventory": {
+    "location": "CH",
+    "name": "Shredding, electrical and electronic scrap",
+    "reference product": "Shredding, electrical and electronic scrap",
+    "unit": "kilogram"
+  }
+}

@@ -16,6 +16,7 @@ from brightpath import (
     TechnosphereProfile,
 )
 from brightpath.background import PackageCatalogProvider, plan_background_migration
+from brightpath.background.audit import audit_cases
 from brightpath.background.catalogs import TechnosphereCatalog
 from brightpath.background.uvek_export import (
     IDENTITY_FIELDS,
@@ -302,25 +303,37 @@ def catalogs():
     return PackageCatalogProvider()
 
 
-@pytest.mark.parametrize("rule", load_uvek_export_resource()["replace"], ids=lambda rule: rule["id"])
-def test_every_approved_rule_executes_with_complete_target_coverage(rule, catalogs):
+def test_every_approved_rule_executes_with_complete_target_coverage(catalogs):
     source, target = contexts()
-    inventory = BrightwayInventory.from_data(data_for(rule), context=source)
-    if rule.get("reference_flow_sign_review", {}).get("status") == "unresolved":
-        before = inventory.data
-        with pytest.raises(MigrationError) as caught:
-            inventory.migrate_background(target, catalog_provider=catalogs, policy=MigrationPolicy.permissive())
-        assert "migration.reference_flow_sign_unresolved" in {issue.code for issue in caught.value.report.issues}
-        assert inventory.data == before
-        return
-    result = inventory.migrate_background(
-        target, catalog_provider=catalogs, policy=MigrationPolicy(on_information_loss=PolicyAction.WARN)
+    approved, unresolved = [], []
+    for rule in load_uvek_export_resource()["replace"]:
+        cases = unresolved if rule.get("reference_flow_sign_review", {}).get("status") == "unresolved" else approved
+        cases.append({"id": rule["id"], "exchange": {**rule["source"], "type": "technosphere"}})
+
+    # Audit batches cross the live route, validate the target, and bisect
+    # failures to report the exact rule without rerunning the whole catalogue.
+    report = audit_cases(
+        approved,
+        source.background,
+        target,
+        catalogs,
+        batch_size=64,
+        policy=MigrationPolicy(on_information_loss=PolicyAction.WARN),
     )
-    assert result.context.background == target
-    validation = result.last_migration_report.stages[-1]
-    assert validation.metrics["technosphere"]["coverage"] == 1
-    assert validation.metrics["biosphere"]["coverage"] == 1
-    assert not validation.has_errors
+    failures = [case for case in report["cases"] if case["status"] != "supported"]
+    assert not failures, failures[:10]
+    assert report["summary"]["statuses"] == {"supported": len(approved)}
+
+    if unresolved:
+        report = audit_cases(unresolved, source.background, target, catalogs, policy=MigrationPolicy.permissive())
+        failures = [
+            case
+            for case in report["cases"]
+            if case["status"] != "blocked"
+            or not any(issue["code"] == "migration.reference_flow_sign_unresolved" for issue in case["errors"])
+        ]
+        assert not failures, failures[:10]
+        assert report["summary"]["statuses"] == {"blocked": len(unresolved)}
 
 
 def test_target_failure_rolls_back_directional_changes(monkeypatch):

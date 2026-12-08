@@ -12,8 +12,8 @@ from brightpath import BackgroundContext, BiosphereProfile, FormatProfile, Inven
 from brightpath.background import PackageCatalogProvider
 from brightpath.background.execution import execute_background_migration
 from brightpath.background.migration import plan_background_migration
-from brightpath.core.policies import MigrationPolicy
-from brightpath.migrations.resources import load_uvek_release_resources
+from brightpath.core.policies import MigrationPolicy, PolicyAction
+from brightpath.migrations.resources import load_uvek_release_resources, load_uvek_technosphere_resource
 from brightpath.models import InventoryDocument, default_biosphere_profile
 
 
@@ -287,23 +287,192 @@ def test_unsupported_uvek_system_models_and_versions_remain_unavailable():
         assert not plan_background_migration(source, target).executable
 
 
-@pytest.mark.parametrize("direction", ["import", "export"])
-def test_composed_ecoinvent_routes_use_uvek_2025_bridge(direction):
+def test_composed_ecoinvent_export_uses_uvek_2025_bridge():
     ecoinvent = BackgroundContext(
         TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BiosphereProfile("ecoinvent", "3.12")
     )
-    source, target = (ecoinvent, context("2026")) if direction == "import" else (context("2026"), ecoinvent)
+    source, target = context("2026"), ecoinvent
     plan = plan_background_migration(source, target, MigrationPolicy.permissive())
     assert plan.executable
-    assert any(
-        step.resource_name == rules("technosphere", "2025" if direction == "import" else "2026")["name"]
-        for step in plan.technosphere_steps
-    )
+    assert any(step.resource_name == rules("technosphere", "2026")["name"] for step in plan.technosphere_steps)
     result = execute_background_migration(
         document(source, []), target, PackageCatalogProvider(), MigrationPolicy.permissive()
     )
     assert result.succeeded, result.report.to_json()
     assert result.value.context.background == target
+
+
+@pytest.mark.parametrize(
+    "version,chain",
+    [("3.8", ("3.8", "3.9", "3.10", "3.11", "3.12")), ("3.9.1", ("3.9.1", "3.9", "3.10", "3.11", "3.12"))],
+)
+@pytest.mark.parametrize("release", ["2025", "2026"])
+def test_forward_route_upgrades_older_ecoinvent_and_finishes_at_requested_release(version, chain, release):
+    biosphere = BiosphereProfile("ecoinvent", "3.10")
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", version, "cutoff"), biosphere)
+    hub = BackgroundContext(TechnosphereProfile("ecoinvent", "3.12", "cutoff"), biosphere)
+    uvek_2025 = context("2025", biosphere)
+    target = context(release, biosphere)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
+    exchange = {
+        "name": "market for electricity, low voltage",
+        "reference product": "electricity, low voltage",
+        "location": "CH",
+        "unit": "kilowatt hour",
+        "type": "technosphere",
+        "amount": 2,
+    }
+    original = document(source, [exchange])
+    snapshot = original.data
+    plan = plan_background_migration(source, target, policy)
+    assert plan.executable
+    full_chain = (*chain, "2025", "2026") if release == "2026" else (*chain, "2025")
+    assert [(s.source_version, s.target_version) for s in plan.technosphere_steps] == list(
+        zip(full_chain[:-1], full_chain[1:], strict=True)
+    )
+    assert not plan.biosphere_steps
+    actual = execute_background_migration(original, target, provider, policy)
+    assert actual.succeeded, actual.report.to_json()
+    sequential = original
+    destinations = (hub, uvek_2025, target) if release == "2026" else (hub, uvek_2025)
+    if version == "3.9.1":
+        destinations = (BackgroundContext(TechnosphereProfile("ecoinvent", "3.9", "cutoff"), biosphere), *destinations)
+    for destination in destinations:
+        step = execute_background_migration(sequential, destination, provider, policy)
+        assert step.succeeded, step.report.to_json()
+        sequential = step.value
+    assert actual.value.data == sequential.data
+    assert actual.value.context.background == target
+    assert original.data == snapshot
+
+
+def test_312_import_preserves_reviewed_rule_and_recipe_execution():
+    from brightpath.background.reference_signs import select_profile_sign_rules
+    from brightpath.background.rule_approvals import compatibility_rule_fingerprint
+
+    provider = PackageCatalogProvider()
+    source = BackgroundContext(
+        TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BiosphereProfile("ecoinvent", "3.12")
+    )
+    target = context("2026", BiosphereProfile("ecoinvent", "3.10"))
+    resource = load_uvek_technosphere_resource()
+    scoped = select_profile_sign_rules(resource, source.technosphere)
+    direct = next(
+        row
+        for row in scoped["replace"]
+        if row["source"]["name"] == "market for electricity, low voltage" and row["source"]["location"] == "CH"
+    )
+    # The reviewed Swiss collection helper preserves treatment and freight.
+    recipe = next(row for row in scoped["replace"] if row["id"] == "bp-5f62f68fb445bf91")
+    assert recipe["conversion_factor"] == -1
+    original = document(
+        source,
+        [
+            {**row["source"], "type": "technosphere", "amount": -2, "uncertainty type": 3, "loc": -2, "scale": 0.1}
+            for row in (direct, recipe)
+        ],
+    )
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
+    uvek_2025 = context("2025", target.biosphere)
+    direct_plan = plan_background_migration(source, uvek_2025, policy)
+    assert [(s.source_version, s.target_version, s.resource_name) for s in direct_plan.technosphere_steps] == [
+        ("3.12", "2025", resource["name"])
+    ]
+    plan = plan_background_migration(source, target, policy)
+    assert [(s.source_version, s.target_version, s.resource_name) for s in plan.technosphere_steps] == [
+        ("3.12", "2025", resource["name"]),
+        ("2025", "2026", rules("technosphere", "2025")["name"]),
+    ]
+    direct_result = execute_background_migration(original, uvek_2025, provider, policy)
+    assert direct_result.succeeded, direct_result.report.to_json()
+    staged = execute_background_migration(direct_result.value, target, provider, policy)
+    actual = execute_background_migration(original, target, provider, policy)
+    assert actual.succeeded, actual.report.to_json()
+    assert staged.succeeded, staged.report.to_json()
+    assert actual.value.data == staged.value.data
+    assert len(actual.value.data) > 1
+    raw_rules = {row["id"]: row for row in resource["replace"]}
+    approvals = tuple(
+        compatibility_rule_fingerprint(
+            resource, "replace", raw_rules[row["id"]], source.technosphere, context("2025").technosphere
+        )
+        for row in (direct, recipe)
+    )
+    reviewed = execute_background_migration(
+        original,
+        target,
+        provider,
+        MigrationPolicy(on_information_loss=PolicyAction.WARN, approved_compatibility_rules=approvals),
+    )
+    assert reviewed.succeeded, reviewed.report.to_json()
+    assert reviewed.value.data == actual.value.data
+
+
+@pytest.mark.parametrize("exchange_type", ["technosphere", "substitution"])
+def test_hub_rejects_old_only_suppliers_even_with_permissive_policy(exchange_type):
+    provider = PackageCatalogProvider()
+    source = BackgroundContext(
+        TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BiosphereProfile("ecoinvent", "3.10")
+    )
+    old_profile = TechnosphereProfile("ecoinvent", "3.8", "cutoff")
+    old_only = (
+        provider.load_technosphere(old_profile).identities - provider.load_technosphere(source.technosphere).identities
+    )
+    rule = next(
+        row
+        for row in load_uvek_technosphere_resource()["replace"]
+        if identity(row["source"], "technosphere") in old_only
+        and "recipe_ref" not in row["target"]
+        and "reference_flow_sign_review" not in row
+    )
+    original = document(source, [{**rule["source"], "amount": 1, "type": exchange_type}])
+    target = context("2026", source.biosphere)
+    result = execute_background_migration(original, target, provider, MigrationPolicy.permissive())
+    assert not result.succeeded
+    assert result.value is original
+    assert any(
+        i.code == "background.technosphere_link_unresolved" and i.severity.value == "error"
+        for i in result.report.issues
+    )
+
+
+def test_composed_import_rolls_back_if_the_last_release_has_no_catalog():
+    from brightpath.background import InMemoryCatalogProvider
+
+    biosphere = BiosphereProfile("ecoinvent", "3.10")
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), biosphere)
+    hub = TechnosphereProfile("ecoinvent", "3.12", "cutoff")
+    target = context("2026", biosphere)
+    packaged = PackageCatalogProvider()
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            packaged.load_technosphere(profile) for profile in (source.technosphere, hub, context("2025").technosphere)
+        ]
+    )
+    exchange = {
+        "name": "market for electricity, low voltage",
+        "reference product": "electricity, low voltage",
+        "location": "CH",
+        "unit": "kilowatt hour",
+        "type": "technosphere",
+        "amount": 2,
+    }
+    original = document(source, [exchange])
+    snapshot = original.data
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
+    uvek_2025 = context("2025", biosphere)
+    legacy_result = execute_background_migration(original, uvek_2025, provider, policy)
+    assert legacy_result.succeeded, legacy_result.report.to_json()
+    assert legacy_result.value.context.background == uvek_2025
+    result = execute_background_migration(original, target, provider, policy)
+    assert not result.succeeded
+    assert result.value is original and original.data == snapshot
+    assert any(
+        issue.code == "background.technosphere_catalog_missing" and issue.details["version"] == "2026"
+        for issue in result.report.issues
+    )
+    assert not result.report.changes
 
 
 def test_cross_family_technosphere_route_preserves_an_unchanged_native_biosphere():

@@ -5,6 +5,7 @@ from copy import deepcopy
 
 import pytest
 from test_uvek_reference_signs import consumer, contexts
+from uvek_review_helpers import compiled_authoring_stage_resource
 
 from brightpath import DATA_DIR, BrightwayInventory, TechnosphereProfile
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
@@ -89,7 +90,7 @@ def test_exact_approval_does_not_authorize_another_source_release(row):
 
 @pytest.mark.parametrize("drift", ["none", "parent", "recipe"])
 def test_review_replay_is_idempotent_and_refuses_drift_atomically(drift):
-    resource = deepcopy(load_uvek_technosphere_resource())
+    resource = compiled_authoring_stage_resource("review_uvek_steel_39_first", "apply_steel_39_first_review")
     if drift == "parent":
         next(r for r in resource["replace"] if r["id"] == REVIEW["records"][0]["rule_id"])["confidence"] = 0.1
     elif drift == "recipe":
