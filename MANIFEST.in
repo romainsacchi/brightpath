@@ -1,4 +1,4 @@
-include CHANGELOG.md
+include CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md RELEASE_READINESS.md pytest.ini
 recursive-include conda *.yaml *.py
 recursive-include scripts *.py
 recursive-include tests *.py

@@ -202,7 +202,7 @@ def test_triangular_bounds_zero_nominal_and_formula_are_unchanged():
 
 
 @pytest.mark.parametrize("target_version", ["3.9", "3.8", "3.7", "3.6"])
-def test_public_background_execution_uses_provider_bindings_without_mutating_caller(target_version):
+def test_public_background_execution_preserves_uuid_bindings_and_requires_adjacent_steps(target_version):
     exchange, _source, _target = fixture_values()
     exchange.update(amount=2.5, negative=False, loc=math.log(2.5), formula="dose")
     activity = {
@@ -253,10 +253,15 @@ def test_public_background_execution_uses_provider_bindings_without_mutating_cal
     result = execute_background_migration(
         document, target_context, Provider(), MigrationPolicy(on_inferred_reverse=PolicyAction.WARN)
     )
+    assert activity == before and document.data == [before]
+    if target_version in {"3.7", "3.6"}:
+        assert not result.succeeded and result.value is document
+        assert any("3.7.1 to 3.7" in issue.message for issue in result.report.issues)
+        return
+
     assert not result.report.has_errors
     after = result.value.data[0]["exchanges"][1]
     assert after["name"] == ("Sodium I" if target_version == "3.9" else "Sodium, ion") and after["uuid"] == B
     for field in ("amount", "loc", "scale", "formula", "negative"):
         assert after[field] == exchange[field]
-    assert activity == before and document.data == [before]
     assert any("source_uuid_preserved" in issue.code for issue in result.report.issues)
