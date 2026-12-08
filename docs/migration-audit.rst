@@ -379,9 +379,18 @@ Each result had zero unresolved links after Excel read-back.
      - 187,392
 
 Each chain started with all 9,893 elementary-flow identities from 3.13.
-There is no APOS technosphere for 3.9, but the shared biosphere still passes
-through 3.9. EN15804 starts at 3.8. These are mixed-release foregrounds,
-not reconstructions of the older databases or validations of LCIA scores.
+Separate no-omission checks exercised all 39 adjacent supplier steps with
+the identities from their own source release. Planner checks cover all 215
+within-model endpoint pairs and confirm that each axis visits its published
+releases in order. There is no APOS technosphere for 3.9, but the shared
+biosphere still passes through 3.9. EN15804 starts at 3.8. These are
+mixed-release foregrounds, not reconstructions of the older databases or
+validations of LCIA scores.
+
+A separate run through the installed CLI verified consequential 3.13 to 3.12
+with zero omissions and 652 local suppliers. It wrote a migration report and
+an Excel workbook. Reopening the workbook verified the links, and hashing
+the workbooks confirmed the source and output digests in the report.
 
 When preparing exact catalogs from the publisher archives, both APOS 3.7
 and 3.8 had one stale entry in the filename lookup. In each case the file was
