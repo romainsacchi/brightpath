@@ -237,9 +237,14 @@ supported by this addition. No SimaPro sampling compatibility is implied.
 Migration boundaries
 --------------------
 
-* Packaged ecoinvent cut-off technosphere edges cover 3.5→3.12.
+* Packaged ecoinvent cut-off technosphere edges cover 3.5→3.13.
 * Packaged ecoinvent biosphere edges cover adjacent release series from
-  3.5→3.6 through 3.11→3.12.
+  3.5→3.6 through 3.12→3.13.
+* The 3.12 to 3.13 step keeps suppliers whose exact identity is still present.
+  It does not apply the two global seed-cotton market splits or the two
+  Allyl alcohol matches that would change emission compartments. Strict
+  migration reports those links as unresolved. The new ecoinvent step does
+  not extend the supported UVEK routes to 3.13.
 * Reverse routes are inferred from forward data and fail under strict policy.
   Permissive policy records the inference and all known losses.
 * Forward resources can contain deletion rules. A route is not rejected merely
