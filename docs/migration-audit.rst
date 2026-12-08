@@ -132,6 +132,33 @@ procurement assumption for calcined petroleum coke, and the exporting
 electricity market in place of unrepresented import routes. The import
 alternative does not reproduce the importer-specific transfer model.
 
+The `3.13 change report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.13/Change%20Report%20v3.13.pdf#page=54>`_
+describes the new pharmaceutical wastewater and solvent treatment chains.
+An opt-in 3.13 to 3.12 scenario substitutes generic wastewater for the same
+volume, and uses the older average-wastewater chain for sludge and residues
+only when the treatment method, moisture class and requested output agree.
+This does not model pharmaceutical contaminants or their removal.
+
+.. code-block:: bash
+
+   python -m scripts.review_downgrade_pharma_waste --system-model cutoff \
+     --output pharma-waste-3.13-to-3.12.json
+
+Pass the generated file with ``--downgrade-overrides`` when using
+``--force-ecoinvent-downgrade``. The separate
+``--include-hazardous-solvent-proxy`` generator option adds an assumption
+that spent solvents are routed to hazardous instead of municipal
+incineration. It does not replace the solvent incinerator's electricity,
+heat or residues. The scenario also leaves unsanitary landfill and
+wastewater heat unresolved when the older generic chain cannot supply the
+same service or reference product.
+
+The average-wastewater scenario recovered 64 cut-off, 42 consequential,
+49 APOS and 64 EN15804 supplier links. The separate solvent assumption added
+8, 8, 4 and 8 links respectively. All 247 links retained their quantities
+and uncertainty in an inventory test. These are opt-in approximations and
+are not included in the automatic coverage audit.
+
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
 also support older links for specific road, rail and inland water transport
