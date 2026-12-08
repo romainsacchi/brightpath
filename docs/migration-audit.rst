@@ -337,6 +337,52 @@ releases. It covered all 23,954 source suppliers and 9,893 elementary flows
 without omissions. Excel read-back verified 224,127 amounts. The result
 retained 6,912 local suppliers.
 
+Full-chain Brightway Excel checks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All four system models passed from 3.13 to their earliest supported release
+with exact catalogs, local supplier data and declared source biospheres.
+Each result had zero unresolved links after Excel read-back.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Model
+     - Target
+     - Supplier steps
+     - Source suppliers
+     - Local suppliers
+     - Amounts checked
+   * - Cut-off
+     - 3.5
+     - 11
+     - 27,400
+     - 8,168
+     - 235,144
+   * - Consequential
+     - 3.5
+     - 11
+     - 23,954
+     - 6,912
+     - 224,127
+   * - APOS
+     - 3.5
+     - 10
+     - 28,116
+     - 8,870
+     - 715,125
+   * - EN15804
+     - 3.8
+     - 7
+     - 27,478
+     - 5,900
+     - 187,392
+
+Each chain started with all 9,893 elementary-flow identities from 3.13.
+There is no APOS technosphere for 3.9, but the shared biosphere still passes
+through 3.9. EN15804 starts at 3.8. These are mixed-release foregrounds,
+not reconstructions of the older databases or validations of LCIA scores.
+
 When preparing exact catalogs from the publisher archives, both APOS 3.7
 and 3.8 had one stale entry in the filename lookup. In each case the file was
 absent from the complete archive and the public overview did not list its
