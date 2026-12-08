@@ -1,5 +1,14 @@
 # BrightPath release readiness
 
+## 1.0.0 candidate
+
+The first stable release is prepared on the downgrade branch. It is not
+tagged or published. See [the changelog](CHANGELOG.md#100-unreleased) for
+user-facing changes and [the migration audit](docs/migration-audit.rst) for
+the downgrade evidence. The existing redistribution review and final release
+checks below still apply.
+
+
 ## 1.0.0a17 preparation (2026-11-26)
 
 The [cross-platform CI run](https://github.com/romainsacchi/brightpath/actions/runs/45770086182)
@@ -255,13 +264,12 @@ noted in the initial review.
    tests locally on macOS with Python 3.12; the 50 openLCA adapter tests also
    passed. The resulting BrightPath package retains the explicit
    `olca-schema >=2.6.2,<3` runtime dependency. Nothing was uploaded; the Linux
-   release workflow still needs to run before tagging.
+   package checks still need to be repeated against the final candidate.
 3. Check whether the removed credential-like test literals were real. If so,
    rotate them; replacing working-tree literals does not remove Git history.
-4. When ready, synchronize `pyproject.toml`, `brightpath/__init__.py`, and the
-   version assertion in `tests/test_brightway_inventory.py` to `1.0.0`; update
-   the README alpha notice and date the changelog. They intentionally still
-   identify the package as `1.0.0a5` during preparation.
+4. Version metadata and the version test now agree on `1.0.0`. The README,
+   installation guide and changelog identify it as unpublished. Date the
+   changelog at publication and update the installation notices.
 5. Run CI on the final commit, including Linux, macOS, and Windows tests, then
    confirm PyPI trusted publishing and Anaconda credentials/environments are
    configured before creating the release tag. These external settings were

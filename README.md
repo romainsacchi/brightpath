@@ -9,12 +9,11 @@ BrightPath helps LCA practitioners move foreground inventories between Brightway
 SimaPro, openLCA, ecoSpold1, ecoSpold2, and ILCD 1.1 process exchange formats. It can also update links from one ecoinvent
 release to another. Every operation can be checked before the result is used.
 
-> **Project status — work in progress**
+> **Release status — 1.0.0 in preparation**
 >
-> BrightPath 1.0 is currently an alpha release. Interfaces, supported routes, and
-> conversion results may change between releases. The heuristic ecoinvent-to-UVEK
-> mapping is under active development and is especially subject to change. Keep your
-> source files, record the BrightPath version used, and review every output.
+> This checkout prepares the first stable release. Public release is pending.
+> The ecoinvent-to-UVEK route still uses reviewed and heuristic mappings. Keep
+> your source files, record the BrightPath version, and review the migration report.
 
 ```text
 your foreground inventory
@@ -42,7 +41,7 @@ parameter scopes, formulas, UVEK foreground identity and linked openLCA imports.
 | Exchange legacy single-output processes | Read and write XSD-valid ecoSpold1 XML |
 | Exchange modern single-output processes | Read and write XSD-valid ecoSpold2 files and packages |
 | Check a file before importing it | Report structural, format, and background-link problems |
-| Update an inventory to a newer ecoinvent release | Migrate technosphere and biosphere links while keeping the file format |
+| Move an inventory between ecoinvent releases | Migrate technosphere and biosphere links while keeping the file format |
 
 BrightPath works with **foreground inventories**: the processes and exchanges you
 model or want to share. It does not include proprietary background databases or
@@ -63,11 +62,14 @@ cannot silently change the database behind your model.
 ## Installation
 
 BrightPath requires Python 3.12.
-Pin the alpha version for reproducible workflows:
+To test the 1.0.0 candidate, install from this checkout:
 
 ```bash
-python -m pip install "brightpath==1.0.0a15"
+python -m pip install .
 ```
+
+Once the stable release is published, install it with
+`python -m pip install "brightpath==1.0.0"`. Pin the version for reproducible workflows.
 
 Installation includes mandatory `olca-schema` and `pyecospold` dependencies for
 openLCA JSON-LD exchange and ecoSpold1/2 schema validation. No optional extra is needed.
@@ -372,7 +374,7 @@ authoritative list for your installation.
 
 ## Good to know
 
-- BrightPath is a work in progress; pin the version used for reproducible workflows.
+- Pin BrightPath and record the reference catalog versions used for reproducible workflows.
 - Strict mode is the default for conversions and migrations.
 - `BAFU` is accepted as an old input name; new output uses `UVEK`.
 - Packaged migration resources include source and license metadata, but no proprietary

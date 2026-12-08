@@ -1,21 +1,35 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 1.0.0 (unreleased)
 
-- Add an explicit ecoinvent 3.13 to 3.12 cut-off downgrade for exact shared
-  links and seven same-product, same-region correspondences. Reject unresolved
-  links under both strict and permissive policies.
-- Add an explicit ecoinvent 3.12 to 3.11 cut-off downgrade for shared links
-  and two documented cotton yarn renames. It can follow the 3.13 downgrade
-  without using an inferred inverse.
-- Add an explicit ecoinvent 3.11 to 3.10-series cut-off downgrade for shared
-  links, 70 supplier renames and 15 same-UUID biosphere renames. Preserve
-  the requested 3.10.1 patch context and require exact links at both steps.
+### Upgrading from 0.x
 
-- Add the ecoinvent 3.12 to 3.13 cut-off migration and exact 3.13 reference catalog.
-  Keep still-valid suppliers and leave unresolved market splits and emission
-  compartment changes visible. UVEK supplier routes are unchanged.
+- Use `BrightwayInventory`, `SimaProInventory`, or the shared inventory pipeline.
+  The old converter classes are not available in 1.0. Format conversion and
+  background migration are separate operations, and neither is inferred from
+  the other. See the [getting-started guide](docs/getting-started.rst).
+
+### ecoinvent migrations
+
+- Add the cut-off upgrade from 3.12 to 3.13 and its exact reference catalog.
+  Keep still-valid links and report unresolved market splits and changes in
+  elementary-flow compartments.
+- Add reviewed cut-off downgrade steps from 3.13 through 3.12, 3.11, 3.10.1,
+  and 3.10. Ordinary downgrades follow the published release order and stop if
+  the next step has no supported rules.
+- Add opt-in forced downgrades within each system model. Force mode logs
+  approximations and omissions. Use `--require-complete-downgrade` to stop
+  without writing a converted inventory if any exchange would be omitted.
+  Reviewed overrides apply to one exact adjacent step at a time.
+- Support carrying forward missing suppliers from local linked EcoSpold2 files
+  or numerical snapshots from Brightway. Brightway exports can also retain
+  verified links to separate source biosphere databases.
+- Verify all 39 adjacent steps and four full downgrade chains with no
+  unresolved links or omissions, using exact catalogs and local source data
+  where needed. Cut-off, consequential, and APOS were verified down to 3.5.
+  EN15804 was verified down to 3.8, its first published release. No-omission
+  conversion does not establish equivalent impact scores.
 
 ## 1.0.0a17 - 2026-11-26
 

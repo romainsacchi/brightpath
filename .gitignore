@@ -63,3 +63,4 @@ Thumbs.db
 
 # Local IDE settings
 .idea/
+.ipynb_checkpoints/

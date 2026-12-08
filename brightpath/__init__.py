@@ -25,7 +25,7 @@ __all__ = (
     "TechnosphereProfile",
     "ValidationReport",
 )
-__version__ = "1.0.0a17"
+__version__ = "1.0.0"
 
 from importlib import import_module
 from pathlib import Path

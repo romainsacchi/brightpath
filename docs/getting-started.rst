@@ -5,11 +5,15 @@ Installation
 ------------
 
 BrightPath supports Python 3.12.
-Pin the alpha version for reproducible workflows:
+To test the 1.0.0 candidate, install from this checkout:
 
 .. code-block:: console
 
-   python -m pip install "brightpath==1.0.0a11"
+   python -m pip install .
+
+Once the stable release is published, install it with
+``python -m pip install "brightpath==1.0.0"``. Pin the version for reproducible
+workflows.
 
 Installation includes mandatory ``olca-schema`` and ``pyecospold`` dependencies
 for openLCA JSON-LD exchange and ecoSpold1/2 schema validation. No optional extra
