@@ -1878,6 +1878,8 @@ direct supplemental call was needed. The generator proposed 35 technosphere repl
 BrightPath retains all 35 replacements and five disaggregations. It leaves 22
 still-valid source identities in place and withholds the two global seed-cotton
 market splits, whose Rest of World weights are not independently verified.
+Both axes are forward-only. No independent reverse review has resolved the
+multiple 3.12 suppliers that share a single 3.13 target.
 Biosphere rule sources follow the enrichment convention above (exact Brightway identity resolved by
 UUID and verified by name against the exact 3.12 biosphere). The four 2-Propen-1-ol to Allyl alcohol
 rules, a CAS-based ecoinvent_migrate patch, carried ecoSpold `context` lists; these were replaced

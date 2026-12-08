@@ -45,8 +45,8 @@
       "name": "ecoinvent-3.12-biosphere-ecoinvent-3.13-biosphere",
       "path": "ecoinvent/biosphere/ecoinvent-3.12-biosphere-ecoinvent-3.13-biosphere.json",
       "schema_version": 1,
-      "sha256": "bcfa5b51dfe2e4e251d6098cdfcd0d935164efb1b898f32b9b72a205684b67aa",
-      "size": 6455,
+      "sha256": "80a544e2a9b8e12a4e083417cc8599ea6c5133f320ad2f72071a468a221e6c6a",
+      "size": 6492,
       "source_id": "ecoinvent-3.12-biosphere",
       "status": "active",
       "target_id": "ecoinvent-3.13-biosphere"
@@ -149,8 +149,8 @@
       "name": "ecoinvent-3.12-cutoff-ecoinvent-3.13-cutoff",
       "path": "ecoinvent/cutoff/ecoinvent-3.12-cutoff-ecoinvent-3.13-cutoff.json",
       "schema_version": 1,
-      "sha256": "b35db7aafdf03f7308d2e74c5a637ab9bdadc2059561e9a9ac109f0cbedae07f",
-      "size": 26658,
+      "sha256": "ef7084b8da7456bf90d283f4e7bedc7ddebecae28d7de78294e9cf5c4085b0d6",
+      "size": 26695,
       "source_id": "ecoinvent-3.12-cutoff",
       "status": "active",
       "target_id": "ecoinvent-3.13-cutoff"

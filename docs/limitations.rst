@@ -244,9 +244,12 @@ Migration boundaries
   It does not apply the two global seed-cotton market splits or the two
   Allyl alcohol matches that would change emission compartments. Strict
   migration reports those links as unresolved. The new ecoinvent step does
-  not extend the supported UVEK routes to 3.13.
-* Reverse routes are inferred from forward data and fail under strict policy.
-  Permissive policy records the inference and all known losses.
+  not add a 3.13 route for UVEK suppliers. Biosphere-only conversion can
+  append the ecoinvent upgrade after the existing UVEK 2026 biosphere export.
+* Where reverse inference is available, it fails under strict policy.
+  Permissive policy records the inference and all known losses. The
+  3.12 to 3.13 step is forward-only because multiple 3.12 suppliers share
+  the same 3.13 successor and the reverse choices have not been reviewed.
 * Forward resources can contain deletion rules. A route is not rejected merely
   because such rules exist: deletion policy is applied during execution only
   when a rule matches an inventory exchange. Strict policy then rolls back;

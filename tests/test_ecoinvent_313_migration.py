@@ -173,6 +173,26 @@ def test_new_ecoinvent_release_does_not_add_a_uvek_import_route(release):
     assert not plan_background_migration(source, target, MigrationPolicy.permissive()).executable
 
 
+def test_313_to_312_requires_independently_authored_reverse_rules():
+    plan = plan_background_migration(context("3.13"), context("3.12"), MigrationPolicy.permissive())
+    assert not plan.executable
+    assert {issue.code for issue in plan.report.issues} >= {
+        "migration.technosphere_explicit_reverse_required_unavailable",
+        "migration.biosphere_explicit_reverse_required_unavailable",
+    }
+
+
+def test_existing_uvek_biosphere_export_can_append_the_313_step():
+    technosphere = TechnosphereProfile("uvek", "2026", "cutoff")
+    native = BackgroundContext(technosphere, BiosphereProfile("uvek", "2026"))
+    target = BackgroundContext(technosphere, BiosphereProfile("ecoinvent", "3.13"))
+    policy = MigrationPolicy.permissive()
+    export = plan_background_migration(native, target, policy)
+    assert export.executable and not export.technosphere_steps
+    assert (export.biosphere_steps[-1].source_version, export.biosphere_steps[-1].target_version) == ("3.12", "3.13")
+    assert not plan_background_migration(target, native, policy).executable
+
+
 def test_biosphere_deletion_requires_explicit_policy():
     source = inventory("3.12", biosphere("2-Propen-1-ol", ("soil", "agricultural"), amount=0.01))
     with pytest.raises(MigrationError):

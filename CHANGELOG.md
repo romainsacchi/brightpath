@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 
 - Add the ecoinvent 3.12 to 3.13 cut-off migration and exact 3.13 reference catalog.
   Keep still-valid suppliers and leave unresolved market splits and emission
-  compartment changes visible. UVEK routes are unchanged.
+  compartment changes visible. UVEK supplier routes are unchanged.
 
 ## 1.0.0a17 - 2026-11-26
 

@@ -1,6 +1,7 @@
 {
   "name": "ecoinvent-3.12-biosphere-ecoinvent-3.13-biosphere",
   "description": "Data migration file from ecoinvent-3.12-biosphere to ecoinvent-3.13-biosphere generated with `ecoinvent_migrate` version 0.7.1; rule sources enriched with exact Brightway (name, categories, unit) identities resolved by UUID against the exact ecoinvent 3.12 biosphere (BrightPath convention); ecoSpold 'context' lists replaced by the exact Brightway categories of the same UUIDs; BrightPath excludes two Allyl alcohol replacements that would change the compartment.",
+  "reverse_policy": "explicit_only",
   "contributors": [
     {
       "title": "ecoinvent association",

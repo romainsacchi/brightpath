@@ -1,6 +1,7 @@
 {
   "name": "ecoinvent-3.12-cutoff-ecoinvent-3.13-cutoff",
   "description": "Data migration file from ecoinvent-3.12-cutoff to ecoinvent-3.13-cutoff generated with `ecoinvent_migrate` version 0.7.1; BrightPath retains exact suppliers that still exist and excludes the unverified seed-cotton market splits.",
+  "reverse_policy": "explicit_only",
   "contributors": [
     {
       "title": "ecoinvent association",
