@@ -150,3 +150,20 @@ def test_downgrade_can_use_archive_catalog_and_preserve_amounts(tmp_path):
     assert result.value.context.background == target
     assert [exchange["amount"] for exchange in result.value.data[0]["exchanges"]] == [1, -2, 0.3]
     assert original.context.background == context("3.8")
+
+
+def test_only_explicitly_verified_index_only_rows_can_be_excluded(tmp_path):
+    lookup = "FilenameToActivityLookup.csv"
+    root = _archive(tmp_path, lookup, CUTOFF, CUTOFF)
+    destination = tmp_path / "catalogs"
+    stale = f"{PRODUCT}_{ACTIVITY}.spold"
+    path = root / lookup
+    path.write_text(path.read_text() + f"{stale};stale row;GLO;test product\n")
+    with pytest.raises(ValueError):
+        build_catalog(root, PROFILE, destination)
+    with pytest.raises(ValueError, match="Every skipped filename"):
+        build_catalog(root, PROFILE, destination, skip_index_only=[stale, FILENAME])
+    with pytest.warns(UserWarning, match="Excluded 1 explicitly identified"):
+        build_catalog(root, PROFILE, destination, skip_index_only=[stale])
+    tech = DirectoryCatalogProvider(destination).load_technosphere(TechnosphereProfile("ecoinvent", "3.7.1", "cutoff"))
+    assert tuple(tech.references.values()) == ((ACTIVITY, PRODUCT),)

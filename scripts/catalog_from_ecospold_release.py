@@ -7,6 +7,7 @@ import csv
 import re
 from pathlib import Path
 from uuid import UUID
+from warnings import warn
 
 from lxml import etree
 
@@ -105,7 +106,7 @@ def _dataset_model(path, activity):
     return _uuid(model.get("systemModelId"))
 
 
-def _technosphere(root, master, system_model):
+def _technosphere(root, master, system_model, skip_index_only=()):
     products = {
         _uuid(element.get("id")): (_text(element, "es:name"), normalize_unit(_text(element, "es:unitName")))
         for element in _elements(master, "IntermediateExchanges", "intermediateExchange")
@@ -147,12 +148,19 @@ def _technosphere(root, master, system_model):
                 _uuid(index.get("geographyId"))
             ], products[product][0]
 
+    skipped = set(skip_index_only)
+    if skipped and (lookup is None or not has_dataset_dir):
+        raise ValueError("Skipping a stale index row requires the extracted datasets and release index.")
+    for filename in skipped:
+        _ids(filename)
     registry = {}
     observed = set()
     for filename, name, location, product_name in _lookup_rows(lookup) if lookup is not None else fallback_rows():
         if filename in observed:
             raise ValueError(f"Duplicate activity filename in the release index: {filename}.")
         observed.add(filename)
+        if filename in skipped:
+            continue
         activity, product = _ids(filename)
         index = activities.get(activity)
         model = index.get("systemModelId") if index is not None else None
@@ -164,12 +172,16 @@ def _technosphere(root, master, system_model):
             raise ValueError(f"Reference product {product} is missing from the archive master list.")
         unit = products[product][1]
         _unique(registry, (name, product_name, location, unit), (activity, product))
-    if not registry or (has_dataset_dir and datasets != observed):
+    if skipped - (observed - datasets):
+        raise ValueError("Every skipped filename must exist only in the release index, not in the archive.")
+    if not registry or (has_dataset_dir and datasets != observed - skipped):
         raise ValueError("The linked dataset filenames do not match the release index.")
+    if skipped:
+        warn(f"Excluded {len(skipped)} explicitly identified stale release index row(s).", stacklevel=2)
     return registry
 
 
-def build_catalog(root, profile, output_dir):
+def build_catalog(root, profile, output_dir, *, skip_index_only=()):
     """Write an exact-profile catalog from linked archive metadata without copying inventory amounts."""
     profile = profile.normalized()
     if profile.family != "ecoinvent" or ecoinvent_release_order(profile.version) is None:
@@ -185,7 +197,7 @@ def build_catalog(root, profile, output_dir):
     biosphere = {}
     for identity, reference in _elementary_flows(master):
         _unique(biosphere, identity, reference)
-    technosphere = _technosphere(root, master, profile.system_model)
+    technosphere = _technosphere(root, master, profile.system_model, skip_index_only)
     return write_background_catalog(
         profile,
         technosphere=technosphere,
@@ -202,9 +214,15 @@ def main():
     parser.add_argument("--version", required=True)
     parser.add_argument("--system-model", choices=ECOSPOLD_SYSTEM_MODELS, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument(
+        "--skip-index-only-filename",
+        action="append",
+        default=[],
+        help="Exclude one independently confirmed stale lookup entry that has no file in the complete source archive.",
+    )
     args = parser.parse_args()
     profile = BackgroundProfile("ecoinvent", args.version, args.system_model)
-    print(build_catalog(args.release_dir, profile, args.output_dir))
+    print(build_catalog(args.release_dir, profile, args.output_dir, skip_index_only=args.skip_index_only_filename))
 
 
 if __name__ == "__main__":
