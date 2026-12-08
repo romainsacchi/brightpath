@@ -380,6 +380,61 @@ def test_force_does_not_attach_intermediate_only_flow_to_original_biosphere():
     assert failed.report.stages[2].metrics["coverage"]["biosphere"]["omitted"] == 1
 
 
+def test_force_can_retain_flows_in_each_step_source_database(tmp_path):
+    source, middle, target = (context(v) for v in ("3.13", "3.12", "3.11"))
+    first_only = ("first source emission", ("air",), "kilogram")
+    specific = ("test emission", ("water", "surface water"), "kilogram")
+    broad = ("test emission", ("water",), "kilogram")
+    first_id = "cf72b3b5-0489-47b4-ae58-22a4f78c1d8e"
+    second_id = "60062861-386f-4b45-8393-34d19589b272"
+    provider = InMemoryCatalogProvider(
+        biosphere=[
+            BiosphereCatalog(source.biosphere, {specific, first_only}, references={first_only: first_id}),
+            BiosphereCatalog(middle.biosphere, {broad}, references={broad: second_id}),
+            BiosphereCatalog(target.biosphere, set()),
+        ]
+    )
+    base = target.technosphere
+    original = document(BackgroundContext(base, source.biosphere), bio(*first_only[:2], 2), bio(*specific[:2], 5))
+    destination = BackgroundContext(base, target.biosphere)
+    policy = MigrationPolicy(
+        force_ecoinvent_downgrade=True,
+        require_complete_downgrade=True,
+        retain_source_biosphere_at=(("3.13", "first biosphere"), ("3.12", "second biosphere")),
+    )
+    assert MigrationPolicy.from_json(policy.to_json()) == policy
+    result = execute_background_migration(original, destination, provider, policy)
+    assert result.succeeded and not validate_background_links(result.value.data, destination, provider).has_errors
+    x, y = result.value.data[0]["exchanges"][1:]
+    assert (x["input"], x[SOURCE_BIOSPHERE], x["amount"]) == (("first biosphere", first_id), "ecoinvent:3.13", 2)
+    assert (y["input"], y[SOURCE_BIOSPHERE], y["amount"]) == (("second biosphere", second_id), "ecoinvent:3.12", 5)
+    reread = load_brightway_excel(write_brightway_excel(result.value, tmp_path / "carried-two-steps.xlsx"))
+    assert [ex["input"] for ex in reread.data[0]["exchanges"][1:]] == [x["input"], y["input"]]
+    issue = next(
+        issue
+        for issue in result.report.stages[-1].issues
+        if issue.code == "migration.forced_source_biosphere_dependency"
+    )
+    assert {dep["database"]: dep["exchanges"] for dep in issue.details["dependencies"]} == {
+        "first biosphere": 1,
+        "second biosphere": 1,
+    }
+    invalid = MigrationPolicy(force_ecoinvent_downgrade=True, retain_source_biosphere_at={"3.11": "not a source"})
+    refused = execute_background_migration(original, destination, provider, invalid)
+    assert not refused.succeeded and refused.value is original
+    assert any(i.code == "migration.source_biosphere_route_mismatch" for i in refused.report.issues)
+
+
+def test_scoped_source_biosphere_requires_force_and_rejects_duplicates():
+    with pytest.raises(ValueError, match="requires force_ecoinvent_downgrade"):
+        MigrationPolicy(retain_source_biosphere_at={"3.12": "source biosphere"})
+    with pytest.raises(ValueError, match="Multiple databases"):
+        MigrationPolicy(
+            force_ecoinvent_downgrade=True,
+            retain_source_biosphere_at=(("3.12", "first"), ("3.12", "second")),
+        )
+
+
 def test_catalog_audit_reports_missing_neighbor_without_comparing_farther_endpoint():
     from scripts.audit_forced_downgrade_coverage import coverage
 

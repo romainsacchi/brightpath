@@ -182,6 +182,13 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="DATABASE",
         help="Keep verified unmatched elementary flows linked to a separate, existing Brightway source biosphere database.",
     )
+    migrate.add_argument(
+        "--retain-source-biosphere-at",
+        nargs=2,
+        metavar=("VERSION", "DATABASE"),
+        action="append",
+        help="Keep unmatched flows from that exact source biosphere in the named database. Repeat per step.",
+    )
     _add_source_context_options(migrate)
     _add_common_options(migrate)
     return parser
@@ -433,7 +440,12 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
     if arguments.local_supplier_snapshot and arguments.local_suppliers is None:
         raise _UsageError("--local-supplier-snapshot requires --local-suppliers.")
     override_paths = tuple(path.expanduser().resolve() for path in (arguments.downgrade_overrides or ()))
-    if override_paths or arguments.require_complete_downgrade or arguments.retain_source_biosphere_in is not None:
+    if (
+        override_paths
+        or arguments.require_complete_downgrade
+        or arguments.retain_source_biosphere_in is not None
+        or arguments.retain_source_biosphere_at
+    ):
         try:
             bundles = []
             for path in override_paths:
@@ -446,6 +458,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
                 downgrade_overrides=tuple(bundles),
                 require_complete_downgrade=arguments.require_complete_downgrade,
                 retain_source_biosphere_in=arguments.retain_source_biosphere_in,
+                retain_source_biosphere_at=arguments.retain_source_biosphere_at or (),
             )
         except (OSError, TypeError, ValueError) as error:
             raise _UsageError(str(error)) from error

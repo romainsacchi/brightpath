@@ -134,9 +134,12 @@ def _execute_background_migration(
         )
 
     if policy.force_ecoinvent_downgrade:
-        if policy.retain_source_biosphere_in is not None and (
+        source_biosphere_databases = {name for _, name in policy.retain_source_biosphere_at}
+        if policy.retain_source_biosphere_in is not None:
+            source_biosphere_databases.add(policy.retain_source_biosphere_in)
+        if source_biosphere_databases and (
             document.context.format.format_id not in BRIGHTWAY_CARRY_FORMATS
-            or policy.retain_source_biosphere_in == document.database_name
+            or document.database_name in source_biosphere_databases
         ):
             issue = Issue(
                 Severity.ERROR,

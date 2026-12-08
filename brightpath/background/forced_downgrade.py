@@ -141,25 +141,27 @@ def _update_link(exchange, axis, identity, catalog):
     exchange.pop("database", None)
 
 
-def _retain_source_flow(exchange, identity, source_profile, source_references, database, provider):
-    if SOURCE_BIOSPHERE in exchange:
-        existing = carried_biosphere_link(exchange)
-        if existing is None or existing[1] != database:
-            return None
-        source_profile, _database, flow_id = existing
+def _verified_carried_flow(exchange, identity, provider, references_by_profile):
+    existing = carried_biosphere_link(exchange)
+    if existing is None:
+        return None
+    profile, database, flow_id = existing
+    if profile not in references_by_profile:
         try:
-            if _read_catalog(provider, "biosphere", source_profile).references.get(identity) != flow_id:
-                return None
+            references_by_profile[profile] = _read_catalog(provider, "biosphere", profile).references
         except (CatalogIntegrityError, CatalogNotFoundError):
-            return None
-    else:
-        reference = source_references.get(identity)
-        if not reference:
-            return None
-        try:
-            flow_id = str(UUID(reference))
-        except (TypeError, ValueError, AttributeError):
-            return None
+            references_by_profile[profile] = {}
+    if references_by_profile[profile].get(identity) == flow_id:
+        return profile.version, database
+    return None
+
+
+def _retain_source_flow(exchange, identity, source_profile, source_references, database):
+    reference = source_references.get(identity)
+    try:
+        flow_id = str(UUID(reference))
+    except (TypeError, ValueError, AttributeError):
+        return None
     name, categories, unit = identity
     exchange.update(
         name=name, categories=categories, unit=unit, database=database, input=(database, flow_id), uuid=flow_id
@@ -222,9 +224,13 @@ def apply_forced_downgrade(
                 )
             )
             source_references[axis] = {}
-    retained_biosphere_profile = retained_biosphere_profile or source.biosphere
+    scoped_biosphere = dict(policy.retain_source_biosphere_at).get(source.biosphere.version)
+    carry_database = scoped_biosphere or policy.retain_source_biosphere_in
+    retained_biosphere_profile = (
+        source.biosphere if scoped_biosphere else retained_biosphere_profile or source.biosphere
+    )
     carry_references = source_references.get("biosphere", {})
-    if "biosphere" in changed and policy.retain_source_biosphere_in and retained_biosphere_profile != source.biosphere:
+    if "biosphere" in changed and carry_database and retained_biosphere_profile != source.biosphere:
         try:
             initial = _read_catalog(provider, "biosphere", retained_biosphere_profile).references
             carry_references = {
@@ -232,6 +238,8 @@ def apply_forced_downgrade(
             }
         except (CatalogNotFoundError, CatalogIntegrityError):
             carry_references = {}
+    carried_by_source = Counter()
+    carried_catalogs = {source.biosphere: source_references.get("biosphere", {})}
     foreground = {_identity(dataset, "technosphere") for dataset in data}
     foreground.update((*key[:-1], normalize_unit(key[-1])) for key in foreground_targets)
     stats = {axis: Counter(examined=0, mapped=0, omitted=0) for axis in changed}
@@ -255,14 +263,8 @@ def apply_forced_downgrade(
             # An explicitly retained flow stays bound to its source database.
             # It is not eligible for a later release's fallback candidate.
             if axis == "biosphere" and SOURCE_BIOSPHERE in exchange:
-                if policy.retain_source_biosphere_in and _retain_source_flow(
-                    exchange,
-                    old,
-                    retained_biosphere_profile,
-                    carry_references,
-                    policy.retain_source_biosphere_in,
-                    provider,
-                ):
+                if binding := _verified_carried_flow(exchange, old, provider, carried_catalogs):
+                    carried_by_source[binding] += 1
                     stats[axis]["carried_source"] += 1
                     retained.append(exchange)
                     continue
@@ -296,15 +298,15 @@ def apply_forced_downgrade(
             else:
                 choice = _choose(index, old, axis, maps[axis], source_references[axis].get(old))
             if choice is None:
-                if axis == "biosphere" and policy.retain_source_biosphere_in is not None:
+                if axis == "biosphere" and carry_database is not None:
                     if kept := _retain_source_flow(
                         exchange,
                         old,
                         retained_biosphere_profile,
                         carry_references,
-                        policy.retain_source_biosphere_in,
-                        provider,
+                        carry_database,
                     ):
+                        carried_by_source[(kept["source_version"], kept["database"])] += 1
                         stats[axis]["carried_source"] += 1
                         retained.append(exchange)
                         changes.append(
@@ -410,16 +412,21 @@ def apply_forced_downgrade(
                 )
             )
     if "biosphere" in stats and stats["biosphere"]["carried_source"]:
+        databases = {database for _, database in carried_by_source}
         issues.append(
             Issue(
                 Severity.WARNING,
                 "migration.forced_source_biosphere_dependency",
-                "Carried source flows are not mapped to the target catalog. The named Brightway database and suitable LCIA "
-                "factors must be provided separately.",
+                "Carried source flows are not mapped to the target catalog. The named Brightway databases and suitable "
+                "LCIA factors must be provided separately.",
                 STAGE,
                 details={
-                    "database": policy.retain_source_biosphere_in,
+                    **({"database": next(iter(databases))} if len(databases) == 1 else {}),
                     "exchanges": stats["biosphere"]["carried_source"],
+                    "dependencies": [
+                        {"version": version, "database": database, "exchanges": count}
+                        for (version, database), count in sorted(carried_by_source.items())
+                    ],
                 },
             )
         )

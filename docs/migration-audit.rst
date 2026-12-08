@@ -250,6 +250,35 @@ name, receiving compartment, unit and amount unchanged. Use it with
 It must contain the original ecoinvent flow UUIDs. An impact assessment
 method must cover those keys if the flows are to contribute to scores.
 
+For a chain such as 3.12 → 3.11 → 3.10.1, repeat
+``--retain-source-biosphere-at VERSION DATABASE`` to supply a
+database name for each source biosphere release that needs one.
+For example, use ``--retain-source-biosphere-at 3.12 ecoinvent-312-biosphere``
+and ``--retain-source-biosphere-at 3.11 ecoinvent-311-biosphere``.
+Each newly carried flow must have a verified UUID in that step's exact
+source catalog. Already-carried flows keep their original verified
+database keys through later steps. The audit lists the required databases
+and counts their exchange links separately from mappings to the target.
+When used together, an exact version binding takes priority over
+``--retain-source-biosphere-in`` for that step.
+
+A biosphere-only CLI test of 3.12 → 3.11 → 3.10.1 wrote and reread a workbook
+with all 9,850 source flow identities. It preserved all flow amounts and their
+recorded uncertainty fields. There were no omissions. The workbook retained
+54 links to the 3.12 source biosphere and 4,880 links to the 3.11 source
+biosphere. These links still need the named databases and suitable LCIA
+factors. The test did not change supplier links or compare impact scores.
+
+A separate 3.13 → 3.1 biosphere-only stress test followed the adjacent
+release sequence with all 9,893 source flows. The first 13 steps reached
+3.3 without omissions. The 3.3 → 3.2 step would omit 22 exchange instances,
+so the transaction stopped. The public
+`3.3 activity overview <https://support.ecoinvent.org/ecoinvent-version-3.3>`_
+lists elementary-flow identities but not their UUIDs. The unmatched flows
+cannot be retained as verified 3.3 keys using that overview alone.
+
+
+
 With the original linked source files and a separate source biosphere,
 an Excel stress test processed all 27,400 cut-off supplier identities
 and 9,893 elementary-flow identities from 3.13 to 3.12 with no omissions.

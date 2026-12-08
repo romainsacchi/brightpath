@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, fields
 from enum import Enum
 from typing import Any, Dict, Mapping, Type, TypeVar
@@ -138,6 +139,7 @@ class MigrationPolicy(_SerializablePolicy):
     downgrade_overrides: DowngradeOverrides | tuple[DowngradeOverrides, ...] | None = None
     require_complete_downgrade: bool = False
     retain_source_biosphere_in: str | None = None
+    retain_source_biosphere_at: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         _coerce_actions(self)
@@ -161,10 +163,28 @@ class MigrationPolicy(_SerializablePolicy):
         if (overrides is not None or self.require_complete_downgrade) and not self.force_ecoinvent_downgrade:
             raise ValueError("Downgrade overrides and completeness checks require force_ecoinvent_downgrade.")
         database = self.retain_source_biosphere_in
-        if database is not None:
+        inputs = self.retain_source_biosphere_at
+        if isinstance(inputs, Mapping):
+            inputs = tuple(inputs.items())
+        if not isinstance(inputs, (tuple, list)):
+            raise TypeError("Expected source biosphere (version, database) pairs.")
+        bindings = {}
+        for entry in inputs:
+            if not isinstance(entry, (tuple, list)) or len(entry) != 2:
+                raise ValueError("Expected a source biosphere version and database name.")
+            version, name = entry
+            if not isinstance(version, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)*", version):
+                raise ValueError("Provide an exact numeric source biosphere version.")
+            if version in bindings:
+                raise ValueError(f"Multiple databases were specified for source biosphere {version}.")
+            if not valid_source_biosphere_database(name):
+                raise ValueError("Provide a distinct Brightway source biosphere database name.")
+            bindings[version] = name
+        object.__setattr__(self, "retain_source_biosphere_at", tuple(sorted(bindings.items())))
+        if database is not None or bindings:
             if not self.force_ecoinvent_downgrade:
                 raise ValueError("Retaining source biosphere links requires force_ecoinvent_downgrade.")
-            if not valid_source_biosphere_database(database):
+            if database is not None and not valid_source_biosphere_database(database):
                 raise ValueError("Provide a distinct Brightway source biosphere database name.")
         approvals = self.approved_compatibility_rules
         if not isinstance(approvals, (tuple, list)) or any(
@@ -206,6 +226,10 @@ class MigrationPolicy(_SerializablePolicy):
             snapshot.pop("require_complete_downgrade")
         if self.retain_source_biosphere_in is None:
             snapshot.pop("retain_source_biosphere_in")
+        if not self.retain_source_biosphere_at:
+            snapshot.pop("retain_source_biosphere_at")
+        else:
+            snapshot["retain_source_biosphere_at"] = dict(self.retain_source_biosphere_at)
         if self.downgrade_overrides is None:
             snapshot.pop("downgrade_overrides")
         elif isinstance(self.downgrade_overrides, DowngradeOverrides):

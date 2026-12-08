@@ -204,6 +204,19 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
         forced_route = _forced_route(source, target, issues)
         technosphere_steps, biosphere_steps = _forced_downgrade_steps(forced_route, issues)
         steps = set(pairwise(forced_route))
+        biosphere_sources = {
+            origin.biosphere.version for origin, destination in steps if origin.biosphere != destination.biosphere
+        }
+        for version, _database in policy.retain_source_biosphere_at:
+            if version not in biosphere_sources:
+                issues.append(
+                    Issue(
+                        Severity.ERROR,
+                        "migration.source_biosphere_route_mismatch",
+                        f"Biosphere {version} is not the source of a biosphere step on this downgrade.",
+                        StageKind.MIGRATION_PLANNING,
+                    )
+                )
         for bundle in policy.downgrade_override_bundles:
             if (bundle.source, bundle.target) not in steps:
                 issues.append(
