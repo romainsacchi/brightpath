@@ -160,7 +160,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--downgrade-overrides",
         type=Path,
         action="append",
-        help="Apply reviewed JSON replacements scoped to the exact forced downgrade route. May be repeated.",
+        help="Apply reviewed JSON replacements for one exact adjacent step. Repeat for multiple files or steps.",
     )
     migrate.add_argument(
         "--require-complete-downgrade",
@@ -443,7 +443,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
                 bundles.append(DowngradeOverrides(**data))
             migration_policy = replace(
                 migration_policy,
-                downgrade_overrides=DowngradeOverrides.combine(*bundles) if bundles else None,
+                downgrade_overrides=tuple(bundles),
                 require_complete_downgrade=arguments.require_complete_downgrade,
                 retain_source_biosphere_in=arguments.retain_source_biosphere_in,
             )
@@ -476,7 +476,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
                 route[1],
                 provider,
                 snapshot=arguments.local_supplier_snapshot,
-                overrides=migration_policy.downgrade_overrides,
+                overrides=migration_policy.overrides_for_downgrade_step(route[0], route[1]),
             )
         except (OSError, ValueError, CatalogIntegrityError, CatalogNotFoundError) as error:
             stage = StageReport(

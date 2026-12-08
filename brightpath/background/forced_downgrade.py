@@ -186,8 +186,8 @@ def apply_forced_downgrade(
                 Issue(Severity.ERROR, "migration.forced_target_catalog_unavailable", str(error), STAGE, path=axis)
             )
     overrides = {}
-    if policy.downgrade_overrides:
-        for rule in policy.downgrade_overrides.replacements:
+    if bundle := policy.overrides_for_downgrade_step(source, target):
+        for rule in bundle.replacements:
             catalog = catalogs.get(rule.axis)
             if catalog is not None and rule.target not in catalog.identities:
                 issues.append(

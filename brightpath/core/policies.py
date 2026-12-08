@@ -135,7 +135,7 @@ class MigrationPolicy(_SerializablePolicy):
     on_heuristic_mapping: PolicyAction = PolicyAction.ERROR
     approved_compatibility_rules: tuple[str, ...] = ()
     force_ecoinvent_downgrade: bool = False
-    downgrade_overrides: DowngradeOverrides | None = None
+    downgrade_overrides: DowngradeOverrides | tuple[DowngradeOverrides, ...] | None = None
     require_complete_downgrade: bool = False
     retain_source_biosphere_in: str | None = None
 
@@ -147,11 +147,17 @@ class MigrationPolicy(_SerializablePolicy):
         if not isinstance(self.require_complete_downgrade, bool):
             raise TypeError("require_complete_downgrade must be a boolean.")
         overrides = self.downgrade_overrides
-        if isinstance(overrides, dict):
-            overrides = DowngradeOverrides(**overrides)
+        if overrides is not None:
+            items = overrides if isinstance(overrides, (tuple, list)) else (overrides,)
+            groups = {}
+            for item in items:
+                bundle = DowngradeOverrides(**item) if isinstance(item, dict) else item
+                if not isinstance(bundle, DowngradeOverrides):
+                    raise TypeError("Expected downgrade override bundles.")
+                groups.setdefault((bundle.source, bundle.target), []).append(bundle)
+            bundles = tuple(DowngradeOverrides.combine(*group) for group in groups.values())
+            overrides = bundles[0] if len(bundles) == 1 else bundles or None
             object.__setattr__(self, "downgrade_overrides", overrides)
-        if overrides is not None and not isinstance(overrides, DowngradeOverrides):
-            raise TypeError("downgrade_overrides must be a DowngradeOverrides.")
         if (overrides is not None or self.require_complete_downgrade) and not self.force_ecoinvent_downgrade:
             raise ValueError("Downgrade overrides and completeness checks require force_ecoinvent_downgrade.")
         database = self.retain_source_biosphere_in
@@ -173,6 +179,25 @@ class MigrationPolicy(_SerializablePolicy):
             raise ValueError("minimum_coverage must be between 0 and 1.")
         object.__setattr__(self, "minimum_coverage", float(self.minimum_coverage))
 
+    @property
+    def downgrade_override_bundles(self) -> tuple[DowngradeOverrides, ...]:
+        """Return the configured exact-step bundles, including a legacy single bundle."""
+        bundles = self.downgrade_overrides
+        if isinstance(bundles, DowngradeOverrides):
+            return (bundles,)
+        return bundles or ()
+
+    def overrides_for_downgrade_step(self, source, target) -> DowngradeOverrides | None:
+        """Return the rules for one exact step without applying rules from other steps."""
+        return next(
+            (
+                bundle
+                for bundle in self.downgrade_override_bundles
+                if (bundle.source, bundle.target) == (source, target)
+            ),
+            None,
+        )
+
     def to_dict(self) -> Dict[str, Any]:
         snapshot = super().to_dict()
         if not self.force_ecoinvent_downgrade:
@@ -183,8 +208,10 @@ class MigrationPolicy(_SerializablePolicy):
             snapshot.pop("retain_source_biosphere_in")
         if self.downgrade_overrides is None:
             snapshot.pop("downgrade_overrides")
-        else:
+        elif isinstance(self.downgrade_overrides, DowngradeOverrides):
             snapshot["downgrade_overrides"] = self.downgrade_overrides.to_dict()
+        else:
+            snapshot["downgrade_overrides"] = [bundle.to_dict() for bundle in self.downgrade_overrides]
         return snapshot
 
     @classmethod

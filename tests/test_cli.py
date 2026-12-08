@@ -721,3 +721,64 @@ def test_cli_reviews_and_requires_complete_downgrade(monkeypatch, capsys, tmp_pa
     assert cli.main([*arguments, *flags, "--downgrade-overrides", str(override)]) == cli.EXIT_USAGE
     assert cli.main([*arguments, "--downgrade-overrides", str(override), "--report", str(override)]) == cli.EXIT_USAGE
     assert override.read_text(encoding="utf-8") == contents
+
+
+def test_cli_applies_different_override_files_to_each_adjacent_step(monkeypatch, capsys, tmp_path):
+    from brightpath.background.catalogs import BiosphereCatalog, InMemoryCatalogProvider, TechnosphereCatalog
+    from brightpath.core.downgrade import DowngradeOverride, DowngradeOverrides
+    from brightpath.core.policies import MigrationPolicy
+
+    original = _document(version="3.12")
+    source = original.context.background
+    middle = _document(version="3.11").context.background
+    target = _document(version="3.10.1").context.background
+    initial, interim, final = ((name, "product", "CH", "kilogram") for name in ("new", "interim", "old"))
+    data = original.data
+    data[0]["exchanges"] = [
+        dict(
+            zip(("name", "reference product", "location", "unit"), initial, strict=True), type="technosphere", amount=3
+        )
+    ]
+    pipeline = FakePipeline(original.replace(data=data))
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            TechnosphereCatalog(middle.technosphere, {interim}),
+            TechnosphereCatalog(target.technosphere, {final}),
+        ],
+        biosphere=[BiosphereCatalog(profile.biosphere, set()) for profile in (middle, target)],
+    )
+    monkeypatch.setattr(cli, "_application_services", lambda: (pipeline, provider))
+    first = DowngradeOverrides(source, middle, [DowngradeOverride("technosphere", initial, interim, "First", 2)])
+    second = DowngradeOverrides(middle, target, [DowngradeOverride("technosphere", interim, final, "Second", 5)])
+    policy = MigrationPolicy(force_ecoinvent_downgrade=True, downgrade_overrides=(second, first))
+    assert MigrationPolicy.from_json(policy.to_json()) == policy
+    f1, f2 = tmp_path / "first.json", tmp_path / "second.json"
+    for path, bundle in ((f1, first), (f2, second)):
+        path.write_text(json.dumps(bundle.to_dict()), encoding="utf-8")
+    flags = [
+        "migrate-background",
+        str(tmp_path / "newer.xlsx"),
+        str(tmp_path / "older.xlsx"),
+        "--target-technosphere-family",
+        "ecoinvent",
+        "--target-technosphere-version",
+        "3.10.1",
+        "--target-technosphere-system-model",
+        "cutoff",
+        "--target-biosphere-family",
+        "ecoinvent",
+        "--target-biosphere-version",
+        "3.10.1",
+        "--force-ecoinvent-downgrade",
+        "--require-complete-downgrade",
+        "--json",
+    ]
+    assert cli.main([*flags, "--downgrade-overrides", str(f1)]) == cli.EXIT_MIGRATION
+    assert not any(call[0] == "write" for call in pipeline.calls)
+    capsys.readouterr()
+    assert cli.main([*flags, "--downgrade-overrides", str(f2), "--downgrade-overrides", str(f1)]) == cli.EXIT_SUCCESS
+    report = json.loads(capsys.readouterr().out)["reports"]["migration"]
+    assert [stage["losses"][0]["details"]["rationale"] for stage in report["stages"][1:]] == ["First", "Second"]
+    final_exchange = pipeline.calls[-1][1].data[0]["exchanges"][0]
+    assert (final_exchange["name"], final_exchange["amount"]) == ("old", 30)
+    assert original.data != pipeline.calls[-1][1].data

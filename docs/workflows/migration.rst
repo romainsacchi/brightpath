@@ -241,8 +241,11 @@ Completing a specific inventory
 Use ``--require-complete-downgrade`` with force mode to prevent any output
 if even one external exchange would be omitted. Review the report, then
 supply ``--downgrade-overrides reviewed.json`` to apply a documented
-replacement. The file is tied to the exact contexts of one adjacent step, not the endpoints of a multi-step route.
-It is rejected if any replacement is absent from the target catalog.
+replacement. Each file is tied to the exact contexts of one adjacent step,
+not the endpoints of a multi-step route. Repeat the option to supply files
+for several steps in one conversion. If a file is out of scope, or any
+replacement is absent from its step's target catalog, the conversion is
+not committed.
 These are local decisions and do not change the built-in mapping.
 
 .. code-block:: json

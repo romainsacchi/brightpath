@@ -114,6 +114,12 @@ Policies
 .. autoclass:: brightpath.core.policies.MigrationPolicy
    :members:
 
+.. autoclass:: brightpath.core.downgrade.DowngradeOverride
+   :members:
+
+.. autoclass:: brightpath.core.downgrade.DowngradeOverrides
+   :members:
+
 Immutable reports and audit
 ---------------------------
 

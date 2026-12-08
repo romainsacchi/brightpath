@@ -155,19 +155,13 @@ def _execute_background_migration(
         data = document.data
         route = forced_downgrade_contexts(source, target)
         for origin, destination in pairwise(route):
-            overrides = policy.downgrade_overrides
-            segment_policy = (
-                policy
-                if overrides is None or (overrides.source, overrides.target) == (origin, destination)
-                else replace(policy, downgrade_overrides=None)
-            )
             stage = apply_forced_downgrade(
                 data,
                 origin,
                 destination,
                 provider,
                 foreground_targets,
-                policy=segment_policy,
+                policy=policy,
                 retained_biosphere_profile=source.biosphere,
             )
             stages.append(stage)

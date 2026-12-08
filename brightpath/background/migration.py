@@ -8,7 +8,7 @@ to find resource edges.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from enum import Enum
 from itertools import pairwise
 from pathlib import Path
@@ -203,16 +203,18 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
     if policy.force_ecoinvent_downgrade:
         forced_route = _forced_route(source, target, issues)
         technosphere_steps, biosphere_steps = _forced_downgrade_steps(forced_route, issues)
-        overrides = policy.downgrade_overrides
-        if overrides is not None and (overrides.source, overrides.target) not in pairwise(forced_route):
-            issues.append(
-                Issue(
-                    Severity.ERROR,
-                    "migration.downgrade_override_route_mismatch",
-                    "The override must be scoped to one exact adjacent step of the route.",
-                    StageKind.MIGRATION_PLANNING,
+        steps = set(pairwise(forced_route))
+        for bundle in policy.downgrade_override_bundles:
+            if (bundle.source, bundle.target) not in steps:
+                issues.append(
+                    Issue(
+                        Severity.ERROR,
+                        "migration.downgrade_override_route_mismatch",
+                        "The override must be scoped to one exact adjacent step of the route.",
+                        StageKind.MIGRATION_PLANNING,
+                        details={"source": asdict(bundle.source), "target": asdict(bundle.target)},
+                    )
                 )
-            )
     elif route:
         technosphere_steps, biosphere_steps = _plan_forward_uvek_contexts(route, policy, issues, losses)
     else:
