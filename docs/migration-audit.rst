@@ -292,6 +292,14 @@ distribution, and froze 21,063 retained exchange formulas. This is a fixed
 inventory for numerical analysis, not a replacement for the editable
 source model or a guarantee of equivalent uncertainty analysis.
 
+The written 3.7.1 to 3.1 workbook included all 19,128 source supplier
+identities and 4,329 distinct elementary-flow identities, with 175,651
+retained exchange amounts checked on read-back. There were no unresolved
+links or migration omissions after the disclosed zero-row exclusions.
+Without snapshot mode, separate in-memory checks also passed from 3.9.1 to
+3.1 cut-off and from 3.10.1 to 3.1 consequential. Those two runs validated
+220,481 and 240,677 exchange amounts, respectively.
+
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
 also support older links for specific road, rail and inland water transport
