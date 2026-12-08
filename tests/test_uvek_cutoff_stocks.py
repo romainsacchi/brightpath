@@ -197,8 +197,9 @@ def build_nested_stock_resource(resource, version=None):
     parent.update(
         id="synthetic-parent", source={**stock["source"], "name": "Synthetic assembly"}, target={"recipe_ref": "parent"}
     )
-    profile = {**profile, "target": {"recipe_ref": "parent"}}
-    parent["reference_flow_sign_review"]["profiles"] = [profile]
+    parent_profile = deepcopy(profile)
+    parent_profile["target"] = {"recipe_ref": "parent"}
+    parent["reference_flow_sign_review"]["profiles"] = [parent_profile]
     resource["replace"].append(parent)
     resource["recipes"]["parent"] = {
         **{f: parent["source"][f] for f in FIELDS},
