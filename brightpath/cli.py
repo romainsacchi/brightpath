@@ -19,6 +19,7 @@ from brightpath.background.catalogs import (
     CatalogProvider,
     catalog_provider_from_environment,
 )
+from brightpath.background.downgrade_candidates import forced_downgrade_contexts
 from brightpath.background.execution import execute_background_migration
 from brightpath.background.local_suppliers import attach_local_suppliers
 from brightpath.capabilities import capability_snapshot
@@ -466,10 +467,13 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
     reports: tuple[tuple[str, OperationReport], ...] = (("read", read_result.report),)
     if arguments.local_suppliers is not None:
         try:
+            route = forced_downgrade_contexts(document.context.background, target)
+            if len(route) < 2:
+                raise ValueError("Local suppliers require an older technosphere target.")
             document, local_files = attach_local_suppliers(
                 document,
                 arguments.local_suppliers,
-                target,
+                route[1],
                 provider,
                 snapshot=arguments.local_supplier_snapshot,
                 overrides=migration_policy.downgrade_overrides,

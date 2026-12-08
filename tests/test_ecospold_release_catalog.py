@@ -137,7 +137,7 @@ def test_downgrade_can_use_archive_catalog_and_preserve_amounts(tmp_path):
                 ],
             }
         ],
-        context=InventoryContext(FormatProfile("brightway_excel"), context("3.13")),
+        context=InventoryContext(FormatProfile("brightway_excel"), context("3.8")),
     )
     target = context("3.7.1")
     result = execute_background_migration(
@@ -149,4 +149,4 @@ def test_downgrade_can_use_archive_catalog_and_preserve_amounts(tmp_path):
     assert result.succeeded and not result.lossy
     assert result.value.context.background == target
     assert [exchange["amount"] for exchange in result.value.data[0]["exchanges"]] == [1, -2, 0.3]
-    assert original.context.background == context("3.13")
+    assert original.context.background == context("3.8")

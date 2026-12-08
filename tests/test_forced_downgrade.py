@@ -14,6 +14,7 @@ from brightpath.background import (
     plan_background_migration,
 )
 from brightpath.background.catalogs import DirectoryCatalogProvider
+from brightpath.background.downgrade_candidates import forced_downgrade_contexts
 from brightpath.background.validation import validate_background_links
 from brightpath.core.biosphere_carry import SOURCE_BIOSPHERE
 from brightpath.core.context import (
@@ -140,7 +141,7 @@ def test_retaining_source_flow_cannot_guess_a_uuid_or_write_in_an_unsupported_fo
 
 
 def test_forced_downgrade_accounts_for_every_exchange_without_guessing_an_unrelated_target():
-    source, target = context("3.13"), context("3.10.1")
+    source, target = context("3.13"), context("3.12")
     provider = InMemoryCatalogProvider(
         technosphere=[
             TechnosphereCatalog(
@@ -160,11 +161,9 @@ def test_forced_downgrade_accounts_for_every_exchange_without_guessing_an_unrela
         bio("same substance", ("air",), 6),
     )
     snapshot = original.data
-    assert not plan_background_migration(source, target).executable
-    assert not execute_background_migration(original, target, provider, MigrationPolicy.permissive()).succeeded
     plan = plan_background_migration(source, target, FORCE)
     assert plan.executable
-    assert {(s.source_version, s.target_version) for s in plan.steps} == {("3.13", "3.10.1")}
+    assert {(s.source_version, s.target_version) for s in plan.steps} == {("3.13", "3.12")}
 
     result = execute_background_migration(original, target, provider, FORCE)
     assert result.succeeded and result.lossy
@@ -205,7 +204,7 @@ def test_force_requires_an_exact_target_catalog_and_remains_opt_in():
 
 def test_forced_inference_records_a_unique_older_supplier_as_a_loss():
     source = context("3.10", "cutoff")
-    target = BackgroundContext(TechnosphereProfile("ecoinvent", "3.9", "cutoff"), source.biosphere)
+    target = BackgroundContext(TechnosphereProfile("ecoinvent", "3.9.1", "cutoff"), source.biosphere)
     product = "sodium tetrahydridoborate"
     original = document(source, tech(f"{product} production, Brown-Schlesinger process", product, "GLO", 4))
     result = execute_background_migration(original, target, PackageCatalogProvider(), FORCE)
@@ -237,7 +236,7 @@ def test_force_uses_a_local_catalog_for_an_unbundled_model_and_release(tmp_path)
 
 
 @pytest.mark.parametrize(("model", "pair_count"), [("cutoff", 45), ("consequential", 28)])
-def test_force_executes_every_packaged_older_destination(model, pair_count):
+def test_force_executes_every_packaged_adjacent_pair(model, pair_count):
     provider = PackageCatalogProvider()
     profiles = sorted(
         (
@@ -249,8 +248,13 @@ def test_force_executes_every_packaged_older_destination(model, pair_count):
     )
     pairs = tuple(combinations(profiles, 2))
     assert len(pairs) == pair_count
+    tested = 0
     for older, newer in pairs:
         source, target = context(newer.version, model), context(older.version, model)
+        route = forced_downgrade_contexts(source, target)
+        if len(route) != 2:
+            continue
+        tested += 1
         source_tech = provider.load_technosphere(newer).identities
         dest_tech = provider.load_technosphere(older).identities
         source_bio = provider.load_biosphere(source.biosphere).identities
@@ -272,6 +276,130 @@ def test_force_executes_every_packaged_older_destination(model, pair_count):
         assert sum(stats[axis]["omitted"] for axis in stats) == len(exchanges) + 1 - len(
             result.value.data[0]["exchanges"]
         )
+    assert tested >= 5
+
+
+def test_force_plans_and_executes_each_intermediate_in_order():
+    source, first, second, target = (context(v, "cutoff") for v in ("3.13", "3.12", "3.11", "3.10.1"))
+    plan = plan_background_migration(source, target, FORCE)
+    expected = [("3.13", "3.12"), ("3.12", "3.11"), ("3.11", "3.10.1")]
+    for steps in (plan.technosphere_steps, plan.biosphere_steps):
+        assert [(s.source_version, s.target_version) for s in steps] == expected
+    key = ("shared supplier", "product", "CH", "kilogram")
+    original = document(source, tech(*key[:3], 1))
+    # A valid final match does not excuse a missing intermediate catalog.
+    incomplete = InMemoryCatalogProvider(
+        technosphere=[TechnosphereCatalog(c.technosphere, {key}) for c in (source, first, target)],
+        biosphere=[BiosphereCatalog(c.biosphere, set()) for c in (source, first, target)],
+    )
+    stopped = execute_background_migration(original, target, incomplete, FORCE)
+    assert not stopped.succeeded and stopped.value is original
+    assert any("3.11" in issue.message for issue in stopped.report.issues)
+    # A final match cannot bypass an intermediate release without that supplier.
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            TechnosphereCatalog(c.technosphere, {key} if c != second else set())
+            for c in (source, first, second, target)
+        ],
+        biosphere=[BiosphereCatalog(c.biosphere, set()) for c in (source, first, second, target)],
+    )
+    strict = MigrationPolicy(force_ecoinvent_downgrade=True, require_complete_downgrade=True)
+    result = execute_background_migration(original, target, provider, strict)
+    assert not result.succeeded and result.value is original
+    assert result.report.stages[-1].metrics["step"]["technosphere"]["target"] == "3.11"
+    permissive = execute_background_migration(original, target, provider, FORCE)
+    assert permissive.succeeded and len(permissive.value.data[0]["exchanges"]) == 1
+    assert [stage.metrics["step"]["technosphere"]["target"] for stage in permissive.report.stages[1:]] == [
+        "3.12",
+        "3.11",
+        "3.10.1",
+    ]
+
+
+def test_force_accepts_an_override_only_on_its_adjacent_step():
+    from brightpath.core.downgrade import DowngradeOverride, DowngradeOverrides
+
+    source, middle, target = (context(v) for v in ("3.13", "3.12", "3.11"))
+    old = ("new supplier", "product", "CH", "kilogram")
+    new = ("old supplier", "product", "CH", "kilogram")
+    original = document(source, tech(*old[:3], 2))
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            TechnosphereCatalog(middle.technosphere, {old}),
+            TechnosphereCatalog(target.technosphere, {new}),
+        ],
+        biosphere=[BiosphereCatalog(c.biosphere, set()) for c in (middle, target)],
+    )
+    rule = DowngradeOverride("technosphere", old, new, "Reviewed difference in the reference output.", 2)
+
+    def migrate(override_source):
+        return execute_background_migration(
+            original,
+            target,
+            provider,
+            MigrationPolicy(
+                force_ecoinvent_downgrade=True,
+                require_complete_downgrade=True,
+                downgrade_overrides=DowngradeOverrides(override_source, target, [rule]),
+            ),
+        )
+
+    direct = migrate(source)
+    assert not direct.succeeded and direct.value is original
+    assert any(i.code == "migration.downgrade_override_route_mismatch" for i in direct.report.issues)
+    chained = migrate(middle)
+    assert chained.succeeded and chained.value.data[0]["exchanges"][1]["amount"] == 4
+    assert not chained.report.stages[1].losses
+    assert chained.report.stages[2].losses[0].code == "migration.forced_reviewed_override"
+
+
+def test_force_does_not_attach_intermediate_only_flow_to_original_biosphere():
+    source, middle, target = (context(v) for v in ("3.13", "3.12", "3.11"))
+    broad = ("test emission", ("water",), "kilogram")
+    specific = ("test emission", ("water", "surface water"), "kilogram")
+    first_id = "cf72b3b5-0489-47b4-ae58-22a4f78c1d8e"
+    second_id = "60062861-386f-4b45-8393-34d19589b272"
+    provider = InMemoryCatalogProvider(
+        biosphere=[
+            BiosphereCatalog(source.biosphere, {specific}, references={specific: first_id}),
+            BiosphereCatalog(middle.biosphere, {broad}, references={broad: second_id}),
+            BiosphereCatalog(target.biosphere, set()),
+        ]
+    )
+    original = document(BackgroundContext(target.technosphere, source.biosphere), bio(*specific[:2], 5))
+    policy = MigrationPolicy(
+        force_ecoinvent_downgrade=True,
+        require_complete_downgrade=True,
+        retain_source_biosphere_in="source biosphere",
+    )
+    failed = execute_background_migration(
+        original, BackgroundContext(target.technosphere, target.biosphere), provider, policy
+    )
+    assert not failed.succeeded and failed.value is original
+    assert failed.report.stages[1].metrics["coverage"]["biosphere"]["mapped"] == 1
+    assert failed.report.stages[2].metrics["coverage"]["biosphere"]["omitted"] == 1
+
+
+def test_catalog_audit_reports_missing_neighbor_without_comparing_farther_endpoint():
+    from scripts.audit_forced_downgrade_coverage import coverage
+
+    source, target = context("3.12"), context("3.10.1")
+    provider = InMemoryCatalogProvider(
+        technosphere=[TechnosphereCatalog(c.technosphere, set()) for c in (source, target)],
+        biosphere=[BiosphereCatalog(c.biosphere, set()) for c in (source, target)],
+    )
+    audited = [row for row in coverage(provider) if row["source"] == "3.12"]
+    assert {row["axis"] for row in audited} == {"biosphere", "technosphere"}
+    assert {row["target"] for row in audited} == {"3.11"}
+    assert {row["status"] for row in audited} == {"missing_adjacent_catalog"}
+
+
+def test_force_pinpoints_model_specific_release_boundaries():
+    start, finish = context("3.9.1", "apos"), context("3.8", "apos")
+    plan = plan_background_migration(start, finish, FORCE)
+    assert [s.target_version for s in plan.technosphere_steps] == ["3.8"]
+    assert [s.target_version for s in plan.biosphere_steps] == ["3.9", "3.8"]
+    assert not plan_background_migration(context("3.1", "cutoff"), context("3.01", "cutoff"), FORCE).executable
 
 
 def test_force_distinguishes_historical_3_01_from_3_1():
@@ -283,7 +411,7 @@ def test_force_distinguishes_historical_3_01_from_3_1():
 def test_reviewed_overrides_can_complete_a_route_and_rebase_export_uuids():
     from brightpath.core.downgrade import DowngradeOverride, DowngradeOverrides
 
-    source, target = context("3.13", "apos"), context("3.01", "apos")
+    source, target = context("3.1", "apos"), context("3.01", "apos")
     before = ("new supplier", "product", "CH", "kilogram")
     after = ("older supplier", "product", "CH", "gram")
     flow_before = ("unsupported emission", ("water", "surface water"), "kilogram")
@@ -346,7 +474,7 @@ def test_reviewed_overrides_can_complete_a_route_and_rebase_export_uuids():
 def test_override_profiles_and_targets_are_checked_before_any_change(bad_target):
     from brightpath.core.downgrade import DowngradeOverride, DowngradeOverrides
 
-    source, target = context("3.13"), context("3.11")
+    source, target = context("3.13"), context("3.12")
     old = ("new supplier", "product", "CH", "kilogram")
     new = ("old supplier", "product", "CH", "kilogram")
     document_ = document(source, tech(*old[:3], 1))
@@ -369,7 +497,7 @@ def test_override_profiles_and_targets_are_checked_before_any_change(bad_target)
 
 
 def test_required_complete_downgrade_keeps_the_original_when_a_link_cannot_be_replaced():
-    source, target = context("3.13"), context("3.11")
+    source, target = context("3.13"), context("3.12")
     provider = InMemoryCatalogProvider(
         technosphere=[TechnosphereCatalog(target.technosphere, set())],
         biosphere=[BiosphereCatalog(target.biosphere, set())],

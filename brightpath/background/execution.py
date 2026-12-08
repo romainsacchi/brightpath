@@ -6,6 +6,7 @@ import math
 from collections.abc import Iterable, Mapping, Sequence
 from copy import deepcopy
 from dataclasses import replace
+from itertools import pairwise
 from typing import Any
 
 from brightpath.background.catalogs import (
@@ -15,6 +16,7 @@ from brightpath.background.catalogs import (
     TechnosphereIdentity,
 )
 from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
+from brightpath.background.downgrade_candidates import forced_downgrade_contexts
 from brightpath.background.forced_downgrade import apply_forced_downgrade
 from brightpath.background.migration import (
     UVEK_IMPORT_SOURCE,
@@ -151,17 +153,26 @@ def _execute_background_migration(
         if not plan.requires_migration:
             return _result(document, source, target, policy, stages, committed=True)
         data = document.data
-        stage = apply_forced_downgrade(
-            data,
-            source,
-            target,
-            provider,
-            foreground_targets,
-            policy=policy,
-        )
-        stages.append(stage)
-        if stage.has_errors:
-            return _result(document, source, target, policy, stages, committed=False)
+        route = forced_downgrade_contexts(source, target)
+        for origin, destination in pairwise(route):
+            overrides = policy.downgrade_overrides
+            segment_policy = (
+                policy
+                if overrides is None or (overrides.source, overrides.target) == (origin, destination)
+                else replace(policy, downgrade_overrides=None)
+            )
+            stage = apply_forced_downgrade(
+                data,
+                origin,
+                destination,
+                provider,
+                foreground_targets,
+                policy=segment_policy,
+                retained_biosphere_profile=source.biosphere,
+            )
+            stages.append(stage)
+            if stage.has_errors:
+                return _result(document, source, target, policy, stages, committed=False)
         candidate = document.replace(data=data, context=replace(document.context, background=target))
         return _result(candidate, source, target, policy, stages, committed=True)
 

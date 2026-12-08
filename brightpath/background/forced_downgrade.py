@@ -33,7 +33,7 @@ def _read_catalog(provider, axis, profile):
     return catalog
 
 
-def _correspondence_maps(source, target, axis):
+def _correspondence_maps(source, target, axis, *, adjacent_only=False):
     origin, destination = (
         source.resolve_migration_series().migration_series,
         target.resolve_migration_series().migration_series,
@@ -44,6 +44,8 @@ def _correspondence_maps(source, target, axis):
     try:
         route = resolve_migration_route(origin, destination, resources)
     except MigrationUnavailableError:
+        return ()
+    if adjacent_only and len(route) != 1:
         return ()
     maps = []
     for current, next_version, direction in route:
@@ -168,9 +170,12 @@ def _retain_source_flow(exchange, identity, source_profile, source_references, d
     return {"database": database, "uuid": flow_id, "source_version": source_profile.version}
 
 
-def apply_forced_downgrade(data, source, target, provider, foreground_targets=(), *, policy):
+def apply_forced_downgrade(
+    data, source, target, provider, foreground_targets=(), *, policy, retained_biosphere_profile=None
+):
     """Account for each changed external link and validate every retained target."""
     changed = [axis for axis in ("technosphere", "biosphere") if getattr(source, axis) != getattr(target, axis)]
+    hop = {axis: {"source": getattr(source, axis).version, "target": getattr(target, axis).version} for axis in changed}
     catalogs, issues, changes, losses = {}, [], [], []
     for axis in changed:
         profile = getattr(target, axis)
@@ -197,9 +202,12 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
                 )
             overrides[rule.axis, rule.source] = rule
     if issues:
-        return StageReport(STAGE, label="forced ecoinvent downgrade", issues=tuple(issues))
+        return StageReport(STAGE, label="forced ecoinvent downgrade", issues=tuple(issues), metrics={"step": hop})
     index = DowngradeCandidates(**catalogs)
-    maps = {axis: _correspondence_maps(getattr(source, axis), getattr(target, axis), axis) for axis in changed}
+    maps = {
+        axis: _correspondence_maps(getattr(source, axis), getattr(target, axis), axis, adjacent_only=True)
+        for axis in changed
+    }
     source_references = {}
     for axis in changed:
         try:
@@ -214,6 +222,16 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
                 )
             )
             source_references[axis] = {}
+    retained_biosphere_profile = retained_biosphere_profile or source.biosphere
+    carry_references = source_references.get("biosphere", {})
+    if "biosphere" in changed and policy.retain_source_biosphere_in and retained_biosphere_profile != source.biosphere:
+        try:
+            initial = _read_catalog(provider, "biosphere", retained_biosphere_profile).references
+            carry_references = {
+                identity: ref for identity, ref in carry_references.items() if initial.get(identity) == ref
+            }
+        except (CatalogNotFoundError, CatalogIntegrityError):
+            carry_references = {}
     foreground = {_identity(dataset, "technosphere") for dataset in data}
     foreground.update((*key[:-1], normalize_unit(key[-1])) for key in foreground_targets)
     stats = {axis: Counter(examined=0, mapped=0, omitted=0) for axis in changed}
@@ -234,6 +252,30 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
             path = f"datasets[{di}].exchanges[{ei}]"
             stats[axis]["examined"] += 1
             override = overrides.get((axis, old))
+            # An explicitly retained flow stays bound to its source database.
+            # It is not eligible for a later release's fallback candidate.
+            if axis == "biosphere" and SOURCE_BIOSPHERE in exchange:
+                if policy.retain_source_biosphere_in and _retain_source_flow(
+                    exchange,
+                    old,
+                    retained_biosphere_profile,
+                    carry_references,
+                    policy.retain_source_biosphere_in,
+                    provider,
+                ):
+                    stats[axis]["carried_source"] += 1
+                    retained.append(exchange)
+                    continue
+                issues.append(
+                    Issue(
+                        Severity.ERROR,
+                        "migration.forced_invalid_carried_source",
+                        "Cannot verify the existing source biosphere binding.",
+                        STAGE,
+                        path,
+                    )
+                )
+                continue
             if override is not None:
                 factor = override.amount_factor or 1.0
                 try:
@@ -258,8 +300,8 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
                     if kept := _retain_source_flow(
                         exchange,
                         old,
-                        source.biosphere,
-                        source_references[axis],
+                        retained_biosphere_profile,
+                        carry_references,
                         policy.retain_source_biosphere_in,
                         provider,
                     ):
@@ -372,7 +414,7 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
             Issue(
                 Severity.WARNING,
                 "migration.forced_source_biosphere_dependency",
-                "Carried source flows are not in the target catalog. The named Brightway database and suitable LCIA "
+                "Carried source flows are not mapped to the target catalog. The named Brightway database and suitable LCIA "
                 "factors must be provided separately.",
                 STAGE,
                 details={
@@ -387,5 +429,5 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
         issues=tuple(issues),
         changes=tuple(changes),
         losses=tuple(losses),
-        metrics={"coverage": stats},
+        metrics={"step": hop, "coverage": stats},
     )

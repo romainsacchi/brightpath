@@ -37,16 +37,15 @@ Forced downgrade coverage
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Run ``python -m scripts.audit_forced_downgrade_coverage --output coverage.json``
-to screen every source identity for every older exact ecoinvent catalog
-available to the configured provider. The audit keeps separate counts for
-exact matches, approved correspondences, each approximation, and omissions.
-It does not count an omission as a mapping. This catalog screen supplements
-the transactional inventory tests. It is not an impact comparison.
+to screen every source identity against its adjacent older exact ecoinvent
+catalog. The audit keeps separate counts for exact matches, approved
+correspondences, each approximation, and omissions. It reports a missing
+adjacent catalog rather than using another installed release. It does not
+count an omission as a mapping, or claim that an entire chain will run.
 
-With packaged catalogs, the first audit covers 45 cut-off supplier pairs, 28
-consequential supplier pairs and 45 biosphere pairs. The output is a
-per-pair JSON report with no inventory contents. To include exact local
-profiles, set ``BRIGHTPATH_REFERENCE_DIR`` before running it.
+To include exact local profiles, set ``BRIGHTPATH_REFERENCE_DIR`` before running
+the audit. The historical comparisons below include nonconsecutive endpoints
+and are not checks of the current chained conversion runtime.
 
 Older releases and additional system models can use local catalogs generated
 from the official ecoinvent Activity Overview or Database Overview workbook.
@@ -198,7 +197,10 @@ that have no automatic or reviewed override match in the older release.
 It checks the identifiers and system model against the source catalog,
 follows local dependencies, and records the used files' hashes in the audit.
 You can point to the full extracted source release without replacing
-automatic matches or reviewed overrides with local copies. The result uses the older background and
+automatic matches or reviewed overrides with local copies. A source archive
+passed to the CLI applies only to the first adjacent step. To use another
+archive at a later step, supply it in a separate migration starting at the
+version of that archive. The result uses the older background and
 retains the supplied newer processes alongside the existing foreground. It
 does not make them native to the older release. Generated inventories can
 contain licensed data and should be kept within the caller's licensed workspace.

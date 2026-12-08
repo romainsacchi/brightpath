@@ -10,10 +10,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from enum import Enum
+from itertools import pairwise
 from pathlib import Path
 from typing import Iterable
 
-from brightpath.background.downgrade_candidates import forced_downgrade_context_error
+from brightpath.background.downgrade_candidates import forced_downgrade_contexts
 from brightpath.background.patches import PATCH_VERSIONS, patch_pair, patch_resource
 from brightpath.background.uvek_export import load_uvek_export_resource
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile, VersionResolution
@@ -200,14 +201,15 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
         forward_uvek_contexts(source, target) if compose_uvek_import and not policy.force_ecoinvent_downgrade else ()
     )
     if policy.force_ecoinvent_downgrade:
-        technosphere_steps, biosphere_steps = _forced_downgrade_steps(source, target, issues)
+        forced_route = _forced_route(source, target, issues)
+        technosphere_steps, biosphere_steps = _forced_downgrade_steps(forced_route, issues)
         overrides = policy.downgrade_overrides
-        if overrides is not None and (overrides.source, overrides.target) != (source, target):
+        if overrides is not None and (overrides.source, overrides.target) not in pairwise(forced_route):
             issues.append(
                 Issue(
                     Severity.ERROR,
                     "migration.downgrade_override_route_mismatch",
-                    "The override file is scoped to a different exact source or target context.",
+                    "The override must be scoped to one exact adjacent step of the route.",
                     StageKind.MIGRATION_PLANNING,
                 )
             )
@@ -280,27 +282,38 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
     )
 
 
-def _forced_downgrade_steps(source, target, issues):
-    error = forced_downgrade_context_error(source, target)
-    if error:
-        issues.append(Issue(Severity.ERROR, "migration.forced_downgrade_scope", error, StageKind.MIGRATION_PLANNING))
-        return (), ()
-    if source != target:
+def _forced_route(source, target, issues):
+    try:
+        return forced_downgrade_contexts(source, target)
+    except ValueError as error:
+        issues.append(
+            Issue(Severity.ERROR, "migration.forced_downgrade_scope", str(error), StageKind.MIGRATION_PLANNING)
+        )
+        return ()
+
+
+def _forced_downgrade_steps(route, issues):
+    if len(route) > 1:
         issues.append(
             Issue(
                 Severity.WARNING,
                 "migration.forced_downgrade",
-                "Forced downgrade may use approximation or omit an exchange with no defensible target.",
+                "Each adjacent forced downgrade may use approximation or omit an exchange with no defensible target.",
                 StageKind.MIGRATION_PLANNING,
             )
         )
     result = []
     for axis in MigrationAxis:
-        origin, destination = getattr(source, axis.value), getattr(target, axis.value)
-        step = MigrationRouteStep(
-            axis, origin.version, destination.version, "forward", f"forced-ecoinvent-{axis.value}-downgrade"
-        )
-        result.append((step,) if origin != destination else ())
+        steps = []
+        for source, target in pairwise(route):
+            origin, destination = getattr(source, axis.value), getattr(target, axis.value)
+            if origin != destination:
+                steps.append(
+                    MigrationRouteStep(
+                        axis, origin.version, destination.version, "forward", f"forced-ecoinvent-{axis.value}-downgrade"
+                    )
+                )
+        result.append(tuple(steps))
     return tuple(result)
 
 

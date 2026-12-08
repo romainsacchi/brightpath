@@ -10,7 +10,7 @@ from lxml import etree
 from brightpath.background.downgrade_candidates import (
     DowngradeCandidates,
     _supplier_label_key,
-    forced_downgrade_context_error,
+    forced_downgrade_contexts,
 )
 from brightpath.background.forced_downgrade import _choose, _correspondence_maps, _identity, _read_catalog
 from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml, _stable_uuid
@@ -127,13 +127,12 @@ def attach_local_suppliers(document, directory, target, provider, *, snapshot=Fa
     The snapshot option uses the archived numerical amounts without formulas.
     """
     source = document.context.background
-    scope_error = forced_downgrade_context_error(source, target)
-    if scope_error or source.technosphere == target.technosphere:
-        raise ValueError(scope_error or "Local suppliers require an older technosphere target.")
+    if len(forced_downgrade_contexts(source, target)) != 2 or source.technosphere == target.technosphere:
+        raise ValueError("Local suppliers require one adjacent technosphere downgrade step.")
     root = _supplier_directory(directory)
     newer, older = (_read_catalog(provider, "technosphere", context.technosphere) for context in (source, target))
     index = DowngradeCandidates(technosphere=older)
-    correspondences = _correspondence_maps(source.technosphere, target.technosphere, "technosphere")
+    correspondences = _correspondence_maps(source.technosphere, target.technosphere, "technosphere", adjacent_only=True)
     matched = set(older.identities)
     if overrides is not None and (overrides.source, overrides.target) == (source, target):
         matched.update(rule.source for rule in overrides.replacements if rule.axis == "technosphere")

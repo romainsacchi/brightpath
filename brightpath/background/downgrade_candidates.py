@@ -3,9 +3,10 @@
 import re
 import unicodedata
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from brightpath.background.catalogs import BiosphereIdentity, TechnosphereIdentity
+from brightpath.core.context import BackgroundContext
 
 
 def forced_downgrade_context_error(source, target):
@@ -38,6 +39,79 @@ def ecoinvent_release_order(version):
     while len(order) > 1 and not order[-1]:
         order.pop()
     return tuple(order)
+
+
+# Exact release order, not the set of catalogs installed on this machine.
+_V3_RELEASES = (
+    "3.0",
+    "3.01",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.7.1",
+    "3.8",
+    "3.9",
+    "3.9.1",
+    "3.10",
+    "3.10.1",
+    "3.11",
+    "3.12",
+    "3.13",
+)
+_TECH_RELEASES = {
+    "cutoff": _V3_RELEASES[2:],
+    "consequential": _V3_RELEASES,
+    "apos": tuple(version for version in _V3_RELEASES if version != "3.9"),
+    "en15804": _V3_RELEASES[_V3_RELEASES.index("3.8") :],
+}
+
+
+def previous_ecoinvent_release(version, system_model=None):
+    """Return the next older exact release for a model, or for the shared biosphere."""
+    releases = _V3_RELEASES if system_model is None else _TECH_RELEASES.get(system_model, ())
+    if version not in releases or (index := releases.index(version)) == 0:
+        return None
+    return releases[index - 1]
+
+
+def forced_downgrade_contexts(source, target):
+    """Return the source followed by each adjacent, exact release context."""
+    if problem := forced_downgrade_context_error(source, target):
+        raise ValueError(problem)
+
+    def profiles(origin, destination, releases, label):
+        if origin == destination:
+            return ()
+        if origin.version not in releases or destination.version not in releases:
+            raise ValueError(
+                f"No published {label} release sequence is known for {origin.version} to {destination.version}."
+            )
+        start, stop = releases.index(origin.version), releases.index(destination.version)
+        return tuple(replace(origin, version=version) for version in reversed(releases[stop:start]))
+
+    tech = profiles(
+        source.technosphere,
+        target.technosphere,
+        _TECH_RELEASES.get(source.technosphere.system_model, ()),
+        source.technosphere.system_model + " technosphere",
+    )
+    bio = profiles(source.biosphere, target.biosphere, _V3_RELEASES, "biosphere")
+    route = [source]
+    ti = bi = 0
+    while ti < len(tech) or bi < len(bio):
+        tech_order = ecoinvent_release_order(tech[ti].version) if ti < len(tech) else ()
+        bio_order = ecoinvent_release_order(bio[bi].version) if bi < len(bio) else ()
+        prior = route[-1]
+        next_tech = tech[ti] if tech_order and tech_order >= bio_order else prior.technosphere
+        next_bio = bio[bi] if bio_order and bio_order >= tech_order else prior.biosphere
+        ti += next_tech != prior.technosphere
+        bi += next_bio != prior.biosphere
+        route.append(BackgroundContext(next_tech, next_bio))
+    return tuple(route)
 
 
 MARKET_PREFIXES = ("market for ", "market group for ")

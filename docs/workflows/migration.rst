@@ -187,6 +187,20 @@ directory. Each target catalog must identify the exact version and system
 model. UUID-based fallbacks use the exact source catalog rather than trusting UUIDs
 from the input.
 
+Forced conversion uses consecutive published releases, including patch releases.
+For example, 3.12 cut-off to 3.10.1 runs 3.12 → 3.11 → 3.10.1. If the target
+were 3.10, it would run one further step from 3.10.1. Supplier and elementary
+flow steps are planned separately. If the requested system model did not
+exist in one release, its supplier route uses the next release that did
+publish that model. For example, ecoinvent did not publish
+`APOS for 3.9 <https://support.ecoinvent.org/ecoinvent-version-3.9>`_.
+The biosphere route still uses 3.9 when it crosses that boundary.
+
+Every intermediate destination needs an exact catalog. The operation fails
+and returns the original inventory if a required catalog is missing. A
+supplier or flow absent along the way cannot be mapped directly to a later
+destination. The migration report records each executed step separately.
+
 It keeps exact links and uses reviewed downgrade correspondences where
 available. It can also infer an older supplier if an upgrade records a
 unique, unscaled one-to-one replacement and the product, supply role, import
@@ -227,7 +241,7 @@ Completing a specific inventory
 Use ``--require-complete-downgrade`` with force mode to prevent any output
 if even one external exchange would be omitted. Review the report, then
 supply ``--downgrade-overrides reviewed.json`` to apply a documented
-replacement. The file is tied to the exact source and target backgrounds.
+replacement. The file is tied to the exact contexts of one adjacent step, not the endpoints of a multi-step route.
 It is rejected if any replacement is absent from the target catalog.
 These are local decisions and do not change the built-in mapping.
 
