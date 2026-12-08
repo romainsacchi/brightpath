@@ -25,12 +25,11 @@ from brightpath.background.migration import (
     MigrationAxis,
     MigrationPlan,
     MigrationRouteStep,
-    _exact_ecoinvent_resources,
     _plan_background_migration,
     forward_uvek_contexts,
 )
 from brightpath.background.omissions import _apply_technosphere_deletions
-from brightpath.background.patches import compatibility_resource, patch_pair, patch_resource
+from brightpath.background.patches import compatibility_resource, exact_ecoinvent_resources, patch_pair, patch_resource
 from brightpath.background.reference_signs import select_profile_sign_rules
 from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.background.uvek_export import apply_uvek_export
@@ -920,7 +919,7 @@ def _execution_resources(
     uvek_resource: dict | None,
 ) -> dict[tuple[str, str], dict]:
     resources = dict(standard)
-    exact = _exact_ecoinvent_resources(standard)
+    exact = exact_ecoinvent_resources(standard)
     for step in steps:
         pair = (step.source_version, step.target_version)
         if step.direction == "backward":

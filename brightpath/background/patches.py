@@ -46,3 +46,24 @@ def patch_resource(source, target, axis):
         "disaggregate": [],
         "delete": [],
     }
+
+
+def exact_ecoinvent_resources(resources):
+    """Use the declared version in each resource, not its migration-series lookup key."""
+    exact = {}
+    for resource in resources.values():
+        target = resource.get("target_profile", {})
+        if target.get("family") != "ecoinvent":
+            continue
+        for source in resource.get("source_profiles", ()):
+            if source.get("family") == "ecoinvent":
+                exact[source["version"], target["version"]] = resource
+    # The reviewed 3.11 rules were written against the 3.10 series and
+    # independently checked on 3.10.1. Validate against the patch before
+    # taking another step, rather than visiting 3.10 and moving forward.
+    reviewed = exact.get(("3.11", "3.10"))
+    if reviewed and reviewed.get("require_exact_links") and reviewed.get("reverse_policy") == "explicit_only":
+        exact.setdefault(
+            ("3.11", "3.10.1"), {**reviewed, "target_profile": {**reviewed["target_profile"], "version": "3.10.1"}}
+        )
+    return exact

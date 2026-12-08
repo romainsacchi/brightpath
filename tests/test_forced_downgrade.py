@@ -683,3 +683,30 @@ def test_force_cannot_reuse_last_verified_key_after_a_compartment_approximation(
     assert not result.succeeded and result.value is original
     assert result.report.stages[1].metrics["coverage"]["biosphere"]["same_name_parent_compartment"] == 1
     assert result.report.stages[-1].metrics["coverage"]["biosphere"]["omitted"] == 1
+
+
+def test_forced_correspondence_cannot_borrow_a_rule_for_the_wrong_patch(monkeypatch):
+    from brightpath.background.forced_downgrade import _correspondence_maps
+
+    source = context("3.8", "cutoff").technosphere
+    patch = context("3.7.1", "cutoff").technosphere
+    older = context("3.7", "cutoff").technosphere
+    before = {"name": "before", "reference product": "test", "location": "CH", "unit": "kilogram"}
+    after = {**before, "name": "after"}
+    rule = {
+        "source_profiles": [{"family": older.family, "version": older.version, "system_model": older.system_model}],
+        "target_profile": {"family": "ecoinvent", "version": "3.8", "system_model": "cutoff"},
+        "replace": [{"source": before, "target": after}],
+        "disaggregate": [],
+        "reverse_policy": "infer_with_policy",
+    }
+    monkeypatch.setattr(
+        "brightpath.background.forced_downgrade.load_technosphere_resources",
+        lambda _: {("3.7", "3.8"): rule},
+    )
+    assert _correspondence_maps(source, patch, "technosphere", adjacent_only=True) == ()
+    assert _correspondence_maps(source, older, "technosphere", adjacent_only=True) == ()
+    rule["source_profiles"][0]["version"] = "3.7.1"
+    assert _correspondence_maps(source, patch, "technosphere", adjacent_only=True) == (
+        ({("after", "test", "CH", "kilogram"): ("before", "test", "CH", "kilogram")}, "unique_inferred_supplier"),
+    )

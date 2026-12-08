@@ -16,6 +16,7 @@ from brightpath.background.uvek_export import load_uvek_export_resource
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 
 POLICY = MigrationPolicy(on_inferred_reverse=PolicyAction.WARN, on_information_loss=PolicyAction.WARN)
+FORCED = MigrationPolicy(force_ecoinvent_downgrade=True, require_complete_downgrade=True)
 
 
 def context(version, family="ecoinvent"):
@@ -103,11 +104,13 @@ def test_organic_reverse_proxy_is_explicit_and_policy_controlled():
         "amount": 2,
     }
     initial = inventory(context("3.12"), [exchange])
-    with pytest.raises(MigrationError):
-        initial.migrate_background(context("3.10.1"))
-    result = initial.migrate_background(context("3.10.1"), policy=POLICY)
+    for policy in (MigrationPolicy.strict(), POLICY):
+        with pytest.raises(MigrationError):
+            initial.migrate_background(context("3.10.1"), policy=policy)
+    result = initial.migrate_background(context("3.10.1"), policy=FORCED)
     assert result.data[0]["exchanges"][1]["name"] == "market for chemical, organic"
-    assert any("proxy" in issue.code for issue in result.last_migration_report.issues)
+    assert result.data[0]["exchanges"][1]["amount"] == 2
+    assert any(loss.code == "migration.reverse_proxy" for loss in result.last_migration_report.losses)
 
 
 @pytest.mark.parametrize("source_family,source_version", [("uvek", "2025"), ("ecoinvent", "3.12")])
@@ -133,7 +136,8 @@ def test_primary_aluminium_preserves_production_role_and_uncertainty(source_fami
     }
     initial = inventory(context(source_version, source_family), [exchange])
     original = deepcopy(initial.data)
-    result = initial.migrate_background(context(target_version), policy=POLICY)
+    policy = FORCED if source_family == "ecoinvent" and target_version != "3.12" else POLICY
+    result = initial.migrate_background(context(target_version), policy=policy)
     migrated = result.data[0]["exchanges"][1]
     assert migrated["name"] == "aluminium production, primary, ingot"
     assert migrated["reference product"] == "aluminium, primary, ingot"
@@ -143,7 +147,8 @@ def test_primary_aluminium_preserves_production_role_and_uncertainty(source_fami
     for field in ("amount", "uncertainty type", "loc", "scale", "unit"):
         assert migrated[field] == exchange[field]
     codes = {issue.code for issue in result.last_migration_report.issues}
-    assert ("migration.reverse_proxy" in codes) == (target_version != "3.12")
+    losses = {loss.code for loss in result.last_migration_report.losses}
+    assert ("migration.reverse_proxy" in codes | losses) == (target_version != "3.12")
     assert "migration.replacement_ambiguous" not in codes
     assert initial.data == original
     assert result.migrate_background(context(target_version)).data == result.data
@@ -151,6 +156,7 @@ def test_primary_aluminium_preserves_production_role_and_uncertainty(source_fami
 
 def test_primary_aluminium_reverse_proxy_respects_information_loss_policy():
     from brightpath.background.execution import _apply_technosphere_step
+    from brightpath.background.migration import MigrationAxis, MigrationRouteStep
     from brightpath.migrations.resources import load_technosphere_resources
 
     exchange = {
@@ -167,11 +173,11 @@ def test_primary_aluminium_reverse_proxy_respects_information_loss_policy():
     with pytest.raises(MigrationError):
         initial.migrate_background(context("3.11"), policy=policy)
     assert initial.data == original
-    step = plan_background_migration(context("3.12"), context("3.11"), POLICY).technosphere_steps[0]
+    # UVEK export still uses the inferred compatibility handoff.
+    resource = load_technosphere_resources("cutoff")[("3.11", "3.12")]
+    step = MigrationRouteStep(MigrationAxis.TECHNOSPHERE, "3.12", "3.11", "backward", resource["name"])
     candidate = deepcopy(original)
-    report, losses = _apply_technosphere_step(
-        candidate, load_technosphere_resources("cutoff")[("3.11", "3.12")], step, policy, 0
-    )
+    report, losses = _apply_technosphere_step(candidate, resource, step, policy, 0)
     assert any(issue.code == "migration_reverse_proxy" and issue.severity == "error" for issue in report.issues)
     assert any(loss.code == "migration.reverse_proxy" for loss in losses)
     assert candidate == original

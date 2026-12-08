@@ -7,7 +7,12 @@ from math import isfinite
 from uuid import UUID
 
 from brightpath.background.catalogs import BiosphereIdentity, CatalogIntegrityError, CatalogNotFoundError
-from brightpath.background.downgrade_candidates import DowngradeCandidate, DowngradeCandidates
+from brightpath.background.downgrade_candidates import (
+    DowngradeCandidate,
+    DowngradeCandidates,
+    previous_ecoinvent_release,
+)
+from brightpath.background.patches import compatibility_resource, exact_ecoinvent_resources
 from brightpath.background.validation import _biosphere_identity, _technosphere_identity, validate_migration_step_links
 from brightpath.core.biosphere_carry import SOURCE_BIOSPHERE, carried_biosphere_link
 from brightpath.core.context import BiosphereProfile
@@ -34,20 +39,40 @@ def _read_catalog(provider, axis, profile):
     return catalog
 
 
+def _reviewed_supplier_proxies(source, target):
+    if source.system_model != "cutoff" or target.system_model != "cutoff":
+        return {}
+    return {
+        _identity(rule["source"], "technosphere"): rule
+        for rule in compatibility_resource()["reverse_proxies"]
+        if (source.version, target.version) == (rule["source_version"], rule["target_version"])
+    }
+
+
 def _correspondence_maps(source, target, axis, *, adjacent_only=False):
-    origin, destination = (
-        source.resolve_migration_series().migration_series,
-        target.resolve_migration_series().migration_series,
-    )
     resources = (
         load_technosphere_resources(source.system_model) if axis == "technosphere" else load_biosphere_resources()
     )
-    try:
-        route = resolve_migration_route(origin, destination, resources)
-    except MigrationUnavailableError:
-        return ()
-    if adjacent_only and len(route) != 1:
-        return ()
+    if adjacent_only:
+        model = source.system_model if axis == "technosphere" else None
+        if previous_ecoinvent_release(source.version, model) != target.version:
+            return ()
+        resources = exact_ecoinvent_resources(resources)
+        pair = (source.version, target.version)
+        route = (
+            [(pair[0], pair[1], "forward")]
+            if pair in resources
+            else [(pair[0], pair[1], "backward")] if pair[::-1] in resources else []
+        )
+    else:
+        origin, destination = (
+            source.resolve_migration_series().migration_series,
+            target.resolve_migration_series().migration_series,
+        )
+        try:
+            route = resolve_migration_route(origin, destination, resources)
+        except MigrationUnavailableError:
+            return ()
     maps = []
     for current, next_version, direction in route:
         pair = (current, next_version) if direction == "forward" else (next_version, current)
@@ -55,8 +80,14 @@ def _correspondence_maps(source, target, axis, *, adjacent_only=False):
         if direction == "forward" and resource.get("require_exact_links"):
             reviewed = {_identity(r["source"], axis): _identity(r["target"], axis) for r in resource["replace"]}
             maps.append((reviewed, "reviewed_correspondence"))
-        elif direction == "backward" and axis == "technosphere":
+        elif direction == "backward" and axis == "technosphere" and resource.get("reverse_policy") != "explicit_only":
             maps.append((_inferred_supplier_map(resource), "unique_inferred_supplier"))
+    if axis == "technosphere" and previous_ecoinvent_release(source.version, source.system_model) == target.version:
+        proxies = _reviewed_supplier_proxies(source, target)
+        if proxies:
+            maps.append(
+                ({key: _identity(rule["target"], axis) for key, rule in proxies.items()}, "reviewed_lossy_proxy")
+            )
     return tuple(maps)
 
 
@@ -94,7 +125,7 @@ def _choose(index, old, axis, correspondences, source_reference):
     basis = "reviewed_correspondence"
     for replacements, method in correspondences:
         next_candidate = replacements.get(candidate, candidate)
-        if next_candidate != candidate and method == "unique_inferred_supplier":
+        if next_candidate != candidate:
             basis = method
         candidate = next_candidate
     catalog = getattr(index, axis)
@@ -421,6 +452,18 @@ def apply_forced_downgrade(
                         path,
                         before=old,
                         after=choice.identity,
+                    )
+                )
+            elif choice.basis == "reviewed_lossy_proxy":
+                rule = _reviewed_supplier_proxies(source.technosphere, target.technosphere)[old]
+                losses.append(
+                    Loss(
+                        "migration.reverse_proxy",
+                        rule["rationale"],
+                        STAGE,
+                        path,
+                        recoverable=True,
+                        details={"source": old, "target": choice.identity, "evidence": rule["evidence"]},
                     )
                 )
             elif choice.basis != "exact_identity":

@@ -20,7 +20,7 @@ from brightpath.background.downgrade_candidates import (
     forced_downgrade_contexts,
     previous_ecoinvent_release,
 )
-from brightpath.background.patches import PATCH_VERSIONS, patch_pair, patch_resource
+from brightpath.background.patches import PATCH_VERSIONS, exact_ecoinvent_resources, patch_pair, patch_resource
 from brightpath.background.uvek_export import load_uvek_export_resource
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile, VersionResolution
 from brightpath.core.policies import MigrationPolicy, PolicyAction
@@ -698,29 +698,8 @@ def _is_ecoinvent_downgrade(source, target):
     return source.family == target.family == "ecoinvent" and a is not None and b is not None and a > b
 
 
-def _exact_ecoinvent_resources(resources):
-    """Use the declared version in each resource, not its migration-series lookup key."""
-    exact = {}
-    for resource in resources.values():
-        target = resource.get("target_profile", {})
-        if target.get("family") != "ecoinvent":
-            continue
-        for source in resource.get("source_profiles", ()):
-            if source.get("family") == "ecoinvent":
-                exact[source["version"], target["version"]] = resource
-    # The reviewed 3.11 rules were written against the 3.10 series and
-    # independently checked on 3.10.1. Validate against the patch before
-    # taking another step, rather than visiting 3.10 and moving forward.
-    reviewed = exact.get(("3.11", "3.10"))
-    if reviewed and reviewed.get("require_exact_links") and reviewed.get("reverse_policy") == "explicit_only":
-        exact.setdefault(
-            ("3.11", "3.10.1"), {**reviewed, "target_profile": {**reviewed["target_profile"], "version": "3.10.1"}}
-        )
-    return exact
-
-
 def _exact_reverse_steps(axis, source, target, resources, policy, issues, losses):
-    resources = _exact_ecoinvent_resources(resources)
+    resources = exact_ecoinvent_resources(resources)
     model = source.system_model if axis is MigrationAxis.TECHNOSPHERE else None
     current = source.version
     steps = []
