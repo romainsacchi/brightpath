@@ -132,6 +132,17 @@ procurement assumption for calcined petroleum coke, and the exporting
 electricity market in place of unrepresented import routes. The import
 alternative does not reproduce the importer-specific transfer model.
 
+The activity and product rename tables in the
+`ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
+also support older links for specific road, rail and inland water transport
+services. The force option keeps the supplier role, service specification and
+unit, checks the exact target catalogs, and tries the original geography before
+RoW or GLO. It reports geographic proxies separately from same-region renames.
+Across the same 493 axis-specific routes, this recovered 13,842 previously
+omitted link instances across 129 pairs, including 1,584 geographic proxies.
+For 3.13 to 3.10.1 cut-off, all 111 recovered links kept their original
+geography, and an inventory test retained their amounts and uncertainty.
+
 Reverse-route pilot
 ~~~~~~~~~~~~~~~~~~~
 

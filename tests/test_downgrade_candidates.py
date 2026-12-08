@@ -174,3 +174,36 @@ def test_legacy_resource_label_requires_a_unique_older_flow_and_preserves_medium
     assert candidate.flow(("Gold", ground, "kilogram")) is None
     recent = DowngradeCandidates(biosphere=BiosphereCatalog(BiosphereProfile("ecoinvent", "3.6"), {iron}))
     assert recent.flow(("Iron", ground, "kilogram")) is None
+
+
+def test_documented_transport_renames_preserve_service_role_fuel_class_and_unit():
+    lorry = "transport, freight, lorry, 3.5-7.5 metric ton, diesel, EURO 3"
+    legacy_lorry = "transport, freight, lorry 3.5-7.5 metric ton, EURO3"
+    local = (legacy_lorry, legacy_lorry, "RER", "ton kilometer")
+    market = (f"market for {legacy_lorry}", legacy_lorry, "RoW", "ton kilometer")
+    rail = ("transport, passenger train, high-speed", "transport, passenger train", "FR", "person kilometer")
+    target = TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.10.1", "cutoff"), {local, market, rail})
+    index = DowngradeCandidates(technosphere=target)
+    direct = index.supplier((lorry, lorry, "RER", "ton kilometer"))
+    assert direct.identity == local and direct.basis == "documented_transport_rename"
+    wider = index.supplier((f"market for {lorry}", lorry, "RER", "ton kilometer"))
+    assert wider.identity == market and wider.basis == "documented_transport_rename_broader_geography"
+    for unrelated in (lorry.replace("diesel", "electric"), lorry.replace("EURO 3", "EURO 6")):
+        assert index.supplier((unrelated, unrelated, "RER", "ton kilometer")) is None
+    assert index.supplier((lorry, lorry, "RER", "kilometer")) is None
+    assert index.supplier((lorry, lorry, "US", "ton kilometer")) is None
+    assert (
+        index.supplier(
+            (
+                "transport, passenger, train, electric high-speed",
+                "transport, passenger, train, fleet average",
+                "FR",
+                "person kilometer",
+            )
+        ).identity
+        == rail
+    )
+    recent = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.11", "cutoff"), {local})
+    )
+    assert recent.supplier((lorry, lorry, "RER", "ton kilometer")) is None

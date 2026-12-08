@@ -40,6 +40,35 @@ def ecoinvent_release_order(version):
 
 
 MARKET_PREFIXES = ("market for ", "market group for ")
+# Transport renames in the ecoinvent 3.11 Change Report, activity and product tables.
+_DIESEL_LORRY = re.compile(
+    r"transport, freight, lorry, (3\.5-7\.5|7\.5-16|16-32|>32) metric ton, diesel, (EURO [1-6]|unregulated)"
+)
+_LORRY_AGGREGATION = re.compile(
+    r"transport, freight, lorry, all sizes, EURO ([1-6]) to generic market for transport, freight, lorry, unspecified"
+)
+_LEGACY_TRANSPORT_LABELS = {
+    "transport, freight, train, fleet average": "transport, freight train",
+    "transport, freight, train, diesel": "transport, freight train, diesel",
+    "transport, freight, train, diesel, with particle filter": "transport, freight train, diesel, with particle filter",
+    "transport, freight, train, electric": "transport, freight train, electricity",
+    "transport, freight, train, steam": "transport, freight train, steam",
+    "transport, passenger, train, fleet average": "transport, passenger train",
+    "transport, passenger, train, electric high-speed": "transport, passenger train, high-speed",
+    "transport, freight, tractor and trailer, diesel, agricultural": "transport, tractor and trailer, agricultural",
+    "transport, passenger, bus, diesel, regular": "transport, regular bus",
+    "transport, passenger, coach, diesel": "transport, passenger coach",
+    "transport, passenger, tram, electric": "transport, tram",
+    "transport, passenger, trolleybus, electric": "transport, trolleybus",
+    **{
+        f"transport, passenger, train, electric, {suffix}": f"transport, passenger train, {suffix}"
+        for suffix in ("long-distance", "regional", "urban")
+    },
+    **{
+        f"transport, freight, inland waterways, {vessel}, diesel": f"transport, freight, inland waterways, {vessel}"
+        for vessel in ("barge", "barge tanker")
+    },
+}
 # ecoinvent 3.9 split CN-SGCC into these six grids, excluding the separate CN-CSG.
 _SGCC_SUBGRIDS = frozenset({"CN-CCG", "CN-ECGC", "CN-NCGC", "CN-NECG", "CN-NWG", "CN-SWG"})
 _COUNTRY_GRIDS = {
@@ -140,6 +169,17 @@ def _is_ordinary_production(name, product):
     )
 
 
+def _legacy_transport_label(label):
+    prefix = next((prefix for prefix in MARKET_PREFIXES if label.startswith(prefix)), "")
+    suffix = label.removeprefix(prefix)
+    if match := _DIESEL_LORRY.fullmatch(suffix):
+        size, emission_class = match.groups()
+        return f"{prefix}transport, freight, lorry {size} metric ton, {emission_class.replace('EURO ', 'EURO')}"
+    if match := _LORRY_AGGREGATION.fullmatch(suffix):
+        return suffix.replace(f"EURO {match[1]}", f"EURO{match[1]}") if not prefix else label
+    return prefix + _LEGACY_TRANSPORT_LABELS.get(suffix, suffix)
+
+
 @dataclass(frozen=True)
 class DowngradeCandidate:
     identity: TechnosphereIdentity | BiosphereIdentity
@@ -205,6 +245,24 @@ class DowngradeCandidates:
             match = self._supplier_by_reference(identity, source_reference)
             if match:
                 return match
+        if self.technosphere.profile.family == "ecoinvent" and unit in {
+            "ton kilometer",
+            "person kilometer",
+            "kilometer",
+        }:
+            version = ecoinvent_release_order(self.technosphere.profile.version)
+            if version is not None and version < (3, 11):
+                old_name, old_product = map(_legacy_transport_label, (name, product))
+                if (old_name, old_product) != (name, product):
+                    for location in dict.fromkeys((original_location, "RoW", "GLO")):
+                        target = (old_name, old_product, location, unit)
+                        if target in self.technosphere.identities:
+                            basis = (
+                                "documented_transport_rename"
+                                if location == original_location
+                                else "documented_transport_rename_broader_geography"
+                            )
+                            return DowngradeCandidate(target, basis)
         alternatives = self._supplier_geographies.get((name, product, unit), {})
         for location in _broader_supplier_regions(original_location):
             if location in alternatives:
