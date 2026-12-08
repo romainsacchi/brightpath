@@ -25,6 +25,7 @@ from brightpath.background.migration import (
     MigrationAxis,
     MigrationPlan,
     MigrationRouteStep,
+    _exact_ecoinvent_resources,
     _plan_background_migration,
     forward_uvek_contexts,
 )
@@ -919,6 +920,13 @@ def _execution_resources(
     uvek_resource: dict | None,
 ) -> dict[tuple[str, str], dict]:
     resources = dict(standard)
+    exact = _exact_ecoinvent_resources(standard)
+    for step in steps:
+        pair = (step.source_version, step.target_version)
+        if step.direction == "backward":
+            pair = pair[::-1]
+        if pair not in resources and pair in exact and exact[pair].get("name") == step.resource_name:
+            resources[pair] = exact[pair]
     if uvek_resource is None:
         return resources
     for step in steps:

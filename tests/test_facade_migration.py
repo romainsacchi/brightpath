@@ -167,9 +167,9 @@ def test_strict_invalid_target_raises_with_rollback_report(facade_type):
 
 
 def test_reverse_migration_requires_permissive_policy(facade_type):
-    source_context = background("3.11", "3.10")
-    target_context = background("3.10", "3.10")
-    rule = safe_replacement()
+    source_context = background("3.10", "3.10")
+    target_context = background("3.9.1", "3.10")
+    rule = safe_replacement("3.9", "3.10")
     source_identity = technosphere_identity(rule["target"])
     target_identity = technosphere_identity(rule["source"])
     source = inventory(facade_type, source_context, technosphere_exchange(source_identity))

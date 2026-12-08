@@ -14,7 +14,12 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Iterable
 
-from brightpath.background.downgrade_candidates import ecoinvent_migration_range_error, forced_downgrade_contexts
+from brightpath.background.downgrade_candidates import (
+    ecoinvent_migration_range_error,
+    ecoinvent_release_order,
+    forced_downgrade_contexts,
+    previous_ecoinvent_release,
+)
 from brightpath.background.patches import PATCH_VERSIONS, patch_pair, patch_resource
 from brightpath.background.uvek_export import load_uvek_export_resource
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile, VersionResolution
@@ -504,6 +509,16 @@ def _plan_technosphere(
             f"No ecoinvent {source_profile.system_model} technosphere migration resources are packaged.",
         )
         return ()
+    if not uvek_handoff and _is_ecoinvent_downgrade(source_profile, target_profile):
+        return _exact_reverse_steps(
+            axis,
+            source_profile,
+            target_profile,
+            load_technosphere_resources(source_profile.system_model),
+            policy,
+            issues,
+            losses,
+        )
     if source_resolution.migration_series == target_resolution.migration_series:
         if patch_pair(source_profile.version, target_profile.version):
             return _patch_steps(axis, source_profile.version, target_profile.version, issues)
@@ -589,6 +604,16 @@ def _plan_biosphere(
             f"to {target_profile.version}.",
         )
         return ()
+    if not uvek_handoff and _is_ecoinvent_downgrade(source_profile, target_profile):
+        return _exact_reverse_steps(
+            axis,
+            source_profile,
+            target_profile,
+            load_biosphere_resources(),
+            policy,
+            issues,
+            losses,
+        )
     if source_resolution.migration_series == target_resolution.migration_series:
         if patch_pair(source_profile.version, target_profile.version):
             return _patch_steps(axis, source_profile.version, target_profile.version, issues)
@@ -666,6 +691,61 @@ def _plan_uvek_release(axis, source_profile, target_profile, policy, issues, los
         pair = (source_profile.version, target_profile.version)
         return _materialize_steps(axis, ((*pair, "forward"),), {pair: resource}, policy, issues, losses)
     return None
+
+
+def _is_ecoinvent_downgrade(source, target):
+    a, b = ecoinvent_release_order(source.version), ecoinvent_release_order(target.version)
+    return source.family == target.family == "ecoinvent" and a is not None and b is not None and a > b
+
+
+def _exact_ecoinvent_resources(resources):
+    """Use the declared version in each resource, not its migration-series lookup key."""
+    exact = {}
+    for resource in resources.values():
+        target = resource.get("target_profile", {})
+        if target.get("family") != "ecoinvent":
+            continue
+        for source in resource.get("source_profiles", ()):
+            if source.get("family") == "ecoinvent":
+                exact[source["version"], target["version"]] = resource
+    # The reviewed 3.11 rules were written against the 3.10 series and
+    # independently checked on 3.10.1. Validate against the patch before
+    # taking another step, rather than visiting 3.10 and moving forward.
+    reviewed = exact.get(("3.11", "3.10"))
+    if reviewed and reviewed.get("require_exact_links") and reviewed.get("reverse_policy") == "explicit_only":
+        exact.setdefault(
+            ("3.11", "3.10.1"), {**reviewed, "target_profile": {**reviewed["target_profile"], "version": "3.10.1"}}
+        )
+    return exact
+
+
+def _exact_reverse_steps(axis, source, target, resources, policy, issues, losses):
+    resources = _exact_ecoinvent_resources(resources)
+    model = source.system_model if axis is MigrationAxis.TECHNOSPHERE else None
+    current = source.version
+    steps = []
+    while current != target.version:
+        neighbor = previous_ecoinvent_release(current, model)
+        if neighbor is None or ecoinvent_release_order(neighbor) < ecoinvent_release_order(target.version):
+            _unavailable_issue(issues, axis, "route", f"No exact downgrade route from {current} to {target.version}.")
+            break
+        pair = current, neighbor
+        if patch_pair(*pair):
+            steps.extend(_patch_steps(axis, *pair, issues))
+        elif pair in resources or pair[::-1] in resources:
+            direction = "forward" if pair in resources else "backward"
+            steps.extend(_materialize_steps(axis, [(current, neighbor, direction)], resources, policy, issues, losses))
+        else:
+            _unavailable_issue(
+                issues,
+                axis,
+                "route",
+                f"No ordinary migration resource for adjacent ecoinvent releases {current} to {neighbor}. "
+                "Use the explicit forced downgrade option with exact catalogs if appropriate.",
+            )
+            break
+        current = neighbor
+    return tuple(steps)
 
 
 def _target_patch_steps(axis, resolution, issues):

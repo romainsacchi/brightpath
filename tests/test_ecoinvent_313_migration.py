@@ -268,6 +268,27 @@ def test_native_uvek_biosphere_retains_its_existing_312_handoff():
     assert (first.source_version, first.target_version, first.direction) == ("3.12", "3.11", "backward")
 
 
+@pytest.mark.parametrize("policy", [MigrationPolicy.strict(), MigrationPolicy.permissive()])
+def test_ordinary_reverse_visits_the_patch_before_the_base_release(policy):
+    plan = plan_background_migration(context("3.13"), context("3.10"), policy)
+    assert plan.executable
+    for steps in (plan.technosphere_steps, plan.biosphere_steps):
+        assert [(s.source_version, s.target_version) for s in steps] == [
+            ("3.13", "3.12"),
+            ("3.12", "3.11"),
+            ("3.11", "3.10.1"),
+            ("3.10.1", "3.10"),
+        ]
+
+
+@pytest.mark.parametrize("policy", [MigrationPolicy.strict(), MigrationPolicy.permissive()])
+def test_ordinary_reverse_refuses_to_skip_patch_when_adjacent_rule_is_absent(policy):
+    plan = plan_background_migration(context("3.8"), context("3.7"), policy)
+    assert not plan.executable
+    assert not plan.technosphere_steps
+    assert any("3.8 to 3.7.1" in issue.message for issue in plan.report.issues)
+
+
 def test_311_to_exact_3101_preserves_approved_suppliers_and_biosphere_quantities():
     coke = technosphere("hard coal, import from AU", "hard coal", "IN", "kilogram", 2)
     halon = biosphere("Bromochlorodifluoromethane", ("air", "urban air close to ground"), amount=0.25)
@@ -279,8 +300,7 @@ def test_311_to_exact_3101_preserves_approved_suppliers_and_biosphere_quantities
     assert plan.executable
     for steps in (plan.technosphere_steps, plan.biosphere_steps):
         assert [(s.source_version, s.target_version, s.direction) for s in steps] == [
-            ("3.11", "3.10", "forward"),
-            ("3.10", "3.10.1", "forward"),
+            ("3.11", "3.10.1", "forward"),
         ]
     migrated = source.migrate_background(context("3.10.1"))
     assert migrated.context.background == context("3.10.1")
