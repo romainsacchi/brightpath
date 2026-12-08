@@ -13,9 +13,15 @@ from brightpath.background.downgrade_candidates import (
     ecoinvent_migration_range_error,
     ecoinvent_release_order,
     forced_downgrade_context_error,
+    previous_ecoinvent_release,
 )
 from brightpath.background.forced_downgrade import KINDS, _choose, _correspondence_maps, _identity, _read_catalog
-from brightpath.background.local_suppliers import _read_supplier, _supplier_directory, _supplier_file
+from brightpath.background.local_suppliers import (
+    _read_supplier,
+    _restore_archived_biosphere_labels,
+    _supplier_directory,
+    _supplier_file,
+)
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile
 
 
@@ -36,6 +42,7 @@ class _SourceArchive:
         self.technosphere = _read_catalog(provider, "technosphere", source.technosphere)
         self.biosphere = _read_catalog(provider, "biosphere", source.biosphere)
         self.by_reference = {ref: key for key, ref in self.technosphere.references.items()}
+        self.biosphere_by_reference = {ref: key for key, ref in self.biosphere.references.items()}
         self.snapshot = snapshot
         self.records = {}
 
@@ -57,6 +64,7 @@ class _SourceArchive:
             )
         except (OSError, ValueError, TypeError):
             return "invalid_local_file"
+        _restore_archived_biosphere_labels(dataset, self.biosphere_by_reference)
         meta = dataset["ecospold2"]
         return _SupplierEvidence(
             path,
@@ -73,7 +81,8 @@ class _SourceArchive:
 def _supplier_matches(new, old, index=None):
     if index is None:
         index = DowngradeCandidates(technosphere=old)
-    rules = _correspondence_maps(new.profile, old.profile, "technosphere")
+    adjacent = previous_ecoinvent_release(new.profile.version, new.profile.system_model) == old.profile.version
+    rules = _correspondence_maps(new.profile, old.profile, "technosphere", adjacent_only=adjacent)
     return {key: _choose(index, key, "technosphere", rules, new.references.get(key)) for key in new.identities}
 
 
@@ -155,7 +164,8 @@ def _audit_route(archive, source, target, provider, *, retain_source_biosphere):
     index = DowngradeCandidates(technosphere=old, biosphere=old_bio)
     matches = _supplier_matches(new, old, index)
     gaps = {key for key, match in matches.items() if match is None}
-    bio_rules = _correspondence_maps(new_bio.profile, old_bio.profile, "biosphere")
+    adjacent_bio = previous_ecoinvent_release(new_bio.profile.version) == old_bio.profile.version
+    bio_rules = _correspondence_maps(new_bio.profile, old_bio.profile, "biosphere", adjacent_only=adjacent_bio)
     flows = {
         key: _choose(index, key, "biosphere", bio_rules, new_bio.references.get(key)) for key in new_bio.identities
     }

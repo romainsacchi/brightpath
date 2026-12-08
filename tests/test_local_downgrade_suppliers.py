@@ -602,6 +602,9 @@ def test_archive_restores_biosphere_whitespace_only_with_matching_uuid(tmp_path,
         local_supplier_archives={"3.13": directory},
     )
     assert result.succeeded is expected
+    screening, paths = audit_local_supplier_coverage(directory, source, target, provider, retain_source_biosphere=True)
+    assert (path.resolve() in paths) is expected
+    assert screening["usable_local_suppliers"] == (2 if expected else 1)
     if not expected:
         assert result.value is inventory
         return
