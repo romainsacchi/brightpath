@@ -4,6 +4,8 @@ import sys
 from pathlib import Path
 
 from brightpath import DATA_DIR
+from brightpath.background.catalogs import PackageCatalogProvider
+from brightpath.core.context import BiosphereProfile
 from brightpath.migrations.engine import _biosphere_match_specification, _biosphere_matches
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "enrich_biosphere_migration_sources.py"
@@ -28,6 +30,7 @@ def source_rules(payload: dict):
 def test_every_packaged_biosphere_source_has_a_unique_uuid_independent_identity():
     standard_directory = DATA_DIR / "migrations" / "ecoinvent" / "biosphere"
 
+    catalogs = PackageCatalogProvider()
     for path in biosphere_resource_paths():
         payload = json.loads(path.read_text(encoding="utf-8"))
         identities = []
@@ -40,7 +43,15 @@ def test_every_packaged_biosphere_source_has_a_unique_uuid_independent_identity(
                 assert isinstance(source.get("uuid"), str) and source["uuid"]
             identities.append((source["name"], tuple(source["categories"]), source["unit"]))
 
-        assert identities
+        if not identities:
+            # An explicitly reviewed identity-only downgrade is backed by the exact catalogs.
+            assert payload["reverse_policy"] == "explicit_only"
+            assert payload["require_exact_links"] is True
+            source, target = (
+                catalogs.load_biosphere(BiosphereProfile("ecoinvent", payload[key].split("-")[1]))
+                for key in ("source_id", "target_id")
+            )
+            assert source.identities & target.identities
         assert len(identities) == len(set(identities))
 
 
