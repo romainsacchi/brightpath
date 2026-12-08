@@ -69,6 +69,43 @@ _LEGACY_TRANSPORT_LABELS = {
         for vessel in ("barge", "barge tanker")
     },
 }
+# Tables 79–80 of the 3.11 Change Report. Table 81 changed the fate of other
+# scrap flows and is not a rename from disposal to recycling.
+_METAL_WASTE_TYPES = (
+    ("", ("aluminium", "copper", "steel", "tin sheet"), ("municipal incineration", "municipal incineration FAE")),
+    ("", ("steel",), ("inert material landfill",)),
+    ("", ("tin sheet",), ("sanitary landfill",)),
+    ("bottom ash, MSWI, ", ("aluminium", "copper", "steel", "tin sheet"), ("slag compartment",)),
+    ("bottom ash, MSWI[F], ", ("aluminium", "copper", "steel", "tin sheet"), ("slag compartment",)),
+    ("bottom ash, MSWI-WWT-SLF, ", ("tin sheet",), ("slag compartment",)),
+    ("leachate, SLF, ", ("tin sheet",), ("wastewater treatment",)),
+    ("residues, MSWI, ", ("tin sheet",), ("residual material landfill",)),
+    ("residues, MSWI[F], ", ("tin sheet",), ("residual material landfill",)),
+    ("residues, MSWI-WWT-SLF, ", ("tin sheet",), ("residual material landfill",)),
+    ("sewage sludge, 70% water, WWT-SLF, ", ("tin sheet",), ("municipal incineration",)),
+    ("sewage sludge, 97% water, WWT-SLF, ", ("tin sheet",), ("landfarming",)),
+)
+_METAL_WASTE_PRODUCTS = {
+    f"{prefix}waste {metal}": f"{prefix}scrap {metal}"
+    for prefix, metals, _methods in _METAL_WASTE_TYPES
+    for metal in metals
+}
+_METAL_WASTE_ACTIVITIES = {
+    # Older aluminium markets distinguished waste for landfill and scrap for
+    # incineration. The report renames the incinerators, not the generic market.
+    **{
+        f"market for {new}": f"market for {old}"
+        for new, old in _METAL_WASTE_PRODUCTS.items()
+        if new != "waste aluminium"
+    },
+    **{
+        f"treatment of {prefix}waste {metal}, {method}": f"treatment of {prefix}scrap {metal}, {method}"
+        for prefix, metals, methods in _METAL_WASTE_TYPES
+        for metal in metals
+        for method in methods
+    },
+}
+
 # ecoinvent 3.9 split CN-SGCC into these six grids, excluding the separate CN-CSG.
 _SGCC_SUBGRIDS = frozenset({"CN-CCG", "CN-ECGC", "CN-NCGC", "CN-NECG", "CN-NWG", "CN-SWG"})
 _COUNTRY_GRIDS = {
@@ -192,6 +229,7 @@ class DowngradeCandidates:
     def __init__(self, *, technosphere=None, biosphere=None):
         self.technosphere = technosphere
         self.biosphere = biosphere
+        self._legacy_311_labels = False
         self._supplier_geographies = defaultdict(dict)
         self._markets = defaultdict(list)
         self._truncated_markets = defaultdict(list)
@@ -203,6 +241,10 @@ class DowngradeCandidates:
         self._biosphere_compartments = defaultdict(list)
         self._biosphere_elements = defaultdict(list)
         if technosphere is not None:
+            version = ecoinvent_release_order(technosphere.profile.version)
+            self._legacy_311_labels = (
+                technosphere.profile.family == "ecoinvent" and version is not None and version < (3, 11)
+            )
             for name, product, location, unit in sorted(technosphere.identities):
                 identity = (name, product, location, unit)
                 self._supplier_geographies[name, product, unit][location] = identity
@@ -245,24 +287,9 @@ class DowngradeCandidates:
             match = self._supplier_by_reference(identity, source_reference)
             if match:
                 return match
-        if self.technosphere.profile.family == "ecoinvent" and unit in {
-            "ton kilometer",
-            "person kilometer",
-            "kilometer",
-        }:
-            version = ecoinvent_release_order(self.technosphere.profile.version)
-            if version is not None and version < (3, 11):
-                old_name, old_product = map(_legacy_transport_label, (name, product))
-                if (old_name, old_product) != (name, product):
-                    for location in dict.fromkeys((original_location, "RoW", "GLO")):
-                        target = (old_name, old_product, location, unit)
-                        if target in self.technosphere.identities:
-                            basis = (
-                                "documented_transport_rename"
-                                if location == original_location
-                                else "documented_transport_rename_broader_geography"
-                            )
-                            return DowngradeCandidate(target, basis)
+        if self._legacy_311_labels:
+            if candidate := self._documented_311_supplier_rename(identity):
+                return candidate
         alternatives = self._supplier_geographies.get((name, product, unit), {})
         for location in _broader_supplier_regions(original_location):
             if location in alternatives:
@@ -283,6 +310,26 @@ class DowngradeCandidates:
                     truncated = self._truncated_markets.get((product, unit, location), ())
                     if len(truncated) == 1:
                         return DowngradeCandidate(truncated[0], "same_product_legacy_truncated_market")
+        return None
+
+    def _documented_311_supplier_rename(self, identity):
+        name, product, original_location, unit = identity
+        if unit in {"ton kilometer", "person kilometer", "kilometer"}:
+            old_name, old_product = map(_legacy_transport_label, (name, product))
+            basis = "documented_transport_rename"
+        elif unit in {"kilogram", "cubic meter"} and name in _METAL_WASTE_ACTIVITIES:
+            old_name = _METAL_WASTE_ACTIVITIES[name]
+            old_product = _METAL_WASTE_PRODUCTS.get(product, product)
+            basis = "documented_metal_waste_rename"
+        else:
+            return None
+        if (old_name, old_product) == (name, product):
+            return None
+        for location in dict.fromkeys((original_location, "RoW", "GLO")):
+            target = (old_name, old_product, location, unit)
+            if target in self.technosphere.identities:
+                method = basis if location == original_location else f"{basis}_broader_geography"
+                return DowngradeCandidate(target, method)
         return None
 
     def _supplier_by_reference(self, identity, source_reference):

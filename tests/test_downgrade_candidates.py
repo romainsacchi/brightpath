@@ -207,3 +207,43 @@ def test_documented_transport_renames_preserve_service_role_fuel_class_and_unit(
         technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.11", "cutoff"), {local})
     )
     assert recent.supplier((lorry, lorry, "RER", "ton kilometer")) is None
+
+
+def test_documented_metal_waste_rename_keeps_treatment_and_feedstock():
+    old_steel = ("treatment of scrap steel, inert material landfill", "scrap steel", "RoW", "kilogram")
+    old_leachate = (
+        "treatment of leachate, SLF, scrap tin sheet, wastewater treatment",
+        "leachate, SLF, scrap tin sheet",
+        "EC",
+        "cubic meter",
+    )
+    old_sludge_output = (
+        "treatment of sewage sludge, 97% water, WWT-SLF, scrap tin sheet, landfarming",
+        "organic nitrogen fertiliser, as N",
+        "GLO",
+        "kilogram",
+    )
+    old_recycling = ("treatment of scrap steel, recycling", "scrap steel", "RoW", "kilogram")
+    scrap_market = ("market for scrap aluminium", "scrap aluminium", "CH", "kilogram")
+    waste_market = ("market for waste aluminium", "waste aluminium", "RoW", "kilogram")
+    previously_named = {old_steel, old_leachate, old_sludge_output, old_recycling, scrap_market, waste_market}
+    index = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.10.1", "cutoff"), previously_named)
+    )
+    leachate = tuple(part.replace("scrap tin sheet", "waste tin sheet") for part in old_leachate)
+    assert index.supplier(leachate).identity == old_leachate
+    assert index.supplier(leachate).basis == "documented_metal_waste_rename"
+    sludge = tuple(part.replace("scrap tin sheet", "waste tin sheet") for part in old_sludge_output)
+    assert index.supplier(sludge).identity == old_sludge_output
+    steel = ("treatment of waste steel, inert material landfill", "waste steel", "CH", "kilogram")
+    proxy = index.supplier(steel)
+    assert proxy.identity == old_steel and proxy.basis == "documented_metal_waste_rename_broader_geography"
+    assert index.supplier((steel[0].replace("inert material landfill", "recycling"), *steel[1:])) is None
+    assert index.supplier((steel[0].replace("inert material", "sanitary"), *steel[1:])) is None
+    assert index.supplier((steel[0], "iron scrap, unsorted", *steel[2:])) is None
+    assert index.supplier((*steel[:3], "cubic meter")) is None
+    assert index.supplier((*waste_market[:2], "CH", "kilogram")).identity == waste_market
+    recent = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.11", "cutoff"), previously_named)
+    )
+    assert recent.supplier(leachate) is None

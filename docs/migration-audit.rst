@@ -143,6 +143,18 @@ omitted link instances across 129 pairs, including 1,584 geographic proxies.
 For 3.13 to 3.10.1 cut-off, all 111 recovered links kept their original
 geography, and an inventory test retained their amounts and uncertainty.
 
+Section 11.9 of the same change report distinguishes renamed metal-waste
+disposal flows from by-products whose fate changed to recycling. The force
+option only reverses the documented disposal names. It keeps the metal,
+treatment method, unit and reference output, including cases where a treatment
+has a separate co-product. It does not substitute a recycling supplier or
+collapse the older aluminium markets for landfill and incineration into one.
+Across 129 pairs, this recovered 2,256 previously omitted link instances,
+including 330 geographic proxies, without replacing earlier choices.
+A 3.13 to 3.10.1 inventory test verified 159 same-region links across
+cut-off, consequential, APOS and EN15804, with no changes to amounts or
+uncertainty.
+
 Reverse-route pilot
 ~~~~~~~~~~~~~~~~~~~
 
