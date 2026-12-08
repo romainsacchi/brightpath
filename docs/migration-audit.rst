@@ -159,6 +159,29 @@ The average-wastewater scenario recovered 64 cut-off, 42 consequential,
 and uncertainty in an inventory test. These are opt-in approximations and
 are not included in the automatic coverage audit.
 
+For the `new 3.13 electric-vehicle packs <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.13/Change%20Report%20v3.13.pdf#page=50>`_,
+a separate scenario replaces a kilogram of the 75 or 100 kWh pack with a
+kilogram of an older assembled battery of the same chemistry. Markets remain
+markets and production datasets remain production datasets. This scenario
+does not preserve capacity, energy density, or pack design. Do not use it
+to compare results per kWh of battery capacity.
+
+.. code-block:: bash
+
+   python -m scripts.review_downgrade_battery_packs --target 3.12 \
+     --system-model cutoff --output batteries-3.13-to-3.12.json
+
+Apply the output through ``--downgrade-overrides``. Missing chemistries
+remain unresolved. The scenario recovered 720 pack link instances across
+27 tested version and model pairs from 3.13 to releases between 3.8 and
+3.12. All links retained their original amounts and uncertainty in
+inventory tests.
+
+Standalone modules are not mapped to cells or packs. In the linked 3.13
+cut-off archive, all 132 input links of the 12 module production datasets
+had exact 3.12 counterparts. That checks the inputs for a possible local
+module inventory, not the module supplier links themselves.
+
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
 also support older links for specific road, rail and inland water transport
