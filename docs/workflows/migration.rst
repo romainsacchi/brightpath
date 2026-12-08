@@ -258,6 +258,33 @@ Python callers can pass a ``DowngradeOverrides`` instance from
 ``brightpath.core.downgrade`` as ``MigrationPolicy(downgrade_overrides=...,
 force_ecoinvent_downgrade=True, require_complete_downgrade=True)``.
 
+
+Using publisher renames
+~~~~~~~~~~~~~~~~~~~~~~~
+
+For a catalogue-scale review, generate a local override bundle from the
+publisher's correspondence workbook. This example uses the official
+`3.10.1 to 3.11 correspondence <https://support.ecoinvent.org/ecoinvent-version-3.11>`_.
+Run this from a BrightPath checkout with ``openpyxl`` installed.
+
+.. code-block:: bash
+
+   python -m scripts.review_downgrade_correspondence correspondence.xlsx \
+     --source 3.11 --target 3.10.1 --system-model cutoff --output reviewed.json
+
+Provide multiple workbooks to trace a longer chain. The script requires
+an exact catalog for each release used in a chain. It accepts only
+catalog-verified one-to-one renames with an unchanged product, unit,
+location and activity type. Both the publisher's direct-match or
+same-dataset flag and an unscaled replacement amount are required. Where an
+older workbook does not publish product UUIDs, the exact product name must
+stay the same and any UUIDs available in both catalogs must agree. Merges, splits, deleted
+suppliers, and conflicting chains do not yield overrides. The script
+reports newly resolved links and replacements of weaker fallbacks. It
+writes a rule file only if the result is non-empty. Review the generated
+file before passing it to ``--downgrade-overrides``. Nothing is added to
+BrightPath's built-in catalogs or rules.
+
 Biosphere identity disambiguation
 ----------------------------------
 

@@ -11,7 +11,7 @@ from .context import BackgroundContext, BiosphereProfile, TechnosphereProfile
 def _text(value):
     if not isinstance(value, str) or not value.strip():
         raise ValueError("Expected non-empty text in a downgrade override.")
-    return value.strip()
+    return value
 
 
 def _identity(axis, value):
@@ -43,7 +43,7 @@ class DowngradeOverride:
         origin, target = (_identity(self.axis, value) for value in (self.source, self.target))
         object.__setattr__(self, "source", origin)
         object.__setattr__(self, "target", target)
-        object.__setattr__(self, "rationale", _text(self.rationale))
+        object.__setattr__(self, "rationale", _text(self.rationale).strip())
         factor = self.amount_factor
         if factor is None and origin[-1] != target[-1]:
             raise ValueError("Changing a downgrade exchange unit requires an explicit amount_factor.")
