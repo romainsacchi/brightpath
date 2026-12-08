@@ -47,12 +47,27 @@ The older packaged edges show why a blanket inverse is unsuitable. A static
 collision scan of the pre-3.13 resources found 453 technosphere and 26
 biosphere reverse targets without a declared preference, before taking
 separate proxy approvals into account. There were five technosphere collisions
-in the 3.11 to 3.12 resource alone. A sensible next pilot is 3.12 to 3.11:
-24,878 of 26,533 supplier identities and 9,783 of 9,850 biosphere identities
-are already shared. Applying the same conservative filter identifies three
-additional supplier candidates for review. These figures are a catalog
-screening, not an implemented downgrade. Scan each exact catalog pair
-independently before changing any legacy behavior.
+in the 3.11 to 3.12 resource alone. The explicit 3.12 to 3.11 downgrade
+keeps 24,878 shared supplier identities and 9,783 shared biosphere identities.
+Of three replacement candidates, two cotton yarn activities are documented
+renames. The names used in 3.11 suggest ring spinning, but ecoinvent confirms
+that both inventories already modelled a mix of spinning technologies. The
+third candidate, solution-polymerized polybutadiene, replaces an aggregated
+inventory and was withheld. The source is the
+`ecoinvent 3.12 change report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf>`_,
+section 5 and table 56.
+
+This brings the 3.12 downgrade to 24,880 of 26,533 supplier identities and
+9,783 of 9,850 biosphere identities. Existing UVEK handoffs retain their
+legacy scope rather than inheriting this new selection of replacements.
+Comparing 120 UVEK plans before and after this change produced the same
+resource steps, policy findings and availability decisions.
+
+The next older endpoint, 3.10.1 cut-off, warrants a separate review. Against
+the 3.11 catalogs it shares 22,480 of 25,412 supplier identities but only
+4,346 of 9,795 biosphere identities. The technical filter finds 122 supplier
+replacement candidates from the adjacent upgrade. Neither the candidate
+matches nor the unmatched biosphere flows are approved by this screening.
 
 The canonical ecoinvent 3.10 biosphere bridge is validated independently of
 heuristic supplier consent. Its publisher UUID or reviewed chemical-synonym

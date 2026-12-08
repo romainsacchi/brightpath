@@ -254,6 +254,11 @@ Migration boundaries
   correspondences. New-only or ambiguous links without an exact supported
   target stop conversion under both policies. These checks establish valid
   links, not matching production inventories or impact scores.
+* The explicit 3.12 to 3.11 step keeps 24,878 shared supplier identities and
+  9,783 shared biosphere identities, plus two documented cotton yarn renames.
+  It does not substitute the older aggregated polybutadiene inventory for
+  the 3.12 solution-polymerization process. Pre-existing UVEK handoffs
+  retain their own rules and loss policies.
 * Forward resources can contain deletion rules. A route is not rejected merely
   because such rules exist: deletion policy is applied during execution only
   when a rule matches an inventory exchange. Strict policy then rolls back;

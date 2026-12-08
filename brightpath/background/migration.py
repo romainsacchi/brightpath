@@ -180,7 +180,7 @@ def plan_background_migration(
     return _plan_background_migration(source, target, policy, compose_uvek_import=True)
 
 
-def _plan_background_migration(source, target, policy, *, compose_uvek_import=False):
+def _plan_background_migration(source, target, policy, *, compose_uvek_import=False, uvek_handoff=False):
     if not isinstance(source, BackgroundContext):
         raise TypeError("source must be a BackgroundContext.")
     if not isinstance(target, BackgroundContext):
@@ -214,10 +214,24 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
             technosphere_steps = ()
         else:
             technosphere_steps = _plan_technosphere(
-                source, target, source_technosphere_resolution, target_technosphere_resolution, policy, issues, losses
+                source,
+                target,
+                source_technosphere_resolution,
+                target_technosphere_resolution,
+                policy,
+                issues,
+                losses,
+                uvek_handoff=uvek_handoff,
             )
         biosphere_steps = _plan_biosphere(
-            source, target, source_biosphere_resolution, target_biosphere_resolution, policy, issues, losses
+            source,
+            target,
+            source_biosphere_resolution,
+            target_biosphere_resolution,
+            policy,
+            issues,
+            losses,
+            uvek_handoff=uvek_handoff or source.technosphere.family != target.technosphere.family,
         )
     report = StageReport(
         stage=StageKind.MIGRATION_PLANNING,
@@ -298,7 +312,7 @@ def _plan_forward_uvek_contexts(contexts, policy, issues, losses):
     technosphere_steps = []
     biosphere_steps = []
     for source, target in zip(contexts[:-1], contexts[1:], strict=True):
-        plan = _plan_background_migration(source, target, policy)
+        plan = _plan_background_migration(source, target, policy, uvek_handoff=True)
         issues.extend(plan.report.issues)
         losses.extend(plan.report.losses)
         technosphere_steps.extend(plan.technosphere_steps)
@@ -314,6 +328,8 @@ def _plan_technosphere(
     policy: MigrationPolicy,
     issues: list[Issue],
     losses: list[Loss],
+    *,
+    uvek_handoff: bool = False,
 ) -> tuple[MigrationRouteStep, ...]:
     source_profile = source.technosphere
     target_profile = target.technosphere
@@ -368,6 +384,7 @@ def _plan_technosphere(
                     policy,
                     issues,
                     losses,
+                    uvek_handoff=True,
                 )
             _unavailable_issue(
                 issues,
@@ -417,6 +434,8 @@ def _plan_technosphere(
         return ()
 
     resources = load_technosphere_resources(source_profile.system_model)
+    if uvek_handoff:
+        resources = _uvek_handoff_resources(resources)
     steps = _resolve_steps(
         axis,
         source_resolution.migration_series,
@@ -437,6 +456,8 @@ def _plan_biosphere(
     policy: MigrationPolicy,
     issues: list[Issue],
     losses: list[Loss],
+    *,
+    uvek_handoff: bool = False,
 ) -> tuple[MigrationRouteStep, ...]:
     source_profile = source.biosphere
     target_profile = target.biosphere
@@ -456,9 +477,9 @@ def _plan_biosphere(
             biosphere=BiosphereProfile("ecoinvent", "3.10"),
         )
         resolution = hub.biosphere.resolve_migration_series()
-        return _plan_biosphere(source, hub, source_resolution, resolution, policy, issues, losses) + _plan_biosphere(
-            hub, target, resolution, target_resolution, policy, issues, losses
-        )
+        return _plan_biosphere(
+            source, hub, source_resolution, resolution, policy, issues, losses, uvek_handoff=True
+        ) + _plan_biosphere(hub, target, resolution, target_resolution, policy, issues, losses, uvek_handoff=True)
     if (
         source.technosphere.family == "ecoinvent"
         and target.technosphere.family == "uvek"
@@ -498,6 +519,8 @@ def _plan_biosphere(
         return ()
 
     resources = load_biosphere_resources()
+    if uvek_handoff:
+        resources = _uvek_handoff_resources(resources)
     try:
         steps = _resolve_steps(
             axis,
@@ -587,6 +610,18 @@ def _patch_steps(axis, source, target, issues):
         )
     )
     return (MigrationRouteStep(axis, source, target, "forward", resource["name"]),)
+
+
+def _uvek_handoff_resources(resources):
+    """Retain previously reviewed UVEK handoffs where a legacy inverse existed."""
+    return {
+        pair: resource
+        for pair, resource in resources.items()
+        if not (
+            resource.get("require_exact_links")
+            and resources.get(pair[::-1], {}).get("reverse_policy") == "infer_with_policy"
+        )
+    }
 
 
 class _BiosphereRouteGap(Exception):

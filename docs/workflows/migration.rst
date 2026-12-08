@@ -154,6 +154,9 @@ Use an explicit reverse resource when one is available. The ecoinvent cut-off
 correspondences. Select 3.13 as the source and 3.12 as the target in the usual
 migration workflow. Any unmatched external link stops the operation, even
 in permissive mode, and the report identifies the exchange to review.
+The next explicit step, 3.12 to 3.11, follows the same policy. Requesting
+3.13 to 3.11 runs both steps and rolls back if either step finds an
+unresolved link.
 
 Some older ecoinvent routes infer a reverse step by reversing an upgrade.
 Those steps remain policy-controlled:

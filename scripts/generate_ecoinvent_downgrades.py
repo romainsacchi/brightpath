@@ -1,4 +1,4 @@
-"""Generate the conservative, explicit ecoinvent 3.13 to 3.12 edges."""
+"""Generate the conservative, explicit ecoinvent cut-off downgrade edges."""
 
 import json
 from collections import Counter
@@ -9,6 +9,11 @@ from brightpath.background import PackageCatalogProvider
 from brightpath.core.context import TechnosphereProfile
 from brightpath.migrations.resources import load_technosphere_resources
 from brightpath.units import normalize_unit
+
+REVIEWED_312_RENAMES = {
+    "yarn production, cotton, spinning, for knitting",
+    "yarn production, cotton, spinning, for weaving",
+}
 
 
 def identity(side):
@@ -42,12 +47,20 @@ def reverse_replacements(forward, older, newer):
     return sorted(replacements, key=lambda rule: identity(rule["source"]))
 
 
-def main(directory):
+def write_downgrade(directory, newer_version, older_version, approved_names=None):
     provider = PackageCatalogProvider()
-    older, newer = (provider.load_technosphere(TechnosphereProfile("ecoinvent", v, "cutoff")) for v in ("3.12", "3.13"))
-    forward = load_technosphere_resources("cutoff")[("3.12", "3.13")]
-    for kind, replacements in (("cutoff", reverse_replacements(forward, older, newer)), ("biosphere", [])):
-        source_id, target_id = f"ecoinvent-3.13-{kind}", f"ecoinvent-3.12-{kind}"
+    older, newer = (
+        provider.load_technosphere(TechnosphereProfile("ecoinvent", v, "cutoff"))
+        for v in (older_version, newer_version)
+    )
+    forward = load_technosphere_resources("cutoff")[(older_version, newer_version)]
+    replacements = reverse_replacements(forward, older, newer)
+    if approved_names is not None:
+        replacements = [r for r in replacements if r["source"]["name"] in approved_names]
+        if {r["source"]["name"] for r in replacements} != approved_names:
+            raise ValueError("The approved downgrade names no longer match the exact catalog evidence.")
+    for kind, rules in (("cutoff", replacements), ("biosphere", [])):
+        source_id, target_id = f"ecoinvent-{newer_version}-{kind}", f"ecoinvent-{older_version}-{kind}"
         resource = {
             "name": f"{source_id}-{target_id}",
             "description": "Conservative downgrade. Only exact shared identities and independently selected rules are used.",
@@ -57,7 +70,7 @@ def main(directory):
             "require_exact_links": True,
             "licenses": forward["licenses"],
             "contributors": forward["contributors"],
-            "replace": replacements,
+            "replace": rules,
             "disaggregate": [],
             "delete": [],
         }
@@ -66,4 +79,6 @@ def main(directory):
 
 
 if __name__ == "__main__":
-    main(Path(DATA_DIR) / "migrations")
+    directory = Path(DATA_DIR) / "migrations"
+    write_downgrade(directory, "3.13", "3.12")
+    write_downgrade(directory, "3.12", "3.11", REVIEWED_312_RENAMES)

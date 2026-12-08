@@ -22,7 +22,6 @@ from brightpath.background.migration import (
     MigrationRouteStep,
     _plan_background_migration,
     forward_uvek_contexts,
-    plan_background_migration,
 )
 from brightpath.background.omissions import _apply_technosphere_deletions
 from brightpath.background.patches import compatibility_resource, patch_pair, patch_resource
@@ -118,12 +117,17 @@ def _execute_background_migration(
     *,
     authored_resources=False,
     exact_uvek_source=False,
+    uvek_handoff=False,
 ):
     _validate_arguments(document, target, provider, policy)
     foreground_targets = _foreground_targets(foreground_technosphere_targets)
     source = document.context.background
     stages: list[StageReport] = []
-    planner = _plan_background_migration if authored_resources else plan_background_migration
+
+    def planner(source, target, policy):
+        return _plan_background_migration(
+            source, target, policy, compose_uvek_import=not authored_resources, uvek_handoff=uvek_handoff
+        )
 
     # A model mismatch is a route constraint, independent of link validation.
     # Refuse it before loading catalogs or materializing foreground helpers.
@@ -193,6 +197,7 @@ def _execute_background_migration(
                 foreground_targets,
                 authored_resources=True,
                 exact_uvek_source=candidate.context.background.technosphere == UVEK_IMPORT_SOURCE,
+                uvek_handoff=True,
             )
             stages.extend(segment.report.stages)
             if segment.report.has_errors:
@@ -237,7 +242,9 @@ def _execute_background_migration(
         stages.extend(first.report.stages)
         if first.report.has_errors:
             return _result(document, source, target, policy, stages, committed=False)
-        second = execute_background_migration(first.value, target, provider, policy, foreground_targets)
+        second = _execute_background_migration(
+            first.value, target, provider, policy, foreground_targets, uvek_handoff=True
+        )
         stages.extend(second.report.stages)
         return _result(
             document if second.report.has_errors else second.value,

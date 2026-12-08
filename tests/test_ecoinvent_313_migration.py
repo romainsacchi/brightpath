@@ -1,4 +1,4 @@
-"""ecoinvent 3.12 -> 3.13 cut-off and biosphere migration resources."""
+"""Recent ecoinvent cut-off and biosphere migration resources."""
 
 import json
 import math
@@ -210,6 +210,61 @@ def test_downgrade_refuses_ambiguous_or_unmatched_links_even_under_permissive_po
     with pytest.raises(MigrationError):
         source.migrate_background(context("3.12"), policy=MigrationPolicy.permissive())
     assert source.data == before
+
+
+@pytest.mark.parametrize("use", ["knitting", "weaving"])
+def test_312_downgrade_accepts_the_documented_yarn_rename(use):
+    source = inventory(
+        "3.12", technosphere(f"yarn production, cotton, spinning, for {use}", "yarn, cotton", "GLO", "kilogram", 3)
+    )
+    result = source.migrate_background(context("3.11"))
+    exchange = result.data[0]["exchanges"][1]
+    assert exchange["name"] == f"yarn production, cotton, ring spinning, for {use}"
+    assert exchange["amount"] == 3
+    assert not result.validate().has_errors
+
+
+@pytest.mark.parametrize(
+    "exchange",
+    [
+        technosphere("polybutadiene production, solution polymerization", "polybutadiene", "RER", "kilogram"),
+        technosphere(
+            "aluminium production, primary, ingot",
+            "aluminium, primary, ingot",
+            "IAI Area, Western and Central Europe",
+            "kilogram",
+        ),
+        biosphere("1,1,2,2-Tetrafluoroethene", ("air",)),
+    ],
+)
+def test_312_downgrade_does_not_use_unverified_replacements_or_proxies(exchange):
+    source = inventory("3.12", exchange)
+    before = source.data
+    with pytest.raises(MigrationError):
+        source.migrate_background(context("3.11"), policy=MigrationPolicy.permissive())
+    assert source.data == before
+
+
+def test_two_reviewed_downgrades_compose_in_strict_mode():
+    source = inventory("3.13", biosphere("Carbon dioxide, fossil", ("air",), amount=1))
+    plan = plan_background_migration(context("3.13"), context("3.11"))
+    assert plan.executable
+    for steps in (plan.technosphere_steps, plan.biosphere_steps):
+        assert [(s.source_version, s.target_version, s.direction) for s in steps] == [
+            ("3.13", "3.12", "forward"),
+            ("3.12", "3.11", "forward"),
+        ]
+    assert source.migrate_background(context("3.11")).data == source.data
+
+
+def test_native_uvek_biosphere_retains_its_existing_312_handoff():
+    technosphere = TechnosphereProfile("uvek", "2026", "cutoff")
+    native = BackgroundContext(technosphere, BiosphereProfile("uvek", "2026"))
+    source = BackgroundContext(technosphere, BiosphereProfile("ecoinvent", "3.12"))
+    plan = plan_background_migration(source, native, MigrationPolicy.permissive())
+    assert plan.executable
+    first = plan.biosphere_steps[0]
+    assert (first.source_version, first.target_version, first.direction) == ("3.12", "3.11", "backward")
 
 
 def test_existing_uvek_biosphere_export_can_append_the_313_step():

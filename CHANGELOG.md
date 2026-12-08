@@ -6,6 +6,9 @@ All notable changes to this project will be documented in this file.
 - Add an explicit ecoinvent 3.13 to 3.12 cut-off downgrade for exact shared
   links and seven same-product, same-region correspondences. Reject unresolved
   links under both strict and permissive policies.
+- Add an explicit ecoinvent 3.12 to 3.11 cut-off downgrade for shared links
+  and two documented cotton yarn renames. It can follow the 3.13 downgrade
+  without using an inferred inverse.
 
 - Add the ecoinvent 3.12 to 3.13 cut-off migration and exact 3.13 reference catalog.
   Keep still-valid suppliers and leave unresolved market splits and emission

@@ -1895,7 +1895,7 @@ Generation scripts, source hashes and the validation report are kept with the co
 
 The explicit downgrade resources retain the license and contributors of the
 3.12 to 3.13 resources. Generate them with
-`python -m scripts.generate_ecoinvent_313_downgrade` and regenerate the
+`python -m scripts.generate_ecoinvent_downgrades` and regenerate the
 migration manifest. The generator uses the packaged directional upgrades and
 exact 3.12 and 3.13 cut-off catalogs. It selects only unique, unscaled
 supplier correspondences whose product UUID, geography and unit are unchanged
@@ -1903,3 +1903,13 @@ and whose source and destination identities are not independently present in the
 other release. Shared biosphere identities retain their original compartments
 and UUIDs. There are no reverse biosphere replacements, unit conversions,
 aggregations or deletions in this downgrade.
+
+## Ecoinvent 3.12 to 3.11
+
+The same generator uses the 3.11 to 3.12 resources and exact cut-off catalogs.
+Table 56 of the [ecoinvent 3.12 change report](https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=151)
+documents both cotton yarn renames and confirms that their older inventories
+already represent mixes of spinning technologies. Only those two replacements
+are enabled. Section 5 records that aggregated polybutadiene data were replaced
+with unit-process data, so the solution-polymerization process is not
+downgraded to the older generic activity. No biosphere replacement is enabled.

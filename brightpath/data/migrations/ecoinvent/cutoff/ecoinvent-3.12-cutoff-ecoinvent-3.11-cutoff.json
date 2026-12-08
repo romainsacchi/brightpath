@@ -1,0 +1,63 @@
+{
+  "name": "ecoinvent-3.12-cutoff-ecoinvent-3.11-cutoff",
+  "description": "Conservative downgrade. Only exact shared identities and independently selected rules are used.",
+  "source_id": "ecoinvent-3.12-cutoff",
+  "target_id": "ecoinvent-3.11-cutoff",
+  "reverse_policy": "explicit_only",
+  "require_exact_links": true,
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "ecoinvent association",
+      "path": "https://ecoinvent.org/",
+      "roles": [
+        "author"
+      ]
+    },
+    {
+      "title": "Chris Mutel",
+      "path": "https://chris.mutel.org/",
+      "roles": [
+        "wrangler"
+      ]
+    }
+  ],
+  "replace": [
+    {
+      "source": {
+        "name": "yarn production, cotton, spinning, for knitting",
+        "reference product": "yarn, cotton",
+        "location": "GLO",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "yarn production, cotton, ring spinning, for knitting",
+        "reference product": "yarn, cotton",
+        "location": "GLO",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "yarn production, cotton, spinning, for weaving",
+        "reference product": "yarn, cotton",
+        "location": "GLO",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "yarn production, cotton, ring spinning, for weaving",
+        "reference product": "yarn, cotton",
+        "location": "GLO",
+        "unit": "kilogram"
+      }
+    }
+  ],
+  "disaggregate": [],
+  "delete": []
+}

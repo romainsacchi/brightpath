@@ -1,0 +1,34 @@
+{
+  "name": "ecoinvent-3.12-biosphere-ecoinvent-3.11-biosphere",
+  "description": "Conservative downgrade. Only exact shared identities and independently selected rules are used.",
+  "source_id": "ecoinvent-3.12-biosphere",
+  "target_id": "ecoinvent-3.11-biosphere",
+  "reverse_policy": "explicit_only",
+  "require_exact_links": true,
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "ecoinvent association",
+      "path": "https://ecoinvent.org/",
+      "roles": [
+        "author"
+      ]
+    },
+    {
+      "title": "Chris Mutel",
+      "path": "https://chris.mutel.org/",
+      "roles": [
+        "wrangler"
+      ]
+    }
+  ],
+  "replace": [],
+  "disaggregate": [],
+  "delete": []
+}
