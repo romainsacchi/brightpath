@@ -15,6 +15,7 @@ from brightpath.background.catalogs import (
     TechnosphereIdentity,
 )
 from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
+from brightpath.background.forced_downgrade import apply_forced_downgrade
 from brightpath.background.migration import (
     UVEK_IMPORT_SOURCE,
     MigrationAxis,
@@ -128,6 +129,21 @@ def _execute_background_migration(
         return _plan_background_migration(
             source, target, policy, compose_uvek_import=not authored_resources, uvek_handoff=uvek_handoff
         )
+
+    if policy.force_ecoinvent_downgrade:
+        plan = planner(source, target, policy)
+        stages.append(plan.report)
+        if not plan.executable:
+            return _result(document, source, target, policy, stages, committed=False)
+        if not plan.requires_migration:
+            return _result(document, source, target, policy, stages, committed=True)
+        data = document.data
+        stage = apply_forced_downgrade(data, source, target, provider, foreground_targets)
+        stages.append(stage)
+        if stage.has_errors:
+            return _result(document, source, target, policy, stages, committed=False)
+        candidate = document.replace(data=data, context=replace(document.context, background=target))
+        return _result(candidate, source, target, policy, stages, committed=True)
 
     # A model mismatch is a route constraint, independent of link validation.
     # Refuse it before loading catalogs or materializing foreground helpers.

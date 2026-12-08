@@ -338,10 +338,11 @@ OpenLCA Excel is not currently supported.
 - Exact reference catalogs are available for ecoinvent 3.6–3.12, ecoinvent 3.13 cut-off, and UVEK 2025/2026.
 - Packaged ecoinvent cut-off migrations connect releases from 3.5 through 3.13.
 - Explicit ecoinvent cut-off downgrades connect 3.13 → 3.12 → 3.11 → 3.10, with an exact patch handoff to 3.10.1. They keep exact shared links, apply reviewed replacements, and stop on unresolved links even in permissive mode.
+- For a best-effort downgrade within any ecoinvent system model, opt in with `--force-ecoinvent-downgrade`. It needs an exact target catalog and records approximated or omitted exchanges in a separate report. It does not make the older inventory equivalent to the original.
 - The ecoinvent 3.12 cut-off to UVEK 2025 route uses heuristic supplier mappings and must be reviewed. Older sources and UVEK 2026 outputs use release migrations.
 - Reviewed UVEK 2025/2026 → ecoinvent 3.12 cut-off exports cover 1,516 supplier identities, including supporting recipes and policy-controlled proxies; coverage remains partial.
 - UVEK 2025 ↔ 2026 cut-off migrations have explicit directional resources, with reported unmatched identities and missing unit factors. The original 2026 biosphere remains independent of ecoinvent 3.10.
-- Consequential version-to-version and cross-system-model migrations are not available.
+- Consequential version downgrades require the explicit force option. Cross-system-model migrations are not available.
 
 Support is discovered from the installed package, so `brightpath formats` is the
 authoritative list for your installation.

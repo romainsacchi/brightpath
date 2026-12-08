@@ -2,8 +2,31 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
+from itertools import zip_longest
 
 from brightpath.background.catalogs import BiosphereIdentity, TechnosphereIdentity
+
+
+def forced_downgrade_context_error(source, target):
+    """Return a scope error when force would change a family, model or upgrade an axis."""
+    if source.technosphere.system_model != target.technosphere.system_model:
+        return "Forced downgrades cannot change the declared system model."
+    for axis in ("technosphere", "biosphere"):
+        origin, destination = getattr(source, axis), getattr(target, axis)
+        if origin.family != "ecoinvent" or destination.family != "ecoinvent":
+            return "Forced downgrades work only between ecoinvent backgrounds."
+        if origin == destination:
+            continue
+        original_parts, target_parts = origin.version.split("."), destination.version.split(".")
+        if not all(part.isascii() and part.isdecimal() for part in (*original_parts, *target_parts)):
+            return "Forced downgrades require numeric ecoinvent release versions."
+        comparison = next(
+            ((a, b) for a, b in zip_longest(map(int, original_parts), map(int, target_parts), fillvalue=0) if a != b),
+            (0, 0),
+        )
+        if comparison[0] <= comparison[1]:
+            return f"Forced downgrades require an older {axis} target."
+    return None
 
 
 @dataclass(frozen=True)
@@ -19,10 +42,14 @@ class DowngradeCandidates:
         self.technosphere = technosphere
         self.biosphere = biosphere
         self._supplier_geographies = defaultdict(dict)
+        self._markets = defaultdict(list)
         self._biosphere_by_uuid = defaultdict(list)
         if technosphere is not None:
             for name, product, location, unit in sorted(technosphere.identities):
-                self._supplier_geographies[name, product, unit][location] = (name, product, location, unit)
+                identity = (name, product, location, unit)
+                self._supplier_geographies[name, product, unit][location] = identity
+                if name in (f"market for {product}", f"market group for {product}"):
+                    self._markets[product, unit, location].append(identity)
         if biosphere is not None:
             for identity, identifier in sorted(biosphere.references.items()):
                 self._biosphere_by_uuid[identifier].append(identity)
@@ -33,11 +60,26 @@ class DowngradeCandidates:
             return None
         if identity in self.technosphere.identities:
             return DowngradeCandidate(identity, "exact_identity")
-        name, product, _location, unit = identity
+        name, product, original_location, unit = identity
         alternatives = self._supplier_geographies.get((name, product, unit), {})
         for location in ("RoW", "GLO"):
             if location in alternatives:
                 return DowngradeCandidate(alternatives[location], "same_activity_broader_geography")
+        if name in (f"market for {product}", f"market group for {product}"):
+            for location in dict.fromkeys((original_location, "RoW", "GLO")):
+                matches = self._markets.get((product, unit, location), ())
+                if len(matches) == 1:
+                    return DowngradeCandidate(matches[0], "same_product_generic_market")
+        elif (
+            " production" in name
+            and ", import from " not in name
+            and not name.startswith(("treatment ", "waste ", "market ", "recycling "))
+            and not product.startswith(("waste ", "scrap ", "used "))
+        ):
+            for location in dict.fromkeys((original_location, "RoW", "GLO")):
+                matches = self._markets.get((product, unit, location), ())
+                if len(matches) == 1:
+                    return DowngradeCandidate(matches[0], "production_replaced_by_product_market")
         return None
 
     def flow(self, identity, *, source_uuid=None):

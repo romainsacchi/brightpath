@@ -33,6 +33,21 @@ particular, reversing a many-to-one mapping may require a scientific decision
 that the original mapping does not contain. The audit detects coverage changes
 without adding proxies, weakening policies, or rewriting source inventories.
 
+Forced downgrade coverage
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Run ``python -m scripts.audit_forced_downgrade_coverage --output coverage.json``
+to screen every source identity for every older exact ecoinvent catalog
+available to the configured provider. The audit keeps separate counts for
+exact matches, approved correspondences, each approximation, and omissions.
+It does not count an omission as a mapping. This catalog screen supplements
+the transactional inventory tests. It is not an impact comparison.
+
+With packaged catalogs, the first audit covers 45 cut-off supplier pairs, 28
+consequential supplier pairs and 45 biosphere pairs. The output is a
+per-pair JSON report with no inventory contents. To include exact local
+profiles, set ``BRIGHTPATH_REFERENCE_DIR`` before running it.
+
 Reverse-route pilot
 ~~~~~~~~~~~~~~~~~~~
 

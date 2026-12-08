@@ -451,6 +451,58 @@ def test_migration_dry_run_uses_every_explicit_target_axis(monkeypatch, capsys, 
     assert not destination.exists()
 
 
+def test_forced_downgrade_writes_an_omission_report_by_default(monkeypatch, capsys, tmp_path):
+    from brightpath.background.catalogs import BiosphereCatalog, InMemoryCatalogProvider, TechnosphereCatalog
+
+    original = _document(version="3.12")
+    data = original.data
+    data[0]["exchanges"] = [
+        {
+            "name": "no counterpart",
+            "reference product": "missing",
+            "location": "CH",
+            "unit": "kilogram",
+            "type": "technosphere",
+            "amount": -8,
+        }
+    ]
+    destination = tmp_path / "older.xlsx"
+    pipeline = FakePipeline(original.replace(data=data))
+    pipeline.write_result = OperationResult(destination, _report(OperationKind.WRITE, StageKind.WRITE))
+    target = _document(version="3.11").context.background
+    provider = InMemoryCatalogProvider(
+        technosphere=[TechnosphereCatalog(target.technosphere, set())],
+        biosphere=[BiosphereCatalog(target.biosphere, set())],
+    )
+    monkeypatch.setattr(cli, "_application_services", lambda: (pipeline, provider))
+    status = cli.main(
+        [
+            "migrate-background",
+            str(tmp_path / "newer.xlsx"),
+            str(destination),
+            "--target-technosphere-family",
+            "ecoinvent",
+            "--target-technosphere-version",
+            "3.11",
+            "--target-technosphere-system-model",
+            "cutoff",
+            "--target-biosphere-family",
+            "ecoinvent",
+            "--target-biosphere-version",
+            "3.11",
+            "--force-ecoinvent-downgrade",
+            "--json",
+        ]
+    )
+    assert status == cli.EXIT_SUCCESS
+    payload = json.loads(capsys.readouterr().out)
+    assert Path(payload["report_path"]).name == "older.xlsx.downgrade-report.json"
+    assert Path(payload["report_path"]).is_file()
+    losses = payload["reports"]["migration"]["stages"][-1]["losses"]
+    assert losses[0]["details"]["source_exchange"]["amount"] == -8
+    assert pipeline.calls[-1][1].data[0]["exchanges"] == []
+
+
 def test_validate_returns_validation_exit_code(monkeypatch, capsys, tmp_path):
     pipeline = FakePipeline()
     pipeline.validation_result = OperationResult(

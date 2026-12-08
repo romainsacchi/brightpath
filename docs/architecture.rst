@@ -184,8 +184,10 @@ matches and removes an exchange. Rollback returns the source document and
 removes uncommitted changes from the report.
 
 Technosphere and biosphere resources connect adjacent ecoinvent release series
-from 3.5→3.6 through 3.12→3.13. Consequential version-to-version and cross-model
-migrations remain unavailable. The direct forward cross-family route connects
+from 3.5→3.6 through 3.12→3.13. No consequential version-to-version
+resources are authored. The opt-in forced downgrade uses only exact catalogs
+for the declared system model. Cross-model migrations remain unavailable.
+The direct forward cross-family route connects
 ecoinvent 3.12 cut-off to UVEK 2025. Older ecoinvent sources first migrate to
 3.12. UVEK 2026 outputs append the explicit 2025 → 2026 resource within the same
 transaction. Each segment retains its validation and policy findings.

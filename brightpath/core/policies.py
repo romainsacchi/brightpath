@@ -131,10 +131,13 @@ class MigrationPolicy(_SerializablePolicy):
     minimum_coverage: float = 1.0
     on_heuristic_mapping: PolicyAction = PolicyAction.ERROR
     approved_compatibility_rules: tuple[str, ...] = ()
+    force_ecoinvent_downgrade: bool = False
 
     def __post_init__(self) -> None:
         _coerce_actions(self)
         _validate_flags(self)
+        if not isinstance(self.force_ecoinvent_downgrade, bool):
+            raise TypeError("force_ecoinvent_downgrade must be a boolean.")
         approvals = self.approved_compatibility_rules
         if not isinstance(approvals, (tuple, list)) or any(
             not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value)
@@ -147,6 +150,12 @@ class MigrationPolicy(_SerializablePolicy):
         if not 0 <= self.minimum_coverage <= 1:
             raise ValueError("minimum_coverage must be between 0 and 1.")
         object.__setattr__(self, "minimum_coverage", float(self.minimum_coverage))
+
+    def to_dict(self) -> Dict[str, Any]:
+        snapshot = super().to_dict()
+        if not self.force_ecoinvent_downgrade:
+            snapshot.pop("force_ecoinvent_downgrade")
+        return snapshot
 
     @classmethod
     def strict(cls) -> "MigrationPolicy":

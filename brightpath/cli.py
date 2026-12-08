@@ -142,6 +142,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Accept heuristic background compatibility with warnings while retaining other policy checks.",
     )
+    migrate.add_argument(
+        "--force-ecoinvent-downgrade",
+        action="store_true",
+        help="Force an older ecoinvent release within the same system model. Report approximations and omissions.",
+    )
     _add_source_context_options(migrate)
     _add_common_options(migrate)
     return parser
@@ -383,7 +388,13 @@ def _simapro_stock_report(document, stock_catalog, provider) -> StageReport:
 def _run_migrate(arguments: argparse.Namespace) -> int:
     hint = _source_hint(arguments)
     target = _target_background(arguments)
-    migration_policy = _migration_policy(arguments.policy, allow_heuristic_mapping=arguments.allow_heuristic_mapping)
+    migration_policy = _migration_policy(
+        arguments.policy,
+        allow_heuristic_mapping=arguments.allow_heuristic_mapping,
+        force_ecoinvent_downgrade=arguments.force_ecoinvent_downgrade,
+    )
+    if migration_policy.force_ecoinvent_downgrade and arguments.report is None and not arguments.dry_run:
+        arguments.report = arguments.destination.with_name(f"{arguments.destination.name}.downgrade-report.json")
     pipeline, provider = _application_services()
     read_result = _read_source(pipeline, arguments, hint)
     if read_result.value is None or not read_result.succeeded:
@@ -616,9 +627,13 @@ def _source_artifact_kind(path: Path) -> ArtifactKind:
     return ArtifactKind.DIRECTORY if path.is_dir() else ArtifactKind.FILE
 
 
-def _migration_policy(name: str, *, allow_heuristic_mapping=False) -> MigrationPolicy:
+def _migration_policy(name: str, *, allow_heuristic_mapping=False, force_ecoinvent_downgrade=False) -> MigrationPolicy:
     policy = MigrationPolicy.strict() if name == "strict" else MigrationPolicy.permissive()
-    return replace(policy, on_heuristic_mapping=PolicyAction.WARN) if allow_heuristic_mapping else policy
+    return replace(
+        policy,
+        force_ecoinvent_downgrade=force_ecoinvent_downgrade,
+        on_heuristic_mapping=PolicyAction.WARN if allow_heuristic_mapping else policy.on_heuristic_mapping,
+    )
 
 
 def _combine_reports(
@@ -756,6 +771,10 @@ def _render_operation(payload: dict) -> None:
         errors = sum(issue["severity"] == Severity.ERROR.value for issue in issues)
         warnings = sum(issue["severity"] == Severity.WARNING.value for issue in issues)
         print(f"{name}: {errors} error(s), {warnings} warning(s)")
+        for stage in report["stages"]:
+            if stage["label"] == "forced ecoinvent downgrade":
+                for axis, counts in stage["metrics"].get("coverage", {}).items():
+                    print(f"{axis} downgrade: {counts['mapped']} mapped, {counts['omitted']} omitted")
         for issue in issues:
             location = f" ({issue['path']})" if issue["path"] else ""
             print(f"  [{issue['severity']}] {issue['code']}{location}: {issue['message']}")

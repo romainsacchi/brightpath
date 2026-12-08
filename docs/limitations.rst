@@ -270,8 +270,9 @@ Migration boundaries
 * Rules that change units without numeric conversion factors are skipped and
   reported. BrightPath never changes a unit while retaining an unconverted
   amount.
-* Consequential version-to-version and cross-system-model migrations are
-  unavailable. UVEK 2025/2026 cut-off release migrations have independent
+* Consequential version migration has no authored resources. The force
+  option can downgrade against exact consequential catalogs. Cross-system-model
+  migration remains unavailable. UVEK 2025/2026 cut-off release migrations have independent
   directional resources, with explicit unmatched identities, biosphere
   ambiguities, and missing unit factors. See :doc:`workflows/uvek-2026`.
 * UVEK 2025 cut-off to ecoinvent 3.12 cut-off has an explicit directional

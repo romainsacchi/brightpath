@@ -20,7 +20,14 @@ def test_supplier_fallback_preserves_activity_product_and_unit():
     assert exact.identity[2] == "GLO" and exact.basis == "exact_identity"
     assert candidates.supplier(("market for steel", "steel", "CH", "ton")) is None
     assert candidates.supplier(("market for steel", "some other product", "CH", "kilogram")) is None
-    assert candidates.supplier(("market group for steel", "steel", "CH", "kilogram")) is None
+    market = candidates.supplier(("market group for steel", "steel", "CH", "kilogram"))
+    assert market.identity == ("market for steel", "steel", "RoW", "kilogram")
+    assert market.basis == "same_product_generic_market"
+    producer = candidates.supplier(("special steel production", "steel", "CH", "kilogram"))
+    assert producer.identity == ("market for steel", "steel", "RoW", "kilogram")
+    assert producer.basis == "production_replaced_by_product_market"
+    assert candidates.supplier(("treatment of steel scrap", "steel", "CH", "kilogram")) is None
+    assert candidates.supplier(("steel production, import from CN", "steel", "CH", "kilogram")) is None
 
 
 def test_flow_renames_and_parent_compartments_cannot_change_medium_or_unit():

@@ -13,6 +13,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Iterable
 
+from brightpath.background.downgrade_candidates import forced_downgrade_context_error
 from brightpath.background.patches import PATCH_VERSIONS, patch_pair, patch_resource
 from brightpath.background.uvek_export import load_uvek_export_resource
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile, VersionResolution
@@ -195,8 +196,12 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
 
     issues: list[Issue] = []
     losses: list[Loss] = []
-    route = forward_uvek_contexts(source, target) if compose_uvek_import else ()
-    if route:
+    route = (
+        forward_uvek_contexts(source, target) if compose_uvek_import and not policy.force_ecoinvent_downgrade else ()
+    )
+    if policy.force_ecoinvent_downgrade:
+        technosphere_steps, biosphere_steps = _forced_downgrade_steps(source, target, issues)
+    elif route:
         technosphere_steps, biosphere_steps = _plan_forward_uvek_contexts(route, policy, issues, losses)
     else:
         if (
@@ -263,6 +268,30 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
         biosphere_steps=biosphere_steps,
         report=report,
     )
+
+
+def _forced_downgrade_steps(source, target, issues):
+    error = forced_downgrade_context_error(source, target)
+    if error:
+        issues.append(Issue(Severity.ERROR, "migration.forced_downgrade_scope", error, StageKind.MIGRATION_PLANNING))
+        return (), ()
+    if source != target:
+        issues.append(
+            Issue(
+                Severity.WARNING,
+                "migration.forced_downgrade",
+                "Forced downgrade may use approximation or omit an exchange with no defensible target.",
+                StageKind.MIGRATION_PLANNING,
+            )
+        )
+    result = []
+    for axis in MigrationAxis:
+        origin, destination = getattr(source, axis.value), getattr(target, axis.value)
+        step = MigrationRouteStep(
+            axis, origin.version, destination.version, "forward", f"forced-ecoinvent-{axis.value}-downgrade"
+        )
+        result.append((step,) if origin != destination else ())
+    return tuple(result)
 
 
 def forward_uvek_contexts(source, target):
