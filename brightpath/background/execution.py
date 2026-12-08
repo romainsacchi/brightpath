@@ -138,7 +138,14 @@ def _execute_background_migration(
         if not plan.requires_migration:
             return _result(document, source, target, policy, stages, committed=True)
         data = document.data
-        stage = apply_forced_downgrade(data, source, target, provider, foreground_targets)
+        stage = apply_forced_downgrade(
+            data,
+            source,
+            target,
+            provider,
+            foreground_targets,
+            policy=policy,
+        )
         stages.append(stage)
         if stage.has_errors:
             return _result(document, source, target, policy, stages, committed=False)

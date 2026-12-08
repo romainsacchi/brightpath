@@ -214,6 +214,50 @@ source. The CLI writes a ``.downgrade-report.json`` sidecar by default when
 writing a file. Use ``--dry-run --json`` to review the decisions without
 writing the inventory.
 
+Completing a specific inventory
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``--require-complete-downgrade`` with force mode to prevent any output
+if even one external exchange would be omitted. Review the report, then
+supply ``--downgrade-overrides reviewed.json`` to apply a documented
+replacement. The file is tied to the exact source and target backgrounds.
+It is rejected if any replacement is absent from the target catalog.
+These are local decisions and do not change the built-in mapping.
+
+.. code-block:: json
+
+   {
+     "source": {
+       "technosphere": {"family": "ecoinvent", "version": "3.13", "system_model": "cutoff"},
+       "biosphere": {"family": "ecoinvent", "version": "3.13"}
+     },
+     "target": {
+       "technosphere": {"family": "ecoinvent", "version": "3.12", "system_model": "cutoff"},
+       "biosphere": {"family": "ecoinvent", "version": "3.12"}
+     },
+     "replacements": [
+       {
+         "axis": "technosphere",
+         "source": ["newer supply", "reference product", "CH", "kilogram"],
+         "target": ["reviewed older supply", "reference product", "CH", "kilogram"],
+         "rationale": "State the evidence and the modelling assumptions for this substitution."
+       }
+     ]
+   }
+
+The example uses fictional exchanges. Technosphere identities are
+``[activity name, reference product, location, unit]``. For biosphere use
+``[flow name, [compartment, optional subcompartment], unit]``. Duplicate
+source identities are invalid. A rule takes precedence over automatic
+matching and never changes foreground-to-foreground links. Amounts and
+uncertainty are unchanged by default. Supply an explicit positive
+``amount_factor`` for a unit change. The report records each rationale and
+factor. Matching every link does not make the older inventory equivalent.
+
+Python callers can pass a ``DowngradeOverrides`` instance from
+``brightpath.core.downgrade`` as ``MigrationPolicy(downgrade_overrides=...,
+force_ecoinvent_downgrade=True, require_complete_downgrade=True)``.
+
 Biosphere identity disambiguation
 ----------------------------------
 

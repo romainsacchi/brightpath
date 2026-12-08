@@ -147,6 +147,16 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Force an older ecoinvent release within the same system model. Report approximations and omissions.",
     )
+    migrate.add_argument(
+        "--downgrade-overrides",
+        type=Path,
+        help="Apply reviewed JSON replacements scoped to the exact forced downgrade route.",
+    )
+    migrate.add_argument(
+        "--require-complete-downgrade",
+        action="store_true",
+        help="Fail the forced downgrade if any external exchange would be omitted.",
+    )
     _add_source_context_options(migrate)
     _add_common_options(migrate)
     return parser
@@ -393,15 +403,36 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
         allow_heuristic_mapping=arguments.allow_heuristic_mapping,
         force_ecoinvent_downgrade=arguments.force_ecoinvent_downgrade,
     )
+    if arguments.downgrade_overrides is not None or arguments.require_complete_downgrade:
+        try:
+            overrides = None
+            if arguments.downgrade_overrides is not None:
+                overrides = json.loads(arguments.downgrade_overrides.read_text(encoding="utf-8"))
+                if not isinstance(overrides, dict):
+                    raise ValueError("A downgrade override file must contain a JSON object.")
+            migration_policy = replace(
+                migration_policy,
+                downgrade_overrides=overrides,
+                require_complete_downgrade=arguments.require_complete_downgrade,
+            )
+        except (OSError, TypeError, ValueError) as error:
+            raise _UsageError(str(error)) from error
     if migration_policy.force_ecoinvent_downgrade and arguments.report is None and not arguments.dry_run:
         arguments.report = arguments.destination.with_name(f"{arguments.destination.name}.downgrade-report.json")
+    input_artifacts = (("source", arguments.source),)
+    if arguments.downgrade_overrides is not None:
+        overrides_path = arguments.downgrade_overrides.expanduser().resolve()
+        for output in (arguments.destination if not arguments.dry_run else None, arguments.report):
+            if output is not None and output.expanduser().resolve() == overrides_path:
+                raise _UsageError("The output and report must not overwrite the downgrade override file.")
+        input_artifacts += (("downgrade_overrides", overrides_path),)
     pipeline, provider = _application_services()
     read_result = _read_source(pipeline, arguments, hint)
     if read_result.value is None or not read_result.succeeded:
         reports = (("read", read_result.report),)
         report = _combine_reports(OperationKind.MIGRATE, reports, arguments)
         payload = _operation_payload("migrate-background", reports, None, dry_run=arguments.dry_run)
-        return _finish(arguments, payload, report, EXIT_READ, artifact_paths=(("source", arguments.source),))
+        return _finish(arguments, payload, report, EXIT_READ, artifact_paths=input_artifacts)
 
     stock_catalog = _simapro_stock_configuration(arguments, target_format=read_result.value.context.format.format_id)
     migration_result = execute_background_migration(
@@ -422,7 +453,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
             _document_summary(migration_result.value),
             dry_run=arguments.dry_run,
         )
-        return _finish(arguments, payload, report, EXIT_MIGRATION, artifact_paths=(("source", arguments.source),))
+        return _finish(arguments, payload, report, EXIT_MIGRATION, artifact_paths=input_artifacts)
 
     if stock_catalog is not None:
         stock_report = _simapro_stock_report(migration_result.value, stock_catalog, provider)
@@ -430,7 +461,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
         if stock_report.has_errors:
             report = _combine_reports(OperationKind.MIGRATE, reports, arguments)
             payload = _operation_payload("migrate-background", reports, None, dry_run=arguments.dry_run)
-            return _finish(arguments, payload, report, EXIT_CONVERSION, artifact_paths=(("source", arguments.source),))
+            return _finish(arguments, payload, report, EXIT_CONVERSION, artifact_paths=input_artifacts)
 
     if arguments.dry_run:
         report = _combine_reports(OperationKind.MIGRATE, reports, arguments)
@@ -440,7 +471,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
             _document_summary(migration_result.value),
             dry_run=True,
         )
-        return _finish(arguments, payload, report, EXIT_SUCCESS, artifact_paths=(("source", arguments.source),))
+        return _finish(arguments, payload, report, EXIT_SUCCESS, artifact_paths=input_artifacts)
 
     write_result = pipeline.write(
         migration_result.value,
@@ -463,7 +494,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
     )
     exit_code = EXIT_SUCCESS if write_result.value is not None and write_result.succeeded else EXIT_CONVERSION
     output_artifact = Path(write_result.value) if write_result.value is not None else arguments.destination
-    artifacts = (("source", arguments.source), ("output", output_artifact))
+    artifacts = (*input_artifacts, ("output", output_artifact))
     return _finish(arguments, payload, report, exit_code, artifact_paths=artifacts)
 
 

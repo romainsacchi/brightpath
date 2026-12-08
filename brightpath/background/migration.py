@@ -201,6 +201,16 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
     )
     if policy.force_ecoinvent_downgrade:
         technosphere_steps, biosphere_steps = _forced_downgrade_steps(source, target, issues)
+        overrides = policy.downgrade_overrides
+        if overrides is not None and (overrides.source, overrides.target) != (source, target):
+            issues.append(
+                Issue(
+                    Severity.ERROR,
+                    "migration.downgrade_override_route_mismatch",
+                    "The override file is scoped to a different exact source or target context.",
+                    StageKind.MIGRATION_PLANNING,
+                )
+            )
     elif route:
         technosphere_steps, biosphere_steps = _plan_forward_uvek_contexts(route, policy, issues, losses)
     else:

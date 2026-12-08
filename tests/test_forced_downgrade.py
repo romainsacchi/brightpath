@@ -192,3 +192,114 @@ def test_force_distinguishes_historical_3_01_from_3_1():
     source, target = context("3.1"), context("3.01")
     assert plan_background_migration(source, target, FORCE).executable
     assert not plan_background_migration(target, source, FORCE).executable
+
+
+def test_reviewed_overrides_can_complete_a_route_and_rebase_export_uuids():
+    from brightpath.core.downgrade import DowngradeOverride, DowngradeOverrides
+
+    source, target = context("3.13", "apos"), context("3.01", "apos")
+    before = ("new supplier", "product", "CH", "kilogram")
+    after = ("older supplier", "product", "CH", "gram")
+    flow_before = ("unsupported emission", ("water", "surface water"), "kilogram")
+    flow_after = ("older emission", ("water",), "kilogram")
+    references = ("00000000-0000-4000-8000-000000000001", "00000000-0000-4000-8000-000000000002")
+    flow_uuid = "00000000-0000-4000-8000-000000000003"
+    provider = InMemoryCatalogProvider(
+        technosphere=[TechnosphereCatalog(target.technosphere, {after}, references={after: references})],
+        biosphere=[BiosphereCatalog(target.biosphere, {flow_after}, references={flow_after: flow_uuid})],
+    )
+    policy = MigrationPolicy(
+        force_ecoinvent_downgrade=True,
+        require_complete_downgrade=True,
+        downgrade_overrides=DowngradeOverrides(
+            source,
+            target,
+            (
+                DowngradeOverride("technosphere", before, after, "Convert kg to grams.", 1000),
+                DowngradeOverride("biosphere", flow_before, flow_after, "Only the broader flow is available."),
+            ),
+        ),
+    )
+    assert MigrationPolicy.from_json(policy.to_json()) == policy
+    equipment = tech(
+        *before[:3],
+        -2,
+        activity="old-activity-id",
+        flow="old-product-id",
+        ecospold2={"id": "keep", "unit_id": "wrong-unit-id"},
+        formula="material",
+        **{"uncertainty type": 3, "loc": -2, "scale": 0.4},
+    )
+    emission = bio(*flow_before[:2], 0.125)
+    emission.update(flow="old-flow-id", ecospold2={"subcompartment_id": "old-compartment-id"})
+    original = document(source, equipment, emission)
+    result = execute_background_migration(original, target, provider, policy)
+    assert result.succeeded and result.lossy
+    new_equipment, new_emission = result.value.data[0]["exchanges"][1:]
+    assert (new_equipment["name"], new_equipment["unit"], new_equipment["amount"]) == (after[0], after[-1], -2000)
+    assert (new_equipment["loc"], new_equipment["scale"], new_equipment["formula"]) == (
+        -2000,
+        400,
+        "(material) * (1000.0)",
+    )
+    assert (new_equipment["activity"], new_equipment["flow"]) == references
+    assert new_equipment["ecospold2"] == {"id": "keep"}
+    assert new_emission["flow"] == flow_uuid and new_emission["ecospold2"] == {}
+    assert original.data[0]["exchanges"][1]["amount"] == -2
+    assert [x.details["rationale"] for x in result.report.losses] == [
+        "Convert kg to grams.",
+        "Only the broader flow is available.",
+    ]
+    assert all(
+        axis["omitted"] == 0 and axis["reviewed_override"] == 1
+        for axis in result.report.stages[-1].metrics["coverage"].values()
+    )
+
+
+@pytest.mark.parametrize("bad_target", (False, True))
+def test_override_profiles_and_targets_are_checked_before_any_change(bad_target):
+    from brightpath.core.downgrade import DowngradeOverride, DowngradeOverrides
+
+    source, target = context("3.13"), context("3.11")
+    old = ("new supplier", "product", "CH", "kilogram")
+    new = ("old supplier", "product", "CH", "kilogram")
+    document_ = document(source, tech(*old[:3], 1))
+    provider = InMemoryCatalogProvider(
+        technosphere=[TechnosphereCatalog(target.technosphere, set() if bad_target else {new})],
+        biosphere=[BiosphereCatalog(target.biosphere, set())],
+    )
+    policy = MigrationPolicy(
+        force_ecoinvent_downgrade=True,
+        downgrade_overrides=DowngradeOverrides(
+            source, target if bad_target else context("3.10.1"), [DowngradeOverride("technosphere", old, new, "Proof")]
+        ),
+    )
+    result = execute_background_migration(document_, target, provider, policy)
+    assert not result.succeeded and result.value is document_
+    expected = (
+        "migration.downgrade_override_target_not_found" if bad_target else "migration.downgrade_override_route_mismatch"
+    )
+    assert any(issue.code == expected for issue in result.report.issues)
+
+
+def test_required_complete_downgrade_keeps_the_original_when_a_link_cannot_be_replaced():
+    source, target = context("3.13"), context("3.11")
+    provider = InMemoryCatalogProvider(
+        technosphere=[TechnosphereCatalog(target.technosphere, set())],
+        biosphere=[BiosphereCatalog(target.biosphere, set())],
+    )
+    doc = document(source, tech("no match", "unknown", "CH", 7))
+    result = execute_background_migration(
+        doc, target, provider, MigrationPolicy(force_ecoinvent_downgrade=True, require_complete_downgrade=True)
+    )
+    assert not result.succeeded and result.value is doc
+    assert any(i.code == "migration.forced_unmatched_omissions" for i in result.report.issues)
+    assert result.report.losses[0].details["source_exchange"]["amount"] == 7
+
+
+@pytest.mark.parametrize("factor", (None, 0, -1, True, float("inf"), float("nan")))
+def test_override_unit_changes_require_a_finite_positive_factor(factor):
+    from brightpath.core.downgrade import DowngradeOverride
+
+    with pytest.raises(ValueError, match="amount_factor"):
+        DowngradeOverride("biosphere", ("flow", ("air",), "kg"), ("flow", ("air",), "g"), "unit change", factor)

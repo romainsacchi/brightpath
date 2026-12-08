@@ -3,6 +3,7 @@
 import json
 from collections import Counter
 from dataclasses import replace
+from math import isfinite
 
 from brightpath.background.catalogs import CatalogIntegrityError, CatalogNotFoundError
 from brightpath.background.downgrade_candidates import DowngradeCandidate, DowngradeCandidates
@@ -11,6 +12,7 @@ from brightpath.core.reports import Change, Issue, Loss, Severity, StageKind, St
 from brightpath.exceptions import MigrationUnavailableError
 from brightpath.migrations.engine import resolve_migration_route
 from brightpath.migrations.resources import load_biosphere_resources, load_technosphere_resources
+from brightpath.migrations.scaling import scale_exchange
 from brightpath.units import normalize_unit
 
 STAGE = StageKind.BACKGROUND_MIGRATION
@@ -101,10 +103,23 @@ def _choose(index, old, axis, correspondences, source_reference):
 
 
 def _update_link(exchange, axis, identity, catalog):
+    prior = _identity(exchange, axis)
+    ecospold2 = exchange.get("ecospold2")
+    if isinstance(ecospold2, dict):
+        if prior[-1] != identity[-1]:
+            ecospold2.pop("unit_id", None)
+        if axis == "biosphere" and prior[1] != identity[1]:
+            ecospold2.pop("subcompartment_id", None)
     if axis == "technosphere":
         name, product, location, unit = identity
         exchange.update(name=name, product=product, location=location, unit=unit)
         exchange["reference product"] = product
+        identifiers = catalog.references.get(identity, (None, None))
+        for field, identifier in zip(("activity", "flow"), identifiers, strict=True):
+            if field in exchange and identifier is not None:
+                exchange[field] = identifier
+            else:
+                exchange.pop(field, None)
     else:
         name, categories, unit = identity
         exchange.update(name=name, categories=categories, unit=unit)
@@ -121,7 +136,7 @@ def _update_link(exchange, axis, identity, catalog):
     exchange.pop("database", None)
 
 
-def apply_forced_downgrade(data, source, target, provider, foreground_targets=()):
+def apply_forced_downgrade(data, source, target, provider, foreground_targets=(), *, policy):
     """Account for each changed external link and validate every retained target."""
     changed = [axis for axis in ("technosphere", "biosphere") if getattr(source, axis) != getattr(target, axis)]
     catalogs, issues, changes, losses = {}, [], [], []
@@ -133,6 +148,22 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
             issues.append(
                 Issue(Severity.ERROR, "migration.forced_target_catalog_unavailable", str(error), STAGE, path=axis)
             )
+    overrides = {}
+    if policy.downgrade_overrides:
+        for rule in policy.downgrade_overrides.replacements:
+            catalog = catalogs.get(rule.axis)
+            if catalog is not None and rule.target not in catalog.identities:
+                issues.append(
+                    Issue(
+                        Severity.ERROR,
+                        "migration.downgrade_override_target_not_found",
+                        "The reviewed replacement is absent from the exact target catalog.",
+                        STAGE,
+                        path=rule.axis,
+                        details={"source": rule.source, "target": rule.target},
+                    )
+                )
+            overrides[rule.axis, rule.source] = rule
     if issues:
         return StageReport(STAGE, label="forced ecoinvent downgrade", issues=tuple(issues))
     index = DowngradeCandidates(**catalogs)
@@ -169,8 +200,27 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
                 retained.append(exchange)
                 continue
             path = f"datasets[{di}].exchanges[{ei}]"
-            choice = _choose(index, old, axis, maps[axis], source_references[axis].get(old))
             stats[axis]["examined"] += 1
+            override = overrides.get((axis, old))
+            if override is not None:
+                factor = override.amount_factor or 1.0
+                try:
+                    if factor != 1.0:
+                        if not isfinite(float(exchange["amount"]) * factor):
+                            raise ValueError("The scaled exchange amount is not a finite number.")
+                        scale_exchange(exchange, factor)
+                except (KeyError, TypeError, ValueError, OverflowError) as error:
+                    stats[axis]["invalid_override"] += 1
+                    issues.append(
+                        Issue(Severity.ERROR, "migration.downgrade_override_invalid_amount", str(error), STAGE, path)
+                    )
+                    continue
+                if axis == "biosphere" and old[0] != override.target[0]:
+                    for field in ("CAS number", "chemical formula"):
+                        exchange.pop(field, None)
+                choice = DowngradeCandidate(override.target, "reviewed_override")
+            else:
+                choice = _choose(index, old, axis, maps[axis], source_references[axis].get(old))
             if choice is None:
                 stats[axis]["omitted"] += 1
                 losses.append(
@@ -187,11 +237,29 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
                     )
                 )
                 continue
+            stats[axis]["mapped"] += 1
             stats[axis][choice.basis] += 1
             _update_link(exchange, axis, choice.identity, catalogs[axis])
             retained.append(exchange)
             retained_external[di]["exchanges"].append(exchange)
-            if choice.basis == "reviewed_correspondence":
+            if override is not None:
+                losses.append(
+                    Loss(
+                        "migration.forced_reviewed_override",
+                        "Applied a caller-reviewed replacement. Impacts may differ.",
+                        STAGE,
+                        path,
+                        recoverable=True,
+                        details={
+                            "axis": axis,
+                            "source": old,
+                            "target": choice.identity,
+                            "rationale": override.rationale,
+                            "amount_factor": factor,
+                        },
+                    )
+                )
+            elif choice.basis == "reviewed_correspondence":
                 changes.append(
                     Change(
                         "migration.forced_reviewed_correspondence",
@@ -222,14 +290,17 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
         if stats[axis]["omitted"]:
             issues.append(
                 Issue(
-                    Severity.WARNING,
+                    Severity.ERROR if policy.require_complete_downgrade else Severity.WARNING,
                     "migration.forced_unmatched_omissions",
-                    f"{stats[axis]['omitted']} {axis} exchange(s) were omitted and listed in the loss report.",
+                    (
+                        f"{stats[axis]['omitted']} {axis} exchange(s) would be omitted. Conversion was not committed."
+                        if policy.require_complete_downgrade
+                        else f"{stats[axis]['omitted']} {axis} exchange(s) were omitted and listed in the loss report."
+                    ),
                     STAGE,
                     path=axis,
                 )
             )
-        stats[axis]["mapped"] = stats[axis]["examined"] - stats[axis]["omitted"]
     return StageReport(
         STAGE,
         label="forced ecoinvent downgrade",

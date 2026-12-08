@@ -7,6 +7,8 @@ from dataclasses import dataclass, fields
 from enum import Enum
 from typing import Any, Dict, Mapping, Type, TypeVar
 
+from .downgrade import DowngradeOverrides
+
 
 class PolicyAction(str, Enum):
     """Action to take when a policy-controlled condition is encountered."""
@@ -132,12 +134,24 @@ class MigrationPolicy(_SerializablePolicy):
     on_heuristic_mapping: PolicyAction = PolicyAction.ERROR
     approved_compatibility_rules: tuple[str, ...] = ()
     force_ecoinvent_downgrade: bool = False
+    downgrade_overrides: DowngradeOverrides | None = None
+    require_complete_downgrade: bool = False
 
     def __post_init__(self) -> None:
         _coerce_actions(self)
         _validate_flags(self)
         if not isinstance(self.force_ecoinvent_downgrade, bool):
             raise TypeError("force_ecoinvent_downgrade must be a boolean.")
+        if not isinstance(self.require_complete_downgrade, bool):
+            raise TypeError("require_complete_downgrade must be a boolean.")
+        overrides = self.downgrade_overrides
+        if isinstance(overrides, dict):
+            overrides = DowngradeOverrides(**overrides)
+            object.__setattr__(self, "downgrade_overrides", overrides)
+        if overrides is not None and not isinstance(overrides, DowngradeOverrides):
+            raise TypeError("downgrade_overrides must be a DowngradeOverrides.")
+        if (overrides is not None or self.require_complete_downgrade) and not self.force_ecoinvent_downgrade:
+            raise ValueError("Downgrade overrides and completeness checks require force_ecoinvent_downgrade.")
         approvals = self.approved_compatibility_rules
         if not isinstance(approvals, (tuple, list)) or any(
             not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value)
@@ -155,6 +169,12 @@ class MigrationPolicy(_SerializablePolicy):
         snapshot = super().to_dict()
         if not self.force_ecoinvent_downgrade:
             snapshot.pop("force_ecoinvent_downgrade")
+        if not self.require_complete_downgrade:
+            snapshot.pop("require_complete_downgrade")
+        if self.downgrade_overrides is None:
+            snapshot.pop("downgrade_overrides")
+        else:
+            snapshot["downgrade_overrides"] = self.downgrade_overrides.to_dict()
         return snapshot
 
     @classmethod

@@ -649,3 +649,58 @@ def test_inspect_writes_an_audit_sidecar_with_source_digest(monkeypatch, capsys,
     assert audit["report"]["operation"] == "read"
     assert audit["artifacts"][0]["role"] == "source"
     assert audit["artifacts"][0]["size"] == len(b"inventory")
+
+
+def test_cli_reviews_and_requires_complete_downgrade(monkeypatch, capsys, tmp_path):
+    from brightpath.background.catalogs import BiosphereCatalog, InMemoryCatalogProvider, TechnosphereCatalog
+    from brightpath.core.downgrade import DowngradeOverride, DowngradeOverrides
+
+    original = _document(version="3.12")
+    target = _document(version="3.11").context.background
+    before = ("newer supplier", "product", "CH", "kilogram")
+    after = ("older supplier", "product", "CH", "kilogram")
+    data = original.data
+    data[0]["exchanges"] = [
+        dict(zip(("name", "reference product", "location", "unit"), before, strict=True), type="technosphere", amount=3)
+    ]
+    provider = InMemoryCatalogProvider(
+        technosphere=[TechnosphereCatalog(target.technosphere, {after})],
+        biosphere=[BiosphereCatalog(target.biosphere, set())],
+    )
+    pipeline = FakePipeline(original.replace(data=data))
+    monkeypatch.setattr(cli, "_application_services", lambda: (pipeline, provider))
+    override = tmp_path / "reviewed.json"
+    contents = json.dumps(
+        DowngradeOverrides(
+            original.context.background, target, [DowngradeOverride("technosphere", before, after, "Reviewed")]
+        ).to_dict()
+    )
+    override.write_text(contents, encoding="utf-8")
+    arguments = [
+        "migrate-background",
+        str(tmp_path / "newer.xlsx"),
+        str(tmp_path / "older.xlsx"),
+        "--target-technosphere-family",
+        "ecoinvent",
+        "--target-technosphere-version",
+        "3.11",
+        "--target-technosphere-system-model",
+        "cutoff",
+        "--target-biosphere-family",
+        "ecoinvent",
+        "--target-biosphere-version",
+        "3.11",
+        "--force-ecoinvent-downgrade",
+        "--require-complete-downgrade",
+        "--dry-run",
+        "--json",
+    ]
+    assert cli.main(arguments) == cli.EXIT_MIGRATION
+    capsys.readouterr()
+    status = cli.main([*arguments, "--downgrade-overrides", str(override)])
+    assert status == cli.EXIT_SUCCESS
+    payload = json.loads(capsys.readouterr().out)
+    losses = payload["reports"]["migration"]["stages"][-1]["losses"]
+    assert losses[0]["details"]["rationale"] == "Reviewed"
+    assert cli.main([*arguments, "--downgrade-overrides", str(override), "--report", str(override)]) == cli.EXIT_USAGE
+    assert override.read_text(encoding="utf-8") == contents
