@@ -254,6 +254,30 @@ and all 57,096 retained exchange amounts were checked on read-back. This
 is a mixed-release inventory, not a native 3.11 inventory or an impact
 comparison.
 
+A separate read-only verification used the ecoinvent 3.11 cut-off and
+consequential databases already installed in local Brightway projects. It
+matched the database supplier and elementary-flow identities and references
+to the exact source catalogs before using any stored exchanges. It then
+prepared local foreground suppliers from the stored amounts and ran the
+ordinary forced 3.11 → 3.10.1 step. No source project was changed.
+
+The cut-off test covered all 25,412 supplier and 9,795 elementary-flow
+identities using 1,088 local suppliers, and checked 64,543 amounts in the
+written workbook. The consequential test covered all 22,241 supplier and
+9,795 elementary-flow identities using 969 local suppliers, and checked
+59,990 amounts. Neither test left unresolved links. These were numerical
+snapshots of the linked Brightway data, not exports of the original
+editable process formulas.
+
+The same preparation extended the cut-off check through 3.13 → 3.12 →
+3.11 → 3.10.1 using two linked source archives and the 3.11 Brightway
+database. It verified all 27,400 source supplier and 9,893 source
+elementary-flow identities, and all 86,431 amounts on workbook read-back.
+It kept 2,160 local suppliers in total and had no unresolved links. This
+test used local preparation for the installed Brightway database.
+``--local-suppliers-at`` still expects linked EcoSpold2 files, not a
+Brightway project directory. The test did not validate impact scores.
+
 
 An Excel round trip for 3.13 to 3.12 cut-off retained all 72 new battery
 module and pack producer and market processes as local suppliers. All 564
