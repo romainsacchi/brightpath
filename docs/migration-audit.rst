@@ -143,6 +143,21 @@ omitted link instances across 129 pairs, including 1,584 geographic proxies.
 For 3.13 to 3.10.1 cut-off, all 111 recovered links kept their original
 geography, and an inventory test retained their amounts and uncertainty.
 
+Expanding those documented rules to refrigerated freight, light commercial
+vehicles, shipping and selected passenger services recovered another
+8,694 link instances, including 270 geographic proxies. Refrigerant, cooling
+versus freezing, vehicle class and supplier role remain separate. A legacy
+truncated market name is allowed only if the full reference product and unit
+match and identify a single market in the chosen geography.
+
+Another 122 link instances differed only in Unicode composition or
+whitespace. The force option accepts this only for a unique match with the
+same geography and unit, and never overrides a conflicting known product UUID.
+Together the two changes improved 135 pairs without replacing earlier
+choices. An inventory test verified all 307 newly linked exchanges for
+3.13 to 3.10.1 across the four system models with original amounts and
+uncertainty.
+
 Section 11.9 of the same change report distinguishes renamed metal-waste
 disposal flows from by-products whose fate changed to recycling. The force
 option only reverses the documented disposal names. It keeps the metal,

@@ -247,3 +247,40 @@ def test_documented_metal_waste_rename_keeps_treatment_and_feedstock():
         technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.11", "cutoff"), previously_named)
     )
     assert recent.supplier(leachate) is None
+
+
+def test_documented_cold_transport_renames_keep_refrigerant_and_temperature_service():
+    old = "transport, freight, lorry with refrigeration machine, 3.5-7.5 ton, EURO6, carbon dioxide, liquid refrigerant, freezing"
+    new = "transport, freight, lorry with refrigeration machine, 3.5-7.5 ton, diesel, EURO 6, CO2, liq. ref., freezing"
+    short = f"market for {old[:75]}(...)_13"
+    target = (short, old, "RER", "ton kilometer")
+    different_service = (short, old.replace("freezing", "cooling"), "CH", "ton kilometer")
+    profile = TechnosphereProfile("ecoinvent", "3.10.1", "cutoff")
+    index = DowngradeCandidates(technosphere=TechnosphereCatalog(profile, {target, different_service}))
+    match = index.supplier((f"market for {new}", new, "RER", "ton kilometer"))
+    assert match.identity == target and match.basis == "documented_transport_rename"
+    assert index.supplier((f"market for {new}", new, "CH", "ton kilometer")) is None
+    assert index.supplier((new, new, "RER", "ton kilometer")) is None
+    group = f"market group for {new}"
+    assert index.supplier((group, new, "RER", "ton kilometer")) is None
+    ambiguous = (f"market for {old[:75]}(...)_14", *target[1:])
+    index = DowngradeCandidates(technosphere=TechnosphereCatalog(profile, {target, ambiguous}))
+    assert index.supplier((f"market for {new}", new, "RER", "ton kilometer")) is None
+
+
+def test_supplier_formatting_keeps_spelling_geography_unit_and_known_product_uuid():
+    old = ("procédé\u00a0 de purification", "produit", "RER", "kilogram")
+    new = ("proce\u0301de\u0301 de purification", "produit", "RER", "kilogram")
+    ref = ("62a535ce-4df6-4ed9-870c-e5cac30cb59a", "4404d32c-0a30-4428-985b-4ebc332c19c3")
+    profile = TechnosphereProfile("ecoinvent", "3.10.1", "cutoff")
+    target = TechnosphereCatalog(profile, {old}, references={old: ref})
+    index = DowngradeCandidates(technosphere=target)
+    match = index.supplier(new, source_reference=("4a11dc53-3f47-4b01-9f88-c34d45ef6041", ref[1]))
+    assert match.identity == old and match.basis == "same_supplier_label_format"
+    assert index.supplier(new, source_reference=(ref[0], "05a1c7b6-7796-4205-a3e3-552d4bd45ee9")) is None
+    assert index.supplier((*new[:2], "CH", new[-1])) is None
+    assert index.supplier((*new[:3], "gram")) is None
+    assert index.supplier(("PROCÉDÉ de purification", *new[1:])) is None
+    other = ("procédé de purification", *new[1:])
+    ambiguous = DowngradeCandidates(technosphere=TechnosphereCatalog(profile, {old, other}))
+    assert ambiguous.supplier(new) is None

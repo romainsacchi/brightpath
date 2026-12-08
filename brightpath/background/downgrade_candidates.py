@@ -1,6 +1,7 @@
 """Deterministic catalog candidates for explicitly requested ecoinvent downgrades."""
 
 import re
+import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -47,6 +48,10 @@ _DIESEL_LORRY = re.compile(
 _LORRY_AGGREGATION = re.compile(
     r"transport, freight, lorry, all sizes, EURO ([1-6]) to generic market for transport, freight, lorry, unspecified"
 )
+_REFRIGERATED_LORRY = re.compile(
+    r"transport, freight, lorry with (?:refrigeration|ref\.) machine, (3\.5-7\.5|7\.5-16) ton, "
+    r"diesel, EURO ([3-6]), (R134a refrigerant|CO2, liq\. ref\.), (cooling|freezing)"
+)
 _LEGACY_TRANSPORT_LABELS = {
     "transport, freight, train, fleet average": "transport, freight train",
     "transport, freight, train, diesel": "transport, freight train, diesel",
@@ -60,6 +65,29 @@ _LEGACY_TRANSPORT_LABELS = {
     "transport, passenger, coach, diesel": "transport, passenger coach",
     "transport, passenger, tram, electric": "transport, tram",
     "transport, passenger, trolleybus, electric": "transport, trolleybus",
+    "transport, freight, light commercial vehicle, fleet average": "transport, freight, light commercial vehicle",
+    "transport, freight, light commercial vehicle, diesel, unregulated": (
+        "transport, freight, light commercial vehicle, unregulated"
+    ),
+    "transport, freight, lorry, diesel, unspecified": "transport, freight, lorry, unspecified",
+    "transport, passenger, bicycle, electric": "transport, passenger, electric bicycle",
+    "transport, passenger, bicycle, electric, electricity from renewable energy products": (
+        "transport, passenger, electric bicycle, electricity from renewable energy products"
+    ),
+    "transport, passenger, scooter, electric": "transport, passenger, electric scooter",
+    "transport, passenger, motor scooter, fleet average": "transport, passenger, motor scooter",
+    "transport, helicopter, kerosene": "transport, helicopter",
+    "transport, helicopter, kerosene, LTO cycle": "transport, helicopter, LTO cycle",
+    **{
+        f"transport, freight, light commercial vehicle, EURO {standard}, fleet average": (
+            f"transport, freight, light commercial vehicle, EURO{standard}"
+        )
+        for standard in (1, 2)
+    },
+    **{
+        f"transport, passenger, aircraft, {distance} haul": f"transport, passenger aircraft, {distance} haul"
+        for distance in ("very short", "short", "medium", "long")
+    },
     **{
         f"transport, passenger, train, electric, {suffix}": f"transport, passenger train, {suffix}"
         for suffix in ("long-distance", "regional", "urban")
@@ -67,6 +95,32 @@ _LEGACY_TRANSPORT_LABELS = {
     **{
         f"transport, freight, inland waterways, {vessel}, diesel": f"transport, freight, inland waterways, {vessel}"
         for vessel in ("barge", "barge tanker")
+    },
+    **{
+        new.format(mode=mode): old.format(mode=mode)
+        for mode in ("cooling", "freezing")
+        for new, old in (
+            (
+                "transport, freight, inland waterways, barge with reefer, diesel, {mode}",
+                "transport, freight, inland waterways, barge with reefer, {mode}",
+            ),
+            (
+                "transport, freight, lorry with reefer, diesel, {mode}, fleet average",
+                "transport, freight, lorry with reefer, {mode}",
+            ),
+            (
+                "transport, freight, train with reefer, {mode}, fleet average",
+                "transport, freight, train with reefer, {mode}",
+            ),
+            (
+                "transport, freight, sea, container ship with reefer, heavy fuel oil, {mode}",
+                "transport, freight, sea, container ship with reefer, {mode}",
+            ),
+        )
+    },
+    **{
+        f"transport, freight, sea, {vessel}, heavy fuel oil": f"transport, freight, sea, {vessel}"
+        for vessel in ("bulk carrier for dry goods", "container ship", "ferry", "tanker for petroleum")
     },
 }
 # Tables 79–80 of the 3.11 Change Report. Table 81 changed the fate of other
@@ -214,7 +268,17 @@ def _legacy_transport_label(label):
         return f"{prefix}transport, freight, lorry {size} metric ton, {emission_class.replace('EURO ', 'EURO')}"
     if match := _LORRY_AGGREGATION.fullmatch(suffix):
         return suffix.replace(f"EURO {match[1]}", f"EURO{match[1]}") if not prefix else label
+    if match := _REFRIGERATED_LORRY.fullmatch(suffix):
+        size, standard, refrigerant, mode = match.groups()
+        if refrigerant == "CO2, liq. ref.":
+            refrigerant = "carbon dioxide, liquid refrigerant"
+        return f"{prefix}transport, freight, lorry with refrigeration machine, {size} ton, EURO{standard}, {refrigerant}, {mode}"
     return prefix + _LEGACY_TRANSPORT_LABELS.get(suffix, suffix)
+
+
+def _supplier_label_key(identity):
+    name, product, location, unit = identity
+    return tuple(unicodedata.normalize("NFC", " ".join(label.split())) for label in (name, product)) + (location, unit)
 
 
 @dataclass(frozen=True)
@@ -231,6 +295,7 @@ class DowngradeCandidates:
         self.biosphere = biosphere
         self._legacy_311_labels = False
         self._supplier_geographies = defaultdict(dict)
+        self._supplier_by_label_format = defaultdict(list)
         self._markets = defaultdict(list)
         self._truncated_markets = defaultdict(list)
         self._supplier_by_activity_product = defaultdict(list)
@@ -248,6 +313,7 @@ class DowngradeCandidates:
             for name, product, location, unit in sorted(technosphere.identities):
                 identity = (name, product, location, unit)
                 self._supplier_geographies[name, product, unit][location] = identity
+                self._supplier_by_label_format[_supplier_label_key(identity)].append(identity)
                 is_market = _is_generic_market(name, product)
                 is_truncated_market = not is_market and _is_truncated_market(name, product)
                 if is_market:
@@ -287,6 +353,11 @@ class DowngradeCandidates:
             match = self._supplier_by_reference(identity, source_reference)
             if match:
                 return match
+        formatting = self._supplier_by_label_format.get(_supplier_label_key(identity), ())
+        if len(formatting) == 1:
+            reference = self.technosphere.references.get(formatting[0])
+            if not reference or not source_reference or source_reference[1] == reference[1]:
+                return DowngradeCandidate(formatting[0], "same_supplier_label_format")
         if self._legacy_311_labels:
             if candidate := self._documented_311_supplier_rename(identity):
                 return candidate
@@ -330,6 +401,15 @@ class DowngradeCandidates:
             if target in self.technosphere.identities:
                 method = basis if location == original_location else f"{basis}_broader_geography"
                 return DowngradeCandidate(target, method)
+            if basis == "documented_transport_rename" and old_name == f"market for {old_product}":
+                matches = [
+                    candidate
+                    for candidate in self._truncated_markets.get((old_product, unit, location), ())
+                    if candidate[0].startswith("market for ")
+                ]
+                if len(matches) == 1:
+                    method = basis if location == original_location else f"{basis}_broader_geography"
+                    return DowngradeCandidate(matches[0], method)
         return None
 
     def _supplier_by_reference(self, identity, source_reference):
