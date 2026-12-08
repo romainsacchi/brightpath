@@ -99,6 +99,15 @@ legacy resource labels. A separate opt-in soil sensitivity case recovered
 396 more otherwise omitted flows in 3.13 to 3.10.1. This sensitivity case
 is not included in the automatic coverage total.
 
+A separate supplier sensitivity test for ecoinvent 3.13 to 3.12 resolved
+45 previously unmatched cut-off links, 44 consequential links, 45 APOS
+links and 45 EN15804 links. These are opt-in substitutions, not additional
+automatic mappings. The test used an older generic lithium carbonate
+supply, anhydrous lithium hydroxide on a lithium-equivalent basis, a China
+procurement assumption for calcined petroleum coke, and the exporting
+electricity market in place of unrepresented import routes. The import
+alternative does not reproduce the importer-specific transfer model.
+
 Reverse-route pilot
 ~~~~~~~~~~~~~~~~~~~
 

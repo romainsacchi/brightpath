@@ -316,6 +316,48 @@ change receiving medium or whether the emission is long-term. BrightPath
 only applies these assumptions when you supply the generated file. The
 example changes the exposure model, so interpret it as a sensitivity case.
 
+
+Testing a supplier substitution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If an older catalog does not offer a product grade or supplier, record an
+explicit scenario assumption before choosing a replacement. For example,
+ecoinvent 3.13 distinguishes battery and technical grades of lithium
+carbonate where older versions used generic lithium carbonate. This
+example substitutes the older generic market for otherwise unmatched
+battery-grade markets. It does not reproduce the new purification steps
+or regional market mixes. See
+`the ecoinvent 3.13 change report, section 9 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.13/Change%20Report%20v3.13.pdf#page=44>`_.
+
+.. code-block:: json
+
+   [
+     {
+       "source_product": "lithium carbonate, battery grade",
+       "source_unit": "kilogram",
+       "target": ["market for lithium carbonate", "lithium carbonate", "GLO", "kilogram"],
+       "rationale": "Sensitivity case using the older generic supply without modelling battery-grade purification."
+     }
+   ]
+
+Save the assumptions and generate exact rules for the two releases.
+
+.. code-block:: bash
+
+   python -m scripts.review_downgrade_suppliers assumptions.json \
+     --source 3.13 --target 3.12 --system-model cutoff \
+     --output sensitivity-suppliers.json
+
+If ``source_activity`` is omitted, the selector only matches generic
+markets of that product and unit. Provide the exact ``source_activity`` to
+select a particular production, import or treatment activity.
+``source_location`` optionally narrows the rule to one source geography.
+A positive ``amount_factor`` records an explicit quantity conversion and
+is required if the target unit differs. The script rejects overlapping
+selectors, selectors that match no source identity, and targets not in
+the exact older catalog. It does not replace successful automatic
+matches. Review the file and apply it with ``--downgrade-overrides``.
+
 Biosphere identity disambiguation
 ----------------------------------
 
