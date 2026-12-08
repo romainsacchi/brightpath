@@ -99,10 +99,11 @@ def authored_uvek_review(monkeypatch, request):
 
     plan = migration._plan_background_migration
 
-    def plan_authored(source, target, policy, *, compose_uvek_import=False):
-        return plan(source, target, policy)
+    def plan_authored(source, target, policy, *, compose_uvek_import=False, uvek_handoff=False):
+        return plan(source, target, policy, uvek_handoff=uvek_handoff)
 
-    monkeypatch.setattr(migration, "_plan_background_migration", plan_authored)
+    for module in (migration, execution):
+        monkeypatch.setattr(module, "_plan_background_migration", plan_authored)
     monkeypatch.setattr(execution, "forward_uvek_contexts", lambda source, target: ())
     legacy_authoring_steps = {
         "test_uvek_deferred_naocl": ("review_uvek_deferred_naocl", "apply_deferred_naocl_review"),
