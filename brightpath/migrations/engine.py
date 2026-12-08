@@ -31,7 +31,8 @@ def resolve_migration_route(
     graph: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for source, target in sorted(available):
         graph[source].append((target, "forward"))
-        graph[target].append((source, "backward"))
+        if (target, source) not in available:
+            graph[target].append((source, "backward"))
     for neighbors in graph.values():
         neighbors.sort(key=lambda item: (_version_key(item[0]), item[1]))
 

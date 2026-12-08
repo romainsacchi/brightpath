@@ -33,6 +33,27 @@ particular, reversing a many-to-one mapping may require a scientific decision
 that the original mapping does not contain. The audit detects coverage changes
 without adding proxies, weakening policies, or rewriting source inventories.
 
+Reverse-route pilot
+~~~~~~~~~~~~~~~~~~~
+
+The 3.13 to 3.12 cut-off pilot distinguishes exact shared identities from
+reverse replacements. Of the 27,400 source supplier identities, 26,482 are
+shared and seven have a unique correspondence with the same product UUID,
+region and unit. The other 911 have no approved link. The biosphere keeps
+9,843 of 9,893 source identities without changing any receiving compartment.
+These counts describe catalog identities, not typical foreground coverage.
+
+The older packaged edges show why a blanket inverse is unsuitable. A static
+collision scan of the pre-3.13 resources found 453 technosphere and 26
+biosphere reverse targets without a declared preference, before taking
+separate proxy approvals into account. There were five technosphere collisions
+in the 3.11 to 3.12 resource alone. A sensible next pilot is 3.12 to 3.11:
+24,878 of 26,533 supplier identities and 9,783 of 9,850 biosphere identities
+are already shared. Applying the same conservative filter identifies three
+additional supplier candidates for review. These figures are a catalog
+screening, not an implemented downgrade. Scan each exact catalog pair
+independently before changing any legacy behavior.
+
 The canonical ecoinvent 3.10 biosphere bridge is validated independently of
 heuristic supplier consent. Its publisher UUID or reviewed chemical-synonym
 evidence must preserve the source release, unit and receiving compartment.

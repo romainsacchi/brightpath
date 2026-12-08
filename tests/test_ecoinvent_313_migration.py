@@ -173,13 +173,43 @@ def test_new_ecoinvent_release_does_not_add_a_uvek_import_route(release):
     assert not plan_background_migration(source, target, MigrationPolicy.permissive()).executable
 
 
-def test_313_to_312_requires_independently_authored_reverse_rules():
-    plan = plan_background_migration(context("3.13"), context("3.12"), MigrationPolicy.permissive())
-    assert not plan.executable
-    assert {issue.code for issue in plan.report.issues} >= {
-        "migration.technosphere_explicit_reverse_required_unavailable",
-        "migration.biosphere_explicit_reverse_required_unavailable",
-    }
+def test_313_to_312_uses_explicit_rules_under_strict_policy():
+    plan = plan_background_migration(context("3.13"), context("3.12"))
+    assert plan.executable
+    for steps in (plan.technosphere_steps, plan.biosphere_steps):
+        assert [(s.source_version, s.target_version, s.direction) for s in steps] == [("3.13", "3.12", "forward")]
+
+    renamed = technosphere(
+        "calcined petroleum coke production, vertical shaft", "calcined petroleum coke", "CN", "kilogram", -2
+    )
+    shared = technosphere("market for electricity, low voltage", "electricity, low voltage", "CH", "kilowatt hour", 4)
+    shared.update(input=("ecoinvent-3.13", "stale-code"), database="ecoinvent-3.13")
+    flow = biosphere("Allyl alcohol", ("air",), amount=0.25)
+    source = inventory("3.13", renamed, shared, flow)
+    before = source.data
+    migrated = source.migrate_background(context("3.12"))
+    changed, retained, unchanged_flow = migrated.data[0]["exchanges"][1:]
+    assert changed["name"] == "calcined petroleum coke production" and changed["amount"] == -2
+    assert identity(retained) == identity(shared) and retained["amount"] == 4
+    assert "input" not in retained and "database" not in retained
+    assert unchanged_flow == flow
+    assert source.data == before
+    assert not migrated.validate().has_errors
+
+
+@pytest.mark.parametrize(
+    "exchange",
+    [
+        technosphere("spodumene concentrate production", "spodumene concentrate", "AU", "kilogram"),
+        biosphere("Thionyl chloride", ("water",)),
+    ],
+)
+def test_downgrade_refuses_ambiguous_or_unmatched_links_even_under_permissive_policy(exchange):
+    source = inventory("3.13", exchange)
+    before = source.data
+    with pytest.raises(MigrationError):
+        source.migrate_background(context("3.12"), policy=MigrationPolicy.permissive())
+    assert source.data == before
 
 
 def test_existing_uvek_biosphere_export_can_append_the_313_step():
@@ -190,7 +220,10 @@ def test_existing_uvek_biosphere_export_can_append_the_313_step():
     export = plan_background_migration(native, target, policy)
     assert export.executable and not export.technosphere_steps
     assert (export.biosphere_steps[-1].source_version, export.biosphere_steps[-1].target_version) == ("3.12", "3.13")
-    assert not plan_background_migration(target, native, policy).executable
+    assert not plan_background_migration(target, native).executable
+    incoming = plan_background_migration(target, native, policy)
+    assert incoming.executable and incoming.biosphere_steps[0].target_version == "3.12"
+    assert any(step.inferred_reverse for step in incoming.biosphere_steps)
 
 
 def test_biosphere_deletion_requires_explicit_policy():

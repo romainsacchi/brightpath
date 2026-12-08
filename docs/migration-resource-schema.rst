@@ -41,6 +41,14 @@ with ``infer_with_policy``: existing ambiguity, deletion, aggregation and loss
 policies still govern any inferred reverse execution. A shared schema never
 turns directional proxy decisions into reversible equivalences.
 
+Resources declaring ``require_exact_links: true`` must have one source profile,
+use ``explicit_only``, and contain no disaggregations or deletions. During
+execution they validate external links for the resource's axis against the
+exact source and target catalogs at that step. Unresolved links are errors
+regardless of the operation policy. No biosphere compartment fallback is
+applied, and old database pointers are cleared so successful links can be
+recorded against the destination release.
+
 Canonical biosphere identity decisions
 --------------------------------------
 

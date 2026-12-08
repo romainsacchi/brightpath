@@ -55,6 +55,19 @@
       "licenses": [
         "CC-BY-4.0"
       ],
+      "name": "ecoinvent-3.13-biosphere-ecoinvent-3.12-biosphere",
+      "path": "ecoinvent/biosphere/ecoinvent-3.13-biosphere-ecoinvent-3.12-biosphere.json",
+      "schema_version": 1,
+      "sha256": "4d90ef2a45871763ee5991a84551079e8595b4f5872caa6dc946fa92850b9c7a",
+      "size": 874,
+      "source_id": "ecoinvent-3.13-biosphere",
+      "status": "active",
+      "target_id": "ecoinvent-3.12-biosphere"
+    },
+    {
+      "licenses": [
+        "CC-BY-4.0"
+      ],
       "name": "ecoinvent-3.5-biosphere-ecoinvent-3.6-biosphere",
       "path": "ecoinvent/biosphere/ecoinvent-3.5-biosphere-ecoinvent-3.6-biosphere.json",
       "schema_version": 1,
@@ -154,6 +167,19 @@
       "source_id": "ecoinvent-3.12-cutoff",
       "status": "active",
       "target_id": "ecoinvent-3.13-cutoff"
+    },
+    {
+      "licenses": [
+        "CC-BY-4.0"
+      ],
+      "name": "ecoinvent-3.13-cutoff-ecoinvent-3.12-cutoff",
+      "path": "ecoinvent/cutoff/ecoinvent-3.13-cutoff-ecoinvent-3.12-cutoff.json",
+      "schema_version": 1,
+      "sha256": "48ea570b0e7c961119854911f8c7900416128b0bebd49d2f10c389f9c8e0eeed",
+      "size": 3748,
+      "source_id": "ecoinvent-3.13-cutoff",
+      "status": "active",
+      "target_id": "ecoinvent-3.12-cutoff"
     },
     {
       "licenses": [

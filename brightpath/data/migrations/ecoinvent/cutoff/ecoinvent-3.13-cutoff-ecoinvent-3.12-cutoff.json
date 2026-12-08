@@ -1,0 +1,133 @@
+{
+  "name": "ecoinvent-3.13-cutoff-ecoinvent-3.12-cutoff",
+  "description": "Conservative downgrade. Only exact shared identities and independently selected rules are used.",
+  "source_id": "ecoinvent-3.13-cutoff",
+  "target_id": "ecoinvent-3.12-cutoff",
+  "reverse_policy": "explicit_only",
+  "require_exact_links": true,
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "ecoinvent association",
+      "path": "https://ecoinvent.org/",
+      "roles": [
+        "author"
+      ]
+    },
+    {
+      "title": "Chris Mutel",
+      "path": "https://chris.mutel.org/",
+      "roles": [
+        "wrangler"
+      ]
+    }
+  ],
+  "replace": [
+    {
+      "source": {
+        "name": "calcined petroleum coke production, vertical shaft",
+        "reference product": "calcined petroleum coke",
+        "location": "CN",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "calcined petroleum coke production",
+        "reference product": "calcined petroleum coke",
+        "location": "CN",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "calcined petroleum coke production, vertical shaft",
+        "reference product": "gypsum, mineral",
+        "location": "CN",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "calcined petroleum coke production",
+        "reference product": "gypsum, mineral",
+        "location": "CN",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "cartonboard production, virgin",
+        "reference product": "turpentine",
+        "location": "RoW",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "folding boxboard carton production",
+        "reference product": "turpentine",
+        "location": "RoW",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "propylene oxide production, from isobutane, PO/TBA process",
+        "reference product": "propylene oxide, liquid",
+        "location": "RER",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "propylene oxide production, from isobutene, PO/TBA process",
+        "reference product": "propylene oxide, liquid",
+        "location": "RER",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "propylene oxide production, from isobutane, PO/TBA process",
+        "reference product": "propylene oxide, liquid",
+        "location": "US",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "propylene oxide production, from isobutene, PO/TBA process",
+        "reference product": "propylene oxide, liquid",
+        "location": "US",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "propylene oxide production, from isobutane, PO/TBA process",
+        "reference product": "tert-butanol",
+        "location": "RER",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "propylene oxide production, from isobutene, PO/TBA process",
+        "reference product": "tert-butanol",
+        "location": "RER",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "propylene oxide production, from isobutane, PO/TBA process",
+        "reference product": "tert-butanol",
+        "location": "US",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "propylene oxide production, from isobutene, PO/TBA process",
+        "reference product": "tert-butanol",
+        "location": "US",
+        "unit": "kilogram"
+      }
+    }
+  ],
+  "disaggregate": [],
+  "delete": []
+}

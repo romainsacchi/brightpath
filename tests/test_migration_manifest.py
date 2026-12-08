@@ -17,11 +17,13 @@ def test_packaged_migration_manifest_matches_every_resource():
     packaged = json.loads((directory / "RESOURCE_MANIFEST.json").read_text(encoding="utf-8"))
 
     assert packaged == expected
-    assert len(packaged["resources"]) == 27
+    assert len(packaged["resources"]) == 29
     assert {item["path"] for item in packaged["resources"]} >= {
         "ecoinvent/biosphere/ecoinvent-3.11-biosphere-ecoinvent-3.12-biosphere.json",
         "ecoinvent/biosphere/ecoinvent-3.12-biosphere-ecoinvent-3.13-biosphere.json",
         "ecoinvent/cutoff/ecoinvent-3.12-cutoff-ecoinvent-3.13-cutoff.json",
+        "ecoinvent/biosphere/ecoinvent-3.13-biosphere-ecoinvent-3.12-biosphere.json",
+        "ecoinvent/cutoff/ecoinvent-3.13-cutoff-ecoinvent-3.12-cutoff.json",
     }
     history = "uvek/archive/ecoinvent-to-uvek-2025.json.gz"
     assert history in {item["path"] for item in packaged["resources"]}

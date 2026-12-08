@@ -248,8 +248,12 @@ Migration boundaries
   append the ecoinvent upgrade after the existing UVEK 2026 biosphere export.
 * Where reverse inference is available, it fails under strict policy.
   Permissive policy records the inference and all known losses. The
-  3.12 to 3.13 step is forward-only because multiple 3.12 suppliers share
-  the same 3.13 successor and the reverse choices have not been reviewed.
+  explicit 3.13 to 3.12 step does not infer an inverse. It keeps
+  26,482 shared cut-off supplier identities and 9,843 shared biosphere
+  identities, and applies seven same-product, same-region supplier
+  correspondences. New-only or ambiguous links without an exact supported
+  target stop conversion under both policies. These checks establish valid
+  links, not matching production inventories or impact scores.
 * Forward resources can contain deletion rules. A route is not rejected merely
   because such rules exist: deletion policy is applied during execution only
   when a rule matches an inventory exchange. Strict policy then rolls back;

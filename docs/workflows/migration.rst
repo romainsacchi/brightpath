@@ -149,8 +149,14 @@ of arbitrary uncertain inputs or their covariance.
 Reverse routes
 --------------
 
-Only forward migration resources are packaged. A reverse route is inferred by
-reversing those edges and is policy-controlled:
+Use an explicit reverse resource when one is available. The ecoinvent cut-off
+3.13 to 3.12 resource keeps exact shared links and seven one-to-one supplier
+correspondences. Select 3.13 as the source and 3.12 as the target in the usual
+migration workflow. Any unmatched external link stops the operation, even
+in permissive mode, and the report identifies the exchange to review.
+
+Some older ecoinvent routes infer a reverse step by reversing an upgrade.
+Those steps remain policy-controlled:
 
 * forward one-to-many disaggregation may require lossy reverse aggregation;
 * individual exchange metadata cannot always be reconstructed;

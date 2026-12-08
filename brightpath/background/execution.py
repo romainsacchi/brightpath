@@ -31,7 +31,7 @@ from brightpath.background.rule_approvals import compatibility_rule_fingerprint
 from brightpath.background.uvek_export import apply_uvek_export
 from brightpath.background.uvek_import import apply_reviewed_recipe_biosphere_bindings, apply_uvek_import_recipes
 from brightpath.background.uvek_quality import audit_uvek_supplier_quality
-from brightpath.background.validation import validate_background_links
+from brightpath.background.validation import validate_background_links, validate_migration_step_links
 from brightpath.core.context import BackgroundContext, BiosphereProfile, InventoryContext, TechnosphereProfile
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.core.reports import (
@@ -636,6 +636,8 @@ def _execute_plan(
                 resources.update(_execution_resources(steps, {}, resource))
     for step_index, step in enumerate(plan.technosphere_steps):
         resource = _resource_for_step(step, technosphere_resources)
+        if _exact_step_link_errors(data, resource, step, provider, issues, source=True):
+            return _migration_stage(issues, (), losses, step_metrics, rolled_back=True)
         resource = select_profile_sign_rules(resource, plan.source.technosphere)
         # Reviewed forward recipes were materialized before ordinary supplier
         # migration. Recipe references are never background supplier identities.
@@ -653,11 +655,15 @@ def _execute_plan(
         changes.append(_step_change(step, counts, step_index))
         if any(issue.severity is Severity.ERROR for issue in translated):
             return _migration_stage(issues, (), losses, step_metrics, rolled_back=True)
+        if _exact_step_link_errors(data, resource, step, provider, issues, source=False):
+            return _migration_stage(issues, (), losses, step_metrics, rolled_back=True)
 
     offset = len(plan.technosphere_steps)
     for axis_index, step in enumerate(plan.biosphere_steps):
         step_index = offset + axis_index
         resource = _resource_for_step(step, biosphere_resources)
+        if _exact_step_link_errors(data, resource, step, provider, issues, source=True):
+            return _migration_stage(issues, (), losses, step_metrics, rolled_back=True)
         step_profile = (
             resource.get("target_profile", {"family": plan.target.biosphere.family})
             if step.direction == "forward"
@@ -706,8 +712,32 @@ def _execute_plan(
         changes.append(_step_change(step, counts, step_index))
         if any(issue.severity is Severity.ERROR for issue in translated):
             return _migration_stage(issues, (), losses, step_metrics, rolled_back=True)
+        if _exact_step_link_errors(data, resource, step, provider, issues, source=False):
+            return _migration_stage(issues, (), losses, step_metrics, rolled_back=True)
 
     return _migration_stage(issues, changes, losses, step_metrics, rolled_back=False)
+
+
+def _exact_step_link_errors(data, resource, step, provider, issues, *, source):
+    """Keep authored identity-only routes exact even under a permissive policy."""
+    if not resource.get("require_exact_links"):
+        return False
+    profile_type = TechnosphereProfile if step.axis is MigrationAxis.TECHNOSPHERE else BiosphereProfile
+    profile_data = resource["source_profiles"][0] if source else resource["target_profile"]
+    findings = validate_migration_step_links(data, profile_type(**profile_data), provider)
+    issues.extend(replace(issue, stage=StageKind.BACKGROUND_MIGRATION) for issue in findings)
+    if findings:
+        return True
+    if not source:
+        kinds = {"technosphere", "substitution"} if step.axis is MigrationAxis.TECHNOSPHERE else {"biosphere"}
+        for dataset in data:
+            for exchange in dataset.get("exchanges", ()):
+                if exchange.get("type") in kinds:
+                    # Existing pointers refer to the previous release, even
+                    # when the exchange identity itself is unchanged.
+                    exchange.pop("input", None)
+                    exchange.pop("database", None)
+    return False
 
 
 def _invalid_scaling_stage(issues, losses, step_metrics, step, step_index, error):
@@ -927,7 +957,7 @@ def _apply_biosphere_step(
         target_biosphere_references=target_biosphere_references,
     )
     _apply_factored_biosphere_replacements(data, factored_replacements, step.direction, report)
-    if CANONICAL_BIOSPHERE_MARKER not in resource:
+    if CANONICAL_BIOSPHERE_MARKER not in resource and not resource.get("require_exact_links"):
         _apply_unambiguous_biosphere_compartment_fallback(data, target_biosphere_identities, report)
     return report, losses
 

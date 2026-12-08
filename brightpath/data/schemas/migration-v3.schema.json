@@ -22,6 +22,20 @@
   "allOf": [
     {
       "if": {
+        "required": ["require_exact_links"],
+        "properties": {"require_exact_links": {"const": true}}
+      },
+      "then": {
+        "properties": {
+          "reverse_policy": {"const": "explicit_only"},
+          "source_profiles": {"maxItems": 1},
+          "disaggregate": {"maxItems": 0},
+          "delete": {"maxItems": 0}
+        }
+      }
+    },
+    {
+      "if": {
         "properties": {
           "axis": {"const": "technosphere"},
           "source_profiles": {"items": {"properties": {"family": {"const": "ecoinvent"}}}},
@@ -71,6 +85,9 @@
         "explicit_only",
         "infer_with_policy"
       ]
+    },
+    "require_exact_links": {
+      "type": "boolean"
     },
     "quality": {
       "enum": [

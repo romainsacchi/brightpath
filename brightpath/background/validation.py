@@ -112,6 +112,22 @@ def _foreground_targets(targets: Iterable[TechnosphereIdentity]) -> set[Technosp
     return normalized
 
 
+def validate_migration_step_links(inventory, profile, provider):
+    """Validate an already isolated set of external links for one migration axis."""
+    technosphere = isinstance(profile, TechnosphereProfile)
+    kinds = {"technosphere", "substitution"} if technosphere else {"biosphere"}
+    identity = _technosphere_identity if technosphere else _biosphere_identity
+    links = [
+        _Link(f"datasets[{di}].exchanges[{ei}]", identity(exchange))
+        for di, dataset in enumerate(inventory)
+        for ei, exchange in enumerate(dataset.get("exchanges", ()))
+        if exchange.get("type") in kinds
+    ]
+    if technosphere:
+        return _validate_technosphere(links, set(), profile, provider)[0]
+    return _validate_biosphere(links, profile, provider)[0]
+
+
 def _collect_links(inventory: list[dict]) -> tuple[list[_Link], list[_Link]]:
     technosphere = []
     biosphere = []

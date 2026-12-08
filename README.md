@@ -337,7 +337,7 @@ OpenLCA Excel is not currently supported.
 
 - Exact reference catalogs are available for ecoinvent 3.6–3.12, ecoinvent 3.13 cut-off, and UVEK 2025/2026.
 - Packaged ecoinvent cut-off migrations connect releases from 3.5 through 3.13.
-- Reverse migrations are inferred and require permissive review.
+- The explicit ecoinvent 3.13 → 3.12 cut-off downgrade keeps exact shared links and applies seven verified supplier correspondences. It stops on unresolved links, even in permissive mode. Other reverse steps may still require permissive review.
 - The ecoinvent 3.12 cut-off to UVEK 2025 route uses heuristic supplier mappings and must be reviewed. Older sources and UVEK 2026 outputs use release migrations.
 - Reviewed UVEK 2025/2026 → ecoinvent 3.12 cut-off exports cover 1,516 supplier identities, including supporting recipes and policy-controlled proxies; coverage remains partial.
 - UVEK 2025 ↔ 2026 cut-off migrations have explicit directional resources, with reported unmatched identities and missing unit factors. The original 2026 biosphere remains independent of ecoinvent 3.10.

@@ -1890,3 +1890,16 @@ rules can be compared with the `randonneur_data` 0.8 files of the same names.
 Every source and target identity was validated against the exact 3.12 and 3.13 catalogs, and the
 technosphere resource was cross-checked against ecoinvent's `Correspondence File v3.12 - v3.13.xlsx`.
 Generation scripts, source hashes and the validation report are kept with the contribution.
+
+## Ecoinvent 3.13 to 3.12
+
+The explicit downgrade resources retain the license and contributors of the
+3.12 to 3.13 resources. Generate them with
+`python -m scripts.generate_ecoinvent_313_downgrade` and regenerate the
+migration manifest. The generator uses the packaged directional upgrades and
+exact 3.12 and 3.13 cut-off catalogs. It selects only unique, unscaled
+supplier correspondences whose product UUID, geography and unit are unchanged
+and whose source and destination identities are not independently present in the
+other release. Shared biosphere identities retain their original compartments
+and UUIDs. There are no reverse biosphere replacements, unit conversions,
+aggregations or deletions in this downgrade.
