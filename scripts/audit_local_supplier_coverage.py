@@ -3,14 +3,119 @@
 import argparse
 import json
 from collections import Counter, defaultdict, deque
+from dataclasses import dataclass
 from pathlib import Path
 from uuid import UUID
 
 from brightpath.background.catalogs import catalog_provider_from_environment
-from brightpath.background.downgrade_candidates import DowngradeCandidates, forced_downgrade_context_error
+from brightpath.background.downgrade_candidates import (
+    DowngradeCandidates,
+    ecoinvent_release_order,
+    forced_downgrade_context_error,
+)
 from brightpath.background.forced_downgrade import KINDS, _choose, _correspondence_maps, _identity, _read_catalog
 from brightpath.background.local_suppliers import _read_supplier, _supplier_directory, _supplier_file
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile
+
+
+@dataclass(frozen=True, slots=True)
+class _SupplierEvidence:
+    path: Path
+    inputs: tuple
+    ignored_placeholders: int
+    snapshot_counts: tuple
+
+
+class _SourceArchive:
+    """Cache only local supplier links and aggregate metadata across target audits."""
+
+    def __init__(self, directory, source, provider, snapshot):
+        self.root = _supplier_directory(directory)
+        self.profile = source.technosphere
+        self.technosphere = _read_catalog(provider, "technosphere", source.technosphere)
+        self.biosphere = _read_catalog(provider, "biosphere", source.biosphere)
+        self.by_reference = {ref: key for key, ref in self.technosphere.references.items()}
+        self.snapshot = snapshot
+        self.records = {}
+
+    def evidence(self, key):
+        if key not in self.records:
+            self.records[key] = self._read(key)
+        return self.records[key]
+
+    def _read(self, key):
+        reference = self.technosphere.references.get(key)
+        if reference is None:
+            return "missing_source_reference"
+        path = _supplier_file(self.root, reference)
+        if not path.is_file():
+            return "missing_local_file"
+        try:
+            dataset = _read_supplier(
+                path, key, reference, self.profile.system_model, self.by_reference, snapshot=self.snapshot
+            )
+        except (OSError, ValueError, TypeError):
+            return "invalid_local_file"
+        meta = dataset["ecospold2"]
+        return _SupplierEvidence(
+            path,
+            tuple(
+                (axis, _identity(exchange, axis))
+                for exchange in dataset["exchanges"]
+                if (axis := KINDS.get(exchange.get("type")))
+            ),
+            meta.get("ignored_zero_placeholders", 0),
+            tuple(meta.get("fixed_amount_snapshot", {}).items()),
+        )
+
+
+def _supplier_matches(new, old, index=None):
+    if index is None:
+        index = DowngradeCandidates(technosphere=old)
+    rules = _correspondence_maps(new.profile, old.profile, "technosphere")
+    return {key: _choose(index, key, "technosphere", rules, new.references.get(key)) for key in new.identities}
+
+
+def older_catalog_targets(source, provider):
+    """Return older exact profiles with both catalogs available for the same system model."""
+    if source.technosphere.family != "ecoinvent" or source.biosphere.family != "ecoinvent":
+        return []
+    source_version = ecoinvent_release_order(source.technosphere.version)
+    biosphere_version = ecoinvent_release_order(source.biosphere.version)
+    biosphere = set(provider.biosphere_profiles())
+    if source_version is None or biosphere_version is None:
+        return []
+    targets = []
+    for tech in provider.technosphere_profiles():
+        version = ecoinvent_release_order(tech.version)
+        bio = BiosphereProfile("ecoinvent", tech.version)
+        if (
+            tech.family == "ecoinvent"
+            and tech.system_model == source.technosphere.system_model
+            and version is not None
+            and version < source_version
+            and (bio == source.biosphere or version < biosphere_version)
+            and bio in biosphere
+        ):
+            targets.append(BackgroundContext(tech, bio))
+    return sorted(targets, key=lambda x: ecoinvent_release_order(x.technosphere.version), reverse=True)
+
+
+def required_local_supplier_filenames(source, targets, provider):
+    """Return archive-relative paths for all catalog gaps on the supplied routes."""
+    new = _read_catalog(provider, "technosphere", source.technosphere)
+    required = set()
+    for target in targets:
+        error = forced_downgrade_context_error(source, target)
+        if error or source.technosphere == target.technosphere:
+            raise ValueError(error or "Local supplier selection requires an older technosphere target.")
+        old = _read_catalog(provider, "technosphere", target.technosphere)
+        required.update(
+            "datasets/" + _supplier_file(Path(), ref).name
+            for key, match in _supplier_matches(new, old).items()
+            if match is None and (ref := new.references.get(key))
+        )
+    return sorted(required)
 
 
 def audit_local_supplier_coverage(
@@ -25,26 +130,31 @@ def audit_local_supplier_coverage(
     A snapshot uses the evaluated numerical amounts, not the source formulas.
     The audit checks links, not calculated impacts.
     """
+    archive = _SourceArchive(directory, source, provider, snapshot)
+    return _audit_route(archive, source, target, provider, retain_source_biosphere=retain_source_biosphere)
+
+
+def audit_local_supplier_routes(directory, source, targets, provider, *, retain_source_biosphere=False, snapshot=False):
+    """Yield reports and selections for several targets, parsing each source file once."""
+    archive = _SourceArchive(directory, source, provider, snapshot)
+    for target in targets:
+        yield _audit_route(archive, source, target, provider, retain_source_biosphere=retain_source_biosphere)
+
+
+def _audit_route(archive, source, target, provider, *, retain_source_biosphere):
     error = forced_downgrade_context_error(source, target)
     if error or source.technosphere == target.technosphere:
         raise ValueError(error or "A local supplier audit requires an older technosphere target.")
-    root = _supplier_directory(directory)
-    new = _read_catalog(provider, "technosphere", source.technosphere)
+    new = archive.technosphere
     old = _read_catalog(provider, "technosphere", target.technosphere)
     old_bio = _read_catalog(provider, "biosphere", target.biosphere)
-    new_bio = _read_catalog(provider, "biosphere", source.biosphere)
+    new_bio = archive.biosphere
     index = DowngradeCandidates(technosphere=old, biosphere=old_bio)
-    maps = {
-        axis: _correspondence_maps(getattr(source, axis), getattr(target, axis), axis) for axis in set(KINDS.values())
-    }
-    matches = {
-        key: _choose(index, key, "technosphere", maps["technosphere"], new.references.get(key))
-        for key in new.identities
-    }
+    matches = _supplier_matches(new, old, index)
     gaps = {key for key, match in matches.items() if match is None}
+    bio_rules = _correspondence_maps(new_bio.profile, old_bio.profile, "biosphere")
     flows = {
-        key: _choose(index, key, "biosphere", maps["biosphere"], new_bio.references.get(key))
-        for key in new_bio.identities
+        key: _choose(index, key, "biosphere", bio_rules, new_bio.references.get(key)) for key in new_bio.identities
     }
     carry = set()
     if retain_source_biosphere:
@@ -56,39 +166,18 @@ def audit_local_supplier_coverage(
             except (AttributeError, TypeError, ValueError):
                 continue
             carry.add(key)
-    source_by_reference = {ref: key for key, ref in new.references.items()}
     available_files, blockers = {}, defaultdict(set)
     dependents = defaultdict(set)
     counts = Counter()
     decisions = defaultdict(Counter)
     unmapped_flows = set()
-    ignored_placeholders = {}
-    snapshot_counts = {}
     for key in sorted(gaps):
-        reference = new.references.get(key)
-        if reference is None:
-            blockers[key].add("missing_source_reference")
+        record = archive.evidence(key)
+        if isinstance(record, str):
+            blockers[key].add(record)
             continue
-        path = _supplier_file(root, reference)
-        if not path.is_file():
-            blockers[key].add("missing_local_file")
-            continue
-        try:
-            dataset = _read_supplier(
-                path, key, reference, source.technosphere.system_model, source_by_reference, snapshot=snapshot
-            )
-        except (OSError, ValueError, TypeError):
-            blockers[key].add("invalid_local_file")
-            continue
-        available_files[key] = path
-        ignored_placeholders[key] = dataset["ecospold2"].get("ignored_zero_placeholders", 0)
-        if snapshot:
-            snapshot_counts[key] = dataset["ecospold2"]["fixed_amount_snapshot"]
-        for exchange in dataset["exchanges"]:
-            axis = KINDS.get(exchange.get("type"))
-            if not axis:
-                continue
-            identity = _identity(exchange, axis)
+        available_files[key] = record
+        for axis, identity in record.inputs:
             if axis == "technosphere":
                 if identity in gaps:
                     dependents[identity].add(key)
@@ -117,13 +206,13 @@ def audit_local_supplier_coverage(
             blocked.add(parent)
             queue.append(parent)
     usable = gaps - blocked
-    used = tuple(sorted(available_files[key] for key in usable))
+    used = tuple(sorted(available_files[key].path for key in usable))
     linked = Counter()
     snapshot_totals = Counter()
     for key in usable:
         linked.update(decisions[key])
-        if snapshot:
-            snapshot_totals.update(snapshot_counts[key])
+        if archive.snapshot:
+            snapshot_totals.update(dict(available_files[key].snapshot_counts))
     report = {
         "system_model": source.technosphere.system_model,
         "source": source.technosphere.version,
@@ -140,10 +229,10 @@ def audit_local_supplier_coverage(
         "automatic_elementary_flow_matches": sum(match is not None for match in flows.values()),
         "elementary_flows_requiring_source_database": len(carry),
         "unresolved_elementary_flows": sum(match is None for match in flows.values()) - len(carry),
-        "usable_local_zero_placeholders_excluded": sum(ignored_placeholders[key] for key in usable),
+        "usable_local_zero_placeholders_excluded": sum(available_files[key].ignored_placeholders for key in usable),
         "usable_local_input_decisions": dict(sorted(linked.items())),
     }
-    if snapshot:
+    if archive.snapshot:
         report["fixed_amount_snapshot"] = dict(sorted(snapshot_totals.items()))
     return report, used
 
@@ -152,7 +241,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source_directory", type=Path)
     parser.add_argument("--source", required=True)
-    parser.add_argument("--target", required=True)
+    route = parser.add_mutually_exclusive_group(required=True)
+    route.add_argument("--target")
+    route.add_argument("--all-older-targets", action="store_true")
     parser.add_argument("--system-model", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--selection-file", type=Path, help="Write usable filenames for selecting files locally.")
@@ -167,29 +258,42 @@ def main():
         help="Audit the fixed archived amounts, dropping formulas and unresolved zero placeholders.",
     )
     args = parser.parse_args()
+    if args.all_older_targets and args.selection_file is not None:
+        parser.error("--selection-file needs a single --target.")
     if args.selection_file is not None and args.output.resolve() == args.selection_file.resolve():
         parser.error("Use separate report and selection paths.")
-    source, target = [
-        BackgroundContext(TechnosphereProfile("ecoinvent", v, args.system_model), BiosphereProfile("ecoinvent", v))
-        for v in (args.source, args.target)
-    ]
-    report, files = audit_local_supplier_coverage(
+
+    def context(version):
+        return BackgroundContext(
+            TechnosphereProfile("ecoinvent", version, args.system_model), BiosphereProfile("ecoinvent", version)
+        )
+
+    source = context(args.source)
+    provider = catalog_provider_from_environment()
+    targets = older_catalog_targets(source, provider) if args.all_older_targets else [context(args.target)]
+    if not targets:
+        parser.error("No older profiles with both catalogs are available for this system model.")
+    reports = []
+    for report, files in audit_local_supplier_routes(
         args.source_directory,
         source,
-        target,
-        catalog_provider_from_environment(),
+        targets,
+        provider,
         retain_source_biosphere=args.retain_source_biosphere,
         snapshot=args.local_supplier_snapshot,
-    )
+    ):
+        reports.append(report)
+        print(
+            f"{report['source']} to {report['target']}: {report['usable_local_suppliers']} of "
+            f"{report['original_supplier_gaps']} supplier gaps can use local files.",
+            flush=True,
+        )
+        if args.selection_file is not None:
+            with args.selection_file.open("x", encoding="utf-8") as stream:
+                stream.writelines(f"{path.name}\n" for path in files)
     with args.output.open("x", encoding="utf-8") as stream:
-        json.dump(report, stream, indent=2)
+        json.dump(reports if args.all_older_targets else reports[0], stream, indent=2)
         stream.write("\n")
-    if args.selection_file is not None:
-        with args.selection_file.open("x", encoding="utf-8") as stream:
-            stream.writelines(f"{path.name}\n" for path in files)
-    print(
-        f"{report['usable_local_suppliers']} of {report['original_supplier_gaps']} supplier gaps can use local files."
-    )
 
 
 if __name__ == "__main__":

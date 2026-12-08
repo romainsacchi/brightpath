@@ -17,6 +17,7 @@ from brightpath.core.context import (
 from brightpath.core.pipeline import InventoryPipeline
 from brightpath.formats.brightway_excel import load_brightway_excel, write_brightway_excel
 from brightpath.models import InventoryDocument
+from scripts import audit_local_supplier_coverage as coverage_audit
 from scripts.audit_local_supplier_coverage import audit_local_supplier_coverage
 
 TEST_MODEL = "Allocation, cut-off by classification"
@@ -196,6 +197,50 @@ def test_local_coverage_audit_distinguishes_direct_and_downstream_blockers(tmp_p
     assert augmented["elementary_flows_requiring_source_database"] == 1
     assert augmented["unresolved_elementary_flows"] == 0
     assert augmented["usable_local_input_decisions"]["biosphere:carried_source"] == 1
+
+
+def test_matrix_reuses_source_file_evidence_and_keeps_exact_target_profiles(tmp_path, monkeypatch):
+    inventory, directory, target, original = _setup(tmp_path)
+    source = inventory.context.background
+    older = BackgroundContext(
+        TechnosphereProfile("ecoinvent", "3.10.1", "cutoff"), BiosphereProfile("ecoinvent", "3.10.1")
+    )
+    wrong_model = TechnosphereProfile("ecoinvent", "3.10.1", "consequential")
+    no_biosphere = TechnosphereProfile("ecoinvent", "3.9", "cutoff")
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            original.load_technosphere(source.technosphere),
+            original.load_technosphere(target.technosphere),
+            TechnosphereCatalog(older.technosphere, {KEYS[2]}),
+            TechnosphereCatalog(wrong_model, {KEYS[2]}),
+            TechnosphereCatalog(no_biosphere, {KEYS[2]}),
+        ],
+        biosphere=[
+            original.load_biosphere(source.biosphere),
+            original.load_biosphere(target.biosphere),
+            BiosphereCatalog(older.biosphere, set()),
+        ],
+    )
+    targets = coverage_audit.older_catalog_targets(source, provider)
+    assert targets == [target, older]
+    assert coverage_audit.required_local_supplier_filenames(source, targets, provider) == [
+        f"datasets/{activity}_{product}.spold" for activity, product in REFS[:2]
+    ]
+    read = coverage_audit._read_supplier
+    observed = []
+
+    def counted(path, *args, **kwargs):
+        observed.append(path)
+        return read(path, *args, **kwargs)
+
+    monkeypatch.setattr(coverage_audit, "_read_supplier", counted)
+    results = list(
+        coverage_audit.audit_local_supplier_routes(directory, source, targets, provider, retain_source_biosphere=True)
+    )
+    assert len(observed) == 2
+    assert [report["target"] for report, _ in results] == ["3.12", "3.10.1"]
+    assert all(report["usable_local_suppliers"] == 2 for report, _ in results)
+    assert all(report["unresolved_elementary_flows"] == 0 for report, _ in results)
 
 
 def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch):

@@ -300,6 +300,28 @@ Without snapshot mode, separate in-memory checks also passed from 3.9.1 to
 3.1 cut-off and from 3.10.1 to 3.1 consequential. Those two runs validated
 220,481 and 240,677 exchange amounts, respectively.
 
+To audit one linked source archive across every older target catalog
+configured for the same system model, use:
+
+.. code-block:: bash
+
+   python -m scripts.audit_local_supplier_coverage ./linked-source-archive \
+     --source 3.13 --system-model cutoff --all-older-targets \
+     --retain-source-biosphere --output coverage.json
+
+The report has one result per exact target version, including patch releases.
+Audit a single target if you need a file selection for conversion. This audit
+checks that carried suppliers and their dependencies can be linked. It does
+not run every conversion, write databases, or compare impact scores.
+
+Six linked source archives covered 70 audited routes, 58 cut-off and 12
+consequential. All 70 had no unresolved links when the audit allowed local
+source suppliers and a separate source biosphere. The 3.7.1 cut-off archive
+also required snapshot mode. The other 303 routes between exact version and
+system model pairs in the audit catalogs were not checked with linked source
+archives. This count excludes releases for which exact catalogs were not
+available, such as 3.01.
+
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
 also support older links for specific road, rail and inland water transport
