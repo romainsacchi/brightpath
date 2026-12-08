@@ -184,19 +184,22 @@ separate from permissive policy. It requires older ecoinvent target releases
 for each changed axis and never changes the system model. For profiles that
 are not packaged, point ``BRIGHTPATH_REFERENCE_DIR`` to your local catalog
 directory. Each target catalog must identify the exact version and system
-model. Without an exact source biosphere catalog, the algorithm does not
-trust source UUIDs from the input.
+model. UUID-based fallbacks use the exact source catalog rather than trusting UUIDs
+from the input.
 
 It keeps exact links and uses reviewed downgrade correspondences where
 available. It can also infer an older supplier if an upgrade records a
 unique, unscaled one-to-one replacement and the product, supply role, import
 origin, region and unit are unchanged. Other supplier fallbacks require the
 same activity, product and unit at RoW or GLO, or an exact-product generic
-market with the same unit. For production exchanges with no matching producer,
+market with the same unit. A stable product UUID can establish product identity
+across a rename. For production exchanges with no matching producer,
 the force mode can use the exact-product market as an explicit proxy. It
 does not apply that fallback to imported supplies or waste services.
 Its biosphere fallbacks use one same-UUID match in the same compartment and
-unit, or an exact name and unit in a parent compartment. It does not change
+unit, or a matching name and unit in a parent compartment. It can also
+use a single, more specific compartment in the same medium when there is no
+choice between alternatives and it is not a long-term compartment. It does not change
 receiving media or invent unit factors. Amounts and uncertainty on retained
 exchanges are left unchanged.
 

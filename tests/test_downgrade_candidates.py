@@ -45,3 +45,47 @@ def test_flow_renames_and_parent_compartments_cannot_change_medium_or_unit():
     assert candidates.flow(("same substance", ("soil", "agricultural"), "kilogram")) is None
     assert candidates.flow(("same substance", ("water", "surface water"), "gram")) is None
     assert candidates.flow(("new name", ("air",), "kilogram"), source_uuid=identifier) is None
+
+
+def test_stable_product_uuid_can_recover_a_supplier_with_a_renamed_output():
+    activity = "e0e1543f-7bcb-492f-8048-b4ba421448ab"
+    product = "43963479-f599-4ff8-b2b7-b84fb3221243"
+    other_activity = "47bb22a6-1701-4f26-9074-d1126ed66ba5"
+    producer = ("old production", "old product", "CH", "kilogram")
+    market = ("market for old product", "old product", "RoW", "kilogram")
+    target = TechnosphereCatalog(
+        TechnosphereProfile("ecoinvent", "3.11", "cutoff"),
+        {producer, market},
+        references={producer: (activity, product), market: (other_activity, product)},
+    )
+    candidates = DowngradeCandidates(technosphere=target)
+    assert candidates.supplier(("new production", "new product", "CH", "kilogram")) is None
+    renamed = candidates.supplier(
+        ("new production", "new product", "CH", "kilogram"), source_reference=(activity, product)
+    )
+    assert renamed.identity == producer and renamed.basis == "same_activity_and_product_uuid"
+    market_fallback = candidates.supplier(
+        ("market for new product", "new product", "DE", "kilogram"), source_reference=(activity, product)
+    )
+    assert market_fallback.identity == market and market_fallback.basis == "same_product_uuid_generic_market"
+    assert (
+        candidates.supplier(
+            ("market for new product", "new product", "DE", "ton"), source_reference=(activity, product)
+        )
+        is None
+    )
+
+
+def test_unique_child_is_eligible_only_within_the_same_compartment_and_not_long_term():
+    child = ("emission", ("water", "surface water"), "kilogram")
+    ambiguous = ("two choices", ("air", "urban air close to ground"), "kilogram")
+    alternate = ("two choices", ("air", "non-urban air or from high stacks"), "kilogram")
+    long_term = ("only long-term", ("air", "low population density, long-term"), "kilogram")
+    target = BiosphereCatalog(BiosphereProfile("ecoinvent", "3.11"), {child, ambiguous, alternate, long_term})
+    candidates = DowngradeCandidates(biosphere=target)
+    matched = candidates.flow(("emission", ("water",), "kilogram"))
+    assert matched.identity == child and matched.basis == "same_name_unique_child_compartment"
+    assert candidates.flow(("emission", ("air",), "kilogram")) is None
+    assert candidates.flow(("emission", ("water",), "gram")) is None
+    assert candidates.flow(("two choices", ("air",), "kilogram")) is None
+    assert candidates.flow(("only long-term", ("air",), "kilogram")) is None

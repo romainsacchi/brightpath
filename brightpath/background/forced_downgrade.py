@@ -82,7 +82,7 @@ def _inferred_supplier_map(resource):
     return reverse
 
 
-def _choose(index, old, axis, correspondences, uuid):
+def _choose(index, old, axis, correspondences, source_reference):
     candidate = old
     basis = "reviewed_correspondence"
     for replacements, method in correspondences:
@@ -96,8 +96,8 @@ def _choose(index, old, axis, correspondences, uuid):
     if candidate != old and candidate in catalog.identities:
         return DowngradeCandidate(candidate, basis)
     if axis == "technosphere":
-        return index.supplier(old)
-    return index.flow(old, source_uuid=uuid)
+        return index.supplier(old, source_reference=source_reference)
+    return index.flow(old, source_uuid=source_reference)
 
 
 def _update_link(exchange, axis, identity, catalog):
@@ -137,19 +137,20 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
         return StageReport(STAGE, label="forced ecoinvent downgrade", issues=tuple(issues))
     index = DowngradeCandidates(**catalogs)
     maps = {axis: _correspondence_maps(getattr(source, axis), getattr(target, axis), axis) for axis in changed}
-    source_flows = {}
-    if "biosphere" in changed:
+    source_references = {}
+    for axis in changed:
         try:
-            source_flows = _read_catalog(provider, "biosphere", source.biosphere).references
+            source_references[axis] = _read_catalog(provider, axis, getattr(source, axis)).references
         except (CatalogNotFoundError, CatalogIntegrityError):
             issues.append(
                 Issue(
                     Severity.WARNING,
-                    "migration.forced_source_biosphere_unavailable",
-                    "No exact source biosphere catalog was available. Unverified input UUIDs were not used.",
+                    f"migration.forced_source_{axis}_unavailable",
+                    f"No exact source {axis} catalog was available. Unverified input UUIDs were not used.",
                     STAGE,
                 )
             )
+            source_references[axis] = {}
     foreground = {_identity(dataset, "technosphere") for dataset in data}
     foreground.update((*key[:-1], normalize_unit(key[-1])) for key in foreground_targets)
     stats = {axis: Counter(examined=0, mapped=0, omitted=0) for axis in changed}
@@ -168,8 +169,7 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
                 retained.append(exchange)
                 continue
             path = f"datasets[{di}].exchanges[{ei}]"
-            uuid = source_flows.get(old) if axis == "biosphere" else None
-            choice = _choose(index, old, axis, maps[axis], uuid)
+            choice = _choose(index, old, axis, maps[axis], source_references[axis].get(old))
             stats[axis]["examined"] += 1
             if choice is None:
                 stats[axis]["omitted"] += 1

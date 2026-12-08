@@ -186,3 +186,9 @@ def test_force_executes_every_packaged_older_destination(model, pair_count):
         assert sum(stats[axis]["omitted"] for axis in stats) == len(exchanges) + 1 - len(
             result.value.data[0]["exchanges"]
         )
+
+
+def test_force_distinguishes_historical_3_01_from_3_1():
+    source, target = context("3.1"), context("3.01")
+    assert plan_background_migration(source, target, FORCE).executable
+    assert not plan_background_migration(target, source, FORCE).executable
