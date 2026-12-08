@@ -379,3 +379,17 @@ def test_chained_route_from_311_to_313():
     assert migrated.data[0]["exchanges"][1]["name"] == (
         "methyl isobutyl ketone production, one-step process, from acetone and hydrogen"
     )
+
+
+def test_downgrade_generator_preserves_the_shipped_recycled_paper_review(tmp_path):
+    import json
+
+    from brightpath import DATA_DIR
+    from scripts.generate_ecoinvent_downgrades import REVIEWED_311_FLOWS, REVIEWED_311_RENAMES, write_downgrade
+
+    for kind in ("cutoff", "biosphere"):
+        (tmp_path / "ecoinvent" / kind).mkdir(parents=True)
+    write_downgrade(tmp_path, "3.11", "3.10", REVIEWED_311_RENAMES, approved_flows=REVIEWED_311_FLOWS, patch="3.10.1")
+    for generated in tmp_path.rglob("*.json"):
+        packaged = DATA_DIR / "migrations" / generated.relative_to(tmp_path)
+        assert json.loads(generated.read_text(encoding="utf-8")) == json.loads(packaged.read_text(encoding="utf-8"))

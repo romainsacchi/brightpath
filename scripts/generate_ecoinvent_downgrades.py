@@ -128,6 +128,34 @@ def biosphere_renames(older, newer, approved_flows):
     return rules
 
 
+def reviewed_tissue_paper_reverse(older, newer):
+    """Keep the separately reviewed tissue-paper output out of the generic inverse."""
+    source = ("tissue paper production, recycled", "tissue paper", "RER", "kilogram")
+    target = ("tissue paper production", *source[1:])
+    original = newer.references.get(source)
+    replacement = older.references.get(target)
+    if not original or not replacement or original[1] != replacement[1]:
+        raise ValueError("The reviewed tissue-paper output no longer has the same product UUID.")
+    fields = ("name", "reference product", "location", "unit")
+    review_id = "recycled-tissue-paper-output"
+    return (
+        {
+            "source": dict(zip(fields, source, strict=True)),
+            "target": dict(zip(fields, target, strict=True)),
+            "review_ref": review_id,
+        },
+        {
+            review_id: {
+                "rationale": (
+                    "Both releases represent the same recycled, deinked tissue-paper output, product UUID, "
+                    "region and unit. Reverse only the tissue-paper output rename, not the upstream waste-paper rules."
+                ),
+                "evidence": ["docs/recycled-paper-migration.rst"],
+            }
+        },
+    )
+
+
 def write_downgrade(directory, newer_version, older_version, approved_names=None, *, approved_flows=None, patch=None):
     provider = PackageCatalogProvider()
     older, newer = (
@@ -155,6 +183,10 @@ def write_downgrade(directory, newer_version, older_version, approved_names=None
             or older_bio.references != patch_bio.references
         ):
             raise ValueError("The patch no longer shares the series' supplier identities and biosphere UUIDs.")
+    reviews = {}
+    if (newer_version, older_version) == ("3.11", "3.10"):
+        paper, reviews = reviewed_tissue_paper_reverse(older, newer)
+        replacements.insert(0, paper)
     biosphere = biosphere_renames(older_bio, newer_bio, approved_flows or {})
     bio_forward = load_biosphere_resources()[(older_version, newer_version)]
     for kind, rules, upstream in (("cutoff", replacements, forward), ("biosphere", biosphere, bio_forward)):
@@ -172,6 +204,8 @@ def write_downgrade(directory, newer_version, older_version, approved_names=None
             "disaggregate": [],
             "delete": [],
         }
+        if kind == "cutoff" and reviews:
+            resource["reviews"] = reviews
         path = directory / "ecoinvent" / kind / f"{resource['name']}.json"
         path.write_text(json.dumps(resource, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
