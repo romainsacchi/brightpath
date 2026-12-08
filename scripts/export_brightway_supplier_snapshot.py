@@ -29,8 +29,11 @@ def _verified_nodes(database, catalog, axis):
         refs[node.key] = reference
         nodes[identity] = node
         identities.add(identity)
-    if not identities or identities != catalog.identities:
-        raise ValueError(f"Brightway {axis} database does not contain the complete exact source catalog.")
+    if not identities or (axis == "technosphere" and identities != catalog.identities):
+        raise ValueError(f"Brightway {axis} database does not contain the required exact source identities.")
+    # The release's biosphere catalog may cover multiple system models.
+    # Every installed flow is checked above and every linked input below.
+    # Unused catalog entries need not be installed in this project.
     return nodes, refs
 
 

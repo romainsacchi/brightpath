@@ -294,9 +294,12 @@ snapshot for the specific adjacent downgrade:
      --source 3.11 --target 3.10.1 --system-model cutoff \
      --catalog-dir ./exact-catalogs --output ./private-suppliers-3.11.json
 
-The exporter verifies identities and original UUIDs against the exact source
-catalogs. It exports numerical amounts and scalar uncertainty for suppliers
-without an automatic target match, not formulas or parameters. The snapshot
+The exporter verifies the full technosphere and all installed biosphere
+identities and original UUIDs against the exact source catalogs. A shared
+biosphere catalog can contain flows that a particular system model does not
+use. All linked inputs still have to be present and verified. It exports
+numerical amounts and scalar uncertainty for suppliers without an automatic
+target match, not formulas or parameters. The snapshot
 contains licensed inventory data. Keep it local and do not commit or share it.
 Pass the JSON file itself to the migration via
 ``--local-suppliers-at 3.11 ./private-suppliers-3.11.json``, not the project
@@ -310,6 +313,16 @@ cut-off and consequential checks above. With the exact source biosphere
 available, the conversion left no links unresolved. Excel read-back verified
 64,543 cut-off and 59,990 consequential amounts, including scalar uncertainty
 parameters where present. The source Brightway projects were not changed.
+
+Separate tests using locally installed linked releases covered every exact
+adjacent cut-off downgrade from 3.13 down to 3.5 and nine consequential
+downgrades. Each test exercised all installed source suppliers and elementary
+flows, and verified the result against the older background with its declared
+source-biosphere dependencies. There were no omissions. The 3.6 → 3.5 step
+alone carried 1,447 cut-off suppliers and 1,350 consequential suppliers. For
+ecoinvent 3.8 cut-off, the local 4,421-flow database worked with the exact
+release catalog containing 4,424 flows. All installed flows were verified,
+and no exchange required the three flows not installed in that project.
 
 
 An Excel round trip for 3.13 to 3.12 cut-off retained all 72 new battery

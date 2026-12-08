@@ -485,6 +485,20 @@ def _brightway_snapshot(tmp_path, *, bad_link=False):
         states.append(SimpleNamespace(key=bw_key, as_dict=state.copy, exchanges=lambda ex=exchanges: ex))
     flow = {"name": TEST_FLOW[0], "categories": ("air", "unspecified"), "unit": TEST_FLOW[2]}
     biosphere = [SimpleNamespace(key=("bio", TEST_FLOW_ID), as_dict=flow.copy)]
+    # The release-level catalog can include flows unused by this system model.
+    source = inventory.context.background
+    other_flow = ("not installed", ("water",), "kilogram")
+    provider = InMemoryCatalogProvider(
+        technosphere=[provider.load_technosphere(c.technosphere) for c in (source, target)],
+        biosphere=[
+            BiosphereCatalog(
+                source.biosphere,
+                {TEST_FLOW, other_flow},
+                references={TEST_FLOW: TEST_FLOW_ID, other_flow: str(UUID(int=12))},
+            ),
+            provider.load_biosphere(target.biosphere),
+        ],
+    )
     snapshot = export_snapshot(states, biosphere, inventory.context.background, target, provider)
     assert len(snapshot["suppliers"]) == 2
     path = tmp_path / "private-suppliers.json"
