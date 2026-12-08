@@ -461,8 +461,9 @@ def test_force_pinpoints_model_specific_release_boundaries():
 
 @pytest.mark.parametrize("policy", [MigrationPolicy.strict(), MigrationPolicy.permissive(), FORCE])
 @pytest.mark.parametrize("axis", ["both", "technosphere", "biosphere"])
-def test_earliest_ecoinvent_conversion_release_is_35_in_all_modes(policy, axis):
-    newer, older = context("3.5", "cutoff"), context("3.4", "cutoff")
+@pytest.mark.parametrize("newer", [context("3.5", "cutoff"), context("2025", "cutoff", family="uvek")])
+def test_earliest_ecoinvent_conversion_release_is_35_in_all_modes(policy, axis, newer):
+    older = context("3.4", "cutoff")
     if axis == "technosphere":
         older = BackgroundContext(older.technosphere, newer.biosphere)
     elif axis == "biosphere":

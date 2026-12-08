@@ -49,9 +49,9 @@ def ecoinvent_migration_range_error(source, target):
     """Reject a changing ecoinvent axis when either endpoint predates support."""
     for axis in ("technosphere", "biosphere"):
         a, b = getattr(source, axis), getattr(target, axis)
-        if a == b or a.family != "ecoinvent" or b.family != "ecoinvent":
+        if a == b:
             continue
-        versions = (ecoinvent_release_order(a.version), ecoinvent_release_order(b.version))
+        versions = (ecoinvent_release_order(profile.version) for profile in (a, b) if profile.family == "ecoinvent")
         if any(v is not None and v < _MINIMUM_ECOINVENT_ORDER for v in versions):
             return (
                 f"ecoinvent {MINIMUM_ECOINVENT_MIGRATION_RELEASE} is the earliest supported conversion release. "
