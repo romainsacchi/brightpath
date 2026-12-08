@@ -68,6 +68,30 @@ support name-based matching only. A workbook can expose fewer flows than an
 installed release, so prefer an independently verified catalog where available.
 Keep these generated catalogs local. They are not BrightPath package data.
 
+If the workbook is incomplete or lacks model-specific links, use the original
+linked unit-process EcoSpold2 archive from
+`ecoQuery <https://support.ecoinvent.org/files>`_. Extract the archive for
+the exact release and system model, then run this from the BrightPath checkout.
+
+.. code-block:: bash
+
+   python -m scripts.catalog_from_ecospold_release \
+     "ecoinvent 3.7.1_cutoff_ecoSpold02" \
+     --version 3.7.1 --system-model cutoff --output-dir ./local-catalogs
+
+The script uses the archive's filename lookup, linked activity and reference
+product UUIDs, and master data. If the lookup is absent, it uses paired
+filenames in the original ``datasets`` directory. Some older records list an
+undefined model in the master index. In those cases, the script requires the
+original dataset to verify its model. No exchange amounts are copied. This
+does not support unlinked datasets or the EcoSpold1 archives used by ecoinvent
+versions 1 and 2.
+
+Comparing against existing reference catalogs found no differences in supplier
+or elementary-flow identities or UUIDs for cut-off 3.7.1, 3.9.1, 3.10.1, 3.12
+and 3.13, or consequential 3.10.1. This validates catalog extraction, not
+equivalence between releases.
+
 For recent releases, the publisher's
 `correspondence file <https://support.ecoinvent.org/ecoinvent-version-3.13>`_
 is another source of supplier identities. Pass that workbook to the same
