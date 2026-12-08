@@ -23,6 +23,7 @@ from brightpath.core.context import (
     FormatProfile,
     TechnosphereProfile,
 )
+from brightpath.core.downgrade import DowngradeOverrides
 from brightpath.core.pipeline import InventoryPipeline
 from brightpath.core.policies import ConversionPolicy, MigrationPolicy, PolicyAction
 from brightpath.core.reports import (
@@ -150,7 +151,8 @@ def build_parser() -> argparse.ArgumentParser:
     migrate.add_argument(
         "--downgrade-overrides",
         type=Path,
-        help="Apply reviewed JSON replacements scoped to the exact forced downgrade route.",
+        action="append",
+        help="Apply reviewed JSON replacements scoped to the exact forced downgrade route. May be repeated.",
     )
     migrate.add_argument(
         "--require-complete-downgrade",
@@ -403,29 +405,28 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
         allow_heuristic_mapping=arguments.allow_heuristic_mapping,
         force_ecoinvent_downgrade=arguments.force_ecoinvent_downgrade,
     )
-    if arguments.downgrade_overrides is not None or arguments.require_complete_downgrade:
+    override_paths = tuple(path.expanduser().resolve() for path in (arguments.downgrade_overrides or ()))
+    if override_paths or arguments.require_complete_downgrade:
         try:
-            overrides = None
-            if arguments.downgrade_overrides is not None:
-                overrides = json.loads(arguments.downgrade_overrides.read_text(encoding="utf-8"))
-                if not isinstance(overrides, dict):
+            bundles = []
+            for path in override_paths:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
                     raise ValueError("A downgrade override file must contain a JSON object.")
+                bundles.append(DowngradeOverrides(**data))
             migration_policy = replace(
                 migration_policy,
-                downgrade_overrides=overrides,
+                downgrade_overrides=DowngradeOverrides.combine(*bundles) if bundles else None,
                 require_complete_downgrade=arguments.require_complete_downgrade,
             )
         except (OSError, TypeError, ValueError) as error:
             raise _UsageError(str(error)) from error
     if migration_policy.force_ecoinvent_downgrade and arguments.report is None and not arguments.dry_run:
         arguments.report = arguments.destination.with_name(f"{arguments.destination.name}.downgrade-report.json")
-    input_artifacts = (("source", arguments.source),)
-    if arguments.downgrade_overrides is not None:
-        overrides_path = arguments.downgrade_overrides.expanduser().resolve()
-        for output in (arguments.destination if not arguments.dry_run else None, arguments.report):
-            if output is not None and output.expanduser().resolve() == overrides_path:
-                raise _UsageError("The output and report must not overwrite the downgrade override file.")
-        input_artifacts += (("downgrade_overrides", overrides_path),)
+    for output in (arguments.destination if not arguments.dry_run else None, arguments.report):
+        if output is not None and output.expanduser().resolve() in override_paths:
+            raise _UsageError("The output and report must not overwrite a downgrade override file.")
+    input_artifacts = (("source", arguments.source), *(("downgrade_overrides", path) for path in override_paths))
     pipeline, provider = _application_services()
     read_result = _read_source(pipeline, arguments, hint)
     if read_result.value is None or not read_result.succeeded:

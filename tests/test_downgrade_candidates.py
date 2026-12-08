@@ -140,3 +140,37 @@ def test_truncated_legacy_market_requires_a_literal_prefix_and_unique_exact_prod
         technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), {target, duplicate})
     )
     assert ambiguous.supplier(source) is None
+
+
+def test_gas_unit_label_recovery_requires_the_documented_flow_and_unit():
+    flow_id = "7c337428-fb1b-45c7-bbb2-2ee4d29e17ba"
+    medium = ("natural resource", "in ground")
+    historical = ("Gas, natural, in ground", medium, "cubic meter")
+    modern = ("Gas, natural", medium, "standard cubic meter")
+    candidates = DowngradeCandidates(
+        biosphere=BiosphereCatalog(BiosphereProfile("ecoinvent", "3.8"), {historical}, references={historical: flow_id})
+    )
+    assert candidates.flow(modern) is None
+    result = candidates.flow(modern, source_uuid=flow_id)
+    assert result is not None
+    assert result.basis == "documented_gas_unit_label" and result.identity == historical
+    assert candidates.flow((*modern[:2], "normal cubic meter"), source_uuid=flow_id) is None
+    assert candidates.flow(("Unrelated", *modern[1:]), source_uuid=flow_id) is None
+
+
+def test_legacy_resource_label_requires_a_unique_older_flow_and_preserves_medium():
+    ground = ("natural resource", "in ground")
+    water = ("natural resource", "in water")
+    iron = ("Iron, 46% in ore, 25% in crude ore, in ground", ground, "kilogram")
+    gold = ("Gold, Au 1.0E-4%, in ore, in ground", ground, "kilogram")
+    another = ("Gold, Au 2.0E-4%, in ore, in ground", ground, "kilogram")
+    candidate = DowngradeCandidates(
+        biosphere=BiosphereCatalog(BiosphereProfile("ecoinvent", "3.1"), {iron, gold, another})
+    )
+    match = candidate.flow(("Iron", ground, "kilogram"))
+    assert match.identity == iron and match.basis == "same_element_legacy_concentration"
+    assert candidate.flow(("Iron", water, "kilogram")) is None
+    assert candidate.flow(("Iron", ground, "gram")) is None
+    assert candidate.flow(("Gold", ground, "kilogram")) is None
+    recent = DowngradeCandidates(biosphere=BiosphereCatalog(BiosphereProfile("ecoinvent", "3.6"), {iron}))
+    assert recent.flow(("Iron", ground, "kilogram")) is None

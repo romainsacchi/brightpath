@@ -51,6 +51,59 @@ _COUNTRY_GRIDS = {
 }
 
 
+# ecoinvent 3.9 Change Report, Table 4. These are unit label changes, not general gas volume conversions.
+_GAS_VOLUME_RELABELS = {
+    "3ed5f377-344f-423a-b5ec-9a9a1162b944": (
+        "Gas, mine, off-gas, process, coal mining",
+        "Gas, mine, off-gas, process, coal mining",
+    ),
+    "7c337428-fb1b-45c7-bbb2-2ee4d29e17ba": ("Gas, natural", "Gas, natural, in ground"),
+}
+_ORE_ELEMENTS = frozenset(
+    {
+        "Antimony",
+        "Arsenic",
+        "Bromine",
+        "Cadmium",
+        "Chromium",
+        "Cobalt",
+        "Copper",
+        "Gold",
+        "Indium",
+        "Iodine",
+        "Iron",
+        "Lead",
+        "Magnesium",
+        "Manganese",
+        "Mercury",
+        "Molybdenum",
+        "Nickel",
+        "Palladium",
+        "Platinum",
+        "Rhodium",
+        "Silver",
+        "Tin",
+        "Tungsten",
+        "Zinc",
+        "Zirconium",
+    }
+)
+
+
+def _legacy_resource_element(name, categories, unit):
+    """Recognize an old ecoinvent resource label decorated with its concentration."""
+    if unit != "kilogram" or categories not in {("natural resource", "in ground"), ("natural resource", "in water")}:
+        return None
+    element, comma, annotation = name.partition(", ")
+    if not comma or element not in _ORE_ELEMENTS or "%" not in annotation:
+        return None
+    if categories[-1] == "in ground" and " in ore," in annotation and annotation.endswith(", in ground"):
+        return element
+    if categories[-1] == "in water" and re.fullmatch(r"\d+(?:\.\d+)?% in water", annotation):
+        return element
+    return None
+
+
 def _broader_supplier_regions(location):
     """Return documented containing electricity regions before global proxies."""
     if location in _SGCC_SUBGRIDS:
@@ -108,6 +161,7 @@ class DowngradeCandidates:
         self._truncated_markets_by_product_id = defaultdict(list)
         self._biosphere_by_uuid = defaultdict(list)
         self._biosphere_compartments = defaultdict(list)
+        self._biosphere_elements = defaultdict(list)
         if technosphere is not None:
             for name, product, location, unit in sorted(technosphere.identities):
                 identity = (name, product, location, unit)
@@ -128,8 +182,14 @@ class DowngradeCandidates:
                     elif is_truncated_market:
                         self._truncated_markets_by_product_id[product_id, unit, location].append(identity)
         if biosphere is not None:
+            release = ecoinvent_release_order(biosphere.profile.version)
+            legacy = biosphere.profile.family == "ecoinvent" and release is not None and release < (3, 6)
             for identity in sorted(biosphere.identities):
-                name, _categories, unit = identity
+                name, categories, unit = identity
+                if legacy:
+                    element = _legacy_resource_element(name, categories, unit)
+                    if element:
+                        self._biosphere_elements[element, categories, unit].append(identity)
                 self._biosphere_compartments[" ".join(name.split()), unit].append(identity)
             for identity, identifier in sorted(biosphere.references.items()):
                 self._biosphere_by_uuid[identifier].append(identity)
@@ -203,6 +263,18 @@ class DowngradeCandidates:
         matches = [k for k in self._biosphere_by_uuid.get(source_uuid, ()) if k[1:] == (categories, unit)]
         if len(matches) == 1:
             return DowngradeCandidate(matches[0], "same_uuid_compartment_unit")
+        gas_labels = _GAS_VOLUME_RELABELS.get(source_uuid)
+        if gas_labels and self.biosphere.profile.family == "ecoinvent":
+            older_version = ecoinvent_release_order(self.biosphere.profile.version)
+            newer_name, older_name = gas_labels
+            if (
+                older_version is not None
+                and older_version < (3, 9)
+                and (name, categories, unit) == (newer_name, ("natural resource", "in ground"), "standard cubic meter")
+            ):
+                older_key = (older_name, categories, "cubic meter")
+                if self.biosphere.references.get(older_key) == source_uuid:
+                    return DowngradeCandidate(older_key, "documented_gas_unit_label")
         for depth in range(len(categories) - 1, 0, -1):
             parent = (name, categories[:depth], unit)
             if parent in self.biosphere.identities:
@@ -219,4 +291,8 @@ class DowngradeCandidates:
                 "long-term" in part.lower() for part in descendants[0][1][len(categories) :]
             ):
                 return DowngradeCandidate(descendants[0], "same_name_unique_child_compartment")
+        # The reported kilograms refer to the named element, not to the mass of ore or water.
+        resources = self._biosphere_elements.get(identity, ())
+        if len(resources) == 1:
+            return DowngradeCandidate(resources[0], "same_element_legacy_concentration")
         return None

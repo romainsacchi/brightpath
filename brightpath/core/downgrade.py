@@ -85,6 +85,16 @@ class DowngradeOverrides:
             raise ValueError("Multiple downgrade overrides use the same source exchange identity.")
         object.__setattr__(self, "replacements", rules)
 
+    @classmethod
+    def combine(cls, *bundles):
+        """Combine same-route bundles, rejecting duplicate source exchange identities."""
+        if not bundles:
+            raise ValueError("Provide at least one downgrade override bundle.")
+        original = bundles[0]
+        if any((b.source, b.target) != (original.source, original.target) for b in bundles):
+            raise ValueError("Downgrade override files must all describe the same exact route.")
+        return cls(original.source, original.target, [rule for bundle in bundles for rule in bundle.replacements])
+
     def to_dict(self):
         """Return the route and its replacements as JSON-compatible values."""
         return asdict(self)

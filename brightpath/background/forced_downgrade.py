@@ -259,6 +259,17 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
                         },
                     )
                 )
+            elif choice.basis == "documented_gas_unit_label":
+                changes.append(
+                    Change(
+                        "migration.forced_documented_gas_unit_label",
+                        "Restored the older gas volume label without scaling, as documented in ecoinvent 3.9 Table 4.",
+                        STAGE,
+                        path,
+                        before=old,
+                        after=choice.identity,
+                    )
+                )
             elif choice.basis == "reviewed_correspondence":
                 changes.append(
                     Change(

@@ -659,13 +659,18 @@ def test_cli_reviews_and_requires_complete_downgrade(monkeypatch, capsys, tmp_pa
     target = _document(version="3.11").context.background
     before = ("newer supplier", "product", "CH", "kilogram")
     after = ("older supplier", "product", "CH", "kilogram")
+    bio_before = ("new emission", ("water",), "kilogram")
+    bio_after = ("older emission", ("water",), "kilogram")
     data = original.data
     data[0]["exchanges"] = [
-        dict(zip(("name", "reference product", "location", "unit"), before, strict=True), type="technosphere", amount=3)
+        dict(
+            zip(("name", "reference product", "location", "unit"), before, strict=True), type="technosphere", amount=3
+        ),
+        dict(zip(("name", "categories", "unit"), bio_before, strict=True), type="biosphere", amount=0.05),
     ]
     provider = InMemoryCatalogProvider(
         technosphere=[TechnosphereCatalog(target.technosphere, {after})],
-        biosphere=[BiosphereCatalog(target.biosphere, set())],
+        biosphere=[BiosphereCatalog(target.biosphere, {bio_after})],
     )
     pipeline = FakePipeline(original.replace(data=data))
     monkeypatch.setattr(cli, "_application_services", lambda: (pipeline, provider))
@@ -676,6 +681,15 @@ def test_cli_reviews_and_requires_complete_downgrade(monkeypatch, capsys, tmp_pa
         ).to_dict()
     )
     override.write_text(contents, encoding="utf-8")
+    biosphere_override = tmp_path / "reviewed-biosphere.json"
+    biosphere_override.write_text(
+        json.dumps(
+            DowngradeOverrides(
+                original.context.background, target, [DowngradeOverride("biosphere", bio_before, bio_after, "Scenario")]
+            ).to_dict()
+        ),
+        encoding="utf-8",
+    )
     arguments = [
         "migrate-background",
         str(tmp_path / "newer.xlsx"),
@@ -697,10 +711,13 @@ def test_cli_reviews_and_requires_complete_downgrade(monkeypatch, capsys, tmp_pa
     ]
     assert cli.main(arguments) == cli.EXIT_MIGRATION
     capsys.readouterr()
-    status = cli.main([*arguments, "--downgrade-overrides", str(override)])
-    assert status == cli.EXIT_SUCCESS
+    assert cli.main([*arguments, "--downgrade-overrides", str(override)]) == cli.EXIT_MIGRATION
+    capsys.readouterr()
+    flags = ["--downgrade-overrides", str(override), "--downgrade-overrides", str(biosphere_override)]
+    assert cli.main([*arguments, *flags]) == cli.EXIT_SUCCESS
     payload = json.loads(capsys.readouterr().out)
     losses = payload["reports"]["migration"]["stages"][-1]["losses"]
-    assert losses[0]["details"]["rationale"] == "Reviewed"
+    assert [loss["details"]["rationale"] for loss in losses] == ["Reviewed", "Scenario"]
+    assert cli.main([*arguments, *flags, "--downgrade-overrides", str(override)]) == cli.EXIT_USAGE
     assert cli.main([*arguments, "--downgrade-overrides", str(override), "--report", str(override)]) == cli.EXIT_USAGE
     assert override.read_text(encoding="utf-8") == contents

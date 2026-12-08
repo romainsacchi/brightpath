@@ -93,6 +93,12 @@ did not add exact biosphere matches in the older pairs sampled after checking
 compartment and unit. Its approximate links include chemical group and
 isomer substitutions, so they are not adopted automatically.
 
+The same screen recovered 224 additional biosphere link instances across
+63 version pairs from two documented gas unit-label changes and unique
+legacy resource labels. A separate opt-in soil sensitivity case recovered
+396 more otherwise omitted flows in 3.13 to 3.10.1. This sensitivity case
+is not included in the automatic coverage total.
+
 Reverse-route pilot
 ~~~~~~~~~~~~~~~~~~~
 

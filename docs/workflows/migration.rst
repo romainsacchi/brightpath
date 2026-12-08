@@ -205,7 +205,14 @@ unit, or a matching name and unit in a parent compartment. It can also
 use a single, more specific compartment in the same medium when there is no
 choice between alternatives and it is not a long-term compartment. It does not change
 receiving media or invent unit factors. Amounts and uncertainty on retained
-exchanges are left unchanged.
+exchanges are left unchanged. Two gas resource UUIDs use the documented
+older cubic-metre label without scaling, as explained in
+`the ecoinvent 3.9 change report, Table 4 <https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=18>`_.
+For releases before 3.6, a unique historical concentration-labelled
+resource can represent the same kilogram of the named element. No
+concentration correction is made because the amount is already measured as
+element mass. Multiple alternatives remain unmatched. See
+`the ecoinvent 3.10 change report, section 2.2.3 <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/Change%20Report%20v3.10%20-%2020231214.pdf#page=18>`_.
 
 If no defensible target exists, the exchange is omitted. The report records
 its original fields and amount, and counts omissions separately from
@@ -284,6 +291,30 @@ reports newly resolved links and replacements of weaker fallbacks. It
 writes a rule file only if the result is non-empty. Review the generated
 file before passing it to ``--downgrade-overrides``. Nothing is added to
 BrightPath's built-in catalogs or rules.
+
+
+Testing a biosphere compartment assumption
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use a separate scenario if an older database has the same flow and unit but
+not the original compartment. The following example explicitly models
+otherwise unmatched forestry-soil emissions as agricultural-soil emissions.
+
+.. code-block:: bash
+
+   python -m scripts.review_downgrade_biosphere \
+     --source 3.13 --target 3.10.1 --system-model cutoff \
+     --assume soil/forestry soil/agricultural \
+       "Sensitivity case using the older agricultural soil exposure model." \
+     --output sensitivity-overrides.json
+
+Apply the generated file with ``--downgrade-overrides``. Repeat the flag to use
+it alongside a supplier override file for the same exact route. The script finds
+exact same-name and same-unit targets only for flows that the automatic
+route would otherwise omit. It requires a written rationale and does not
+change receiving medium or whether the emission is long-term. BrightPath
+only applies these assumptions when you supply the generated file. The
+example changes the exposure model, so interpret it as a sensitivity case.
 
 Biosphere identity disambiguation
 ----------------------------------
