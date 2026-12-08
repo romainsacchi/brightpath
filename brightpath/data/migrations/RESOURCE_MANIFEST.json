@@ -175,8 +175,8 @@
       "name": "ecoinvent-3.11-cutoff-ecoinvent-3.10-cutoff",
       "path": "ecoinvent/cutoff/ecoinvent-3.11-cutoff-ecoinvent-3.10-cutoff.json",
       "schema_version": 1,
-      "sha256": "79563408d320b00fd0eac60da3f124aec46cfad4c09319f9102ecf53b6d975d8",
-      "size": 36563,
+      "sha256": "de5e73e0c613d0c9ea70c035cb3ffb7b92b1893b5524fdc0cb90f50fc5dc28b0",
+      "size": 37301,
       "source_id": "ecoinvent-3.11-cutoff",
       "status": "active",
       "target_id": "ecoinvent-3.10-cutoff"

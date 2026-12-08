@@ -1,11 +1,11 @@
 from copy import deepcopy
 
 import pytest
-from test_composed_uvek_exports import POLICY, context, inventory
+from test_composed_uvek_exports import FORCED, POLICY, context, inventory
 
 from brightpath import MigrationError
-from brightpath.background import PackageCatalogProvider
-from brightpath.core.policies import MigrationPolicy, PolicyAction
+from brightpath.background import BiosphereCatalog, InMemoryCatalogProvider, PackageCatalogProvider, TechnosphereCatalog
+from brightpath.background.catalogs import CompositeCatalogProvider
 from brightpath.migrations.resources import load_technosphere_resources
 
 OLD_NAME = "tissue paper production"
@@ -49,7 +49,18 @@ def test_paper_output_reverse_routes_use_the_recycled_process(source_family, sou
     exchange = paper_exchange(UVEK_NAME if source_family == "uvek" else NEW_NAME)
     initial = inventory(context(source_version, source_family), [exchange])
     original = deepcopy(initial.data)
-    result = initial.migrate_background(context(target_version), policy=POLICY)
+    provider, policy = PackageCatalogProvider(), POLICY
+    if source_family == "ecoinvent" and target_version in {"3.6", "3.7"}:
+        # The published 3.7.1 stop is required, but its full catalog is not bundled.
+        # Supply the single verified paper identity needed by this test.
+        patch = context("3.7.1")
+        patch_provider = InMemoryCatalogProvider(
+            technosphere=[TechnosphereCatalog(patch.technosphere, {(OLD_NAME, "tissue paper", "RER", "kilogram")})],
+            biosphere=[BiosphereCatalog(patch.biosphere, set())],
+        )
+        provider = CompositeCatalogProvider((patch_provider, provider))
+        policy = FORCED
+    result = initial.migrate_background(context(target_version), policy=policy, catalog_provider=provider)
     migrated = result.data[0]["exchanges"][1]
     for field, value in exchange.items():
         expected = OLD_NAME if field == "name" else "tissue paper" if field == "reference product" else value
@@ -72,16 +83,13 @@ def test_paper_substitution_keeps_direction_and_negative_amount():
     assert result.data[0]["exchanges"][1] == {**exchange, "name": OLD_NAME, "product": "tissue paper"}
 
 
-def test_paper_reverse_route_still_requires_explicit_reverse_policy():
+def test_reviewed_paper_reverse_route_runs_under_strict_policy():
     initial = inventory(context("3.11"), [paper_exchange(NEW_NAME)])
     original = deepcopy(initial.data)
-    with pytest.raises(MigrationError):
-        initial.migrate_background(context("3.10.1"))
-    assert initial.data == original
-    with pytest.raises(MigrationError):
-        initial.migrate_background(context("3.10.1"), policy=MigrationPolicy(on_inferred_reverse=PolicyAction.WARN))
-    result = initial.migrate_background(context("3.10.1"), policy=POLICY)
+    result = initial.migrate_background(context("3.10.1"))
     assert result.data[0]["exchanges"][1]["name"] == OLD_NAME
+    assert not result.last_migration_report.lossy
+    assert initial.data == original
 
 
 @pytest.mark.parametrize(

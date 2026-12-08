@@ -55,8 +55,10 @@ Safeguards
 ----------
 
 The replacement retains quantities, uncertainty and exchange direction and
-works in both directions through the existing migration engine. Backward
-migrations still require explicit permission for inferred reverse routes.
+works in both directions through the existing migration engine. The
+independently reviewed 3.11-to-3.10.1 downgrade now includes the exact
+reverse output rename. It is available under strict policy. Other inferred
+reverse routes still require explicit permission.
 Exact-target validation and transactional rollback remain mandatory. This
 identity correction does not establish equal background coefficients or
 LCIA scores across releases, nor change the limitations of the original

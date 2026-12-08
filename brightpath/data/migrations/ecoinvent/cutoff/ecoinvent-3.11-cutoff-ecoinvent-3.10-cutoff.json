@@ -31,6 +31,21 @@
   "replace": [
     {
       "source": {
+        "name": "tissue paper production, recycled",
+        "reference product": "tissue paper",
+        "location": "RER",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "tissue paper production",
+        "reference product": "tissue paper",
+        "location": "RER",
+        "unit": "kilogram"
+      },
+      "review_ref": "recycled-tissue-paper-output"
+    },
+    {
+      "source": {
         "name": "2,3-dimethylbutane to generic market for solvent, organic",
         "reference product": "solvent, organic",
         "location": "GLO",
@@ -1011,5 +1026,11 @@
     }
   ],
   "disaggregate": [],
-  "delete": []
+  "delete": [],
+  "reviews": {
+    "recycled-tissue-paper-output": {
+      "rationale": "Both releases represent the same recycled, deinked tissue-paper output, product UUID, region and unit. Reverse only the tissue-paper output rename, not the upstream waste-paper rules.",
+      "evidence": ["docs/recycled-paper-migration.rst"]
+    }
+  }
 }
