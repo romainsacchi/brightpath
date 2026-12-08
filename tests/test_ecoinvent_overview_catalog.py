@@ -52,3 +52,38 @@ def test_overview_cannot_be_labelled_as_a_different_system_model(tmp_path):
     workbook = _overview(tmp_path, combined=False, with_ids=True)
     with pytest.raises(ValueError, match="requested apos"):
         build_catalog(workbook, BackgroundProfile("ecoinvent", "3.5", "apos"), tmp_path / "catalogs")
+
+
+def test_correspondence_import_uses_one_explicit_release_and_external_biosphere(tmp_path):
+    from brightpath.background.catalogs import BiosphereCatalog, InMemoryCatalogProvider
+
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "APOS"
+    cols = ["Activity UUID", "Activity Name", "Product UUID", "Product Name", "Geography", "Unit"]
+    sheet.append(["3.10", None, None, None, None, None, "3.10.1"])
+    sheet.append(cols + cols)
+    old = [str(UUID(int=10)), "the old dataset", str(UUID(int=11)), "product", "CH", "kg"]
+    new = [str(UUID(int=20)), "the new dataset", str(UUID(int=21)), "product", "DE", "kg"]
+    sheet.append(old + new)
+    missing_geography = [*new]
+    missing_geography[4] = None
+    sheet.append([None] * len(cols) + missing_geography)
+    sheet.append([None] * len(cols) + [str(UUID(int=30)), "new only", str(UUID(int=31)), "another", "DE", "kg"])
+    path = tmp_path / "correspondence.xlsx"
+    workbook.save(path)
+    p = BiosphereProfile("ecoinvent", "3.10.1")
+    flow = ("flow", ("air",), "kilogram")
+    biosphere = InMemoryCatalogProvider(biosphere=[BiosphereCatalog(p, {flow})])
+    output = tmp_path / "catalogs"
+    with pytest.warns(UserWarning, match="no geography for 3.10.1"):
+        build_catalog(path, BackgroundProfile("ecoinvent", "3.10.1", "apos"), output, biosphere_provider=biosphere)
+    provider = DirectoryCatalogProvider(output)
+    catalog = provider.load_technosphere(TechnosphereProfile("ecoinvent", "3.10.1", "apos"))
+    assert catalog.identities == {
+        ("the new dataset", "product", "DE", "kilogram"),
+        ("new only", "another", "DE", "kilogram"),
+    }
+    assert provider.load_biosphere(p).identities == {flow}
+    with pytest.raises(ValueError, match="does not identify an exact 3.11"):
+        build_catalog(path, BackgroundProfile("ecoinvent", "3.11", "apos"), output, biosphere_provider=biosphere)

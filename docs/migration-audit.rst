@@ -68,9 +68,17 @@ support name-based matching only. A workbook can expose fewer flows than an
 installed release, so prefer an independently verified catalog where available.
 Keep these generated catalogs local. They are not BrightPath package data.
 
+For recent releases, the publisher's
+`correspondence file <https://support.ecoinvent.org/ecoinvent-version-3.13>`_
+is another source of supplier identities. Pass that workbook to the same
+command. It selects the exact release column block in the requested system
+model and does not adopt the suggested mappings. Rows without geography are
+reported and skipped. Since a correspondence file has no elementary-exchange
+list, it requires an exact biosphere catalog from the configured provider.
+
 One expanded screen used packaged catalogs first, then verified local database
-catalogs, then publisher overviews for profiles not already present. It screened
-120 cut-off, 105 consequential, 45 APOS, 3 EN15804 and 120 biosphere version
+catalogs, then publisher metadata for profiles not already present. It screened
+120 cut-off, 120 consequential, 105 APOS, 28 EN15804 and 120 biosphere version
 pairs. These are counts of pairs screened, not claims of full exchange coverage
 or support for every release of every system model.
 
