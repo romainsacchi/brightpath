@@ -110,8 +110,8 @@ def execute_background_migration(
     :param policy: Explicit migration and validation decisions.
     :param foreground_technosphere_targets: Additional foreground identities
         that should not be resolved against a background catalog.
-    :param local_supplier_archives: Extracted linked archives keyed by each
-        exact technosphere source version on a forced downgrade route.
+    :param local_supplier_archives: Linked EcoSpold2 directories or private Brightway
+        snapshots keyed by exact technosphere source version on a forced downgrade route.
     :param local_supplier_snapshot: Use fixed archived amounts when carrying
         local suppliers, dropping their editable formulas and parameters.
     :return: The committed document, or the original document on failure,
@@ -1892,7 +1892,11 @@ def _result(
                 "target": _context_details(target),
                 "policy": policy.to_dict(),
                 "committed": committed,
-                **({"local_supplier_files": tuple(str(path) for path in supplier_files)} if supplier_files else {}),
+                **(
+                    {"local_supplier_files": tuple(dict.fromkeys(str(path) for path in supplier_files))}
+                    if supplier_files
+                    else {}
+                ),
             },
         ),
     )

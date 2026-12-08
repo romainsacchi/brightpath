@@ -274,9 +274,42 @@ The same preparation extended the cut-off check through 3.13 → 3.12 →
 database. It verified all 27,400 source supplier and 9,893 source
 elementary-flow identities, and all 86,431 amounts on workbook read-back.
 It kept 2,160 local suppliers in total and had no unresolved links. This
-test used local preparation for the installed Brightway database.
-``--local-suppliers-at`` still expects linked EcoSpold2 files, not a
-Brightway project directory. The test did not validate impact scores.
+test used local preparation for the installed Brightway database. The test
+did not validate impact scores.
+
+Brightway supplier snapshots
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If a complete, original linked ecoinvent source release is already installed
+in Brightway, you can use it without extracting the original EcoSpold2 files
+again. From the BrightPath source checkout, export a private numerical
+snapshot for the specific adjacent downgrade:
+
+.. code-block:: bash
+
+   python -m scripts.export_brightway_supplier_snapshot \
+     --project MY_BRIGHTWAY_PROJECT \
+     --technosphere-db ecoinvent-3.11-cutoff \
+     --biosphere-db ecoinvent-3.11-biosphere \
+     --source 3.11 --target 3.10.1 --system-model cutoff \
+     --catalog-dir ./exact-catalogs --output ./private-suppliers-3.11.json
+
+The exporter verifies identities and original UUIDs against the exact source
+catalogs. It exports numerical amounts and scalar uncertainty for suppliers
+without an automatic target match, not formulas or parameters. The snapshot
+contains licensed inventory data. Keep it local and do not commit or share it.
+Pass the JSON file itself to the migration via
+``--local-suppliers-at 3.11 ./private-suppliers-3.11.json``, not the project
+directory. BrightPath rechecks the UUIDs and uses only the suppliers the
+inventory needs and for which no reviewed or automatic mapping takes priority.
+Their inputs still pass through each adjacent step. This is a mixed-release
+foreground, not a reconstruction of the older ecoinvent database.
+
+The built-in snapshot exporter and migration reproduced the 3.11 → 3.10.1
+cut-off and consequential checks above. With the exact source biosphere
+available, the conversion left no links unresolved. Excel read-back verified
+64,543 cut-off and 59,990 consequential amounts, including scalar uncertainty
+parameters where present. The source Brightway projects were not changed.
 
 
 An Excel round trip for 3.13 to 3.12 cut-off retained all 72 new battery

@@ -1,5 +1,6 @@
 import json
 import re
+from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
@@ -27,6 +28,7 @@ from brightpath.formats.brightway_excel import load_brightway_excel, write_brigh
 from brightpath.models import InventoryDocument
 from scripts import audit_local_supplier_coverage as coverage_audit
 from scripts.audit_local_supplier_coverage import audit_local_supplier_coverage
+from scripts.export_brightway_supplier_snapshot import export_snapshot
 
 TEST_MODEL = "Allocation, cut-off by classification"
 NS = "http://www.EcoInvent.org/EcoSpold02"
@@ -311,8 +313,12 @@ def test_matrix_reuses_source_file_evidence_and_keeps_exact_target_profiles(tmp_
     assert all(report["unresolved_elementary_flows"] == 0 for report, _ in results)
 
 
-def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch):
-    inventory, directory, _, provider = _setup(tmp_path)
+@pytest.mark.parametrize("brightway_snapshot", [False, True])
+def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch, brightway_snapshot):
+    if brightway_snapshot:
+        inventory, _, provider, source_path, _ = _brightway_snapshot(tmp_path)
+    else:
+        inventory, source_path, _, provider = _setup(tmp_path)
     pipeline = InventoryPipeline(default_adapter_registry(), provider)
     monkeypatch.setattr(cli, "_application_services", lambda: (pipeline, provider))
     source, output = tmp_path / "source.xlsx", tmp_path / "target.xlsx"
@@ -332,20 +338,29 @@ def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch):
         "--target-biosphere-version",
         "3.12",
     ]
-    assert cli.main([*flags, "--local-suppliers", str(directory)]) == cli.EXIT_USAGE
+    assert cli.main([*flags, "--local-suppliers", str(source_path)]) == cli.EXIT_USAGE
     force = [*flags, "--force-ecoinvent-downgrade", "--require-complete-downgrade"]
     assert cli.main([*force, "--local-supplier-snapshot"]) == cli.EXIT_USAGE
     assert cli.main(force) == cli.EXIT_MIGRATION
     assert not output.exists()
-    assert cli.main([*force, "--local-suppliers", str(directory), "--local-supplier-snapshot"]) == cli.EXIT_SUCCESS
+    extra = (
+        ["--retain-source-biosphere-at", "3.13", "verified-source-biosphere"]
+        if brightway_snapshot
+        else ["--local-supplier-snapshot"]
+    )
+    assert cli.main([*force, "--local-suppliers-at", "3.13", str(source_path), *extra]) == cli.EXIT_SUCCESS
     result = load_brightway_excel(output)
     assert result.background_profile.version == "3.12"
     assert [a["name"] for a in result.data] == ["foreground", KEYS[0][0], KEYS[1][0]]
-    assert [x["exchanges"][1]["amount"] for x in result.data] == [2.0, 0.75, 0.75]
+    supplier_amount = -0.75 if brightway_snapshot else 0.75
+    assert [x["exchanges"][1]["amount"] for x in result.data] == [2.0, supplier_amount, supplier_amount]
     sidecar = json.loads(output.with_name(f"{output.name}.downgrade-report.json").read_text(encoding="utf-8"))
-    assert sum(artifact["role"] == "local_supplier" for artifact in sidecar["artifacts"]) == 2
+    assert sum(artifact["role"] == "local_supplier" for artifact in sidecar["artifacts"]) == (
+        1 if brightway_snapshot else 2
+    )
     stage = next(stage for stage in sidecar["report"]["stages"] if stage["label"] == "local ecoinvent suppliers")
-    assert stage["issues"][0]["code"] == "migration.local_supplier_fixed_snapshot"
+    kind = "brightway" if brightway_snapshot else "fixed"
+    assert stage["issues"][0]["code"] == f"migration.local_supplier_{kind}_snapshot"
 
 
 def test_cli_uses_each_local_archive_only_on_its_adjacent_step(tmp_path, monkeypatch):
@@ -442,3 +457,94 @@ def test_explicit_external_foreground_is_not_replaced_by_local_archived_supplier
     )
     assert result.succeeded and result.value.data == inventory.data
     assert "local_supplier_files" not in result.report.metadata
+
+
+def _brightway_snapshot(tmp_path, *, bad_link=False):
+    inventory, _, target, provider = _setup(tmp_path)
+    states = []
+    for i, (key, (activity, flow)) in enumerate(zip(KEYS, REFS, strict=True)):
+        labels = dict(zip(("name", "reference product", "location", "unit"), key, strict=True))
+        bw_key = ("tech", str(i))
+        state = {**labels, "activity": activity, "flow": flow}
+        exchanges = [{"type": "production", "activity": activity, "flow": flow, "input": bw_key, "amount": 1}]
+        if i < 2:
+            dependency = {
+                "type": "technosphere",
+                "activity": REFS[i + 1][0],
+                "flow": REFS[i + 1][1],
+                "input": ("tech", str(i + 1)),
+                "amount": -0.75,
+                "uncertainty type": 3,
+                "scale": 0.2,
+                "formula": "not portable",
+            }
+            if bad_link:
+                dependency["flow"] = REFS[0][0]
+            exchanges.append(dependency)
+            exchanges.append({"type": "biosphere", "input": ("bio", TEST_FLOW_ID), "flow": TEST_FLOW_ID, "amount": 0.5})
+        states.append(SimpleNamespace(key=bw_key, as_dict=state.copy, exchanges=lambda ex=exchanges: ex))
+    flow = {"name": TEST_FLOW[0], "categories": ("air", "unspecified"), "unit": TEST_FLOW[2]}
+    biosphere = [SimpleNamespace(key=("bio", TEST_FLOW_ID), as_dict=flow.copy)]
+    snapshot = export_snapshot(states, biosphere, inventory.context.background, target, provider)
+    assert len(snapshot["suppliers"]) == 2
+    path = tmp_path / "private-suppliers.json"
+    path.write_text(json.dumps(snapshot))
+    return inventory, target, provider, path, snapshot
+
+
+def test_brightway_snapshot_uses_existing_adjacent_supplier_stage(tmp_path):
+    inventory, target, provider, path, snapshot = _brightway_snapshot(tmp_path)
+    assert "formula" not in snapshot["suppliers"][0]["exchanges"][1]
+    result = execute_background_migration(
+        inventory,
+        target,
+        provider,
+        MigrationPolicy(
+            force_ecoinvent_downgrade=True,
+            require_complete_downgrade=True,
+            retain_source_biosphere_at={"3.13": "verified-3.13-biosphere"},
+        ),
+        local_supplier_archives={"3.13": path},
+    )
+    assert result.succeeded
+    assert result.report.metadata["local_supplier_files"] == (str(path),)
+    stage = next(s for s in result.report.stages if s.label == "local ecoinvent suppliers")
+    assert stage.metrics["brightway_snapshot_suppliers"] == 2
+    assert stage.issues[0].code == "migration.local_supplier_brightway_snapshot"
+    assert len(inventory.data) == 1
+    assert len(result.value.data) == 3
+    exchange = result.value.data[1]["exchanges"][1]
+    assert exchange["activity"] == result.value.data[2]["code"]
+    assert (exchange["amount"], exchange["scale"]) == (-0.75, 0.2)
+    assert result.value.data[2]["exchanges"][1]["name"] == KEYS[2][0]
+
+
+@pytest.mark.parametrize("corruption", ["release", "technosphere", "biosphere", "amount", "output"])
+def test_reject_unverified_brightway_snapshot_transactionally(tmp_path, corruption):
+    inventory, target, provider, path, snapshot = _brightway_snapshot(tmp_path)
+    row = next(r for r in snapshot["suppliers"] if r["activity"] == REFS[0][0])
+    if corruption == "release":
+        snapshot["source"] = "ecoinvent 3.12 cutoff"
+    elif corruption == "technosphere":
+        row["exchanges"][1]["flow"] = REFS[0][0]
+    elif corruption == "biosphere":
+        row["exchanges"][2]["flow"] = REFS[0][0]
+    elif corruption == "amount":
+        row["exchanges"][1]["amount"] = float("nan")
+    else:
+        row["exchanges"][0]["amount"] = 0
+    path.write_text(json.dumps(snapshot))
+    result = execute_background_migration(
+        inventory,
+        target,
+        provider,
+        MigrationPolicy(force_ecoinvent_downgrade=True, require_complete_downgrade=True),
+        local_supplier_archives={"3.13": path},
+    )
+    assert not result.succeeded and result.value is inventory
+    assert any(issue.code == "migration.local_supplier_invalid" for issue in result.report.issues)
+
+
+def test_snapshot_export_checks_original_exchange_uuids(tmp_path):
+    with pytest.raises(ValueError, match="does not match its original UUIDs"):
+        _brightway_snapshot(tmp_path, bad_link=True)

@@ -13,6 +13,7 @@ from brightpath.background.downgrade_candidates import (
     forced_downgrade_contexts,
 )
 from brightpath.background.forced_downgrade import _choose, _correspondence_maps, _identity, _read_catalog
+from brightpath.background.supplier_snapshots import read_snapshot_index, snapshot_dataset
 from brightpath.core.reports import Issue, Severity, StageKind, StageReport
 from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml, _stable_uuid
 from brightpath.profiles.ecoinvent import ECOSPOLD_SYSTEM_MODELS
@@ -22,7 +23,7 @@ from brightpath.units import normalize_unit
 def _supplier_directory(directory):
     root = Path(directory).expanduser()
     if not root.is_dir():
-        raise ValueError("Local suppliers must be in a directory of original linked EcoSpold2 files.")
+        raise ValueError("Local suppliers require a linked EcoSpold2 directory or a local supplier snapshot file.")
     return root / "datasets" if (root / "datasets").is_dir() else root
 
 
@@ -147,7 +148,9 @@ def _attach_local_supplier_data(
 ):
     if len(forced_downgrade_contexts(source, target)) != 2 or source.technosphere == target.technosphere:
         raise ValueError("Local suppliers require one adjacent technosphere downgrade step.")
-    root = _supplier_directory(directory)
+    path = Path(directory).expanduser()
+    model_snapshot = read_snapshot_index(path, source.technosphere) if path.is_file() else None
+    root = _supplier_directory(path) if model_snapshot is None else None
     newer, older = (_read_catalog(provider, "technosphere", context.technosphere) for context in (source, target))
     index = DowngradeCandidates(technosphere=older)
     correspondences = _correspondence_maps(source.technosphere, target.technosphere, "technosphere", adjacent_only=True)
@@ -156,6 +159,7 @@ def _attach_local_supplier_data(
         matched.update(rule.source for rule in overrides.replacements if rule.axis == "technosphere")
     model = source.technosphere.system_model
     source_by_reference = {reference: identity for identity, reference in newer.references.items()}
+    source_bio_by_reference = None
     known = {_identity(dataset, "technosphere") for dataset in data}
     known.update((*key[:-1], normalize_unit(key[-1])) for key in foreground_targets)
     queue = deque(data)
@@ -173,16 +177,24 @@ def _attach_local_supplier_data(
             if _choose(index, key, "technosphere", correspondences, reference) is not None:
                 matched.add(key)
                 continue
-            path = _supplier_file(root, reference)
-            if not path.is_file():
-                continue
-            dataset = _read_supplier(path, key, reference, model, source_by_reference, snapshot=snapshot)
+            if model_snapshot is None:
+                path = _supplier_file(root, reference)
+                if not path.is_file():
+                    continue
+                dataset = _read_supplier(path, key, reference, model, source_by_reference, snapshot=snapshot)
+            else:
+                if reference not in model_snapshot:
+                    continue
+                if source_bio_by_reference is None:
+                    biosphere = _read_catalog(provider, "biosphere", source.biosphere)
+                    source_bio_by_reference = {ref: identity for identity, ref in biosphere.references.items()}
+                dataset = snapshot_dataset(
+                    model_snapshot[reference], reference, source_by_reference, source_bio_by_reference
+                )
             if source.biosphere.version != source.technosphere.version and any(
                 exchange["type"] == "biosphere" for exchange in dataset["exchanges"]
             ):
-                raise ValueError(
-                    "An archive supplier's elementary flows must enter at their original biosphere release."
-                )
+                raise ValueError("A local supplier's elementary flows must enter at their original biosphere release.")
             # A linked release can have several files with the same activity UUID
             # but different reference products. Foreground IDs must be unique.
             local_id = _stable_uuid("local-ecoinvent-supplier", source.technosphere.label(), *reference)
@@ -207,9 +219,10 @@ def _attach_local_supplier_data(
 
 
 def _local_supplier_stage(data, files, source, target):
-    ignored, snapshot_counts = 0, Counter()
+    ignored, brightway_count, snapshot_counts = 0, 0, Counter()
     for row in data[-len(files) :] if files else ():
         metadata = row["ecospold2"]
+        brightway_count += bool(metadata.get("linked_brightway_snapshot"))
         ignored += metadata.get("ignored_zero_placeholders", 0)
         snapshot_counts.update(metadata.get("fixed_amount_snapshot", {}))
     issues = ()
@@ -229,6 +242,16 @@ def _local_supplier_stage(data, files, source, target):
                 "with uncertainty are not carried across.",
                 StageKind.RECONCILE,
                 details=dict(snapshot_counts),
+            ),
+        )
+    if brightway_count:
+        metrics["brightway_snapshot_suppliers"] = brightway_count
+        issues += (
+            Issue(
+                Severity.WARNING,
+                "migration.local_supplier_brightway_snapshot",
+                "Imported Brightway suppliers carry the stored amounts and uncertainty fields, not formulas or parameters.",
+                StageKind.RECONCILE,
             ),
         )
     return StageReport(StageKind.RECONCILE, label="local ecoinvent suppliers", issues=issues, metrics=metrics)

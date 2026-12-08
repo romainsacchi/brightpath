@@ -165,14 +165,14 @@ def build_parser() -> argparse.ArgumentParser:
     migrate.add_argument(
         "--local-suppliers",
         type=Path,
-        help="Carry reachable suppliers with no downgrade match from local linked EcoSpold2 files.",
+        help="Carry reachable suppliers with no downgrade match from linked EcoSpold2 files or a Brightway snapshot.",
     )
     migrate.add_argument(
         "--local-suppliers-at",
         nargs=2,
-        metavar=("VERSION", "DIRECTORY"),
+        metavar=("VERSION", "PATH"),
         action="append",
-        help="Carry reachable suppliers from the linked EcoSpold2 archive for an exact step source. Repeat per step.",
+        help="Carry reachable suppliers from a linked archive or Brightway snapshot for an exact step source. Repeat per step.",
     )
     migrate.add_argument(
         "--local-supplier-snapshot",
