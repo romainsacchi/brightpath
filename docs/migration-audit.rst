@@ -326,8 +326,8 @@ and no exchange required the three flows not installed in that project.
 
 A single cut-off run then went from 3.13 down to 3.5 through all 11 adjacent
 steps. It covered the full 3.13 catalog of 27,400 suppliers and 9,893 elementary
-flows without omissions. It kept 8,168 local suppliers as foreground and
-verified all 235,144 amounts after reopening the Excel output. This verifies
+flows without omissions. It kept 8,204 local suppliers as foreground and
+verified all 235,456 amounts after reopening the Excel output. This verifies
 the links and written amounts, not impact scores or equivalence to a native
 3.5 inventory.
 
@@ -357,8 +357,8 @@ Each result had zero unresolved links after Excel read-back.
      - 3.5
      - 11
      - 27,400
-     - 8,168
-     - 235,144
+     - 8,204
+     - 235,456
    * - Consequential
      - 3.5
      - 11

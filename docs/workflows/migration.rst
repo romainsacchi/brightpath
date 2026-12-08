@@ -195,6 +195,11 @@ model. UUID-based fallbacks use the exact source catalog rather than trusting UU
 from the input.
 
 Forced conversion uses consecutive published releases, including patch releases.
+It only uses packaged correspondence rules for their exact release step. The
+reviewed European primary-aluminium and generic organic-chemical proxies
+are available in force mode for 3.12 to 3.11 cut-off. They are reported as
+lossy proxies, not exact replacements. Ordinary cut-off downgrades reject
+these links if no exact target exists.
 For example, 3.12 cut-off to 3.10.1 runs 3.12 → 3.11 → 3.10.1. If the target
 were 3.10, it would run one further step from 3.10.1. Supplier and elementary
 flow steps are planned separately. If the requested system model did not
