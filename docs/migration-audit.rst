@@ -48,6 +48,32 @@ consequential supplier pairs and 45 biosphere pairs. The output is a
 per-pair JSON report with no inventory contents. To include exact local
 profiles, set ``BRIGHTPATH_REFERENCE_DIR`` before running it.
 
+Older releases and additional system models can use local catalogs generated
+from the official ecoinvent Activity Overview or Database Overview workbook.
+For example, download the cut-off workbook from the
+`ecoinvent 3.5 release page <https://support.ecoinvent.org/ecoinvent-version-3.5>`_
+and run this from the BrightPath checkout with ``openpyxl`` installed.
+
+.. code-block:: bash
+
+   python -m scripts.catalog_from_ecoinvent_overview activity-overview.xlsx \
+     --version 3.5 --system-model cutoff --output-dir ./local-catalogs
+   BRIGHTPATH_REFERENCE_DIR=./local-catalogs \
+     python -m scripts.audit_forced_downgrade_coverage --output coverage.json
+
+Check that the workbook describes the exact release you specify. The importer
+reads names, units, locations, compartments and available UUIDs only. It does
+not read process inventory amounts. Older workbooks without flow UUIDs
+support name-based matching only. A workbook can expose fewer flows than an
+installed release, so prefer an independently verified catalog where available.
+Keep these generated catalogs local. They are not BrightPath package data.
+
+One expanded screen used packaged catalogs first, then verified local database
+catalogs, then publisher overviews for profiles not already present. It screened
+120 cut-off, 105 consequential, 45 APOS, 3 EN15804 and 120 biosphere version
+pairs. These are counts of pairs screened, not claims of full exchange coverage
+or support for every release of every system model.
+
 Reverse-route pilot
 ~~~~~~~~~~~~~~~~~~~
 
