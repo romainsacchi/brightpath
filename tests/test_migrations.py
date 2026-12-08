@@ -53,8 +53,8 @@ def test_packaged_migrations_cover_forward_and_reverse_routes():
     )
     assert [direction for _, _, direction in resolve_migration_route("3.6", "3.12", resources)] == ["forward"] * 6
     downgrade = resolve_migration_route("3.12", "3.6", resources)
-    assert downgrade[0] == ("3.12", "3.11", "forward")  # Explicitly authored direction.
-    assert [direction for _, _, direction in downgrade[1:]] == ["backward"] * 5
+    assert downgrade[:2] == [("3.12", "3.11", "forward"), ("3.11", "3.10", "forward")]
+    assert [direction for _, _, direction in downgrade[2:]] == ["backward"] * 4
 
 
 def test_forward_and_backward_replacement_are_non_mutating():

@@ -216,9 +216,9 @@ def test_same_context_is_a_valid_noop():
 
 
 def test_strict_reverse_is_rejected_before_application():
-    source = background("3.11", "3.11")
-    target = background("3.10", "3.11")
-    rule = first_safe_replacement()
+    source = background("3.10", "3.10")
+    target = background("3.9", "3.10")
+    rule = first_safe_replacement("3.9", "3.10")
     source_identity = technosphere_identity(rule["target"])
     target_identity = technosphere_identity(rule["source"])
     original = document(source, technosphere_exchange(source_identity))
@@ -237,9 +237,9 @@ def test_strict_reverse_is_rejected_before_application():
 
 
 def test_permissive_reverse_applies_replacement_and_records_loss():
-    source = background("3.11", "3.11")
-    target = background("3.10", "3.11")
-    rule = first_safe_replacement()
+    source = background("3.10", "3.10")
+    target = background("3.9", "3.10")
+    rule = first_safe_replacement("3.9", "3.10")
     source_identity = technosphere_identity(rule["target"])
     target_identity = technosphere_identity(rule["source"])
     original = document(source, technosphere_exchange(source_identity))

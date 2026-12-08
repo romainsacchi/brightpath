@@ -63,11 +63,20 @@ legacy scope rather than inheriting this new selection of replacements.
 Comparing 120 UVEK plans before and after this change produced the same
 resource steps, policy findings and availability decisions.
 
-The next older endpoint, 3.10.1 cut-off, warrants a separate review. Against
-the 3.11 catalogs it shares 22,480 of 25,412 supplier identities but only
-4,346 of 9,795 biosphere identities. The technical filter finds 122 supplier
-replacement candidates from the adjacent upgrade. Neither the candidate
-matches nor the unmatched biosphere flows are approved by this screening.
+For the 3.10.1 cut-off destination, 22,480 of 25,412 supplier identities are
+shared and 70 further links are supported by documented renames. Of 122
+technical candidates, the other 52 were withheld. For example, unchanged
+products and units do not justify equating imports from different source
+countries or combining markets with and without Switzerland.
+
+On the biosphere axis, 4,346 of 9,795 identities match exactly and 15 more
+match a documented rename with the same UUID, compartment and unit. The
+other 5,434 remain unresolved. The 3.11 report confirms that the renamed
+carbon stock-decrease flow retains its input direction. The newly introduced
+stock-increase flow is not a synonym and has no reverse rule.
+Of those unresolved flows, 2,538 have an older flow with the same name and
+unit, but only 1,049 of those share even the same broad compartment. A
+name-and-unit match alone is therefore not enough to approve a downgrade.
 
 The canonical ecoinvent 3.10 biosphere bridge is validated independently of
 heuristic supplier consent. Its publisher UUID or reviewed chemical-synonym

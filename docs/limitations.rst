@@ -259,6 +259,10 @@ Migration boundaries
   It does not substitute the older aggregated polybutadiene inventory for
   the 3.12 solution-polymerization process. Pre-existing UVEK handoffs
   retain their own rules and loss policies.
+* The 3.11 to 3.10.1 cut-off downgrade uses the authored 3.10-series step
+  and then validates links against the exact 3.10.1 patch. It can convert
+  22,550 of 25,412 supplier identities and 4,361 of 9,795 biosphere
+  identities. Unsupported links are not ignored under permissive policy.
 * Forward resources can contain deletion rules. A route is not rejected merely
   because such rules exist: deletion policy is applied during execution only
   when a rule matches an inventory exchange. Strict policy then rolls back;

@@ -642,7 +642,8 @@ def _execute_plan(
             for resource in load_uvek_release_resources(axis):
                 resources.update(_execution_resources(steps, {}, resource))
     for step_index, step in enumerate(plan.technosphere_steps):
-        resource = _resource_for_step(step, technosphere_resources)
+        previous = plan.technosphere_steps[step_index - 1] if step_index else None
+        resource = _resource_for_step(step, technosphere_resources, previous=previous)
         if _exact_step_link_errors(data, resource, step, provider, issues, source=True):
             return _migration_stage(issues, (), losses, step_metrics, rolled_back=True)
         resource = select_profile_sign_rules(resource, plan.source.technosphere)
@@ -668,7 +669,8 @@ def _execute_plan(
     offset = len(plan.technosphere_steps)
     for axis_index, step in enumerate(plan.biosphere_steps):
         step_index = offset + axis_index
-        resource = _resource_for_step(step, biosphere_resources)
+        previous = plan.biosphere_steps[axis_index - 1] if axis_index else None
+        resource = _resource_for_step(step, biosphere_resources, previous=previous)
         if _exact_step_link_errors(data, resource, step, provider, issues, source=True):
             return _migration_stage(issues, (), losses, step_metrics, rolled_back=True)
         step_profile = (
@@ -812,9 +814,19 @@ def _execution_resources(
     return resources
 
 
-def _resource_for_step(step: MigrationRouteStep, resources: Mapping[tuple[str, str], dict]) -> dict:
+def _resource_for_step(step: MigrationRouteStep, resources: Mapping[tuple[str, str], dict], *, previous=None) -> dict:
     if patch_pair(step.source_version, step.target_version):
-        return patch_resource(step.source_version, step.target_version, step.axis.value)
+        resource = patch_resource(step.source_version, step.target_version, step.axis.value)
+        if previous is not None and previous.direction == "forward" and previous.target_version == step.source_version:
+            predecessor = resources.get((previous.source_version, previous.target_version), {})
+            if predecessor.get("require_exact_links"):
+                profile = predecessor["target_profile"]
+                resource.update(
+                    require_exact_links=True,
+                    source_profiles=[profile],
+                    target_profile={**profile, "version": step.target_version},
+                )
+        return resource
     pair = (
         (step.source_version, step.target_version)
         if step.direction == "forward"

@@ -190,11 +190,12 @@ ecoinvent 3.12 cut-off to UVEK 2025. Older ecoinvent sources first migrate to
 3.12. UVEK 2026 outputs append the explicit 2025 → 2026 resource within the same
 transaction. Each segment retains its validation and policy findings.
 An explicitly authored direction takes precedence over an inferred inverse
-for ecoinvent-to-ecoinvent conversions. The 3.13 to 3.12 and 3.12 to 3.11
-resources check external links against the exact catalogs at both ends of
-each step, even under permissive policy. Existing foreground links remain
-outside that check. Composed UVEK routes retain a legacy handoff where one
-was already available, including its separate proxy and loss policies.
+for ecoinvent-to-ecoinvent conversions. The reviewed downgrades from 3.13
+through the 3.10 series check external links against the exact catalogs at
+both ends of each step, including the final patch when requested, even under
+permissive policy. Existing foreground links remain outside that check.
+Composed UVEK routes retain a legacy handoff where one was already available,
+including its separate proxy and loss policies.
 
 Reviewed UVEK-to-ecoinvent cut-off exports use an independent directional
 resource and foreground recipes. Both UVEK directions share the named v3

@@ -9,6 +9,9 @@ All notable changes to this project will be documented in this file.
 - Add an explicit ecoinvent 3.12 to 3.11 cut-off downgrade for shared links
   and two documented cotton yarn renames. It can follow the 3.13 downgrade
   without using an inferred inverse.
+- Add an explicit ecoinvent 3.11 to 3.10-series cut-off downgrade for shared
+  links, 70 supplier renames and 15 same-UUID biosphere renames. Preserve
+  the requested 3.10.1 patch context and require exact links at both steps.
 
 - Add the ecoinvent 3.12 to 3.13 cut-off migration and exact 3.13 reference catalog.
   Keep still-valid suppliers and leave unresolved market splits and emission

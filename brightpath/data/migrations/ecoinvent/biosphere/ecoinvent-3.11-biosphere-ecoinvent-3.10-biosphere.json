@@ -1,0 +1,329 @@
+{
+  "name": "ecoinvent-3.11-biosphere-ecoinvent-3.10-biosphere",
+  "description": "Conservative downgrade. Only exact shared identities and independently selected rules are used.",
+  "source_id": "ecoinvent-3.11-biosphere",
+  "target_id": "ecoinvent-3.10-biosphere",
+  "reverse_policy": "explicit_only",
+  "require_exact_links": true,
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "ecoinvent association",
+      "path": "https://ecoinvent.org/",
+      "roles": [
+        "author"
+      ]
+    },
+    {
+      "title": "Chris Mutel",
+      "path": "https://chris.mutel.org/",
+      "roles": [
+        "wrangler"
+      ]
+    }
+  ],
+  "replace": [
+    {
+      "source": {
+        "name": "Bromochlorodifluoromethane",
+        "categories": [
+          "air"
+        ],
+        "unit": "kilogram",
+        "uuid": "ee31ac2a-9336-4ed6-8077-9663003bc2f9"
+      },
+      "target": {
+        "name": "Methane, bromochlorodifluoro-, Halon 1211",
+        "categories": [
+          "air"
+        ],
+        "unit": "kilogram",
+        "uuid": "ee31ac2a-9336-4ed6-8077-9663003bc2f9"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromochlorodifluoromethane",
+        "categories": [
+          "air",
+          "low population density, long-term"
+        ],
+        "unit": "kilogram",
+        "uuid": "06a4fedf-dab4-4ef1-90df-1d0ce8fe6477"
+      },
+      "target": {
+        "name": "Methane, bromochlorodifluoro-, Halon 1211",
+        "categories": [
+          "air",
+          "low population density, long-term"
+        ],
+        "unit": "kilogram",
+        "uuid": "06a4fedf-dab4-4ef1-90df-1d0ce8fe6477"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromochlorodifluoromethane",
+        "categories": [
+          "air",
+          "non-urban air or from high stacks"
+        ],
+        "unit": "kilogram",
+        "uuid": "494eb62d-3e16-4a81-b344-6d6dfd9fd4e2"
+      },
+      "target": {
+        "name": "Methane, bromochlorodifluoro-, Halon 1211",
+        "categories": [
+          "air",
+          "non-urban air or from high stacks"
+        ],
+        "unit": "kilogram",
+        "uuid": "494eb62d-3e16-4a81-b344-6d6dfd9fd4e2"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromochlorodifluoromethane",
+        "categories": [
+          "air",
+          "urban air close to ground"
+        ],
+        "unit": "kilogram",
+        "uuid": "816c43d1-bc30-4a72-81db-08cb6be4da4f"
+      },
+      "target": {
+        "name": "Methane, bromochlorodifluoro-, Halon 1211",
+        "categories": [
+          "air",
+          "urban air close to ground"
+        ],
+        "unit": "kilogram",
+        "uuid": "816c43d1-bc30-4a72-81db-08cb6be4da4f"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromomethane",
+        "categories": [
+          "air"
+        ],
+        "unit": "kilogram",
+        "uuid": "8c283de2-50d3-40c8-8bff-1e172c3398f8"
+      },
+      "target": {
+        "name": "Methane, bromo-, Halon 1001",
+        "categories": [
+          "air"
+        ],
+        "unit": "kilogram",
+        "uuid": "8c283de2-50d3-40c8-8bff-1e172c3398f8"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromomethane",
+        "categories": [
+          "air",
+          "low population density, long-term"
+        ],
+        "unit": "kilogram",
+        "uuid": "09e231fa-b1c2-4d63-9c57-7ea0e2210858"
+      },
+      "target": {
+        "name": "Methane, bromo-, Halon 1001",
+        "categories": [
+          "air",
+          "low population density, long-term"
+        ],
+        "unit": "kilogram",
+        "uuid": "09e231fa-b1c2-4d63-9c57-7ea0e2210858"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromomethane",
+        "categories": [
+          "air",
+          "non-urban air or from high stacks"
+        ],
+        "unit": "kilogram",
+        "uuid": "701cda28-4722-431c-b52f-05a735ef5ed3"
+      },
+      "target": {
+        "name": "Methane, bromo-, Halon 1001",
+        "categories": [
+          "air",
+          "non-urban air or from high stacks"
+        ],
+        "unit": "kilogram",
+        "uuid": "701cda28-4722-431c-b52f-05a735ef5ed3"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromomethane",
+        "categories": [
+          "air",
+          "urban air close to ground"
+        ],
+        "unit": "kilogram",
+        "uuid": "4bf1c333-419b-4278-ac14-247c8bf563d6"
+      },
+      "target": {
+        "name": "Methane, bromo-, Halon 1001",
+        "categories": [
+          "air",
+          "urban air close to ground"
+        ],
+        "unit": "kilogram",
+        "uuid": "4bf1c333-419b-4278-ac14-247c8bf563d6"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromotrifluoromethane",
+        "categories": [
+          "air"
+        ],
+        "unit": "kilogram",
+        "uuid": "4ac2ffc3-312e-4e2d-88c4-2630d4a73d8c"
+      },
+      "target": {
+        "name": "Methane, bromotrifluoro-, Halon 1301",
+        "categories": [
+          "air"
+        ],
+        "unit": "kilogram",
+        "uuid": "4ac2ffc3-312e-4e2d-88c4-2630d4a73d8c"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromotrifluoromethane",
+        "categories": [
+          "air",
+          "low population density, long-term"
+        ],
+        "unit": "kilogram",
+        "uuid": "96b52062-5e2f-40de-921a-f443c08862e4"
+      },
+      "target": {
+        "name": "Methane, bromotrifluoro-, Halon 1301",
+        "categories": [
+          "air",
+          "low population density, long-term"
+        ],
+        "unit": "kilogram",
+        "uuid": "96b52062-5e2f-40de-921a-f443c08862e4"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromotrifluoromethane",
+        "categories": [
+          "air",
+          "non-urban air or from high stacks"
+        ],
+        "unit": "kilogram",
+        "uuid": "82957257-07f3-4536-ac8b-175cb2353c75"
+      },
+      "target": {
+        "name": "Methane, bromotrifluoro-, Halon 1301",
+        "categories": [
+          "air",
+          "non-urban air or from high stacks"
+        ],
+        "unit": "kilogram",
+        "uuid": "82957257-07f3-4536-ac8b-175cb2353c75"
+      }
+    },
+    {
+      "source": {
+        "name": "Bromotrifluoromethane",
+        "categories": [
+          "air",
+          "urban air close to ground"
+        ],
+        "unit": "kilogram",
+        "uuid": "18ddd879-5496-4419-8ab7-e0d3864d977d"
+      },
+      "target": {
+        "name": "Methane, bromotrifluoro-, Halon 1301",
+        "categories": [
+          "air",
+          "urban air close to ground"
+        ],
+        "unit": "kilogram",
+        "uuid": "18ddd879-5496-4419-8ab7-e0d3864d977d"
+      }
+    },
+    {
+      "source": {
+        "name": "Carbon, organic, decrease in soil or biomass stock",
+        "categories": [
+          "natural resource",
+          "in ground"
+        ],
+        "unit": "kilogram",
+        "uuid": "8c2fe757-6866-4ed2-9f89-81012ad774a0"
+      },
+      "target": {
+        "name": "Carbon, organic, in soil or biomass stock",
+        "categories": [
+          "natural resource",
+          "in ground"
+        ],
+        "unit": "kilogram",
+        "uuid": "8c2fe757-6866-4ed2-9f89-81012ad774a0"
+      }
+    },
+    {
+      "source": {
+        "name": "Pyrethrin II",
+        "categories": [
+          "soil",
+          "agricultural"
+        ],
+        "unit": "kilogram",
+        "uuid": "6f478f7b-1817-4316-8dd8-c65fdc1c6be7"
+      },
+      "target": {
+        "name": "Pyrethrin",
+        "categories": [
+          "soil",
+          "agricultural"
+        ],
+        "unit": "kilogram",
+        "uuid": "6f478f7b-1817-4316-8dd8-c65fdc1c6be7"
+      }
+    },
+    {
+      "source": {
+        "name": "Pyrethrins",
+        "categories": [
+          "soil",
+          "agricultural"
+        ],
+        "unit": "kilogram",
+        "uuid": "69edbf6f-66cb-5e8f-8741-f34a16fed5ca"
+      },
+      "target": {
+        "name": "Pyrethrum",
+        "categories": [
+          "soil",
+          "agricultural"
+        ],
+        "unit": "kilogram",
+        "uuid": "69edbf6f-66cb-5e8f-8741-f34a16fed5ca"
+      }
+    }
+  ],
+  "disaggregate": [],
+  "delete": []
+}

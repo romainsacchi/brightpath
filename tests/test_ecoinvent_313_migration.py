@@ -2,6 +2,7 @@
 
 import json
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -265,6 +266,67 @@ def test_native_uvek_biosphere_retains_its_existing_312_handoff():
     assert plan.executable
     first = plan.biosphere_steps[0]
     assert (first.source_version, first.target_version, first.direction) == ("3.12", "3.11", "backward")
+
+
+def test_311_to_exact_3101_preserves_approved_suppliers_and_biosphere_quantities():
+    coke = technosphere("hard coal, import from AU", "hard coal", "IN", "kilogram", 2)
+    halon = biosphere("Bromochlorodifluoromethane", ("air", "urban air close to ground"), amount=0.25)
+    carbon = biosphere(
+        "Carbon, organic, decrease in soil or biomass stock", ("natural resource", "in ground"), amount=-3
+    )
+    source = inventory("3.11", coke, halon, carbon)
+    plan = plan_background_migration(context("3.11"), context("3.10.1"))
+    assert plan.executable
+    for steps in (plan.technosphere_steps, plan.biosphere_steps):
+        assert [(s.source_version, s.target_version, s.direction) for s in steps] == [
+            ("3.11", "3.10", "forward"),
+            ("3.10", "3.10.1", "forward"),
+        ]
+    migrated = source.migrate_background(context("3.10.1"))
+    assert migrated.context.background == context("3.10.1")
+    coal, renamed_halon, renamed_carbon = migrated.data[0]["exchanges"][1:]
+    assert (coal["name"], coal["location"], coal["amount"]) == ("hard coal, import from Australia", "IN", 2)
+    assert renamed_halon["name"] == "Methane, bromochlorodifluoro-, Halon 1211"
+    assert tuple(renamed_halon["categories"]) == halon["categories"] and renamed_halon["amount"] == halon["amount"]
+    assert renamed_carbon["name"] == "Carbon, organic, in soil or biomass stock"
+    assert tuple(renamed_carbon["categories"]) == carbon["categories"] and renamed_carbon["amount"] == carbon["amount"]
+    assert not migrated.validate().has_errors
+
+
+@pytest.mark.parametrize(
+    "exchange",
+    [
+        technosphere("diesel, import from Europe without Switzerland", "diesel", "CH", "kilogram"),
+        biosphere("Carbon, organic, increase in soil or biomass stock", ("natural resource", "in ground")),
+    ],
+)
+def test_311_downgrade_refuses_scope_changes_even_under_permissive_policy(exchange):
+    source = inventory("3.11", exchange)
+    before = source.data
+    with pytest.raises(MigrationError):
+        source.migrate_background(context("3.10.1"), policy=MigrationPolicy.permissive())
+    assert source.data == before
+
+
+def test_311_downgrade_also_requires_the_exact_patch_catalog_under_permissive_policy():
+    missing = ("Carbon dioxide, fossil", ("air",), "kilogram")
+
+    class ChangedPatchCatalog(PackageCatalogProvider):
+        def load_biosphere(self, profile):
+            catalog = super().load_biosphere(profile)
+            if profile.version != "3.10.1":
+                return catalog
+            return replace(
+                catalog,
+                identities=catalog.identities - {missing},
+                references={identity: uuid for identity, uuid in catalog.references.items() if identity != missing},
+            )
+
+    source = inventory("3.11", biosphere("Carbon dioxide, fossil", ("air",)))
+    with pytest.raises(MigrationError):
+        source.migrate_background(
+            context("3.10.1"), catalog_provider=ChangedPatchCatalog(), policy=MigrationPolicy.permissive()
+        )
 
 
 def test_existing_uvek_biosphere_export_can_append_the_313_step():

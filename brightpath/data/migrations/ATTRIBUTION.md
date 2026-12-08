@@ -1913,3 +1913,21 @@ already represent mixes of spinning technologies. Only those two replacements
 are enabled. Section 5 records that aggregated polybutadiene data were replaced
 with unit-process data, so the solution-polymerization process is not
 downgraded to the older generic activity. No biosphere replacement is enabled.
+
+## Ecoinvent 3.11 to 3.10 and 3.10.1
+
+The same generator uses the attributed 3.10 to 3.11 resources and the exact
+cut-off and biosphere catalogs. It validates that the 3.10 and 3.10.1 catalogs
+share supplier identities and product UUIDs, and that their biosphere
+identities and UUIDs match. It does not assume identical inventories or
+identical activity UUIDs. BrightPath uses the 3.10 series and then checks the
+exact patch catalog if 3.10.1 is requested.
+
+The [ecoinvent 3.11 change report](https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf)
+supports the selected supplier renames in table 1, the hard-coal import
+names accompanying table 16, and the crop-label corrections in table 83. The
+generator excludes changes to import origin or market boundaries.
+Table 3 documents the biosphere renames. The generator also verifies their
+exact UUIDs, compartments and units. Figure 1 confirms the direction of
+the land-use carbon stock-decrease flow. It does not authorize an inverse
+for the new stock-increase flow.

@@ -1,0 +1,1015 @@
+{
+  "name": "ecoinvent-3.11-cutoff-ecoinvent-3.10-cutoff",
+  "description": "Conservative downgrade. Only exact shared identities and independently selected rules are used.",
+  "source_id": "ecoinvent-3.11-cutoff",
+  "target_id": "ecoinvent-3.10-cutoff",
+  "reverse_policy": "explicit_only",
+  "require_exact_links": true,
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "ecoinvent association",
+      "path": "https://ecoinvent.org/",
+      "roles": [
+        "author"
+      ]
+    },
+    {
+      "title": "Chris Mutel",
+      "path": "https://chris.mutel.org/",
+      "roles": [
+        "wrangler"
+      ]
+    }
+  ],
+  "replace": [
+    {
+      "source": {
+        "name": "2,3-dimethylbutane to generic market for solvent, organic",
+        "reference product": "solvent, organic",
+        "location": "GLO",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "2,3-dimethylbutan to generic market for solvent, organic",
+        "reference product": "solvent, organic",
+        "location": "GLO",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "celery production",
+        "reference product": "celery",
+        "location": "GLO",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "celery675 production",
+        "reference product": "celery",
+        "location": "GLO",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, biofuels, import from DE",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, biofuels, import from Germany",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, hydro, reservoir, import from FR",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, hydro, reservoir, import from France",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, hydro, reservoir, import from FR, renewable energy products",
+        "reference product": "electricity, high voltage, renewable energy products",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, hydro, reservoir, import from France, renewable energy products",
+        "reference product": "electricity, high voltage, renewable energy products",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, hydro, run-of-river, import from FR",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, hydro, run-of-river, import from France",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, hydro, run-of-river, import from FR, renewable energy products",
+        "reference product": "electricity, high voltage, renewable energy products",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, hydro, run-of-river, import from France, renewable energy products",
+        "reference product": "electricity, high voltage, renewable energy products",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, natural gas, import from DE",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, natural gas, import from Germany",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, nuclear, import from FR",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, nuclear, import from France",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, wind power, import from DE",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, wind power, import from Germany",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, high voltage, wind power, import from DE, renewable energy products",
+        "reference product": "electricity, high voltage, renewable energy products",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, high voltage, wind power, import from Germany, renewable energy products",
+        "reference product": "electricity, high voltage, renewable energy products",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, low voltage, photovoltaic, import from DE",
+        "reference product": "electricity, low voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, low voltage, photovoltaic, import from Germany",
+        "reference product": "electricity, low voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "electricity, medium voltage, municipal waste incineration, import from DE",
+        "reference product": "electricity, medium voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "electricity, medium voltage, municipal waste incineration, import from Germany",
+        "reference product": "electricity, medium voltage",
+        "location": "CH",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "fly ash brick production",
+        "reference product": "hard coal ash",
+        "location": "IN",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "flyash brick production",
+        "reference product": "hard coal ash",
+        "location": "IN",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "fly ash brick production",
+        "reference product": "hard coal ash",
+        "location": "RoW",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "flyash brick production",
+        "reference product": "hard coal ash",
+        "location": "RoW",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "formaldehyde production, methanol oxidation",
+        "reference product": "formaldehyde",
+        "location": "RER",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "formaldehyde production, methanol oxidation ",
+        "reference product": "formaldehyde",
+        "location": "RER",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "hard coal, import from AU",
+        "reference product": "hard coal",
+        "location": "IN",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "hard coal, import from Australia",
+        "reference product": "hard coal",
+        "location": "IN",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "hard coal, import from ID",
+        "reference product": "hard coal",
+        "location": "IN",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "hard coal, import from Indonesia",
+        "reference product": "hard coal",
+        "location": "IN",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "AT",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "AT",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "BE",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "BE",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "BG",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "BG",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "CH",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "CH",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "CZ",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "CZ",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "DE",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "DE",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "DK",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "DK",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "ES",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "ES",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "FI",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "FI",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "FR",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "FR",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "GB",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "GB",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "HU",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "HU",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "IT",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "IT",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "JP",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "JP",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "KR",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "KR",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "LU",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "LU",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "NL",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "NL",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "NO",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "NO",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "PL",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "PL",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "PT",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "PT",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "RU",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "RU",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "RoW",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "RoW",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "SE",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "SE",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "SK",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "SK",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "TR",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "TR",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "TW",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "heat, from municipal waste incineration to generic market for heat district or industrial, other than natural gas",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "TW",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "hydrocarbons purification, molecular sieve separation of naphtha",
+        "reference product": "hexane",
+        "location": "RER",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "hydrocarbons purification, molecular sieve separation of naphtha ",
+        "reference product": "hexane",
+        "location": "RER",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "lettuce production",
+        "reference product": "lettuce",
+        "location": "GLO",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "lettuce361 production",
+        "reference product": "lettuce",
+        "location": "GLO",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "lettuce production, in heated greenhouse",
+        "reference product": "lettuce",
+        "location": "GLO",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "lettuce360 production, in heated greenhouse",
+        "reference product": "lettuce",
+        "location": "GLO",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "1-propanol",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "1-propanol",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "acetone, liquid",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "acetone, liquid",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "ammonia, anhydrous, liquid",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "ammonia, anhydrous, liquid",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "butyl acrylate",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "butyl acrylate",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "chemical, organic",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "chemical, organic",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "diesel, low-sulfur",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "diesel, low-sulfur",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "ethanol, without water, in 99.7% solution state, from ethylene",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "ethanol, without water, in 99.7% solution state, from ethylene",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "ethylene",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "ethylene",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "heavy fuel oil",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "heavy fuel oil",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "isobutanol",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "isobutanol",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "liquefied petroleum gas",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "liquefied petroleum gas",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "methanol",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "methanol",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "methyl ethyl ketone",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "methyl ethyl ketone",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "petrol, unleaded",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "petrol, unleaded",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "pitch",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "pitch",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "propylene",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "propylene",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "synthetic fuel production, from coal, high temperature Fischer-Tropsch operations",
+        "reference product": "sulfur",
+        "location": "ZA",
+        "unit": "kilogram"
+      },
+      "target": {
+        "name": "synthetic fuel production, from coal, high temperature Fisher-Tropsch operations",
+        "reference product": "sulfur",
+        "location": "ZA",
+        "unit": "kilogram"
+      }
+    },
+    {
+      "source": {
+        "name": "treatment of waste tin sheet, sanitary landfill",
+        "reference product": "electricity, medium voltage",
+        "location": "EC",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "treatment of scrap tin sheet, sanitary landfill",
+        "reference product": "electricity, medium voltage",
+        "location": "EC",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "treatment of waste tin sheet, sanitary landfill",
+        "reference product": "electricity, medium voltage",
+        "location": "PE",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "treatment of scrap tin sheet, sanitary landfill",
+        "reference product": "electricity, medium voltage",
+        "location": "PE",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "treatment of waste tin sheet, sanitary landfill",
+        "reference product": "electricity, medium voltage",
+        "location": "RoW",
+        "unit": "kilowatt hour"
+      },
+      "target": {
+        "name": "treatment of scrap tin sheet, sanitary landfill",
+        "reference product": "electricity, medium voltage",
+        "location": "RoW",
+        "unit": "kilowatt hour"
+      }
+    },
+    {
+      "source": {
+        "name": "treatment of waste tin sheet, sanitary landfill",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "EC",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "treatment of scrap tin sheet, sanitary landfill",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "EC",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "treatment of waste tin sheet, sanitary landfill",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "PE",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "treatment of scrap tin sheet, sanitary landfill",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "PE",
+        "unit": "megajoule"
+      }
+    },
+    {
+      "source": {
+        "name": "treatment of waste tin sheet, sanitary landfill",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "RoW",
+        "unit": "megajoule"
+      },
+      "target": {
+        "name": "treatment of scrap tin sheet, sanitary landfill",
+        "reference product": "heat, district or industrial, other than natural gas",
+        "location": "RoW",
+        "unit": "megajoule"
+      }
+    }
+  ],
+  "disaggregate": [],
+  "delete": []
+}

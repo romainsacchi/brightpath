@@ -157,6 +157,10 @@ in permissive mode, and the report identifies the exchange to review.
 The next explicit step, 3.12 to 3.11, follows the same policy. Requesting
 3.13 to 3.11 runs both steps and rolls back if either step finds an
 unresolved link.
+The 3.11 to 3.10 step can also run in strict mode. Requesting 3.10.1 appends
+the existing exact patch handoff and validates its links without changing
+the requested version. This step has limited biosphere coverage and does
+not merge flows into broader compartments.
 
 Some older ecoinvent routes infer a reverse step by reversing an upgrade.
 Those steps remain policy-controlled:

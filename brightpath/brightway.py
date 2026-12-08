@@ -249,7 +249,7 @@ class BrightwayInventory:
         paired with an explicit *biosphere_profile*. When it is omitted, the
         inventory's exact existing biosphere profile is preserved, except that
         the legacy UVEK 2025 target uses its documented ecoinvent 3.10
-        biosphere. Reverse migrations require an explicitly permissive policy.
+        biosphere. Only inferred reverse steps require a permissive policy.
 
         :param target: Exact destination background context or a legacy
             technosphere-only target.
