@@ -310,13 +310,30 @@ recorded uncertainty fields. There were no omissions. The workbook retained
 biosphere. These links still need the named databases and suitable LCIA
 factors. The test did not change supplier links or compare impact scores.
 
-A separate 3.13 → 3.1 biosphere-only stress test followed the adjacent
-release sequence with all 9,893 source flows. The first 13 steps reached
-3.3 without omissions. The 3.3 → 3.2 step would omit 22 exchange instances,
-so the transaction stopped. The public
+The public
 `3.3 activity overview <https://support.ecoinvent.org/ecoinvent-version-3.3>`_
-lists elementary-flow identities but not their UUIDs. The unmatched flows
-cannot be retained as verified 3.3 keys using that overview alone.
+lists elementary-flow identities but not UUIDs. With source-flow retention
+enabled, a conversion can remember a database key verified earlier in the
+same run. BrightPath only keeps that evidence through exact matches with
+the same flow name, compartment and unit. A changed UUID or an approximate
+match invalidates the earlier key. The old key is used only when a step
+has no valid target and the current source cannot provide a verified key.
+It is always bound to the named database where it was actually verified.
+
+A 3.13 → 3.1 biosphere-only test completed all 15 adjacent steps without
+omitting any of the 9,893 source flow exchanges. An Excel read-back checked
+all amounts, uncertainty fields, and retained source database keys.
+Previously verified keys resolved 22 exchange instances at 3.3 → 3.2
+and 81 more at 3.2 → 3.1. A conversion that starts at a release without
+UUIDs cannot invent that earlier evidence. Supplier coverage and LCIA
+scores were outside the scope of this test.
+
+Repeating the workbook test from each available biosphere catalog to 3.1
+passed from 13 of 15 starting releases. All starting releases from 3.4
+through 3.13 passed against their configured catalogs. Starting directly
+from 3.3 left 16 flows unmatched at 3.3 → 3.2, and starting from 3.2 left
+76 unmatched at 3.2 → 3.1. Those source catalogs did not provide verified
+UUIDs for the gaps. The 3.01 target was not available for this test.
 
 
 

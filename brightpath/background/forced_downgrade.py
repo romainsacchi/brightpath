@@ -2,14 +2,15 @@
 
 import json
 from collections import Counter
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from math import isfinite
 from uuid import UUID
 
-from brightpath.background.catalogs import CatalogIntegrityError, CatalogNotFoundError
+from brightpath.background.catalogs import BiosphereIdentity, CatalogIntegrityError, CatalogNotFoundError
 from brightpath.background.downgrade_candidates import DowngradeCandidate, DowngradeCandidates
 from brightpath.background.validation import _biosphere_identity, _technosphere_identity, validate_migration_step_links
 from brightpath.core.biosphere_carry import SOURCE_BIOSPHERE, carried_biosphere_link
+from brightpath.core.context import BiosphereProfile
 from brightpath.core.reports import Change, Issue, Loss, Severity, StageKind, StageReport
 from brightpath.exceptions import MigrationUnavailableError
 from brightpath.migrations.engine import resolve_migration_route
@@ -156,24 +157,48 @@ def _verified_carried_flow(exchange, identity, provider, references_by_profile):
     return None
 
 
-def _retain_source_flow(exchange, identity, source_profile, source_references, database):
-    reference = source_references.get(identity)
-    try:
-        flow_id = str(UUID(reference))
-    except (TypeError, ValueError, AttributeError):
+@dataclass(frozen=True, slots=True)
+class _BiosphereProof:
+    identity: BiosphereIdentity
+    profile: BiosphereProfile
+    database: str
+    reference: str
+
+
+def _source_flow_proof(identity, profile, references, database):
+    if database is None or (reference := references.get(identity)) is None:
         return None
-    name, categories, unit = identity
+    # Exact catalogs already validate UUIDs. Do not use unverified input keys.
+    return _BiosphereProof(identity, profile, database, reference)
+
+
+def _retain_source_flow(exchange, proof):
+    name, categories, unit = proof.identity
+    reference = str(UUID(proof.reference))
     exchange.update(
-        name=name, categories=categories, unit=unit, database=database, input=(database, flow_id), uuid=flow_id
+        name=name,
+        categories=categories,
+        unit=unit,
+        database=proof.database,
+        input=(proof.database, reference),
+        uuid=reference,
     )
-    exchange[SOURCE_BIOSPHERE] = f"ecoinvent:{source_profile.version}"
+    exchange[SOURCE_BIOSPHERE] = f"ecoinvent:{proof.profile.version}"
     if "flow" in exchange:
-        exchange["flow"] = flow_id
-    return {"database": database, "uuid": flow_id, "source_version": source_profile.version}
+        exchange["flow"] = reference
+    return {"database": proof.database, "uuid": reference, "source_version": proof.profile.version}
 
 
 def apply_forced_downgrade(
-    data, source, target, provider, foreground_targets=(), *, policy, retained_biosphere_profile=None
+    data,
+    source,
+    target,
+    provider,
+    foreground_targets=(),
+    *,
+    policy,
+    retained_biosphere_profile=None,
+    biosphere_proofs=None,
 ):
     """Account for each changed external link and validate every retained target."""
     changed = [axis for axis in ("technosphere", "biosphere") if getattr(source, axis) != getattr(target, axis)]
@@ -238,6 +263,9 @@ def apply_forced_downgrade(
             }
         except (CatalogNotFoundError, CatalogIntegrityError):
             carry_references = {}
+    # Only live exchange objects are indexed. Nothing is written to the inventory
+    # unless an already verified database key must actually be retained.
+    next_proofs = {} if biosphere_proofs is not None and "biosphere" in changed else None
     carried_by_source = Counter()
     carried_catalogs = {source.biosphere: source_references.get("biosphere", {})}
     foreground = {_identity(dataset, "technosphere") for dataset in data}
@@ -260,6 +288,14 @@ def apply_forced_downgrade(
             path = f"datasets[{di}].exchanges[{ei}]"
             stats[axis]["examined"] += 1
             override = overrides.get((axis, old))
+            direct_proof = previous_proof = None
+            if axis == "biosphere":
+                direct_proof = _source_flow_proof(old, retained_biosphere_profile, carry_references, carry_database)
+                if biosphere_proofs is not None:
+                    previous = biosphere_proofs.get(id(exchange))
+                    current_reference = source_references[axis].get(old)
+                    if previous and previous.identity == old and current_reference in (None, previous.reference):
+                        previous_proof = previous
             # An explicitly retained flow stays bound to its source database.
             # It is not eligible for a later release's fallback candidate.
             if axis == "biosphere" and SOURCE_BIOSPHERE in exchange:
@@ -297,30 +333,29 @@ def apply_forced_downgrade(
                 choice = DowngradeCandidate(override.target, "reviewed_override")
             else:
                 choice = _choose(index, old, axis, maps[axis], source_references[axis].get(old))
+            proof = direct_proof or previous_proof
             if choice is None:
-                if axis == "biosphere" and carry_database is not None:
-                    if kept := _retain_source_flow(
-                        exchange,
-                        old,
-                        retained_biosphere_profile,
-                        carry_references,
-                        carry_database,
-                    ):
-                        carried_by_source[(kept["source_version"], kept["database"])] += 1
-                        stats[axis]["carried_source"] += 1
-                        retained.append(exchange)
-                        changes.append(
-                            Change(
-                                "migration.forced_source_biosphere_retained",
-                                "Kept a verified source elementary flow as a separate Brightway database link.",
-                                STAGE,
-                                path,
-                                before=old,
-                                after=old,
-                                details=kept,
-                            )
+                if proof is not None:
+                    kept = _retain_source_flow(exchange, proof)
+                    if direct_proof is None:
+                        kept["retention_basis"] = "last_verified_adjacent_identity"
+                        kept["last_native_version"] = source.biosphere.version
+                        stats[axis]["carried_last_verified_identity"] += 1
+                    carried_by_source[(kept["source_version"], kept["database"])] += 1
+                    stats[axis]["carried_source"] += 1
+                    retained.append(exchange)
+                    changes.append(
+                        Change(
+                            "migration.forced_source_biosphere_retained",
+                            "Kept a verified source elementary flow as a separate Brightway database link.",
+                            STAGE,
+                            path,
+                            before=old,
+                            after=old,
+                            details=kept,
                         )
-                        continue
+                    )
+                    continue
                 stats[axis]["omitted"] += 1
                 losses.append(
                     Loss(
@@ -338,6 +373,14 @@ def apply_forced_downgrade(
                 continue
             stats[axis]["mapped"] += 1
             stats[axis][choice.basis] += 1
+            if (
+                axis == "biosphere"
+                and next_proofs is not None
+                and proof is not None
+                and choice.basis == "exact_identity"
+            ):
+                if catalogs[axis].references.get(old) in (None, proof.reference):
+                    next_proofs[id(exchange)] = proof
             _update_link(exchange, axis, choice.identity, catalogs[axis])
             retained.append(exchange)
             retained_external[di]["exchanges"].append(exchange)
@@ -392,6 +435,9 @@ def apply_forced_downgrade(
                     )
                 )
         dataset["exchanges"] = retained
+    if next_proofs is not None:
+        biosphere_proofs.clear()
+        biosphere_proofs.update(next_proofs)
     for axis in changed:
         issues.extend(
             replace(issue, stage=STAGE)

@@ -574,3 +574,71 @@ def test_override_unit_changes_require_a_finite_positive_factor(factor):
 
     with pytest.raises(ValueError, match="amount_factor"):
         DowngradeOverride("biosphere", ("flow", ("air",), "kg"), ("flow", ("air",), "g"), "unit change", factor)
+
+
+@pytest.mark.parametrize("conflicting_uuid", [False, True])
+def test_force_carries_last_verified_identity_through_catalog_without_uuids(conflicting_uuid):
+    tech = TechnosphereProfile("ecoinvent", "3.4", "cutoff")
+    start, middle, end = (
+        BackgroundContext(tech, BiosphereProfile("ecoinvent", version)) for version in ("3.4", "3.3", "3.2")
+    )
+    flow = ("test flow", ("water", "surface water"), "kilogram")
+    uuid = "cf72b3b5-0489-47b4-ae58-22a4f78c1d8e"
+    conflicting = "60062861-386f-4b45-8393-34d19589b272"
+    provider = InMemoryCatalogProvider(
+        biosphere=[
+            BiosphereCatalog(start.biosphere, {flow}, references={flow: uuid}),
+            BiosphereCatalog(middle.biosphere, {flow}, references={flow: conflicting} if conflicting_uuid else {}),
+            BiosphereCatalog(end.biosphere, set()),
+        ]
+    )
+    data = {**bio(*flow[:2], 5), "uncertainty type": 3, "scale": 0.25}
+    original = document(start, data)
+    policy = MigrationPolicy(
+        force_ecoinvent_downgrade=True,
+        require_complete_downgrade=True,
+        retain_source_biosphere_at={"3.4": "verified-3.4-biosphere"},
+    )
+    result = execute_background_migration(original, end, provider, policy)
+    assert result.report.stages[1].metrics["step"]["biosphere"]["target"] == "3.3"
+    assert result.report.stages[1].metrics["coverage"]["biosphere"]["exact_identity"] == 1
+    if conflicting_uuid:
+        assert not result.succeeded and result.value is original
+        assert result.report.stages[-1].metrics["coverage"]["biosphere"]["omitted"] == 1
+        return
+    assert result.succeeded
+    assert not validate_background_links(result.value.data, end, provider).has_errors
+    retained = result.value.data[0]["exchanges"][1]
+    assert retained["input"] == ("verified-3.4-biosphere", uuid)
+    assert retained[SOURCE_BIOSPHERE] == "ecoinvent:3.4"
+    assert (retained["amount"], retained["scale"]) == (5, 0.25)
+    assert result.report.stages[-1].changes[0].details["retention_basis"] == "last_verified_adjacent_identity"
+    assert result.report.stages[-1].changes[0].details["last_native_version"] == "3.3"
+
+
+def test_force_cannot_reuse_last_verified_key_after_a_compartment_approximation():
+    tech = TechnosphereProfile("ecoinvent", "3.4", "cutoff")
+    source, middle, target = (
+        BackgroundContext(tech, BiosphereProfile("ecoinvent", version)) for version in ("3.4", "3.3", "3.2")
+    )
+    flow = ("test flow", ("water", "surface water"), "kilogram")
+    broader = (flow[0], ("water",), flow[-1])
+    catalog = [
+        BiosphereCatalog(source.biosphere, {flow}, references={flow: "cf72b3b5-0489-47b4-ae58-22a4f78c1d8e"}),
+        BiosphereCatalog(middle.biosphere, {broader}),
+        BiosphereCatalog(target.biosphere, set()),
+    ]
+    original = document(source, bio(*flow[:2], 5))
+    result = execute_background_migration(
+        original,
+        target,
+        InMemoryCatalogProvider(biosphere=catalog),
+        MigrationPolicy(
+            force_ecoinvent_downgrade=True,
+            require_complete_downgrade=True,
+            retain_source_biosphere_at={"3.4": "verified-3.4-biosphere"},
+        ),
+    )
+    assert not result.succeeded and result.value is original
+    assert result.report.stages[1].metrics["coverage"]["biosphere"]["same_name_parent_compartment"] == 1
+    assert result.report.stages[-1].metrics["coverage"]["biosphere"]["omitted"] == 1

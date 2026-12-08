@@ -199,6 +199,7 @@ def _execute_background_migration(
             return _result(document, source, target, policy, stages, committed=True)
         data = document.data
         supplier_files = []
+        biosphere_proofs = {} if source_biosphere_databases else None
         for origin, destination in pairwise(route):
             if origin.technosphere != destination.technosphere and origin.technosphere.version in archives:
                 try:
@@ -235,6 +236,7 @@ def _execute_background_migration(
                 foreground_targets,
                 policy=policy,
                 retained_biosphere_profile=source.biosphere,
+                biosphere_proofs=biosphere_proofs,
             )
             stages.append(stage)
             if stage.has_errors:
