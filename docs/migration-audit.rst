@@ -131,6 +131,29 @@ procurement assumption for calcined petroleum coke, and the exporting
 electricity market in place of unrepresented import routes. The import
 alternative does not reproduce the importer-specific transfer model.
 
+The `3.11 change report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf#page=59>`_
+describes new hard-coal trade links and a more regionalized supply of
+high-pressure natural gas. An opt-in receiving-market scenario uses the
+older market for the same fuel in the same receiving geography when no
+automatic import-route match exists. It keeps the unit and amount, but
+does not preserve the exporter, transport mode or distance, or transport
+losses of the specific route. It does not change the gas pressure grade,
+substitute run-of-mine coal, or borrow a market from another region.
+
+.. code-block:: bash
+
+   python -m scripts.review_downgrade_fuel_imports --source 3.11 --target 3.10.1 \
+     --system-model cutoff --output fuel-import-proxies.json
+
+Review the generated bundle and pass it as ``--downgrade-overrides`` for the
+matching forced step. The generator rejects nonadjacent routes. The
+3.11 → 3.10.1 cut-off scenario resolved 63 imports, including 52 high-pressure
+natural gas links and 11 hard-coal links. Another 31 imports lacked an exact
+older receiving market and were left unresolved. Across 51 screened adjacent
+supplier steps, the scenario recovered 694 links across 18 steps. Runtime
+checks verified the exact target links and preserved all amounts and recorded
+uncertainty fields. These proxies are excluded from automatic coverage.
+
 The `3.13 change report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.13/Change%20Report%20v3.13.pdf#page=54>`_
 describes the new pharmaceutical wastewater and solvent treatment chains.
 An opt-in 3.13 to 3.12 scenario substitutes generic wastewater for the same
