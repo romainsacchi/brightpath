@@ -34,6 +34,8 @@ def test_all_supported_routes_have_strict_and_warning_tasks_with_independent_axe
         for p in consequential
         for pair in ((native, (p.family, p.version, p.system_model)), ((p.family, p.version, p.system_model), native))
     }
+    ecoinvent_313 = ("ecoinvent", "3.13", "cutoff")
+    expected_refusals.update(((native, ecoinvent_313), (ecoinvent_313, native)))
     observed_refusals = {
         tuple(
             tuple(route[role][field] for field in ("family", "version", "system_model"))
@@ -41,13 +43,14 @@ def test_all_supported_routes_have_strict_and_warning_tasks_with_independent_axe
         )
         for route in scope["unavailable_process_routes"]
     }
-    assert len(scope["unavailable_process_routes"]) == len(expected_refusals) == 16
+    assert len(scope["unavailable_process_routes"]) == len(expected_refusals) == 18
     assert observed_refusals == expected_refusals
     assert all(
         route["source"]["system_model"] != route["target"]["system_model"]
+        or "3.13" in (route["source"]["version"], route["target"]["version"])
         for route in scope["unavailable_process_routes"]
     )
-    assert len(tasks) == 76
+    assert len(tasks) == 80
     provider = PackageCatalogProvider()
     for name, (cases, source, target, policy) in tasks.items():
         axis = name.split("/")[0]
@@ -74,7 +77,7 @@ def test_consequential_profiles_are_unavailable_and_exact_cutoff_patch_routes_re
     available = {
         profile
         for profile in PackageCatalogProvider().technosphere_profiles()
-        if profile.family == "ecoinvent" and profile.system_model == "cutoff"
+        if profile.family == "ecoinvent" and profile.system_model == "cutoff" and profile.version != "3.13"
     }
     assert sources == available
     assert {profile.version for profile in sources} >= {"3.9.1", "3.10.1"}
