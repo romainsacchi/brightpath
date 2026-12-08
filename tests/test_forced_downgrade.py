@@ -1,5 +1,6 @@
 import json
-from itertools import combinations
+from itertools import combinations, pairwise
+from uuid import UUID
 
 import pytest
 from bw2io import ExcelImporter
@@ -247,11 +248,44 @@ def test_force_never_skips_a_published_release_for_any_endpoint_pair(model):
         "apos": tuple(v for v in PUBLISHED_ECOINVENT if v != "3.9"),
         "en15804": PUBLISHED_ECOINVENT[4:],
     }[model]
+    supplier = ("shared supplier", "product", "CH", "kilogram")
+    flow = ("shared flow", ("air",), "kilogram")
+    product_id = str(UUID(int=1))
+    activity_ids = {v: str(UUID(int=i)) for i, v in enumerate(available, 2)}
+    flow_ids = {v: str(UUID(int=i)) for i, v in enumerate(PUBLISHED_ECOINVENT, 50)}
+    provider = InMemoryCatalogProvider(
+        technosphere=[
+            TechnosphereCatalog(context(v, model).technosphere, {supplier}, references={supplier: (a, product_id)})
+            for v, a in activity_ids.items()
+        ],
+        biosphere=[
+            BiosphereCatalog(context(v, model).biosphere, {flow}, references={flow: f}) for v, f in flow_ids.items()
+        ],
+    )
+    policy = MigrationPolicy(force_ecoinvent_downgrade=True, require_complete_downgrade=True)
     for older, newer in combinations(available, 2):
-        route = forced_downgrade_contexts(context(newer, model), context(older, model))
+        source, target = context(newer, model), context(older, model)
+        route = forced_downgrade_contexts(source, target)
+        original = document(
+            source,
+            tech(*supplier[:3], -2, activity=activity_ids[newer], flow=product_id),
+            {**bio(flow[0], flow[1], 0.5), "uuid": flow_ids[newer]},
+        )
+        result = execute_background_migration(original, target, provider, policy)
+        assert result.succeeded and not result.lossy
+        assert result.value.context.background == target
+        supplier_out, flow_out = result.value.data[0]["exchanges"][1:]
+        assert (supplier_out["activity"], supplier_out["amount"]) == (activity_ids[older], -2)
+        assert (flow_out["uuid"], flow_out["amount"]) == (flow_ids[older], 0.5)
+        stages = [
+            stage.metrics["step"] for stage in result.report.stages if stage.label == "forced ecoinvent downgrade"
+        ]
         for axis, expected in (("technosphere", available), ("biosphere", PUBLISHED_ECOINVENT)):
-            observed = tuple(dict.fromkeys(getattr(c, axis).version for c in route))
-            assert observed == expected[expected.index(older) : expected.index(newer) + 1][::-1]
+            sequence = expected[expected.index(older) : expected.index(newer) + 1][::-1]
+            assert tuple(dict.fromkeys(getattr(c, axis).version for c in route)) == sequence
+            assert [(step[axis]["source"], step[axis]["target"]) for step in stages if axis in step] == list(
+                pairwise(sequence)
+            )
 
 
 @pytest.mark.parametrize(("model", "pair_count"), [("cutoff", 45), ("consequential", 28)])

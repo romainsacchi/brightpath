@@ -380,9 +380,10 @@ Each result had zero unresolved links after Excel read-back.
 
 Each chain started with all 9,893 elementary-flow identities from 3.13.
 Separate no-omission checks exercised all 39 adjacent supplier steps with
-the identities from their own source release. Planner checks cover all 215
-within-model endpoint pairs and confirm that each axis visits its published
-releases in order. There is no APOS technosphere for 3.9, but the shared
+the identities from their own source release. A synthetic test executes all
+215 within-model endpoint pairs. It checks the release order on both axes,
+preserves exchange amounts, and verifies the final database identifiers.
+There is no APOS technosphere for 3.9, but the shared
 biosphere still passes through 3.9. EN15804 starts at 3.8. These are
 mixed-release foregrounds, not reconstructions of the older databases or
 validations of LCIA scores.
