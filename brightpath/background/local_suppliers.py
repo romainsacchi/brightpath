@@ -9,8 +9,20 @@ from lxml import etree
 
 from brightpath.background.downgrade_candidates import forced_downgrade_context_error
 from brightpath.background.forced_downgrade import _identity, _read_catalog
-from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml
+from brightpath.formats.ecospold2 import _find, _findall, _first_text, _parse_dataset, _parse_xml, _stable_uuid
 from brightpath.profiles.ecoinvent import ECOSPOLD_SYSTEM_MODELS
+
+
+def _supplier_directory(directory):
+    root = Path(directory).expanduser()
+    if not root.is_dir():
+        raise ValueError("Local suppliers must be in a directory of original linked EcoSpold2 files.")
+    return root / "datasets" if (root / "datasets").is_dir() else root
+
+
+def _supplier_file(root, reference):
+    activity, product = (UUID(value) for value in reference)
+    return root / f"{activity}_{product}.spold"
 
 
 def _read_supplier(path, identity, reference, model, source_by_reference):
@@ -58,11 +70,7 @@ def attach_local_suppliers(document, directory, target, provider):
     scope_error = forced_downgrade_context_error(source, target)
     if scope_error or source.technosphere == target.technosphere:
         raise ValueError(scope_error or "Local suppliers require an older technosphere target.")
-    root = Path(directory).expanduser()
-    if not root.is_dir():
-        raise ValueError("Local suppliers must be in a directory of original linked EcoSpold2 files.")
-    if (root / "datasets").is_dir():
-        root = root / "datasets"
+    root = _supplier_directory(directory)
     newer, older = (_read_catalog(provider, "technosphere", context.technosphere) for context in (source, target))
     model = source.technosphere.system_model
     source_by_reference = {reference: identity for identity, reference in newer.references.items()}
@@ -80,12 +88,16 @@ def attach_local_suppliers(document, directory, target, provider):
                 continue
             if not (reference := newer.references.get(key)):
                 continue
-            activity, product = (UUID(value) for value in reference)
-            path = root / f"{activity}_{product}.spold"
+            path = _supplier_file(root, reference)
             if not path.is_file():
                 continue
             dataset = _read_supplier(path, key, reference, model, source_by_reference)
-            imported[key] = reference
+            # A linked release can have several files with the same activity UUID
+            # but different reference products. Foreground IDs must be unique.
+            local_id = _stable_uuid("local-ecoinvent-supplier", source.technosphere.label(), *reference)
+            dataset["code"] = local_id
+            dataset["ecospold2"].update(source_activity_id=reference[0], activity_id=local_id)
+            imported[key] = (local_id, reference[1])
             known.add(key)
             queue.append(dataset)
             data.append(dataset)

@@ -207,6 +207,31 @@ external inputs resolved exactly in 3.12. The written workbook had no
 omissions and retained all 769 exchange amounts and their uncertainty fields
 where present.
 
+To find a usable group among many native source files, run the local-supplier
+audit. It keeps automatic matches in place and checks whether the remaining
+suppliers can use them or depend on other usable local processes.
+
+.. code-block:: bash
+
+   python -m scripts.audit_local_supplier_coverage ./linked-source-archive \
+     --source 3.13 --target 3.12 --system-model cutoff \
+     --output coverage.json --selection-file usable-files.txt
+
+The report contains aggregate counts. The optional selection lists filenames
+to place or link in the directory passed to ``--local-suppliers``. Using this
+subset keeps existing automatic background choices unchanged and avoids
+including local processes whose dependencies could not be resolved.
+
+For 3.13 to 3.12 cut-off the automatic mapping covers 26,701 of 27,400
+supplier identities. Linked source files recover 478 of the remaining 699,
+bringing this scenario to 27,179 supplier identities. Of the 221 that remain,
+94 use at least one of 49 unmapped elementary-flow identities and 127 rely
+on one of the blocked suppliers. These are supplier coverage counts, not
+claims of full coverage of elementary flows or equivalent LCIA results.
+The complete selected subset passed an Excel write-and-read check with
+zero omitted links, no duplicate process codes, and all 7,842 amounts
+and their recorded uncertainty fields preserved.
+
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
 also support older links for specific road, rail and inland water transport

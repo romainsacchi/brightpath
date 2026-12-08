@@ -17,6 +17,7 @@ from brightpath.core.context import (
 from brightpath.core.pipeline import InventoryPipeline
 from brightpath.formats.brightway_excel import load_brightway_excel, write_brightway_excel
 from brightpath.models import InventoryDocument
+from scripts.audit_local_supplier_coverage import audit_local_supplier_coverage
 
 TEST_MODEL = "Allocation, cut-off by classification"
 NS = "http://www.EcoInvent.org/EcoSpold02"
@@ -84,6 +85,9 @@ def test_local_linked_suppliers_are_attached_only_when_reachable(tmp_path):
     assert len(files) == 2
     assert len(inventory.data) == 1
     assert appended.data[0]["exchanges"][1]["database"] == inventory.database_name
+    assert appended.data[0]["exchanges"][1]["activity"] == appended.data[1]["code"]
+    assert appended.data[1]["ecospold2"]["source_activity_id"] == REFS[0][0]
+    assert appended.data[1]["code"] != REFS[0][0]
     assert appended.data[1]["exchanges"][1]["amount"] == 0.75
     assert appended.data[1]["exchanges"][1]["location"] == "CH"
     assert appended.data[2]["exchanges"][1]["name"] == KEYS[2][0]
@@ -95,6 +99,43 @@ def test_local_suppliers_reject_mixed_system_models(tmp_path):
     inventory, directory, target, provider = _setup(tmp_path, included_model="Substitution, consequential, long-term")
     with pytest.raises(ValueError, match="does not declare the cutoff system model"):
         attach_local_suppliers(inventory, directory, target, provider)
+
+
+def test_local_coverage_audit_distinguishes_direct_and_downstream_blockers(tmp_path):
+    inventory, directory, target, provider = _setup(tmp_path)
+    source = inventory.context.background
+    report, files = audit_local_supplier_coverage(directory, source, target, provider)
+    assert (report["automatic_matches"], report["original_supplier_gaps"], report["usable_local_suppliers"]) == (
+        1,
+        2,
+        2,
+    )
+    assert report["usable_local_input_decisions"] == {
+        "local_supplier_dependency": 1,
+        "technosphere:exact_identity": 1,
+    }
+    assert len(files) == 2
+
+    assembly = directory / f"{REFS[1][0]}_{REFS[1][1]}.spold"
+    saved = assembly.read_text(encoding="utf-8")
+    assembly.unlink()
+    report, files = audit_local_supplier_coverage(directory, source, target, provider)
+    assert not files and report["direct_blockers"] == {"missing_local_file": 1}
+    assert report["blocked_by_dependency_only"] == 1
+    assert report["unresolved_supplier_gaps"] == 2
+
+    assembly.write_text(
+        saved.replace(
+            "</flowData>",
+            '<elementaryExchange amount="1"><name>new emission</name><unitName>kilogram</unitName>'
+            "<compartment><compartment>air</compartment></compartment></elementaryExchange></flowData>",
+        ),
+        encoding="utf-8",
+    )
+    report, files = audit_local_supplier_coverage(directory, source, target, provider)
+    assert not files and report["direct_blockers"] == {"unmapped_elementary_flow": 1}
+    assert report["distinct_unmapped_elementary_flows_in_local_suppliers"] == 1
+    assert report["blocked_by_dependency_only"] == 1
 
 
 def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch):
