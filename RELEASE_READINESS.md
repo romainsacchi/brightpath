@@ -23,9 +23,15 @@ the downgrade evidence. Final technical release checks remain open.
   new mapping or weakening the audit. The [Linux CI audit report](https://github.com/romainsacchi/brightpath/actions/runs/48075668944)
   matches the updated baseline exactly. That run used the previous baseline
   and skipped the native UVEK 2026 audit after the historical check failed.
-- The native UVEK 2026 installed-wheel audit still needs a complete report
-  and review against its baseline. The release workflow must rerun both
-  installed-wheel audits and the full platform test matrix.
+- The [native UVEK 2026 installed-wheel audit](https://github.com/romainsacchi/brightpath/actions/runs/48077340255/artifacts/16197420834)
+  at `d37c1e54` ran all 80 tasks with no audit errors. The baseline now
+  records four ecoinvent 3.13 biosphere tasks and two unavailable 3.13
+  process directions. All 76 existing task summaries and the audit policies
+  are unchanged. Of the incoming 3.13 biosphere identities, 50 are new
+  relative to 3.12 and are blocked under both policies. Seven 3.12 identities
+  are absent from the 3.13 catalog. Shared cases have identical statuses and
+  output hashes. The release workflow must rerun both installed-wheel audits
+  and the full platform test matrix.
 - The maintainer confirmed written redistribution permission for the four
   resource groups below for the public 1.0.0 release.
 

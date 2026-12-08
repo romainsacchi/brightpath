@@ -67,6 +67,18 @@ def test_all_supported_routes_have_strict_and_warning_tasks_with_independent_axe
             assert cases == expected
 
 
+def test_reviewed_baseline_matches_discovered_route_scope(discovery):
+    tasks, scope = discovery
+    path = Path(__file__).resolve().parents[1] / "docs" / "uvek-2026-audit-baseline.json"
+    baseline = json.loads(path.read_text(encoding="utf-8"))
+    assert baseline["complete"]
+    # Discovering new exact catalogs must not leave the hours-long audit as the first drift check.
+    assert {name: summary["total"] for name, summary in baseline["routes"].items()} == {
+        name: len(task[0]) for name, task in tasks.items()
+    }
+    assert baseline["scope"] == scope
+
+
 def test_consequential_profiles_are_unavailable_and_exact_cutoff_patch_routes_remain_visible(discovery):
     tasks, scope = discovery
     sources = {

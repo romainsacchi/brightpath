@@ -1081,7 +1081,7 @@ From an installed source checkout:
      --baseline docs/migration-audit-baseline.json \
      --output /tmp/migration-audit.json
 
-Native UVEK 2026 routes have a separate audit entry point. It discovers 90
+Native UVEK 2026 routes have a separate audit entry point. It discovers 80
 independent-axis task/policy combinations from the current exact catalogs:
 release bridges, incoming ecoinvent process mappings, approved outgoing process
 mappings and both biosphere directions. Each runs under strict policy and under
@@ -1093,8 +1093,8 @@ the explicit information-loss, inferred-reverse and heuristic warning policy::
      --output /tmp/uvek-2026-audit.json
 
 Discovery without a reviewed ``--baseline`` deliberately exits nonzero. The
-historical native baseline contains 90 tasks and 892,550 probes: 443,401
-supported, 449,099 blocked and 50 explicitly omitted under the warning policy.
+reviewed native baseline contains 80 tasks and 646,386 probes: 162,564
+supported, 483,762 blocked and 60 explicitly omitted with a warning.
 There are no audit errors. Counts repeat source identities across policies,
 directions and exact profiles; they are not a global mapping-coverage score.
 Both CI and publication compare the installed wheel against this baseline and
@@ -1103,19 +1103,16 @@ baseline remains independent, allowing its existing probe outcomes to be
 compared without mixing them with the larger native-route inventory.
 
 Every release-bridge and incoming process task probes its full source catalog;
-every biosphere task does the same. Outgoing process tasks probe all 1,424
-approved native supplier identities. The other 10,523 native identities are
+every biosphere task does the same. Outgoing process tasks probe all 1,518
+approved native supplier identities. The other 10,429 native identities are
 reported separately with their count and a stable identity digest. They are
 outside the approved export cohort, not successful conversions or skipped
-runtime checks. Current discovery excludes incoming and outgoing consequential
-routes from executable probes and records both directions as explicit planning
-findings. It contains 76 compatible-model tasks. Historical native counts above
-predate the system-model restriction and must not be treated as current route
-coverage.
+runtime checks. Process routes in both directions for consequential profiles
+and ecoinvent 3.13 cut-off are recorded as unavailable rather than executed.
+Ecoinvent 3.13 is included in both biosphere directions under both policies.
 
-Current native audit discovery includes approved omission rules in this cohort.
-The biowaste-collection case is reported as ``omitted_with_warning`` and retains
-its explicit loss audit; the historical result counts below predate that decision.
+The approved cohort includes the biowaste-collection omission, reported as
+``omitted_with_warning`` with its explicit loss audit.
 
 Selected native-route results are:
 
@@ -1132,23 +1129,29 @@ Selected native-route results are:
    * - UVEK 2026 process to 2025 (11,947 sources)
      - 11,742
      - 11,746
-   * - Approved UVEK 2026 process to ecoinvent 3.12 (1,424 sources)
-     - 1,237
-     - 1,424
+   * - Approved UVEK 2026 process to ecoinvent 3.12 (1,518 sources)
+     - 1,236
+     - 1,517
    * - Native biosphere to ecoinvent 3.12 (2,679 sources)
      - 1,789
      - 1,935
    * - Ecoinvent 3.10 biosphere to native (4,362 sources)
-     - 1,297
-     - 1,297
+     - 1,315
+     - 1,371
    * - Ecoinvent 3.12 biosphere to native (9,850 sources)
      - 0
-     - 1,471
+     - 1,545
+   * - Native biosphere to ecoinvent 3.13 (2,679 sources)
+     - 1,789
+     - 1,935
+   * - Ecoinvent 3.13 biosphere to native (9,893 sources)
+     - 0
+     - 1,545
 
 The release-bridge difference is the four reviewed CH/RER wind revisions; the
 remaining washing-machine unit change remains blocked under both policies.
 The native-to-2025 direction additionally has 200 identities without a release
-correspondence. The ecoinvent 3.12 reverse biosphere route requires acceptance
+correspondence. The ecoinvent 3.12 and 3.13 reverse biosphere routes require acceptance
 of inferred reversal. Incoming ecoinvent process routes require heuristic
 acceptance and remain mechanically validated heuristic conversions.
 

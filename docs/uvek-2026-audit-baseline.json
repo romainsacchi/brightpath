@@ -33,9 +33,9 @@
     }
   },
   "resources": {
-    "export/reference_catalogs/RESOURCE_MANIFEST.json": "f3c1e3fc63d946c406efb1e39d0aa7db811a74e39e8f98f8af96c115bdc073f7",
-    "migrations/RESOURCE_MANIFEST.json": "9fd5738e10f5bca80ac9146eb09656dbc4479ca1d59e512b0168d1e1cf36f0be",
-    "schemas/migration-v3.schema.json": "08aad3ef12c3080bd685e9d12a97e67f6eab35834666809937dfa7d9cef6f29e"
+    "export/reference_catalogs/RESOURCE_MANIFEST.json": "561d3d74c59b4233d73d80b6b0aca68dec1bb9b155778ff7c8780de3647f5ba4",
+    "migrations/RESOURCE_MANIFEST.json": "95f58d4995f904f86c79fb03304737c4b96db7938bcd0b9eb2be681101dd1007",
+    "schemas/migration-v3.schema.json": "42b00a808a42737d062434db8cbc8dfcb0835034879fa60276ac61a2cee640bf"
   },
   "routes": {
     "biosphere/ecoinvent 3.10->uvek 2026/strict": {
@@ -169,6 +169,39 @@
         "supported": 1545
       },
       "total": 9850,
+      "warning_codes": [
+        "migration.biosphere_information_loss",
+        "migration.biosphere_parent_compartment_fallback",
+        "migration.incomplete_resource_coverage",
+        "migration.inferred_reverse"
+      ]
+    },
+    "biosphere/ecoinvent 3.13->uvek 2026/strict": {
+      "cases_sha256": "4d5c8aa2c7d7e66cf6df5dd46d64e84bebddd993e572a57b863045240f462819",
+      "error_codes": {
+        "migration.inferred_reverse": 19786
+      },
+      "loss_codes": [],
+      "statuses": {
+        "blocked": 9893
+      },
+      "total": 9893,
+      "warning_codes": []
+    },
+    "biosphere/ecoinvent 3.13->uvek 2026/warnings": {
+      "cases_sha256": "be4f553d9f1db6e78d8c6473cfb89c5657aae4775d8b3f4233a1841507bbb934",
+      "error_codes": {
+        "background.biosphere_link_unresolved": 8348,
+        "migration.target_coverage_below_minimum": 8298
+      },
+      "loss_codes": [
+        "migration.biosphere_information_loss"
+      ],
+      "statuses": {
+        "blocked": 8348,
+        "supported": 1545
+      },
+      "total": 9893,
       "warning_codes": [
         "migration.biosphere_information_loss",
         "migration.biosphere_parent_compartment_fallback",
@@ -528,6 +561,42 @@
     },
     "biosphere/uvek 2026->ecoinvent 3.12/warnings": {
       "cases_sha256": "58176e6a34fb1cfc010e4eb4172ba792df03eeec5ba6147f63bd9155f7ec2c18",
+      "error_codes": {
+        "background.biosphere_link_unresolved": 744,
+        "migration.target_coverage_below_minimum": 744
+      },
+      "loss_codes": [
+        "migration.biosphere_information_loss"
+      ],
+      "statuses": {
+        "blocked": 744,
+        "supported": 1935
+      },
+      "total": 2679,
+      "warning_codes": [
+        "migration.biosphere_information_loss",
+        "migration.incomplete_resource_coverage"
+      ]
+    },
+    "biosphere/uvek 2026->ecoinvent 3.13/strict": {
+      "cases_sha256": "ec36f2afe615185ed4dc398a0685422d61b9c9324b993d508be26ea04f38e90d",
+      "error_codes": {
+        "background.biosphere_link_unresolved": 744,
+        "migration.biosphere_information_loss": 146,
+        "migration.target_coverage_below_minimum": 744
+      },
+      "loss_codes": [],
+      "statuses": {
+        "blocked": 890,
+        "supported": 1789
+      },
+      "total": 2679,
+      "warning_codes": [
+        "migration.incomplete_resource_coverage"
+      ]
+    },
+    "biosphere/uvek 2026->ecoinvent 3.13/warnings": {
+      "cases_sha256": "a3285ec02d5ebd98b3d77b3d58d48b2d3c8705ec8fe3cd2b50b85529131a2197",
       "error_codes": {
         "background.biosphere_link_unresolved": 744,
         "migration.target_coverage_below_minimum": 744
@@ -1981,6 +2050,107 @@
           "family": "ecoinvent",
           "system_model": "consequential",
           "version": "3.12"
+        }
+      },
+      {
+        "issues": [
+          {
+            "code": "migration.technosphere_uvek_route_unavailable",
+            "details": {
+              "axis": "technosphere"
+            },
+            "message": "The forward UVEK route requires a supported exact ecoinvent cut-off release and UVEK 2025 or 2026.",
+            "path": "background.technosphere",
+            "severity": "error",
+            "stage": "migration_planning",
+            "suggested_fix": ""
+          }
+        ],
+        "source": {
+          "family": "ecoinvent",
+          "system_model": "cutoff",
+          "version": "3.13"
+        },
+        "target": {
+          "family": "uvek",
+          "system_model": "cutoff",
+          "version": "2026"
+        }
+      },
+      {
+        "issues": [
+          {
+            "code": "migration.technosphere_uvek_route_unavailable",
+            "details": {
+              "axis": "technosphere"
+            },
+            "message": "The reviewed UVEK export requires UVEK 2025 and a supported ecoinvent cut-off target.",
+            "path": "background.technosphere",
+            "severity": "error",
+            "stage": "migration_planning",
+            "suggested_fix": ""
+          },
+          {
+            "code": "migration.incomplete_resource_coverage",
+            "details": {
+              "count": 200,
+              "resource": "uvek-2026-cutoff-to-uvek-2025-cutoff"
+            },
+            "message": "Some catalog identities have no unambiguous correspondence; every used target link is validated.",
+            "path": "background.technosphere",
+            "severity": "warning",
+            "stage": "migration_planning",
+            "suggested_fix": ""
+          },
+          {
+            "code": "migration.unit_changes_require_factors",
+            "details": {
+              "count": 1,
+              "resource": "uvek-2026-cutoff-to-uvek-2025-cutoff"
+            },
+            "message": "Some process correspondences change units without a documented factor; strict execution rejects their use.",
+            "path": "background.technosphere",
+            "severity": "warning",
+            "stage": "migration_planning",
+            "suggested_fix": ""
+          },
+          {
+            "code": "migration.catalog_correspondence",
+            "details": {
+              "coverage": {
+                "information_loss_rules": 4,
+                "mapped_identities": 11747,
+                "mapping_methods": {
+                  "exact_identity": 10803,
+                  "legacy_location_suffix": 2,
+                  "reviewed_publisher_release_identity": 7,
+                  "reviewed_unit_label_correspondence": 755,
+                  "unit_change_requires_factor": 1,
+                  "unit_spelling_alias": 179
+                },
+                "source_identities": 11947,
+                "target_identities": 11747,
+                "unit_changes_without_factor": 1,
+                "unresolved_identities": 200
+              },
+              "resource": "uvek-2026-cutoff-to-uvek-2025-cutoff"
+            },
+            "message": "Use explicit UVEK release correspondences; shared identities do not imply unchanged background coefficients.",
+            "path": "background.technosphere",
+            "severity": "info",
+            "stage": "migration_planning",
+            "suggested_fix": ""
+          }
+        ],
+        "source": {
+          "family": "uvek",
+          "system_model": "cutoff",
+          "version": "2026"
+        },
+        "target": {
+          "family": "ecoinvent",
+          "system_model": "cutoff",
+          "version": "3.13"
         }
       }
     ]
