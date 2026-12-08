@@ -1,5 +1,6 @@
 """Deterministic catalog candidates for explicitly requested ecoinvent downgrades."""
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -38,8 +39,43 @@ def ecoinvent_release_order(version):
     return tuple(order)
 
 
+MARKET_PREFIXES = ("market for ", "market group for ")
+# ecoinvent 3.9 split CN-SGCC into these six grids, excluding the separate CN-CSG.
+_SGCC_SUBGRIDS = frozenset({"CN-CCG", "CN-ECGC", "CN-NCGC", "CN-NECG", "CN-NWG", "CN-SWG"})
+_COUNTRY_GRIDS = {
+    "BR": frozenset({"North-eastern grid", "Northern grid", "Southern grid", "South-eastern/Mid-western grid"}),
+    "IN": frozenset({"Eastern grid", "North-eastern grid", "Northern grid", "Southern grid", "Western grid"}),
+    "US": frozenset({"ASCC", "FRCC", "HICC", "MRO", "NPCC", "RFC", "SERC", "SPP", "TRE", "WECC"}),
+    "CA": frozenset({"AB", "BC", "MB", "NB", "NF", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YK", "YT"}),
+    "CN": frozenset({"CSG", "SGCC"}) | frozenset(region.removeprefix("CN-") for region in _SGCC_SUBGRIDS),
+}
+
+
+def _broader_supplier_regions(location):
+    """Return documented containing electricity regions before global proxies."""
+    if location in _SGCC_SUBGRIDS:
+        yield "CN-SGCC"
+    country, _separator, region = location.partition("-")
+    if region in _COUNTRY_GRIDS.get(country, ()):
+        yield country
+    yield "RoW"
+    yield "GLO"
+
+
 def _is_generic_market(name, product):
     return name in (f"market for {product}", f"market group for {product}")
+
+
+def _is_truncated_market(name, product):
+    if "(...)" not in name:
+        return False
+    for prefix in MARKET_PREFIXES:
+        if name.startswith(prefix):
+            short, marker, suffix = name.removeprefix(prefix).rpartition("(...)")
+            return bool(
+                marker and len(short) >= 35 and product.startswith(short) and re.fullmatch(r"(?:_\d+)?", suffix)
+            )
+    return False
 
 
 def _is_ordinary_production(name, product):
@@ -65,21 +101,32 @@ class DowngradeCandidates:
         self.biosphere = biosphere
         self._supplier_geographies = defaultdict(dict)
         self._markets = defaultdict(list)
+        self._truncated_markets = defaultdict(list)
         self._supplier_by_activity_product = defaultdict(list)
-        self._supplier_by_product = defaultdict(list)
+        self._supplier_by_name_and_product_id = defaultdict(list)
+        self._markets_by_product_id = defaultdict(list)
+        self._truncated_markets_by_product_id = defaultdict(list)
         self._biosphere_by_uuid = defaultdict(list)
         self._biosphere_compartments = defaultdict(list)
         if technosphere is not None:
             for name, product, location, unit in sorted(technosphere.identities):
                 identity = (name, product, location, unit)
                 self._supplier_geographies[name, product, unit][location] = identity
-                if _is_generic_market(name, product):
+                is_market = _is_generic_market(name, product)
+                is_truncated_market = not is_market and _is_truncated_market(name, product)
+                if is_market:
                     self._markets[product, unit, location].append(identity)
+                elif is_truncated_market:
+                    self._truncated_markets[product, unit, location].append(identity)
                 reference = technosphere.references.get(identity)
                 if reference:
                     activity_id, product_id = reference
                     self._supplier_by_activity_product[activity_id, product_id, location, unit].append(identity)
-                    self._supplier_by_product[product_id, unit].append(identity)
+                    self._supplier_by_name_and_product_id[name, product_id, location, unit].append(identity)
+                    if is_market:
+                        self._markets_by_product_id[product_id, unit, location].append(identity)
+                    elif is_truncated_market:
+                        self._truncated_markets_by_product_id[product_id, unit, location].append(identity)
         if biosphere is not None:
             for identity in sorted(biosphere.identities):
                 name, _categories, unit = identity
@@ -88,7 +135,7 @@ class DowngradeCandidates:
                 self._biosphere_by_uuid[identifier].append(identity)
 
     def supplier(self, identity, *, source_reference=None):
-        """Keep the supplier or select the same activity, product and unit in RoW or GLO."""
+        """Keep the supplier or select a catalog-backed proxy without changing the product or unit."""
         if self.technosphere is None:
             return None
         if identity in self.technosphere.identities:
@@ -99,19 +146,25 @@ class DowngradeCandidates:
             if match:
                 return match
         alternatives = self._supplier_geographies.get((name, product, unit), {})
-        for location in ("RoW", "GLO"):
+        for location in _broader_supplier_regions(original_location):
             if location in alternatives:
-                return DowngradeCandidate(alternatives[location], "same_activity_broader_geography")
-        if _is_generic_market(name, product):
-            for location in dict.fromkeys((original_location, "RoW", "GLO")):
+                basis = (
+                    "same_activity_broader_geography"
+                    if location in {"RoW", "GLO"}
+                    else "same_activity_containing_electricity_region"
+                )
+                return DowngradeCandidate(alternatives[location], basis)
+        is_market = _is_generic_market(name, product) or _is_truncated_market(name, product)
+        if is_market or _is_ordinary_production(name, product):
+            for location in dict.fromkeys((original_location, *_broader_supplier_regions(original_location))):
                 matches = self._markets.get((product, unit, location), ())
                 if len(matches) == 1:
-                    return DowngradeCandidate(matches[0], "same_product_generic_market")
-        elif _is_ordinary_production(name, product):
-            for location in dict.fromkeys((original_location, "RoW", "GLO")):
-                matches = self._markets.get((product, unit, location), ())
-                if len(matches) == 1:
-                    return DowngradeCandidate(matches[0], "production_replaced_by_product_market")
+                    basis = "same_product_generic_market" if is_market else "production_replaced_by_product_market"
+                    return DowngradeCandidate(matches[0], basis)
+                if not matches:
+                    truncated = self._truncated_markets.get((product, unit, location), ())
+                    if len(truncated) == 1:
+                        return DowngradeCandidate(truncated[0], "same_product_legacy_truncated_market")
         return None
 
     def _supplier_by_reference(self, identity, source_reference):
@@ -120,16 +173,24 @@ class DowngradeCandidates:
         matches = self._supplier_by_activity_product.get((activity_id, product_id, location, unit), ())
         if len(matches) == 1:
             return DowngradeCandidate(matches[0], "same_activity_and_product_uuid")
-        alternatives = self._supplier_by_product.get((product_id, unit), ())
-        for region in dict.fromkeys((location, "RoW", "GLO")):
-            matches = [k for k in alternatives if k[0] == name and k[2] == region]
+        regions = tuple(dict.fromkeys((location, *_broader_supplier_regions(location))))
+        for region in regions:
+            matches = self._supplier_by_name_and_product_id.get((name, product_id, region, unit), ())
             if len(matches) == 1:
                 return DowngradeCandidate(matches[0], "same_activity_name_product_uuid")
-        if _is_generic_market(name, product) or _is_ordinary_production(name, product):
-            for region in dict.fromkeys((location, "RoW", "GLO")):
-                matches = [k for k in alternatives if k[2] == region and _is_generic_market(k[0], k[1])]
+        if (
+            _is_generic_market(name, product)
+            or _is_truncated_market(name, product)
+            or _is_ordinary_production(name, product)
+        ):
+            for region in regions:
+                matches = self._markets_by_product_id.get((product_id, unit, region), ())
                 if len(matches) == 1:
                     return DowngradeCandidate(matches[0], "same_product_uuid_generic_market")
+                if not matches:
+                    truncated = self._truncated_markets_by_product_id.get((product_id, unit, region), ())
+                    if len(truncated) == 1:
+                        return DowngradeCandidate(truncated[0], "same_product_uuid_legacy_truncated_market")
         return None
 
     def flow(self, identity, *, source_uuid=None):

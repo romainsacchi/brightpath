@@ -80,7 +80,18 @@ One expanded screen used packaged catalogs first, then verified local database
 catalogs, then publisher metadata for profiles not already present. It screened
 120 cut-off, 120 consequential, 105 APOS, 28 EN15804 and 120 biosphere version
 pairs. These are counts of pairs screened, not claims of full exchange coverage
-or support for every release of every system model.
+or support for every release of every system model. The publisher did not
+release `APOS for ecoinvent 3.9 <https://support.ecoinvent.org/ecoinvent-version-3.9>`_.
+The published 3.01 overview does not identify linked suppliers by system model,
+so it is not used as a substitute for a model-specific catalog.
+
+On the same 493 pairs, documented grid roll-ups and exact-product legacy
+markets recovered another 2,446 supplier link instances that had been
+omitted. Instances are counted per pair, not as unique products. The
+`Brightway Flows 1.1 crosswalk <https://zenodo.org/records/23554066>`_
+did not add exact biosphere matches in the older pairs sampled after checking
+compartment and unit. Its approximate links include chemical group and
+isomer substitutions, so they are not adopted automatically.
 
 Reverse-route pilot
 ~~~~~~~~~~~~~~~~~~~

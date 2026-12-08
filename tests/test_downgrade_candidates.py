@@ -89,3 +89,54 @@ def test_unique_child_is_eligible_only_within_the_same_compartment_and_not_long_
     assert candidates.flow(("emission", ("water",), "gram")) is None
     assert candidates.flow(("two choices", ("air",), "kilogram")) is None
     assert candidates.flow(("only long-term", ("air",), "kilogram")) is None
+
+
+def test_documented_grid_rollup_keeps_voltage_and_excludes_other_grids():
+    prod = "electricity, medium voltage"
+    name = f"market for {prod}"
+    china_grid = (name, prod, "CN-SGCC", "kilowatt hour")
+    global_market = (name, prod, "GLO", "kilowatt hour")
+    different_voltage = ("market for electricity, low voltage", "electricity, low voltage", "CN", "kilowatt hour")
+    target = TechnosphereCatalog(
+        TechnosphereProfile("ecoinvent", "3.8", "cutoff"),
+        {china_grid, global_market, different_voltage},
+    )
+    index = DowngradeCandidates(technosphere=target)
+    historical = index.supplier((name, prod, "CN-SWG", "kilowatt hour"))
+    assert historical.identity == china_grid
+    assert historical.basis == "same_activity_containing_electricity_region"
+    for different_area in ("CN-CSG", "CN-NOT-A-GRID", "DE"):
+        assert index.supplier((name, prod, different_area, "kilowatt hour")).identity == global_market
+    assert index.supplier((name, prod, "CN-SWG", "megajoule")) is None
+
+
+def test_only_the_documented_grid_can_use_the_national_market():
+    prod = "electricity, high voltage"
+    market = f"market for {prod}"
+    group = f"market group for {prod}"
+    country = (market, prod, "IN", "kilowatt hour")
+    index = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), {country})
+    )
+    assert index.supplier((group, prod, "IN-North-eastern grid", "kilowatt hour")).identity == country
+    assert index.supplier((group, prod, "IN-other", "kilowatt hour")) is None
+
+
+def test_truncated_legacy_market_requires_a_literal_prefix_and_unique_exact_product():
+    prod = "transport, freight, refrigerated lorry, R744, liquid refrigerant, freezing"
+    short = f"market for {prod[:51]}(...)_2"
+    target = (short, prod, "GLO", "ton kilometer")
+    unrelated = ("market for unrelated product with a very long(...)_3", prod, "GLO", target[3])
+    index = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), {target, unrelated})
+    )
+    source = (f"market for {prod}", prod, "GLO", target[3])
+    candidate = index.supplier(source)
+    assert candidate.identity == target and candidate.basis == "same_product_legacy_truncated_market"
+    assert index.supplier((source[0], "another product", "GLO", target[3])) is None
+    assert index.supplier((source[0], prod, "GLO", "kilogram")) is None
+    duplicate = (f"market for {prod[:52]}(...)_3", *target[1:])
+    ambiguous = DowngradeCandidates(
+        technosphere=TechnosphereCatalog(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), {target, duplicate})
+    )
+    assert ambiguous.supplier(source) is None

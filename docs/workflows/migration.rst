@@ -191,9 +191,13 @@ It keeps exact links and uses reviewed downgrade correspondences where
 available. It can also infer an older supplier if an upgrade records a
 unique, unscaled one-to-one replacement and the product, supply role, import
 origin, region and unit are unchanged. Other supplier fallbacks require the
-same activity, product and unit at RoW or GLO, or an exact-product generic
-market with the same unit. A stable product UUID can establish product identity
-across a rename. For production exchanges with no matching producer,
+same activity, product and unit at a documented containing electricity
+region, RoW or GLO, or an exact-product generic market in the same unit.
+For example, the six grids split off from CN-SGCC in ecoinvent 3.9 can map
+to CN-SGCC, but CN-CSG cannot. A stable product UUID can establish product
+identity across a rename. An older market with a truncated label is eligible
+only if its visible name matches the exact target product and the candidate
+is unique. For production exchanges with no matching producer,
 the force mode can use the exact-product market as an explicit proxy. It
 does not apply that fallback to imported supplies or waste services.
 Its biosphere fallbacks use one same-UUID match in the same compartment and
