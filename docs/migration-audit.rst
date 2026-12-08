@@ -269,11 +269,28 @@ biosphere. All 384,367 exchange amounts and their uncertainty fields survived
 the conversion and link validation.
 
 Older linked formats still need separate attention. The 3.7.1 to 3.1
-cut-off audit found usable local files for 2,126 additional suppliers, but
-2,777 supplier identities remain unresolved. Inert, unlinked zero rows and
+cut-off audit without snapshot mode finds usable local files for 2,126
+additional suppliers, leaving 2,777 supplier identities unresolved.
+Inert, unlinked zero rows and
 extra zero-valued reference output placeholders can be removed and are
 counted in the audit. Rows with formulas, named variables or a specified
-uncertainty distribution are not dropped as placeholders.
+uncertainty distribution are not dropped as placeholders in that mode.
+
+Pass ``--local-supplier-snapshot`` to both the local-supplier audit and the
+downgrade to use the archive's evaluated amounts for the carried suppliers.
+This removes their editable exchange formulas, variables and parameters.
+It can exclude zero rows that lack a verified link or are not the selected
+reference output, including zero rows that carry a formula or uncertainty.
+It does not omit a nonzero row to repair an unresolved supplier link.
+Uncertainty on retained exchanges is kept. The report separates the removed
+formulas and parameters from the excluded zero rows.
+
+For 3.7.1 to 3.1 cut-off, snapshot mode made all 4,903 missing suppliers
+usable alongside the older background and a separate source biosphere.
+It excluded 12,454 zero placeholders, of which 58 had an uncertainty
+distribution, and froze 21,063 retained exchange formulas. This is a fixed
+inventory for numerical analysis, not a replacement for the editable
+source model or a guarantee of equivalent uncertainty analysis.
 
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_

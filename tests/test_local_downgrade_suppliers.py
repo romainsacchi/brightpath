@@ -123,9 +123,29 @@ def test_legacy_zero_placeholders_do_not_replace_the_verified_reference_output(t
     assert [e["amount"] for e in attached.data[2]["exchanges"]] == [1, 0.75]
     report, _ = audit_local_supplier_coverage(directory, inventory.context.background, target, provider)
     assert report["usable_local_zero_placeholders_excluded"] == 2
-    assembly.write_text(working.replace('amount="0"', 'amount="0" mathematicalRelation="a"'), encoding="utf-8")
+    dynamic = (
+        working.replace('amount="0"', 'amount="0" mathematicalRelation="a"')
+        .replace('amount="0.75"', 'amount="0.75" mathematicalRelation="a" variableName="use"')
+        .replace("</flowData>", '<parameter amount="0.75" variableName="a"><name>A</name></parameter></flowData>')
+    )
+    assembly.write_text(dynamic, encoding="utf-8")
     with pytest.raises(ValueError, match="reference output"):
         attach_local_suppliers(inventory, directory, target, provider)
+
+    frozen, _ = attach_local_suppliers(inventory, directory, target, provider, snapshot=True)
+    local = frozen.data[2]
+    assert [e["amount"] for e in local["exchanges"]] == [1, 0.75]
+    assert "formula" not in local["exchanges"][1] and "variable name" not in local["exchanges"][1]
+    assert "parameters" not in local
+    metrics = local["ecospold2"]["fixed_amount_snapshot"]
+    assert metrics["dynamic_zero_placeholders_excluded"] == 2
+    assert metrics["parameters_removed"] == metrics["retained_exchange_formulas_removed"] == 1
+    report, _ = audit_local_supplier_coverage(directory, inventory.context.background, target, provider, snapshot=True)
+    assert report["fixed_amount_snapshot"]["dynamic_zero_placeholders_excluded"] == 2
+    assert report["unresolved_supplier_gaps"] == 0
+    assembly.write_text(dynamic.replace('amount="0"', 'amount="0.1"'), encoding="utf-8")
+    with pytest.raises(ValueError, match="reference output"):
+        attach_local_suppliers(inventory, directory, target, provider, snapshot=True)
 
 
 def test_excel_retains_non_breaking_spaces_in_supplier_identities(tmp_path):
@@ -201,12 +221,15 @@ def test_cli_migrates_and_rereads_local_suppliers(tmp_path, monkeypatch):
     ]
     assert cli.main([*flags, "--local-suppliers", str(directory)]) == cli.EXIT_USAGE
     force = [*flags, "--force-ecoinvent-downgrade", "--require-complete-downgrade"]
+    assert cli.main([*force, "--local-supplier-snapshot"]) == cli.EXIT_USAGE
     assert cli.main(force) == cli.EXIT_MIGRATION
     assert not output.exists()
-    assert cli.main([*force, "--local-suppliers", str(directory)]) == cli.EXIT_SUCCESS
+    assert cli.main([*force, "--local-suppliers", str(directory), "--local-supplier-snapshot"]) == cli.EXIT_SUCCESS
     result = load_brightway_excel(output)
     assert result.background_profile.version == "3.12"
     assert [a["name"] for a in result.data] == ["foreground", KEYS[0][0], KEYS[1][0]]
     assert [x["exchanges"][1]["amount"] for x in result.data] == [2.0, 0.75, 0.75]
     sidecar = json.loads(output.with_name(f"{output.name}.downgrade-report.json").read_text(encoding="utf-8"))
     assert sum(artifact["role"] == "local_supplier" for artifact in sidecar["artifacts"]) == 2
+    stage = next(stage for stage in sidecar["report"]["stages"] if stage["label"] == "local ecoinvent suppliers")
+    assert stage["issues"][0]["code"] == "migration.local_supplier_fixed_snapshot"

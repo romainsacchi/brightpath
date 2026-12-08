@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from contextlib import redirect_stdout
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -169,6 +170,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--local-suppliers",
         type=Path,
         help="Carry reachable suppliers absent from the target as foreground processes from local linked EcoSpold2 files.",
+    )
+    migrate.add_argument(
+        "--local-supplier-snapshot",
+        action="store_true",
+        help="Use fixed archived amounts for local suppliers, without formulas or unresolved zero rows.",
     )
     migrate.add_argument(
         "--retain-source-biosphere-in",
@@ -423,6 +429,8 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
     )
     if arguments.local_suppliers is not None and not migration_policy.force_ecoinvent_downgrade:
         raise _UsageError("--local-suppliers requires --force-ecoinvent-downgrade.")
+    if arguments.local_supplier_snapshot and arguments.local_suppliers is None:
+        raise _UsageError("--local-supplier-snapshot requires --local-suppliers.")
     override_paths = tuple(path.expanduser().resolve() for path in (arguments.downgrade_overrides or ()))
     if override_paths or arguments.require_complete_downgrade or arguments.retain_source_biosphere_in is not None:
         try:
@@ -458,7 +466,9 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
     reports: tuple[tuple[str, OperationReport], ...] = (("read", read_result.report),)
     if arguments.local_suppliers is not None:
         try:
-            document, local_files = attach_local_suppliers(document, arguments.local_suppliers, target, provider)
+            document, local_files = attach_local_suppliers(
+                document, arguments.local_suppliers, target, provider, snapshot=arguments.local_supplier_snapshot
+            )
         except (OSError, ValueError, CatalogIntegrityError, CatalogNotFoundError) as error:
             stage = StageReport(
                 StageKind.RECONCILE,
@@ -473,17 +483,33 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
             if output is not None and output.expanduser().resolve() in local_files:
                 raise _UsageError("The output and report must not overwrite a local supplier file.")
         input_artifacts += tuple(("local_supplier", path) for path in local_files)
-        ignored = sum(
-            row["ecospold2"].get("ignored_zero_placeholders", 0)
-            for row in (document.data[-len(local_files) :] if local_files else ())
-        )
+        ignored, snapshot_counts = 0, Counter()
+        for row in document.data[-len(local_files) :] if local_files else ():
+            metadata = row["ecospold2"]
+            ignored += metadata.get("ignored_zero_placeholders", 0)
+            snapshot_counts.update(metadata.get("fixed_amount_snapshot", {}))
+        findings = ()
+        metrics = {
+            "suppliers_carried_forward_as_foreground": len(local_files),
+            "zero_placeholders_excluded": ignored,
+        }
+        if snapshot_counts:
+            metrics["fixed_amount_snapshot"] = dict(snapshot_counts)
+            findings = (
+                Issue(
+                    Severity.WARNING,
+                    "migration.local_supplier_fixed_snapshot",
+                    "Imported local suppliers use the archived numerical amounts. Formulas and unused zero rows "
+                    "with uncertainty are not carried across.",
+                    StageKind.RECONCILE,
+                    details=dict(snapshot_counts),
+                ),
+            )
         stage = StageReport(
             StageKind.RECONCILE,
             label="local ecoinvent suppliers",
-            metrics={
-                "suppliers_carried_forward_as_foreground": len(local_files),
-                "zero_placeholders_excluded": ignored,
-            },
+            issues=findings,
+            metrics=metrics,
         )
         reports += (("local_suppliers", OperationReport(OperationKind.MIGRATE, stages=(stage,))),)
 

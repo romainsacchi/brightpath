@@ -34,7 +34,7 @@ def _inert_zero_placeholder(exchange):
     )
 
 
-def _read_supplier(path, identity, reference, model, source_by_reference):
+def _read_supplier(path, identity, reference, model, source_by_reference, *, snapshot=False):
     try:
         root = _parse_xml(path.read_bytes())
     except etree.XMLSyntaxError as error:
@@ -50,10 +50,14 @@ def _read_supplier(path, identity, reference, model, source_by_reference):
     dataset = _parse_dataset(record, path.name)
     productions = [exchange for exchange in dataset["exchanges"] if exchange["type"] == "production"]
     primary = [exchange for exchange in productions if exchange["flow"] == reference[1] and exchange["amount"] != 0]
+
+    def can_exclude(exchange):
+        return exchange["amount"] == 0 and (snapshot or _inert_zero_placeholder(exchange))
+
     if (
         dataset["activity"] != reference[0]
         or len(primary) != 1
-        or any(exchange is not primary[0] and not _inert_zero_placeholder(exchange) for exchange in productions)
+        or any(exchange is not primary[0] and not can_exclude(exchange) for exchange in productions)
     ):
         raise ValueError(f"Local supplier {path.name} does not have the expected single reference output.")
     # Some older linked files leave zero-valued rows for the other products.
@@ -70,11 +74,12 @@ def _read_supplier(path, identity, reference, model, source_by_reference):
     # The UUID remains in code and ecospold2.activity_id. A top-level
     # 'activity' field is interpreted as a new block by Brightway readers.
     dataset.pop("activity")
-    retained = []
+    retained, excluded = [], []
     for exchange in dataset["exchanges"]:
         if not isfinite(exchange["amount"]):
             raise ValueError(f"Local supplier {path.name} contains a non-finite exchange amount.")
         if exchange["type"] == "production" and exchange is not primary[0]:
+            excluded.append(exchange)
             continue
         if exchange["type"] not in {"technosphere", "substitution"}:
             retained.append(exchange)
@@ -84,24 +89,38 @@ def _read_supplier(path, identity, reference, model, source_by_reference):
             _supplier_label_key(_identity({**exchange, "location": key[2]}, "technosphere"))[1:]
             != _supplier_label_key(key)[1:]
         ):
-            if _inert_zero_placeholder(exchange):
+            if can_exclude(exchange):
+                excluded.append(exchange)
                 continue
             raise ValueError(f"Local supplier {path.name} has an input that cannot be verified in the source catalog.")
         exchange.update(name=key[0], product=key[1], location=key[2], unit=key[3])
         exchange["reference product"] = key[1]
         retained.append(exchange)
-    ignored = len(dataset["exchanges"]) - len(retained)
-    if ignored:
-        dataset["ecospold2"]["ignored_zero_placeholders"] = ignored
+    if excluded:
+        dataset["ecospold2"]["ignored_zero_placeholders"] = len(excluded)
         dataset["exchanges"] = retained
+    if snapshot:
+        dynamic = sum(not _inert_zero_placeholder(exchange) for exchange in excluded)
+        uncertain = sum(exchange.get("uncertainty type", 0) not in {0, 1} for exchange in excluded)
+        formulas = sum(bool(exchange.pop("formula", None)) for exchange in retained)
+        variables = sum(bool(exchange.pop("variable name", None)) for exchange in retained)
+        parameters = len(dataset.pop("parameters", ()))
+        dataset["ecospold2"]["fixed_amount_snapshot"] = {
+            "retained_exchange_formulas_removed": formulas,
+            "retained_exchange_variables_removed": variables,
+            "parameters_removed": parameters,
+            "dynamic_zero_placeholders_excluded": dynamic,
+            "uncertain_zero_placeholders_excluded": uncertain,
+        }
     return dataset
 
 
-def attach_local_suppliers(document, directory, target, provider):
+def attach_local_suppliers(document, directory, target, provider, *, snapshot=False):
     """Return an inventory with reachable local suppliers and the input files used.
 
     Only exact, model-matched source suppliers absent from the target are
     eligible. This stage does not apply the migration or copy files elsewhere.
+    The snapshot option uses the archived numerical amounts without formulas.
     """
     source = document.context.background
     scope_error = forced_downgrade_context_error(source, target)
@@ -128,7 +147,7 @@ def attach_local_suppliers(document, directory, target, provider):
             path = _supplier_file(root, reference)
             if not path.is_file():
                 continue
-            dataset = _read_supplier(path, key, reference, model, source_by_reference)
+            dataset = _read_supplier(path, key, reference, model, source_by_reference, snapshot=snapshot)
             # A linked release can have several files with the same activity UUID
             # but different reference products. Foreground IDs must be unique.
             local_id = _stable_uuid("local-ecoinvent-supplier", source.technosphere.label(), *reference)

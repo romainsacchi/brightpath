@@ -13,13 +13,16 @@ from brightpath.background.local_suppliers import _read_supplier, _supplier_dire
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile
 
 
-def audit_local_supplier_coverage(directory, source, target, provider, *, retain_source_biosphere=False):
+def audit_local_supplier_coverage(
+    directory, source, target, provider, *, retain_source_biosphere=False, snapshot=False
+):
     """Return aggregate coverage and the subset of local files usable together.
 
     Existing automatic matches still use their usual target suppliers. A new
     local supplier must have every input available automatically or through
     another usable local file. If opted in, source-only elementary flows with
     verified UUIDs are treated as dependencies on a separate source database.
+    A snapshot uses the evaluated numerical amounts, not the source formulas.
     The audit checks links, not calculated impacts.
     """
     error = forced_downgrade_context_error(source, target)
@@ -60,6 +63,7 @@ def audit_local_supplier_coverage(directory, source, target, provider, *, retain
     decisions = defaultdict(Counter)
     unmapped_flows = set()
     ignored_placeholders = {}
+    snapshot_counts = {}
     for key in sorted(gaps):
         reference = new.references.get(key)
         if reference is None:
@@ -70,12 +74,16 @@ def audit_local_supplier_coverage(directory, source, target, provider, *, retain
             blockers[key].add("missing_local_file")
             continue
         try:
-            dataset = _read_supplier(path, key, reference, source.technosphere.system_model, source_by_reference)
+            dataset = _read_supplier(
+                path, key, reference, source.technosphere.system_model, source_by_reference, snapshot=snapshot
+            )
         except (OSError, ValueError, TypeError):
             blockers[key].add("invalid_local_file")
             continue
         available_files[key] = path
         ignored_placeholders[key] = dataset["ecospold2"].get("ignored_zero_placeholders", 0)
+        if snapshot:
+            snapshot_counts[key] = dataset["ecospold2"]["fixed_amount_snapshot"]
         for exchange in dataset["exchanges"]:
             axis = KINDS.get(exchange.get("type"))
             if not axis:
@@ -111,9 +119,12 @@ def audit_local_supplier_coverage(directory, source, target, provider, *, retain
     usable = gaps - blocked
     used = tuple(sorted(available_files[key] for key in usable))
     linked = Counter()
+    snapshot_totals = Counter()
     for key in usable:
         linked.update(decisions[key])
-    return {
+        if snapshot:
+            snapshot_totals.update(snapshot_counts[key])
+    report = {
         "system_model": source.technosphere.system_model,
         "source": source.technosphere.version,
         "target": target.technosphere.version,
@@ -131,7 +142,10 @@ def audit_local_supplier_coverage(directory, source, target, provider, *, retain
         "unresolved_elementary_flows": sum(match is None for match in flows.values()) - len(carry),
         "usable_local_zero_placeholders_excluded": sum(ignored_placeholders[key] for key in usable),
         "usable_local_input_decisions": dict(sorted(linked.items())),
-    }, used
+    }
+    if snapshot:
+        report["fixed_amount_snapshot"] = dict(sorted(snapshot_totals.items()))
+    return report, used
 
 
 def main():
@@ -147,6 +161,11 @@ def main():
         action="store_true",
         help="Allow the same verified external source-flow bindings as a Brightway downgrade.",
     )
+    parser.add_argument(
+        "--local-supplier-snapshot",
+        action="store_true",
+        help="Audit the fixed archived amounts, dropping formulas and unresolved zero placeholders.",
+    )
     args = parser.parse_args()
     if args.selection_file is not None and args.output.resolve() == args.selection_file.resolve():
         parser.error("Use separate report and selection paths.")
@@ -160,6 +179,7 @@ def main():
         target,
         catalog_provider_from_environment(),
         retain_source_biosphere=args.retain_source_biosphere,
+        snapshot=args.local_supplier_snapshot,
     )
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2)
