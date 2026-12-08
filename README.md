@@ -379,8 +379,9 @@ authoritative list for your installation.
 - `BAFU` is accepted as an old input name; new output uses `UVEK`.
 - Packaged migration resources include source and license metadata, but no proprietary
   ecoinvent inventories. See the [data attribution](brightpath/data/migrations/ATTRIBUTION.md).
-- The packaged reference-catalog manifest still carries a `legal_review_required`
-  release-governance marker.
+- Reference-catalog manifests record provenance, not redistribution rights.
+  See the [1.0.0 release decision](RELEASE_READINESS.md#redistribution-decision-for-100-2026-12-08)
+  for the scope of the maintainer-confirmed permission.
 
 ## Development
 

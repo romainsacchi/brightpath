@@ -4,7 +4,11 @@ ADR 0003: Catalog and resource governance
 Status
 ------
 
-Accepted, with redistribution review required before the stable 1.0 release.
+Accepted. The maintainer confirmed written permission for the resource
+snapshot selected for 1.0.0. See the `release readiness record
+<https://github.com/romainsacchi/brightpath/blob/main/RELEASE_READINESS.md>`_
+for the four covered resource groups and their exact revision. This decision
+does not extend to regenerated or updated resources.
 
 Decision
 --------

@@ -2,22 +2,58 @@
 
 ## 1.0.0 candidate
 
-The first stable release is prepared on the downgrade branch. It is not
+The first stable release candidate has been merged into `main`. It is not
 tagged or published. See [the changelog](CHANGELOG.md#100-unreleased) for
 user-facing changes and [the migration audit](docs/migration-audit.rst) for
-the downgrade evidence. The existing redistribution review and final release
-checks below still apply.
+the downgrade evidence. Final technical release checks remain open.
 
 - Local checks used Python 3.12 on macOS. Formatting, import sorting, lint,
   Bandit, the Sphinx build, distribution metadata checks and installed-wheel
   smoke tests passed. The full cross-platform release matrix is not certified.
-- Both installed-wheel migration audit baselines still describe different
-  migration resources, reference catalogs and schema bytes. Generate reports
-  from the final wheel, review the differences in routes and results, then
-  update the baselines only for accepted changes.
-- The catalog redistribution review remains open. Keep the existing
-  `legal_review_required` markers and do not publish the stable release
-  until that gate is resolved.
+- The historical installed-wheel migration audit has been reviewed against
+  the candidate at `257a3bf3`. All 58,800 probes completed with no audit
+  errors. Existing route summaries, including their case checksums, are
+  unchanged. The two new ecoinvent 3.13 cut-off checks resolve 4,362
+  biosphere links and explicitly refuse all 1,518 UVEK 2025 supplier probes
+  because that export route is unavailable. The six added collision findings
+  concern reverse interpretation of many-to-one 3.12 to 3.13 supplier rules
+  (spodumene, lithium carbonate and virgin cartonboard). None of the six
+  authorizes a reverse mapping. The other 483 findings have the same canonical
+  digest as before. The baseline records these results without approving any
+  new mapping or weakening the audit. The [Linux CI audit report](https://github.com/romainsacchi/brightpath/actions/runs/48075668944)
+  matches the updated baseline exactly. That run used the previous baseline
+  and skipped the native UVEK 2026 audit after the historical check failed.
+- The native UVEK 2026 installed-wheel audit still needs a complete report
+  and review against its baseline. The release workflow must rerun both
+  installed-wheel audits and the full platform test matrix.
+- The maintainer confirmed written redistribution permission for the four
+  resource groups below for the public 1.0.0 release.
+
+### Redistribution decision for 1.0.0 (2026-12-08)
+
+The maintainer confirmed that written permission covers the resources in all
+four groups for the public release, including source archives, wheels and Conda
+packages. This records the maintainer's confirmation. The underlying agreements
+are not reproduced here or independently interpreted. Keep the existing
+source attribution, terms and notices with the distributed resources.
+
+The decision applies only to the release files from candidate commit
+`257a3bf3629903fa399a2a3c47197b2a6f87f9a6`. The tree IDs below pin the
+covered content. They do not authorize packaging files normally excluded
+from these trees, or future changes to the underlying resources.
+
+| Resource group | Review scope | Git tree |
+| --- | --- | --- |
+| [Reference catalogs](brightpath/data/export/reference_catalogs/RESOURCE_MANIFEST.json) | Compiled ecoinvent and UVEK identity catalogs | `24e878ace873029da0d115a554c5940706f29c2d` |
+| [Migration rules and UVEK mappings](brightpath/data/migrations/ATTRIBUTION.md) | Packaged migration rules, mappings and helper recipes | `47b3251208312dfebfcb1e1f03bfa923f8942b79` |
+| [openLCA reference metadata](brightpath/data/export/openlca_references/ATTRIBUTION.md) | Derived identity references and Nexus UUID crosswalk | `c7a47859cf344eeddfc1662d699f0e0b1c24e37c` |
+| [SimaPro category lookup](brightpath/data/export/simapro_categories/ATTRIBUTION.md) | Derived activity-to-category lookup | `dadbb87deb67d00b945649741ed6c032aba967e7` |
+
+Mapping and helper support files under `brightpath/data/export/` are pinned
+by tree `e4d62ed369c8504f83d51945b184aaecace9f4a1`. Generator defaults and
+manifest `legal_review_required` markers stay unchanged. The manifests are
+integrity records, so release-specific clearance is recorded here rather
+than inferred for regenerated resources.
 
 ## 1.0.0a17 preparation (2026-11-26)
 
@@ -260,12 +296,7 @@ noted in the initial review.
 
 ## Outstanding before a stable release
 
-1. Resolve the existing catalog redistribution review recorded in
-   `docs/adr/0003-catalog-and-resource-governance.rst` and the reference-catalog
-   manifests (`legal_review_required`). Integrity checks do not establish
-   redistribution permission. Record the review outcome or use the documented
-   separately licensed/local-provider approach.
-2. Publish the required `olca-schema` Conda package alongside BrightPath. The
+1. Publish the required `olca-schema` Conda package alongside BrightPath. The
    release workflow now builds `conda/olca-schema/` from the checksum-pinned
    PyPI 2.6.2 source, then builds BrightPath with the local channel and uploads
    the dependency first. Both pip and Conda keep `olca-schema` mandatory. The
@@ -275,12 +306,14 @@ noted in the initial review.
    passed. The resulting BrightPath package retains the explicit
    `olca-schema >=2.6.2,<3` runtime dependency. Nothing was uploaded; the Linux
    package checks still need to be repeated against the final candidate.
-3. Check whether the removed credential-like test literals were real. If so,
+2. Check whether the removed credential-like test literals were real. If so,
    rotate them; replacing working-tree literals does not remove Git history.
-4. Version metadata and the version test now agree on `1.0.0`. The README,
+3. Version metadata and the version test now agree on `1.0.0`. The README,
    installation guide and changelog identify it as unpublished. Date the
    changelog at publication and update the installation notices.
-5. Run CI on the final commit, including Linux, macOS, and Windows tests, then
+4. Run CI on the final commit, including Linux, macOS, and Windows tests, then
    confirm PyPI trusted publishing and Anaconda credentials/environments are
-   configured before creating the release tag. These external settings were
-   not checked in this local review.
+   configured before creating the release tag. The GitHub `pypi` and
+   `anaconda` environments and the repository's `ANACONDA_CLOUD` secret
+   entry exist. This does not verify the PyPI-side trust binding or the
+   Anaconda token's permissions.

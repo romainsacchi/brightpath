@@ -1,12 +1,12 @@
 {
   "collisions": {
-    "count": 483,
+    "count": 489,
     "dispositions": {
       "explicit_preference": 4,
       "explicit_proxy": 1,
-      "review_required": 478
+      "review_required": 484
     },
-    "sha256": "0d626a4358382b42d4f568ec6f61589220c8fdb60b42c66127985e5eabb6f4a0"
+    "sha256": "3f62d7e61408f22d7f0b20d4daf98ce2ce8533eac4662627c30eb9183932090c"
   },
   "policy": {
     "approved_compatibility_rules": [],
@@ -24,9 +24,9 @@
     "validate_target": true
   },
   "resources": {
-    "export/reference_catalogs/RESOURCE_MANIFEST.json": "f3c1e3fc63d946c406efb1e39d0aa7db811a74e39e8f98f8af96c115bdc073f7",
-    "migrations/RESOURCE_MANIFEST.json": "9fd5738e10f5bca80ac9146eb09656dbc4479ca1d59e512b0168d1e1cf36f0be",
-    "schemas/migration-v3.schema.json": "08aad3ef12c3080bd685e9d12a97e67f6eab35834666809937dfa7d9cef6f29e"
+    "export/reference_catalogs/RESOURCE_MANIFEST.json": "561d3d74c59b4233d73d80b6b0aca68dec1bb9b155778ff7c8780de3647f5ba4",
+    "migrations/RESOURCE_MANIFEST.json": "95f58d4995f904f86c79fb03304737c4b96db7938bcd0b9eb2be681101dd1007",
+    "schemas/migration-v3.schema.json": "42b00a808a42737d062434db8cbc8dfcb0835034879fa60276ac61a2cee640bf"
   },
   "routes": {
     "uvek_biosphere/ecoinvent-3.10-cutoff": {
@@ -61,6 +61,16 @@
     },
     "uvek_biosphere/ecoinvent-3.12-cutoff": {
       "cases_sha256": "b157f6a42aaab5f59c438523fd2a61559da6674f97520cc068928e44508f61d1",
+      "error_codes": {},
+      "loss_codes": [],
+      "statuses": {
+        "supported": 4362
+      },
+      "total": 4362,
+      "warning_codes": []
+    },
+    "uvek_biosphere/ecoinvent-3.13-cutoff": {
+      "cases_sha256": "ec61c9cdb8c18563350299e85b3a770a58273fa8c0df68bdf0b957f6589f7abc",
       "error_codes": {},
       "loss_codes": [],
       "statuses": {
@@ -286,6 +296,18 @@
         "migration.documented_proxy",
         "migration.technosphere_omission"
       ]
+    },
+    "uvek_suppliers/ecoinvent-3.13-cutoff": {
+      "cases_sha256": "ddc34cfa484b54d25accfc8b570ef34c15fd3a922200c729dd5dee7f0f698bf3",
+      "error_codes": {
+        "migration.technosphere_uvek_route_unavailable": 1518
+      },
+      "loss_codes": [],
+      "statuses": {
+        "blocked": 1518
+      },
+      "total": 1518,
+      "warning_codes": []
     },
     "uvek_suppliers/ecoinvent-3.6-cutoff": {
       "cases_sha256": "017ebf6ba6440ee6d1ecfef97e456b07bedae47103d3a799a0df3f6721c2ceb2",

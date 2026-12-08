@@ -256,9 +256,9 @@ Catalog release gate
 
 ``brightpath/data/export/reference_catalogs/RESOURCE_MANIFEST.json`` is marked
 ``legal_review_required``. The manifest records integrity and provenance; it is
-not a redistribution license. This status is an explicit governance gate for a
-stable public release. Maintainers must obtain the applicable legal approval
-or use separately licensed/local catalogs before release.
+not a redistribution license. Maintainers record release-specific permission
+separately or use separately licensed/local catalogs before release. See
+:doc:`../adr/0003-catalog-and-resource-governance`.
 
 Do not generate or distribute catalogs in violation of source database terms,
 and never commit complete proprietary background inventories.
