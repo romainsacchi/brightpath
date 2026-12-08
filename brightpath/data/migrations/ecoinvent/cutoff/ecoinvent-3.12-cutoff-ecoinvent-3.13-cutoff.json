@@ -1,0 +1,889 @@
+{
+  "name": "ecoinvent-3.12-cutoff-ecoinvent-3.13-cutoff",
+  "description": "Data migration file from ecoinvent-3.12-cutoff to ecoinvent-3.13-cutoff generated with `ecoinvent_migrate` version 0.7.1; BrightPath retains exact suppliers that still exist and excludes the unverified seed-cotton market splits.",
+  "reverse_policy": "explicit_only",
+  "contributors": [
+    {
+      "title": "ecoinvent association",
+      "path": "https://ecoinvent.org/",
+      "roles": [
+        "author"
+      ]
+    },
+    {
+      "title": "Chris Mutel",
+      "path": "https://chris.mutel.org/",
+      "roles": [
+        "wrangler"
+      ]
+    }
+  ],
+  "created": "2026-11-23T14:55:27.146114+00:00",
+  "version": "2.0.0",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "graph_context": [
+    "edges"
+  ],
+  "mapping": {
+    "source": {
+      "expression language": "XPath",
+      "labels": {
+        "filename": "concat(//*:activity/@id, '_', //*:intermediateExchange[*:outputGroup = '0' and @amount != 0]/@intermediateExchangeId, '.spold')",
+        "name": "//*:activityName/text()",
+        "location": "//*:geography/*:shortname/text()",
+        "reference product": "//*:intermediateExchange[*:outputGroup = '0' and @amount != 0]/*:name/text()",
+        "unit": "//*:intermediateExchange[*:outputGroup = '0' and @amount != 0]/*:unitName/text()"
+      }
+    },
+    "target": {
+      "expression language": "XPath",
+      "labels": {
+        "filename": "concat(//*:activity/@id, '_', //*:intermediateExchange[*:outputGroup = '0' and @amount != 0]/@intermediateExchangeId, '.spold')",
+        "name": "//*:activityName/text()",
+        "location": "//*:geography/*:shortname/text()",
+        "reference product": "//*:intermediateExchange[*:outputGroup = '0' and @amount != 0]/*:name/text()",
+        "unit": "//*:intermediateExchange[*:outputGroup = '0' and @amount != 0]/*:unitName/text()"
+      }
+    }
+  },
+  "source_id": "ecoinvent-3.12-cutoff",
+  "target_id": "ecoinvent-3.13-cutoff",
+  "homepage": "https://github.com/brightway-lca/ecoinvent_migrate",
+  "replace": [
+    {
+      "source": {
+        "unit": "kg",
+        "name": "calcined petroleum coke production",
+        "reference product": "calcined petroleum coke",
+        "location": "CN"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "calcined petroleum coke production, vertical shaft",
+        "reference product": "calcined petroleum coke",
+        "location": "CN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "folding boxboard carton production",
+        "reference product": "folding boxboard carton",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "cartonboard production, virgin",
+        "reference product": "cartonboard, virgin",
+        "location": "RoW"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "folding boxboard carton production",
+        "reference product": "folding boxboard carton",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "cartonboard production, virgin",
+        "reference product": "cartonboard, virgin",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "lithium brine inspissation",
+        "reference product": "lithium brine, 6.7 % Li",
+        "location": "GLO"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "lithium brine concentration",
+        "reference product": "lithium brine, concentrated, 6%Li",
+        "location": "CL"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "lithium carbonate production, from concentrated brine",
+        "reference product": "lithium carbonate",
+        "location": "GLO"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "lithium carbonate production, battery grade, from concentrated brine",
+        "reference product": "lithium carbonate, battery grade",
+        "location": "CL"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "lithium carbonate production, from spodumene",
+        "reference product": "lithium carbonate",
+        "location": "CN"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "lithium carbonate production, battery grade, from spodumene concentrate, Shehong",
+        "reference product": "lithium carbonate, battery grade",
+        "location": "CN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "lithium carbonate production, from spodumene",
+        "reference product": "lithium carbonate",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "lithium carbonate production, battery grade, from spodumene concentrate, Shehong",
+        "reference product": "lithium carbonate, battery grade",
+        "location": "CN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for folding boxboard carton",
+        "reference product": "folding boxboard carton",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for cartonboard, virgin",
+        "reference product": "cartonboard, virgin",
+        "location": "RoW"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for folding boxboard carton",
+        "reference product": "folding boxboard carton",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for cartonboard, virgin",
+        "reference product": "cartonboard, virgin",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for formaldehyde",
+        "reference product": "formaldehyde",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for formaldehyde",
+        "reference product": "formaldehyde",
+        "location": "RER w/o RU"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for lithium brine, 6.7 % Li",
+        "reference product": "lithium brine, 6.7 % Li",
+        "location": "GLO"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for lithium brine, concentrated, 6%Li",
+        "reference product": "lithium brine, concentrated, 6%Li",
+        "location": "CL"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for lithium carbonate",
+        "reference product": "lithium carbonate",
+        "location": "GLO"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for lithium carbonate, battery grade",
+        "reference product": "lithium carbonate, battery grade",
+        "location": "RoW"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for solid bleached and unbleached board carton",
+        "reference product": "solid bleached and unbleached board carton",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for solid bleached and unbleached board carton",
+        "reference product": "solid bleached and unbleached board carton",
+        "location": "GLO"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for solid bleached and unbleached board carton",
+        "reference product": "solid bleached and unbleached board carton",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for cartonboard, virgin",
+        "reference product": "cartonboard, virgin",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for spodumene",
+        "reference product": "spodumene",
+        "location": "GLO"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for spodumene concentrate",
+        "reference product": "spodumene concentrate",
+        "location": "CN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for white lined chipboard carton",
+        "reference product": "white lined chipboard carton",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for cartonboard, recycled",
+        "reference product": "cartonboard, recycled",
+        "location": "RoW"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for white lined chipboard carton",
+        "reference product": "white lined chipboard carton",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "market for cartonboard, recycled",
+        "reference product": "cartonboard, recycled",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "propylene oxide production, from isobutene, PO/TBA process",
+        "reference product": "propylene oxide, liquid",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "propylene oxide production, from isobutane, PO/TBA process",
+        "reference product": "propylene oxide, liquid",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "propylene oxide production, from isobutene, PO/TBA process",
+        "reference product": "propylene oxide, liquid",
+        "location": "US"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "propylene oxide production, from isobutane, PO/TBA process",
+        "reference product": "propylene oxide, liquid",
+        "location": "US"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "seed-cotton production, conventional",
+        "reference product": "seed-cotton",
+        "location": "IN-GJ"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "seed-cotton production, conventional",
+        "reference product": "seed-cotton",
+        "location": "IN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "seed-cotton production, organic",
+        "reference product": "seed-cotton, organic",
+        "location": "IN-OR"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "seed-cotton production, organic",
+        "reference product": "seed-cotton, organic",
+        "location": "IN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "solid bleached and unbleached board carton production",
+        "reference product": "solid bleached and unbleached board carton",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "cartonboard production, virgin",
+        "reference product": "cartonboard, virgin",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "spodumene production",
+        "reference product": "spodumene",
+        "location": "AU"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "spodumene concentrate production",
+        "reference product": "spodumene concentrate",
+        "location": "AU"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "spodumene production",
+        "reference product": "spodumene",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "spodumene concentrate production",
+        "reference product": "spodumene concentrate",
+        "location": "AU"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "white lined chipboard carton production",
+        "reference product": "white lined chipboard carton",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "cartonboard production, recycled",
+        "reference product": "cartonboard, recycled",
+        "location": "RoW"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "white lined chipboard carton production",
+        "reference product": "white lined chipboard carton",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "cartonboard production, recycled",
+        "reference product": "cartonboard, recycled",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "propylene oxide production, from isobutene, PO/TBA process",
+        "reference product": "tert-butanol",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "propylene oxide production, from isobutane, PO/TBA process",
+        "reference product": "tert-butanol",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "propylene oxide production, from isobutene, PO/TBA process",
+        "reference product": "tert-butanol",
+        "location": "US"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "propylene oxide production, from isobutane, PO/TBA process",
+        "reference product": "tert-butanol",
+        "location": "US"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "folding boxboard carton production",
+        "reference product": "turpentine",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "cartonboard production, virgin",
+        "reference product": "turpentine",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "folding boxboard carton production",
+        "reference product": "turpentine",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "cartonboard production, virgin",
+        "reference product": "turpentine",
+        "location": "RoW"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "solid bleached and unbleached board carton production",
+        "reference product": "turpentine",
+        "location": "RER"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "cartonboard production, virgin",
+        "reference product": "turpentine",
+        "location": "RER"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "calcined petroleum coke production",
+        "reference product": "gypsum, mineral",
+        "location": "CN"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "calcined petroleum coke production, vertical shaft",
+        "reference product": "gypsum, mineral",
+        "location": "CN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "lithium carbonate production, from spodumene",
+        "reference product": "sodium sulfate, anhydrite",
+        "location": "CN"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "lithium carbonate production, battery grade, from spodumene concentrate, Shehong",
+        "reference product": "sodium sulfate, anhydrite",
+        "location": "CN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "lithium carbonate production, from spodumene",
+        "reference product": "sodium sulfate, anhydrite",
+        "location": "RoW"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "lithium carbonate production, battery grade, from spodumene concentrate, Shehong",
+        "reference product": "sodium sulfate, anhydrite",
+        "location": "CN"
+      }
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "treatment of used Li-ion battery, hydrometallurgical treatment",
+        "reference product": "lithium carbonate",
+        "location": "GLO"
+      },
+      "target": {
+        "unit": "kg",
+        "name": "treatment of used Li-ion battery, hydrometallurgical treatment",
+        "reference product": "lithium carbonate, battery grade",
+        "location": "GLO"
+      }
+    }
+  ],
+  "disaggregate": [
+    {
+      "source": {
+        "unit": "kg",
+        "name": "formaldehyde production, methanol oxidation",
+        "reference product": "formaldehyde",
+        "location": "RoW"
+      },
+      "targets": [
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "AR",
+          "allocation": 0.005908016724231958
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "BR",
+          "allocation": 0.03272132339574623
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "CA",
+          "allocation": 0.02408652972186875
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "CL",
+          "allocation": 0.010725322668605708
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "CN",
+          "allocation": 0.46246137065988
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "ID",
+          "allocation": 0.03881112524995455
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "IN",
+          "allocation": 0.025359025631703325
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "JP",
+          "allocation": 0.061352481367024175
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "KR",
+          "allocation": 0.017360479912743136
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "MX",
+          "allocation": 0.007907653153972006
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "MY",
+          "allocation": 0.02272314124704599
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "RU",
+          "allocation": 0.07335029994546446
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "TH",
+          "allocation": 0.012997636793310308
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "TW",
+          "allocation": 0.01445191783312125
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "US",
+          "allocation": 0.1897836756953281
+        }
+      ]
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "formaldehyde production, methanol oxidation",
+        "reference product": "formaldehyde",
+        "location": "RER"
+      },
+      "targets": [
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "BE",
+          "allocation": 0.07330889703432189
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "DE",
+          "allocation": 0.3348883705431523
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "ES",
+          "allocation": 0.11162945684771743
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "GB",
+          "allocation": 0.09796734421859381
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "IT",
+          "allocation": 0.1546151282905698
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "NL",
+          "allocation": 0.11729423525491503
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "PL",
+          "allocation": 0.05798067310896368
+        },
+        {
+          "unit": "kg",
+          "name": "formaldehyde production, methanol conversion, average process",
+          "reference product": "formaldehyde",
+          "location": "SE",
+          "allocation": 0.05231589470176608
+        }
+      ]
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for acetaldehyde",
+        "reference product": "acetaldehyde",
+        "location": "GLO"
+      },
+      "targets": [
+        {
+          "unit": "kg",
+          "name": "market for acetaldehyde",
+          "reference product": "acetaldehyde",
+          "location": "RoW",
+          "allocation": 0.04220034056415192
+        },
+        {
+          "unit": "kg",
+          "name": "market for acetaldehyde",
+          "reference product": "acetaldehyde",
+          "location": "RAS",
+          "allocation": 0.6957133338269046
+        },
+        {
+          "unit": "kg",
+          "name": "market for acetaldehyde",
+          "reference product": "acetaldehyde",
+          "location": "RER",
+          "allocation": 0.15695565262456504
+        },
+        {
+          "unit": "kg",
+          "name": "market for acetaldehyde",
+          "reference product": "acetaldehyde",
+          "location": "US",
+          "allocation": 0.10513067298437848
+        }
+      ]
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for fibre, cotton",
+        "reference product": "fibre, cotton",
+        "location": "GLO"
+      },
+      "targets": [
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton",
+          "reference product": "fibre, cotton",
+          "location": "BD",
+          "allocation": 0.0015455732201967458
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton",
+          "reference product": "fibre, cotton",
+          "location": "BR",
+          "allocation": 0.14322346030117955
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton",
+          "reference product": "fibre, cotton",
+          "location": "CN",
+          "allocation": 0.25586274418387805
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton",
+          "reference product": "fibre, cotton",
+          "location": "RoW",
+          "allocation": 0.315636966758357
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton",
+          "reference product": "fibre, cotton",
+          "location": "IN",
+          "allocation": 0.1767019581332463
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton",
+          "reference product": "fibre, cotton",
+          "location": "TR",
+          "allocation": 0.022518532332509673
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton",
+          "reference product": "fibre, cotton",
+          "location": "US",
+          "allocation": 0.08451076507063267
+        }
+      ]
+    },
+    {
+      "source": {
+        "unit": "kg",
+        "name": "market for fibre, cotton, organic",
+        "reference product": "fibre, cotton, organic",
+        "location": "GLO"
+      },
+      "targets": [
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton, organic",
+          "reference product": "fibre, cotton, organic",
+          "location": "BR",
+          "allocation": 0.0004578623551294892
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton, organic",
+          "reference product": "fibre, cotton, organic",
+          "location": "RoW",
+          "allocation": 0.2253266847903849
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton, organic",
+          "reference product": "fibre, cotton, organic",
+          "location": "IN",
+          "allocation": 0.6287445986550293
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton, organic",
+          "reference product": "fibre, cotton, organic",
+          "location": "PE",
+          "allocation": 0.0036345686078122766
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton, organic",
+          "reference product": "fibre, cotton, organic",
+          "location": "TR",
+          "allocation": 0.09615109457719273
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton, organic",
+          "reference product": "fibre, cotton, organic",
+          "location": "TZ",
+          "allocation": 0.03440864215195307
+        },
+        {
+          "unit": "kg",
+          "name": "market for fibre, cotton, organic",
+          "reference product": "fibre, cotton, organic",
+          "location": "US",
+          "allocation": 0.01127654886249821
+        }
+      ]
+    }
+  ]
+}

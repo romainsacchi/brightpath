@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Add the ecoinvent 3.12 to 3.13 cut-off migration and exact 3.13 reference catalog.
+  Keep still-valid suppliers and leave unresolved market splits and emission
+  compartment changes visible. UVEK supplier routes are unchanged.
+
 ## 1.0.0a17 - 2026-11-26
 
 - Carry forward bundled ecoinvent openLCA references for 3.8, 3.9.1, 3.10,
