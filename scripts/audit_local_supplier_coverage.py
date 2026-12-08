@@ -10,6 +10,7 @@ from uuid import UUID
 from brightpath.background.catalogs import catalog_provider_from_environment
 from brightpath.background.downgrade_candidates import (
     DowngradeCandidates,
+    ecoinvent_migration_range_error,
     ecoinvent_release_order,
     forced_downgrade_context_error,
 )
@@ -97,7 +98,9 @@ def older_catalog_targets(source, provider):
             and (bio == source.biosphere or version < biosphere_version)
             and bio in biosphere
         ):
-            targets.append(BackgroundContext(tech, bio))
+            target = BackgroundContext(tech, bio)
+            if not ecoinvent_migration_range_error(source, target):
+                targets.append(target)
     return sorted(targets, key=lambda x: ecoinvent_release_order(x.technosphere.version), reverse=True)
 
 

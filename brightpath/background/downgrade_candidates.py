@@ -41,15 +41,28 @@ def ecoinvent_release_order(version):
     return tuple(order)
 
 
-# Exact release order, not the set of catalogs installed on this machine.
+MINIMUM_ECOINVENT_MIGRATION_RELEASE = "3.5"
+_MINIMUM_ECOINVENT_ORDER = ecoinvent_release_order(MINIMUM_ECOINVENT_MIGRATION_RELEASE)
+
+
+def ecoinvent_migration_range_error(source, target):
+    """Reject a changing ecoinvent axis when either endpoint predates support."""
+    for axis in ("technosphere", "biosphere"):
+        a, b = getattr(source, axis), getattr(target, axis)
+        if a == b or a.family != "ecoinvent" or b.family != "ecoinvent":
+            continue
+        versions = (ecoinvent_release_order(a.version), ecoinvent_release_order(b.version))
+        if any(v is not None and v < _MINIMUM_ECOINVENT_ORDER for v in versions):
+            return (
+                f"ecoinvent {MINIMUM_ECOINVENT_MIGRATION_RELEASE} is the earliest supported conversion release. "
+                f"The requested {axis} migration is {a.version} to {b.version}."
+            )
+    return None
+
+
+# Exact supported release order, not the set of catalogs installed on this machine.
 _V3_RELEASES = (
-    "3.0",
-    "3.01",
-    "3.1",
-    "3.2",
-    "3.3",
-    "3.4",
-    "3.5",
+    MINIMUM_ECOINVENT_MIGRATION_RELEASE,
     "3.6",
     "3.7",
     "3.7.1",
@@ -63,7 +76,7 @@ _V3_RELEASES = (
     "3.13",
 )
 _TECH_RELEASES = {
-    "cutoff": _V3_RELEASES[2:],
+    "cutoff": _V3_RELEASES,
     "consequential": _V3_RELEASES,
     "apos": tuple(version for version in _V3_RELEASES if version != "3.9"),
     "en15804": _V3_RELEASES[_V3_RELEASES.index("3.8") :],
@@ -80,7 +93,7 @@ def previous_ecoinvent_release(version, system_model=None):
 
 def forced_downgrade_contexts(source, target):
     """Return the source followed by each adjacent, exact release context."""
-    if problem := forced_downgrade_context_error(source, target):
+    if problem := ecoinvent_migration_range_error(source, target) or forced_downgrade_context_error(source, target):
         raise ValueError(problem)
 
     def profiles(origin, destination, releases, label):

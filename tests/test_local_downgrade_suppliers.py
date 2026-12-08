@@ -272,6 +272,7 @@ def test_matrix_reuses_source_file_evidence_and_keeps_exact_target_profiles(tmp_
     )
     wrong_model = TechnosphereProfile("ecoinvent", "3.10.1", "consequential")
     no_biosphere = TechnosphereProfile("ecoinvent", "3.9", "cutoff")
+    unsupported = TechnosphereProfile("ecoinvent", "3.4", "cutoff")
     provider = InMemoryCatalogProvider(
         technosphere=[
             original.load_technosphere(source.technosphere),
@@ -279,11 +280,13 @@ def test_matrix_reuses_source_file_evidence_and_keeps_exact_target_profiles(tmp_
             TechnosphereCatalog(older.technosphere, {KEYS[2]}),
             TechnosphereCatalog(wrong_model, {KEYS[2]}),
             TechnosphereCatalog(no_biosphere, {KEYS[2]}),
+            TechnosphereCatalog(unsupported, {KEYS[2]}),
         ],
         biosphere=[
             original.load_biosphere(source.biosphere),
             original.load_biosphere(target.biosphere),
             BiosphereCatalog(older.biosphere, set()),
+            BiosphereCatalog(BiosphereProfile("ecoinvent", "3.4"), set()),
         ],
     )
     targets = coverage_audit.older_catalog_targets(source, provider)

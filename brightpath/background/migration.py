@@ -14,7 +14,7 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Iterable
 
-from brightpath.background.downgrade_candidates import forced_downgrade_contexts
+from brightpath.background.downgrade_candidates import ecoinvent_migration_range_error, forced_downgrade_contexts
 from brightpath.background.patches import PATCH_VERSIONS, patch_pair, patch_resource
 from brightpath.background.uvek_export import load_uvek_export_resource
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile, VersionResolution
@@ -197,10 +197,20 @@ def _plan_background_migration(source, target, policy, *, compose_uvek_import=Fa
 
     issues: list[Issue] = []
     losses: list[Loss] = []
+    scope_error = ecoinvent_migration_range_error(source, target)
     route = (
-        forward_uvek_contexts(source, target) if compose_uvek_import and not policy.force_ecoinvent_downgrade else ()
+        forward_uvek_contexts(source, target)
+        if compose_uvek_import and not policy.force_ecoinvent_downgrade and not scope_error
+        else ()
     )
-    if policy.force_ecoinvent_downgrade:
+    if scope_error:
+        issues.append(
+            Issue(
+                Severity.ERROR, "migration.ecoinvent_release_below_minimum", scope_error, StageKind.MIGRATION_PLANNING
+            )
+        )
+        technosphere_steps, biosphere_steps = (), ()
+    elif policy.force_ecoinvent_downgrade:
         forced_route = _forced_route(source, target, issues)
         technosphere_steps, biosphere_steps = _forced_downgrade_steps(forced_route, issues)
         steps = set(pairwise(forced_route))

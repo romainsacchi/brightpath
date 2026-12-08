@@ -17,7 +17,7 @@ from brightpath.background.catalogs import (
     TechnosphereIdentity,
 )
 from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
-from brightpath.background.downgrade_candidates import forced_downgrade_contexts
+from brightpath.background.downgrade_candidates import ecoinvent_migration_range_error, forced_downgrade_contexts
 from brightpath.background.forced_downgrade import apply_forced_downgrade
 from brightpath.background.local_suppliers import _attach_local_supplier_data, _local_supplier_stage
 from brightpath.background.migration import (
@@ -151,6 +151,10 @@ def _execute_background_migration(
         return _plan_background_migration(
             source, target, policy, compose_uvek_import=not authored_resources, uvek_handoff=uvek_handoff
         )
+
+    if ecoinvent_migration_range_error(source, target):
+        stages.append(planner(source, target, policy).report)
+        return _result(document, source, target, policy, stages, committed=False)
 
     archives = dict(local_supplier_archives or {})
     if archives and not policy.force_ecoinvent_downgrade:

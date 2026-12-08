@@ -36,6 +36,15 @@ without adding proxies, weakening policies, or rewriting source inventories.
 Forced downgrade coverage
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+The current ecoinvent conversion range starts at **3.5**. Earlier
+comparisons in this audit are historical evidence, not supported routes.
+
+At the current boundary, a 3.13 → 3.5 cut-off workbook test visited every
+adjacent release. It checked 12,519 supplier identities shared across the
+route and all 9,893 source elementary-flow identities. The written workbook
+had no unresolved links and preserved amounts and recorded uncertainty
+fields. It did not test every source supplier or compare impact scores.
+
 Run ``python -m scripts.audit_forced_downgrade_coverage --output coverage.json``
 to screen every source identity against its adjacent older exact ecoinvent
 catalog. The audit keeps separate counts for exact matches, approved
@@ -320,7 +329,8 @@ match invalidates the earlier key. The old key is used only when a step
 has no valid target and the current source cannot provide a verified key.
 It is always bound to the named database where it was actually verified.
 
-A 3.13 → 3.1 biosphere-only test completed all 15 adjacent steps without
+Before the 3.5 minimum was introduced, an exploratory 3.13 → 3.1 biosphere-only
+test completed all 15 adjacent steps without
 omitting any of the 9,893 source flow exchanges. An Excel read-back checked
 all amounts, uncertainty fields, and retained source database keys.
 Previously verified keys resolved 22 exchange instances at 3.3 → 3.2
@@ -357,7 +367,8 @@ distinct source flows. Neither test omitted a nonzero exchange.
 Re-running the consequential route with the full extracted archive, without
 preselecting files, used exactly the same 2,881 local suppliers as the audit
 and preserved all 120,865 exchange amounts.
-The 3.13 to 3.1 cut-off stress test also completed in memory without omissions.
+An earlier exploratory 3.13 to 3.1 cut-off stress test also completed in memory without
+omissions. Version 3.1 is not a supported conversion target now.
 It kept 11,982 suppliers locally and 6,040 distinct flows in the source
 biosphere. All 384,367 exchange amounts and their uncertainty fields survived
 the conversion and link validation.

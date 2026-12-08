@@ -459,16 +459,37 @@ def test_force_pinpoints_model_specific_release_boundaries():
     assert not plan_background_migration(context("3.1", "cutoff"), context("3.01", "cutoff"), FORCE).executable
 
 
-def test_force_distinguishes_historical_3_01_from_3_1():
-    source, target = context("3.1"), context("3.01")
-    assert plan_background_migration(source, target, FORCE).executable
-    assert not plan_background_migration(target, source, FORCE).executable
+@pytest.mark.parametrize("policy", [MigrationPolicy.strict(), MigrationPolicy.permissive(), FORCE])
+@pytest.mark.parametrize("axis", ["both", "technosphere", "biosphere"])
+def test_earliest_ecoinvent_conversion_release_is_35_in_all_modes(policy, axis):
+    newer, older = context("3.5", "cutoff"), context("3.4", "cutoff")
+    if axis == "technosphere":
+        older = BackgroundContext(older.technosphere, newer.biosphere)
+    elif axis == "biosphere":
+        older = BackgroundContext(newer.technosphere, older.biosphere)
+    for source, target in ((newer, older), (older, newer)):
+        original = document(source)
+        plan = plan_background_migration(source, target, policy)
+        assert not plan.executable and not plan.steps
+        assert plan.report.issues[0].code == "migration.ecoinvent_release_below_minimum"
+        result = execute_background_migration(original, target, InMemoryCatalogProvider(), policy)
+        assert not result.succeeded and result.value is original
+        assert result.report.issues[0].code == "migration.ecoinvent_release_below_minimum"
+
+
+def test_35_remains_a_valid_endpoint_and_older_exact_noop_is_unchanged():
+    older, newer = context("3.5", "cutoff"), context("3.6", "cutoff")
+    assert plan_background_migration(newer, older, FORCE).executable
+    assert plan_background_migration(older, newer).executable
+    historical = context("3.4", "cutoff")
+    assert plan_background_migration(historical, historical, FORCE).executable
+    assert not plan_background_migration(historical, historical, FORCE).requires_migration
 
 
 def test_reviewed_overrides_can_complete_a_route_and_rebase_export_uuids():
     from brightpath.core.downgrade import DowngradeOverride, DowngradeOverrides
 
-    source, target = context("3.1", "apos"), context("3.01", "apos")
+    source, target = context("3.6", "apos"), context("3.5", "apos")
     before = ("new supplier", "product", "CH", "kilogram")
     after = ("older supplier", "product", "CH", "gram")
     flow_before = ("unsupported emission", ("water", "surface water"), "kilogram")
@@ -578,9 +599,9 @@ def test_override_unit_changes_require_a_finite_positive_factor(factor):
 
 @pytest.mark.parametrize("conflicting_uuid", [False, True])
 def test_force_carries_last_verified_identity_through_catalog_without_uuids(conflicting_uuid):
-    tech = TechnosphereProfile("ecoinvent", "3.4", "cutoff")
+    tech = TechnosphereProfile("ecoinvent", "3.7", "cutoff")
     start, middle, end = (
-        BackgroundContext(tech, BiosphereProfile("ecoinvent", version)) for version in ("3.4", "3.3", "3.2")
+        BackgroundContext(tech, BiosphereProfile("ecoinvent", version)) for version in ("3.7", "3.6", "3.5")
     )
     flow = ("test flow", ("water", "surface water"), "kilogram")
     uuid = "cf72b3b5-0489-47b4-ae58-22a4f78c1d8e"
@@ -597,10 +618,10 @@ def test_force_carries_last_verified_identity_through_catalog_without_uuids(conf
     policy = MigrationPolicy(
         force_ecoinvent_downgrade=True,
         require_complete_downgrade=True,
-        retain_source_biosphere_at={"3.4": "verified-3.4-biosphere"},
+        retain_source_biosphere_at={"3.7": "verified-3.7-biosphere"},
     )
     result = execute_background_migration(original, end, provider, policy)
-    assert result.report.stages[1].metrics["step"]["biosphere"]["target"] == "3.3"
+    assert result.report.stages[1].metrics["step"]["biosphere"]["target"] == "3.6"
     assert result.report.stages[1].metrics["coverage"]["biosphere"]["exact_identity"] == 1
     if conflicting_uuid:
         assert not result.succeeded and result.value is original
@@ -609,17 +630,17 @@ def test_force_carries_last_verified_identity_through_catalog_without_uuids(conf
     assert result.succeeded
     assert not validate_background_links(result.value.data, end, provider).has_errors
     retained = result.value.data[0]["exchanges"][1]
-    assert retained["input"] == ("verified-3.4-biosphere", uuid)
-    assert retained[SOURCE_BIOSPHERE] == "ecoinvent:3.4"
+    assert retained["input"] == ("verified-3.7-biosphere", uuid)
+    assert retained[SOURCE_BIOSPHERE] == "ecoinvent:3.7"
     assert (retained["amount"], retained["scale"]) == (5, 0.25)
     assert result.report.stages[-1].changes[0].details["retention_basis"] == "last_verified_adjacent_identity"
-    assert result.report.stages[-1].changes[0].details["last_native_version"] == "3.3"
+    assert result.report.stages[-1].changes[0].details["last_native_version"] == "3.6"
 
 
 def test_force_cannot_reuse_last_verified_key_after_a_compartment_approximation():
-    tech = TechnosphereProfile("ecoinvent", "3.4", "cutoff")
+    tech = TechnosphereProfile("ecoinvent", "3.7", "cutoff")
     source, middle, target = (
-        BackgroundContext(tech, BiosphereProfile("ecoinvent", version)) for version in ("3.4", "3.3", "3.2")
+        BackgroundContext(tech, BiosphereProfile("ecoinvent", version)) for version in ("3.7", "3.6", "3.5")
     )
     flow = ("test flow", ("water", "surface water"), "kilogram")
     broader = (flow[0], ("water",), flow[-1])
@@ -636,7 +657,7 @@ def test_force_cannot_reuse_last_verified_key_after_a_compartment_approximation(
         MigrationPolicy(
             force_ecoinvent_downgrade=True,
             require_complete_downgrade=True,
-            retain_source_biosphere_at={"3.4": "verified-3.4-biosphere"},
+            retain_source_biosphere_at={"3.7": "verified-3.7-biosphere"},
         ),
     )
     assert not result.succeeded and result.value is original

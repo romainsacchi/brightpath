@@ -149,6 +149,11 @@ of arbitrary uncertain inputs or their covariance.
 Reverse routes
 --------------
 
+**ecoinvent 3.5 is the earliest supported migration release.** This floor
+applies to changing either ecoinvent axis, in both the usual migration
+workflow and forced downgrades. Reading or validating an older inventory
+without migrating its background is not affected.
+
 Use an explicit reverse resource when one is available. The ecoinvent cut-off
 3.13 to 3.12 resource keeps exact shared links and seven one-to-one supplier
 correspondences. Select 3.13 as the source and 3.12 as the target in the usual
