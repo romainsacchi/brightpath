@@ -2,7 +2,9 @@ import json
 from itertools import combinations
 
 import pytest
+from bw2io import ExcelImporter
 
+from brightpath.adapters import default_adapter_registry
 from brightpath.background import (
     BiosphereCatalog,
     InMemoryCatalogProvider,
@@ -12,6 +14,8 @@ from brightpath.background import (
     plan_background_migration,
 )
 from brightpath.background.catalogs import DirectoryCatalogProvider
+from brightpath.background.validation import validate_background_links
+from brightpath.core.biosphere_carry import SOURCE_BIOSPHERE
 from brightpath.core.context import (
     BackgroundContext,
     BiosphereProfile,
@@ -19,7 +23,10 @@ from brightpath.core.context import (
     InventoryContext,
     TechnosphereProfile,
 )
+from brightpath.core.pipeline import InventoryPipeline
 from brightpath.core.policies import MigrationPolicy
+from brightpath.formats.brightway_delimited import load_brightway_delimited
+from brightpath.formats.brightway_excel import load_brightway_excel, write_brightway_excel
 from brightpath.models import InventoryDocument
 
 FORCE = MigrationPolicy(force_ecoinvent_downgrade=True)
@@ -51,6 +58,84 @@ def document(source, *exchanges):
         data=[{**owner, "exchanges": [{**owner, "type": "production", "amount": 1}, *exchanges]}],
         context=InventoryContext(FormatProfile("brightway_excel"), source),
     )
+
+
+def test_retains_verified_source_biosphere_as_a_separate_brightway_key(tmp_path):
+    source, target = context("3.13"), context("3.12")
+    older = BackgroundContext(target.technosphere, context("3.11").biosphere)
+    old_flow = ("matched emission", ("air",), "kilogram")
+    source_only = ("source-only emission", ("water", "surface water"), "kilogram")
+    uuid = "cf72b3b5-0489-47b4-ae58-22a4f78c1d8e"
+    database = "ecoinvent-3.13-bio"
+    provider = InMemoryCatalogProvider(
+        biosphere=[
+            BiosphereCatalog(source.biosphere, {old_flow, source_only}, references={source_only: uuid}),
+            BiosphereCatalog(target.biosphere, {old_flow}),
+            BiosphereCatalog(older.biosphere, {old_flow}),
+        ],
+    )
+    first = {**bio(source_only[0], source_only[1], 0.03), "uncertainty type": 3, "scale": 0.2}
+    original = document(
+        BackgroundContext(target.technosphere, source.biosphere), first, bio(old_flow[0], old_flow[1], 2)
+    )
+    strict = MigrationPolicy(force_ecoinvent_downgrade=True, require_complete_downgrade=True)
+    assert not execute_background_migration(original, target, provider, strict).succeeded
+
+    policy = MigrationPolicy(
+        force_ecoinvent_downgrade=True, require_complete_downgrade=True, retain_source_biosphere_in=database
+    )
+    result = execute_background_migration(original, target, provider, policy)
+    assert result.succeeded and not result.lossy and original.data[0]["exchanges"][1] == first
+    carried, native = result.value.data[0]["exchanges"][1:]
+    assert carried["input"] == (database, uuid)
+    assert carried[SOURCE_BIOSPHERE] == "ecoinvent:3.13"
+    assert (carried["amount"], carried["scale"]) == (first["amount"], first["scale"])
+    assert SOURCE_BIOSPHERE not in native and "input" not in native
+    counts = result.report.stages[-1].metrics["coverage"]["biosphere"]
+    assert [counts[key] for key in ("mapped", "carried_source", "omitted")] == [1, 1, 0]
+
+    path = write_brightway_excel(result.value, tmp_path / "retained-flow.xlsx")
+    imported = ExcelImporter(path)
+    imported.apply_strategies()
+    assert imported.data[0]["exchanges"][1]["input"] == (database, uuid)
+    assert "input" not in imported.data[0]["exchanges"][2]
+    reread = load_brightway_excel(path)
+    validation = validate_background_links(reread.data, target, provider)
+    assert not validation.has_errors
+    assert validation.metrics["biosphere"]["coverage"] == 0.5
+    assert validation.metrics["biosphere"]["carried_source_links"] == 1
+    pipeline = InventoryPipeline(default_adapter_registry(), provider)
+    for suffix in ("csv", "tsv"):
+        serialized = pipeline.write(reread, tmp_path / f"retained-flow.{suffix}", target_format=f"brightway_{suffix}")
+        assert serialized.succeeded
+        assert load_brightway_delimited(serialized.value).data[0]["exchanges"][1]["input"] == (database, uuid)
+    unavailable = pipeline.write(reread, tmp_path / "should-not-exist.csv", target_format="simapro_csv")
+    assert unavailable.report.issues[0].code == "format.source_biosphere_binding_unsupported"
+    assert not (tmp_path / "should-not-exist.csv").exists()
+
+    tampered = reread.data
+    tampered[0]["exchanges"][1]["input"] = (database, "c192dbab-c35a-4a57-9c10-61eb717e8be6")
+    assert validate_background_links(tampered, target, provider).has_errors
+
+    repeated = execute_background_migration(reread, older, provider, policy)
+    assert repeated.succeeded and repeated.value.data[0]["exchanges"][1]["input"] == (database, uuid)
+
+
+def test_retaining_source_flow_cannot_guess_a_uuid_or_write_in_an_unsupported_format():
+    source, target = context("3.13"), context("3.12")
+    key = ("source-only emission", ("air",), "kilogram")
+    provider = InMemoryCatalogProvider(
+        biosphere=[BiosphereCatalog(source.biosphere, {key}), BiosphereCatalog(target.biosphere, set())]
+    )
+    original = document(BackgroundContext(target.technosphere, source.biosphere), bio(key[0], key[1], 0.2))
+    policy = MigrationPolicy(
+        force_ecoinvent_downgrade=True, require_complete_downgrade=True, retain_source_biosphere_in="original flows"
+    )
+    result = execute_background_migration(original, target, provider, policy)
+    assert not result.succeeded and result.value is original
+    other_format = original.replace(context=InventoryContext(FormatProfile("simapro_csv"), original.context.background))
+    result = execute_background_migration(other_format, target, provider, policy)
+    assert result.report.issues[0].code == "migration.source_biosphere_export_unavailable"
 
 
 def test_forced_downgrade_accounts_for_every_exchange_without_guessing_an_unrelated_target():

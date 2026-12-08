@@ -232,6 +232,25 @@ The complete selected subset passed an Excel write-and-read check with
 zero omitted links, no duplicate process codes, and all 7,842 amounts
 and their recorded uncertainty fields preserved.
 
+For Brightway Excel, CSV and TSV, ``--retain-source-biosphere-in DATABASE``
+can retain verified elementary flows that have no older match. It writes
+an explicit link to the named separate source biosphere database, leaving
+name, receiving compartment, unit and amount unchanged. Use it with
+``--force-ecoinvent-downgrade`` and, if omissions are unacceptable,
+``--require-complete-downgrade``. BrightPath does not install that database.
+It must contain the original ecoinvent flow UUIDs. An impact assessment
+method must cover those keys if the flows are to contribute to scores.
+
+With the original linked source files and a separate source biosphere,
+an Excel stress test processed all 27,400 cut-off supplier identities
+and 9,893 elementary-flow identities from 3.13 to 3.12 with no omissions.
+It carried 699 suppliers as foreground processes and retained 226 exchange
+instances involving 50 distinct elementary flows in the source biosphere.
+The workbook read-back verified all 48,525 amounts and resolved the 50
+source keys in an isolated Brightway project. Those 50 are not mapped to
+the older catalog. This is a mixed-release inventory, not a native 3.12
+inventory or a validation of its impact scores.
+
 The activity and product rename tables in the
 `ecoinvent 3.11 Change Report <https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.11/Change%20Report%20v3.11.pdf>`_
 also support older links for specific road, rail and inland water transport

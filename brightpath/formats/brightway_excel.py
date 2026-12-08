@@ -44,7 +44,7 @@ _ACTIVITY_SKIP_FIELDS = {
     "parameters",
     "worksheet name",
 }
-_EXCHANGE_SKIP_FIELDS = {"input", "output"}
+_EXCHANGE_SKIP_FIELDS = {"output"}
 _ACTIVITY_FIELD_ORDER = [
     "reference product",
     "unit",

@@ -15,6 +15,7 @@ from brightpath.background.catalogs import (
     TechnosphereCatalog,
     TechnosphereIdentity,
 )
+from brightpath.core.biosphere_carry import SOURCE_BIOSPHERE, carried_biosphere_link
 from brightpath.core.context import BackgroundContext, BiosphereProfile, TechnosphereProfile
 from brightpath.core.reports import Issue, Severity, StageKind, StageReport
 
@@ -25,6 +26,12 @@ _STAGE = StageKind.BACKGROUND_VALIDATION
 class _Link:
     path: str
     identity: tuple
+    declares_source: bool = False
+    source_binding: tuple[BiosphereProfile, str, str] | None = None
+
+
+def _biosphere_link(path, exchange):
+    return _Link(path, _biosphere_identity(exchange), SOURCE_BIOSPHERE in exchange, carried_biosphere_link(exchange))
 
 
 def validate_background_links(
@@ -116,9 +123,12 @@ def validate_migration_step_links(inventory, profile, provider):
     """Validate an already isolated set of external links for one migration axis."""
     technosphere = isinstance(profile, TechnosphereProfile)
     kinds = {"technosphere", "substitution"} if technosphere else {"biosphere"}
-    identity = _technosphere_identity if technosphere else _biosphere_identity
     links = [
-        _Link(f"datasets[{di}].exchanges[{ei}]", identity(exchange))
+        (
+            _Link(f"datasets[{di}].exchanges[{ei}]", _technosphere_identity(exchange))
+            if technosphere
+            else _biosphere_link(f"datasets[{di}].exchanges[{ei}]", exchange)
+        )
         for di, dataset in enumerate(inventory)
         for ei, exchange in enumerate(dataset.get("exchanges", ()))
         if exchange.get("type") in kinds
@@ -142,7 +152,7 @@ def _collect_links(inventory: list[dict]) -> tuple[list[_Link], list[_Link]]:
             if exchange.get("type") == "technosphere":
                 technosphere.append(_Link(path, _technosphere_identity(exchange)))
             elif exchange.get("type") == "biosphere":
-                biosphere.append(_Link(path, _biosphere_identity(exchange)))
+                biosphere.append(_biosphere_link(path, exchange))
     return technosphere, biosphere
 
 
@@ -228,10 +238,50 @@ def _validate_biosphere(
 
     resolved: list[_Link] = []
     unresolved: list[_Link] = []
+    carried = 0
+    source_catalogs: dict[BiosphereProfile, BiosphereCatalog | None] = {}
     if catalog is not None:
-        resolved = [link for link in links if link.identity in catalog.identities]
-        unresolved = [link for link in links if link.identity not in catalog.identities]
-        issues.extend(_unresolved_biosphere_issue(link, profile) for link in unresolved)
+        for link in links:
+            if not link.declares_source:
+                if link.identity in catalog.identities:
+                    resolved.append(link)
+                else:
+                    unresolved.append(link)
+                    issues.append(_unresolved_biosphere_issue(link, profile))
+                continue
+            binding = link.source_binding
+            if binding and profile.family == "ecoinvent" and binding[0] != profile:
+                source, database, code = binding
+                if source not in source_catalogs:
+                    try:
+                        source_catalog = provider.load_biosphere(source)
+                        source_catalogs[source] = source_catalog if source_catalog.profile == source else None
+                    except (CatalogIntegrityError, CatalogNotFoundError):
+                        source_catalogs[source] = None
+                if (source_catalog := source_catalogs[source]) is not None:
+                    if source_catalog.references.get(link.identity) == code:
+                        carried += 1
+                        issues.append(
+                            Issue(
+                                Severity.WARNING,
+                                "background.biosphere_source_link",
+                                "Verified in the source catalog only. A separate Brightway database is required.",
+                                _STAGE,
+                                path=link.path,
+                                details={"database": database, "source": source.label(), "uuid": code},
+                            )
+                        )
+                        continue
+            unresolved.append(link)
+            issues.append(
+                Issue(
+                    Severity.ERROR,
+                    "background.biosphere_source_link_unverified",
+                    "Could not verify the explicitly carried elementary flow in its source catalog.",
+                    _STAGE,
+                    path=link.path,
+                )
+            )
 
     metrics = _link_metrics(
         total=len(links),
@@ -240,6 +290,9 @@ def _validate_biosphere(
         unchecked=len(links) if catalog is None else 0,
     )
     metrics["catalog"] = _catalog_metrics(catalog_status, catalog)
+    if carried:
+        metrics["carried_source_links"] = carried
+        metrics["validation_coverage"] = (len(resolved) + len(unresolved) + carried) / len(links)
     return issues, metrics
 
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from brightpath.core.biosphere_carry import SOURCE_BIOSPHERE, carried_biosphere_link
 from brightpath.exceptions import ExcelSerializationError
 from brightpath.models import InventoryDocument
 
@@ -34,6 +35,13 @@ def labelled_brightway_data(document: InventoryDocument) -> list[dict]:
                     exchange["database"] = "biosphere"
                 elif kind in {"technosphere", "substitution"} and background:
                     exchange["database"] = background
+            if kind == "biosphere" and SOURCE_BIOSPHERE in exchange:
+                if carried_biosphere_link(exchange) is None:
+                    raise ExcelSerializationError(
+                        "Missing or invalid explicit binding on a carried source biosphere flow."
+                    )
+            else:
+                exchange.pop("input", None)
     return data
 
 

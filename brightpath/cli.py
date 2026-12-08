@@ -170,6 +170,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Carry reachable suppliers absent from the target as foreground processes from local linked EcoSpold2 files.",
     )
+    migrate.add_argument(
+        "--retain-source-biosphere-in",
+        metavar="DATABASE",
+        help="Keep verified unmatched elementary flows linked to a separate, existing Brightway source biosphere database.",
+    )
     _add_source_context_options(migrate)
     _add_common_options(migrate)
     return parser
@@ -419,7 +424,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
     if arguments.local_suppliers is not None and not migration_policy.force_ecoinvent_downgrade:
         raise _UsageError("--local-suppliers requires --force-ecoinvent-downgrade.")
     override_paths = tuple(path.expanduser().resolve() for path in (arguments.downgrade_overrides or ()))
-    if override_paths or arguments.require_complete_downgrade:
+    if override_paths or arguments.require_complete_downgrade or arguments.retain_source_biosphere_in is not None:
         try:
             bundles = []
             for path in override_paths:
@@ -431,6 +436,7 @@ def _run_migrate(arguments: argparse.Namespace) -> int:
                 migration_policy,
                 downgrade_overrides=DowngradeOverrides.combine(*bundles) if bundles else None,
                 require_complete_downgrade=arguments.require_complete_downgrade,
+                retain_source_biosphere_in=arguments.retain_source_biosphere_in,
             )
         except (OSError, TypeError, ValueError) as error:
             raise _UsageError(str(error)) from error
@@ -842,7 +848,9 @@ def _render_operation(payload: dict) -> None:
         for stage in report["stages"]:
             if stage["label"] == "forced ecoinvent downgrade":
                 for axis, counts in stage["metrics"].get("coverage", {}).items():
-                    print(f"{axis} downgrade: {counts['mapped']} mapped, {counts['omitted']} omitted")
+                    carried = counts.get("carried_source", 0)
+                    qualifier = f", {carried} retained from source" if carried else ""
+                    print(f"{axis} downgrade: {counts['mapped']} mapped, {counts['omitted']} omitted{qualifier}")
         for issue in issues:
             location = f" ({issue['path']})" if issue["path"] else ""
             print(f"  [{issue['severity']}] {issue['code']}{location}: {issue['message']}")

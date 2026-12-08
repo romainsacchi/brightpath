@@ -32,6 +32,7 @@ from brightpath.background.uvek_export import apply_uvek_export
 from brightpath.background.uvek_import import apply_reviewed_recipe_biosphere_bindings, apply_uvek_import_recipes
 from brightpath.background.uvek_quality import audit_uvek_supplier_quality
 from brightpath.background.validation import validate_background_links, validate_migration_step_links
+from brightpath.core.biosphere_carry import BRIGHTWAY_CARRY_FORMATS
 from brightpath.core.context import BackgroundContext, BiosphereProfile, InventoryContext, TechnosphereProfile
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.core.reports import (
@@ -131,6 +132,18 @@ def _execute_background_migration(
         )
 
     if policy.force_ecoinvent_downgrade:
+        if policy.retain_source_biosphere_in is not None and (
+            document.context.format.format_id not in BRIGHTWAY_CARRY_FORMATS
+            or policy.retain_source_biosphere_in == document.database_name
+        ):
+            issue = Issue(
+                Severity.ERROR,
+                "migration.source_biosphere_export_unavailable",
+                "Retaining source flows requires a Brightway format and a separate source biosphere database.",
+                StageKind.MIGRATION_PLANNING,
+            )
+            stages.append(StageReport(StageKind.MIGRATION_PLANNING, issues=(issue,)))
+            return _result(document, source, target, policy, stages, committed=False)
         plan = planner(source, target, policy)
         stages.append(plan.report)
         if not plan.executable:

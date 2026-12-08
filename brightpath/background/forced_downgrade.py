@@ -4,10 +4,12 @@ import json
 from collections import Counter
 from dataclasses import replace
 from math import isfinite
+from uuid import UUID
 
 from brightpath.background.catalogs import CatalogIntegrityError, CatalogNotFoundError
 from brightpath.background.downgrade_candidates import DowngradeCandidate, DowngradeCandidates
 from brightpath.background.validation import _biosphere_identity, _technosphere_identity, validate_migration_step_links
+from brightpath.core.biosphere_carry import SOURCE_BIOSPHERE, carried_biosphere_link
 from brightpath.core.reports import Change, Issue, Loss, Severity, StageKind, StageReport
 from brightpath.exceptions import MigrationUnavailableError
 from brightpath.migrations.engine import resolve_migration_route
@@ -123,6 +125,7 @@ def _update_link(exchange, axis, identity, catalog):
     else:
         name, categories, unit = identity
         exchange.update(name=name, categories=categories, unit=unit)
+        exchange.pop(SOURCE_BIOSPHERE, None)
         identifier = catalog.references.get(identity)
         if identifier is not None:
             exchange["uuid"] = identifier
@@ -134,6 +137,32 @@ def _update_link(exchange, axis, identity, catalog):
     # Even exact shared identities can have a different link in the older database.
     exchange.pop("input", None)
     exchange.pop("database", None)
+
+
+def _retain_source_flow(exchange, identity, source_profile, source_references, database, provider):
+    if SOURCE_BIOSPHERE in exchange:
+        existing = carried_biosphere_link(exchange)
+        if existing is None or existing[1] != database:
+            return None
+        source_profile, _database, flow_id = existing
+        try:
+            if _read_catalog(provider, "biosphere", source_profile).references.get(identity) != flow_id:
+                return None
+        except (CatalogIntegrityError, CatalogNotFoundError):
+            return None
+    else:
+        reference = source_references.get(identity)
+        if not reference:
+            return None
+        try:
+            flow_id = str(UUID(reference))
+        except (TypeError, ValueError, AttributeError):
+            return None
+    exchange.update(database=database, input=(database, flow_id), uuid=flow_id)
+    exchange[SOURCE_BIOSPHERE] = f"ecoinvent:{source_profile.version}"
+    if "flow" in exchange:
+        exchange["flow"] = flow_id
+    return {"database": database, "uuid": flow_id, "source_version": source_profile.version}
 
 
 def apply_forced_downgrade(data, source, target, provider, foreground_targets=(), *, policy):
@@ -222,6 +251,29 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
             else:
                 choice = _choose(index, old, axis, maps[axis], source_references[axis].get(old))
             if choice is None:
+                if axis == "biosphere" and policy.retain_source_biosphere_in is not None:
+                    if kept := _retain_source_flow(
+                        exchange,
+                        old,
+                        source.biosphere,
+                        source_references[axis],
+                        policy.retain_source_biosphere_in,
+                        provider,
+                    ):
+                        stats[axis]["carried_source"] += 1
+                        retained.append(exchange)
+                        changes.append(
+                            Change(
+                                "migration.forced_source_biosphere_retained",
+                                "Kept a verified source elementary flow as a separate Brightway database link.",
+                                STAGE,
+                                path,
+                                before=old,
+                                after=old,
+                                details=kept,
+                            )
+                        )
+                        continue
                 stats[axis]["omitted"] += 1
                 losses.append(
                     Loss(
@@ -312,6 +364,20 @@ def apply_forced_downgrade(data, source, target, provider, foreground_targets=()
                     path=axis,
                 )
             )
+    if "biosphere" in stats and stats["biosphere"]["carried_source"]:
+        issues.append(
+            Issue(
+                Severity.WARNING,
+                "migration.forced_source_biosphere_dependency",
+                "Carried source flows are not in the target catalog. The named Brightway database and suitable LCIA "
+                "factors must be provided separately.",
+                STAGE,
+                details={
+                    "database": policy.retain_source_biosphere_in,
+                    "exchanges": stats["biosphere"]["carried_source"],
+                },
+            )
+        )
     return StageReport(
         STAGE,
         label="forced ecoinvent downgrade",

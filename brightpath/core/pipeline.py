@@ -26,6 +26,7 @@ from brightpath.normalization import normalize_inventory
 from brightpath.validation.brightway import validate_brightway_inventory
 
 from .audit import digest_artifact, write_report_sidecar
+from .biosphere_carry import BRIGHTWAY_CARRY_FORMATS, SOURCE_BIOSPHERE
 from .context import BackgroundContext, ContextHint, FormatProfile, InventoryContext
 from .policies import ConversionPolicy, MigrationPolicy, PolicyAction
 from .reports import (
@@ -504,6 +505,25 @@ class InventoryPipeline:
         adapter_options: Mapping[str, Any] | None = None,
     ) -> tuple[InventoryDocument | None, FormatAdapter | None, tuple[StageReport, ...]]:
         stages: list[StageReport] = []
+        if descriptor.format_id not in BRIGHTWAY_CARRY_FORMATS and any(
+            SOURCE_BIOSPHERE in exchange
+            for dataset in document.data
+            if isinstance(dataset.get("exchanges"), list)
+            for exchange in dataset["exchanges"]
+            if isinstance(exchange, Mapping)
+        ):
+            stage = StageReport(
+                StageKind.CONVERSION_PREFLIGHT,
+                issues=(
+                    Issue(
+                        Severity.ERROR,
+                        "format.source_biosphere_binding_unsupported",
+                        "This output format does not preserve the separate Brightway source biosphere link.",
+                        StageKind.CONVERSION_PREFLIGHT,
+                    ),
+                ),
+            )
+            return None, None, (stage,)
         externally_configured_formats = {"ecospold1", "ecospold2", "ilcd"}
         if (
             document.context.format.format_id in externally_configured_formats

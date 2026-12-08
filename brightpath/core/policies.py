@@ -7,6 +7,7 @@ from dataclasses import dataclass, fields
 from enum import Enum
 from typing import Any, Dict, Mapping, Type, TypeVar
 
+from .biosphere_carry import valid_source_biosphere_database
 from .downgrade import DowngradeOverrides
 
 
@@ -136,6 +137,7 @@ class MigrationPolicy(_SerializablePolicy):
     force_ecoinvent_downgrade: bool = False
     downgrade_overrides: DowngradeOverrides | None = None
     require_complete_downgrade: bool = False
+    retain_source_biosphere_in: str | None = None
 
     def __post_init__(self) -> None:
         _coerce_actions(self)
@@ -152,6 +154,12 @@ class MigrationPolicy(_SerializablePolicy):
             raise TypeError("downgrade_overrides must be a DowngradeOverrides.")
         if (overrides is not None or self.require_complete_downgrade) and not self.force_ecoinvent_downgrade:
             raise ValueError("Downgrade overrides and completeness checks require force_ecoinvent_downgrade.")
+        database = self.retain_source_biosphere_in
+        if database is not None:
+            if not self.force_ecoinvent_downgrade:
+                raise ValueError("Retaining source biosphere links requires force_ecoinvent_downgrade.")
+            if not valid_source_biosphere_database(database):
+                raise ValueError("Provide a distinct Brightway source biosphere database name.")
         approvals = self.approved_compatibility_rules
         if not isinstance(approvals, (tuple, list)) or any(
             not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value)
@@ -171,6 +179,8 @@ class MigrationPolicy(_SerializablePolicy):
             snapshot.pop("force_ecoinvent_downgrade")
         if not self.require_complete_downgrade:
             snapshot.pop("require_complete_downgrade")
+        if self.retain_source_biosphere_in is None:
+            snapshot.pop("retain_source_biosphere_in")
         if self.downgrade_overrides is None:
             snapshot.pop("downgrade_overrides")
         else:
