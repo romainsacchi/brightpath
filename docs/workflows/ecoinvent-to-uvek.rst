@@ -14083,6 +14083,42 @@ results are direct emissions per kilogram landfilled.
 `Doka, solid waste composition appendix, Tables A.9 and A.12 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf>`_,
 `Liu et al., leaching tests on natural graphite purification wastes <https://doi.org/10.1007/s11356-022-24298-6>`_.
 
+The source study specifies a 3 km trip by a 40 tonne lorry to the sludge
+landfill. Record 4556 already includes that freight. Its 0.002751 tonne
+kilometres per kilogram of purified graphite equal 0.917 kilograms of
+sludge carried 3 km. A replacement should therefore start at the landfill
+gate and must not add another trip. The source gives neither a wet or dry
+label for the dispatched sludge nor a cement treatment step.
+
+The field of candidate treatments is narrower than the names suggest.
+The native wafer waste landfill includes a calcium-fluoride fraction,
+but it also models a silicon-rich mixture. Both it and the phosphoric
+acid residue service include cement and embedded freight. A read-only
+UVEK EF v3.1 screen gives essentially the same climate score for the
+two services, about 0.30 kg CO₂-equivalent per kilogram received. Their
+freshwater ecotoxicity scores differ by nearly fivefold, at 0.34 and
+1.66 CTUe respectively. The separate residual-landfill operating and
+facility inventories can supply the common landfill burdens without
+importing those waste-specific releases. Together they give about
+0.011 kg CO₂-equivalent per kilogram before solidification, leachate
+and freight, which is not a complete disposal result.
+
+Liu et al.'s separate graphite-sludge sample gives a usable composition
+check. The plotted elemental analysis shows approximately 7% fluorine,
+42% calcium and smaller amounts of manganese and chromium. These are
+approximate composition readings for the tested material, not leachate
+or a wet cake assay for CLIC. The source process's HF input bounds the
+total fluorine available to all its outlets. It does not specify how
+much reaches the landfill. Use a residual landfill model with the
+right moisture basis, stabilization and release assumptions rather
+than scaling the entire wafer or phosphate residue process. Keep the
+disposal link blocked until those assumptions support a defensible
+release estimate. Neither wastewater treatment nor freight needs to
+be added to that landfill service.
+`Engels et al., supplementary Table 7 and transport rows <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`__,
+`Liu et al., Figure 1c, composition of graphite purification sludge <https://www.researchgate.net/figure/Elemental-and-chemical-composition-analysis-of-graphite-tailings-a-b-and_fig1_365803376>`__,
+`Doka, residual landfills, sections 4 and 4.1 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=24>`__.
+
 The RAWCLIC flotation recipe's refined vegetable oil purchase has the same
 dose as pine oil in the source table, which records diesel separately as the
 collector. The audit asks for the intended frother or a documented equivalent
@@ -14100,9 +14136,9 @@ network. The network settles and discharges it to the Ze River and
 receives several graphite plants. Normal domestic wastewater goes to a
 separate treatment plant. The operator's samples represent the combined
 industrial network. The CLIC workbook does not identify this site or
-its receiving water. A proxy for the neutralized stream still needs a
-documented route and a discharge profile applicable to the archived
-case. The fluoride load and dissolved salts differ from those represented
+its receiving water. The approved purification helper uses this route
+and the measured plant outlet as a representative scenario. The fluoride
+load and dissolved salts differ from those represented
 by the native PV cell effluent. For flotation, the Chinese environment
 ministry also documents tailings-water discharges in the Luobei graphite
 district in its 2021 inspection. This supports verifying the actual
@@ -14119,9 +14155,8 @@ would go through on-site and industrial-park treatment before reuse, without
 routine direct discharge. These examples do not establish the fate of the
 original supplier's 2019 wastewater. For flotation, verify whether the
 listed volume denotes water sent to the tailings circuit or a net discharge
-after recirculation. For purification, identify the receiving treatment after
-the lime step and its residual fluoride and dissolved-salt loads. No quantities
-or links change.
+after recirculation. This evidence does not extend the graphite purification
+approval to the flotation link.
 `Luobei development-zone assessment, existing plants, printed p. 196 <https://qxb-img-osscache.qixin.com/qianlima/%E9%BB%91%E9%BE%99%E6%B1%9F%E8%90%9D%E5%8C%97%E7%BB%8F%E6%B5%8E%E5%BC%80%E5%8F%91%E5%8C%BA%E6%80%BB%E4%BD%93%E8%A7%84%EF%BC%882021-2025%E5%B9%B4%EF%BC%89%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%A8%E6%9C%AC%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_285372556_184399985.pdf#page=199>`_,
 `Jixi environmental authority, Didao graphite project, water impacts <https://www.jixi.gov.cn/jixi/c100079/202312/c06_281868.shtml>`_.
 
