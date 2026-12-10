@@ -9,6 +9,10 @@ BrightPath helps LCA practitioners move foreground inventories between Brightway
 SimaPro, openLCA, ecoSpold1, ecoSpold2, and ILCD 1.1 process exchange formats. It can also update links from one ecoinvent
 release to another. Every operation can be checked before the result is used.
 
+BrightPath helps import and export inventories in the [CLIC database](https://clic.psi.ch/).
+[Premise](https://premise.readthedocs.io/en/latest/) also uses BrightPath to
+export scenario inventories to SimaPro and openLCA.
+
 > **Release status — 1.0.0 in preparation**
 >
 > This checkout prepares the first stable release. Public release is pending.
@@ -61,15 +65,13 @@ cannot silently change the database behind your model.
 
 ## Installation
 
-BrightPath requires Python 3.12.
-To test the 1.0.0 candidate, install from this checkout:
+BrightPath requires Python 3.12. Use this command to install it directly from GitHub.
 
 ```bash
-python -m pip install .
+python -m pip install "git+https://github.com/romainsacchi/brightpath.git"
 ```
 
-Once the stable release is published, install it with
-`python -m pip install "brightpath==1.0.0"`. Pin the version for reproducible workflows.
+For reproducible workflows, append `@` followed by a release tag or a full commit SHA to the URL.
 
 Installation includes mandatory `olca-schema` and `pyecospold` dependencies for
 openLCA JSON-LD exchange and ecoSpold1/2 schema validation. No optional extra is needed.

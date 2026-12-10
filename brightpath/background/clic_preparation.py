@@ -89,18 +89,16 @@ def _reviewed_producer_grade_pairs():
 
 
 def matches_reviewed_clic_producer(archived, target):
-    """Check the reference basis of a producer replacing an archived supplier."""
-    if archived == target and not archived[0].startswith("market for "):
-        return (archived, target) in _reviewed_producer_grade_pairs()
+    """Check the reference basis of a producer or explicitly reviewed market."""
+    if (archived, target) in _reviewed_producer_grade_pairs():
+        return bool(target[2]) and archived[3] == target[3]
     return (
         archived[0].startswith("market for ")
         and not target[0].startswith("market for ")
         and bool(target[2])
         and archived[3] == target[3]
-        and (
-            (archived[2] == "RoW" and archived[1] == target[1])
-            or (archived, target) in _reviewed_producer_grade_pairs()
-        )
+        and archived[2] == "RoW"
+        and archived[1] == target[1]
     )
 
 
@@ -122,6 +120,7 @@ def _matching_archived_exchanges(dataset, review, link, *, allow_reversed_sign=F
         and _technosphere_identity(exchange) == identity
         and exchange.get("amount") in recorded_amounts
         and exchange.get("database") == database
+        and ("archived_comment" not in link or exchange.get("comment") == link["archived_comment"])
         and tuple(exchange.get("input") or ()) == input_key
         and not exchange.get("code")
     ]
@@ -200,7 +199,7 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         ((position, exchange),) = matches
         if review.get("restore_treatment_route") is True and not (
             target is not None
-            and identity[0].startswith("market for ")
+            and identity[0].startswith(("market for ", "treatment of "))
             and target[0].startswith("treatment of ")
             and target[3] == identity[3]
             and exchange["amount"] < 0

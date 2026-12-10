@@ -1,7 +1,7 @@
 """Author exact 3.12 supplier changes for the published CLIC inventories."""
 
 import json
-from math import fsum
+from math import fsum, log
 
 from brightpath import DATA_DIR
 from brightpath.background.migration import UVEK_IMPORT_SOURCE
@@ -94,7 +94,11 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "anion charge and the unverified production inputs out of the approval. The 2025 STOWA table "
         "reuses the earlier estimate. The Bradford permit identifies dry-powder line waste routes but "
         "does not report annual production data by grade. The Ma'anshan nonionic line describes a dilute "
-        "product, so its shared utilities do not quantify dry-powder manufacture."
+        "product, so its shared utilities do not quantify dry-powder manufacture. The Lanwan monomer "
+        "trial implies a different solids content from its product schedule. The Zibo powder balance "
+        "reports dryer evaporation whose latent demand is about three times the entire reported "
+        "site energy per powder unit, before allowing for heat recovery. Neither report supplies "
+        "a reconciled dry-nonionic production inventory."
     ),
     **dict.fromkeys(
         (
@@ -137,10 +141,10 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "approving a credit. Keep the signed credit and the two releases unchanged in the archive."
     ),
     ("bp-ed9567d915d3e1af", 3881): (
-        "The BAT4EVER petroleum coke formula combines 0.0075 and 0.55 before dividing by the matte output. "
-        "The second term is not identified separately and makes the purchase about 75 times larger than "
-        "the RAWCLIC matte coke exchange. Confirm the basis and grade of both terms before extending the "
-        "small-charge refinery-gate approval."
+        "Do not reuse the small-charge refinery-gate approval for the larger BAT4EVER purchase. "
+        "The exact archive row has a separate reviewed delivery scenario that preserves the combined "
+        "petroleum coke exchange as published. RAWCLIC lists solid coke separately, so the grade of "
+        "the larger BAT4EVER term remains a foreground review question."
     ),
     ("bp-7532c17fac15ff33", 4496): (
         "Shahraki et al. Table 1 confirms 11.4 kg of sulfuric acid per kilogram of cathode but does not "
@@ -184,6 +188,16 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ("bp-6046387e041ea5c2", 4521): (
         "Chen et al. Table 1 specifies xanthate without a salt, chain length or commercial grade. "
         "The mass reconciles with the archived proxy, but does not establish a sodium ethyl xanthate purchase."
+    ),
+    **dict.fromkeys(
+        (("bp-6046387e041ea5c2", rid) for rid in (4425, 4563, 4627, 5026)),
+        "Tao et al. (10.1016/j.jclepro.2019.117833), Table 2, distinguishes 643 g butyl xanthate from "
+        "77 g ethyl xanthate per tonne of ore. Both quantities scale like the reported electricity and "
+        "match RAWCLIC rows 20 and 22, respectively. The Fankou operating description corroborates the "
+        "separate reagents, and the operator's CN101823023A names both sodium salts in its sulphur circuit. "
+        "The reviewed ethyl exchange alone reuses the South African active-equivalent supplier. The "
+        "separate larger dose is butyl xanthate and remains blocked. Do not assign the ethyl supplier "
+        "to that dose or treat either recorded mass as a measured commercial solution grade.",
     ),
     ("bp-6046387e041ea5c2", 4535): (
         "Cano-Londoño et al. Table 1 identifies a potassium xanthate, not a sodium ethyl product. "
@@ -566,6 +580,18 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "provider, but the exchange notes retain a Swiss location. The original records do not establish the "
         "same wet-mass basis, composition or collection route. Keep these exchanges outside the airport approval. "
         "Evidence: https://data.mendeley.com/datasets/w3gyzc4x5s/1 (original PC and PMMA supply processes).",
+    ),
+    ("bp-b5bf651194b1a5a3", 4301): (
+        "The PTFE inventory identifies municipal incineration, but the 2050 membrane branch treats grams as "
+        "kilograms. The recorded waste includes that inflated membrane contribution. Reconcile the membrane "
+        "quantity without changing the gas diffusion layer before extending the 2040 disposal approval."
+    ),
+    **dict.fromkeys(
+        (("bp-6e0cbc978287095d", rid) for rid in (4283, 4301)),
+        "The GENESIS workbook groups five exchanges under one refrigerant label. The Nafion model underlying "
+        "the three PFSA branches calls for tetrafluoroethylene monomer, not tetrafluoroethane refrigerant. "
+        "Resolve the two PTFE branches separately and correct the 2050 membrane basis before mapping the "
+        "combined exchange. Evidence: https://doi.org/10.1021/acs.est.8b02073 (supporting information, Table S2).",
     ),
     ("bp-0d8a6f1f99941aa5", 4590): (
         "RAWCLIC iron workbook PR4_CrudeSteel_CN, row 103, confirms the coal purchase. "
@@ -2422,6 +2448,70 @@ def reviewed_carma_dismantling_endpoints():
     }
 
 
+def _reviewed_sugarcane_np():
+    """Supply the two crop nutrients with distinct carriers and no double counting."""
+    evidence = [
+        "https://task39.ieabioenergy.com/wp-content/uploads/sites/37/2019/04/"
+        "Task-39-GHS-models-Final-Report-Phase-1.pdf#page=13 (VSB, Table 2)",
+        "https://task39.ieabioenergy.com/wp-content/uploads/sites/37/2023/01/"
+        "Life-Cycle-Inventory-Data-for-Brazilian-Sugarcane-Production.pdf#page=18 (measured rates, Table 3)",
+        "https://www.intechopen.com/chapters/66036 (common straight fertilisers for Brazilian sugarcane)",
+        "https://zenodo.org/records/24278693 (CLIC record 1559, separately declared N, P2O5 and K2O)",
+        "Exact UVEK 2025 regional-storehouse straight fertiliser supplies on nutrient-mass references",
+    ]
+    recipe_id = "clic-brazil-cane-straight-nitrogen"
+    carrier_rates = (
+        ("Urea", 0.78),
+        ("Ammonium nitrate", 0.28),
+        ("Ammonium sulphate", 0.05),
+        ("Calcium ammonium nitrate", 0.01),
+    )
+    total = fsum(rate for _, rate in carrier_rates)
+    n_reason = (
+        "Use the reported straight nitrogen carriers from a Brazilian sugarcane survey, normalised only within "
+        "those carriers. This models the nitrogen demand without importing phosphorus or potassium in a blended "
+        "fertiliser. The paired phosphorus purchase uses straight single superphosphate. Native European "
+        "production and distribution are supply proxies. The archive does not identify the actual blend or "
+        "individual suppliers. Keep the archived nutrient totals, field emissions, and cane transport separate."
+    )
+    return {
+        "bp-c197bb54869c8cb4": {
+            "target": {"recipe_ref": recipe_id},
+            "factor": 1,
+            "reason": n_reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Straight nitrogen fertiliser supply, as N, Brazilian sugarcane scenario",
+                "reference product": "inorganic nitrogen fertiliser, as N",
+                "location": "BR",
+                "unit": "kilogram",
+                "inputs": [
+                    {
+                        **_native(f"{carrier}, as N, at regional storehouse", "RER", "kilogram"),
+                        "type": "technosphere",
+                        "amount": rate / total,
+                    }
+                    for carrier, rate in carrier_rates
+                ],
+                "rationale": n_reason,
+                "evidence": evidence,
+            },
+        },
+        "bp-8efd79139149417d": {
+            "target": _native("Single superphosphate, as P2O5, at regional storehouse", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "Use the widely reported single superphosphate as a straight phosphorus supply proxy, by "
+                "kilogram of P2O5, alongside the separately modelled straight nitrogen carriers. This preserves "
+                "the small phosphate dose without adding nitrogen or relying on the native average with "
+                "unreconciled P2O5 inputs. The native European distributor represents the procurement stage, "
+                "but does not establish the farm's actual Brazilian supply route or carrier mix."
+            ),
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_clic_endpoints():
     """Return the selected targets, reference factors and evidence for these suppliers."""
     gold_frother = {
@@ -2761,6 +2851,17 @@ def reviewed_clic_endpoints():
             ],
         },
         "bp-7c98100789140b22": gold_frother,
+        "bp-13e01da40d1788b2": {
+            "target": _native("Electricity, high voltage, at grid", "NZ", "kilowatt hour"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "The exact 3.12 and UVEK 2025 references each deliver one positive high-voltage kilowatt-hour. "
+                "This checks the reference sign only. The uncorrected native grid is missing geothermal generation "
+                "and is not approved. A quality-ledger alternative supplies the reviewed rail exchange."
+            ),
+            "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 New Zealand high-voltage positive reference outputs"],
+        },
         "bp-fd20caa8e0db4ed8": nickel_surfactant,
         "bp-1fa8a941c3399048": {
             "target": _native(
@@ -3827,7 +3928,9 @@ def reviewed_clic_endpoints():
             ],
         },
         "bp-185cd7e8965b8f82": {
-            "target": _native("Electricity, natural gas, at combined cycle plant, best technology", "RER", "kilowatt hour"),
+            "target": _native(
+                "Electricity, natural gas, at combined cycle plant, best technology", "RER", "kilowatt hour"
+            ),
             "factor": 1,
             "reason": (
                 "The archived 2030 generation portfolio uses German natural-gas combined-cycle power for its gas "
@@ -3978,7 +4081,9 @@ def reviewed_clic_endpoints():
                         "amount": 1,
                     },
                     {
-                        **_native("Transport, freight, lorry, 32t-40t gross weight, fleet average", "RER", "ton kilometer"),
+                        **_native(
+                            "Transport, freight, lorry, 32t-40t gross weight, fleet average", "RER", "ton kilometer"
+                        ),
                         "type": "technosphere",
                         "amount": 20 / 1000,
                     },
@@ -4522,7 +4627,9 @@ def reviewed_clic_endpoints():
             },
         },
         "bp-62002dd49882716c": {
-            "target": _native("Disposal, hazardous waste, 25% water, to hazardous waste incineration", "CH", "kilogram"),
+            "target": _native(
+                "Disposal, hazardous waste, 25% water, to hazardous waste incineration", "CH", "kilogram"
+            ),
             "factor": -1,
             "clear_shared_loss": True,
             "reason": (
@@ -6551,7 +6658,9 @@ def reviewed_clic_endpoints():
             },
         },
         "bp-ccc007a13f79d195": {
-            "target": _native("Disposal, polyethylene/polypropylene products, to municipal waste incineration", "CH", "kilogram"),
+            "target": _native(
+                "Disposal, polyethylene/polypropylene products, to municipal waste incineration", "CH", "kilogram"
+            ),
             "factor": -1,
             "clear_shared_loss": True,
             "reason": (
@@ -8842,6 +8951,8 @@ def reviewed_clic_endpoints():
                 "Exact ecoinvent 3.12 diesel group and native UVEK 2025 European diesel distribution inventory",
             ],
         },
+        **_reviewed_sugarcane_np(),
+        "bp-d868c80bf434286e": _reviewed_yangtze_particleboard(),
         "bp-efc6be17bdeb9fc2": {
             "target": _native("Disposal, sulfidic tailings, off-site", "GLO", "kilogram"),
             "factor": -1,
@@ -18573,6 +18684,93 @@ def reviewed_clic_endpoints():
     reviews.update(_reviewed_mapochs_mine_buildings())
     reviews.update(_reviewed_nmmt_manganese_dioxide())
     reviews.update(_reviewed_hard_carbon_petroleum_bitumen())
+    reviews["bp-0a0e296a60383232"] = {
+        "target": _native("Manganese concentrate, at beneficiation", "GLO", "kilogram"),
+        "factor": 1,
+        "reason": "Verify the positive kilogram reference. The quality ledger only permits the delivered recipe "
+        "for the two reviewed generic concentrate purchases.",
+        "evidence": ["Exact ecoinvent 3.12 cut-off and UVEK 2025 positive concentrate references"],
+    }
+    reviews["bp-b9b0c0c1d15a55d8"] = {
+        "target": _native("Heat, heavy fuel oil, at industrial furnace 1MW", "RER", "megajoule"),
+        "factor": 1,
+        "reason": "Verify the positive useful-heat reference without changing the earlier oil-furnace scopes. "
+        "The quality ledger selects a separate heat mix for the exact CLIC methyl viologen purchase.",
+        "evidence": ["Exact ecoinvent 3.12 cut-off and UVEK 2025 positive heat reference outputs"],
+    }
+    for rid in ("bp-9cddfbd056d6d5ff", "bp-ace092ea8a185721"):
+        reviews[rid] = {
+            "target": _native("Cumene, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": "Verify the positive kilogram reference for cumene. The quality ledger limits approval "
+            "to the two exact branches of the reviewed methyl viologen purchase.",
+            "evidence": ["Exact ecoinvent 3.12 cut-off and UVEK 2025 positive cumene reference outputs"],
+        }
+    for rid in ("bp-a1a310e88f4711a3", "bp-4a226e9f2cd19e1d"):
+        reviews[rid] = {
+            "target": _native("Ethylene, average, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": "Use the positive ethylene reference instead of the distinct ethylene oxide product. "
+            "The quality ledger limits this proxy to the recorded purchase in the methyl viologen inventory.",
+            "evidence": ["Exact ecoinvent 3.12 cut-off and UVEK 2025 positive ethylene reference outputs"],
+        }
+    for rid, name, region in (
+        ("bp-174cb5fcb6c9ef88", "Methylamine, at plant", "RER"),
+        ("bp-049d986e84e0bcff", "2-butanol, at plant", "RER"),
+        ("bp-0be69bf1bb0069c9", "Acetaldehyde, at plant", "RER"),
+        ("bp-b202158ad6b5a7ee", "Acetic anhydride, at plant", "RER"),
+        ("bp-829e0767659389e8", "Benzyl chloride, at plant", "RER"),
+        ("bp-745289f3382b16c9", "Butyrolactone", "GLO"),
+        ("bp-deef647f3e374df9", "Monochlorobenzene, at plant", "RER"),
+        ("bp-4c7282f5a51672c7", "Nitrobenzene, at plant", "RER"),
+        ("bp-979d38887500c26f", "O-dichlorobenzene, at plant", "RER"),
+        ("bp-a3c7180f1d090b09", "P-dichlorobenzene, at plant", "RER"),
+        ("bp-bda914d8ffcc9c5c", "Phosphorous chloride, at plant", "RER"),
+        ("bp-249d4c6701f9b4b9", "Propanal, at plant", "RER"),
+        ("bp-292f7dcf108f8eba", "Phosgene, liquid, at plant", "RER"),
+        ("bp-2caa7c862f82a9b2", "Sodium cyanide, at plant", "RER"),
+        ("bp-dd237ed4a26e592e", "Propylene, at plant", "RER"),
+        ("bp-3f630ebb80a761ed", "Trichloromethane, at plant", "RER"),
+    ):
+        reviews[rid] = {
+            "target": _native(name, region, "kilogram"),
+            "factor": 1,
+            "reason": "Verify the positive commodity reference. The quality ledger limits the plant-gate "
+            "proxy to the exact purchases for which finished-product delivery was screened.",
+            "evidence": ["Exact ecoinvent 3.12 cut-off and UVEK 2025 positive commodity reference outputs"],
+        }
+    for rid, voltage, proxy in (
+        ("bp-97bc34732dc11f2a", "high", "CH"),
+        ("bp-a2e521d9e65f4ff0", "medium", "GLO"),
+        ("bp-c4ab9ed45e7901b6", "high", "CH"),
+        ("bp-d473095afebaa05b", "medium", "GLO"),
+        ("bp-41832ce0dd992809", "high", "CH"),
+        ("bp-955d8965ef81b908", "medium", "GLO"),
+        ("bp-e027c11eade90235", "high", "CH"),
+        ("bp-1b258c6ed43df5f2", "medium", "CH"),
+        ("bp-8ec0a7a2e0cf3d86", "high", "CH"),
+        ("bp-ce118b23c8f8cd5c", "medium", "GLO"),
+        ("bp-4198a19d87d818fa", "high", "CH"),
+        ("bp-80aa08a836e8caf6", "medium", "GLO"),
+        ("bp-7a6f8d929dbde1ab", "high", "CH"),
+        ("bp-905f2bdaa88e6266", "medium", "GLO"),
+    ):
+        reviews[rid] = {
+            "target": _native(f"Electricity, {voltage} voltage, at grid", proxy, "kilowatt hour"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": "Verify the positive kilowatt-hour reference. The generic grid remains blocked. "
+            "The quality ledger restricts the national alternative to the documented rail exchange.",
+            "evidence": ["Exact 3.12 and UVEK 2025 positive grid reference outputs"],
+        }
+    reviews["bp-375f0e7086f58d48"] = {
+        "target": _native("Thermoforming, with calendering", "RER", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": "Verify the positive kilogram reference. The combined process remains blocked. "
+        "Only the standalone sheet-forming recipe is approved for the reviewed GENESIS exchanges.",
+        "evidence": ["Exact 3.12 and UVEK 2025 positive forming-service reference outputs"],
+    }
     return reviews
 
 
@@ -18802,6 +19000,57 @@ def _reviewed_sodium_fluoride_reuse():
                 "https://patents.google.com/patent/CN117342585A/en (dry fluoride-bearing solids returned as reactants)",
                 "Reviewed sodium fluoride supply on a dry NaF mass basis.",
             ],
+        },
+    }
+
+
+def _reviewed_yangtze_particleboard():
+    """Keep manufacturing and finished-panel delivery on the recorded volume basis."""
+    rationale = (
+        "The three Yangtze zinc-concentrate workbooks repeat the same generic uncoated particleboard purchase "
+        "by volume, without a specified wood or resin grade. Represent panel manufacturing with the native "
+        "European average-glue uncoated board. Keep finished-product delivery with a Chinese domestic distribution "
+        "proxy using the Treezo EPD's primary 360.89 km distance and 645 kg panel plus 26.02 kg packaging payload "
+        "per cubic metre. Use a native 26 tonne Euro V diesel lorry as the truck proxy. The manufacturing inventory "
+        "is a technology proxy, not an assumed shipment from Europe. The helper does not reconstruct the global "
+        "market's producer weights or modes and does not add installation, use or retirement."
+    )
+    evidence = [
+        "https://zenodo.org/records/15075067 (Cd, In and Zn workbooks, Yangtze PR2 row 17)",
+        "https://zenodo.org/records/24278693 (records 4425, 4563 and 5026)",
+        "https://www.environdec.com/library/epd27414 (primary product mass, packaging mass and A4 distance)",
+        "https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf (section 4.2)",
+        "Exact UVEK 2025 board production and Euro V lorry references. No ecoinvent inputs or coefficients used.",
+    ]
+    return {
+        "target": {"recipe_ref": "clic-yangtze-delivered-particleboard"},
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": rationale,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Uncoated particleboard, delivered to user, Yangtze supply scenario",
+            "reference product": "particleboard, uncoated",
+            "location": "CN",
+            "unit": "cubic meter",
+            "inputs": [
+                {
+                    **_native("Particleboard, average glue mix, uncoated, at plant", "RER", "cubic meter"),
+                    "type": "technosphere",
+                    "amount": 1,
+                },
+                {
+                    **_native(
+                        "Transport, freight, lorry, diesel, 26t gross weight, 2010, EURO-V, long haul",
+                        "RER",
+                        "ton kilometer",
+                    ),
+                    "type": "technosphere",
+                    "amount": 360.89 * (645 + 26.02) / 1000,
+                },
+            ],
+            "rationale": rationale,
+            "evidence": evidence,
         },
     }
 
@@ -20615,6 +20864,29 @@ def _reviewed_mined_solar_salt():
     sodium_nitrate = 0.60 + potassium_nitrate_moles * 0.0849947
     potassium_chloride = potassium_nitrate_moles * 0.0745513
     separated_chloride_salt = potassium_nitrate_moles * 0.0584428
+    inputs = _mined_nitrate_inputs(sodium_nitrate, potassium_chloride, separated_chloride_salt)
+    return {
+        "target": {"recipe_ref": "clic-chilean-mined-solar-salt"},
+        "clear_shared_loss": True,
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Solar salt, dry sodium and potassium nitrate 60:40, mined, at plant",
+            "reference product": reference_product,
+            "location": "CL",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _mined_nitrate_inputs(
+    sodium_nitrate, potassium_chloride=0, separated_chloride_salt=0, *, finishing_water="Water, river"
+):
+    """Model the mined sodium-nitrate basis, with optional conversion of a share to potash nitrate."""
     nitrate_tonnes = 1_261_277 * 0.537
     iodine_tonnes = 11_374 + 11.84
     nitrate_revenue = nitrate_tonnes * 323
@@ -20660,6 +20932,7 @@ def _reviewed_mined_solar_salt():
                 separated_chloride_salt,
             ),
         )
+        if amount
     ]
     inputs.extend(
         {
@@ -20671,24 +20944,47 @@ def _reviewed_mined_solar_salt():
         }
         for name, amount in (
             ("Water, well, in ground", 0.553 * 365 * 24 * 3600 * mine / 1000),
-            ("Water, river", 4_055_112 * finishing / 1000),
+            (finishing_water, 4_055_112 * finishing / 1000),
         )
     )
+    return inputs
+
+
+def reviewed_mined_sodium_nitrate():
+    """Build the plant-gate sodium nitrate scenario from public operating data."""
+    reason = (
+        "Supply one dry kilogram of sodium nitrate for the solar-tower subsystem, not the 60:40 salt blend. "
+        "Represent commercial mining, pond concentration and crystallisation in northern Chile. The annual report "
+        "identifies the Sur Viejo to Coya Sur route for sodium nitrate, and the technical report places Sur Viejo "
+        "in the Nueva Victoria operation. Apply the reported site-average energy and water, the nitrate share of "
+        "joint nitrate and iodine value, and a concentrate haul on that route. Use native saline inland water for "
+        "the reported Coya Sur brackish surface abstraction. Omit the potassium chloride and salt "
+        "disposal that are specific to the added conversion to potassium nitrate. This models an industrial supply "
+        "route used for thermal storage, not a measured supplier mix, delivery to the tower, or a solar-grade "
+        "assay. Site totals do not separate product grades. Mine land occupation, long-term heap and pond releases, "
+        "and minor ancillary chemicals are not quantified. Native Chilean grid water dominates the water-use "
+        "screen. Keep the exact archived positive purchase mass."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 2098, separate sodium nitrate purchase)",
+        "https://doi.org/10.1016/j.ijhydene.2023.01.234 (solar tower subsystem and thermal storage)",
+        "https://www.sec.gov/Archives/edgar/data/909037/000090903724000033/sqm-20231231.htm"
+        " (2023 commercial sodium nitrate crystallisation and downstream distribution)",
+        "https://www.sec.gov/Archives/edgar/data/909037/000090903724000022/exhibit962_technicalreport.htm"
+        " (sections 1, 14 and 19, concentrate source, haul scenario, output and benchmark values)",
+        "https://cms.sqmnutrition.com/wp-content/uploads/2025/08/Reporte-SQM-YNV-2024_compressed.pdf"
+        " (2023 Nueva Victoria and Coya Sur utilities and crystallised nitrate output)",
+        "https://www.ise.fraunhofer.de/en/research-projects/chile-saltpetre-solar-salt.html"
+        " (use of mined and crystallised sodium nitrate for solar thermal storage)",
+    ]
     return {
-        "target": {"recipe_ref": "clic-chilean-mined-solar-salt"},
-        "clear_shared_loss": True,
-        "factor": 1,
-        "reason": reason,
+        "name": "Sodium nitrate, dry, mined, at plant",
+        "reference product": "sodium nitrate",
+        "location": "CL",
+        "unit": "kilogram",
+        "inputs": _mined_nitrate_inputs(1, finishing_water="Water, salt, sole"),
+        "rationale": reason,
         "evidence": evidence,
-        "recipe": {
-            "name": "Solar salt, dry sodium and potassium nitrate 60:40, mined, at plant",
-            "reference product": reference_product,
-            "location": "CL",
-            "unit": "kilogram",
-            "inputs": inputs,
-            "rationale": reason,
-            "evidence": evidence,
-        },
     }
 
 
@@ -21533,9 +21829,1213 @@ def _reviewed_ronnskar_polyaluminium_chloride():
     }
 
 
+def _reviewed_mineral_sand_reclaimed_water():
+    """Model a cubic metre of recovered process water, not a wastewater disposal service."""
+    reason = (
+        "Gediga et al. report incoming wastewater as a water supply separate from virgin and tap water. "
+        "Treat the incoming volume as non-potable recovered water. Use the Australian mineral sands "
+        "industry's documented ultrafiltration route as a reference for a polishing scenario. Model sand "
+        "filtration and conventional ultrafiltration with Australian electricity and native chemicals "
+        "using published pilot-based quantities. The 96% and 87% recoveries set the inlet volumes for "
+        "the two stages. Incoming secondary effluent carries no upstream sewage-treatment burden under "
+        "the cut-off assumption. The model excludes unquantified local conveyance and capital, cleaning "
+        "citric acid where there is no exact native supplier, and further treatment of residual backwash "
+        "at the existing works. This is a representative supply at the reclamation gate, not a measured "
+        "site balance, potable water, freshwater abstraction, or removal of any foreground discharge. "
+        "Retain the archived magnitude and use the positive volume as supply. Do not map the larger "
+        "outgoing wastewater exchange to this helper."
+    )
+    evidence = [
+        "https://doi.org/10.1007/s11367-019-01619-5 (Gediga et al., Table 2, incoming and outgoing water)",
+        "https://www.water.vic.gov.au/__data/assets/pdf_file/0032/666086/western-region-sustainable-water-strategy.pdf"
+        "#page=109 (Hamilton ultrafiltration and supply to a mineral separation plant)",
+        "https://www.wannonwater.com.au/wp-content/uploads/2024/07/Annual-Report-2017-2018.pdf#page=31"
+        " (observed industrial reuse through late 2017)",
+        "https://doi.org/10.1007/s11367-026-02573-9 (mineral sand concentration water recovery and reuse, section 2.4.2)",
+        "https://doi.org/10.2166/wst.2025.025 (Jährig et al., Table 5, filtration and UF operating data before RO)",
+    ]
+    uf_feed = 1 / 0.87
+    sand_filter_feed = uf_feed / 0.96
+    return {
+        "recipe_id": "clic-mineral-sands-reclaimed-process-water",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Reclaimed process water, for mineral sands, at reclamation plant",
+            "reference product": "reclaimed process water",
+            "location": "AU",
+            "unit": "cubic meter",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    (
+                        "Electricity, medium voltage, at grid",
+                        "AU",
+                        "kilowatt hour",
+                        0.03 * sand_filter_feed + 0.08 * uf_feed,
+                    ),
+                    ("Iron (III) chloride, 40% in H2O, at plant", "CH", "kilogram", 0.005 * 0.40 * sand_filter_feed),
+                    ("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram", 0.0045 * 0.28),
+                    ("Sodium hypochlorite, 15% in H2O, at plant", "RER", "kilogram", 0.0014 * 0.12 / 0.15),
+                )
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_diammonium_phosphate_product():
+    reason = (
+        "The reviewed lignocellulosic ethanol inventories buy the same named diammonium phosphate by kilogram "
+        "of product. Recombine the two UVEK nutrient views of the same European 18-46-0 production and delivery "
+        "system. Use 0.18 kg as N and 0.46 kg as P2O5 per kilogram of product. These links carry complementary "
+        "allocated burdens, not two separate fertiliser purchases. Keep the archived product mass. The native "
+        "regional storehouse replaces the source delivery mix. This does not establish food-grade purity or "
+        "authorize the use of fertiliser-grade material as a precursor to vanadium phosphate."
+    )
+    evidence = [
+        "Exact UVEK 2025 European diammonium phosphate nutrient inventories, product composition and joint allocation.",
+        "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/plantnutrition/fertspecs/en/ (DAP 18-46-0).",
+        "https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/"
+        "methodology.html (combine both allocated nutrients on the DAP product mass basis).",
+        "https://zenodo.org/records/24278693 (CLIC 1568, 1569, 1607 and 1608, purchases by product mass).",
+    ]
+    return {
+        "recipe_id": "clic-diammonium-phosphate-product-rer",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Diammonium phosphate, 18-46-0, at regional storehouse",
+            "reference product": "diammonium phosphate",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {
+                    **_native(f"Diammonium phosphate, as {nutrient}, at regional storehouse", "RER", "kilogram"),
+                    "type": "technosphere",
+                    "amount": amount,
+                }
+                for nutrient, amount in (("N", 0.18), ("P2O5", 0.46))
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def reviewed_nz_high_voltage_grid():
+    """Complete the native New Zealand grid and use locally supported hydro evaporation."""
+    # Native 2025 NZ shares, with a temperate reservoir proxy replacing the Itaipu-based branch.
+    hydro_share = 0.298402558853229
+    generation = (
+        ("Electricity, at cogen 1MWth, wood chips, allocation exergy", "CH", 0.00894335148193449),
+        ("Electricity, at cogen 300kWth, diesel, allocation exergy", "CH", 0.0000406370462218169),
+        ("Electricity, at cogen with biogas engine, allocation exergy", "CH", 0.00601295147033734),
+        ("Electricity, at wind farm", "RER", 0.0800889843676535),
+        ("Electricity, from natural gas", "JP", 0.07670910864842),
+        ("Electricity, hard coal, at power plant", "CN", 0.0313028423096349),
+        ("Electricity, hydropower, at reservoir power plant", "CH", hydro_share),
+        ("Electricity, hydropower, at run-of-river power plant", "RER", hydro_share),
+        ("Electricity, industrial gas, at power plant", "AT", 0.015461233074294),
+        ("Electricity, lignite, at power plant", "GR", 0.0000529032318905439),
+        ("Electricity, production mix photovoltaic, at plant", "NZ", 0.00836913353726533),
+    )
+    generation_per_delivered_kwh = 1.02889685166074
+    geothermal = (1 - fsum(share for _, _, share in generation)) * generation_per_delivered_kwh
+    # Apply the national net-evaporation factor to both hydro shares, minus the evaporation
+    # already in the Swiss storage proxy. The existing run-of-river supplier has no evaporation flow.
+    extra_hydro_evaporation = generation_per_delivered_kwh * hydro_share * (2 * 2.72 * 0.0036 - 0.001751968153)
+    # Power stations only, using the national geothermal category's gas split as a proxy.
+    methane_gwp = 28
+    operational = 444_318_000 / 7_758_000_000
+    methane_share = 101.0 / (376.1 + 101.0)
+    # Argonne's reference flash scenario per installed MW over the same net generation basis.
+    lifetime_kwh = 1_000 * 8_760 * 0.95 * 30
+    reason = (
+        "Keep the native New Zealand generation shares, network, losses and transmission releases. "
+        "The native production mix lacks about 17.6% of its generation, consistent with the national geothermal "
+        "share in 2023. Add the missing net generation, including the existing high-voltage loss once. Use the "
+        "2023 power-station operating emissions, disaggregated using the national geothermal carbon dioxide "
+        "and methane proportions. This split includes direct-use geothermal operations and approximates the "
+        "electricity fleet. Use public flash-plant figures for well and plant construction, freshwater "
+        "consumption and land occupation. They are not a plant census or a basis for local brine, trace "
+        "emissions, maintenance or end-of-life. The native grid's reservoir branch uses Brazilian hydropower "
+        "with 25 cubic metres of evaporation per generated kWh. Use the native Swiss storage hydropower model as "
+        "a temperate proxy. Apply Herath et al.'s New Zealand net evaporation factor to the total hydropower "
+        "share, net of the evaporation already in the storage proxy. Other hydro infrastructure, turbine water, "
+        "return flows and emissions remain proxies. Local inter-basin or marine diversions and explicit "
+        "basin-specific water characterization are not modelled. No natural-release credit or ecoinvent "
+        "operating data is used."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 2681, exact New Zealand high-voltage traction input)",
+        "Exact UVEK 2025 NZ Electricity mix and high-voltage grid (generation deficit and existing losses)",
+        "https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/"
+        "energy-publications-and-technical-papers/energy-in-new-zealand/energy-in-new-zealand-2024/electricity "
+        "(2023 geothermal generation: 7,758 GWh)",
+        "https://www.worldgeothermal.org/pdf/IGAstandard/NZGW/2024/044.pdf#page=4 (Table 2, 444,318 t CO2e)",
+        "https://environment.govt.nz/assets/publications/GhG-Inventory/GHG-Inventory-2025/"
+        "Volume-2-GHG-Inventory-2025-ME1885.pdf (Annex 1, 2023 geothermal CO2 and CH4)",
+        "https://doi.org/10.15121/1148839 (Argonne Matrl_per_MW, flash well, pipework and plant data)",
+        "https://publications.anl.gov/anlpubs/2010/09/67933.pdf (Table 2a, drilling bentonite)",
+        "https://publications.anl.gov/anlpubs/2013/09/101680.pdf (Table 10, operational freshwater)",
+        "https://publications.mygeoenergynow.org/grc/1034273.pdf (Table 2, facility land occupation)",
+        "https://doi.org/10.1016/j.jclepro.2011.05.007 (Herath et al., Table 4, 2.72 m3/GJ net hydro evaporation)",
+        "Exact native CH reservoir, RER run-of-river, and BR reservoir models (evaporation comparison)",
+    ]
+    recipe_id = "clic-nz-high-voltage-grid-geothermal-completion"
+    return {
+        "recipe_id": recipe_id,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Electricity, high voltage, New Zealand, reviewed grid",
+            "reference product": "electricity, high voltage",
+            "location": "NZ",
+            "unit": "kilowatt hour",
+            "inputs": [
+                {
+                    **_native("Transmission network, electricity, high voltage", "CH", "kilometer"),
+                    "type": "technosphere",
+                    "amount": 6.82e-09,
+                },
+                *(
+                    {
+                        **_native(name, region, "kilowatt hour"),
+                        "type": "technosphere",
+                        "amount": share * generation_per_delivered_kwh,
+                    }
+                    for name, region, share in generation
+                ),
+                *(
+                    {"name": name, "type": "biosphere", "categories": [compartment], "unit": unit, "amount": amount}
+                    for name, compartment, unit, amount in (
+                        ("Dinitrogen monoxide", "air", "kilogram", 5e-06),
+                        ("Ozone", "air", "kilogram", 4.5e-06),
+                        ("Heat, waste", "soil", "megajoule", 0.0046789),
+                        ("Heat, waste", "air", "megajoule", 0.088899),
+                        ("Water", "air", "cubic meter", extra_hydro_evaporation),
+                    )
+                ),
+                *(
+                    {
+                        **_native(name, region, unit),
+                        "type": "technosphere",
+                        "amount": geothermal * per_mw / lifetime_kwh,
+                    }
+                    for name, region, unit, per_mw in (
+                        ("Concrete, normal, at plant", "CH", "cubic meter", 159_000 / 2_400),
+                        ("Portland cement, strength class Z 42.5, at plant", "CH", "kilogram", 225_000),
+                        ("Steel, low-alloyed, at plant", "RER", "kilogram", 285_700),
+                        ("Cast iron, at plant", "RER", "kilogram", 1_610),
+                        ("Copper, at regional storage", "RER", "kilogram", 170),
+                        ("Flat glass, uncoated, at plant", "RER", "kilogram", 1_000),
+                        ("Sawnwood, softwood, raw, dried (u=20%), at regional storage", "CH", "kilogram", 10_400),
+                        ("Bentonite, at processing", "DE", "kilogram", 77_000),
+                        ("Diesel, burned in building machine, with particle filter", "GLO", "megajoule", 58_518 * 35.8),
+                        ("Electricity, medium voltage, at grid", "GLO", "kilowatt hour", 1_300),
+                    )
+                ),
+                *(
+                    {
+                        "name": name,
+                        "type": "biosphere",
+                        "categories": list(categories),
+                        "unit": unit,
+                        "amount": geothermal * per_kwh,
+                    }
+                    for name, categories, unit, per_kwh in (
+                        (
+                            "Carbon dioxide, fossil",
+                            ("air", "non-urban air or from high stacks"),
+                            "kilogram",
+                            operational * (1 - methane_share),
+                        ),
+                        (
+                            "Methane, fossil",
+                            ("air", "non-urban air or from high stacks"),
+                            "kilogram",
+                            operational * methane_share / methane_gwp,
+                        ),
+                        (
+                            "Water, well, in ground",
+                            ("natural resource", "in water"),
+                            "cubic meter",
+                            0.0001571195522778628,
+                        ),
+                        (
+                            "Occupation, industrial area",
+                            ("natural resource", "land"),
+                            "square meter-year",
+                            0.32 * 4_046.8564224 / 1_000_000,
+                        ),
+                    )
+                ),
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _rail_delivery_stage(voltage, factor):
+    high = voltage == "high"
+    heat = 3.6 * (factor - 1)
+    # Use native grid heat compartments, scaling their split to the modelled electricity loss.
+    soil_share = 0.0046789 / (0.0046789 + 0.088899) if high else 0.011879 / (0.011879 + 0.014519)
+    inputs = [
+        {
+            **_native(f"Transmission network, electricity, {voltage} voltage", "CH", "kilometer"),
+            "type": "technosphere",
+            "amount": 6.82e-09 if high else 1.86e-08,
+        }
+    ]
+    if not high:
+        inputs.append(
+            {
+                **_native("Sulphur hexafluoride, liquid, at plant", "RER", "kilogram"),
+                "type": "technosphere",
+                "amount": 1.1169e-07,
+            }
+        )
+    return inputs + [
+        {"name": name, "type": "biosphere", "categories": [compartment], "unit": unit, "amount": amount}
+        for name, compartment, unit, amount in (
+            ("Heat, waste", "soil", "megajoule", heat * soil_share),
+            ("Heat, waste", "air", "megajoule", heat * (1 - soil_share)),
+            *(
+                (("Dinitrogen monoxide", "air", "kilogram", 5e-06), ("Ozone", "air", "kilogram", 4.5e-06))
+                if high
+                else (("Sulfur hexafluoride", "air", "kilogram", 1.1169e-07),)
+            ),
+        )
+    ]
+
+
+def _rail_grid_alternatives(location, country, rules, generation, high, medium, rationale, sources):
+    evidence = [
+        *sources,
+        "Exact UVEK 2025 generation references and native voltage delivery templates",
+        "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)",
+    ]
+    reason = rationale + " Preserve the archived country, voltage and delivered kilowatt-hours."
+    high_id = f"clic-{location.lower()}-rail-grid-2022-high-voltage"
+    alternatives = {}
+    for index, (voltage, factor) in enumerate((("high", high), ("medium", medium))):
+        grid_id = f"clic-{location.lower()}-rail-grid-2022-{voltage}-voltage"
+        purchases = generation if index == 0 else [{"recipe": high_id, "amount": factor}]
+        alternatives[rules[index], 2681] = {
+            "recipe_id": grid_id,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": f"Electricity, {voltage} voltage, {country} 2022, at grid",
+                "reference product": f"electricity, {voltage} voltage",
+                "location": location,
+                "unit": "kilowatt hour",
+                "inputs": purchases + _rail_delivery_stage(voltage, factor),
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    return alternatives
+
+
+def reviewed_rail_grid_pairs():
+    """Build independently sourced national grids and reuse the high-voltage mix for medium voltage."""
+    # Hong Kong 2022, APEC gross generation, official imports and CLP's reported nuclear share.
+    # Own use is assumed proportional across the plants when normalising the national mix.
+    hk_imports = 44_452 / 3.6
+    hk_nuclear = 0.34 * 36_090
+    hk_supply = [
+        ("Electricity, hard coal, at power plant", "CN", 12_758),
+        ("Electricity, natural gas, at power plant", "CN", 22_872),
+        ("Electricity, oil, at power plant", "UCTE", 177),
+        ("Electricity, hydropower, at run-of-river power plant", "RER", 2),
+        ("Electricity, production mix photovoltaic, at plant", "CN", 210),
+        ("Electricity, at wind farm", "RER", 1),
+        ("Electricity, at cogen with biogas engine, allocation exergy", "CH", 150),
+        ("Electricity, nuclear, at power plant pressure water reactor", "CN", hk_nuclear),
+        ("Electricity mix", "CN", hk_imports - hk_nuclear),
+    ]
+    hk_total_factor = (36_090 + 10_305) / (36_090 + 10_305 - 1_201 - 10_305 * 0.035)
+    hk_high = 1 / (1 - 0.012)
+    hk_medium = (hk_total_factor / hk_high) ** (log(1.00476748161128) / log(1.00476748161128 * 1.02687764089469))
+
+    # UN Energy Statistics aggregates combustible output. Split it by thermal-fuel input as a proxy.
+    uz_fuels = [
+        ("Electricity, natural gas, at power plant", "RU", 603_101),
+        ("Electricity, hard coal, at power plant", "RU", 18_565),
+        ("Electricity, lignite, at power plant", "GR", 48_407),
+        ("Electricity, oil, at power plant", "UCTE", 9_996 + 66),
+    ]
+    uz_net = 72_572 / 74_268
+    fuel_total = fsum(fuel_tj for _, _, fuel_tj in uz_fuels)
+    uz_supply = [(name, region, uz_net * 67_348 * fuel_tj / fuel_total) for name, region, fuel_tj in uz_fuels] + [
+        ("Electricity, hydropower, at reservoir power plant", "CH", uz_net * 6_484),
+        ("Electricity, production mix photovoltaic, at plant", "CN", uz_net * 436),
+        ("Electricity, natural gas, at power plant", "RU", 3_903.640),  # Turkmenistan imports
+        ("Electricity, hydropower, at reservoir power plant", "CH", 823.202),  # Tajikistan imports
+        ("Electricity mix", "KZ", 4_977 - 3_903.640 - 823.202),  # unallocated import balance
+    ]
+    uz_grid_supply = 72_572 + 4_977 - 2_703
+    uz_total_factor = uz_grid_supply / (uz_grid_supply - 3_380)
+    uz_weight = log(uz_total_factor) / log(1.03420684755929 * 1.0119930879593 * 1.0695009074534)
+    uz_high, uz_medium = 1.03420684755929**uz_weight, 1.0119930879593**uz_weight
+    models = (
+        (
+            "HK",
+            "Hong Kong",
+            ("bp-97bc34732dc11f2a", "bp-a2e521d9e65f4ff0"),
+            hk_supply,
+            hk_high,
+            hk_medium,
+            "Use 2022 local generation and imported power. Assign the CLP reported nuclear share to the Chinese "
+            "pressurised-water plant and the small remaining Mainland import to the native Chinese mix. The two "
+            "utilities' weighted network losses, HK Electric's transmission loss and the native Chinese "
+            "medium-to-low loss split approximate voltage-specific delivery. Native mainland thermal plants "
+            "and other technology proxies do not reproduce Hong Kong site efficiency, cooling, specific fuel "
+            "supply or offshore link infrastructure. The biogas plant represents the small other renewable share.",
+            [
+                "https://www.apec.org/docs/default-source/publications/2026/6/226_ewg_apec-energy-statistics-2023.pdf#page=65 "
+                "(Hong Kong 2022 net-energy balance and electricity generation by source)",
+                "https://www.censtatd.gov.hk/wbr/B1100002/B11000022023AN23/att/en/B11000022023AN23.pdf#page=9 "
+                "(Table 6.4, mainland imports)",
+                "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0327/2023032700210.pdf#page=93 "
+                "(CLP system supply and fuel mix, 2022)",
+                "https://www.clpgroup.com/content/dam/clp-group/channels/sustainability/document/"
+                "sustainability-report/2022/SR2022_APS.pdf.coredownload.pdf#page=18 (CLP 2022 grid loss)",
+                "https://www.hkelectric.com/documents/en/CorporateSocialResponsibility/"
+                "CorporateSocialResponsibility_CDD/Documents/SR2024E.pdf#page=108 "
+                "(HK Electric sent-out energy, transmission and distribution loss, 2022)",
+            ],
+        ),
+        (
+            "UZ",
+            "Uzbekistan",
+            ("bp-c4ab9ed45e7901b6", "bp-d473095afebaa05b"),
+            uz_supply,
+            uz_high,
+            uz_medium,
+            "Use the UN 2022 generation and trade balance. Estimate combustible outputs in proportion to thermal "
+            "fuel inputs and approximate the small other generation category with solar. Pool documented imports "
+            "with domestic net generation before exports, assuming exports carry that same mix. Represent "
+            "Turkmen imports with gas power, Tajik imports with hydropower and the remaining small import "
+            "balance with the Kazakh electricity mix. Allocate the reported total network loss using the native "
+            "Kazakh voltage-stage proportions. Plant efficiency, fuel routes, hydropower operation and voltage "
+            "infrastructure are representative proxies rather than Uzbek or exporter-site inventories.",
+            [
+                "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=9 "
+                "(Uzbekistan 2022 generation, fuels, own use and trade)",
+                "https://wits.worldbank.org/trade/comtrade/en/country/UZB/year/2022/tradeflow/Imports/partner/ALL/"
+                "product/271600 (reported import quantities from Turkmenistan and Tajikistan)",
+                "https://unece.org/sites/default/files/2025-01/Energy%20Connectivity-Uzbekistan%20Policy%20Brief%20.pdf#page=4 "
+                "(Kazakhstan also supplies imports)",
+                "https://unece.org/sites/default/files/2023-11/EN_Energy%20Connectivity%20in%20Central%20Asia_V2.pdf "
+                "(regional generation technologies and grid interconnections)",
+            ],
+        ),
+    )
+    alternatives = {}
+    for location, country, rules, supply, high, medium, rationale, sources in models:
+        by_supplier = {}
+        for name, region, amount in supply:
+            by_supplier[name, region] = by_supplier.get((name, region), 0) + amount
+        supply_sum = fsum(by_supplier.values())
+        generation = [
+            {**_native(name, region, "kilowatt hour"), "type": "technosphere", "amount": amount * high / supply_sum}
+            for (name, region), amount in by_supplier.items()
+        ]
+        alternatives.update(
+            _rail_grid_alternatives(location, country, rules, generation, high, medium, rationale, sources)
+        )
+    return alternatives
+
+
+def _rail_gas_stack(gas_mj):
+    return [
+        {
+            "name": name,
+            "type": "biosphere",
+            "categories": ["air", "urban air close to ground"],
+            "unit": "kilogram",
+            "amount": rate * gas_mj,
+        }
+        # Native UVEK 2025 combined-cycle combustion factors per MJ of gas. Cooling is modelled separately.
+        for name, rate in (
+            ("Acenaphthene", 7.93e-13),
+            ("Acetaldehyde", 8e-10),
+            ("Acetic acid", 1.21e-07),
+            ("Benzene", 9.26e-10),
+            ("Benzo(a)pyrene", 5.29e-13),
+            ("Butane", 9.26e-07),
+            ("Carbon dioxide, fossil", 0.056),
+            ("Carbon monoxide, fossil", 2.2e-06),
+            ("Dinitrogen monoxide", 1e-06),
+            ("Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin", 2.9e-17),
+            ("Ethane", 1.37e-06),
+            ("Formaldehyde", 3.31e-08),
+            ("Hexane", 7.93e-07),
+            ("Mercury II", 3e-11),
+            ("Methane, fossil", 1e-06),
+            ("Nitrogen oxides", 2.55e-05),
+            ("PAH, polycyclic aromatic hydrocarbons", 8e-09),
+            ("Particulate Matter, < 2.5 um", 5e-07),
+            ("Pentane", 1.15e-06),
+            ("Propane", 7.05e-07),
+            ("Propionic acid", 1.6e-08),
+            ("Sulfur dioxide", 5e-07),
+            ("Toluene", 1.5e-09),
+        )
+    ]
+
+
+def reviewed_oman_rail_grid():
+    """Deliver Omani 2022 electricity with its own fuel and a shared two-stage grid."""
+    # MEM net electricity, including the imports within its other-sources row, MWh.
+    gas, diesel, pv, wind, other = 37_175_064.4, 638_414.1, 1_497_873.6, 114_616.0, 1_004_882.8
+    uae_imports = 361_421
+    total = fsum((gas, diesel, pv, wind, other))
+    grid_supply = total - 430_132  # NCSI exports
+    all_losses = grid_supply / (grid_supply - 3_835_000)
+    high = 1 / (1 - 0.016)
+    medium = (all_losses / high) ** (log(1.00694690580042) / log(1.00694690580042 * 1.03948804339068))
+    fuel_per_kwh = 295_890e3 / gas  # UN natural-gas TJ and MEM sent-out MWh for gas
+    gas_kwh = high * (gas + other - uae_imports) / total
+    gas_mj = gas_kwh * fuel_per_kwh
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Natural gas, high pressure, at consumer", "OM", "megajoule", gas_mj),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", gas_mj * 2.2e-12),
+            ("Hydrochloric acid, 30% in H2O, at plant", "RER", "kilogram", gas_mj * 2.5e-06),
+            ("Sodium hydroxide, 50% in H2O, production mix, at plant", "RER", "kilogram", gas_mj * 2e-06),
+            ("Water, decarbonised, at plant", "RER", "kilogram", gas_kwh * 2 * 3.785411784 / 1000),
+            (
+                "Diesel, burned in diesel-electric generating set",
+                "GLO",
+                "megajoule",
+                high * diesel / total * 3.6 / 0.36,
+            ),
+            ("Electricity, production mix photovoltaic, at plant", "IL", "kilowatt hour", high * pv / total),
+            ("Electricity, at wind farm", "RER", "kilowatt hour", high * wind / total),
+            ("Electricity mix", "AE", "kilowatt hour", high * uae_imports / total),
+        )
+    ]
+    # Known plant output in PWP Fig. 10. Use the same cooling proportions for unclassified gas generation.
+    dry_gwh, once_gwh, tower_gwh = 8714 + 6235, 4922 + 3156 + 2327, 7338
+    known_gwh = dry_gwh + once_gwh + tower_gwh
+    once_kwh, tower_kwh = gas_kwh * once_gwh / known_gwh, gas_kwh * tower_gwh / known_gwh
+    once_intake = once_kwh * 37_925 / (744 * 1000)
+    tower_intake = tower_kwh * 14_000 / (1700 * 1000)
+    salt_evaporation = once_intake * 0.01 + tower_kwh * 198 * 3.785411784 / 1_000_000
+    sea_heat = once_intake * 4.0 * 5  # seawater heat capacity and assumed 5 K warming
+    generation += _rail_gas_stack(gas_mj)
+    generation += [
+        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, salt, ocean", ("natural resource", "in water"), "cubic meter", once_intake + tower_intake),
+            ("Water", ("water", "ocean"), "cubic meter", once_intake + tower_intake - salt_evaporation),
+            ("Heat, waste", ("water", "ocean"), "megajoule", sea_heat),
+            ("Heat, waste", ("air", "urban air close to ground"), "megajoule", gas_mj - 3.6 * gas_kwh - sea_heat),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "OM",
+        "Oman",
+        ("bp-41832ce0dd992809", "bp-955d8965ef81b908"),
+        generation,
+        high,
+        medium,
+        "Use 2022 national sent-out generation, UAE imports and national export and loss totals. "
+        "Assume exporters draw proportionally from the pooled supply and that other domestic generation uses gas. "
+        "Use native Omani gas, UN fuel input and native European gas plant infrastructure and combustion. "
+        "The small diesel share uses a native generator at an assumed 36% efficiency. "
+        "Distinguish documented dry, once-through seawater and seawater tower cooling and extrapolate their "
+        "relative output shares to the rest of the gas fleet. Native treated water and published cooling "
+        "benchmarks approximate auxiliaries. Intake per kWh is based on design capacity, not measured annual "
+        "withdrawals. Use a 5 K rise for once-through seawater. Account for saltwater evaporation as the "
+        "difference between ocean withdrawal and return, without a generic freshwater-characterized air flow. "
+        "No plant-specific biocide, desalination co-product or cooling residue inventory is established. "
+        "Use measured transmission losses and the native UAE voltage-stage ratio for remaining distribution losses.",
+        [
+            "https://www.mem.gov.om/Portals/0/Annual%20Report%202022-mem-en.pdf#page=25 (2022 net power by source)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pmq.pdf#page=31 (gas input and total grid loss)",
+            "https://api.ncsi.gov.om/uploads/pdfs/statistical_year_book_2026___issue_54_1778134524.pdf#page=157 "
+            "(MWh imports and exports, 2022)",
+            "https://wits.worldbank.org/trade/comtrade/en/country/OMN/year/2022/tradeflow/Imports/partner/ALL/product/271600 "
+            "(UAE interconnection)",
+            "https://www.omangrid.com/en/Documents/OETC%20Investors%20Presentation%20-%20September%202024.pdf#page=9 "
+            "(2022 transmission loss)",
+            "https://kh.aquaenergyexpo.com/wp-content/uploads/2023/07/Annual-Report-2022-of-Oman-Power-and-Water-Procurement.pdf#page=22 "
+            "(PWP Figure 10, power output by plant)",
+            "https://www.meed.com/sur-ipp/ (Sur air cooling)",
+            "https://cdn.esbinternational.ie/media/docs/default-source/default-document-library/oman-brochure---may-2020.pdf#page=4 "
+            "(Ibri air cooling, Sohar III seawater towers)",
+            "https://repository.tudelft.nl/file/File_8ff45820-1aa1-4340-bd34-47cd4302d2a2#page=20 "
+            "(Sohar design-flow Table 2.1, once-through and tower cooling)",
+            "https://www.idrotec.ae/projects_offshore_marine.html (Barka seawater intake and outfall)",
+            "https://openei.org/datasets/files/969/pub/1748-9326_7_4_045802.pdf (Macknick et al., cooling water benchmarks)",
+        ],
+    )
+
+
+def reviewed_libya_rail_grid():
+    """Deliver Libyan 2022 electricity without treating uncollected bills as lost energy."""
+    total = 34_214 + 719  # UN net domestic output and imports, GWh
+    all_losses = total / (total - 7081)
+    distribution = 1 / (1 - 0.15)  # AfDB approximate technical distribution loss
+    high = all_losses / distribution
+    medium = distribution ** (log(1.01438237936708) / log(1.01438237936708 * 1.08412356716542))
+    gas_mj = high * 311_580 / total
+    gas_kwh = high * (34_214 - 10) * 0.71 / total
+    coastal_kwh = high * (34_214 - 10) * 0.37 / total
+    # Coastal combined-cycle share uses reported historical output as a proxy, not the 2022 capacity share.
+    seawater = coastal_kwh * 11_380 * 3.785411784 / 1_000_000
+    sea_heat = seawater * 4.0 * (34.3 - 27)  # Benghazi cooling-water rise and seawater heat capacity
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Natural gas, high pressure, at consumer", "LY", "megajoule", gas_mj),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", 2.2e-12 * gas_mj),
+            ("Water, decarbonised, at plant", "RER", "kilogram", 2 * 3.785411784 / 1000 * gas_kwh),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", high * 60_161 / total),
+            ("Heavy fuel oil, burned in power plant", "GR", "megajoule", high * 23_046 / total),
+            ("Electricity, production mix photovoltaic, at plant", "IL", "kilowatt hour", high * 10 / total),
+            ("Electricity mix", "EG", "kilowatt hour", high * 530.8 / total),
+            ("Electricity mix", "TN", "kilowatt hour", high * (719 - 530.8) / total),
+        )
+    ]
+    generation += _rail_gas_stack(gas_mj)
+    generation += [
+        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, salt, ocean", ("natural resource", "in water"), "cubic meter", seawater),
+            ("Water", ("water", "ocean"), "cubic meter", seawater * 0.99),
+            ("Heat, waste", ("water", "ocean"), "megajoule", sea_heat),
+            ("Heat, waste", ("air", "urban air close to ground"), "megajoule", gas_mj - 3.6 * gas_kwh - sea_heat),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "LY",
+        "Libya",
+        ("bp-e027c11eade90235", "bp-1b258c6ed43df5f2"),
+        generation,
+        high,
+        medium,
+        "Use the UN 2022 aggregate outputs, fuel inputs, imports and grid loss. Keep native Libyan gas and "
+        "separate diesel and heavy-oil combustion. The gas infrastructure and stack are native technology proxies "
+        "for the gas fleet, not measured single-cycle or combined-cycle releases. The EIA gas output share sets "
+        "the gas thermal balance only. Estimate seawater cooling from earlier reported combined-cycle output, "
+        "a published generic once-through flow and the Benghazi design temperature rise. Use an intake-return "
+        "balance without a freshwater credit. The native heavy-oil proxy retains its own cooling and refinery "
+        "assumptions. The small other output is represented by solar. Use the Egyptian mix for measured Egyptian "
+        "border supply and Tunisia as a regional proxy for the small unallocated import balance, not a claim of "
+        "that bilateral volume. Combine the UN energy loss with AfDB's approximate technical distribution loss. "
+        "Estimate the medium share of distribution from the native Egyptian stage ratio. Neither estimated stage "
+        "represents a measurement. Do not include collection or billing losses as extra electricity or heat.",
+        [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2023/pgl.pdf#page=45 "
+            "(Libya 2022 net generation, fuel input, imports and energy loss)",
+            "https://www.eia.gov/international/content/analysis/countries_long/libya/ "
+            "(independent 2022 fuel-output split and interconnections)",
+            "https://wearevuka.com/wp-content/uploads/2025/06/14h45-James-Wahogo.pdf#page=5 "
+            "(Eastern Africa Power Pool 2022 Egypt-Libya net trade)",
+            "https://www.afdb.org/sites/default/files/documents/projects-and-operations/"
+            "libya_-country_brief_2021-2022_update_and_extension_to_december_2024.pdf#page=13 "
+            "(technical distribution loss, separate from commercial losses)",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC7426709/ (historical combined-cycle share of fleet output)",
+            "https://journals.uob.edu.ly/LyJER/article/download/373/278#page=2 (Benghazi cooling water design)",
+            "https://lafsrj.lafsrj.ly/index.php/JBAS/en/article/view/138 (Benghazi use of seawater)",
+            "https://openei.org/datasets/files/969/pub/1748-9326_7_4_045802.pdf (once-through flow benchmark)",
+        ],
+    )
+
+
+def reviewed_azerbaijan_rail_grid():
+    """Use Azerbaijani 2022 electricity supply and distinguish inland cooling sources."""
+    total = 28_258 + 137  # UN net output and imports, GWh
+    grid_supply = total - 2997
+    loss_factor = grid_supply / (grid_supply - 2186)
+    high = 1 / (1 - 0.015)  # IEA 2019 transmission proxy
+    medium = (loss_factor / high) ** (log(1.0119930879593) / log(1.0119930879593 * 1.0695009074534))
+    hydro, wind, pv, waste = 1595.7, 83.3, 60.9, 205.3  # Ministry gross generation, GWh
+    gross = 28_988.5
+    net_weight = high / total * (28_258 / gross)
+    gas_mj = high * 247_832 / total
+    gas_kwh = net_weight * (gross - fsum((hydro, wind, pv, waste))) * 247_832 / (247_832 + 877 + 4)
+    reservoir = 356.951 + 667.130 + 227.973 + 62.717 + 9.967 + 64.297
+    imports = high * 137 / (total * fsum((96.147, 29.605, 8.766)))
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Natural gas, high pressure, at consumer", "AZ", "megajoule", gas_mj),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", gas_mj * 2.2e-12),
+            ("Water, decarbonised, at plant", "RER", "kilogram", gas_kwh * 2 * 3.785411784 / 1000),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", high * 877 / total),
+            ("Heavy fuel oil, burned in power plant", "GR", "megajoule", high * 4 / total),
+            ("Electricity, hydropower, at reservoir power plant", "CH", "kilowatt hour", net_weight * reservoir),
+            (
+                "Electricity, hydropower, at run-of-river power plant",
+                "RER",
+                "kilowatt hour",
+                net_weight * (hydro - reservoir) + imports * 8.766,
+            ),
+            ("Electricity, at wind farm", "RER", "kilowatt hour", net_weight * wind),
+            ("Electricity, production mix photovoltaic, at plant", "TR", "kilowatt hour", net_weight * pv),
+            (
+                "Electricity from waste, at municipal waste incineration plant",
+                "CH",
+                "kilowatt hour",
+                net_weight * waste,
+            ),
+            ("Electricity mix", "RU", "kilowatt hour", imports * 96.147),
+            ("Electricity mix", "IR", "kilowatt hour", imports * 29.605),
+        )
+    ]
+    gal_per_mwh = 3.785411784 / 1_000_000  # to cubic metres per kWh
+    # Mingachevir steam plant and Janub CCGT, whose source waters and generation are identified.
+    river_through = net_weight * 4342.338 * 36_000 * gal_per_mwh
+    river_evap = net_weight * 4342.338 * 290 * gal_per_mwh
+    river_makeup = net_weight * 5573.874 * 430 / (780 * 1000)
+    # Sumgayit measured output plus two Shimal units at the JICA observed 2020 unit-2 output.
+    caspian_intake = net_weight * (3889.033 + 2 * 2511) * 11_380 * gal_per_mwh
+    surface_heat = 4.0 * 5 * (river_through + caspian_intake)  # screening temperature rise, not monitored
+    cooling_return = river_through - river_evap + 0.22 * river_makeup + 0.99 * caspian_intake
+    generation += _rail_gas_stack(gas_mj)
+    generation += [
+        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, river", ("natural resource", "in water"), "cubic meter", river_through + river_makeup),
+            ("Water, lake", ("natural resource", "in water"), "cubic meter", caspian_intake),
+            ("Water", ("water", "surface water"), "cubic meter", cooling_return),
+            ("Water", ("air",), "cubic meter", river_evap + 0.78 * river_makeup),
+            ("Heat, waste", ("water", "surface water"), "megajoule", surface_heat),
+            ("Heat, waste", ("air", "urban air close to ground"), "megajoule", gas_mj - 3.6 * gas_kwh - surface_heat),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "AZ",
+        "Azerbaijan",
+        ("bp-8ec0a7a2e0cf3d86", "bp-ce118b23c8f8cd5c"),
+        generation,
+        high,
+        medium,
+        "Use 2022 generation, imports, exports and grid losses with local UVEK gas and reported total fuel. "
+        "Scale national gross production shares to net output and assume exports draw proportionally. "
+        "Use native plants for gas-stack and construction proxies, including for non-combined-cycle output. "
+        "Separate documented canal and Kura cooling from the inland brackish Caspian. Use generic physical rates, "
+        "historical Shimal output and other known plant output to estimate the cooling flows, a 5 K temperature rise "
+        "for once-through water and a recirculating makeup-water proxy for Janub. Only freshwater evaporation "
+        "uses the generic water-to-air flow. Lake and surface water are generic inland flow names, "
+        "not a Caspian-specific regional scarcity model. Other plants do not have "
+        "separate cooling estimates. Use native impoundment and diversion electricity proxies. Reservoir "
+        "evaporation is not regionalized since the local measurements do not allocate water between electricity "
+        "and other reservoir functions. Scale Russian, Iranian and Georgian trade shares to total imports; use "
+        "hydropower as the proxy for the small Georgian share. Combine reported network losses with the IEA's "
+        "historical transmission estimate and native Kazakh distribution-stage proportions.",
+        [
+            "https://desapublications.un.org/file/21035/download#page=27 (UN 2022 net output, fuel, trade and losses)",
+            "https://minenergy.gov.az/en/xeberler-arxivi/oten-il-respublikada-elektrik-enerjisi-istehsali-4-faiz-artib "
+            "(total gross electricity generation)",
+            "https://rise.esmap.org/data/files/library/azerbaijan/Renewable%20Energy/"
+            "Azerbaijian_The%20Use%20of%20Renewable%20Energy%20Resources%20in%20Azerbaijan%20_Ministry%20of%20Energy%20of%20Azerbaijan.pdf#page=2 "
+            "(Ministry hydro, wind, solar and waste electricity output)",
+            "https://azerenerji.gov.az/site/assets/files/listofpowerplants2022ENG.pdf#page=1 "
+            "(2022 output, impoundment and diversion technologies)",
+            "https://azerenerji.gov.az/site/assets/files/Scoping_Report_2024_August_Final_clean.pdf#page=118 "
+            "(Azerbaijan TPP freshwater cooling; multipurpose reservoir background)",
+            "https://azerenerji.gov.az/newsdetail/81?language=en (Janub raw cooling/process water design)",
+            "https://www2.jica.go.jp/en/evaluation/pdf/2019_AZB-P3_4_f.pdf#page=12 (Shimal output and Caspian cooling)",
+            "https://www.azernews.az/business/198162.html (Sumgayit and Shimal seawater infrastructure)",
+            "https://doi.org/10.1088/1748-9326/8/1/015031 (gas steam once-through water benchmarks)",
+            "https://openei.org/datasets/files/969/pub/1748-9326_7_4_045802.pdf (other cooling-water benchmarks)",
+            "https://wits.worldbank.org/trade/comtrade/en/country/AZE/year/2022/tradeflow/Imports/partner/ALL/product/271600 "
+            "(2022 country import shares)",
+            "https://esco.ge/en/energy-balance/by-year-1/elektroenergiis-balansi-2022 (Georgia hydro majority)",
+            "https://www.iea.org/reports/azerbaijan-energy-profile/energy-security (historical transmission loss)",
+        ],
+    )
+
+
+def reviewed_nepal_rail_grid():
+    """Use Nepal's near-period grid balance with native generation and delivery proxies."""
+    domestic = 11_064 - 1_543
+    reservoir = 172.753 + 82.69 + 36.2
+    solar = 47  # UN 2022 other generation, represented by the documented grid-connected solar technology.
+    diesel = 0.0325  # FY 2021/22 Hetauda output, GWh
+    exports = 493  # Reported hydropower exports.
+    nepal_hydro = domestic - solar - diesel - exports
+    net_supply = domestic + 1543 - exports
+    high = 1 / (1 - 0.0449)  # Nepali regulator's transmission losses.
+    # Separate the high-to-medium stage from the total distribution balance with adjacent Indian proportions.
+    medium = (1 / (1 - 0.1086)) ** (log(1.01432858410341) / log(1.01432858410341 * 1.08379133805375))
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": high * quantity / net_supply}
+        for name, region, unit, quantity in (
+            ("Electricity, hydropower, at run-of-river power plant", "RER", "kilowatt hour", nepal_hydro - reservoir),
+            (
+                "Electricity, hydropower, at reservoir power plant, alpine region",
+                "RER",
+                "kilowatt hour",
+                reservoir,
+            ),
+            ("Electricity, production mix photovoltaic, at plant", "CN", "kilowatt hour", solar),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel * 3.6 / 0.36),
+            ("Electricity, high voltage, at grid", "IN", "kilowatt hour", 1543),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "NP",
+        "Nepal",
+        ("bp-7a6f8d929dbde1ab", "bp-905f2bdaa88e6266"),
+        generation,
+        high,
+        medium,
+        "Use the utility's fiscal year 2021/22 supply, subtract reported hydro exports from run-of-river output "
+        "and identify storage output by the three Kulekhani stations, including their cascade generation. "
+        "Represent the small solar component by the UN's nearby calendar-year other generation and include "
+        "the reported Hetauda diesel generation with a 36 percent engine efficiency proxy. The native "
+        "run-of-river and alpine reservoir references stand in for Nepali hydropower construction, water "
+        "and land flows, not measurements of those flows. Use native Indian high-voltage electricity for the "
+        "bilateral and exchange imports and the reported Nepal transmission loss. Estimate the medium-voltage "
+        "step from the regulator's distribution balance and the adjacent Indian voltage-stage ratio. The "
+        "reported distribution loss includes accounting and nontechnical effects, so this is a delivered-energy "
+        "proxy rather than a measured technical loss at the rail connection. No Nepal rail operations are inferred.",
+        [
+            "https://ad.neasite.dryicesolutions.net/uploads/shares/annual_report/Annual_Report_2021-22.pdf "
+            "(Nepal Electricity Authority, generation and trade balance, Kulekhani generation, Hetauda output and solar)",
+            "https://api.erc.gov.np/media/documents/KPI.pdf#page=17 (Nepal FY 2021/22 transmission and distribution losses)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pmq.pdf#page=20 "
+            "(Nepal calendar 2022 residual renewable generation)",
+            "https://www.climatenepal.org.np/sites/default/files/doc_resources/shrestha2020%2CElsevier.pdf "
+            "(Kulekhani mountain reservoir and cascade boundary)",
+            "https://cdm.unfccc.int/Reference/catalogue/document?doc_id=000004515 "
+            "(default range for reciprocating engines; 36 percent is an engineering proxy)",
+        ],
+    )
+
+
+def reviewed_bahrain_rail_grid():
+    """Model the 2022 Bahrain public electricity grid without captive generation."""
+    sent_out, supplied, consumed = 18_802, 18_661, 18_293  # EWA electricity balance, GWh
+    native_high, native_medium, native_low = 1.03826371431371, 1.01343096329829, 1.07826829622701
+    share = log(supplied / consumed) / log(native_high * native_medium * native_low)
+    high, medium = native_high**share, native_medium**share
+    gas_mj = high * 5324 * 36 / sent_out  # EWA million Nm3, native UVEK MJ/Nm3
+    tower_share = 4140 / sent_out  # Al Dur II net output
+    tower_makeup = 4876 / (1.025 * 1_524_000)
+    tower_return = 3749 / (1.025 * 1_524_000)
+    coastal_intake = 11_380 * 3.785411784 / 1_000_000
+    seawater = high * (tower_share * tower_makeup + (1 - tower_share) * coastal_intake)
+    return_water = high * (tower_share * tower_return + (1 - tower_share) * 0.99 * coastal_intake)
+    water_heat = high * 4.0 * (tower_share * tower_return * 2.3 + (1 - tower_share) * coastal_intake * 5)
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Natural gas, high pressure, at consumer", "SA", "megajoule", gas_mj),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", gas_mj * 2.2e-12),
+            ("Water, decarbonised, at plant", "RER", "kilogram", high * 2 * 3.785411784 / 1000),
+        )
+    ] + _rail_gas_stack(gas_mj)
+    generation += [
+        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, salt, ocean", ("natural resource", "in water"), "cubic meter", seawater),
+            ("Water", ("water", "ocean"), "cubic meter", return_water),
+            ("Heat, waste", ("water", "ocean"), "megajoule", water_heat),
+            ("Heat, waste", ("air", "urban air close to ground"), "megajoule", gas_mj - 3.6 * high - water_heat),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "BH",
+        "Bahrain",
+        ("bp-4198a19d87d818fa", "bp-80aa08a836e8caf6"),
+        generation,
+        high,
+        medium,
+        "Use the four gas plants supplying the 2022 public network, not the captive aluminium grid. EWA reports "
+        "negative net transfers with Alba and the GCC interconnector. Do not add captive generation or model the "
+        "outgoing net transfers as purchases. Ignore trace distributed solar outside the supply table. "
+        "Use EWA gas estimated for electricity, not total gas for integrated power and desalination, and native "
+        "UVEK energy per normal cubic metre. Use Saudi upstream gas as a regional proxy for Bahrain's largely "
+        "Khuff-based domestic supply and native combined-cycle stack and plant proxies. Field-specific methane, "
+        "gas processing and residual-gas allocation are not resolved. Scale the native Saudi stage loss ratios "
+        "to the public supply-to-sales gap as a proxy for total network losses. "
+        "Use Al Dur II power-only seawater cooling design and a generic once-through coastal benchmark for the other "
+        "stations with marine outfalls. Their actual cooling modes and water volumes are not resolved separately. "
+        "Do not include desalination seawater or brine, and do not classify saline loss as freshwater evaporation. "
+        "Use an illustrative heat split based on the cooling-water estimates, not a measured split or a model "
+        "of heat recovery at the integrated desalination units.",
+        [
+            "https://legacy.ewa.bh/en/AboutUs/AnnualReport/2022.pdf (EWA supply, gas and sales tables, pp. 10, 14, 42)",
+            "https://unfccc.int/sites/default/files/resource/30112025_Bahrain%2527s_BTR1_2024_to_the_UNFCCC_vSubmitted.pdf#page=44 "
+            "(domestic gas, public and captive plant technologies)",
+            "https://tatweerpetroleum.com/wp-content/uploads/other/EN/2022/files/basic-html/page32.html (Khuff supply)",
+            "https://acwapower.com/media/xj5jcwms/al-dur-phase-2-iwpp-esia-volume-4.pdf#page=183 "
+            "(Al Dur II power-only seawater cooling design; marine discharges at the older sites, p. 474)",
+            "https://openei.org/datasets/files/969/pub/1748-9326_7_4_045802.pdf (cooling-water benchmarks)",
+        ],
+    )
+
+
+def reviewed_genesis_sheet_thermoforming():
+    """Represent the separately purchased forming of supplied sheets without calendering."""
+    machine_kwh = 0.71  # Flatau et al., Fig. 5
+    core_share = 0.50  # midpoint of their 40–60% range for plastics processing
+    trim_fraction = 0.05  # GENESIS foreground's 95% material retention assumption
+    trim_grinding_kwh = trim_fraction * 0.503 / 3.36  # industrial trim preparation, kWh per kg fed
+    electricity = machine_kwh / core_share + trim_grinding_kwh
+    reason = (
+        "The enclosure workbook buys its three plastic inputs separately and records a forming service per kilogram fed, "
+        "including a five-percent manufacturing loss in the material quantities. Use one standalone sheet-forming "
+        "service for both scopes without making sheet stock or buying the resin again. Use the independent German "
+        "machine-energy benchmark and a midpoint industry estimate for ancillary electricity, including cooling and "
+        "compressed air. Model separate pre-treatment of the clean trim through grinding and handing it off at cut-off, "
+        "without a recycling credit. The grinding rate is an industrial analogue, not a measurement of the enclosure. "
+        "Assume recirculating machine cooling with heat rejected to air. Tooling, unrelated building loads, unmeasured "
+        "cooling-water makeup, off-site transport and packaging are not quantified. The ENTSO-E grid and treatment "
+        "route are regional engineering proxies, not the aircraft supplier's operating data."
+    )
+    evidence = [
+        "https://www.eeg.tuwien.ac.at/conference/iaee2017/files/paper/462_Flatau_fullpaper_2017-07-01_11-23.pdf#page=7 "
+        "(Fig. 5 forming electricity, section 3 auxiliary share)",
+        "https://www.agroengineering.org/jae/article/download/2148/1515#page=8 "
+        "(Alcas offline thermoforming, commercial trim grinding and recovery measurements)",
+        "https://doi.org/10.1016/j.jclepro.2023.140314 (GENESIS 2040 and 2050 PEMFC enclosure models, Table 10D)",
+        "https://zenodo.org/records/24278693 (the two exact CLIC enclosure forming demands)",
+    ]
+    return {
+        "recipe_id": "clic-genesis-standalone-sheet-thermoforming",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Thermoforming of supplied plastic sheets, enclosure proxy",
+            "reference product": "thermoforming of plastic sheets",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {
+                    **_native("Electricity, medium voltage, production ENTSO-E, at grid", "ENTSO-E", "kilowatt hour"),
+                    "type": "technosphere",
+                    "amount": electricity,
+                },
+                {
+                    "name": "Heat, waste",
+                    "categories": ["air", "urban air close to ground"],
+                    "type": "biosphere",
+                    "unit": "megajoule",
+                    "amount": electricity * 3.6,
+                },
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def reviewed_chile_copper_coal_delivery():
+    """Model the 1998 delivered coal proxy used by the Chilean copper foreground."""
+    rla_yard_kwh = 0.0072  # UVEK regional-storage handling
+    generation = (12_007, 1605, 4161, 16_674, 1062)  # IEA 1998 gross generation, GWh
+    coal, oil, gas, hydro, biomass = generation
+    reservoir = hydro * 10_261.4 / (10_261.4 + 4861.4)  # identified SIC reservoir and river plants
+    grid_kwh = rla_yard_kwh * (3054 - 150) / 2654 / fsum(generation)  # delivered generation per GWh
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            # National steam scenario with proportional removal of the unlocated coking imports.
+            ("Hard coal, at mine", "AU", "kilogram", 0.5128217614306955),
+            ("Hard coal, at mine", "RNA", "kilogram", 0.12973645068900777),
+            ("Hard coal, at mine", "RLA", "kilogram", 0.0817710068961312),
+            ("Hard coal, at mine", "IN", "kilogram", 0.26656740265537554),
+            ("Hard coal, at mine", "US", "kilogram", 0.009085860335120856),
+            ("Hard coal, at mine", "WEU", "kilogram", 1.751799366918754e-05),
+            ("Transport, transoceanic freight ship", "OCE", "ton kilometer", 13.412541952653617),
+            ("Transport, freight, rail, diesel", "US", "ton kilometer", 0.2721398594688098),
+            (
+                "Transport, freight, lorry, diesel, 32t gross weight, 2006, EURO-IV, long haul",
+                "RER",
+                "ton kilometer",
+                0.15,
+            ),
+            ("Electricity, hard coal, at power plant", "ES", "kilowatt hour", grid_kwh * coal),
+            ("Electricity, oil, at power plant", "ES", "kilowatt hour", grid_kwh * oil),
+            ("Electricity, from natural gas", "ES", "kilowatt hour", grid_kwh * gas),
+            (
+                "Electricity, hydropower, at reservoir power plant, alpine region",
+                "RER",
+                "kilowatt hour",
+                grid_kwh * reservoir,
+            ),
+            (
+                "Electricity, hydropower, at run-of-river power plant",
+                "RER",
+                "kilowatt hour",
+                grid_kwh * (hydro - reservoir),
+            ),
+            ("Electricity, at cogen 1MWth, wood chips, allocation exergy", "CH", "kilowatt hour", grid_kwh * biomass),
+        )
+    ]
+    inputs += [
+        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            # Direct handling inventory from native UVEK Hard coal, at regional storage (RLA).
+            ("Arsenic ion", ("water", "ground-"), "kilogram", 4e-11),
+            ("BOD5, Biological Oxygen Demand", ("water", "ground-"), "kilogram", 1e-7),
+            ("COD, Chemical Oxygen Demand", ("water", "ground-"), "kilogram", 1e-7),
+            ("Cadmium II", ("water", "ground-"), "kilogram", 1e-11),
+            ("Chloride", ("water", "ground-"), "kilogram", 2e-6),
+            ("Chromium VI", ("water", "ground-"), "kilogram", 2e-10),
+            ("Copper ion", ("water", "ground-"), "kilogram", 1e-9),
+            ("Heat, waste", ("air", "non-urban air or from high stacks"), "megajoule", 0.0259),
+            ("Iron ion", ("water", "ground-"), "kilogram", 2e-9),
+            ("Lead II", ("water", "ground-"), "kilogram", 2e-10),
+            ("Manganese II", ("water", "ground-"), "kilogram", 2e-7),
+            ("Nickel II", ("water", "ground-"), "kilogram", 4e-10),
+            ("Occupation, industrial area", ("natural resource", "land"), "square meter-year", 0.001),
+            ("Particulate Matter, > 10 um", ("air", "non-urban air or from high stacks"), "kilogram", 0.002),
+            ("Selenium IV", ("water", "ground-"), "kilogram", 2e-10),
+            ("Solids, inorganic", ("water", "ground-"), "kilogram", 1e-5),
+            ("Sulfate", ("water", "ground-"), "kilogram", 4e-5),
+            ("Suspended solids, unspecified", ("water", "ground-"), "kilogram", 0.0001),
+            ("Tin ion", ("water", "ground-"), "kilogram", 2e-10),
+            ("Transformation, from unknown", ("natural resource", "land"), "square meter", 1e-5),
+            ("Transformation, to industrial area", ("natural resource", "land"), "square meter", 1e-5),
+        )
+    ]
+    reason = (
+        "The two Chilean copper purchases come from one national 1998 furnace scenario, not recorded Japanese or Korean "
+        "procurement. Apply the same delivered industrial hard-coal proxy to all version-split shares and retain their masses. "
+        "Use 1998 national imports and domestic production to represent non-coking supply. Proportionally remove the separately "
+        "reported, unlocated coking share from each origin. Use native mine proxies, including India for Indonesia and Australia "
+        "for New Zealand, and one-way seaborne freight to Ventanas and Mejillones plus export rail and assumed 150 km Chilean "
+        "delivery. Include storage and releases using the native RLA coal yard. The yard power uses the 1998 Chilean national "
+        "electricity balance with upstream consumption and distribution losses, not the modern Chilean mix, and splits hydro "
+        "using the identified SIC hydro stations. Regional native technologies proxy the historical plants and black-liquor "
+        "generation. No exact yard, smelter, import contract, coal specification or final route is claimed. Stop before combustion."
+    )
+    evidence = [
+        "https://www.jstage.jst.go.jp/article/shigentosozai/117/4/117_4_271/_pdf#page=2 (Narita national 1998 case)",
+        "https://wits.worldbank.org/trade/comtrade/en/country/CHL/year/1998/tradeflow/Imports/partner/ALL/product/270112 "
+        "(net weights by origin; also 270111 and 270119)",
+        "https://planeamiento.mop.gob.cl/uploads/sites/12/2023/06/Cap_2_caracterizacion.pdf#page=117 "
+        "(domestic tonnage, coking split, thermal import ports)",
+        "https://eneken.ieej.or.jp/data/en/data/pdf/177.pdf#page=11 (Australian export-terminal shares)",
+        "https://github.com/eurostat/searoute (distances between representative ports)",
+        "https://www.oecd.org/content/dam/oecd/en/publications/reports/2001/09/energy-balances-of-non-oecd-countries-2001_g1gh1a98/energy_bal_non-oecd-2001-en-fr.pdf#page=150 "
+        "(IEA 1998 national fuel breakdown and electricity losses)",
+        "https://www.coordinador.cl/wp-content/uploads/2019/10/1990-1999.pdf (1998 station output and hydro classifications)",
+        "UVEK 2025 Hard coal, at regional storage (RLA): handling electricity and direct releases only",
+    ]
+    return {
+        "recipe_id": "clic-chile-1998-hard-coal-delivered",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Hard coal supply, industrial users, Chile 1998, delivered",
+            "reference product": "hard coal",
+            "location": "CL",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_methyl_viologen_non_gas_heat():
+    """Approximate a generic European delivered non-gas heat purchase."""
+    # Eurostat nrg_bal_peh, EU-27 gross derived heat by fuel in 2022, GWh.
+    generation = (
+        ("Heat, hard coal, at cogen, allocation exergy", "ENTSO-E", 117_656 - 24_139 - 1_898),
+        ("Heat, lignite, at cogen, allocation exergy", "ENTSO-E", 24_139 + 1_898),
+        ("Heat, peat, at cogen, allocation exergy", "ENTSO-E", 4_766),
+        ("Heat, light fuel oil, at industrial furnace 1MW", "RER", 7_498),
+        ("Heat, heavy fuel oil, at industrial furnace 1MW", "RER", 3_392),
+        ("Heat, at cogen 1MWth, wood chips, allocation exergy", "CH", 143_071),
+        ("Heat, at cogen with biogas engine, allocation exergy", "CH", 7_266),
+        ("Heat from waste, at municipal waste incineration plant", "CH", 34_045 + 34_743),
+    )
+    covered = sum(quantity for _, _, quantity in generation)
+    # Eurostat nrg_cb_h, 2022 distribution losses relative to inland derived heat demand, TJ.
+    delivered_factor = 1 / (1 - 110_391 / 2_064_900)
+    inputs = [
+        {
+            **_native(name, region, "megajoule"),
+            "type": "technosphere",
+            "amount": delivered_factor * quantity / covered,
+        }
+        for name, region, quantity in generation
+    ]
+    inputs.append(
+        {**_native("Transport, district heat, average", "CH", "megajoule"), "type": "technosphere", "amount": 1}
+    )
+    reason = (
+        "The published foreground purchases two independent heat services and does not specify a site or fuel for "
+        "the purchased non-natural-gas heat. Reconstruct a delivered supply without fossil natural gas from the major "
+        "EU-27 2022 derived-heat fuel categories. The selected coal, peat, oil, solid biomass, biogas and municipal "
+        "waste categories cover about 86 percent of reported output after excluding fossil natural gas. Normalize "
+        "them to one delivered megajoule, leaving the remainder, including non-municipal waste, other recovered heat, "
+        "refinery and steel gases, nuclear and other noncombustible streams, unrepresented. Wood and biogas "
+        "generation use Swiss technology proxies, coal and peat use ENTSO-E cogeneration, and oil uses European "
+        "industrial furnaces. The native waste heat retains UVEK allocation to waste treatment. Apply the reported "
+        "EU average distribution loss once and one native Swiss district heat transport service for pipes and pumps. "
+        "This models an unspecified delivered megajoule, not a measured industrial steam temperature, plant, or "
+        "country-specific supplier. The separate natural-gas heat exchange is unchanged."
+    )
+    evidence = [
+        "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table?lang=en "
+        "(EU-27 gross derived heat by fuel, 2022, GWh, Table 4 in Electricity and heat statistics)",
+        "https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_h/default/table?lang=en "
+        "(EU-27 derived heat supply and national distribution loss, 2022, TJ)",
+        "https://zenodo.org/records/24278693 (CLIC 1362, exact positive non-gas purchase at exchange 192)",
+        "Exact UVEK 2025 fuel-specific heat generation references and Swiss heat network service.",
+    ]
+    return {
+        ("bp-b9b0c0c1d15a55d8", 1362): {
+            "recipe_id": "clic-european-non-gas-delivered-heat-2022",
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Heat, European non-natural-gas supply, delivered, 2022",
+                "reference product": "heat, district or industrial, other than natural gas",
+                "location": "RER",
+                "unit": "megajoule",
+                "inputs": inputs,
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    }
+
+
+def _reviewed_delivered_manganese_concentrate():
+    """Approximate generic concentrate delivery with public manganese trade and routes."""
+    # WITS UN Comtrade HS 260200 imports, 2022. Tonnes and km. Seaways from
+    # searoute 1.6.2, using Gqeberha, Owendo, Milner Bay and Takoradi to Tianjin or Vizag.
+    # Columns: tonnes, sea, electric rail, diesel rail, road and barge.
+    # For China the inbound rail leg is a rounded 550 km scenario, not a customs observation.
+    takoradi_barge = 3.5 * 1.852
+    corridors = (
+        (14_682_000, 14_593, 1_100 + 550, 0, 0, 0),  # South Africa to China
+        (5_103_810, 19_664, 550, 648, 0, 0),  # Gabon to China
+        (4_209_110, 6_877, 550, 0, 13.5, 0),  # Australia to China
+        (2_706_460, 20_318, 550, 0, 92, takoradi_barge),  # Ghana to China
+        (2_163_620, 8_782, 1_100, 0, 480, 0),  # South Africa to India
+        (1_026_190, 13_930, 0, 648, 480, 0),  # Gabon to India
+        (491_073, 7_489, 0, 0, 480 + 13.5, 0),  # Australia to India
+    )
+    # Compare country-reported imports (excluding the duplicate EU aggregate) with
+    # BGS gross mineral production, not the USGS contained-manganese series.
+    trade_proxy = 42_447_998.144 / 54_700_000
+    corridor_total = sum(row[0] for row in corridors)
+    distances = [
+        trade_proxy * sum(row[0] * row[i] for row in corridors) / corridor_total for i in range(1, 6)
+    ]
+    # Approximate the local remainder with the public Balaghat-to-ferroalloy-plant case.
+    distances[3] += (1 - trade_proxy) * 500
+    transport = (
+        ("Transport, transoceanic freight ship", "OCE"),
+        ("Transport, freight, rail, electricity only", "RER"),
+        ("Transport, freight, rail, diesel", "US"),
+        ("Transport, freight, lorry, 16t-32t gross weight, fleet average", "RER"),
+        ("Transport, barge", "RER"),
+    )
+    inputs = [
+        {**_native("Manganese concentrate, at beneficiation", "GLO", "kilogram"), "type": "technosphere", "amount": 1},
+        *[
+            {**_native(name, region, "ton kilometer"), "type": "technosphere", "amount": distance / 1_000}
+            for (name, region), distance in zip(transport, distances, strict=True)
+        ],
+    ]
+    reason = (
+        "The two reviewed CLIC exchanges procure generic manganese concentrate by kilogram. Native UVEK provides the "
+        "same historic world-average beneficiation reference, not a battery-grade salt or specified ore assay. Keep "
+        "that procurement proxy and the recorded mass. Add one public freight scenario for delivery. Seven "
+        "origin-to-China/India trade corridors represent 72 percent of reported imports. Their indicative ocean "
+        "routes and documented or proxied land and barge legs represent traded output, scaled by country-reported "
+        "gross imports relative to BGS gross ore production. The ratio can include re-exports and is not a measured "
+        "global marine share. Use a documented Indian road route as a scenario for local delivery. Use native UVEK "
+        "ocean bulk freight, rail and road proxies and a small barge leg for the Takoradi loading scenario. This "
+        "does not identify the actual mine, processor, transport shares or cathode precursor chemistry. It models "
+        "only the archived delivered concentrate purchase, with no sulfate or metal conversion."
+    )
+    evidence = [
+        "https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2022/tradeflow/Imports/partner/WLD/product/260200 "
+        "(reported global gross import tonnage excluding the EU aggregate)",
+        "https://wits.worldbank.org/trade/comtrade/en/country/CHN/year/2022/tradeflow/Imports/partner/ALL/product/260200 "
+        "(main China origin tonnages)",
+        "https://wits.worldbank.org/trade/comtrade/en/country/IND/year/2022/tradeflow/Imports/partner/ALL/product/260200 "
+        "(main India origin tonnages)",
+        "https://nora.nerc.ac.uk/id/eprint/541620/1/WMP_2020%20to%202024.pdf#page=56 (BGS 2022 gross ore output)",
+        "https://pypi.org/project/searoute/1.6.2/ (approximate port-to-port lengths, not vessel tracking)",
+        "https://www.transnetfreightrail-tfr.net/MediaSafety/Media%20Alerts/03%20April%202023%20-%20Media%20Release%20-%20Manganese%20growth%20volumes%20record.pdf "
+        "(Gqeberha electrified corridor)",
+        "https://disclosures.ifc.org/project-detail/ESRS/49419/setrag-iii (Trans-Gabon export rail corridor)",
+        "https://www.south32.net/docs/default-source/operations/gemco/eastern-leases/eastern-leases-mining-project/eastern-leases-notice-of-intent-%28noi%29-%28april-2014%29.pdf#page=19 "
+        "(GEMCO product haul to Milner Bay)",
+        "https://www.consmin.com/our-business/ghana/manganese/ (Takoradi mine-to-port road distance)",
+        "https://ghamang.com.gh/shipping-operations/ (offshore transfer distance)",
+        "https://invest.teda.gov.cn/contents/2810/103085.html (Tianjin inland rail service to Inner Mongolia and Ningxia)",
+        "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/0710202292854978ApprovedMinutesof14thEACMeetingheldonSeptember29-30%2C2022.pdf#page=57 "
+        "(public domestic and Vizag road-haul scenarios)",
+        "https://zenodo.org/records/24278693 (CLIC records 1325 and 1362, positive generic concentrate exchanges)",
+    ]
+    definition = {
+        "recipe_id": "clic-manganese-concentrate-delivered-trade-2022",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Manganese concentrate, delivered, 2022 trade scenario",
+            "reference product": "manganese concentrate",
+            "location": "GLO",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+    return {("bp-0a0e296a60383232", cid): definition for cid in (1325, 1362)}
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
+    guangdong_steel_reason = (
+        "The Guangdong mine study lists outgoing scrap steel under waste disposal. The archived market is "
+        "predominantly inert landfilling with collection freight. Represent that boundary with native inert "
+        "landfill operation, capacity-allocated construction and a 50 km regional waste-haul proxy. The legacy "
+        "inert landfill model does not inventory waste-specific leachate. The native construction-waste steel "
+        "disposal uses incinerator iron scrap composition and introduces direct leachate, so it is not used. "
+        "The helper simplifies minor treatment routes and does not model scrap recycling, a credit, or actual "
+        "mine-specific disposal distances and emissions. No ecoinvent recipe coefficients are used."
+    )
+    guangdong_steel_evidence = [
+        "https://doi.org/10.1016/j.jclepro.2019.117833 (Tao et al., Table 2, scrap steel under waste disposal)",
+        "https://zenodo.org/records/15075067 (RAWCLIC Guangdong Pb, Cd, In and Zn workbook row 26)",
+        "https://doi.org/10.3390/su12166683 (Guangzhou landfill transport scenario, Table A5)",
+        "https://www.doka.ch/05_InertLandfillsDoka2020.pdf (section 3.8, modelled bulk density)",
+        "Exact UVEK 2025 landfill operation, facility design capacity and 18 tonne lorry references",
+    ]
+    urban_bicycle_reason = (
+        "The published 12 kg conventional bicycle and its transport are Swiss scenarios. Preserve the archived "
+        "fraction of the 17 kg reference bicycle and separate manufacturing delivery. Add one unit of native "
+        "Swiss used-bicycle disposal per reference bicycle, scaled by the same foreground fraction. This uses "
+        "the local end-of-life model for this Swiss use instead of the global disposal mix embedded in the "
+        "ecoinvent producer. Metal recovery and treatment of the remaining fractions follow the native Swiss "
+        "inventory. This does not reproduce global open dumping or burning, nor does it add a recycling credit. "
+        "The separate scooter manufacturing approval and global disposal refusals are unchanged."
+    )
+    urban_bicycle_evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 3132 and 3133 version 1.0.1, Swiss geography, mass and links)",
+        "https://esu-services.ch/fileadmin/download/leuenberger-2010-TwoWheelVehicles.pdf#page=26 "
+        "(Table A.3, Swiss disposal of a conventional 17 kg bicycle)",
+        "https://www.bafu.admin.ch/en/material-recovery-recycling (Swiss metal collection and recovery)",
+        "https://www.bafu.admin.ch/en/used-tyres (Swiss treatment options for bicycle tyres)",
+        "Exact UVEK 2025 bicycle stock, freight and Swiss disposal references.",
+    ]
     inverter_packaging_reason = (
         "The CLIC 5 kW inverter aggregates its two board purchases into one 2.91 kg corrugated-box row. "
         "Table 3.2 specifies 1.06 kg mixed-fibre single-wall corrugated board and 1.85 kg folding boxboard, "
@@ -21861,6 +23361,58 @@ def reviewed_clic_recipe_alternatives():
         "Exact UVEK 2025 sized carbon fibre, liquid epoxy and European medium-voltage grid inventories",
     ]
     return {
+        **reviewed_rail_grid_pairs(),
+        **reviewed_oman_rail_grid(),
+        **reviewed_libya_rail_grid(),
+        **reviewed_azerbaijan_rail_grid(),
+        **reviewed_bahrain_rail_grid(),
+        **reviewed_nepal_rail_grid(),
+        **_reviewed_methyl_viologen_non_gas_heat(),
+        **_reviewed_delivered_manganese_concentrate(),
+        ("bp-13e01da40d1788b2", 2681): reviewed_nz_high_voltage_grid(),
+        ("bp-18181f17b4327024", 4627): {
+            "recipe_id": "clic-guangdong-scrap-steel-inert-landfill",
+            "reason": guangdong_steel_reason,
+            "evidence": guangdong_steel_evidence,
+            "recipe": {
+                "name": "Treatment of scrap steel, inert landfill with Guangdong waste haul",
+                "reference product": "waste steel",
+                "location": "CN",
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+                    for name, region, unit, amount in (
+                        ("Process-specific burdens, inert material landfill", "CH", "kilogram", 1),
+                        ("xx Inert material landfill facility", "CH", "unit", 1 / (450_000 * 2_000)),
+                        (
+                            "Transport, freight, lorry, diesel, 18t gross weight, 2010, EURO-V, long haul",
+                            "RER",
+                            "ton kilometer",
+                            50 / 1000,
+                        ),
+                    )
+                ],
+                "rationale": guangdong_steel_reason,
+                "evidence": guangdong_steel_evidence,
+            },
+        },
+        ("bp-276764d654b95632", 3132): {
+            "recipe_id": "clic-swiss-urban-bicycle-with-retirement",
+            "reason": urban_bicycle_reason,
+            "evidence": urban_bicycle_evidence,
+            "recipe": {
+                "name": "Conventional bicycle, with Swiss retirement and separate delivery",
+                "reference product": "bicycle",
+                "location": "CH",
+                "unit": "unit",
+                "inputs": [
+                    {"recipe": "clic-conventional-bicycle-without-delivery", "amount": 1},
+                    {**_native("Disposal, bicycle", "CH", "unit"), "type": "technosphere", "amount": 1},
+                ],
+                "rationale": urban_bicycle_reason,
+                "evidence": urban_bicycle_evidence,
+            },
+        },
         "bp-b0f12fa5ff39c420": {
             "recipe_id": "clic-collected-average-incineration-residue-landfill",
             "reason": residue_reason,
@@ -21891,12 +23443,28 @@ def reviewed_clic_recipe_alternatives():
             },
         },
         ("bp-aaad45c466e08242", 4714): _reviewed_cerro_matoso_dolime(),
+        **dict.fromkeys(
+            ((rid, 4498) for rid in ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")),
+            reviewed_chile_copper_coal_delivery(),
+        ),
+        **dict.fromkeys(
+            (("bp-375f0e7086f58d48", owner) for owner in (4283, 4301)),
+            reviewed_genesis_sheet_thermoforming(),
+        ),
         ("bp-1d21220403ae07ee", 4505): _reviewed_ronnskar_polyaluminium_chloride(),
         ("bp-6d6bd5e2524913cf", 3882): _reviewed_sodium_sulfide_purchases(),
         ("bp-ac5bc38712aa35c5", 4623): _reviewed_south_china_lead_slag(),
         ("bp-3c10f9aaee8ffe42", 4742): _reviewed_araxa_industrial_effluent(),
         ("bp-3c10f9aaee8ffe42", 4801): _reviewed_mountain_pass_mine_water(),
+        **dict.fromkeys(
+            (("bp-3c10f9aaee8ffe42", owner) for owner in (4975, 4976, 4977, 5037, 5038)),
+            _reviewed_mineral_sand_reclaimed_water(),
+        ),
         ("bp-35c7a09fc71ff9db", 4804): _reviewed_mountain_pass_separation_brine(),
+        **dict.fromkeys(
+            (("bp-1a584938c62a256a", owner) for owner in (1568, 1569, 1607, 1608)),
+            _reviewed_diammonium_phosphate_product(),
+        ),
         ("bp-1386bf062baff22f", 1370): {
             "recipe_id": "clic-five-kw-inverter-paperboard-packaging",
             "reason": inverter_packaging_reason,

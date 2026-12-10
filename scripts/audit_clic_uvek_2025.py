@@ -51,6 +51,7 @@ from scripts.review_clic_supplier_endpoints import (
     reviewed_clic_endpoints,
     reviewed_clic_recipe_alternatives,
     reviewed_electric_road_cable,
+    reviewed_mined_sodium_nitrate,
     reviewed_priority_materials,
 )
 
@@ -91,7 +92,40 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-francini-aluminium-remelting-half-treatment": "f1ba0d5f1a5598d9b789928a0caf8e90a827589dba1f4ee6d15437d28ec54551",
+    "clic-swiss-paper-non-gas-process-heat": "146671c8d8be17ccf68bea3e7b6f1ed36f26fc65c3d31305f5f320f561429fb5",
+    "clic-zambia-high-voltage-electricity-2022": "437bf9e001a358eae086a6a900faa35bc766798b7e06d5c06a5c50feef7456f7",
+    "clic-congo-dr-high-voltage-grid-2022": "ab56eb8dc6626ee07ab0463c82cd412a26e8c1e67d5d365caf33508b7785ea0e",
+    "clic-congo-dr-medium-voltage-grid-2022": "df07c25a66f2a045449fee5443752a3f8938b1395ccff4a44a62fd7506a3b211",
+    "clic-greenbushes-swis-medium-voltage": "c460ad4a0051a8e813d02df7aea7b76a2a0d38aab5e828f68246367abc44485e",
+    "clic-china-aluminium-industry-high-voltage": "844e197138695716c36876803bd99ef4981c4c77b93f667e4a74b1053de5e42f",
+    "clic-milled-unactivated-bentonite-pellet-binder": "76bb7a01247163285262e479765a60639370beb0e38c35b82422eadd3f9d804c",
+    "clic-mt-weld-legacy-diesel-electricity": "5091ad879d6fd41a581ae08f51066ecd85028cd60c5b8098091d9dd8aa330790",
+    "clic-tasmania-2009-10-medium-voltage": "5847d21c7a66684b6e00b731a3abbe4b8b62989dcbd3fd6cb7b27fdbaaedb5a1",
+    "clic-mapochs-za-freight-rail": "34ddce50967d3fe811dd4fa18507068adf0577e5356b9f579b58cd0be6d28540",
+    "uvek-long-oil-alkyd-resin-without-dilution-solvent": "00a3f9c839c3c3f944c981984195a6423872acb933938b8194dd264b8f8493f1",
+    "clic-eucalyptus-ethanol-delivered-vinyl-acetate": "578101d85b2f5fb587f94c0c9d868465296a3e172d31c72479ce0d989b7ccb18",
+    "clic-bat4ever-delivered-petroleum-coke": "e595f29956dd6a92c58fd4359d94227a3726b2ff810fb70d150c4a4a2ce449d9",
+    "clic-bat4ever-delivered-unsorted-iron-scrap": "113f95f5e18899049b2df141a41465a0b052bfa3b6b7dd5ca7f43557f5b32575",
+    "clic-lab-pvc-pipe-recycling-half-treatment": "45f8d4fa8d7eeaa89976d17fd8df1a6156f9e6cfa9ead5c8f48c55d916ff1a44",
+    "clic-bat4ever-dry-polyacrylamide-homopolymer": "207fafb48275b28b9c6a8e244c5bc5fbeb29b0b541316b57f5b45f38b5436131",
+    "clic-anhydrous-citric-acid-european-calcium-route": "7a991647a579bdf07708e9bbe37c48be300a3a8758d3aa6263788ad1c8861a94",
+    # Primary silver reweights only the primary refinery shares in the UVEK stock.
+    "clic-primary-silver-refinery-mix": "a9bc6538886e6a362316f4019a43a197ef9cca586c95ee8d7b0ae8951ae464e7",
+    # ZL3 ingot uses UVEK primary metals and independent composition and melting evidence.
+    "clic-zamak-zl3-primary-ingot": "30b8399eae157aab7be53cf0e578764efd4983190370191423bc132450e47336",
+    # Casting adds foundry inputs from the public BREF to the reviewed ingot helper.
+    "clic-zamak-primary-pressure-die-cast": "cea06161215b33a12b13a225959a7ba76fcda1710f0e112503b319f93aae163c",
+    "clic-ae21-palm-alcohol-public-design": "3c5e6037056c767f249a1abc7a67fcb13c9a5b6be694fe50fd55623193b2c1fa",
+    "clic-barium-oxide-dry-fluidized-bed": "1a61b0f2e218efd85a13c559284505cdd68cd0dd3e6157d8d502e4527e589268",
+    "clic-anhydrous-trisodium-phosphate": "3d8dda6c8fc205e8416ea4d8c065e07bac840e751255a98a76c9c64b957f6ff8",
+    "clic-dimethylamine-public-methylamines": "b01e321251f0dbbf971ec7f610cf266227e6d3fbfb662a98bc316344b1ca1c0d",
     "clic-swiss-tram-track-construction-with-land": "6658a47c386401508283c580272f163d74cd98531156171f0f690bf7614031f6",
+    "clic-swiss-tram-manufacture-and-retirement": "0bee14af33f42cf951c3d8ce45e1ba6111954ed0cc720a4ccdb03e588784903f",
+    "clic-swiss-tram-track-removal-to-aggregate-recycling": "af0bc466f218aa4a20868ccb671530cc7dd0c20ab1271dfe990e6a86d4d4f80e",
+    "clic-anhydrous-aluminium-chloride-zibo-plant-gate": "e47d6b23d83a823af38e9a762a32c162b39d95e0301edd10bddf4eaa09b4b0cf",
+    "clic-gansu-portland-425-backfill-cement": "b265ed85a2bd6a76b5757b27f2bd402bfd44b247657aabc020951d32fff83909",
+    "clic-4n-aluminium-segregation-plant-gate": "2c2b130b417563044dc98b7eb31f23503c69cebf70f77744385aa4df80efb64a",
     "swiss-mineral-wool-collection-to-recycling": "c50dc04e571c11953426375ce9677ef116216e617232caf7e3dc7ddea54fde17",
     "mineral-wool-collected-for-inert-landfill": "13cdfc229dd359f372109d67f5bd7ab692d74d549aabe94c3efb5e2ebe91ba54",
     "spent-wafer-sawing-slurry-recycling-at-facility": "178f7996d38139a94ab6168bb000be38111aa12ea1245e79cd9353ece5fcfde3",
@@ -124,6 +158,12 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-southern-china-medium-voltage-electricity": "b2633d8b22826aed5f908b302354ff9ef59566e8ecd9ce158199a6c1866c95fd",
     "clic-offset-ink-without-diluent": "97c5032c933f057f17d20da43f5b91334dcfa4e2b9224575fa142e4a1c3a76e3",
     "clic-carma-syngas-coarse-olivine": "7c66967b6cd78f699436ac1d219af95c0b975e2301251b28b0f4ac9a17e1c504",
+    "clic-pelamis-specialist-vessel-operations": "565e396d6e768319b07fa033cf41419218ece554c69042b2a6cabfb903b193f6",
+    "clic-caustic-soda-96-percent-flakes": "5a911a531b93ef78109e8d163d15f9a306325d03d2931b02aa9f45929c2f6156",
+    "clic-high-purity-ground-limestone-delivered-cn": "32d3bd062ead53b4b5b7187464ed16508f7c6d6efed88738045f3d3d08ae408c",
+    "clic-spodumene-concentration-reagent-mix": "d98a6db70a3a16753335e189d8dbc2f83b839309e156fdac620b0efcb2e9b992",
+    "clic-ronnskar-metallic-iron-powder": "464e398ff53d4a9e3f0758d57baeac44e7d7f9aa11c926c952bfb1597ecfaead",
+    "clic-ronnskar-pyrite-concentrate": "512eb10db306e8a67ef7bb7e427803a216739ba6b68434cff03050d78cfd374a",
     "landfarming-drilling-waste-doka": "56daad09367e5980a6ee7fb3195ec4ae9df79e7acb414ad85c987ec92366a291",
     "landfarming-pure-wood-ash-doka": "6143bedfc47e6fab3a60eb2360073fdb81c3c7ba5e2c46be58498a0080f79dd7",
     "regional-freight-market-composition-1d952e720b85db0ba6d9": "33cd97cee994efe518c92b1f8f1259116558e16b37fd4626adc0a71a65d999bb",
@@ -175,6 +215,10 @@ REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-aircraft-furnishing-flame-retardant-foam": "63d80b97113c6a93e888667b2d75423e79438b9d9adfde59460092256ae6cb56",
     "clic-araxa-furnace-graphite-electrode": "d91def938cfae3b07829d755936acb4c58c4f74218471689e78e929961d5a4e6",
     "clic-delivered-nca-hydroxide-precursor": "cb2dfb5c7fde80e80dbfe0b26702b6f3940d52a14f4a5d787c32700df90b4dfa",
+    "clic-temco-ferromanganese-slag-stock-handoff": "0c04d38f9651abb3b445d2c4e11ad524bf7373472ac5aa81c6544f290de67411",
+    "clic-cast-house-dross-collection-and-landfill": "81093e4fa7f38cda71f8eb023c58a5bf188337d8ebc2d3993626016cc9347848",
+    "clic-mixed-spent-pot-lining-landfill": "30919ca03fd4284a423a2242a08b64143f72ce5ce709b1d394e9f6f3ecc8298b",
+    "clic-solar-potassium-nitrate-whole-product": "fad764f2d1a793a50580fd2602da8759e93834b43b51474650558969c9636c76",
 }
 UNREVIEWED_HELPER = "audit.helper_provenance_unreviewed"
 FOREGROUND_QUANTITY_REVIEW = "audit.foreground_quantity_review_required"
@@ -950,6 +994,7 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
                 or exchange["amount"] * archived_sign <= 0
                 or (archived_amount is not None and exchange["amount"] != archived_amount)
                 or ("archived_amount" in review and exchange["amount"] != review["archived_amount"])
+                or ("archived_comment" in link and exchange.get("comment") != link["archived_comment"])
             ):
                 raise ValueError(error)
             findings.setdefault(link["consumer_id"], []).append(
@@ -981,7 +1026,8 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
             owner, supplier = revised[rid], latest[supplier_id]
             snapshot, market = owner["inventory_snapshot"], supplier["inventory_snapshot"]
             exchanges = list(snapshot["exchanges"])
-            key = tuple(link["supplier_key"])
+            key = tuple(link["supplier_key"]) if "supplier_key" in link else None
+            archived_key = (market.get("database"), market.get("code"))
             archived, target = tuple(link["archived_identity"]), tuple(link["supplier_identity"])
             error = f"Reviewed foreground binding disagrees with CLIC publication {owner['id']}, exchange {position}."
             if not 0 <= position < len(exchanges) or (rid, position) in positions or rid == supplier_id:
@@ -1016,8 +1062,15 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
                 or demand["amount"] <= 0
                 or _identity(market) != target
                 or target[3] != "kilogram"
-                or key != (market.get("database"), market.get("code"))
-                or not all(key)
+                or (key is not None and (key != archived_key or not all(key)))
+                or (
+                    key is None
+                    and (
+                        all(archived_key)
+                        or review.get("use_published_producer") is not True
+                        or review.get("verified_reference_grade") is not True
+                    )
+                )
                 or len(reference) != 1
                 or _identity(reference[0]) != target
                 or reference[0]["amount"] != 1
@@ -1028,8 +1081,7 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
                 **demand,
                 **dict(zip(FIELDS, target, strict=True)),
                 "product": target[1],
-                "input": list(key),
-                "database": key[0],
+                **({"input": list(key), "database": key[0]} if key is not None else {"database": None}),
             }
             revised[rid] = {
                 **owner,
@@ -1212,6 +1264,14 @@ def apply_reviewed_foreground_biosphere_names(latest, proof, provider):
 
 
 def classify_exchange(row, number, exchange, known_missing, codes, names, catalog, latest):
+    for link in row.get("reviewed_foreground_markets", ()):
+        if (
+            "supplier_key" not in link
+            and link["exchange_index"] == number
+            and tuple(link["supplier_identity"]) == _identity(exchange)
+            and link["archived_amount"] == exchange.get("amount")
+        ):
+            return "foreground", link["supplier_id"]
     if (row["id"], number) in known_missing:
         return "foreground_missing_documented", None
     premise_supplier = names.get(("premise_workbook", row["id"], number))
@@ -1537,6 +1597,7 @@ def reviewed_helper_provenance(resource):
     authored.update(
         (decision["recipe_id"], decision["recipe"]) for decision in reviewed_clic_recipe_alternatives().values()
     )
+    authored["clic-chilean-mined-sodium-nitrate"] = reviewed_mined_sodium_nitrate()
     provenance = {}
     for recipe_id, recipe in resource["recipes"].items():
         if recipe.get("source_input_omissions"):

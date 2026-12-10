@@ -537,7 +537,43 @@ def test_mixed_orthophosphate_does_not_replace_trisodium_phosphate_in_pipe_clean
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(keys, "reject")
+    } == {keys[0]: "reject", keys[1]: "outside_foreground_scope"}
+
+
+def test_anhydrous_trisodium_phosphate_helper_retains_both_cleaner_purchases():
+    rule_id = "bp-efbb41b821c6445a"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    recipe = decision["recipe_alternative"]
+    owners = {tuple(owner["identity"]): owner["code"] for owner in recipe["foregrounds"]}
+    assert len(owners) == 2
+    demand = {**rule(rule_id)["source"], **recipe["exchange_match"], "type": "technosphere"}
+    sheets = []
+    for identity, code in owners.items():
+        foreground_identity = dict(zip(("name", "reference product", "location", "unit"), identity, strict=True))
+        sheets.append(
+            {
+                **foreground_identity,
+                "code": code,
+                "exchanges": [{**foreground_identity, "type": "production", "amount": 1}, demand],
+            }
+        )
+    doc = foreground().replace(data=sheets)
+    original = deepcopy(doc.data)
+    result = execute_background_migration(
+        doc, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    *coatings, helper = result.value.data
+    assert doc.data == original
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-anhydrous-trisodium-phosphate"
+    assert all(coat["exchanges"][1]["amount"] == demand["amount"] for coat in coatings)
+    assert all(coat["exchanges"][1]["input"][1] == helper["code"] for coat in coatings)
+    _, acid, base, water, heat, power, vapour = helper["exchanges"]
+    mass_in = acid["amount"] / 0.85 + base["amount"] / 0.50 + water["amount"]
+    assert mass_in == pytest.approx(1 + vapour["amount"] * 1000)
+    assert heat["amount"] == pytest.approx((1035 * 3 + 125 * 4.6) / 820)
+    assert power["amount"] == pytest.approx(746.014 / 4419.1919)
 
 
 def test_historical_swiss_glass_preserves_each_colour_without_accepting_row_factory_supplies():
@@ -1208,14 +1244,174 @@ def test_bauxite_mine_gate_keeps_shipped_ore_mass_without_adding_delivery():
     assert doc.data == original
 
 
-def test_aluminium_chloride_remains_blocked_without_a_reconciled_dry_salt_inventory():
-    mapping = rule("bp-e3788ef3079fb11f")
-    doc = foreground({**mapping["source"], "type": "technosphere", "amount": 2})
-    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
-    assert not result.succeeded and result.value is doc
-    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert finding.details["disposition"] == "reject"
-    assert "material inputs" in finding.message and "coproduct quantities" in finding.message
+def test_anhydrous_aluminium_chloride_helper_only_matches_the_reviewed_clic_purchase():
+    key = "bp-e3788ef3079fb11f"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (alternative,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert decision["confidence"] == "medium" and decision["alternatives_only"] is True
+    (owner,) = alternative["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    demand = {**rule(key)["source"], "type": "technosphere", **alternative["exchange_match"]}
+    reference = {**identity, "type": "production", "amount": 1}
+    original = foreground().replace(data=[{**identity, "code": owner["code"], "exchanges": [reference, demand]}])
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-anhydrous-aluminium-chloride-zibo-plant-gate"
+    assert converted["exchanges"][1]["amount"] == demand["amount"] == 0.016
+    assert converted["exchanges"][1]["name"] == helper["name"]
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs["Aluminium, primary, at plant"] == pytest.approx(6405.95 / 30000)
+    assert inputs["Chlorine, gaseous, membrane cell, at plant"] == pytest.approx(24469.16 / 30000)
+    assert inputs["Sodium hydroxide, 50% in H2O, membrane cell, at plant"] * 0.50 == pytest.approx(1990 * 0.32 / 30000)
+    assert inputs["Treatment, sewage, to wastewater treatment, class 1"] == pytest.approx(893.04 / 30_000_000)
+    assert "Ammonium chloride, at plant" not in inputs and all(v > 0 for v in inputs.values())
+    chlorine_to_air = sum(
+        e["amount"] for e in helper["exchanges"] if e["type"] == "biosphere" and e["name"] == "Chlorine"
+    )
+    assert chlorine_to_air == pytest.approx(502 / 30_000_000)
+    assert original.data == before
+
+    changed = {**before[0], "exchanges": [reference, {**demand, "amount": 0.017}]}
+    for other in (foreground(demand), original.replace(data=[changed])):
+        blocked = execute_background_migration(other, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+        (finding,) = [
+            issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"
+        ]
+        assert finding.details["rule_id"] == key and finding.details["disposition"] == "outside_foreground_scope"
+
+
+def test_clic_4n_aluminium_models_refining_without_approving_other_liquid_metal_purchases():
+    key = "bp-7eacb18b103a3ef8"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (alternative,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert decision["confidence"] == "medium" and decision["alternatives_only"] is True
+    (owner,) = alternative["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {**rule(key)["source"], "type": "technosphere", **alternative["exchange_match"]}
+    reference = {**identity, "type": "production", "amount": 1}
+    data = {**identity, "code": owner["code"], "exchanges": [reference, demand]}
+    original = foreground().replace(data=[data])
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert converted["exchanges"][1]["name"] == helper["name"]
+    assert converted["exchanges"][1]["amount"] == demand["amount"] == 0.262
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-4n-aluminium-segregation-plant-gate"
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs["Aluminium, primary, liquid, at plant"] == pytest.approx(43721 / 37000)
+    assert inputs["Electricity, medium voltage, at grid"] == pytest.approx((32_733_215 + 0.60 * 132210) / 37_000_000)
+    assert inputs["Natural gas, high pressure, at consumer"] == pytest.approx(4_580_000 * 33.17 / 37_000_000)
+    assert inputs["Aluminium casting, plant"] == pytest.approx(1 / (130e6 * 50))
+    assert all(v > 0 for v in inputs.values())
+    fossil_co2 = sum(
+        e["amount"] for e in helper["exchanges"] if e["type"] == "biosphere" and e["name"] == "Carbon dioxide, fossil"
+    )
+    assert fossil_co2 == pytest.approx(inputs["Natural gas, high pressure, at consumer"] * 0.0561)
+    assert original.data == before
+
+    changed = {**data, "exchanges": [reference, {**demand, "comment": "Ordinary liquid aluminium"}]}
+    for other in (foreground(demand), original.replace(data=[changed])):
+        blocked = execute_background_migration(other, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+        (finding,) = [
+            issue for issue in blocked.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"
+        ]
+        assert finding.details["rule_id"] == key and finding.details["disposition"] == "outside_foreground_scope"
+
+
+@pytest.mark.parametrize(
+    "key, dose, version, methane",
+    [
+        pytest.param("bp-6e90c099a01c27e6", 0.13296779, "2025", "Methane, non-fossil", id="leaching-2025"),
+        pytest.param("bp-6e90c099a01c27e6", 0.13296779, "2026", "Methane, biogenic", id="leaching-2026"),
+        pytest.param("bp-5f43331f2df20f27", 4.357038, "2025", "Methane, non-fossil", id="genesis-cathode-2025"),
+    ],
+)
+def test_clic_anhydrous_citric_acid_keeps_the_dose_and_treatment_boundary(key, dose, version, methane):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (alternative,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert decision["confidence"] == "medium" and decision["alternatives_only"] is True
+    (owner,) = alternative["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {**rule(key)["source"], "type": "technosphere", **alternative["exchange_match"]}
+    reference = {**identity, "type": "production", "amount": 1}
+    data = {**identity, "code": owner["code"], "exchanges": [reference, demand]}
+    original = foreground().replace(data=[data])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    target = TARGET
+    if version == "2026":
+        target = BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))
+    result = execute_background_migration(original, target, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-anhydrous-citric-acid-european-calcium-route"
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert converted["exchanges"][1]["amount"] == demand["amount"] == dose
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs["Sulphuric acid, liquid, at plant"] == pytest.approx(0.940 * 0.94 * 210.139 / 192.124)
+    assert inputs["Disposal, digester sludge, to municipal incineration"] == 0.05
+    flows = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "biosphere"}
+    assert flows["COD, Chemical Oxygen Demand"] == 0.0134
+    assert flows[methane] > 0 and flows["Dinitrogen monoxide"] > 0
+    assert original.data == [data]
+    assert not execute_background_migration(foreground(demand), target, provider, policy).succeeded
+    changed = {**data, "exchanges": [reference, {**demand, "amount": dose * 2}]}
+    blocked = execute_background_migration(original.replace(data=[changed]), target, provider, policy)
+    assert not blocked.succeeded and not blocked.report.changes
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_lab_pvc_recycling_is_not_a_polyethylene_purchase():
+    key = "bp-39114f65226ce281"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (approval,) = [
+        item
+        for item in uvek_quality.reviewed_recipe_alternatives(decision)
+        if any(owner["identity"][0] == "pvc pipe production" for owner in item["foregrounds"])
+    ]
+    assert decision["confidence"] == "medium"
+    (owner,) = approval["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {
+        **rule(key)["source"],
+        "type": "technosphere",
+        "database": "ecoinvent-3.12-cutoff",
+        **approval["exchange_match"],
+    }
+    reference = {**identity, "type": "production", "amount": 1}
+    data = {**identity, "code": owner["code"], "exchanges": [reference, demand]}
+    document = foreground().replace(data=[data])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert converted["exchanges"][1]["amount"] == demand["amount"] == 0.1506
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-lab-pvc-pipe-recycling-half-treatment"
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs == pytest.approx(
+        {
+            "Electricity, medium voltage, at grid": 0.31 * 0.95 * 0.5,
+            "Diesel, burned in building machine, with particle filter": 0.17 * 0.95 * 0.5,
+            "Disposal, plastics conduits PVC as building waste, to municipal waste incineration": 0.05 * 0.5,
+        }
+    )
+    assert document.data == [data]
+    changed = {**data, "exchanges": [reference, {**demand, "amount": 0.3}]}
+    blocked = execute_background_migration(document.replace(data=[changed]), TARGET, provider, policy)
+    assert not blocked.succeeded and not blocked.report.changes
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
 def test_bat4ever_matte_and_recycling_keep_bulk_mineral_purchase_masses():
@@ -1292,9 +1488,242 @@ def test_bat4ever_nickel_mine_keeps_its_purchased_mining_input_but_not_the_wrong
     blocked = execute_background_migration(with_heat, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is with_heat and not blocked.report.changes
     assert any(
-        issue.details.get("rule_id") == "bp-76d7635e77b9989d" and "anthracite" in issue.message
+        issue.details.get("rule_id") == "bp-76d7635e77b9989d"
+        and issue.details.get("disposition") == "outside_foreground_scope"
         for issue in blocked.report.issues
     )
+
+
+def test_bat4ever_small_non_gas_heat_links_keep_the_four_published_demands():
+    key = "bp-76d7635e77b9989d"
+    review = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    assert review["confidence"] == "medium" and review["alternatives_only"]
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    for scope in uvek_quality.reviewed_native_alternatives(review):
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        demand = {**rule(key)["source"], "type": "technosphere", **scope["exchange_match"]}
+        reference = {**identity, "type": "production", "amount": 1}
+        datasets.append({**identity, "code": owner["code"], "exchanges": [reference, demand]})
+    assert sorted(d["exchanges"][1]["amount"] for d in datasets) == [
+        1.25e-6,
+        1.648484848484849e-6,
+        0.014,
+        0.019375,
+    ]
+    original = foreground().replace(data=datasets)
+    before = deepcopy(original.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 4
+    for src, dst in zip(before, result.value.data, strict=True):
+        heat = dst["exchanges"][1]
+        name = "Heat, light fuel oil, at boiler 100kW, average"
+        assert tuple(heat[field] for field in fields) == (name, name, "CH", "megajoule")
+        assert heat["amount"] == src["exchanges"][1]["amount"]
+    assert original.data == before
+    other = foreground(before[0]["exchanges"][1])
+    blocked = execute_background_migration(other, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+
+
+@pytest.mark.parametrize("version", ["2025", "2026"])
+def test_bat4ever_wastewater_keeps_dry_flocculant_dose(version):
+    key = "bp-656e502f8a1766b9"
+    recipe_id = "clic-bat4ever-dry-polyacrylamide-homopolymer"
+    review = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (approval,) = [
+        a
+        for a in uvek_quality.reviewed_recipe_alternatives(review)
+        if a["recipe_id"] == recipe_id and a["exchange_match"]["amount"] == 0.0007 / 51
+    ]
+    (owner,) = approval["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {**rule(key)["source"], "type": "technosphere", **approval["exchange_match"]}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    original = foreground().replace(data=[dataset])
+    before = deepcopy(original.data)
+    target = (
+        TARGET
+        if version == "2025"
+        else BackgroundContext(TechnosphereProfile("uvek", "2026", "cutoff"), BiosphereProfile("uvek", "2026"))
+    )
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, target, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert converted["exchanges"][1]["amount"] == 0.0007 / 51
+    link_names = {e["name"].casefold() for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert any("lorry" in name for name in link_names)
+    assert any("wastewater" in name for name in link_names)
+    assert not any("acrylic acid" in name or "sodium hydroxide" in name for name in link_names)
+    (dust,) = [e for e in helper["exchanges"] if e["type"] == "biosphere"]
+    assert dust["amount"] == pytest.approx(0.00051017 / 0.9)
+    assert original.data == before
+    other = foreground(demand)
+    blocked = execute_background_migration(other, target, provider, policy)
+    assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+
+
+def test_bat4ever_low_case_beneficiation_keeps_the_two_reagents_and_does_not_approve_tailings():
+    acetone, polymer, tailings = "bp-3d4f6646db9a7399", "bp-656e502f8a1766b9", "bp-d6fb992ceeea7782"
+    recipe_id = "clic-bat4ever-dry-polyacrylamide-homopolymer"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    (solvent,) = uvek_quality.reviewed_native_alternatives(decisions[acetone])
+    (flocculant,) = [
+        a
+        for a in uvek_quality.reviewed_recipe_alternatives(decisions[polymer])
+        if a["foregrounds"] == solvent["foregrounds"]
+    ]
+    assert flocculant["recipe_id"] == recipe_id
+    (owner,) = solvent["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    requests = [
+        {**rule(rid)["source"], "type": "technosphere", **approval["exchange_match"]}
+        for rid, approval in ((acetone, solvent), (polymer, flocculant))
+    ]
+    assert [e["amount"] for e in requests] == [0.000496 / 12, pytest.approx(0.014 / 12)]
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *requests],
+    }
+    doc = foreground().replace(data=[dataset])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    _, a, p = converted["exchanges"]
+    assert a["name"] == "Acetone, liquid, at plant" and a["amount"] == requests[0]["amount"]
+    assert p["input"][1] == helper["code"] and p["amount"] == requests[1]["amount"]
+
+    waste = {**rule(tailings)["source"], "type": "technosphere", "amount": -1.8333333333333333}
+    with_waste = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], waste]}])
+    blocked = execute_background_migration(with_waste, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is with_waste
+    assert any(issue.details.get("rule_id") == tailings for issue in blocked.report.issues)
+
+
+@pytest.mark.parametrize("amount", [0.23125, 36], ids=["nickel-matte", "siasteragi-copper"])
+def test_delivered_bulk_sand_is_approved_only_for_the_reviewed_rows(amount):
+    rule_id = "bp-3a72ce530c16c83b"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(decision)
+        if entry["exchange_match"]["amount"] == amount
+    ]
+    (owner,) = approval["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    request = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, request]}
+    doc = foreground().replace(data=[dataset])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    mapped = converted["exchanges"][1]
+    assert mapped["name"] == "Sand, market mix, at regional storage" and mapped["amount"] == amount
+    other_row = {**request, "comment": "A different purchase of bulk sand"}
+    unreviewed = doc.replace(data=[{**dataset, "exchanges": [production, other_row]}])
+    rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unreviewed
+
+
+@pytest.mark.parametrize(
+    "owner_code, amount", [("rawclic-reviewed-0077", 5.2163132e-11), ("rawclic-reviewed-0081", 6.598776e-11)]
+)
+def test_boron_bulk_pvc_preserves_the_total_across_the_version_split(owner_code, amount):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"]["bp-685b410786bd034a"]
+    (owner,) = [owner for owner in decision["foregrounds"] if owner["code"] == owner_code]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    demand = {
+        "name": "market for polyvinylchloride, bulk polymerised",
+        "reference product": "polyvinylchloride, bulk polymerised",
+        "location": "GLO",
+        "unit": "kilogram",
+        "type": "technosphere",
+        "amount": amount,
+    }
+    dataset = {
+        **identity,
+        "code": owner_code,
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    (result,) = converted.value.data
+    amounts = [exc["amount"] for exc in result["exchanges"][1:]]
+    assert all(exc["name"] == "Polyvinylchloride, at regional storage" for exc in result["exchanges"][1:])
+    assert sum(amounts) == pytest.approx(amount, rel=1e-12, abs=0)
+    unrelated = doc.replace(data=[{**dataset, "code": "other-boron-inventory"}])
+    assert not execute_background_migration(unrelated, TARGET, provider, policy).succeeded
+
+
+def test_bat4ever_low_case_matte_retains_delivered_hard_coal_and_unsorted_scrap():
+    coal, scrap = "bp-5ede2be860ad337d", "bp-c4d523bcaba06d16"
+    recipe_id = "clic-bat4ever-delivered-unsorted-iron-scrap"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    (scoped_scrap,) = [
+        a
+        for a in uvek_quality.reviewed_recipe_alternatives(decisions[scrap])
+        if a["recipe_id"] == recipe_id and a["foregrounds"][0]["identity"][2] == "CA"
+    ]
+    (scoped_coal,) = [
+        a
+        for a in uvek_quality.reviewed_native_alternatives(decisions[coal])
+        if a["foregrounds"] == scoped_scrap["foregrounds"]
+    ]
+    (owner,) = scoped_scrap["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    demands = [
+        {**rule(rid)["source"], "type": "technosphere", **a["exchange_match"]}
+        for rid, a in ((coal, scoped_coal), (scrap, scoped_scrap))
+    ]
+    assert [e["amount"] for e in demands] == [0.0103125, 0.184375]
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, *demands]}
+    doc = foreground().replace(data=[dataset])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    matte, *helpers = result.value.data
+    by_recipe = {d["brightpath_conversion"]["recipe_id"]: d for d in helpers}
+    delivered, stock = by_recipe[recipe_id], by_recipe["cutoff-stock-5d2d3e0335d9fe263a14"]
+    _, fuel, steel = matte["exchanges"]
+    assert (fuel["name"], fuel["location"], fuel["amount"]) == ("Hard coal, at regional storage", "US", 0.0103125)
+    assert steel["input"][1] == delivered["code"] and steel["amount"] == 0.184375
+    assert [e["type"] for e in stock["exchanges"]] == ["production"]
+    assert stock["brightpath_conversion"]["zero_burden"]
+    inputs = [e for e in delivered["exchanges"] if e["type"] == "technosphere"]
+    recycled, freight = inputs
+    assert tuple(recycled[k] for k in fields) == tuple(stock[k] for k in fields)
+    assert recycled["amount"] == 1
+    assert freight["amount"] == 0.1 and freight["unit"] == "ton kilometer"
+
+    for i in (1, 2):
+        wrong = deepcopy(dataset)
+        wrong["exchanges"][i]["amount"] *= -1
+        other = doc.replace(data=[wrong])
+        blocked = execute_background_migration(other, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is other
 
 
 def test_bat4ever_generic_incineration_preserves_each_waste_row_and_blocks_unreviewed_signs():
@@ -2636,7 +3065,8 @@ def test_existing_dry_precipitated_carbonate_helper_is_reused_only_for_reviewed_
         load_uvek_technosphere_history(), TechnosphereProfile("ecoinvent", "3.9", "cutoff")
     )
     (archived,) = [r for r in legacy["replace"] if r["id"] == key]
-    assert archived["target"] == {"recipe_ref": "pcc-39-precipitated-carbonate-row-market"}
+    # Older inventories must migrate via 3.12, not use a direct PCC reconstruction.
+    assert archived["reference_flow_sign_review"]["status"] == "unresolved"
     assert archived["technosphere_information_loss"]
 
 
@@ -2950,7 +3380,7 @@ def test_crude_refinery_supply_and_swiss_delivered_fuels_keep_their_product_and_
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(unmatched, "reject")
+    } == {unmatched[0]: "outside_foreground_scope", **dict.fromkeys(unmatched[1:], "reject")}
 
 
 def test_utility_mappings_keep_built_digester_units_and_useful_pellet_heat():
@@ -3161,6 +3591,44 @@ def test_shift6m_cell_links_component_purchases_without_replacing_the_cell():
         for issue in blocked.report.issues
         if issue.details.get("disposition") == "outside_foreground_scope"
     } == {key for key, *_ in cases}
+
+
+@pytest.mark.parametrize(
+    "code,amount",
+    [
+        ("3e4865d0cb7ac7064dcb88493b0c8f54", 0.012073076856742127),
+        ("656491e9e2575304d7eb8143af9266c2", 0.01316276198320862),
+    ],
+    ids=["NVPF", "NaPBA"],
+)
+def test_zhang_sodium_ion_cells_reuse_the_reviewed_separator(code, amount):
+    rule_id = "bp-487660780788dc2f"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    (owner,) = (entry for entry in decision["foregrounds"] if entry["code"] == code)
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    dataset = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    (out,) = result.value.data
+    exchange = out["exchanges"][1]
+    assert [exchange[k] for k in fields] == decision["witnesses"]["target"]["identity"]
+    assert exchange["amount"] == amount
+    assert doc.data == [dataset]
+
+    unrelated = doc.replace(data=[{**dataset, "code": "unreviewed-cell"}])
+    blocked = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unrelated
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
 
 
 def test_lmo_cell_and_finished_cathode_keep_distinct_boundaries():
@@ -3644,15 +4112,14 @@ def test_primary_salt_preserves_powder_and_contained_brine_salt_at_the_plant_gat
     } == blocked_salts
 
 
-@pytest.mark.parametrize("consumer_id, publication", [(4504, 6705), (4970, 7171)])
-def test_clic_brine_with_unconfirmed_solution_mass_remains_blocked(consumer_id, publication):
+def test_aitik_clic_brine_with_unconfirmed_solution_mass_remains_blocked():
     source = rule("bp-26c60dcd45adc6ba")["source"]
     proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
     ((review, link),) = [
         (review, link)
         for review in proof["open_supplier_intent_reviews"]
         for link in review["links"]
-        if link["consumer_id"] == consumer_id and review["archived_identity"][0] == source["name"]
+        if link["consumer_id"] == 4504 and review["archived_identity"][0] == source["name"]
     ]
     owner = link["runtime_owner"]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
@@ -3680,7 +4147,7 @@ def test_clic_brine_with_unconfirmed_solution_mass_remains_blocked(consumer_id, 
     assert not result.succeeded and result.value is doc and doc.data == original
     assert not result.report.changes
     (finding,) = [i for i in result.report.issues if i.code == "migration.clic_supplier_intent_unresolved"]
-    assert finding.details["consumer_publication"] == publication
+    assert finding.details["consumer_publication"] == 6705
 
 
 def test_withdrawn_thiocyanate_market_scope_cannot_execute_after_312_normalization():
@@ -3932,7 +4399,7 @@ def test_twenty_megawatt_solar_towers_do_not_fall_back_to_delivered_electricity(
 
 
 @pytest.mark.parametrize("rule_id", ["bp-d4aedff52556584b", "bp-8e95d70b22a728c6"])
-def test_packaging_rosin_approval_does_not_extend_to_solder_flux(rule_id):
+def test_packaging_rosin_approval_does_not_extend_to_unreviewed_solder_dose(rule_id):
     (scope,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
     fields = ("name", "reference product", "location", "unit")
     chemistry = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.0052}
@@ -4078,7 +4545,11 @@ def test_cardboard_packaging_keeps_southern_china_medium_voltage():
 def test_cardboard_packaging_uses_unburned_lpg_without_reopening_the_market():
     rule_id = "bp-37fe097bd92fa3a1"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (approval,) = (
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(decision)
+        if entry["foregrounds"][0]["code"] == "d700993a39415db591fee0aa63a87383"
+    )
     (scope,) = approval["foregrounds"]
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, scope["identity"], strict=True))
@@ -5469,6 +5940,199 @@ def test_vanadium_freight_uses_the_scoped_native_supplier():
 
 
 @pytest.mark.parametrize(
+    "code, amount",
+    [("rawclic-reviewed-0643", 0.19), ("rawclic-reviewed-0646", 0.187)],
+    ids=["sulfate-route", "chloride-route"],
+)
+def test_titanium_pigment_freight_preserves_the_original_tonne_kilometres(code, amount):
+    rule_id = "bp-17557527b93c3bc6"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (alternative,) = [
+        item
+        for item in uvek_quality.reviewed_native_alternatives(decision)
+        if any(owner["code"] == code for owner in item["foregrounds"])
+    ]
+    (owner,) = [value for value in alternative["foregrounds"] if value["code"] == code]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    dataset = {
+        **identity,
+        "code": code,
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {
+                "name": "market group for transport, freight, lorry, unspecified",
+                "reference product": "transport, freight, lorry, unspecified",
+                "location": "GLO",
+                "unit": "ton kilometer",
+                "type": "technosphere",
+                "amount": amount,
+                "pedigree": "[1, 2, 1, 1, 1]",
+            },
+        ],
+    }
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    provider = PackageCatalogProvider()
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), context))
+    result = execute_background_migration(document, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    assert result.value.data[0]["exchanges"][1]["name"] == "Transport, freight, lorry, fleet average"
+    assert result.value.data[0]["exchanges"][1]["amount"] == amount
+    assert document.data[0]["exchanges"][1]["name"] == "market group for transport, freight, lorry, unspecified"
+
+    changed = {**dataset, "code": "unreviewed-pigment"}
+    changed_document = InventoryDocument(data=[changed], context=document.context)
+    assert not execute_background_migration(changed_document, TARGET, provider, policy).succeeded
+
+
+@pytest.mark.parametrize(
+    "code, amount",
+    [("rawclic-reviewed-0643", -4.94e-6), ("rawclic-reviewed-0646", -0.00014)],
+    ids=["sulfate-route", "chloride-route"],
+)
+def test_titanium_pigment_underground_waste_preserves_the_disposal_service(code, amount):
+    rule_id = "bp-aa056a9baa1ba455"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    (owner,) = [
+        owner
+        for alternative in uvek_quality.reviewed_native_alternatives(decision)
+        for owner in alternative["foregrounds"]
+        if owner["code"] == code
+    ]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    waste = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    dataset = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, waste]}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    context = InventoryContext(FormatProfile("brightway_excel"), source)
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    document = InventoryDocument(data=[dataset], context=context)
+    result = execute_background_migration(document, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert len(converted["exchanges"]) == 2
+    treatment = converted["exchanges"][1]
+    assert treatment["name"] == "Disposal, hazardous waste, 0% water, to underground deposit"
+    assert treatment["amount"] == -amount
+    assert document.data[0]["exchanges"][1] == waste
+
+    changed_mass = {**dataset, "exchanges": [dataset["exchanges"][0], {**waste, "amount": 2 * amount}]}
+    changed_document = InventoryDocument(data=[changed_mass], context=context)
+    assert not execute_background_migration(changed_document, TARGET, provider, policy).succeeded
+
+
+def test_sulfate_pigment_residue_uses_the_correct_landfill_and_preserves_waste_mass():
+    rule_id = "bp-113be3b301240ccb"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    (alternative,) = uvek_quality.reviewed_native_alternatives(decision)
+    (owner,) = alternative["foregrounds"]
+    assert owner["code"] == "rawclic-reviewed-0643"
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    waste = {**rule(rule_id)["source"], "type": "technosphere", "amount": -3.27}
+    dataset = {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, waste]}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    context = InventoryContext(FormatProfile("brightway_excel"), source)
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    document = InventoryDocument(data=[dataset], context=context)
+    result = execute_background_migration(document, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert len(converted["exchanges"]) == 2
+    treatment = converted["exchanges"][1]
+    assert treatment["name"] == "xx Disposal, residue from TiO2 prod. SO4, 30% water, to residual material landfill"
+    assert treatment["amount"] == 3.27
+    assert document.data[0]["exchanges"][1] == waste
+
+    changed_mass = {**dataset, "exchanges": [dataset["exchanges"][0], {**waste, "amount": -3.26}]}
+    for changed in ({**dataset, "code": "unreviewed-pigment"}, changed_mass):
+        changed_document = InventoryDocument(data=[changed], context=context)
+        assert not execute_background_migration(changed_document, TARGET, provider, policy).succeeded
+
+
+def test_chloride_pigment_toluene_approval_only_covers_the_upstream_purchase():
+    rule_id = "bp-3fa44fd390f1549a"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (owner,) = decision["foregrounds"]
+    assert owner["code"] == "rawclic-reviewed-0646"
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.009},
+        ],
+    }
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    document = InventoryDocument(data=[dataset], context=context)
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(document, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert len(converted["exchanges"]) == 2
+    assert converted["exchanges"][1]["name"] == "Toluene, liquid, at plant"
+    assert converted["exchanges"][1]["amount"] == 0.009
+    assert document.data[0]["exchanges"][1]["name"] == "market for toluene, liquid"
+
+    unrelated = InventoryDocument(data=[{**dataset, "code": "unreviewed-pigment"}], context=context)
+    assert not execute_background_migration(unrelated, TARGET, provider, policy).succeeded
+
+
+def test_chloride_pigment_keeps_active_salt_and_only_the_separate_small_acid_charge():
+    acid_rule, salt_rule = "bp-7532c17fac15ff33", "bp-26c60dcd45adc6ba"
+    identity = {
+        "name": "mining, concentration and production of titanium dioxide pigment through chloride route in china",
+        "reference product": "titanium dioxide, pigment",
+        "location": "CN",
+        "unit": "kilogram",
+    }
+    dataset = {
+        **identity,
+        "code": "rawclic-reviewed-0646",
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {
+                **rule(acid_rule)["source"],
+                "type": "technosphere",
+                "amount": 0.000133,
+                "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. "
+                "Existing component/pedigree distinctions are preserved. Published row candidate(s): "
+                "Ti_LCIs_BW_Final_v2.xlsx / PR2_TiO2_CN_ChlorideRoute / row 18.",
+            },
+            {**rule(salt_rule)["source"], "type": "technosphere", "amount": 0.0075},
+        ],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    context = InventoryContext(FormatProfile("brightway_excel"), source)
+    document = InventoryDocument(data=[dataset], context=context)
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(e["name"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("Sulphuric acid, liquid, at plant", 0.000133),
+        ("Sodium chloride, brine solution, at plant", 0.0075),
+    ]
+
+    large = {**dataset["exchanges"][1], "amount": 0.3, "database": "ecoinvent-3.10-cutoff"}
+    revised = {**dataset, "exchanges": [*dataset["exchanges"], large]}
+    blocked = execute_background_migration(InventoryDocument(data=[revised], context=context), TARGET, provider, policy)
+    assert not blocked.succeeded
+    assert document.data[0]["exchanges"] == dataset["exchanges"]
+
+
+@pytest.mark.parametrize(
     "rule_id, name, product, code, amount",
     [
         (
@@ -5768,8 +6432,14 @@ def test_existing_native_plant_stays_scoped_to_reviewed_clic_foreground(
             0.05301537500508606,
             "Aluminium oxide, at plant",
         ),
+        (
+            "bp-34ea0996de218042",
+            "2922524daf8b24308676d36855f9a681",
+            0.05983314225,
+            "Sodium fluoride, dry, from soda ash, at plant",
+        ),
     ],
-    ids=["lsm-manganese-dioxide", "soec-seal-alumina"],
+    ids=["lsm-manganese-dioxide", "soec-seal-alumina", "nvpf-sodium-fluoride"],
 )
 def test_reviewed_ceramic_precursors_keep_the_published_kilograms(rule_id, owner_code, amount, supplier):
     review = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
@@ -6015,6 +6685,99 @@ def test_ammonium_sulfate_credit_uses_the_native_nitrogen_basis(foreground_name)
         issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
         for issue in blocked.report.issues
     )
+
+
+@pytest.mark.parametrize(
+    "code,feedstock",
+    [
+        ("02766a437e0d592d4ae19f81633fc989", "forest residues"),
+        ("a5df78c5c1e2b064e271237264c504f1", "forest product (non-residual)"),
+    ],
+)
+def test_paired_forest_ethanol_uses_existing_caustic_soda_and_dry_wood(code, feedstock):
+    identity = {
+        "name": f"ethanol production, via fermentation, from {feedstock}, energy allocation",
+        "reference product": "ethanol, from forest residues",
+        "location": "RER",
+        "unit": "kilogram",
+    }
+    purchase = {
+        **rule("bp-d7d358d48a007a28")["source"],
+        "location": "GLO",
+        "type": "technosphere",
+        "amount": 0.125,
+    }
+    wood = {**rule("bp-22fb05598c337210")["source"], "type": "technosphere", "amount": 4}
+    is_non_residual = feedstock != "forest residues"
+    dataset = {
+        **identity,
+        "code": code,
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase, *([wood] if is_non_residual else [])],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    output = next(row for row in result.value.data if row.get("code") == code)
+    links = output["exchanges"][1:]
+    caustic = [
+        x for x in links if x["name"].startswith("Sodium hydroxide, without water, in 50% solution state, delivered")
+    ]
+    assert all(x["unit"] == "kilogram" and x["amount"] > 0 for x in caustic)
+    assert sum(x["amount"] for x in caustic) == pytest.approx(purchase["amount"])
+    assert [(x["name"], x["amount"]) for x in links if x not in caustic] == (
+        [("Spruce wood, chipping and drying", wood["amount"])] if is_non_residual else []
+    )
+    assert doc.data == before
+
+    outside = doc.replace(data=[{**dataset, "code": "unreviewed-forest-ethanol"}])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
+
+
+def test_diammonium_phosphate_uses_both_native_nutrient_shares_once():
+    rule_id = "bp-1a584938c62a256a"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    approvals = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert len(approvals) == 4
+    assert {a["recipe_id"] for a in approvals} == {"clic-diammonium-phosphate-product-rer"}
+    data = []
+    for approval in approvals:
+        (owner,) = approval["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+        data.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+            }
+        )
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), context))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    converted = {item["code"]: item for item in result.value.data}
+    (helper_code,) = set(converted) - {item["code"] for item in data}
+    assert [(x["name"], x["location"], x["unit"], x["amount"]) for x in converted[helper_code]["exchanges"][1:]] == [
+        ("Diammonium phosphate, as N, at regional storehouse", "RER", "kilogram", 0.18),
+        ("Diammonium phosphate, as P2O5, at regional storehouse", "RER", "kilogram", 0.46),
+    ]
+    for item in before:
+        link = converted[item["code"]]["exchanges"][1]
+        assert link["amount"] == item["exchanges"][1]["amount"] and link["input"][1] == helper_code
+
+    other = {**before[0], "code": "unreviewed-diammonium-phosphate-precursor"}
+    source = doc.replace(data=[other])
+    blocked = execute_background_migration(source, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is source and not blocked.report.changes
+    assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
 
 
 def test_thermochemical_assembly_bricks_keep_delivered_mass_across_the_hub_split():
@@ -7098,6 +7861,40 @@ def test_older_us_ethanol_migration_preserves_separate_tap_water_demands():
     )
 
 
+@pytest.mark.parametrize(
+    ("rule_id", "archived_amount", "target_amount", "location"),
+    [("bp-182cd513cb8969f1", 6.34, 6.34, "MY"), ("bp-58981d0406fe685b", -0.29, 0.29, "CH")],
+)
+def test_bat4ever_indonesian_nickel_sulfate_preserves_water_and_solvent_waste(
+    rule_id, archived_amount, target_amount, location
+):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = [
+        row
+        for row in uvek_quality.reviewed_native_alternatives(decision)
+        if row["foregrounds"][0]["code"] == "74ee514b12785991b8f60796e2255c54"
+    ]
+    (owner,) = scope["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **scope["exchange_match"]}
+    assert identity["location"] == "ID" and demand["amount"] == archived_amount
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, demand]}
+    doc = foreground().replace(data=[dataset])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    supplier = converted["exchanges"][1]
+    assert [supplier[k] for k in fields] == scope["target_witness"]["identity"]
+    assert supplier["amount"] == target_amount and supplier["location"] == location and doc.data == [dataset]
+
+    changed = doc.replace(data=[{**dataset, "exchanges": [production, {**demand, "amount": -archived_amount}]}])
+    rejected = execute_background_migration(changed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is changed
+
+
 def test_graphite_ore_nitrate_maps_product_mass_to_nitrogen_mass():
     rule_id = "bp-472bde018c06b135"
     (owner,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
@@ -7191,9 +7988,8 @@ def test_regional_dimethyl_ether_and_nitrobenzene_use_the_reviewed_plant_gates()
     assert all(issue.details["confidence"] == "medium" for issue in approved)
 
 
-def test_oxide_precursor_and_copper_sulfate_hydration_cannot_be_inferred_from_names():
+def test_copper_sulfate_hydration_cannot_be_inferred_from_names():
     cases = {
-        "bp-dd444350291f9f44": (0.6377896625582049, "a proposed foreground correction, not a direct supplier mapping"),
         "bp-2fe923231e331f54": (1.25, "the dominant producer description says pentahydrate"),
     }
     doc = foreground(
@@ -7212,6 +8008,72 @@ def test_oxide_precursor_and_copper_sulfate_hydration_cannot_be_inferred_from_na
     for key, (_, reason) in cases.items():
         assert issues[key].details["disposition"] == "reject"
         assert reason in issues[key].message
+
+
+@pytest.mark.parametrize("amount", [0.6377896625582049, 1.3e-5, 4.71397e-6])
+def test_barium_oxide_uses_the_reviewed_calciner_only_for_documented_purchases(amount):
+    rule_id = "bp-dd444350291f9f44"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (review,) = [row for row in decision["recipe_alternative"] if row["exchange_match"]["amount"] == amount]
+    owner = review["foregrounds"][0]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    exchange = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    if review["exchange_match"]["comment"] is not None:
+        exchange["comment"] = review["exchange_match"]["comment"]
+    data = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+    }
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    document = InventoryDocument(data=[data], context=context)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted = result.value.data[0]["exchanges"][1]
+    assert (converted["reference product"], converted["amount"]) == ("barium oxide", exchange["amount"])
+    assert document.data[0]["exchanges"][1] == exchange
+    helpers = {row["brightpath_conversion"]["recipe_id"]: row for row in result.value.data[1:]}
+    assert set(helpers) == {review["recipe_id"], "clic-capacitor-barium-carbonate"}
+    oxide = helpers[review["recipe_id"]]["exchanges"]
+    assert next(exc for exc in oxide if exc.get("reference product") == "barium carbonate")["amount"] == 1.30
+    assert next(exc for exc in oxide if exc["name"] == "Carbon dioxide, fossil")["amount"] == pytest.approx(
+        0.287, abs=0.001
+    )
+
+    wrong_dose = {**data, "exchanges": [data["exchanges"][0], {**exchange, "amount": amount * 2}]}
+    for unreviewed in (foreground(exchange), InventoryDocument(data=[wrong_dose], context=context)):
+        outcome = execute_background_migration(unreviewed, TARGET, provider, policy)
+        assert not outcome.succeeded and outcome.value is unreviewed
+        (finding,) = [
+            issue for issue in outcome.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"
+        ]
+        assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "outside_foreground_scope")
+
+
+def test_a100_barium_oxide_powder_keeps_each_of_the_four_material_amounts():
+    rule_id = "bp-dd444350291f9f44"
+    owner = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    amounts = [0.000311578947368421, 7.621052631578947e-5, 0.002736842105263158, 7.652631578947368e-5]
+    exchanges = [{**rule(rule_id)["source"], "type": "technosphere", "amount": amount} for amount in amounts]
+    document = InventoryDocument(
+        data=[
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges],
+            }
+        ],
+        context=InventoryContext(FormatProfile("brightway_excel"), SOURCE),
+    )
+    result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    migrated = result.value.data[0]["exchanges"][1:]
+    assert [(exc["reference product"], exc["amount"]) for exc in migrated] == [("barium oxide", n) for n in amounts]
+    assert len({exc["input"] for exc in migrated}) == 1
 
 
 def test_pan_migration_preserves_methyl_acrylate_branch_quantities():
@@ -8101,7 +8963,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-87fd0ea7deb3ec13", "reject", id="foaming-agent-to-expansion-service"),
         pytest.param("bp-81ec656e43c4e395", "reject", id="larger-methane-recovery-digester-to-smaller-plant"),
         pytest.param("bp-4433b0151d6fc8e4", "outside_foreground_scope", id="low-level-waste-repository-haul"),
-        pytest.param("bp-049d986e84e0bcff", "reject", id="delivered-butanol-to-factory-gate"),
+        pytest.param("bp-049d986e84e0bcff", "outside_foreground_scope", id="unreviewed-butanol-delivery"),
         pytest.param("bp-55c632e7077bb9d9", "reject", id="named-dead-sea-brine-not-matched"),
         pytest.param("bp-5671484beab0c73f", "reject", id="cold-pressed-cake-to-solvent-extracted-meal"),
         pytest.param("bp-72a3e49fc5a9d8c7", "reject", id="packaging-board-reference-grade"),
@@ -8127,7 +8989,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
             "bp-a0ab98820bad5589", "outside_foreground_scope", id="radioactive-waste-market-loses-treatment-routes"
         ),
         pytest.param("bp-3b97f3203fd133fc", "outside_foreground_scope", id="delivered-ae3-market-stays-scoped"),
-        pytest.param("bp-d9aed37a6d25789d", "reject", id="ae-over-20-to-ae3"),
+        pytest.param("bp-d9aed37a6d25789d", "outside_foreground_scope", id="ae-over-20-to-ae3"),
         pytest.param("bp-3b242b7a01d7508e", "reject", id="quebec-network-loses-medium-voltage"),
         pytest.param("bp-2b66618ff0c10885", "reject", id="photovoltaic-import-to-generic-grid-import"),
         pytest.param("bp-a46ed29e0244d02e", "reject", id="wired-mouse-overseas-freight-scope"),
@@ -8394,10 +9256,51 @@ def test_exact_rejections_report_why_no_reference_sign_can_make_the_pair_usable(
         if issue.code == "migration.uvek_supplier_quality_blocked"
     }
     assert set(findings) == kiln | grid
-    assert all(issue.details["disposition"] == "reject" for issue in findings.values())
+    assert all(
+        issue.details["disposition"] == "reject" for key, issue in findings.items() if key != "bp-13e01da40d1788b2"
+    )
+    assert findings["bp-13e01da40d1788b2"].details["disposition"] == "outside_foreground_scope"
     assert "lacks geothermal generation" in findings["bp-13e01da40d1788b2"].message
     assert "national generation mix" in findings["bp-a421df50d034f3d3"].message
     assert doc.data == original
+
+
+def test_rail_grid_reuse_preserves_geography_and_delivered_kilowatt_hours():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    cases = {
+        "bp-aa17a8203063bba2": ("JP", 0.0007423902680077739),
+        "bp-a819b95a8342323b": ("RNA", 0.004006153106588505),
+        "bp-08d2535dc9b4532d": ("ZM", 1.199530654780401e-05),
+        "bp-b9c6cca8bc2d06b4": ("SG", 4.009513439066823e-05),
+    }
+    scope = next(
+        row
+        for row in decisions["bp-aa17a8203063bba2"]["foregrounds"]
+        if row["identity"][0] == "transport, freight train, electric"
+    )
+    (singapore,) = uvek_quality.reviewed_native_alternatives(decisions["bp-b9c6cca8bc2d06b4"])
+    assert singapore["foregrounds"] == [scope]
+    assert all(scope in decisions[rid]["foregrounds"] for rid in cases if rid != "bp-b9c6cca8bc2d06b4")
+    key_fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(key_fields, scope["identity"], strict=True))
+    loads = [{**rule(rid)["source"], "type": "technosphere", "amount": amount} for rid, (_, amount) in cases.items()]
+    loads[-1]["comment"] = singapore["exchange_match"]["comment"]
+    dataset = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *loads],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert [(e["location"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == list(cases.values())
+    assert [
+        ds["brightpath_conversion"]["recipe_id"] for ds in result.value.data[1:] if "brightpath_conversion" in ds
+    ].count("clic-zambia-medium-voltage-electricity-2022") == 1
+    other = doc.replace(data=[{**dataset, "code": "unreviewed-rail-model"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other
 
 
 def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
@@ -8420,20 +9323,230 @@ def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
         if issue.code == "migration.uvek_supplier_quality_blocked"
     }
     assert set(findings) == keys
-    assert all(finding.details["disposition"] == "reject" for finding in findings.values())
+    rail_only = {
+        "bp-a2e521d9e65f4ff0",
+        "bp-d473095afebaa05b",
+        "bp-955d8965ef81b908",
+        "bp-ce118b23c8f8cd5c",
+        "bp-80aa08a836e8caf6",
+        "bp-905f2bdaa88e6266",
+    }
+    assert {key: finding.details["disposition"] for key, finding in findings.items()} == {
+        key: "outside_foreground_scope" if key in rail_only else "reject" for key in findings
+    }
     assert "excludes the Quebec market" in findings[canada].message
     assert all("global electricity mix" in findings[key].message for key in national)
 
 
+def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
+    from scripts.review_clic_supplier_endpoints import (
+        reviewed_azerbaijan_rail_grid,
+        reviewed_bahrain_rail_grid,
+        reviewed_libya_rail_grid,
+        reviewed_nepal_rail_grid,
+        reviewed_oman_rail_grid,
+        reviewed_rail_grid_pairs,
+    )
+
+    definitions = {
+        **reviewed_rail_grid_pairs(),
+        **reviewed_oman_rail_grid(),
+        **reviewed_libya_rail_grid(),
+        **reviewed_azerbaijan_rail_grid(),
+        **reviewed_bahrain_rail_grid(),
+        **reviewed_nepal_rail_grid(),
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    resource = load_uvek_technosphere_resource()
+    demands, expected = [], []
+    for (rid, cid), definition in definitions.items():
+        assert cid == 2681
+        recipe = definition["recipe"]
+        assert resource["recipes"][definition["recipe_id"]] == recipe
+        decision = decisions[rid]
+        (scope,) = uvek_quality.reviewed_recipe_alternatives(decision)
+        (owner,) = scope["foregrounds"]
+        assert decision["confidence"] == "medium" and decision["alternatives_only"]
+        demand = {**rule(rid)["source"], **scope["exchange_match"], "type": "technosphere"}
+        demands.append(demand)
+        expected.append((demand["location"], demand["amount"]))
+        if "medium voltage" in recipe["reference product"]:
+            (parent,) = [x for x in recipe["inputs"] if "recipe" in x]
+            assert parent["recipe"] == definition["recipe_id"].replace("medium-voltage", "high-voltage")
+            assert parent["amount"] > 1
+            assert not any(x.get("unit") == "kilowatt hour" for x in recipe["inputs"])
+        elif recipe["location"] not in {"OM", "LY", "AZ", "BH"}:
+            assert sum(x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour") > 1
+            if recipe["location"] == "NP":
+                (imports,) = [x for x in recipe["inputs"] if x.get("location") == "IN"]
+                assert imports["name"] == "Electricity, high voltage, at grid"
+                assert 0.15 < imports["amount"] < 0.16
+        else:
+            inputs = {(x["name"], tuple(x.get("categories", ()))): x for x in recipe["inputs"]}
+            gas = inputs["Natural gas, high pressure, at consumer", ()]
+            assert gas["unit"] == "megajoule"
+            if recipe["location"] == "BH":
+                assert gas["location"] == "SA" and 10 < gas["amount"] < 11
+                assert not any(e["unit"] == "kilowatt hour" for e in recipe["inputs"])
+                assert inputs["Heat, waste", ("water", "ocean")]["amount"] > 0
+            else:
+                assert gas["location"] == recipe["location"]
+            if recipe["location"] == "OM":
+                assert 7 < gas["amount"] < 8
+            elif gas["location"] == "LY":
+                assert 9 < gas["amount"] < 10
+                assert inputs["Heavy fuel oil, burned in power plant", ()]["amount"] > 0
+                assert inputs["Diesel, burned in diesel-electric generating set", ()]["amount"] > 0
+            elif recipe["location"] == "AZ":
+                assert 8 < gas["amount"] < 9
+            if gas["location"] == "AZ":
+                river = inputs["Water, river", ("natural resource", "in water")]["amount"]
+                lake = inputs["Water, lake", ("natural resource", "in water")]["amount"]
+                returned = inputs["Water", ("water", "surface water")]["amount"]
+                fresh_evap = inputs["Water", ("air",)]["amount"]
+                assert river > 0 and lake > 0 and 0 < fresh_evap < river + lake - returned < 0.001
+                assert ("Water, salt, ocean", ("natural resource", "in water")) not in inputs
+            else:
+                sea = inputs["Water, salt, ocean", ("natural resource", "in water")]["amount"]
+                returned = inputs["Water", ("water", "ocean")]["amount"]
+                assert 0 < sea - returned < 0.001
+                assert ("Water", ("air",)) not in inputs
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    foreground, *helpers = result.value.data
+    assert [(e["location"], e["amount"]) for e in foreground["exchanges"][1:]] == expected
+    assert len(helpers) == len(definitions)
+    assert {d["brightpath_conversion"]["recipe_id"] for d in helpers} == {v["recipe_id"] for v in definitions.values()}
+    other = doc.replace(data=[{**dataset, "code": "unreviewed-traffic-mix"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other
+
+
+def test_methyl_viologen_delivered_heat_keeps_the_separate_gas_purchase():
+    from scripts.review_clic_supplier_endpoints import _reviewed_methyl_viologen_non_gas_heat
+
+    (((rid, _), definition),) = _reviewed_methyl_viologen_non_gas_heat().items()
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (scope,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    non_gas = {**rule(rid)["source"], **scope["exchange_match"], "type": "technosphere"}
+    gas = {**rule("bp-4a7e42807ddffd8a")["source"], "type": "technosphere", "amount": 12.5818}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, gas, non_gas],
+    }
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(document, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    foreground, helper = result.value.data
+    assert [e["amount"] for e in foreground["exchanges"]] == [1, 12.5818, 7.022631]
+    assert foreground["exchanges"][1]["name"] == "Heat, from natural gas"
+    assert foreground["exchanges"][2]["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == definition["recipe_id"]
+    _, *generation, network = helper["exchanges"]
+    assert len(generation) == 8 and all("natural gas" not in e["name"].lower() for e in generation)
+    assert sum(e["amount"] for e in generation) == pytest.approx(1 / (1 - 110391 / 2064900))
+    assert (network["name"], network["amount"]) == ("Transport, district heat, average", 1)
+    assert document.data == [dataset]
+
+
+def test_reviewed_manganese_concentrate_uses_one_delivered_supply():
+    from scripts.review_clic_supplier_endpoints import _reviewed_delivered_manganese_concentrate
+
+    rid = "bp-0a0e296a60383232"
+    definitions = _reviewed_delivered_manganese_concentrate()
+    assert definitions[rid, 1325] == definitions[rid, 1362]
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    datasets = []
+    for scope in uvek_quality.reviewed_recipe_alternatives(decision):
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        demand = {**rule(rid)["source"], **scope["exchange_match"], "type": "technosphere"}
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+            }
+        )
+    document = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    first, second, helper = result.value.data
+    assert [d["exchanges"][1]["amount"] for d in (first, second)] == [0.249969, 0.0082994]
+    assert all(d["exchanges"][1]["input"][1] == helper["code"] for d in (first, second))
+    assert helper["brightpath_conversion"]["recipe_id"] == definitions[rid, 1325]["recipe_id"]
+    _, concentrate, *freight = helper["exchanges"]
+    assert (concentrate["name"], concentrate["amount"]) == ("Manganese concentrate, at beneficiation", 1)
+    assert len(freight) == 5 and all(e["unit"] == "ton kilometer" and e["amount"] > 0 for e in freight)
+    other = document.replace(data=[{**datasets[0], "code": "unreviewed-manganese-concentrate"}])
+    assert not execute_background_migration(other, TARGET, provider, policy).succeeded
+
+
 @pytest.mark.parametrize("altered", [{"fingerprint": "0" * 64}, {"disposition": "keep"}])
 def test_unresolved_sign_does_not_run_even_with_an_incompatible_quality_decision(monkeypatch, altered):
-    key = "bp-13e01da40d1788b2"
+    key = "bp-a421df50d034f3d3"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
     monkeypatch.setattr(uvek_quality, "load_uvek_quality_review", lambda: {"decisions": {key: {**decision, **altered}}})
     doc = foreground({**rule(key)["source"], "amount": 2, "type": "technosphere"})
     outcome = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not outcome.succeeded and outcome.value is doc and not outcome.report.changes
     assert any(issue.details.get("disposition") == "unresolved" for issue in outcome.report.issues)
+
+
+def test_nz_rail_grid_restores_the_geothermal_deficit_once():
+    from scripts.review_clic_supplier_endpoints import reviewed_nz_high_voltage_grid
+
+    rid = "bp-13e01da40d1788b2"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (scope,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    demand = {**rule(rid)["source"], **scope["exchange_match"], "type": "technosphere"}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, demand]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert converted["exchanges"][1]["amount"] == demand["amount"]
+    assert converted["exchanges"][1]["location"] == "NZ"
+    assert helper["brightpath_conversion"]["recipe_id"] == scope["recipe_id"]
+    assert not any(e["name"] == "Electricity, high voltage, at grid" for e in helper["exchanges"])
+    (reservoir,) = [e for e in helper["exchanges"] if e["name"] == "Electricity, hydropower, at reservoir power plant"]
+    (run_of_river,) = [
+        e for e in helper["exchanges"] if e["name"] == "Electricity, hydropower, at run-of-river power plant"
+    ]
+    assert reservoir["location"] == "CH" and reservoir["amount"] == run_of_river["amount"]
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] != "production"}
+    methane = inputs["Methane, fossil"]
+    carbon_dioxide = inputs["Carbon dioxide, fossil"]
+    assert methane > 0 and carbon_dioxide > 0
+    added_geothermal = 1.02889685166074 * (1 - 0.8237862628741099)
+    assert carbon_dioxide + 28 * methane == pytest.approx(added_geothermal * 444_318_000 / 7_758_000_000)
+    assert inputs["Water"] + reservoir["amount"] * 0.001751968153 == pytest.approx(
+        (reservoir["amount"] + run_of_river["amount"]) * 2.72 * 0.0036
+    )
+    resource = load_uvek_technosphere_resource()
+    assert resource["recipes"][scope["recipe_id"]] == reviewed_nz_high_voltage_grid()["recipe"]
+    changed = doc.replace(data=[{**dataset, "exchanges": [production, {**demand, "amount": demand["amount"] * 2}]}])
+    rejected = execute_background_migration(changed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is changed
 
 
 def test_rejected_identity_can_be_owned_by_the_foreground():
@@ -8533,6 +9646,296 @@ def test_reviewed_tailings_preserve_the_treatment_and_signed_quantity():
     )
     assert not {loss.code for loss in result.report.losses} - {"migration.heuristic_mapping"}
     assert [exchange["amount"] for exchange in original.data[0]["exchanges"][1:]] == [-3, -2, -1.5]
+
+
+def test_yangtze_zinc_tailings_reuse_the_native_service_only_for_the_recorded_waste():
+    key = "bp-efc6be17bdeb9fc2"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    alternative, lead_alternative = decision["native_alternative"]
+    amount = -0.6079710006161161
+    assert decision["confidence"] == "medium"
+    assert {owner["code"] for owner in alternative["foregrounds"]} == {
+        "rawclic-reviewed-0101",
+        "rawclic-reviewed-0239",
+        "rawclic-reviewed-0702",
+    }
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+
+    def make_record(owner, quantity):
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        return {
+            **identity,
+            "code": owner["code"],
+            "exchanges": [
+                {**identity, "type": "production", "amount": 1},
+                {**rule(key)["source"], "type": "technosphere", "amount": quantity},
+            ],
+        }
+
+    doc = foreground().replace(data=[make_record(owner, amount) for owner in alternative["foregrounds"]])
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 3  # This is a direct supplier reuse, no helper.
+    for old, migrated in zip(doc.data, result.value.data, strict=True):
+        assert old["exchanges"][1]["amount"] == amount
+        exchange = migrated["exchanges"][1]
+        assert (exchange["name"], exchange["location"], exchange["amount"], exchange["unit"]) == (
+            "Disposal, sulfidic tailings, off-site",
+            "GLO",
+            -amount,
+            "kilogram",
+        )
+
+    lead = {
+        "code": "rawclic-reviewed-0303",
+        "identity": ["mining and concentration of lead concentrate, zinc", "lead concentrate", "CN", "kilogram"],
+    }
+    assert lead_alternative["foregrounds"] == [lead]
+    lead_amount = 0.5568881453405371
+    lead_inventory = make_record(lead, lead_amount)
+    lead_inventory["exchanges"][1]["database"] = "ecoinvent-3.10-cutoff"
+    rubber_amount = 0.0001784104613776165
+    lead_inventory["exchanges"].append(
+        {
+            **rule("bp-4a8d844635b7637e")["source"],
+            "type": "technosphere",
+            "database": "ecoinvent-3.10-cutoff",
+            "amount": rubber_amount,
+        }
+    )
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    lead_doc = InventoryDocument(
+        data=[lead_inventory], context=InventoryContext(FormatProfile("brightway_excel"), source)
+    )
+    result = execute_background_migration(lead_doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    waste = result.value.data[0]["exchanges"][1:]
+    assert [(exchange["name"], exchange["amount"]) for exchange in waste] == [
+        ("Disposal, sulfidic tailings, off-site", lead_amount),
+        ("Disposal, rubber, unspecified, 0% water, to municipal incineration", rubber_amount),
+    ]
+    assert [exchange["amount"] for exchange in lead_doc.data[0]["exchanges"][1:]] == [lead_amount, rubber_amount]
+
+    for owner, quantity in ((lead, lead_amount), (alternative["foregrounds"][0], -amount)):
+        wrong = doc.replace(data=[make_record(owner, quantity)])
+        result = execute_background_migration(wrong, TARGET, provider, policy)
+        assert not result.succeeded and result.value is wrong
+        (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+        assert blocked.details["disposition"] == "outside_foreground_scope"
+
+
+def test_guangdong_scrap_steel_keeps_disposal_mass_and_adds_one_shared_helper():
+    key = "bp-18181f17b4327024"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    assert decision["confidence"] == "medium"
+    zinc, lead = decision["recipe_alternative"]
+    assert {owner["code"] for owner in zinc["foregrounds"]} == {
+        "rawclic-reviewed-0101",
+        "rawclic-reviewed-0239",
+        "rawclic-reviewed-0702",
+    }
+    assert [owner["code"] for owner in lead["foregrounds"]] == ["rawclic-reviewed-0303"]
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    records = []
+    for alternative, amount in ((zinc, -0.0002527583141450335), (lead, 0.0002315210900536122)):
+        for owner in alternative["foregrounds"]:
+            identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+            records.append(
+                {
+                    **identity,
+                    "code": owner["code"],
+                    "exchanges": [
+                        {**identity, "type": "production", "amount": 1},
+                        {
+                            "name": "market for scrap steel",
+                            "reference product": "scrap steel",
+                            "location": "RoW",
+                            "unit": "kilogram",
+                            "type": "technosphere",
+                            "database": "ecoinvent-3.10-cutoff",
+                            "amount": amount,
+                        },
+                    ],
+                }
+            )
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=records, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    *parents, helper = result.value.data
+    assert len(parents) == len(records) == 4
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-guangdong-scrap-steel-inert-landfill"
+    assert [(e["name"], e["amount"]) for e in helper["exchanges"][1:]] == [
+        ("Process-specific burdens, inert material landfill", 1),
+        ("xx Inert material landfill facility", 1 / (450_000 * 2_000)),
+        ("Transport, freight, lorry, diesel, 18t gross weight, 2010, EURO-V, long haul", 0.05),
+    ]
+    for original, target in zip(records, parents, strict=True):
+        assert target["exchanges"][1]["name"] == helper["name"]
+        assert target["exchanges"][1]["amount"] == abs(original["exchanges"][1]["amount"])
+    assert doc.data[-1]["exchanges"][1]["amount"] == 0.0002315210900536122
+
+    unrelated = doc.replace(data=[{**records[0], "code": "unrelated-foreground"}])
+    result = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not result.succeeded and result.value is unrelated
+    assert any(i.details.get("disposition") == "outside_foreground_scope" for i in result.report.issues)
+
+
+def test_guangdong_packed_lime_reuses_native_quicklime_at_the_recorded_dose():
+    key = "bp-aaad45c466e08242"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    assert decision["confidence"] == "medium"
+    zinc, lead = decision["native_alternative"][-2:]
+    old_lime = {
+        "name": "market for lime, packed",
+        "reference product": "lime, packed",
+        "location": "RoW",
+        "unit": "kilogram",
+        "type": "technosphere",
+    }
+    records = []
+    for scope, amount in ((zinc, 0.05770095144736287), (lead, 0.05285281009018986)):
+        for owner in scope["foregrounds"]:
+            identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+            records.append(
+                {
+                    **identity,
+                    "code": owner["code"],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, {**old_lime, "amount": amount}],
+                }
+            )
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=records, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == len(records) == 4
+    for original, migrated in zip(records, result.value.data, strict=True):
+        exchange = migrated["exchanges"][1]
+        assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+            "Quicklime, milled, packed, at plant",
+            "CH",
+            "kilogram",
+            original["exchanges"][1]["amount"],
+        )
+    unrelated = doc.replace(data=[{**records[0], "code": "unrelated-foreground"}])
+    result = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not result.succeeded and result.value is unrelated
+    assert any(i.details.get("disposition") == "outside_foreground_scope" for i in result.report.issues)
+
+
+def test_guangdong_mine_heat_reuses_native_coal_furnace_without_broadening_the_market():
+    key = "bp-4458360e03e22566"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    zinc, lead = decision["native_alternative"][-2:]
+    assert decision["confidence"] == "medium"
+    assert {owner["code"] for owner in zinc["foregrounds"]} == {
+        "rawclic-reviewed-0101",
+        "rawclic-reviewed-0239",
+        "rawclic-reviewed-0702",
+    }
+    assert [owner["code"] for owner in lead["foregrounds"]] == ["rawclic-reviewed-0303"]
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+
+    def make_record(owner, amount):
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        return {
+            **identity,
+            "code": owner["code"],
+            "exchanges": [
+                {**identity, "type": "production", "amount": 1},
+                {**rule(key)["source"], "type": "technosphere", "amount": amount},
+            ],
+        }
+
+    amounts = (0.0004712901126998263, 0.0004316914400732386)
+    records = [
+        make_record(owner, amount)
+        for alternative, amount in zip((zinc, lead), amounts, strict=True)
+        for owner in alternative["foregrounds"]
+    ]
+    oil_record = make_record(decision["foregrounds"][0], 1)
+    doc = foreground().replace(data=[*records, oil_record])
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == len(doc.data)
+    for original, migrated in zip(records, result.value.data[:-1], strict=True):
+        exchange = migrated["exchanges"][1]
+        assert (exchange["name"], exchange["location"], exchange["unit"], exchange["amount"]) == (
+            "Heat, at hard coal industrial furnace 1-10MW",
+            "RER",
+            "megajoule",
+            original["exchanges"][1]["amount"],
+        )
+    assert result.value.data[-1]["exchanges"][1]["name"] == "Heat, light fuel oil, at industrial furnace 1MW"
+
+    for owner, amount in (
+        (lead["foregrounds"][0], amounts[0]),
+        ({**zinc["foregrounds"][0], "code": "unrelated-foreground"}, amounts[0]),
+    ):
+        wrong = doc.replace(data=[make_record(owner, amount)])
+        result = execute_background_migration(wrong, TARGET, provider, policy)
+        assert not result.succeeded and result.value is wrong
+        (blocked,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+        assert blocked.details["disposition"] == "outside_foreground_scope"
+
+
+def test_guangdong_panel_purchase_reuses_one_helper_without_approving_the_generic_market():
+    key = "bp-d868c80bf434286e"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    supplier = {**rule(key)["source"], "type": "technosphere"}
+    zinc, lead = decision["recipe_alternative"]
+    assert {owner["code"] for owner in zinc["foregrounds"]} == {
+        "rawclic-reviewed-0101",
+        "rawclic-reviewed-0239",
+        "rawclic-reviewed-0702",
+    }
+    assert [owner["code"] for owner in lead["foregrounds"]] == ["rawclic-reviewed-0303"]
+    data = []
+    for alternative, amount in zip((zinc, lead), (6.248590839665638e-06, 5.723572604888853e-06), strict=True):
+        for owner in alternative["foregrounds"]:
+            identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+            data.append(
+                {
+                    **identity,
+                    "code": owner["code"],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, {**supplier, "amount": amount}],
+                }
+            )
+    result = execute_background_migration(foreground().replace(data=data), TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    *parents, helper = result.value.data
+    assert len(parents) == len(data) == 4
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-yangtze-delivered-particleboard"
+    assert [(e["name"], e["amount"], e["unit"]) for e in helper["exchanges"][1:]] == [
+        ("Particleboard, average glue mix, uncoated, at plant", 1, "cubic meter"),
+        (
+            "Transport, freight, lorry, diesel, 26t gross weight, 2010, EURO-V, long haul",
+            360.89 * (645 + 26.02) / 1000,
+            "ton kilometer",
+        ),
+    ]
+    for original, migrated in zip(data, parents, strict=True):
+        exchange = migrated["exchanges"][1]
+        assert (exchange["name"], exchange["location"], exchange["amount"], exchange["unit"]) == (
+            helper["name"],
+            "CN",
+            original["exchanges"][1]["amount"],
+            "cubic meter",
+        )
+
+    doc = foreground({**supplier, "amount": 5.723572604888853e-06})
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc
+    assert any(i.details.get("disposition") == "outside_foreground_scope" for i in result.report.issues)
 
 
 def test_coal_slurry_warns_when_only_its_reporting_counter_is_unavailable():
@@ -8801,6 +10204,43 @@ def test_bicycle_manufacturing_helper_preserves_the_scooters_separate_retirement
         } == expected
 
 
+def test_swiss_urban_bicycle_restores_retirement_for_only_the_reviewed_exchange():
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    supplier = rule("bp-276764d654b95632")["source"]
+    owner = {
+        "name": "bicycle, conventional, urban",
+        "reference product": "Bicycle, conventional, urban",
+        "location": "CH",
+        "unit": "unit",
+    }
+    exchange = {**supplier, "type": "technosphere", "amount": 0.7058823529411764, "comment": "Glider base mass [kg]"}
+    recorded = {
+        **owner,
+        "code": "c755317d828a5a14c776cc2b05d8cfe0",
+        "exchanges": [{**owner, "type": "production", "amount": 1}, exchange],
+    }
+    doc = foreground().replace(data=[recorded])
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    parent, *helpers = result.value.data
+    by_recipe = {h["brightpath_conversion"]["recipe_id"]: h for h in helpers}
+    assembled = by_recipe["clic-swiss-urban-bicycle-with-retirement"]
+    manufacturing = by_recipe["clic-conventional-bicycle-without-delivery"]
+    assert parent["exchanges"][1]["amount"] == exchange["amount"]
+    assert parent["exchanges"][1]["name"] == assembled["name"]
+    assert [(e["name"], e["amount"]) for e in assembled["exchanges"][1:]] == [
+        (manufacturing["name"], 1),
+        ("Disposal, bicycle", 1),
+    ]
+    wrong = doc.replace(data=[{**recorded, "exchanges": [recorded["exchanges"][0], {**exchange, "amount": 1}]}])
+    blocked = execute_background_migration(wrong, TARGET, provider, policy)
+    assert not blocked.succeeded
+    assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
+
+
 def test_clic_tram_construction_does_not_authorize_bundled_retirement():
     key = "bp-c2a34c50c9124a25"
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
@@ -8852,7 +10292,65 @@ def test_clic_tram_construction_does_not_authorize_bundled_retirement():
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(end, "reject")
+    } == dict.fromkeys(end, "outside_foreground_scope")
+
+    removal_id = "bp-d8a8e649a6b280a0"
+    (removal_scope,) = uvek_quality.reviewed_recipe_alternatives(decisions[removal_id])
+    assert removal_scope["foregrounds"] == [owner]
+    removal = {**rule(removal_id)["source"], "type": "technosphere", **removal_scope["exchange_match"]}
+    result = execute_background_migration(document(track, removal), TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    migrated, *helpers = result.value.data
+    assert [e["amount"] for e in migrated["exchanges"][1:]] == [0.00456, 0.00456]
+    by_recipe = {h["brightpath_conversion"]["recipe_id"]: h for h in helpers}
+    treatment = by_recipe["clic-swiss-tram-track-removal-to-aggregate-recycling"]
+    production, sorting = treatment["exchanges"]
+    assert production["amount"] == 1 and production["unit"] == "meter-year"
+    assert sorting["name"] == "Disposal, building, concrete gravel, at sorting plant, to recycling"
+    assert sorting["unit"] == "kilogram" and sorting["amount"] == pytest.approx(0.111 * 2455 + 23.5)
+    for different in ({"amount": -0.005}, {"comment": "Other treatment"}):
+        wrong = document(track, {**removal, **different})
+        blocked = execute_background_migration(wrong, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is wrong and not blocked.report.changes
+        assert any(
+            issue.details.get("rule_id") == removal_id
+            and issue.details.get("disposition") == "outside_foreground_scope"
+            for issue in blocked.report.issues
+        )
+
+
+def test_swiss_tram_vehicle_helper_adds_retirement_to_the_three_exact_vehicle_fractions():
+    rid = "bp-5920efd4e10aa362"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    scopes = tuple(uvek_quality.reviewed_recipe_alternatives(decision))
+    assert decision["confidence"] == "medium" and len(scopes) == 3
+    (owner,) = scopes[0]["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    exchanges = [{**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]} for scope in scopes]
+    data = {
+        "code": owner["code"],
+        **identity,
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges],
+    }
+    doc = foreground().replace(data=[data])
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    tram, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-swiss-tram-manufacture-and-retirement"
+    assert [(e["name"], e["location"], e["amount"]) for e in helper["exchanges"][1:]] == [
+        ("Tram", "RER", 1),
+        ("Disposal, tram", "CH", 1),
+    ]
+    for converted, original in zip(tram["exchanges"][1:], exchanges, strict=True):
+        assert (converted["name"], converted["amount"]) == (helper["name"], original["amount"])
+        assert converted["comment"].splitlines()[0] == original["comment"]
+    other = doc.replace(data=[{**data, "code": "unreviewed-tram"}])
+    blocked = execute_background_migration(other, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is other
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
 def test_swiss_videoconference_hours_keep_ordinary_and_certified_electricity_separate():
@@ -9461,11 +10959,6 @@ def test_swiss_tillage_keeps_hectares_and_reports_emission_differences():
         ("bp-3b60e0bdec1aea6c", "provides no chemical-grade specification"),
         ("bp-cc43c05bc6e1c8ed", "the same solids sum to 45 percent"),
         pytest.param("bp-2beb1e580714d176", "includes delivery of the active ingredient", id="glyphosate-at-factory"),
-        pytest.param("bp-2fe925b88a8d0c69", "long-distance air leg with road freight", id="indium-air-freight"),
-        pytest.param("bp-dd444350291f9f44", "a different compound", id="barium-oxide-is-not-boric-oxide"),
-        pytest.param("bp-e3788ef3079fb11f", "not ammonium chloride", id="aluminium-chloride-is-not-ammonium-chloride"),
-        pytest.param("bp-76550e671c6cacbd", "different chemical substances", id="methyl-chloride-is-not-iodide"),
-        pytest.param("bp-7eacb18b103a3ef8", "a global electricity mix", id="regional-liquid-aluminium-power"),
     ],
 )
 def test_chemical_product_and_delivery_mismatches_stop_migration(rule_id, reason):
@@ -9519,19 +11012,19 @@ def test_reference_only_mismatches_stop_migration(rule_id, amount, reason):
 
 
 @pytest.mark.parametrize(
-    "rule_id,reason",
+    "rule_id,reason,disposition",
     [
-        ("bp-4fd6d63ab0a5b89b", "polypropylene at 15.9% moisture"),
-        ("bp-f362f41e4f67f24e", "net infiltration of about 280 mm"),
-        ("bp-cc38299d60874cb7", "The recipe substitutes the same dependency pair"),
+        ("bp-4fd6d63ab0a5b89b", "polypropylene at 15.9% moisture", "reject"),
+        ("bp-f362f41e4f67f24e", "net infiltration of about 280 mm", "outside_foreground_scope"),
+        ("bp-cc38299d60874cb7", "The recipe substitutes the same dependency pair", "reject"),
     ],
 )
-def test_municipal_waste_boundary_mismatches_stop_migration(rule_id, reason):
+def test_municipal_waste_boundary_mismatches_stop_migration(rule_id, reason, disposition):
     original = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2})
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is original and not result.report.changes
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
-    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "reject")
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, disposition)
     assert reason in finding.message
 
 
@@ -10156,8 +11649,8 @@ def test_plastic_conversion_uses_the_same_material_boundary(rule_id, amount, dis
     [
         ("bp-0e46da927a5b2e42", "reject", "no direct mineral fertiliser"),
         ("bp-d2eed8d56fc802f9", "reject", "assigns 20% water by wet mass"),
-        ("bp-c197bb54869c8cb4", "reject", "one coordinated carrier split for both nutrients"),
-        ("bp-8efd79139149417d", "reject", "a paired nitrogen and phosphorus balance"),
+        ("bp-c197bb54869c8cb4", "outside_foreground_scope", "limited to its reviewed foregrounds"),
+        ("bp-8efd79139149417d", "outside_foreground_scope", "limited to its reviewed foregrounds"),
         ("bp-3d5ec01310f44efd", "reject", "does not supply the named reagent"),
         ("bp-511888b7076dcccb", "reject", "trisodium orthophosphate"),
         ("bp-4313a47a17ab2080", "reject", "does not preserve the separate market delivery"),
@@ -10174,6 +11667,89 @@ def test_unresolved_field_or_metal_models_and_missing_delivery_are_blocked(rule_
     (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
     assert finding.details["disposition"] == disposition
     assert reason in finding.message
+
+
+@pytest.mark.parametrize("index, amount", [(0, 0.3949), (1, 0.016737)], ids=["temptma", "methyl-viologen"])
+def test_dimethylamine_uses_only_the_public_plant_helper(index, amount):
+    rule_id = "bp-db312ab312fa8c96"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    recipe = uvek_quality.reviewed_recipe_alternatives(decision)[index]
+    owner = recipe["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(rule_id)["source"], "amount": amount, "comment": None, "type": "technosphere"}
+    production = {**identity, "type": "production", "amount": 1}
+    sheet = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    document = foreground().replace(data=[sheet])
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    converted = execute_background_migration(document, TARGET, provider, policy)
+
+    assert converted.succeeded, converted.report.to_json()
+    parent, helper = converted.value.data
+    demand = parent["exchanges"][1]
+    assert demand["amount"] == purchase["amount"] and demand["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-dimethylamine-public-methylamines"
+    assert [e["amount"] for e in helper["exchanges"]] == pytest.approx(
+        [1, 1.365, 0.4025, (3.472 + 1.005) * 3.6, 0.00325, 0.0007675]
+    )
+    assert [(e["name"], e["location"]) for e in helper["exchanges"][1:]] == [
+        ("Methanol, at plant", "GLO"),
+        ("Ammonia, liquid, at regional storehouse", "RER"),
+        ("Heat, unspecific, in chemical plant", "RER"),
+        ("Electricity, medium voltage, at grid", "DE"),
+        ("Treatment, sewage, to wastewater treatment, class 3", "CH"),
+    ]
+    assert document.data == [sheet]
+
+    for unreviewed in (
+        {**sheet, "code": "unreviewed-consumer"},
+        {**sheet, "exchanges": [production, {**purchase, "amount": -purchase["amount"]}]},
+    ):
+        other = document.replace(data=[unreviewed])
+        blocked = execute_background_migration(other, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is other
+        assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
+def test_brazilian_sugarcane_purchases_preserve_both_nutrient_totals():
+    n_rule, p_rule = "bp-c197bb54869c8cb4", "bp-8efd79139149417d"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    (owner,) = decisions[n_rule]["foregrounds"]
+    assert decisions[p_rule]["foregrounds"] == [owner]
+    assert decisions[n_rule]["confidence"] == decisions[p_rule]["confidence"] == "medium"
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    n, p = 0.00123, 0.00014
+    doc = foreground().replace(
+        data=[
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(n_rule)["source"], "amount": n, "type": "technosphere"},
+                    {**rule(p_rule)["source"], "amount": p, "type": "technosphere"},
+                ],
+            }
+        ]
+    )
+    result = execute_background_migration(
+        doc, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    cane, helper = result.value.data
+    _, nitrogen, phosphorus = cane["exchanges"]
+    assert nitrogen["name"] == helper["name"] and nitrogen["amount"] == n
+    assert phosphorus["name"] == "Single superphosphate, as P2O5, at regional storehouse"
+    assert phosphorus["amount"] == p
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-brazil-cane-straight-nitrogen"
+    inputs = helper["exchanges"][1:]
+    assert [e["name"] for e in inputs] == [
+        f"{name}, as N, at regional storehouse"
+        for name in ("Urea", "Ammonium nitrate", "Ammonium sulphate", "Calcium ammonium nitrate")
+    ]
+    assert [e["amount"] for e in inputs] == pytest.approx([rate / 1.12 for rate in (0.78, 0.28, 0.05, 0.01)])
+    assert n * sum(e["amount"] for e in inputs) == pytest.approx(n)
 
 
 @pytest.mark.parametrize(
@@ -11078,7 +12654,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-c5d34e59260d6ab0", 2, "Metal values from electric waste, in blister-copper, at converter", 19),
         ("bp-90d9ae3ee389f465", 2, "Cast iron, delivered to a European factory", 7),
         ("bp-2be1399569d5de28", 2, "Flat glass, uncoated, at plant", 10),
-        ("bp-32d329d5cd56c9d8", 2, "Chemical plant, organics", 5),
+        ("bp-32d329d5cd56c9d8", 2, "Chemical plant, organics", 6),
         ("bp-76d8e69be0f742aa", 2, "Air compressor, screw-type compressor, 300 kW, at plant", 1),
         ("bp-688374518770ccba", 2, "Ceramic tiles, at regional storage", 9),
         ("bp-1979ee200d36825e", 2, "Platinum, at regional storage", 9),
@@ -11120,8 +12696,8 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-a0ab98820bad5589", -2, "Low active radioactive waste", 67),
         ("bp-385650baf6c0e83b", 2, "Diesel, at regional storage", 17),
         ("bp-f3139f93a99af195", 2, "Diesel, at regional storage", 3),
-        ("bp-b4be927c8639b088", 2, "Polyvinylchloride, at regional storage", 20),
-        ("bp-685b410786bd034a", 2, "Polyvinylchloride, at regional storage", 19),
+        ("bp-b4be927c8639b088", 2, "Polyvinylchloride, at regional storage", 22),
+        ("bp-685b410786bd034a", 2, "Polyvinylchloride, at regional storage", 21),
         ("bp-2e95468160171f94", 2, "Polypropylene, granulate, at plant", 53),
         ("bp-28feeb139604cb8e", 2, "Polypropylene, granulate, at plant", 51),
         ("bp-441edc9ec2eb8247", 2, "Polypropylene, granulate, at plant", 43),
@@ -11171,7 +12747,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-bedea13a2ea06f3b", 2, "Electricity, medium voltage, production from hydro power, at grid", 2),
         ("bp-cf2ed054ced71820", 2, "Packaging service for dry fertiliser, European polyethylene sack", 4),
         ("bp-6073dd107b7b9ea8", 2, "Packaging service for liquid pesticide, European HDPE jerrycan", 4),
-        ("bp-15a5350bb1bcdb67", 2, "Tap water, at user", 42),
+        ("bp-15a5350bb1bcdb67", 2, "Tap water, at user", 44),
         ("bp-1bc04423b8a72d57", 2, "Oxygen, liquid, at plant", 20),
         ("bp-a9dfd768a446681a", 2, "Oxygen, liquid, at plant", 21),
         ("bp-0f47b6c80b3b4206", 2, "Oxygen, liquid, at plant", 21),
@@ -11298,7 +12874,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-cbd05b3ad7592f70", 2, "xx Diethanolamine, at plant", 3),
         ("bp-54fa038eaae8ff64", 2, "Molybdenum trioxide, technical oxide from controlled roasting", 10),
         ("bp-0b4a136d437e9565", 2, "Hydrogen peroxide, 50% in H2O, at plant", 11),
-        ("bp-5df95a4dc7805fe3", 2, "Hydrogen peroxide, 50% in H2O, at plant", 13),
+        ("bp-5df95a4dc7805fe3", 2, "Hydrogen peroxide, 50% in H2O, at plant", 14),
         ("bp-8c6775e26e569761", 2, "Acetylene, at regional storehouse", 11),
         ("bp-7be54ee0a78ede98", 2, "Acetylene, at regional storehouse", 2),
         ("bp-13fe1162d0e820bf", 2, "Acetic acid, 98% in H2O, at plant", 12),
@@ -11375,7 +12951,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-4d389c0e2269e7e9", -2, "Disposal, building, bulk iron (excluding reinforcement), to sorting plant", 5),
         ("bp-e4747a1d81615ef4", -2, "Disposal, building, reinforcement steel, to sorting plant", 3),
         ("bp-8bbb01130472bd02", 2, "Zeolite, powder, at plant", 22),
-        ("bp-ed9567d915d3e1af", 2, "Petroleum coke, at refinery", 8),
+        ("bp-ed9567d915d3e1af", 2, "Petroleum coke, at refinery", 9),
         ("bp-e4d29736d626d202", 2, "Iron scrap, at plant", 9),
         ("bp-70c1f30a3a059289", 2, "Bentonite, at processing", 3),
         ("bp-a92eaaaf7a8ca28e", 2, "Iron ore, 46% Fe, at mine", 9),
@@ -11536,7 +13112,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-08d2535dc9b4532d", 2, "Electricity, medium voltage, Zambia 2022, at grid", 2),
         ("bp-fc047c72b6020ab2", 2, "Vinylene carbonate, purified battery additive", 1),
         ("bp-4535df8ba0d2a220", 2, "Cobalt sulfate", 1),
-        ("bp-effadcf67d6cad91", 2, "Barium carbonate from barite, capacitor grade", 1),
+        ("bp-effadcf67d6cad91", 2, "Barium carbonate from barite, capacitor grade", 2),
         ("bp-73b5b823540eb127", 2, "Vinylidene fluoride monomer, HFC-152a route", 1),
         ("bp-3e11dbba3332ecb2", 2, "Polyvinylidene fluoride resin, suspension polymerization", 1),
         ("bp-0c1026538ffb2de1", 2, "Oxalic acid, sugar oxidation, active equivalent", 11),
@@ -11577,7 +13153,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-702ae5109b548b78", 2, "Acrylic varnish, 87.5% in H2O, at plant", 1),
         ("bp-5a3b5a4a13938317", 2, "Heat, from natural gas", 32),
         ("bp-eac7046535697511", -2, "Refined soybean oil, at refinery", 3),
-        ("bp-ad7ab151d7c7bcdf", 2, "Liquid carbon dioxide, delivered to equipment filling", 6),
+        ("bp-ad7ab151d7c7bcdf", 2, "Liquid carbon dioxide, delivered to equipment filling", 7),
         ("bp-223d9568d3992201", 2, "Semiconductor-grade cadmium, delivered to camera semiconductor production", 2),
         ("bp-89484aa3a547e45c", 2, "Transport, transoceanic freight ship", 8),
         (
@@ -11591,7 +13167,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-a565c3865fb33f66", 2, "EUR-flat pallet", 2),
         ("bp-533134d2fbe5ce77", 2, "Ethanol from ethylene, at plant", 8),
         ("bp-3061ee8db0089307", -2, "Disposal, expanded polystyrene, 5% water, to municipal incineration", 1),
-        ("bp-f81d1bb7e5bd73d9", -2, "Disposal, packaging cardboard, 19.6% water, to municipal incineration", 11),
+        ("bp-f81d1bb7e5bd73d9", -2, "Disposal, packaging cardboard, 19.6% water, to municipal incineration", 15),
         ("bp-692c847ae507b0de", -2, "Disposal, building, polyethylene/polypropylene products, to final disposal", 8),
         ("bp-2a8273407fa573a2", -2, "Disposal, building, reinforced concrete, to final disposal", 1),
         ("bp-be182e9d014bc190", -2, "Disposal, polyethylene, 0.4% water, to municipal incineration", 15),
@@ -11728,8 +13304,8 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-ba6386674e23d513", 2, "Ethylene, average, at plant", 1),
         ("bp-953aa38e10c2ba69", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 2),
         ("bp-3080b1f0605165b9", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 18),
-        ("bp-dfa75efead55c5e9", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 8),
-        ("bp-bc0dfe3eb0c23828", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 4),
+        ("bp-dfa75efead55c5e9", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 9),
+        ("bp-bc0dfe3eb0c23828", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 5),
         ("bp-2a4d8986abf3b9c0", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 1),
         ("bp-0774c830cebfd0aa", 2, "Chlorine, liquid, at plant, European 2016 capacity mix", 1),
         ("bp-9f7197c47047750a", 2, "Heat, unspecific, in chemical plant", 35),
@@ -11857,6 +13433,8 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
     scope = decision["foregrounds"]
     assert len(scope) == foregrounds
     latest_reviewed = {
+        "bp-5df95a4dc7805fe3",
+        "bp-15a5350bb1bcdb67",
         "bp-9631689d95e48031",
         "bp-f81d1bb7e5bd73d9",
         "bp-d79552cf92e20874",
@@ -11898,6 +13476,7 @@ def test_clic_approvals_apply_only_to_reviewed_foreground_activities(rule_id, am
         "bp-8fa6bb43a07f3b4e",
         "bp-c18af03acca016b9",
         "bp-d700fe3d29d48083",
+        "bp-ad7ab151d7c7bcdf",
         "bp-0c1026538ffb2de1",
     }
     owner = scope[-1] if rule_id in latest_reviewed else scope[0]
@@ -12073,6 +13652,219 @@ def test_alluvial_vegetation_handoff_preserves_mass_without_offsite_treatment():
         issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
         for issue in rejected.report.issues
     )
+
+
+def test_solar_potassium_nitrate_recombines_the_two_native_nutrient_shares():
+    rule_id = "bp-b670b0aae6df20e1"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (alternative,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (scope,) = alternative["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **alternative["exchange_match"]}
+    dataset = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert parent["exchanges"][1]["amount"] == demand["amount"]
+    assert parent["exchanges"][1]["input"][1] == helper["code"]
+    assert helper["reference product"] == "potassium nitrate"
+    assert {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"} == {
+        "Potassium nitrate, as N, at regional storehouse": 0.14,
+        "Potassium nitrate, as K2O, at regional storehouse": 0.44,
+    }
+    assert original.data == [dataset]
+    unreviewed = original.replace(data=[{**dataset, "code": "other-salt-user"}])
+    blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unreviewed
+
+
+@pytest.mark.parametrize("version", ["3.10", "3.12"])
+def test_sodium_nitrate_reuses_one_scoped_supply_without_potash_conversion(version):
+    rule_id = "bp-22e7a85c9e3cd2a2"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (alternative,) = [
+        a
+        for a in uvek_quality.reviewed_recipe_alternatives(decision)
+        if (a["foregrounds"][0]["code"] == "rawclic-reviewed-0301") == (version == "3.10")
+    ]
+    (owner,) = alternative["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **alternative["exchange_match"]}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=version))
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert parent["exchanges"][1]["amount"] == demand["amount"]
+    assert parent["exchanges"][1]["input"][1] == helper["code"]
+    assert (helper["reference product"], helper["location"], helper["unit"]) == ("sodium nitrate", "CL", "kilogram")
+    assert any(e["name"] == "Water, salt, sole" for e in helper["exchanges"])
+    assert all(
+        "potash" not in e["name"].lower() and "potassium chloride" not in e["name"].lower() for e in helper["exchanges"]
+    )
+    assert original.data == [dataset]
+    unreviewed = original.replace(data=[{**dataset, "code": "other-sodium-nitrate-user"}])
+    blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unreviewed
+
+
+def test_mineral_sands_reclaimed_water_maps_supply_not_disposal():
+    rule_id = "bp-3c10f9aaee8ffe42"
+    recipe_id = "clic-mineral-sands-reclaimed-process-water"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    alternatives = [a for a in uvek_quality.reviewed_recipe_alternatives(decision) if a["recipe_id"] == recipe_id]
+    assert len(alternatives) == 5
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    for alternative in alternatives:
+        (owner,) = alternative["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        dose = {**rule(rule_id)["source"], "type": "technosphere", **alternative["exchange_match"]}
+        datasets.append(
+            {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, dose]}
+        )
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    *rows, helper = result.value.data
+    assert len(rows) == len(datasets)
+    assert helper["reference product"] == "reclaimed process water"
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for raw, result_row in zip(datasets, rows, strict=True):
+        archived = raw["exchanges"][1]
+        supply = result_row["exchanges"][1]
+        assert supply["input"][1] == helper["code"]
+        assert archived["amount"] < 0 and supply["amount"] == -archived["amount"]
+    assert original.data == datasets
+    separation = next(row for row in datasets if row["name"] == "concentration of ilmenite")
+    outgoing = {**separation["exchanges"][1], "amount": -0.00351091846812246}
+    separate = original.replace(data=[{**separation, "exchanges": [*separation["exchanges"], outgoing]}])
+    blocked = execute_background_migration(separate, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is separate
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
+
+
+def test_cauchari_restores_the_published_salt_disposal_mass_basis():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    ids = ("bp-3c10f9aaee8ffe42", "bp-0930282b4ba7e381")
+    alternatives = [
+        next(
+            alt
+            for alt in uvek_quality.reviewed_native_alternatives(decisions[rule_id])
+            if any(o["code"] == "rawclic-reviewed-0312" for o in alt["foregrounds"])
+        )
+        for rule_id in ids
+    ]
+    (owner,) = alternatives[0]["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    archived = [
+        {**rule(rule_id)["source"], "type": "technosphere", **alt["exchange_match"]}
+        for rule_id, alt in zip(ids, alternatives, strict=True)
+    ]
+    activity = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *archived],
+    }
+    original = InventoryDocument(data=[activity], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (mapped,) = result.value.data
+    treatments = mapped["exchanges"][1:]
+    assert {e["name"] for e in treatments} == {
+        "Disposal, salt tailings potash mining, 0% water, to residual material landfill"
+    }
+    assert {e["unit"] for e in treatments} == {"kilogram"}
+    assert [e["amount"] for e in treatments] == pytest.approx([6.84, 31.7])
+    assert [(e["amount"], e["unit"]) for e in original.data[0]["exchanges"][1:]] == [
+        (-0.00684, "cubic meter"),
+        (-31.7, "kilogram"),
+    ]
+    other = original.replace(data=[{**activity, "code": "unreviewed-brine"}])
+    blocked = execute_background_migration(other, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is other
+
+    # The special salt route must not narrow the original, broadly reviewed
+    # inert waste market. Test both routes in the same document.
+    waste_identity = {**identity, "name": "ordinary inert waste generator"}
+    waste_generator = {
+        **waste_identity,
+        "code": "ordinary-inert-waste-generator",
+        "exchanges": [{**waste_identity, "type": "production", "amount": 1}, archived[1]],
+    }
+    mixed = original.replace(data=[activity, waste_generator])
+    migrated = execute_background_migration(mixed, TARGET, provider, policy)
+    assert migrated.succeeded, migrated.report.to_json()
+    salt_owner, inert_owner, helper = migrated.value.data
+    assert salt_owner["exchanges"][2]["name"] == treatments[1]["name"]
+    assert inert_owner["exchanges"][1]["name"] == helper["name"]
+    assert inert_owner["exchanges"][1]["amount"] == 31.7
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-inert-mineral-waste-collection-and-landfill"
+
+    modified = {**activity, "exchanges": [activity["exchanges"][0], {**archived[1], "amount": -32}]}
+    altered = original.replace(data=[modified])
+    rejected = execute_background_migration(altered, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is altered
+    assert any(
+        issue.details.get("rule_id") == ids[1] and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in rejected.report.issues
+    )
+
+
+def test_temco_reused_slag_preserves_both_signs_without_new_steelmaking_burdens():
+    rule_id = "bp-29a0126fc633c48c"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    for alternative in uvek_quality.reviewed_recipe_alternatives(decision):
+        (owner,) = alternative["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        demand = {**rule(rule_id)["source"], "type": "technosphere", **alternative["exchange_match"]}
+        datasets.append(
+            {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+        )
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    first, second, *helpers = result.value.data
+    assert len(helpers) == 2
+    amounts = [row["exchanges"][1]["amount"] for row in (first, second)]
+    assert amounts == [-0.63, 0.65]
+    assert original.data == datasets
+    stock = next(row for row in helpers if row["brightpath_conversion"].get("zero_burden"))
+    handoff = next(row for row in helpers if row is not stock)
+    assert [(e["type"], e["amount"]) for e in stock["exchanges"]] == [("production", 1)]
+    (child,) = [e for e in handoff["exchanges"] if e["type"] == "technosphere"]
+    assert child["amount"] == 1
+    assert tuple(child[k] for k in fields) == tuple(stock[k] for k in fields)
+    assert all(row["exchanges"][1]["input"][1] == handoff["code"] for row in (first, second))
+    assert not any(e["type"] == "biosphere" for e in handoff["exchanges"])
+
+    unrelated = original.replace(data=[{**datasets[0], "code": "other-slag-user"}])
+    rejected = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unrelated
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
 
 
 def test_volkart_hard_coal_storage_keeps_the_national_supply_for_other_owners():
@@ -13004,6 +14796,34 @@ def test_clic_electrical_steel_uses_one_delivered_ferrosilicon_recipe():
     )
 
 
+def test_rawclic_bolzano_approves_reducing_alloy_but_not_disputed_scrap():
+    alloy, scrap = "bp-ab66d17baa663f1c", "bp-c4d523bcaba06d16"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][alloy]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    assert owner["code"] == "rawclic-reviewed-0354"
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    assert approval["exchange_match"] == {"amount": 0.7, "comment": None}
+    production = {**identity, "type": "production", "amount": 1}
+    demand = {**rule(alloy)["source"], "type": "technosphere", "amount": 0.7}
+    rejected_scrap = {**rule(scrap)["source"], "type": "technosphere", "amount": 0.18}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, demand]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    result, helper = converted.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-ferrosilicon-75-chinese-procurement"
+    assert result["exchanges"][1]["input"][1] == helper["code"]
+    assert result["exchanges"][1]["amount"] == 0.7
+    assert doc.data == [dataset]
+    for exchanges in ([production, {**demand, "amount": -0.7}], [production, demand, rejected_scrap]):
+        invalid = doc.replace(data=[{**dataset, "exchanges": exchanges}])
+        blocked = execute_background_migration(invalid, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is invalid
+
+
 def test_clic_flow_battery_pump_uses_separate_native_pvc_grades_and_disposal():
     emulsion, suspension, disposal = "bp-29d55aa1af445f74", "bp-ccb4c597048fe936", "bp-7677d034cd2ee677"
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
@@ -13498,7 +15318,11 @@ def test_control_board_offcuts_share_one_recipe_and_preserve_the_signed_mass():
 def test_anode_paste_uses_one_calcined_coke_recipe_and_keeps_green_coke_separate():
     rule_id = "bp-ed9567d915d3e1af"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    alternate = decision["recipe_alternative"]
+    (alternate,) = [
+        a
+        for a in uvek_quality.reviewed_recipe_alternatives(decision)
+        if a["recipe_id"] == "clic-anode-grade-calcined-petroleum-coke"
+    ]
     assert len(alternate["foregrounds"]) == 8
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.5}
     fields = ("name", "reference product", "location", "unit")
@@ -13536,6 +15360,36 @@ def test_anode_paste_uses_one_calcined_coke_recipe_and_keeps_green_coke_separate
     unreviewed = document.replace(data=[{**owners[0], "code": "unreviewed-coke-use"}])
     blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is unreviewed
+
+
+def test_bat4ever_low_case_matte_keeps_unburned_coke_and_adds_only_delivery():
+    rule_id = "bp-ed9567d915d3e1af"
+    recipe_id = "clic-bat4ever-delivered-petroleum-coke"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [a for a in uvek_quality.reviewed_recipe_alternatives(decision) if a["recipe_id"] == recipe_id]
+    (owner,) = approval["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    assert demand["amount"] == 0.17421875
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, demand]}
+    doc = foreground().replace(data=[dataset])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    foreground_matte, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert foreground_matte["exchanges"][1]["amount"] == demand["amount"]
+    assert foreground_matte["exchanges"][1]["input"][1] == helper["code"]
+    assert [(e["name"], e["location"], e["unit"], e["amount"]) for e in helper["exchanges"][1:]] == [
+        ("Petroleum coke, at refinery", "RER", "kilogram", 1),
+        ("Transport, freight, rail, diesel", "US", "ton kilometer", 0.711),
+    ]
+    assert all(e["type"] == "technosphere" for e in helper["exchanges"][1:])
+    other = doc.replace(data=[{**dataset, "exchanges": [production, {**demand, "amount": 0.0075 / 3.2}]}])
+    blocked = execute_background_migration(other, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is other
 
 
 def test_cauchari_lime_delivery_uses_disjoint_foreground_approvals():
@@ -13858,6 +15712,11 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         ("bp-1b65914b2f33ba7b", "3.12", 5),
         ("bp-1b65914b2f33ba7b", "3.9", 6),
         pytest.param("bp-1b65914b2f33ba7b", "3.10", 8, id="rawclic-aluminium-casting-film"),
+        pytest.param("bp-1b65914b2f33ba7b", "3.12", 10, id="genesis-gt-battery-dismantling-film"),
+        pytest.param("bp-1b65914b2f33ba7b", "3.12", 11, id="genesis-2040-pem-battery-dismantling-film"),
+        pytest.param("bp-1b65914b2f33ba7b", "3.12", 12, id="genesis-2050-pem-battery-dismantling-film"),
+        pytest.param("bp-1b65914b2f33ba7b", "3.12", 13, id="genesis-sofc-battery-dismantling-film"),
+        pytest.param("bp-1b65914b2f33ba7b", "3.10", 14, id="rawclic-synthetic-graphite-film"),
         pytest.param("bp-8c6d4dad8974f59a", "3.10", 0, id="rawclic-nickel-coal-heat"),
         ("bp-1c1655bacef211d9", "3.12", 0),
         ("bp-38a8afc636bbea5a", "3.9", 2),
@@ -13934,9 +15793,11 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-746b4e34afee8858", "3.12", 3, id="shift-camera-zirconia"),
         pytest.param("bp-746b4e34afee8858", "3.9", 4, id="soec-stack-zirconia-precursor"),
         pytest.param("bp-746b4e34afee8858", "3.12", 5, id="genesis-sofc-zirconia-precursor"),
+        pytest.param("bp-746b4e34afee8858", "3.12", 6, id="diaphragm-generic-zirconia"),
         ("bp-0d8a6f1f99941aa5", "3.10", 1),
         ("bp-0d8a6f1f99941aa5", "3.10", 3),
         ("bp-0d8a6f1f99941aa5", "3.10", 4),
+        ("bp-0d8a6f1f99941aa5", "3.9", 7),
         ("bp-555e0c3ac464c43f", "3.12", 0),
         ("bp-8fa566fae67d3289", "3.9", 0),
         ("bp-14c85826881a6371", "3.12", 1),
@@ -13952,6 +15813,26 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-eed639d4072e4e54", "3.12", 4, id="glans-pei-resin-proxy"),
         pytest.param("bp-450a89c8e7098bef", "3.12", 0, id="genesis-active-acrylic-dispersion"),
         pytest.param("bp-63feb1a58a3e75b7", "3.10", 0, id="wafer-wet-acrylic-binder"),
+        pytest.param("bp-19ff43315690ca9d", "3.12", 0, id="nanowire-fermentation-ethanol"),
+        pytest.param("bp-82cb48b8f46820d5", "3.10", 1, id="gansu-gfem-technical-rubber"),
+        pytest.param("bp-82cb48b8f46820d5", "3.10", 2, id="gansu-lem-technical-rubber"),
+        pytest.param("bp-82cb48b8f46820d5", "3.12", 3, id="shift-printing-technical-rubber"),
+        pytest.param("bp-23f293b98c9d5570", "3.10", 1, id="tasmania-ferromanganese-iron-concentrate"),
+        pytest.param("bp-23f293b98c9d5570", "3.10", 2, id="tasmania-silicomanganese-iron-concentrate"),
+        pytest.param("bp-4b1f3597c3df412d", "3.10", 0, id="gansu-gfem-tube-insulation"),
+        pytest.param("bp-4b1f3597c3df412d", "3.10", 1, id="gansu-lem-tube-insulation"),
+        pytest.param("bp-f6c12fce58c094e9", "3.10", 0, id="gansu-gfem-matte-heavy-fuel-oil"),
+        pytest.param("bp-f6c12fce58c094e9", "3.10", 1, id="gansu-lem-matte-heavy-fuel-oil"),
+        pytest.param("bp-f6c12fce58c094e9", "3.10", 2, id="chile-copper-heavy-fuel-oil-first"),
+        pytest.param("bp-f6c12fce58c094e9", "3.10", 3, id="chile-copper-heavy-fuel-oil-second"),
+        pytest.param("bp-f6c12fce58c094e9", "3.10", 4, id="chile-copper-heavy-fuel-oil-third"),
+        pytest.param("bp-37fe097bd92fa3a1", "3.10", 1, id="chile-copper-anode-furnace-lpg"),
+        pytest.param("bp-9f7197c47047750a", "3.9", 0, id="steam-assisted-soec-exact-utility"),
+        pytest.param("bp-b5637b022f813882", "3.9", 0, id="vanadium-pellet-fresh-lubricant"),
+        pytest.param("bp-25dc5bf33df45b6a", "3.10", 0, id="tasmania-ferromanganese-furnace-coal"),
+        pytest.param("bp-25dc5bf33df45b6a", "3.10", 1, id="tasmania-silicomanganese-furnace-coal"),
+        pytest.param("bp-fa197662dae182a6", "3.12", 0, id="tasmania-ferromanganese-bulk-ore-shipping"),
+        pytest.param("bp-fa197662dae182a6", "3.12", 1, id="tasmania-silicomanganese-bulk-ore-shipping"),
         pytest.param("bp-c729f88c8602eb96", "3.10", 0, id="araxa-secondary-aluminium"),
         pytest.param("bp-a0ab98820bad5589", "3.8", 1, id="epr-service-low-level-waste"),
         pytest.param("bp-50ad9f1c16878086", "3.8", 0, id="epr-service-conversion-purchase"),
@@ -13959,12 +15840,61 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-aa2e22f8b719163b", "3.10", 2, id="rawclic-chromium-lpg"),
         pytest.param("bp-3c10f9aaee8ffe42", "3.10", 13, id="rawclic-chromium-reaction-water"),
         pytest.param("bp-3c10f9aaee8ffe42", "3.10", 15, id="jiangxi-zinc-domestic-wastewater"),
+        pytest.param("bp-3c10f9aaee8ffe42", "3.12", 20, id="genesis-2040-nanotube-wastewater"),
+        pytest.param("bp-3c10f9aaee8ffe42", "3.12", 21, id="genesis-2050-nanotube-wastewater"),
+        pytest.param("bp-3c10f9aaee8ffe42", "3.12", 23, id="genesis-sofc-manufacturing-wastewater"),
+        pytest.param("bp-b5bf651194b1a5a3", "3.12", 4, id="genesis-pem-2040-ptfe-municipal-waste"),
+        pytest.param("bp-550e76dacfbee109", "3.12", 0, id="genesis-pem-2040-filter-resin"),
+        pytest.param("bp-550e76dacfbee109", "3.12", 1, id="genesis-pem-2050-filter-resin"),
+        pytest.param("bp-8634ad4588d66882", "3.12", 0, id="rawclic-chinese-secondary-aluminium-trace-crude"),
         pytest.param("bp-737435bee6abb0c8", "3.12", 0, id="francini-ammonium-sulfate-compound-mass"),
+        pytest.param("bp-76550e671c6cacbd", "3.12", 0, id="pallas-methyl-chloride-producer"),
+        pytest.param("bp-98149d0b09d8c1c4", "3.12", 0, id="temptma-methyl-chloride-market"),
+        pytest.param("bp-3d66dc0eab54ab0e", "3.12", 0, id="triacetonamine-ammonium-nitrate"),
+        pytest.param("bp-a7eac76090d17135", "3.12", 0, id="triacetonamine-neutraliser-row"),
+        pytest.param("bp-ed48fb5bb01803ff", "3.12", 0, id="triacetonamine-neutraliser-rer"),
+        pytest.param("bp-de322894b5c5b443", "3.12", 0, id="temptma-refinery-electricity"),
+        pytest.param("bp-89b0ace02c127879", "3.12", 0, id="hybrid-flow-battery-electrolyte-water"),
+        pytest.param("bp-89b0ace02c127879", "3.12", 1, id="organic-flow-battery-electrolyte-water"),
+        pytest.param("bp-86d40fed1e499150", "3.12", 0, id="flow-battery-spent-catalyst"),
+        pytest.param("bp-86d40fed1e499150", "3.12", 1, id="flow-battery-sulfate-residue"),
         pytest.param("bp-77c42f7980b13c0c", "3.12", 0, id="carma-inert-waste-sanitary-landfill"),
         pytest.param("bp-4458360e03e22566", "3.12", 1, id="shift6m-cardboard-non-gas-heat"),
         pytest.param("bp-d31321e3d2e22424", "3.12", 0, id="carma-flat-glass-incineration"),
+        pytest.param("bp-a008009b852d2901", "3.12", 2, id="litfsi-methyl-chloride-purchase"),
+        pytest.param("bp-2d9efe8f54fd84e5", "3.12", 1, id="litfsi-organic-solvent-make-up"),
+        pytest.param("bp-d262805ddd8a5f1e", "3.12", 1, id="genesis-sofc-fermented-ethanol"),
+        pytest.param("bp-d3f9737d70620971", "3.12", 0, id="genesis-sofc-trichloroethylene"),
+        pytest.param("bp-b53187b24a160299", "3.12", 0, id="genesis-sofc-deionised-water"),
+        pytest.param("bp-9dc568a9b04d1fe2", "3.12", 0, id="genesis-sofc-urea-nitrogen"),
+        pytest.param("bp-186e80c1e8418a44", "3.12", 0, id="shift6m-ink-swiss-refinery-pitch"),
+        pytest.param("bp-d700fe3d29d48083", "3.12", 0, id="shift6m-ink-european-refinery-pitch"),
+        pytest.param("bp-735e189847cfb1be", "3.12", 1, id="shift6m-paper-sorting-plastic"),
+        pytest.param("bp-082917bdac5ca75e", "3.12", 0, id="shift6m-paper-sorting-textile"),
+        pytest.param("bp-f7bca3f1e3e90089", "3.12", 0, id="shift6m-paper-sorting-paper"),
+        pytest.param("bp-a1621bbfc05f6aac", "3.12", 0, id="shift6m-paper-sorting-cardboard"),
+        pytest.param("bp-435d76973d77b6fc", "3.12", 0, id="shift6m-paper-sorting-wood"),
+        pytest.param("bp-7449a5735ce20cbc", "3.12", 0, id="shift6m-paper-sorting-unsorted-stock"),
+        pytest.param("bp-7d1cbd89fff74546", "3.12", 1, id="shift6m-paper-sorting-steel-disposal"),
+        pytest.param("bp-435455efb20d1f24", "3.12", 0, id="shift6m-paper-sorting-nongas-heat"),
+        pytest.param("bp-912f658a46d3bd22", "3.12", 0, id="shift6m-offset-glycol-ether"),
+        pytest.param("bp-4f23ce75ba41062a", "3.12", 0, id="shift6m-offset-woven-cotton"),
+        pytest.param("bp-e8a7138b2116c598", "3.12", 0, id="shift6m-offset-white-spirit"),
+        pytest.param("bp-482cd181e255915e", "3.12", 0, id="shift6m-offset-heavy-machinery"),
+        pytest.param("bp-fffb200dd8fab669", "3.12", 3, id="shift6m-offset-emulsion-paint"),
+        pytest.param("bp-63feb1a58a3e75b7", "3.12", 1, id="shift6m-offset-acrylic-varnish"),
+        pytest.param("bp-450a89c8e7098bef", "3.12", 1, id="shift6m-offset-acrylic-dispersion"),
+        pytest.param("bp-bce58f1fed0f56b1", "3.12", 1, id="shift6m-offset-spent-solvent"),
         pytest.param("bp-744543ae6df95a42", "3.12", 0, id="carma-polypropylene-incineration"),
         pytest.param("bp-3061ee8db0089307", "3.12", 0, id="carma-solid-polystyrene-incineration"),
+        pytest.param("bp-9cddfbd056d6d5ff", "3.12", 0, id="methyl-viologen-cumene"),
+        pytest.param("bp-59ed7868746e906d", "3.12", 0, id="methyl-viologen-mixed-butene"),
+        pytest.param("bp-a1a310e88f4711a3", "3.12", 0, id="methyl-viologen-ethylene"),
+        pytest.param("bp-174cb5fcb6c9ef88", "3.12", 1, id="perovskite-methylamine"),
+        pytest.param("bp-979d38887500c26f", "3.12", 0, id="methyl-viologen-ortho-dichlorobenzene"),
+        pytest.param("bp-3f630ebb80a761ed", "3.12", 1, id="perovskite-chloroform"),
+        pytest.param("bp-8be1ae15c0ed8dc7", "3.12", 1, id="methyl-viologen-inert-landfill"),
+        pytest.param("bp-5df95a4dc7805fe3", "3.10", 0, id="zhangjiagang-active-peroxide"),
     ],
 )
 def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, version, alternative_index):
@@ -14013,6 +15943,19 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
     }.get((rule_id, alternative_index))
     if expected_mass_fraction is not None:
         assert exchange["amount"] == pytest.approx(2.5 * expected_mass_fraction)
+    elif rule_id == "bp-3d66dc0eab54ab0e":
+        assert exchange["amount"] == pytest.approx(0.0551705914747929 * 0.35)
+    elif rule_id == "bp-9dc568a9b04d1fe2":
+        assert exchange["amount"] == pytest.approx(0.0038388 * 0.466461632733939)
+    elif (rule_id, alternative_index) == ("bp-3c10f9aaee8ffe42", 23):
+        assert exchange["amount"] == pytest.approx(0.13867784913144)
+        assert exchange["name"] == "Treatment, sewage, to wastewater treatment, class 3"
+    elif (rule_id, alternative_index) == ("bp-b5bf651194b1a5a3", 4):
+        assert exchange["amount"] == pytest.approx(0.002434398696914951)
+        assert exchange["name"] == "Disposal, municipal solid waste, 22.9% water, to municipal incineration"
+    elif rule_id == "bp-550e76dacfbee109":
+        assert exchange["amount"] == pytest.approx(16.842105263157894 / 2**alternative_index)
+        assert exchange["name"] == "Cationic resin, at plant"
     else:
         assert exchange["amount"] == abs(match.get("amount", 2.5))
     assert document.data == [dataset]
@@ -14022,11 +15965,33 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
     assert not blocked.succeeded and blocked.value is outside
     assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
+    if rule_id == "bp-fa197662dae182a6":
+        iron_ore_leg = {**demand, "amount": 3, "comment": "Separate iron ore shipment"}
+        mixed = document.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], iron_ore_leg]}])
+        rejected = execute_background_migration(mixed, TARGET, provider, policy)
+        assert not rejected.succeeded and rejected.value is mixed
+        assert any(
+            issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+            for issue in rejected.report.issues
+        )
+
     if (rule_id, alternative_index) in (
+        ("bp-3c10f9aaee8ffe42", 23),
+        ("bp-8634ad4588d66882", 0),
         ("bp-0cbbd373574b3465", 2),
         ("bp-dfd19ab20aef043f", 0),
         ("bp-a0ab98820bad5589", 1),
         ("bp-50ad9f1c16878086", 0),
+        ("bp-76550e671c6cacbd", 0),
+        ("bp-98149d0b09d8c1c4", 0),
+        ("bp-3d66dc0eab54ab0e", 0),
+        ("bp-de322894b5c5b443", 0),
+        ("bp-a008009b852d2901", 2),
+        ("bp-2d9efe8f54fd84e5", 1),
+        ("bp-d262805ddd8a5f1e", 1),
+        ("bp-d3f9737d70620971", 0),
+        ("bp-b53187b24a160299", 0),
+        ("bp-9dc568a9b04d1fe2", 0),
     ):
         credit = {**demand, "amount": -demand["amount"]}
         same_owner = document.replace(data=[{**dataset, "exchanges": [dataset["exchanges"][0], demand, credit]}])
@@ -14061,7 +16026,7 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
 
-def test_ahss_rolling_coal_uses_native_fuel_without_approving_upstream_rows():
+def test_ahss_direct_coal_uses_the_published_coal_factor_and_excludes_coking():
     rule_id = "bp-0d8a6f1f99941aa5"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     scopes = [
@@ -14069,14 +16034,26 @@ def test_ahss_rolling_coal_uses_native_fuel_without_approving_upstream_rows():
         for scope in uvek_quality.reviewed_native_alternatives(decision)
         if scope["foregrounds"][0]["code"] == "rawclic-reviewed-0255"
     ]
-    assert len(scopes) == 2
+    assert len(scopes) == 4
     (owner,) = scopes[0]["foregrounds"]
     assert all(scope["foregrounds"] == [owner] for scope in scopes)
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
     fuel = {**rule(rule_id)["source"], "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
-    purchases = [{**fuel, **scope["exchange_match"]} for scope in scopes]
-    assert sorted(e["amount"] for e in purchases) == pytest.approx([1.0 / 714.3, 26.5 / 714.3])
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    corrected_rows = {
+        link["archived_comment"]: link["archived_amount"]
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 4579
+    }
+    assert sorted(corrected_rows.values()) == pytest.approx([51.7 / 1200, 62.2 / 1200])
+    expectations = [scope["exchange_match"] for scope in scopes]
+    assert sorted(e["amount"] for e in expectations) == pytest.approx([n / 714.3 for n in (1.0, 26.5, 51.7, 62.2)])
+    purchases = [
+        {**fuel, **expected, "amount": corrected_rows.get(expected["comment"], expected["amount"])}
+        for expected in expectations
+    ]
     exchanges = [{**identity, "type": "production", "amount": 1}, *purchases]
     source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
     dataset = {**identity, "code": owner["code"], "exchanges": exchanges}
@@ -14086,15 +16063,381 @@ def test_ahss_rolling_coal_uses_native_fuel_without_approving_upstream_rows():
     policy = MigrationPolicy.permissive()
     mapped = execute_background_migration(original, TARGET, catalog, policy)
     assert mapped.succeeded and original.data == before
-    for converted, purchase in zip(mapped.value.data[0]["exchanges"][1:], purchases, strict=True):
+    for converted, expected in zip(mapped.value.data[0]["exchanges"][1:], expectations, strict=True):
         assert [converted[key] for key in fields] == decision["witnesses"]["target"]["identity"]
-        assert (converted["amount"], converted["comment"]) == (purchase["amount"], purchase["comment"])
+        assert (converted["amount"], converted["comment"]) == (expected["amount"], expected["comment"])
 
-    sintering = {**fuel, "amount": 0.04308333333333333}
-    unreviewed = original.replace(data=[{**dataset, "exchanges": [*exchanges, sintering]}])
+    coking = {**fuel, "amount": 0.9891666666666667}
+    unreviewed = original.replace(data=[{**dataset, "exchanges": [*exchanges, coking]}])
     result = execute_background_migration(unreviewed, TARGET, catalog, policy)
     assert not result.succeeded and result.value is unreviewed and not result.report.changes
     assert any(issue.code == "migration.clic_supplier_intent_unresolved" for issue in result.report.issues)
+
+
+def test_gansu_gfem_coal_preserves_the_two_reviewed_fuel_purchases():
+    rule_id = "bp-0d8a6f1f99941aa5"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    scopes = [
+        scope
+        for scope in uvek_quality.reviewed_native_alternatives(decision)
+        if scope["foregrounds"][0]["code"] == "rawclic-reviewed-0397"
+    ]
+    assert len(scopes) == 2
+    (owner,) = scopes[0]["foregrounds"]
+    assert all(scope["foregrounds"] == [owner] for scope in scopes)
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    coal = {**rule(rule_id)["source"], "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
+    purchases = [{**coal, **scope["exchange_match"]} for scope in scopes]
+    assert sorted(e["amount"] for e in purchases) == pytest.approx([0.6803117699444824, 1.14475538211812])
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, *purchases]}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    before = deepcopy(original.data)
+    catalog = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    mapped = execute_background_migration(original, TARGET, catalog, policy)
+    assert mapped.succeeded and original.data == before
+    for converted, purchase in zip(mapped.value.data[0]["exchanges"][1:], purchases, strict=True):
+        assert [converted[key] for key in fields] == decision["witnesses"]["target"]["identity"]
+        assert (converted["amount"], converted["comment"]) == (purchase["amount"], purchase["comment"])
+    other_purchase = {**purchases[1], "comment": "A different fuel purchase"}
+    unreviewed = original.replace(data=[{**dataset, "exchanges": [production, purchases[0], other_purchase]}])
+    blocked = execute_background_migration(unreviewed, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
+    assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
+@pytest.mark.parametrize("code", ["rawclic-reviewed-0397", "rawclic-reviewed-0398"])
+def test_gansu_nickel_refining_reuses_reviewed_reagents_without_approving_mining(code):
+    chemistry_id = "bp-1d21220403ae07ee"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    (scope,) = [
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(decisions[chemistry_id])
+        if entry["foregrounds"][0]["code"] == code and "refining stage" in entry["reason"]
+    ]
+    (owner,) = scope["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    chem = {**rule(chemistry_id)["source"], "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
+    production = {**identity, "amount": 1, "type": "production"}
+    inputs = [{**chem, **scope["exchange_match"]}]
+    expected = {"Chemicals inorganic, at plant": scope["exchange_match"]["amount"]}
+    if code == "rawclic-reviewed-0397":
+        for rule_id, dose, name in [
+            ("bp-effadcf67d6cad91", 0.004736016552305819, "Barium carbonate from barite, capacitor grade"),
+            ("bp-dfa75efead55c5e9", 0.1831608611388991, "Chlorine, liquid, at plant, European 2016 capacity mix"),
+        ]:
+            inputs.append(
+                {**rule(rule_id)["source"], "amount": dose, "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
+            )
+            expected[name] = dose
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    dataset = {**identity, "code": code, "exchanges": [production, *inputs]}
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    catalog, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, catalog, policy)
+    assert result.succeeded
+    for name, amount in expected.items():
+        selected = [
+            e["amount"]
+            for e in result.value.data[0]["exchanges"]
+            if e["name"] == name or e["name"].startswith(f"{name} [BrightPath UVEK conversion ")
+        ]
+        assert selected and sum(selected) == pytest.approx(amount)
+
+    mining = {**chem, "amount": 0.0001, "comment": "Mining, not combined refining chemicals"}
+    unreviewed = original.replace(data=[{**dataset, "exchanges": [production, *inputs, mining]}])
+    blocked = execute_background_migration(unreviewed, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
+    assert any(issue.details.get("rule_id") == chemistry_id for issue in blocked.report.issues)
+
+
+def test_gansu_backfill_cement_shares_one_helper_without_widening_the_market():
+    rule_id = "bp-997ef52fc081ba9b"
+    recipe_id = "clic-gansu-portland-425-backfill-cement"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    scopes = decision["recipe_alternative"]
+    assert len(scopes) == 2 and all(scope["recipe_id"] == recipe_id for scope in scopes)
+    fields = ("name", "reference product", "location", "unit")
+    supplier = {**rule(rule_id)["source"], "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
+    datasets = []
+    for scope, owner_code, multiplier in zip(
+        scopes,
+        ("rawclic-reviewed-0397", "rawclic-reviewed-0398"),
+        (2.2895107642362387, 1.7455213323427807),
+        strict=True,
+    ):
+        (owner,) = scope["foregrounds"]
+        assert owner["code"] == owner_code
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        production = {**identity, "amount": 1, "type": "production"}
+        demand = {**supplier, **scope["exchange_match"]}
+        assert demand["amount"] == pytest.approx(2.47 * multiplier)
+        datasets.append({**identity, "code": owner_code, "exchanges": [production, demand]})
+
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    before = deepcopy(original.data)
+    catalog, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, catalog, policy)
+    assert result.succeeded and original.data == before
+    (helper,) = [d for d in result.value.data if d["name"].startswith("Portland cement, P.O. 42.5, delivered")]
+    assert helper["location"] == "CN-GS"
+    for owner in before:
+        (converted,) = [ds for ds in result.value.data if ds["code"] == owner["code"]]
+        demand = converted["exchanges"][1]
+        assert demand["name"] == helper["name"] and demand["amount"] == owner["exchanges"][1]["amount"]
+
+    wrong_owner = original.replace(data=[{**datasets[0], "code": "unreviewed-cement-buyer"}])
+    failed = execute_background_migration(wrong_owner, TARGET, catalog, policy)
+    assert not failed.succeeded and failed.value is wrong_owner and not failed.report.changes
+    assert any(issue.details.get("rule_id") == rule_id for issue in failed.report.issues)
+
+
+def test_gansu_municipal_waste_preserves_each_stage_mass_and_reverses_treatment_sign():
+    rule_id = "bp-64d27d9b41870b7d"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    target = "Disposal, municipal solid waste, 22.9% water, to sanitary landfill"
+    codes = {"rawclic-reviewed-0397", "rawclic-reviewed-0398"}
+    fields = ("name", "reference product", "location", "unit")
+    supplier = {**rule(rule_id)["source"], "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
+    datasets = []
+    for code in sorted(codes):
+        scopes = [
+            scope
+            for scope in uvek_quality.reviewed_native_alternatives(decision)
+            if scope["foregrounds"][0]["code"] == code
+        ]
+        assert len(scopes) == 3
+        (owner,) = scopes[0]["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        production = {**identity, "amount": 1, "type": "production"}
+        demands = [{**supplier, **scope["exchange_match"]} for scope in scopes]
+        assert all(e["amount"] < 0 for e in demands)
+        datasets.append({**identity, "code": code, "exchanges": [production, *demands]})
+
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    before = deepcopy(original.data)
+    catalog, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, catalog, policy)
+    assert result.succeeded and original.data == before
+    for source_dataset, converted in zip(before, result.value.data, strict=True):
+        for orig, new in zip(source_dataset["exchanges"][1:], converted["exchanges"][1:], strict=True):
+            assert (new["name"], new["amount"], new["comment"]) == (target, -orig["amount"], orig["comment"])
+
+    production, exchange, *_ = datasets[0]["exchanges"]
+    wrong_waste = {**exchange, "comment": "Unreviewed waste stream"}
+    unreviewed = original.replace(data=[{**datasets[0], "exchanges": [production, wrong_waste]}])
+    blocked = execute_background_migration(unreviewed, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
+    assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
+def test_gansu_flotation_and_matte_reagents_reuse_two_existing_recipes():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    formulas = (
+        ("bp-6046387e041ea5c2", "clic-liquid-sodium-ethyl-xanthate-za", 0.01812),
+        ("bp-656e502f8a1766b9", "clic-tailings-polyacrylamide-powder", 0.00141),
+    )
+    names = (
+        "Sodium ethyl xanthate, liquid delivered, pure equivalent",
+        "Polyacrylamide flocculant, anionic dry powder",
+    )
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    routes = (("rawclic-reviewed-0397", 2.2895107642362387), ("rawclic-reviewed-0398", 1.7455213323427807))
+    for code, multiplier in routes:
+        demands = []
+        for rule_id, recipe_id, rate in formulas:
+            (scope,) = [
+                scope for scope in decisions[rule_id]["recipe_alternative"] if scope["foregrounds"][0]["code"] == code
+            ]
+            assert scope["recipe_id"] == recipe_id
+            assert scope["exchange_match"]["amount"] == pytest.approx(rate * multiplier)
+            (owner,) = scope["foregrounds"]
+            demands.append(
+                {
+                    **rule(rule_id)["source"],
+                    "type": "technosphere",
+                    "database": "ecoinvent-3.10-cutoff",
+                    **scope["exchange_match"],
+                }
+            )
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        production = {**identity, "amount": 1, "type": "production"}
+        datasets.append({**identity, "code": code, "exchanges": [production, *demands]})
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), context))
+    catalog, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, catalog, policy)
+    assert result.succeeded
+    for original_dataset in datasets:
+        (converted,) = [ds for ds in result.value.data if ds["code"] == original_dataset["code"]]
+        for new, old, name in zip(converted["exchanges"][1:], original_dataset["exchanges"][1:], names, strict=True):
+            assert new["name"].startswith(f"{name} [BrightPath UVEK conversion ")
+            assert new["amount"] == old["amount"]
+            assert new["comment"].startswith(f'{old["comment"]}\nApply reviewed physical recipe ')
+    wrong_owner = original.replace(data=[{**datasets[0], "code": "unreviewed-reagent-buyer"}])
+    blocked = execute_background_migration(wrong_owner, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is wrong_owner and not blocked.report.changes
+    assert set(rid for rid, _, _ in formulas) <= {issue.details.get("rule_id") for issue in blocked.report.issues}
+
+
+def test_eucalyptus_overliming_uses_hydrated_lime_after_legacy_market_migration():
+    rule_id = "bp-4cb321111fbd1ccd"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    codes = {"5d693f084e081b2a9e4e76c553bf8cbb", "a6ad5db329ec772eb9e5e34b06317528"}
+    (scope,) = [
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(decision)
+        if {owner["code"] for owner in entry["foregrounds"]} == codes
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    demand = {
+        **dict(zip(fields, ("market for lime", "lime", "RER", "kilogram"), strict=True)),
+        "amount": 0.0677,
+        "database": "ecoinvent-3.8-cutoff",
+        "type": "technosphere",
+    }
+    datasets = []
+    for owner in scope["foregrounds"]:
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {**identity, "code": owner["code"], "exchanges": [{**identity, "amount": 1, "type": "production"}, demand]}
+        )
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), BIOSPHERE)
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    catalog, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == len(datasets)
+    for new in result.value.data:
+        exchange = new["exchanges"][1]
+        assert [exchange[field] for field in fields] == [
+            "Lime, hydrated, loose, at plant",
+            "Lime, hydrated, loose, at plant",
+            "CH",
+            "kilogram",
+        ]
+        assert exchange["amount"] == demand["amount"]
+    altered = original.replace(
+        data=[{**datasets[0], "exchanges": [datasets[0]["exchanges"][0], {**demand, "amount": 0.068}]}]
+    )
+    blocked = execute_background_migration(altered, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is altered
+    assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
+def test_eucalyptus_vinyl_acetate_keeps_the_full_purchase_and_only_adds_delivery():
+    rule_ids = ("bp-0c4dd75b84c3ddbb", "bp-38ea0167e439b693")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    scopes = [uvek_quality.reviewed_recipe_alternatives(decisions[rid]) for rid in rule_ids]
+    recipe_id = "clic-eucalyptus-ethanol-delivered-vinyl-acetate"
+    for rule_id in rule_ids:
+        witnessed = {
+            witness["identity"][0]
+            for witness in decisions[rule_id]["dependency_witnesses"]
+            if witness["role"] == "target"
+        }
+        assert {
+            "Vinyl acetate, at plant",
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+        } <= witnessed
+    owners = []
+    for entries in scopes:
+        (scope,) = [entry for entry in entries if entry["recipe_id"] == recipe_id]
+        owners.append(scope["foregrounds"])
+    assert owners[0] == owners[1] and len(owners[0]) == 2
+    fields = ("name", "reference product", "location", "unit")
+    purchase = {
+        **dict(zip(fields, ("market for vinyl acetate", "vinyl acetate", "GLO", "kilogram"), strict=True)),
+        "type": "technosphere",
+        "amount": 0.00164,
+    }
+    datasets = []
+    for owner in owners[0]:
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "amount": 1, "type": "production"}, purchase],
+            }
+        )
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), BIOSPHERE)
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    *converted, helper = result.value.data
+    assert len(converted) == 2
+    assert helper["name"].startswith("Vinyl acetate, delivered to eucalyptus ethanol plant")
+    inputs = {exchange["name"]: exchange for exchange in helper["exchanges"] if exchange["type"] == "technosphere"}
+    assert {name: (e["amount"], e["unit"]) for name, e in inputs.items()} == {
+        "Vinyl acetate, at plant": (1, "kilogram"),
+        "Transport, freight, lorry, 16t-32t gross weight, fleet average": (0.05, "ton kilometer"),
+    }
+    for dataset in converted:
+        exchanges = dataset["exchanges"][1:]
+        assert all(exchange["name"] == helper["name"] for exchange in exchanges)
+        assert sum(exchange["amount"] for exchange in exchanges) == pytest.approx(purchase["amount"])
+    wrong_owner = original.replace(data=[{**datasets[0], "code": "unreviewed-vinyl-acetate-buyer"}])
+    blocked = execute_background_migration(wrong_owner, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is wrong_owner
+    assert set(rule_ids) <= {issue.details.get("rule_id") for issue in blocked.report.issues}
+
+
+def test_gansu_and_shandong_lime_keep_their_distinct_purchases():
+    rule_id = "bp-aaad45c466e08242"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    fields = ("name", "reference product", "location", "unit")
+    supplier = {
+        **rule(rule_id)["source"],
+        "name": "market for lime, packed",
+        "reference product": "lime, packed",
+        "type": "technosphere",
+        "database": "ecoinvent-3.10-cutoff",
+    }
+    routes = {
+        "rawclic-reviewed-0397": [0.02571 * 2.2895107642362387, 0.05537 * 2.2895107642362387],
+        "rawclic-reviewed-0398": [0.02571 * 1.7455213323427807, 0.05537 * 1.7455213323427807],
+        "rawclic-reviewed-0259": [0.004049180327868853, 0.03278688524590164],
+    }
+    datasets = []
+    for code, expected_amounts in routes.items():
+        scopes = [
+            scope
+            for scope in uvek_quality.reviewed_native_alternatives(decision)
+            if scope["foregrounds"][0]["code"] == code and "exchange_match" in scope
+        ]
+        assert len(scopes) == 2
+        (owner,) = scopes[0]["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        purchases = [{**supplier, **scope["exchange_match"]} for scope in scopes]
+        assert sorted(e["amount"] for e in purchases) == pytest.approx(expected_amounts)
+        datasets.append(
+            {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases]}
+        )
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    original = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), context))
+    catalog, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, catalog, policy)
+    assert result.succeeded
+    for old, new in zip(datasets, result.value.data, strict=True):
+        for src, tar in zip(old["exchanges"][1:], new["exchanges"][1:], strict=True):
+            assert tar["name"] == "Quicklime, milled, packed, at plant"
+            assert (tar["amount"], tar["comment"]) == (src["amount"], src["comment"])
+    production, purchase, _ = datasets[0]["exchanges"]
+    other = original.replace(
+        data=[{**datasets[0], "exchanges": [production, {**purchase, "comment": "Different lime purchase"}]}]
+    )
+    blocked = execute_background_migration(other, TARGET, catalog, policy)
+    assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+    assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
 
 def test_yangtze_zinc_preserves_standard_coal_electrical_energy_basis():
@@ -14317,6 +16660,37 @@ def test_scoped_supplies_use_native_links_and_preserve_reference_sign(
     outside = document.replace(data=[{**dataset, "code": "unreviewed-consumer"}])
     blocked = execute_background_migration(outside, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_perovskite_unpolluted_wastewater_preserves_only_the_reviewed_volume():
+    rule_id = "bp-c7e4264eac8d8ea6"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (alternative,) = uvek_quality.reviewed_native_alternatives(decision)
+    (scope,) = alternative["foregrounds"]
+    keys = ("name", "reference product", "location", "unit")
+    identity = dict(zip(keys, scope["identity"], strict=True))
+    match = alternative["exchange_match"]
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **match}
+    activity = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    document = InventoryDocument(data=[activity], context=context)
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 1
+    exchange = result.value.data[0]["exchanges"][1]
+    assert [exchange[key] for key in keys] == alternative["target_witness"]["identity"]
+    assert exchange["amount"] == -match["amount"] and demand["amount"] == match["amount"]
+
+    unreviewed = InventoryDocument(data=[{**activity, "code": "other-foreground"}], context=context)
+    blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not blocked.succeeded
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
@@ -14891,6 +17265,51 @@ def test_clic_delivered_aluminium_uses_native_ingot_and_public_freight(rule_id, 
     assert (ship["unit"], ship["amount"]) == ("ton kilometer", pytest.approx(sea_tkm))
 
 
+def test_cathode_slurry_preserves_the_authors_spent_solvent_proxy_only_on_reviewed_rows():
+    rule_id = "bp-6e3f61d03dd09ea6"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    reviews = [
+        alt
+        for alt in decision["native_alternative"]
+        if "Uncoated slurry mass destruction" in alt.get("exchange_match", {}).get("comment", "")
+    ]
+    assert len(reviews) == 7
+    data = []
+    for entry in reviews:
+        reviewed = entry["foregrounds"][0]
+        fields = ("name", "reference product", "location", "unit")
+        identity = dict(zip(fields, reviewed["identity"], strict=True))
+        exchange = {**rule(rule_id)["source"], "type": "technosphere", **entry["exchange_match"]}
+        data.append(
+            {
+                **identity,
+                "code": reviewed["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    exchange,
+                ],
+            }
+        )
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    before = deepcopy(data)
+    document = InventoryDocument(data=data, context=context)
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert document.data == before and len(result.value.data) == 7
+    for dataset in result.value.data:
+        exchange = dataset["exchanges"][1]
+        assert exchange["amount"] == 0.07
+        assert exchange["name"] == "Disposal, solvents mixture, 16.5% water, to hazardous waste incineration"
+    data[0]["exchanges"][1]["comment"] = "Pretreatment acid and caustic waste"
+    changed = InventoryDocument(data=data[:1], context=context)
+    result = execute_background_migration(changed, TARGET, provider, policy)
+    assert not result.succeeded and result.value is changed
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
+    assert finding.details["disposition"] == "outside_foreground_scope"
+
+
 def test_collector_pretreatment_wastes_cannot_use_the_solvent_approvals():
     rule_ids = ("bp-6e3f61d03dd09ea6", "bp-bce58f1fed0f56b1", "bp-58981d0406fe685b")
     owners = (
@@ -15058,6 +17477,350 @@ def test_araxa_electrode_is_available_for_both_reviewed_foregrounds():
     rejected = execute_background_migration(outside, TARGET, provider, MigrationPolicy.permissive())
     assert not rejected.succeeded and rejected.value is outside
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+@pytest.mark.parametrize(
+    "code, amount, nitrogen_credit",
+    [("66adfd71206e5821bace788e446b26f5", -0.094, -0.01974), ("686148d0a840591eb650da866c08aa2f", -0.43, -0.0903)],
+)
+def test_nickel_ammonium_sulfate_preserves_credit_on_nitrogen_basis(code, amount, nitrogen_credit):
+    rule_id = "bp-b415c79ef3395000"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(decision)
+        if any(owner["code"] == code for owner in entry["foregrounds"])
+    ]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    credit = {
+        **rule(rule_id)["source"],
+        "type": "technosphere",
+        "amount": amount,
+        "comment": approval["exchange_match"]["comment"],
+    }
+    data = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, credit]}
+    doc = InventoryDocument(data=[data], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert len(converted["exchanges"]) == 2
+    link = converted["exchanges"][1]
+    assert link["name"] == "Ammonium sulphate, as N, at regional storehouse"
+    assert link["amount"] == pytest.approx(nitrogen_credit)
+    assert doc.data[0]["exchanges"][1] == credit
+
+    changed = {**data, "exchanges": [data["exchanges"][0], {**credit, "amount": -amount}]}
+    assert not execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy).succeeded
+
+
+@pytest.mark.parametrize(
+    "code, version, amount, expected_parts",
+    [
+        ("66adfd71206e5821bace788e446b26f5", "3.12", 0.0086, 1),
+        ("686148d0a840591eb650da866c08aa2f", "3.12", 0.038, 1),
+        ("rawclic-reviewed-0412", "3.10", 0.005502874140239099, 2),
+    ],
+    ids=["nickel-sulfate-low", "class-1-nickel-low", "hydrometallurgical-route-split"],
+)
+def test_nickel_gaseous_chlorine_reuses_native_supply_and_preserves_total(code, version, amount, expected_parts):
+    rule_id = "bp-9de0ca70214f2aa1"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(decision)
+        if any(owner["code"] == code for owner in entry["foregrounds"])
+    ]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {
+        **rule(rule_id)["source"],
+        "type": "technosphere",
+        "amount": amount,
+        "comment": approval["exchange_match"]["comment"],
+    }
+    dataset = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, purchase]}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", version, "cutoff"), BIOSPHERE)
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    links = converted["exchanges"][1:]
+    assert len(links) == expected_parts
+    assert {link["name"] for link in links} == {"Chlorine, gaseous, membrane cell, at plant"}
+    assert sum(link["amount"] for link in links) == pytest.approx(amount)
+    assert document.data[0]["exchanges"][1] == purchase
+
+    revised = {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "amount": amount * 2}]}
+    assert not execute_background_migration(document.replace(data=[revised]), TARGET, provider, policy).succeeded
+
+
+@pytest.mark.parametrize(
+    "rule_id, code, amount, recipe_id",
+    [
+        (
+            "bp-656e502f8a1766b9",
+            "66adfd71206e5821bace788e446b26f5",
+            0.00012,
+            "clic-bat4ever-dry-polyacrylamide-homopolymer",
+        ),
+        (
+            "bp-656e502f8a1766b9",
+            "686148d0a840591eb650da866c08aa2f",
+            0.0009,
+            "clic-bat4ever-dry-polyacrylamide-homopolymer",
+        ),
+        ("bp-d7d358d48a007a28", "686148d0a840591eb650da866c08aa2f", 0.52, "clic-delivered-european-caustic-soda"),
+        ("bp-6850bc6a799c3090", "66adfd71206e5821bace788e446b26f5", 0.0015, None),
+        ("bp-8c6d4dad8974f59a", "686148d0a840591eb650da866c08aa2f", 6.9, None),
+        (
+            "bp-656e502f8a1766b9",
+            "rawclic-reviewed-0187",
+            1.336029106407479e-05,
+            "clic-bat4ever-dry-polyacrylamide-homopolymer",
+        ),
+        (
+            "bp-656e502f8a1766b9",
+            "rawclic-reviewed-0301",
+            6.629999999999999e-06,
+            "clic-bat4ever-dry-polyacrylamide-homopolymer",
+        ),
+        ("bp-656e502f8a1766b9", "rawclic-reviewed-0643", 0.001, "clic-bat4ever-dry-polyacrylamide-homopolymer"),
+    ],
+    ids=[
+        "low-case-flocculant",
+        "class-1-flocculant",
+        "class-1-caustic",
+        "low-case-hydrogen-gas",
+        "class-1-coal-heat",
+        "rawclic-copper-polymer",
+        "rawclic-lead-polymer",
+        "rawclic-titanium-polymer",
+    ],
+)
+def test_nickel_and_rawclic_metal_inputs_preserve_amount_and_scope(rule_id, code, amount, recipe_id):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    alternatives = (
+        uvek_quality.reviewed_recipe_alternatives(decision)
+        if recipe_id
+        else uvek_quality.reviewed_native_alternatives(decision)
+    )
+    ((approval, owner),) = [
+        (entry, owner) for entry in alternatives for owner in entry["foregrounds"] if owner["code"] == code
+    ]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {
+        **rule(rule_id)["source"],
+        "type": "technosphere",
+        "amount": amount,
+        "comment": approval["exchange_match"]["comment"],
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": code, "exchanges": [production, purchase]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    assert len(converted["exchanges"]) == 2
+    link = converted["exchanges"][1]
+    assert link["amount"] == pytest.approx(amount)
+    assert doc.data[0]["exchanges"][1] == purchase
+    if recipe_id:
+        (helper,) = helpers
+        assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+        assert link["input"][1] == helper["code"]
+    else:
+        assert not helpers
+        assert [link[k] for k in ("name", "reference product", "location", "unit")] == (
+            approval["target_witness"]["identity"]
+        )
+
+    changed = {**dataset, "exchanges": [production, {**purchase, "amount": amount * 2}]}
+    rejected = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
+    assert not rejected.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+@pytest.mark.parametrize(
+    "owner_name",
+    ["rear camera supply", "rear camera, for front camera supply"],
+)
+def test_shift6m_camera_keeps_each_separate_elemental_metal_purchase(owner_name):
+    selections = [
+        ("bp-d57552347b187336", 3.9321e-07, "Antimony, at refinery", "CN"),
+        ("bp-1979ee200d36825e", 3.381348e-06, "Platinum, at regional storage", "RER"),
+    ]
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    (owner,) = [o for o in decisions[selections[0][0]]["foregrounds"] if o["identity"][0] == owner_name]
+    code = owner["code"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchases = []
+    for rule_id, amount, _, _ in selections:
+        assert owner in decisions[rule_id]["foregrounds"]
+        purchases.append({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
+    indium_id, indium_amount = "bp-2fe925b88a8d0c69", 1.65425e-07
+    assert owner in decisions[indium_id]["foregrounds"]
+    purchases.append({**rule(indium_id)["source"], "type": "technosphere", "amount": indium_amount})
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((correction, archived),) = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if review["archived_identity"][0] == "market for cobalt oxide" and link["runtime_owner"]["code"] == code
+    ]
+    assert correction["archived_amount"] == 6.44367e-06
+    purchases.append(
+        {
+            **dict(zip(fields, correction["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": correction["archived_amount"],
+            "database": archived["archived_database"],
+            "comment": archived["archived_comment"],
+        }
+    )
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": code, "exchanges": [production, *purchases]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(doc.data)
+    catalog = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    for exchange, (_, amount, name, region) in zip(converted["exchanges"][1:3], selections, strict=True):
+        assert (exchange["name"], exchange["location"], exchange["amount"]) == (name, region, amount)
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-indium-at-factory-gate"
+    indium = converted["exchanges"][3]
+    assert indium["input"][1] == helper["code"] and indium["amount"] == indium_amount
+    cobalt = converted["exchanges"][4]
+    assert cobalt["name"] == "Cobalt, at plant"
+    assert cobalt["amount"] == pytest.approx(2.289494323340198e-06, rel=1e-10)
+    assert doc.data == before
+
+    unrelated = doc.replace(data=[{**dataset, "code": "unreviewed-camera"}])
+    assert not execute_background_migration(unrelated, TARGET, catalog, policy).succeeded
+    different_oxide = {**purchases[-1], "amount": 2 * purchases[-1]["amount"]}
+    different_dose = doc.replace(data=[{**dataset, "exchanges": [production, *purchases[:-1], different_oxide]}])
+    rejected = execute_background_migration(different_dose, TARGET, catalog, policy)
+    assert not rejected.succeeded and rejected.value is different_dose
+
+
+def test_camera_indium_approval_does_not_open_the_display_inventory():
+    rule_id = "bp-2fe925b88a8d0c69"
+    identity = {
+        "name": "display production",
+        "reference product": "display, counted component",
+        "location": "GLO",
+        "unit": "unit",
+    }
+    dataset = {
+        **identity,
+        "code": "22d01758aa685882a25bb6f6d3b27062",
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {**rule(rule_id)["source"], "type": "technosphere", "amount": 1e-05},
+        ],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and not result.report.changes
+    (finding,) = [i for i in result.report.issues if i.code == "migration.uvek_supplier_quality_blocked"]
+    assert (finding.details["rule_id"], finding.details["disposition"]) == (rule_id, "outside_foreground_scope")
+
+
+def test_class1_nickel_restores_merchant_hydrogen_and_keeps_the_original_mass():
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, archived),) = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if (link["consumer_id"], link["exchange_index"]) == (3884, 8)
+    ]
+    owner = archived["runtime_owner"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchase = {
+        **dict(zip(fields, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": 0.006,
+        "database": archived["archived_database"],
+        "comment": archived["archived_comment"],
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(doc.data)
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-delivered-us-merchant-hydrogen"
+    assert parent["exchanges"][1]["input"][1] == helper["code"]
+    assert parent["exchanges"][1]["amount"] == 0.006
+    assert doc.data == before
+
+    changed = {**dataset, "exchanges": [production, {**purchase, "comment": "An unrelated gas purchase"}]}
+    assert not execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy).succeeded
+
+
+def test_titanium_graphite_purchases_share_the_finished_electrode_recipe():
+    rule_id = "bp-7546b19438a70c79"
+    recipe_id = "clic-araxa-furnace-graphite-electrode"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    purchases = {"rawclic-reviewed-0646": 0.00885, "rawclic-reviewed-0650": 0.0669}
+    datasets = []
+    for alternative in uvek_quality.reviewed_recipe_alternatives(decision):
+        owner = alternative["foregrounds"][0]
+        if owner["code"] not in purchases:
+            continue
+        assert alternative["recipe_id"] == recipe_id
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        amount = purchases[owner["code"]]
+        assert alternative["exchange_match"]["amount"] == amount
+        dataset = {
+            **identity,
+            "code": owner["code"],
+            "exchanges": [
+                {**identity, "type": "production", "amount": 1},
+                {
+                    **rule(rule_id)["source"],
+                    "type": "technosphere",
+                    "amount": amount,
+                    "comment": alternative["exchange_match"]["comment"],
+                },
+            ],
+        }
+        datasets.append(dataset)
+
+    assert {x["code"] for x in datasets} == purchases.keys()
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    document = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    first, second, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for parent in (first, second):
+        assert parent["exchanges"][1]["amount"] == purchases[parent["code"]]
+        assert parent["exchanges"][1]["input"][1] == helper["code"]
+    assert all(x["exchanges"][1]["name"] == "market for graphite" for x in document.data)
+
+    production, purchase = datasets[1]["exchanges"]
+    changed = {**datasets[1], "exchanges": [production, {**purchase, "amount": purchase["amount"] * 2}]}
+    assert not execute_background_migration(document.replace(data=[changed]), TARGET, provider, policy).succeeded
 
 
 def test_aircraft_furnishing_foam_preserves_quantity_and_retardant_fraction():
@@ -15432,22 +18195,968 @@ def test_bat4ever_copper_beneficiation_restores_the_original_organic_chemical_ma
         assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
 
 
-def test_ronnskar_coagulant_uses_one_wet_recipe_for_six_exact_purchases():
+@pytest.mark.parametrize("owner_code", ["rawclic-reviewed-0082", "rawclic-reviewed-0085"])
+def test_rawclic_borax_restores_the_published_nonionic_flocculant(owner_code):
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link.get("runtime_owner", {}).get("code") == owner_code
+        and link.get("supplier_identity", [None])[0] == "market for polyacrylamide"
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, link["runtime_owner"]["identity"], strict=True))
+    purchase = {
+        **dict(zip(fields, review["archived_identity"], strict=True)),
+        "database": link["archived_database"],
+        "type": "technosphere",
+        "amount": 0.0003,
+        "comment": link["archived_comment"],
+    }
+    product = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner_code, "exchanges": [product, purchase]}
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), context))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+
+    converted = execute_background_migration(document, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    parent, helper = converted.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-bat4ever-dry-polyacrylamide-homopolymer"
+    assert parent["exchanges"][1]["input"][1] == helper["code"]
+    assert parent["exchanges"][1]["amount"] == purchase["amount"]
+    assert document.data[0]["exchanges"][1] == purchase
+    (change,) = [change for change in converted.report.changes if change.code == "migration.clic_reviewed_exchange"]
+    assert change.details["consumer_id"] == link["consumer_id"]
+
+    different = {**dataset, "exchanges": [product, {**purchase, "amount": 0.0004}]}
+    result = execute_background_migration(document.replace(data=[different]), TARGET, provider, policy)
+    assert not any(change.code == "migration.clic_reviewed_exchange" for change in result.report.changes)
+    assert not any(
+        row.get("brightpath_conversion", {}).get("recipe_id") == "clic-bat4ever-dry-polyacrylamide-homopolymer"
+        for row in result.value.data
+    )
+
+
+@pytest.mark.parametrize("consumer_id, publication", [(4402, 6603), (4406, 6607), (4409, 6610)])
+def test_rawclic_boron_industrial_sludge_is_not_sewage(consumer_id, publication):
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["open_supplier_intent_reviews"]
+        for link in review["links"]
+        if link["consumer_id"] == consumer_id and review["archived_identity"][0] == "market for sewage sludge"
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    owner = link["runtime_owner"]
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchase = {
+        **dict(zip(fields, review["archived_identity"], strict=True)),
+        "database": link["archived_database"],
+        "type": "technosphere",
+        "amount": review["archived_amount"],
+    }
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=owner["source_version"]))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and doc.data == original
+    assert not result.report.changes
+    (finding,) = [i for i in result.report.issues if i.code == "migration.clic_supplier_intent_unresolved"]
+    assert finding.details["consumer_publication"] == publication
+
+    unrelated = doc.replace(data=[{**dataset, "code": "unrelated"}])
+    result = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not any(i.code == "migration.clic_supplier_intent_unresolved" for i in result.report.issues)
+
+
+@pytest.mark.parametrize(
+    "record, publication, volume", [(1373, 4465, -0.0201), (1374, 1374, -0.0082), (1375, 1375, -0.00641666)]
+)
+def test_flow_battery_membrane_effluent_requires_a_treatment_review(record, publication, volume):
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["open_supplier_intent_reviews"]
+        for link in review["links"]
+        if link["consumer_id"] == record and review["archived_identity"][1] == "wastewater, average"
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    owner = link["runtime_owner"]
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchase = {
+        **dict(zip(fields, review["archived_identity"], strict=True)),
+        "database": link["archived_database"],
+        "comment": link["archived_comment"],
+        "type": "technosphere",
+        "amount": volume,
+    }
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.9"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert not result.succeeded and result.value is doc and doc.data == before
+    (finding,) = [issue for issue in result.report.issues if issue.code == "migration.clic_supplier_intent_unresolved"]
+    assert finding.details["consumer_publication"] == publication
+
+
+def test_matte_pellet_identity_conflict_does_not_replace_iron_with_wood():
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["open_supplier_intent_reviews"]
+        for link in review["links"]
+        if link["consumer_id"] == 4735 and review["archived_identity"][0] == "market for iron pellet"
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    owner = link["runtime_owner"]
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchase = {
+        **dict(zip(fields, review["archived_identity"], strict=True)),
+        "database": link["archived_database"],
+        "type": "technosphere",
+        "amount": 0.007792968750000001,
+    }
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not result.succeeded and result.value is doc and doc.data == [dataset]
+    (finding,) = [i for i in result.report.issues if i.code == "migration.clic_supplier_intent_unresolved"]
+    assert finding.details["consumer_publication"] == 6936
+
+
+def test_rawclic_mapochs_precipitation_preserves_ammonium_nitrogen():
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 5018 and review["archived_identity"][0] == "market for ammonium nitrate"
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    owner = link["runtime_owner"]
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    dose = 0.2035754643517428
+    invoice = {
+        **dict(zip(fields, review["archived_identity"], strict=True)),
+        "database": link["archived_database"],
+        "type": "technosphere",
+        "amount": dose,
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, invoice]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=owner["source_version"]))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    _, purchase = converted["exchanges"]
+    assert purchase["name"] == "Ammonium sulphate, as N, at regional storehouse"
+    assert purchase["amount"] == pytest.approx(dose * 14.007 / 18.039)
+    assert doc.data == [dataset]
+    (correction,) = [change for change in result.report.changes if change.code == "migration.clic_reviewed_exchange"]
+    assert correction.details["corrected_amount"] * 0.21 == pytest.approx(purchase["amount"])
+
+    other_purchase = {**invoice, "amount": 0.21}
+    other = doc.replace(data=[{**dataset, "exchanges": [production, other_purchase]}])
+    result = execute_background_migration(other, TARGET, provider, policy)
+    assert not result.succeeded and result.value is other and not result.report.changes
+    assert any(issue.details.get("rule_id") == "bp-fefbd2522e1f8865" for issue in result.report.issues)
+
+
+def test_rawclic_mapochs_freight_uses_a_south_african_rail_service():
+    rule_id = "bp-001d9bc6cbd24775"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    freight = {**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere"}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, freight]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-mapochs-za-freight-rail"
+    assert helper["location"] == "ZA"
+    assert converted["exchanges"][1]["amount"] == freight["amount"]
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    inputs = {e["name"]: e for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs["Electricity, medium voltage, at grid"]["location"] == "ZA"
+    assert inputs["Electricity, medium voltage, at grid"]["amount"] == pytest.approx(2.16e9 * 0.732 / 108e9)
+    assert inputs["Diesel, at regional storage"]["amount"] == pytest.approx(187.6e6 * 0.653 * 0.84 / 108e9)
+    assert {"Railway track", "Goods wagon", "Locomotive"} <= inputs.keys()
+    assert not any("lorry" in name.lower() for name in inputs)
+    assert doc.data == [dataset]
+
+    other = doc.replace(data=[{**dataset, "code": "unreviewed-rail-user"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+def test_rawclic_mapochs_restores_the_published_kiln_residue_treatment():
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 5016 and link["exchange_index"] == 12
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    owner = link["runtime_owner"]
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    waste = {
+        **dict(zip(fields, review["archived_identity"], strict=True)),
+        "database": link["archived_database"],
+        "type": "technosphere",
+        "amount": -0.4361313868613138,
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, waste]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=owner["source_version"]))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    _, disposal = converted["exchanges"]
+    assert disposal["name"] == "Disposal, slag from MG silicon prod., 0% water, to construction waste landfill"
+    assert disposal["amount"] == -waste["amount"]
+    assert doc.data == [dataset]
+
+    other = doc.replace(data=[{**dataset, "code": "unreviewed-kiln"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other and not rejected.report.changes
+
+
+@pytest.mark.parametrize(("version", "expected_count"), [("3.10", 12), ("3.12", 4)])
+def test_clic_grid_uses_local_voltage_and_preserves_exact_purchase(version, expected_count):
+    rule_id = "bp-45c9f9c3254ce0de"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    malaysia = {"rawclic-reviewed-0539", "rawclic-reviewed-0540", "rawclic-reviewed-0541"}
+    bat4ever_shift_and_train = {
+        "02dfe7543f6252bcba2766b75cdc2d8c",
+        "4a31e341f0415af1868d7cb8043cfca1",
+        "638980e194295b7faae66f2d48ac161e",
+        "3ce865bd17fbc490ca89e95afccebd9a",
+    }
+    data, targets, amounts = [], [], []
+    for alternative in uvek_quality.reviewed_native_alternatives(decision):
+        (owner,) = alternative["foregrounds"]
+        code = owner["code"]
+        if (code in bat4ever_shift_and_train) != (version == "3.12"):
+            continue
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        demand = {**rule(rule_id)["source"], "type": "technosphere", **alternative["exchange_match"]}
+        data.append({**identity, "code": code, "exchanges": [production, demand]})
+        targets.append("MY" if code in malaysia else "AU")
+        amounts.append(demand["amount"])
+    assert len(data) == expected_count and targets.count("MY") == (3 if version == "3.10" else 0)
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=version))
+    doc = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    before = deepcopy(data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == expected_count
+    for converted, location, amount in zip(result.value.data, targets, amounts, strict=True):
+        grid = converted["exchanges"][1]
+        assert (grid["name"], grid["location"], grid["unit"], grid["amount"]) == (
+            "Electricity, medium voltage, at grid",
+            location,
+            "kilowatt hour",
+            amount,
+        )
+    assert doc.data == before
+    wrong = doc.replace(data=[{**data[-1], "code": "unreviewed-grid-user"}])
+    rejected = execute_background_migration(wrong, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is wrong
+    if version == "3.10":
+        (nickel_mine,) = [
+            dataset for dataset in data if dataset["location"] == "AU" and dataset["exchanges"][1]["amount"] == 0.0128
+        ]
+        production, power = nickel_mine["exchanges"]
+        changed = doc.replace(data=[{**nickel_mine, "exchanges": [production, {**power, "amount": 0.0129}]}])
+        rejected = execute_background_migration(changed, TARGET, provider, policy)
+        assert not rejected.succeeded and rejected.value is changed
+
+
+def test_rawclic_mt_weld_uses_one_diesel_electricity_helper_at_the_original_kwh():
+    rule_id = "bp-45c9f9c3254ce0de"
+    recipe = "clic-mt-weld-legacy-diesel-electricity"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    scopes = [row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe]
+    expected = [0.0086864406779661, 0.05387931034482759]
+    assert [row["exchange_match"]["amount"] for row in scopes] == expected
+    data = []
+    for row in scopes:
+        (owner,) = row["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        purchase = {**rule(rule_id)["source"], "type": "technosphere", **row["exchange_match"]}
+        data.append({**identity, "code": owner["code"], "exchanges": [production, purchase]})
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    first, second, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe and helper["unit"] == "kilowatt hour"
+    assert doc.data == data
+    for dataset, amount in zip((first, second), expected, strict=True):
+        supply = dataset["exchanges"][1]
+        assert supply["input"][1] == helper["code"]
+        assert supply["amount"] == amount and supply["unit"] == "kilowatt hour"
+    (diesel,) = [ex for ex in helper["exchanges"] if ex["type"] == "technosphere"]
+    assert diesel["name"] == "Diesel, burned in diesel-electric generating set, at extraction site"
+    assert diesel["amount"] == pytest.approx(10.18164) and diesel["unit"] == "megajoule"
+    outside = doc.replace(data=[{**data[0], "code": "another-mine"}])
+    rejected = execute_background_migration(outside, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is outside
+
+
+def test_rawclic_greenbushes_uses_the_swis_medium_voltage_mix_at_the_original_kwh():
+    rule_id = "bp-45c9f9c3254ce0de"
+    recipe_id = "clic-greenbushes-swis-medium-voltage"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 1.9}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    concentrate, helper = result.value.data
+    supply = concentrate["exchanges"][1]
+    assert supply["input"][1] == helper["code"] and supply["amount"] == 1.9
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    power = [ex for ex in helper["exchanges"] if ex["type"] == "technosphere" and ex["unit"] == "kilowatt hour"]
+    assert len(power) == 6
+    total = sum(ex["amount"] for ex in power)
+    assert total == pytest.approx(1.01946573961091 * 1.00679625107235)
+    coal = next(ex for ex in power if ex["name"] == "Electricity, hard coal, at power plant")
+    assert coal["amount"] / total == pytest.approx(37.02 / 88.69)
+    changed = doc.replace(data=[{**dataset, "exchanges": [production, {**purchase, "amount": 2.0}]}])
+    rejected = execute_background_migration(changed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is changed
+
+
+def test_clic_pellet_bentonite_stops_before_activation_and_preserves_the_purchase():
+    rule_id = "bp-5ceacf15388a9200"
+    recipe_id = "clic-milled-unactivated-bentonite-pellet-binder"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    assert purchase["amount"] == 0.01528 and "Activated on site with NaOH." in purchase["comment"]
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.9"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    pellet, helper = result.value.data
+    supply = pellet["exchanges"][1]
+    assert supply["input"][1] == helper["code"] and supply["unit"] == "kilogram"
+    assert supply["amount"] == purchase["amount"] and supply["comment"].startswith(purchase["comment"])
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert {ex["name"] for ex in helper["exchanges"] if ex["type"] == "technosphere"} == {
+        "Bentonite, at mine",
+        "Electricity, medium voltage, at grid",
+        "Natural gas, burned in industrial furnace 1MW",
+        "Transport, freight, lorry, diesel, fleet average, regional delivery",
+    }
+    assert len([ex for ex in helper["exchanges"] if ex["type"] == "biosphere"]) == 3
+    outside = doc.replace(data=[{**dataset, "code": "another-pellet-plant"}])
+    rejected = execute_background_migration(outside, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is outside
+
+
+def test_clic_pellet_caustic_converts_solution_mass_once_before_supplier_split():
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 1411 and link["exchange_index"] == 36
+    ]
+    owner = link["runtime_owner"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {
+        **dict(zip(fields, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": 0.00010095,
+        "comment": "Measured Value. Reported as kg of solution.",
+        "uncertainty type": 2,
+        "loc": -9.200885213205428,
+        "scale": 0.09327379053088815,
+    }
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.9"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    pellet, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-delivered-european-caustic-soda"
+    purchases = pellet["exchanges"][1:]
+    assert len(purchases) == 3 and all(ex["input"][1] == helper["code"] for ex in purchases)
+    assert sum(ex["amount"] for ex in purchases) == pytest.approx(0.000050475)
+    assert all(ex["scale"] == purchase["scale"] for ex in purchases)
+    assert doc.data[0]["exchanges"][1] == purchase
+    unreviewed = doc.replace(data=[{**dataset, "exchanges": [production, {**purchase, "comment": "Other basis."}]}])
+    rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unreviewed
+
+
+def test_clic_pellet_aluminium_industry_power_uses_chinese_sector_mix_at_high_voltage():
+    rule_id = "bp-a1245dd4e68c12b3"
+    recipe_id = "clic-china-aluminium-industry-high-voltage"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "amount": 0.0299, "type": "technosphere"}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.9"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    pellet, helper = result.value.data
+    supply = pellet["exchanges"][1]
+    assert supply["input"][1] == helper["code"] and supply["amount"] == 0.0299
+    assert helper["location"] == "CN" and helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    inputs = {ex["name"]: ex for ex in helper["exchanges"] if ex["type"] == "technosphere"}
+    assert set(inputs) == {
+        "Electricity, hard coal, at power plant",
+        "Electricity, hydropower, at reservoir power plant",
+        "Electricity, hydropower, at run-of-river power plant",
+        "Transmission network, electricity, high voltage",
+    }
+    loss_adjusted_generation = sum(ex["amount"] for ex in inputs.values() if ex["unit"] == "kilowatt hour")
+    assert loss_adjusted_generation == pytest.approx(1.01365677211454)
+    coal = inputs["Electricity, hard coal, at power plant"]
+    assert coal["location"] == "CN" and coal["amount"] / loss_adjusted_generation == pytest.approx(0.9)
+    unreviewed = doc.replace(data=[{**dataset, "code": "another-consumer"}])
+    rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unreviewed
+
+
+@pytest.mark.parametrize(
+    "version, amount, comment",
+    [("3.9", 3.758e-6, "Estimation based on the amount of waste solvent."), ("3.10", 3.902141125109803e-9, None)],
+)
+def test_clic_pellet_and_perovskite_keep_the_distinct_generic_solvent_purchase(version, amount, comment):
+    rule_id = "bp-2d9efe8f54fd84e5"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        row
+        for row in uvek_quality.reviewed_native_alternatives(decision)
+        if row.get("exchange_match") == {"amount": amount, "comment": comment}
+    ]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "amount": amount, "type": "technosphere"}
+    if comment is not None:
+        purchase["comment"] = comment
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=version))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    supply = converted["exchanges"][1]
+    assert supply["name"] == "Solvents, organic, unspecified, at plant" and supply["amount"] == amount
+    unrelated = doc.replace(data=[{**dataset, "exchanges": [production, {**purchase, "amount": amount * 2}]}])
+    rejected = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unrelated
+
+
+def test_clic_joint_vanadium_and_steel_keeps_the_purchased_dry_sodium_sulfate_mass():
+    rule_id = "bp-ac0e66ba02739e93"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (owner,) = [
+        row
+        for row in decision["foregrounds"]
+        if row["identity"][0] == "vanadium pentoxide and unalloyed steel production"
+    ]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.001389}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.9"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    supply = converted["exchanges"][1]
+    assert supply["name"] == decision["witnesses"]["target"]["identity"][0]
+    assert supply["amount"] == purchase["amount"] and supply["unit"] == "kilogram"
+    other_activity = doc.replace(data=[{**dataset, "code": "unreviewed-sulfate-purchase"}])
+    rejected = execute_background_migration(other_activity, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other_activity
+
+
+def test_clic_perovskite_commodity_purchases_keep_distinct_masses_and_suppliers():
+    cases = {
+        "spiro-OMeTAD deposition of perovskite cell": [
+            ("bp-13fe1162d0e820bf", (1.5531038517821177e-6, 1.3489520975545184e-5, 1.0827795572324577e-6)),
+            ("bp-4222fd0d4242fc23", (2.571278423499514e-7,)),
+            ("bp-30a2d390a7132058", (0.0002920145345280852,)),
+            ("bp-f67674df84fdfefc", (1.1060373520178822e-6,)),
+            ("bp-89b512b8a1f450ab", (0.0004599874968672506, 0.0002210329530401071)),
+            ("bp-89b0ace02c127879", (0.010233429705585995, 0.009716589821465504)),
+        ],
+        "perovskite cell deposition": [("bp-9995a288c793dd83", (1.4974197379975089e-5, 6.695281378682786e-5))],
+    }
+    ledger = uvek_quality.load_uvek_quality_review()["decisions"]
+    snapshots, targets = [], []
+    for name, inputs in cases.items():
+        (owner,) = [row for row in ledger[inputs[0][0]]["foregrounds"] if row["identity"][0] == name]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        exchanges = [{**identity, "type": "production", "amount": 1}]
+        expected = []
+        for rule_id, masses in inputs:
+            assert owner in ledger[rule_id]["foregrounds"]
+            supplier = rule(rule_id)["source"]
+            if rule_id == "bp-89b512b8a1f450ab":
+                supplier = {**supplier, "name": "market for 1-butanol", "reference product": "1-butanol"}
+            exchanges.extend({**supplier, "type": "technosphere", "amount": mass} for mass in masses)
+            target = ledger[rule_id]["witnesses"]["target"]["identity"][0]
+            expected.extend((target, mass) for mass in masses)
+        snapshots.append({**identity, "code": owner["code"], "exchanges": exchanges})
+        targets.append(Counter(expected))
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=snapshots, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    for dataset, expected in zip(result.value.data, targets, strict=True):
+        exchanges = [ex for ex in dataset["exchanges"] if ex["type"] == "technosphere"]
+        assert Counter((ex["name"], ex["amount"]) for ex in exchanges) == expected
+    assert doc.data == before
+
+
+def test_clic_a100_uses_tantalum_and_generic_component_manufacture_without_reflow():
+    cases = [
+        ("bp-e5d364b47c7b470f", "Capacitor, Tantalum-, through-hole mounting, at plant", 0.00254000013, 638),
+        ("bp-2e0c95916f857944", "Electronic component, unspecified, at plant", 0.00025500003978, 642),
+    ]
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    data, expected = [], []
+    identity = None
+    for rule_id, target, amount, row in cases:
+        (approval,) = [
+            candidate
+            for candidate in uvek_quality.reviewed_native_alternatives(decisions[rule_id])
+            if f"UPR row {row};" in candidate.get("exchange_match", {}).get("comment", "")
+        ]
+        (owner,) = approval["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        assert approval["exchange_match"]["amount"] == amount
+        data.append({**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere"})
+        expected.append((target, amount))
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, *data]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [(ex["name"], ex["amount"]) for ex in converted["exchanges"][1:]] == expected
+    changed = doc.replace(data=[{**dataset, "exchanges": [production, {**data[1], "comment": "Unreviewed component"}]}])
+    rejected = execute_background_migration(changed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is changed
+
+
+def test_clic_tesla_model_s_keeps_elastomer_and_sealer_approvals_separate():
+    rule_id = "bp-82cb48b8f46820d5"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        row
+        for row in uvek_quality.reviewed_native_alternatives(decision)
+        if row.get("exchange_match", {}).get("amount") == 0.00024
+    ]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    elastomer = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    assert "row 17 (Elastomer)" in elastomer["comment"]
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, elastomer]}
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    supply = converted["exchanges"][1]
+    assert supply["name"] == "Synthetic rubber, at plant" and supply["amount"] == 0.00024
+    sealer = {**elastomer, "amount": 0.00439, "comment": "Source row 48 (Sealer)"}
+    full = doc.replace(data=[{**dataset, "exchanges": [production, elastomer, sealer]}])
+    rejected = execute_background_migration(full, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is full
+
+
+def test_rawclic_tasmanian_alloys_correct_furnace_power_with_one_regional_supplier():
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    decision = uvek_quality.load_uvek_quality_review()["decisions"]["bp-45c9f9c3254ce0de"]
+    recipe = "clic-tasmania-2009-10-medium-voltage"
+    approvals = [row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe]
+    fields = ("name", "reference product", "location", "unit")
+    data = []
+    for n, smelt, sinter in ((4684, 2.4, 1.09 * 0.03), (4687, 4.0, 1.04 * 0.03)):
+        electricity_corrections = [
+            (review, link)
+            for review in proof["background_supplier_corrections"]
+            for link in review["links"]
+            if link["consumer_id"] == n and review["archived_identity"][0] == "market for electricity, medium voltage"
+        ]
+        (review, link), (sinter_review, sinter_link) = sorted(
+            electricity_corrections, key=lambda entry: entry[0]["corrected_amount"], reverse=True
+        )
+        owner = link["runtime_owner"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        exchanges = [{**identity, "type": "production", "amount": 1}]
+        purchase = {
+            **dict(zip(fields, review["archived_identity"], strict=True)),
+            "database": link["archived_database"],
+            "type": "technosphere",
+        }
+        (sinter_approval,) = [
+            row
+            for row in approvals
+            if row["foregrounds"][0]["code"] == owner["code"] and row["exchange_match"]["amount"] == sinter
+        ]
+        assert review["archived_amount"] == pytest.approx(smelt / 3600)
+        exchanges.extend(
+            [
+                {
+                    **purchase,
+                    "amount": sinter_review["archived_amount"],
+                    "comment": sinter_link["archived_comment"],
+                },
+                {**purchase, "amount": review["archived_amount"], "comment": link["archived_comment"]},
+            ]
+        )
+        assert sinter_approval["exchange_match"]["amount"] == sinter_review["corrected_amount"]
+        data.append({**identity, "code": owner["code"], "exchanges": exchanges})
+
+    (ferronickel,) = [row for row in approvals if row["foregrounds"][0]["code"] == "rawclic-reviewed-0403"]
+    (owner,) = ferronickel["foregrounds"]
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchase = {**rule("bp-45c9f9c3254ce0de")["source"], "type": "technosphere", **ferronickel["exchange_match"]}
+    assert purchase["amount"] == 10.907
+    data.append(
+        {
+            **identity,
+            "code": owner["code"],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+        }
+    )
+
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    original = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    first, second, third, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe
+    for dataset, expected in ((first, [1.09 * 0.03, 2.4]), (second, [1.04 * 0.03, 4.0]), (third, [10.907])):
+        assert [e["amount"] for e in dataset["exchanges"][1:]] == expected
+        assert {e["input"][1] for e in dataset["exchanges"][1:]} == {helper["code"]}
+    assert sum(
+        e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere" and e["unit"] == "kilowatt hour"
+    ) == (pytest.approx(1.01946573961091 * 1.00679625107235))
+    assert doc.data == original
+
+
+@pytest.mark.parametrize(
+    "record, coke_energy, archived_coke_energy, furnace_coke_energy",
+    [(4684, 1.09 * 2.43, 4.914, 9.3), (4687, 1.04 * 2.43, 4.563, 13.56)],
+)
+def test_rawclic_tasmanian_coke_and_bulk_freight_keep_their_separate_stages(
+    record, coke_energy, archived_coke_energy, furnace_coke_energy
+):
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    ((review, link),) = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == record and review["archived_identity"][0] == "market for coke"
+    ]
+    fields = ("name", "reference product", "location", "unit")
+    owner = link["runtime_owner"]
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    coke_id = "bp-22b9b77eb907753e"
+    ferry_id = "bp-fa197662dae182a6"
+    coke = {**rule(coke_id)["source"], "type": "technosphere", "database": link["archived_database"]}
+    production = {**identity, "type": "production", "amount": 1}
+    exchanges = [production, {**coke, "amount": archived_coke_energy, "comment": link["archived_comment"]}]
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    for rule_id, dose in ((coke_id, furnace_coke_energy), (ferry_id, 3), (ferry_id, 0.8), (ferry_id, 1)):
+        (approval,) = [
+            entry
+            for entry in uvek_quality.reviewed_native_alternatives(decisions[rule_id])
+            if entry["foregrounds"][0]["code"] == owner["code"] and entry["exchange_match"]["amount"] == dose
+        ]
+        exchanges.append({**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]})
+    expected_names = ["Hard coal coke, at plant"] * 2 + ["Transport, transoceanic freight ship"] * 3
+    expected_amounts = [coke_energy, furnace_coke_energy, 3, 0.8, 1]
+    if record == 4684:
+        ((freight_review, freight_link),) = [
+            (entry, item)
+            for entry in proof["background_supplier_corrections"]
+            for item in entry["links"]
+            if item["consumer_id"] == record and item["exchange_index"] == 9
+        ]
+        limestone = {
+            **dict(zip(fields, freight_review["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": 2,
+            "database": freight_link["archived_database"],
+            "comment": freight_link["archived_comment"],
+        }
+        exchanges.append(limestone)
+        expected_names.append("Transport, freight, lorry, fleet average")
+        expected_amounts.append(0.18 * 42 / 1000)
+    dataset = {**identity, "code": owner["code"], "exchanges": exchanges}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert [e["name"] for e in converted["exchanges"][1:]] == expected_names
+    assert [e["amount"] for e in converted["exchanges"][1:]] == pytest.approx(expected_amounts)
+    assert doc.data == [dataset]
+
+    if record == 4684:
+        different_leg = {**limestone, "comment": "A different ferry movement"}
+        blocked_input = doc.replace(data=[{**dataset, "exchanges": [*exchanges[:-1], different_leg]}])
+        blocked = execute_background_migration(
+            blocked_input, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive()
+        )
+        assert not blocked.succeeded and blocked.value is blocked_input
+        assert any(issue.details.get("rule_id") == ferry_id for issue in blocked.report.issues)
+
+
+@pytest.mark.parametrize(
+    "rule_id, code, amount",
+    [
+        ("bp-529dc0b438712e04", "rawclic-reviewed-0235", 12.74),
+        ("bp-22b9b77eb907753e", "rawclic-reviewed-0411", 4.8628125),
+    ],
+)
+def test_rawclic_graphite_and_matte_use_unburned_coke_for_exact_purchases(rule_id, code, amount):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(decision)
+        if entry["foregrounds"][0]["code"] == code
+    ]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    assert demand["amount"] == amount
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    (parent,) = converted.value.data
+    replacement = parent["exchanges"][1]
+    assert (replacement["name"], replacement["unit"], replacement["amount"]) == (
+        "Hard coal coke, at plant",
+        "megajoule",
+        amount,
+    )
+    assert doc.data == [dataset]
+    unmatched = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], {**demand, "amount": 1}]}])
+    result = execute_background_migration(unmatched, TARGET, provider, policy)
+    assert not result.succeeded and result.value is unmatched
+
+
+@pytest.mark.parametrize(
+    ("code", "location", "amount"),
+    [
+        ("rawclic-reviewed-0411", "GLO", 0.1839140625),
+        ("rawclic-reviewed-0301", "CN-AH", 0.02688),
+    ],
+)
+def test_rawclic_reuses_delivered_scrap_for_exact_purchase(code, location, amount):
+    rule_id = "bp-c4d523bcaba06d16"
+    recipe_id = "clic-bat4ever-delivered-unsorted-iron-scrap"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        a
+        for a in uvek_quality.reviewed_recipe_alternatives(decision)
+        if a["recipe_id"] == recipe_id and a["foregrounds"][0]["code"] == code
+    ]
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    assert identity["location"] == location
+    assert approval["exchange_match"] == {"amount": amount, "comment": None}
+    demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, demand]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    matte, *helpers = converted.value.data
+    (helper,) = [h for h in helpers if h["brightpath_conversion"]["recipe_id"] == recipe_id]
+    assert matte["exchanges"][1]["input"][1] == helper["code"]
+    assert matte["exchanges"][1]["amount"] == amount
+    assert doc.data == [dataset]
+    for unreviewed in (
+        {**dataset, "code": "unreviewed"},
+        {**dataset, "exchanges": [production, {**demand, "amount": -amount}]},
+        {**dataset, "exchanges": [production, {**demand, "amount": 0.184375}]},
+    ):
+        changed = doc.replace(data=[unreviewed])
+        result = execute_background_migration(changed, TARGET, provider, policy)
+        assert not result.succeeded and result.value is changed
+
+
+def test_rawclic_matte_gravel_uses_delivered_supply_without_approving_a_credit():
+    rule_id = "bp-eaf600389047028d"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    assert owner["code"] == "rawclic-reviewed-0411"
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    assert demand["amount"] == 0.230671875
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, demand]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    (matte,) = converted.value.data
+    replacement = matte["exchanges"][1]
+    assert replacement["name"] == "Gravel, crushed, market mix, at regional storage"
+    assert replacement["amount"] == demand["amount"]
+    assert doc.data == [dataset]
+    credit = doc.replace(data=[{**dataset, "exchanges": [production, {**demand, "amount": -demand["amount"]}]}])
+    blocked = execute_background_migration(credit, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is credit
+
+
+def test_rawclic_matte_refined_base_oil_stays_separate_from_lubricant():
+    rule_id = "bp-6de3fe31c6fe112f"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    base = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    assert base["amount"] == 3.740625e-05
+    lube = {**rule("bp-b5637b022f813882")["source"], "type": "technosphere", "amount": 0.0001091015625}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, base, lube]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (matte,) = result.value.data
+    assert [(e["name"], e["amount"]) for e in matte["exchanges"][1:]] == [
+        ("Lubricating oil, at plant", base["amount"]),
+        ("Lubricating oil, at plant", lube["amount"]),
+    ]
+    assert doc.data == [dataset]
+    outside = doc.replace(data=[{**dataset, "code": "unreviewed", "exchanges": [production, base]}])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside
+
+
+@pytest.mark.parametrize(
+    "recipe_id",
+    [
+        "clic-ronnskar-polyaluminium-chloride-solution",
+        "clic-ronnskar-metallic-iron-powder",
+        "clic-ronnskar-pyrite-concentrate",
+    ],
+)
+def test_ronnskar_helpers_preserve_six_exact_purchases(recipe_id):
     rule_id = "bp-1d21220403ae07ee"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    approvals = uvek_quality.reviewed_recipe_alternatives(decision)
+    approvals = [a for a in uvek_quality.reviewed_recipe_alternatives(decision) if a["recipe_id"] == recipe_id]
     assert len(approvals) == 6
-    (recipe_id,) = {approval["recipe_id"] for approval in approvals}
     recipe = load_uvek_technosphere_resource()["recipes"][recipe_id]
     fields = ("name", "reference product", "location", "unit")
-    acid = next(item for item in recipe["inputs"] if item["name"].startswith("Hydrochloric acid"))
-    assert acid["amount"] == pytest.approx(0.224)
-    hydroxide = next(item for item in recipe["inputs"] if item["name"].startswith("Aluminium hydroxide"))
-    makeup = next(item for item in recipe["inputs"] if item["name"].startswith("Water, deionised"))
-    assert makeup["amount"] > 0.700 * 0.68
-    assert hydroxide["amount"] + acid["amount"] + makeup["amount"] == pytest.approx(1)
-    water = {item["name"]: item["amount"] for item in recipe["inputs"] if item["type"] == "biosphere"}
-    assert water == {"Water, cooling, unspecified natural origin": 0.015, "Water": 0.015}
+    if recipe_id == "clic-ronnskar-polyaluminium-chloride-solution":
+        acid = next(item for item in recipe["inputs"] if item["name"].startswith("Hydrochloric acid"))
+        assert acid["amount"] == pytest.approx(0.224)
+        hydroxide = next(item for item in recipe["inputs"] if item["name"].startswith("Aluminium hydroxide"))
+        makeup = next(item for item in recipe["inputs"] if item["name"].startswith("Water, deionised"))
+        assert makeup["amount"] > 0.700 * 0.68
+        assert hydroxide["amount"] + acid["amount"] + makeup["amount"] == pytest.approx(1)
+        water = {item["name"]: item["amount"] for item in recipe["inputs"] if item["type"] == "biosphere"}
+        assert water == {"Water, cooling, unspecified natural origin": 0.015, "Water": 0.015}
+    elif recipe_id == "clic-ronnskar-metallic-iron-powder":
+        inputs = {item["name"]: item for item in recipe["inputs"] if item["type"] == "technosphere"}
+        assert inputs["Iron ore, 65% Fe, at beneficiation"]["amount"] * 0.65 == pytest.approx(1.5 * 0.715)
+        assert inputs["Hard coal coke, at plant"]["amount"] == pytest.approx(0.5 * 28.2)
+        assert inputs["Process-specific burdens, residual material landfill"]["amount"] > 0
+        assert any(item.get("categories") == ["water", "ocean"] for item in recipe["inputs"])
+    else:
+        inputs = {item["name"]: item for item in recipe["inputs"]}
+        allocation = (16 / 143) / 692_124_000
+        power = inputs["Electricity, medium voltage, at grid"]
+        assert power["location"] == "FI" and power["amount"] == pytest.approx(77.3e6 * 0.92 * allocation)
+        assert inputs["Pyrite"]["categories"] == ["natural resource", "in ground"]
+        assert inputs["Pyrite"]["amount"] == pytest.approx(0.966, rel=0.001)
+        assert inputs["Sulfate"]["categories"] == ["water", "surface water"]
+        assert inputs["Sulfate"]["amount"] == pytest.approx(9_428_000 * allocation)
+        assert inputs["Water"]["amount"] == inputs["Water, lake"]["amount"]
+        assert inputs["Sulphuric acid, liquid, at plant"]["amount"] == pytest.approx(0.00729, rel=0.001)
 
     def purchase(scope):
         (owner,) = scope["foregrounds"]
@@ -15487,6 +19196,935 @@ def test_ronnskar_coagulant_uses_one_wet_recipe_for_six_exact_purchases():
         issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
         for issue in blocked.report.issues
     )
+
+
+def test_a100_iron_pellets_keep_the_three_original_kilogram_purchases():
+    rule_id = "bp-2f63c1e3aad0336e"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    scopes = uvek_quality.reviewed_native_alternatives(decision)
+    assert len(scopes) == 3
+    (owner,) = scopes[0]["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    assert all(item["foregrounds"] == [owner] for item in scopes)
+    demands = [{**rule(rule_id)["source"], "type": "technosphere", **item["exchange_match"]} for item in scopes]
+    assert [demand["amount"] for demand in demands] == pytest.approx(
+        [grams / 1000 / 0.7 for grams in (2.2, 40.6, 1.58)]
+    )
+    assert all(item["target_witness"] == decision["witnesses"]["target"] for item in scopes)
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
+    }
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), context))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and len(result.value.data) == 1 and doc.data == before
+    for old, new in zip(demands, result.value.data[0]["exchanges"][1:], strict=True):
+        assert [new[k] for k in fields] == decision["witnesses"]["target"]["identity"]
+        assert new["amount"] == old["amount"]
+    other = {**demands[0], "amount": 0.01}
+    mixed = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], other]}])
+    blocked = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is mixed
+    assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
+
+
+def test_a100_metal_links_preserve_purchases_and_only_the_reviewed_silver_correction():
+    zinc, lithium, molybdenum, silver = (
+        "bp-9ff26f9cc56aec97",
+        "bp-a25414f665167027",
+        "bp-e9ef5ee03d6520f5",
+        "bp-e1f8de5b5a35b0d1",
+    )
+    recipe = "clic-primary-silver-refinery-mix"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    recipe_scopes = uvek_quality.reviewed_recipe_alternatives(decisions[silver])
+    (owner,) = next(item for item in recipe_scopes if item["recipe_id"] == recipe)["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demands = []
+    for rid, count in [(zinc, 4), (lithium, 4), (molybdenum, 1), (silver, 4)]:
+        decision = decisions[rid]
+        assert decision["confidence"] == "medium"
+        group = recipe_scopes if rid == silver else uvek_quality.reviewed_native_alternatives(decision)
+        reviewed = [item["exchange_match"] for item in group if owner in item["foregrounds"]]
+        assert len(reviewed) == count
+        assert [item["amount"] for item in reviewed if item["amount"] < 0] == ([-0.000747] if rid == silver else [])
+        demands.extend({**rule(rid)["source"], "type": "technosphere", **item} for item in reviewed)
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    gpu, helper = result.value.data
+    assert doc.data == before
+    assert [e["amount"] for e in gpu["exchanges"][1:]] == [e["amount"] for e in demands]
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe
+    assert all(e["input"][1] == helper["code"] for e in gpu["exchanges"][-4:])
+    feeds = [e for e in helper["exchanges"] if e["type"] == "technosphere"]
+    assert len(feeds) == 3 and all(e["location"] == "GLO" and "secondary" not in e["name"] for e in feeds)
+    assert sum(e["amount"] for e in feeds) == pytest.approx(1)
+    for probe in (
+        {**demands[0], "amount": 0.1028571428571429, "comment": "Zamak grade ZL3"},
+        {**demands[-1], "amount": -0.000747, "comment": "Negative workbook correction"},
+    ):
+        unreviewed = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], probe]}])
+        blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is unreviewed
+        assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
+
+
+def test_a100_ceramic_capacitors_and_resistors_keep_components_and_restore_only_exact_counts():
+    capacitor, resistor = "bp-e5d364b47c7b470f", "bp-612859ed6ea4236c"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    corrections = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 4242 and link["exchange_index"] in {46, 69, 84}
+    ]
+    assert [link["exchange_index"] for _, link in corrections] == [46, 69, 84]
+    owner = corrections[0][1]["runtime_owner"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    supplies = []
+    for rid, count in ((capacitor, 5), (resistor, 3)):
+        scopes = [
+            s["exchange_match"]
+            for s in uvek_quality.reviewed_native_alternatives(decisions[rid])
+            if s["foregrounds"][0]["code"] == owner["code"]
+        ]
+        assert len(scopes) == count
+        for scope in scopes:
+            purchase = {**rule(rid)["source"], "type": "technosphere", **scope}
+            for review, link in corrections:
+                if scope["comment"] == link["archived_comment"]:
+                    purchase.update(amount=review["archived_amount"], database=link["archived_database"])
+            supplies.append(purchase)
+    assert [e["amount"] for e in supplies[:3]] == [5e-7] * 3
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *supplies],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted = result.value.data[0]["exchanges"][1:]
+    assert [e["amount"] for e in converted] == pytest.approx(
+        [5e-6, 7.5e-6, 3e-5, 0.003, 0.0002, 4.5e-5, 0.00012, 0.00012]
+    )
+    assert [e["name"] for e in converted] == [decisions[capacitor]["witnesses"]["target"]["identity"][0]] * 5 + [
+        decisions[resistor]["witnesses"]["target"]["identity"][0]
+    ] * 3
+    assert doc.data == before
+    bogus = {**supplies[0], "comment": "Different component with the same archived amount"}
+    mixed = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], bogus]}])
+    rejected = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is mixed
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+def test_turkish_steel_preserves_the_two_reviewed_alloy_and_graphite_purchases():
+    rid = "bp-2016f06332c370d1"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (scope,) = [
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(decision)
+        if entry["foregrounds"][0]["identity"][2] == "TR"
+    ]
+    assert decision["confidence"] == "medium" and scope["exchange_match"]["amount"] == 0.00818
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]}
+    graphite_id = "bp-7546b19438a70c79"
+    graphite_decision = uvek_quality.load_uvek_quality_review()["decisions"][graphite_id]
+    (graphite_scope,) = [
+        entry
+        for entry in uvek_quality.reviewed_native_alternatives(graphite_decision)
+        if entry["foregrounds"] == [owner]
+    ]
+    assert graphite_decision["confidence"] == "medium" and graphite_scope["exchange_match"]["amount"] == 0.000818
+    graphite = {**rule(graphite_id)["source"], "type": "technosphere", **graphite_scope["exchange_match"]}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase, graphite],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    exchange, converted_graphite = result.value.data[0]["exchanges"][1:]
+    assert exchange["name"] == "Ferromanganese, high-coal, 74.5% Mn, at regional storage"
+    assert exchange["location"] == "RER" and exchange["amount"] == purchase["amount"]
+    assert converted_graphite["name"] == "Graphite, at plant" and converted_graphite["amount"] == graphite["amount"]
+    other = doc.replace(data=[{**dataset, "code": "unreviewed-steel-use"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+def test_shift_board_core_and_garbage_use_original_material_and_treatment():
+    core = "bp-5a066f5db7e68d53"
+    waste = (
+        "bp-64d27d9b41870b7d",
+        "bp-b5bf651194b1a5a3",
+        "bp-b9716c15ed0c7163",
+        "bp-1608634c73b7a914",
+        "bp-5b15ccb16041770d",
+    )
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    scope = next(
+        s
+        for s in uvek_quality.reviewed_native_alternatives(decisions[core])
+        if any(owner["identity"][0] == "printed wiring board for mainboard (pcba) supply" for owner in s["foregrounds"])
+    )
+    assert len(scope["foregrounds"]) == 3
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    for owner in scope["foregrounds"]:
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        waste_inputs = []
+        for rid in waste:
+            (review,) = [
+                s for s in uvek_quality.reviewed_native_alternatives(decisions[rid]) if s["foregrounds"] == [owner]
+            ]
+            waste_inputs.append({**rule(rid)["source"], "type": "technosphere", **review["exchange_match"]})
+        production = {**identity, "type": "production", "amount": 1}
+        material = {**rule(core)["source"], "type": "technosphere", "amount": 0.5129479}
+        ds = {"code": owner["code"], **identity, "exchanges": [production, material, *waste_inputs]}
+        doc = InventoryDocument(data=[ds], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+        result = execute_background_migration(doc, TARGET, provider, policy)
+        assert result.succeeded, result.report.to_json()
+        finished, *treated = result.value.data[0]["exchanges"][1:]
+        assert finished["name"] == "Glass fibre reinforced plastic, polyester resin, hand lay-up, at plant"
+        assert finished["amount"] == 0.5129479
+        assert [e["amount"] for e in treated] == [-e["amount"] for e in waste_inputs]
+        target_name = "Disposal, municipal solid waste, 22.9% water, to municipal incineration"
+        assert all(e["name"] == target_name for e in treated)
+
+
+def test_shift_board_resin_and_waste_proxies_preserve_each_reviewed_row():
+    targets = {
+        "bp-6b36aeb60b2fef4b": ("Phenolic resin, at plant", 1),
+        **dict.fromkeys(
+            ("bp-fffb200dd8fab669", "bp-1683956bbe9d0e23", "bp-293cd29e8fdc5173"),
+            ("Disposal, emulsion paint, 0% water, to municipal incineration", -1),
+        ),
+        **dict.fromkeys(
+            ("bp-4f6f1d647b03cd3d", "bp-07f9085bfc8dbc65", "bp-25a1c923fa28b5aa", "bp-08363fa9c6584c38"),
+            ("Disposal, sludge, pig iron production, 8.6% water, to residual material landfill", -1),
+        ),
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    scope = uvek_quality.reviewed_native_alternatives(decisions["bp-4f6f1d647b03cd3d"])
+    assert len(scope) == 3
+    for entry in scope:
+        (owner,) = entry["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        dataset = {"code": owner["code"], **identity, "exchanges": [{**identity, "type": "production", "amount": 1}]}
+        expected = []
+        for rid, (name, sign) in targets.items():
+            matches = [
+                s for s in uvek_quality.reviewed_native_alternatives(decisions[rid]) if s["foregrounds"] == [owner]
+            ]
+            assert len(matches) == (2 if rid == "bp-6b36aeb60b2fef4b" and "mainboard" in identity["name"] else 1)
+            for match in matches:
+                exchange = {**rule(rid)["source"], "type": "technosphere", **match["exchange_match"]}
+                dataset["exchanges"].append(exchange)
+                expected.append((name, exchange["amount"] * sign))
+        doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+        result = execute_background_migration(doc, TARGET, provider, policy)
+        assert result.succeeded, result.report.to_json()
+        assert [(e["name"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == expected
+        other = doc.replace(data=[{**dataset, "code": "unreviewed-board"}])
+        rejected = execute_background_migration(other, TARGET, provider, policy)
+        assert not rejected.succeeded and rejected.value is other
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+def test_shift_solder_paste_preserves_all_reviewed_reagent_purchases():
+    targets = {
+        "bp-a50439c1a11df652": "Monoethanolamine, at plant",
+        "bp-965b022fca65c63a": "Formic acid, at plant",
+        "bp-dccbdc37ccffea9e": "Formic acid, at plant",
+        "bp-d4aedff52556584b": "Rosin size, in paper production, at plant",
+        "bp-8e95d70b22a728c6": "Rosin size, in paper production, at plant",
+        "bp-6f73073a055e3259": "Isopropanol, at plant",
+    }
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    purchases = []
+    for rid in targets:
+        (scope,) = [
+            s
+            for s in uvek_quality.reviewed_native_alternatives(decisions[rid])
+            if s["foregrounds"][0]["identity"][0] == "solder paste supply"
+        ]
+        (owner,) = scope["foregrounds"]
+        assert decisions[rid]["confidence"] == "medium"
+        purchases.append({**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]})
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    ds = {**identity, "code": owner["code"], "exchanges": [production, *purchases]}
+    doc = InventoryDocument(data=[ds], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    actual = result.value.data[0]["exchanges"][1:]
+    assert [exchange["name"] for exchange in actual] == list(targets.values())
+    assert all(exchange["location"] == "RER" for exchange in actual)
+    assert [exchange["amount"] for exchange in actual] == [purchase["amount"] for purchase in purchases]
+    assert sum(exchange["amount"] for exchange in actual[1:3]) == pytest.approx(0.005)
+    assert sum(exchange["amount"] for exchange in actual[3:5]) == pytest.approx(0.051)
+    assert actual[5]["amount"] == 0.042126
+    unreviewed = doc.replace(data=[{**ds, "code": "unreviewed-paste"}])
+    rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unreviewed
+
+
+def test_shift_solder_tin_sheet_restores_both_original_incineration_demands():
+    from brightpath.background.clic_preparation import CLIC_FOREGROUND_REVIEWS
+
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    reviews = [
+        r
+        for r in proof["background_supplier_corrections"]
+        if r["archived_identity"][0] == "market for tinplate scrap, sorted" and r["links"][0]["consumer_id"] == 4142
+    ]
+    assert len(reviews) == 2 and all(review["restore_treatment_route"] for review in reviews)
+    keys = ("name", "reference product", "location", "unit")
+    owner = reviews[0]["links"][0]["runtime_owner"]
+    identity = dict(zip(keys, owner["identity"], strict=True))
+    exchanges = [
+        {
+            **dict(zip(keys, review["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "database": review["links"][0]["archived_database"],
+            "amount": review["archived_amount"],
+            "comment": review["links"][0]["archived_comment"],
+        }
+        for review in reviews
+    ]
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *exchanges],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    treated = result.value.data[0]["exchanges"][1:]
+    assert all(e["name"] == "Disposal, tin sheet, 0% water, to municipal incineration" for e in treated)
+    assert [e["amount"] for e in treated] == [-e["amount"] for e in exchanges]
+    assert sum(e["amount"] for e in treated) == pytest.approx(0.099)
+    assert doc.data[0]["exchanges"][1:] == exchanges
+    unreviewed = doc.replace(data=[{**dataset, "code": "unreviewed-scrap-user"}])
+    rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unreviewed
+
+
+def test_shift_mainboard_keeps_transistor_mass_and_additional_logic_die_area():
+    transistor, wafer = "bp-2a2c48b3e3925513", "bp-fb36b57c4751ac7d"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    scopes = [
+        next(
+            scope
+            for scope in uvek_quality.reviewed_native_alternatives(decisions[rid])
+            if any(owner["identity"][0] == "mainboard supply" for owner in scope["foregrounds"])
+        )
+        for rid in (transistor, wafer)
+    ]
+    (owner,) = scopes[0]["foregrounds"]
+    assert scopes[1]["foregrounds"] == [owner]
+    assert all(decisions[rid]["confidence"] == "medium" for rid in (transistor, wafer))
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    inputs = [
+        {**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]}
+        for rid, scope in zip((transistor, wafer), scopes, strict=True)
+    ]
+    production = {**identity, "type": "production", "amount": 1}
+    ds = {**identity, "code": owner["code"], "exchanges": [production, *inputs]}
+    doc = InventoryDocument(data=[ds], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    smd, logic = result.value.data[0]["exchanges"][1:]
+    assert smd["name"] == "Transistor, SMD type, surface mounting, at plant"
+    assert (smd["amount"], smd["unit"]) == (0.007614213, "kilogram")
+    assert logic["name"] == "Wafer, fabricated, for integrated circuit, logic type, at plant"
+    assert (logic["amount"], logic["unit"]) == (0.05, "square meter")
+    altered = doc.replace(data=[{**ds, "exchanges": [production, inputs[0], {**inputs[1], "amount": 0.1}]}])
+    rejected = execute_background_migration(altered, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is altered
+
+
+def test_mapochs_iron_uses_south_african_coal_and_beneficiated_ore():
+    coal, ore = "bp-2860f66bf905dca7", "bp-a92eaaaf7a8ca28e"
+    code = "rawclic-reviewed-0692"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    cases = []
+    for rid in (coal, ore):
+        (scope,) = [
+            entry
+            for entry in uvek_quality.reviewed_native_alternatives(decisions[rid])
+            if entry["foregrounds"][0]["code"] == code
+        ]
+        (owner,) = scope["foregrounds"]
+        assert decisions[rid]["confidence"] == "medium"
+        cases.append({**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]})
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    ds = {**identity, "code": code, "exchanges": [production, *cases]}
+    doc = InventoryDocument(data=[ds], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    stored_coal, beneficiated_ore = result.value.data[0]["exchanges"][1:]
+    assert (stored_coal["name"], stored_coal["location"]) == ("Hard coal, at regional storage", "ZA")
+    assert stored_coal["amount"] == pytest.approx(0.44 / 0.548)
+    assert beneficiated_ore["name"] == "Iron ore, 65% Fe, at beneficiation"
+    assert beneficiated_ore["amount"] == pytest.approx(1 / 0.548)
+    ash = {**rule("bp-016903afcf2e9b33")["source"], "type": "technosphere", "amount": -stored_coal["amount"]}
+    with_ash = doc.replace(data=[{**ds, "exchanges": [production, *cases, ash]}])
+    blocked = execute_background_migration(with_ash, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is with_ash
+
+
+def test_aspiration_ventilator_keeps_separate_copper_and_drawing_inputs():
+    ids = ("bp-cbd4501bc374b8c7", "bp-6600e85513001ede")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    scopes = [tuple(uvek_quality.reviewed_native_alternatives(decisions[rid]))[0] for rid in ids]
+    (owner,) = scopes[0]["foregrounds"]
+    assert all(scope["foregrounds"] == [owner] for scope in scopes)
+    assert all(decisions[rid]["confidence"] == "medium" for rid in ids)
+    keys = ("name", "reference product", "location", "unit")
+    identity = dict(zip(keys, owner["identity"], strict=True))
+    inputs = [
+        {**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]}
+        for rid, scope in zip(ids, scopes, strict=True)
+    ]
+    ds = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *inputs],
+    }
+    doc = InventoryDocument(data=[ds], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    copper, drawing = result.value.data[0]["exchanges"][1:]
+    assert copper["name"] == "Copper, primary, at refinery" and copper["amount"] == 8.412
+    assert drawing["name"] == "Wire drawing, copper" and drawing["amount"] == 8.412
+    unreviewed = doc.replace(data=[{**ds, "code": "unreviewed-ventilator"}])
+    rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unreviewed
+
+
+@pytest.mark.parametrize(
+    ("rid", "mass", "target_name"),
+    [
+        ("bp-c12ed74793eebfcf", 0.06696, "Water, completely softened, at plant"),
+        ("bp-a5b388c79ed5bcac", 96.851700273201, "Water, ultrapure, at plant"),
+        ("bp-ca6e8577f8adf85b", 128.802187294902, "Water, ultrapure, at plant"),
+    ],
+)
+def test_algae_and_flexible_circuit_water_preserves_the_reviewed_input(rid, mass, target_name):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (scope,) = uvek_quality.reviewed_native_alternatives(decision)
+    assert decision["confidence"] == "medium" and scope["exchange_match"]["amount"] == mass
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]}
+    production = {**identity, "type": "production", "amount": 1}
+    ds = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    doc = InventoryDocument(data=[ds], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    actual = result.value.data[0]["exchanges"][1]
+    assert actual["amount"] == mass and actual["name"] == target_name
+    if rid == "bp-a5b388c79ed5bcac":
+        other_purchase = {**purchase, "location": "CA-QC"}
+    else:
+        other_purchase = {**purchase, "amount": 2 * mass}
+    other = doc.replace(data=[{**ds, "exchanges": [production, purchase, other_purchase]}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other
+
+
+def test_genesis_pem_reuses_native_equipment_and_materials_but_leaves_wrong_dose_blocked():
+    codes = {2040: "91c001abef324560dbcef691fcd40243", 2050: "e44813e536690c160df55a65826ad820"}
+    foam, compressor, fluorochemical = "bp-b3e1e50ff60cbdc2", "bp-efce8280e8655065", "bp-72fb38e6bd3897dc"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    for year, expected in {
+        2040: {foam: 4.296455424274973, compressor: 11.42857142857143, fluorochemical: 5.983765801605792},
+        2050: {foam: 1.288936627282492, compressor: 0.1428571428571428},
+    }.items():
+        inputs, targets = [], []
+        for rid, amount in expected.items():
+            decision = decisions[rid]
+            assert decision["confidence"] == "medium"
+            (alternative,) = [
+                entry
+                for entry in uvek_quality.reviewed_native_alternatives(decision)
+                if any(owner["code"] == codes[year] for owner in entry["foregrounds"])
+            ]
+            owner = next(owner for owner in alternative["foregrounds"] if owner["code"] == codes[year])
+            assert alternative["exchange_match"]["amount"] == amount
+            inputs.append({**rule(rid)["source"], "type": "technosphere", **alternative["exchange_match"]})
+            targets.append(tuple(alternative["target_witness"]["identity"]))
+        keys = ("name", "reference product", "location", "unit")
+        identity = dict(zip(keys, owner["identity"], strict=True))
+        dataset = {
+            **identity,
+            "code": codes[year],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, *inputs],
+        }
+        doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+        result = execute_background_migration(doc, TARGET, provider, policy)
+        assert result.succeeded, result.report.to_json()
+        exchanges = result.value.data[0]["exchanges"][1:]
+        assert [exchange["amount"] for exchange in exchanges] == list(expected.values())
+        assert [tuple(exchange[key] for key in keys) for exchange in exchanges] == targets
+        if year == 2050:
+            erroneous = {
+                **rule(fluorochemical)["source"],
+                "type": "technosphere",
+                "amount": 1496.244561091383,
+                "comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+            }
+            blocked_doc = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], erroneous]}])
+            rejected = execute_background_migration(blocked_doc, TARGET, provider, policy)
+            assert not rejected.succeeded and rejected.value is blocked_doc
+
+
+def test_chinese_steel_ferromanganese_preserves_exact_reviewed_charges():
+    rid = "bp-2016f06332c370d1"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    assert decision["confidence"] == "medium"
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    for location, masses in {"CN": [0.006], "CN-SD": [0.0002622950819672131, 0.002557377049180328]}.items():
+        scopes = [
+            entry
+            for entry in uvek_quality.reviewed_native_alternatives(decision)
+            if entry["foregrounds"][0]["identity"][2] == location
+        ]
+        assert [entry["exchange_match"]["amount"] for entry in scopes] == masses
+        (owner,) = scopes[0]["foregrounds"]
+        assert all(entry["foregrounds"] == [owner] for entry in scopes)
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        charges = [{**rule(rid)["source"], "type": "technosphere", **entry["exchange_match"]} for entry in scopes]
+        production = {**identity, "type": "production", "amount": 1}
+        dataset = {**identity, "code": owner["code"], "exchanges": [production, *charges]}
+        doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+        result = execute_background_migration(doc, TARGET, provider, policy)
+        assert result.succeeded, result.report.to_json()
+        actual = result.value.data[0]["exchanges"][1:]
+        assert [exchange["amount"] for exchange in actual] == masses
+        assert [exchange["comment"] for exchange in actual] == [charge["comment"] for charge in charges]
+        assert all(
+            exchange["name"] == "Ferromanganese, high-coal, 74.5% Mn, at regional storage" for exchange in actual
+        )
+        altered = {**charges[0], "amount": charges[0]["amount"] * 2}
+        unreviewed = doc.replace(data=[{**dataset, "exchanges": [production, altered, *charges[1:]]}])
+        rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
+        assert not rejected.succeeded and rejected.value is unreviewed
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+def test_ronnskar_liquid_sulfur_dioxide_mapping_preserves_only_the_six_reviewed_credits():
+    rid = "bp-e592b4af2986b53f"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    scopes = tuple(uvek_quality.reviewed_native_alternatives(decision))
+    assert len(scopes) == 6 and decision["confidence"] == "medium"
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    source = rule(rid)["source"]
+    cases = []
+    for s in scopes:
+        (owner,) = s["foregrounds"]
+        scope = s["exchange_match"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        cases.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**source, "type": "technosphere", **scope},
+                ],
+            }
+        )
+    doc = InventoryDocument(data=cases, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    for original, migrated in zip(cases, result.value.data, strict=True):
+        exchange = migrated["exchanges"][1]
+        assert exchange["name"] == "Sulphur dioxide, liquid, at plant"
+        assert exchange["amount"] == original["exchanges"][1]["amount"] < 0
+    owner = cases[0]
+    positive = {**owner["exchanges"][1], "amount": -owner["exchanges"][1]["amount"]}
+    wrong = doc.replace(data=[{**owner, "exchanges": [owner["exchanges"][0], positive]}])
+    rejected = execute_background_migration(wrong, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is wrong
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+def test_a100_bare_board_approval_does_not_extend_to_gpu_package_substrate():
+    rid = "bp-0d1fada13a96a314"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (scope,) = uvek_quality.reviewed_native_alternatives(decision)
+    assert decision["confidence"] == "medium" and scope["exchange_match"]["amount"] == 0.0105
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    main_board = {**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, main_board],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted = result.value.data[0]["exchanges"][1]
+    assert converted["amount"] == 0.0105
+    assert converted["name"] == "Printed wiring board, surface mount, lead-free surface, at plant"
+    package = {
+        **main_board,
+        "amount": 0.003025,
+        "comment": main_board["comment"].replace("UPR row 466", "UPR row 472").replace("0.0105", "0.003025"),
+    }
+    mixed = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], package]}])
+    rejected = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is mixed
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+def test_a100_solder_paste_reuses_native_material_on_all_exact_rows():
+    rule_id = "bp-d60752dc04604fa3"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    scopes = [
+        row
+        for row in uvek_quality.reviewed_native_alternatives(decision)
+        if row["foregrounds"][0]["code"] == "194c4d08271d5b5e85a16475c060e4a4"
+    ]
+    assert len(scopes) == 35 and decision["confidence"] == "medium"
+    (owner,) = scopes[0]["foregrounds"]
+    assert all(s["foregrounds"] == [owner] and s["target_witness"] == decision["witnesses"]["target"] for s in scopes)
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    demands = [{**rule(rule_id)["source"], "type": "technosphere", **row["exchange_match"]} for row in scopes]
+    assert sum(d["amount"] for d in demands) == pytest.approx(0.0013751548)
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (gpu,) = result.value.data
+    new = gpu["exchanges"][1:]
+    assert doc.data == before and [e["amount"] for e in new] == [e["amount"] for e in demands]
+    assert all(e["name"] == decision["witnesses"]["target"]["identity"][0] for e in new)
+    other = {**demands[0], "comment": "Unreviewed soldering operation"}
+    mixed = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], other]}])
+    blocked = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is mixed
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_ram_wastewater_approval_keeps_water_separate_from_solvent_wash():
+    rule_id = "bp-14c85826881a6371"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    approvals = uvek_quality.reviewed_recipe_alternatives(decision)
+    source = rule(rule_id)["source"]
+    data = []
+    for slug, quantity in (
+        ("milling of waste ram, pretreatment", 0.000693),
+        ("leaching of waste ram, stage 1", 27.4e-6 * 0.769),
+    ):
+        (approval,) = [row for row in approvals if row["foregrounds"][0]["identity"][0] == slug]
+        (owner,) = approval["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        exchange = {**source, "type": "technosphere", **approval["exchange_match"]}
+        assert exchange["amount"] == pytest.approx(-quantity)
+        data.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+            }
+        )
+    assert decision["confidence"] == "medium"
+    doc = InventoryDocument(data=deepcopy(data), context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    *foregrounds, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-municipal-wastewater-treatment-class-4-plant-gate"
+    assert [row["exchanges"][1]["amount"] for row in foregrounds] == pytest.approx([0.000693, 27.4e-6 * 0.769])
+    assert all(row["exchanges"][1]["input"][1] == helper["code"] for row in foregrounds)
+    assert doc.data == data
+
+    data[1]["exchanges"].append(
+        {**source, "type": "technosphere", "amount": -274.83e-6 * 0.769, "comment": "Water and acetone wash"}
+    )
+    mixed = doc.replace(data=data)
+    rejected = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is mixed
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+@pytest.mark.parametrize(
+    "rule_id, expected_amounts", [("bp-6fa812035111f4d3", [0.7, 0.1538, 0.2]), ("bp-ed33e0654946fc44", [0.0210706])]
+)
+def test_ram_lab_tap_water_reuses_delivered_european_supply_only_on_reviewed_rows(rule_id, expected_amounts):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    approvals = uvek_quality.reviewed_native_alternatives(decision)
+    assert [row["exchange_match"]["amount"] for row in approvals] == expected_amounts
+    source = rule(rule_id)["source"]
+    data = []
+    for approval in approvals:
+        (owner,) = approval["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        exchange = {**source, "type": "technosphere", **approval["exchange_match"]}
+        data.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+            }
+        )
+    doc = InventoryDocument(data=deepcopy(data), context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    for new, old in zip(result.value.data, doc.data, strict=True):
+        exchange = new["exchanges"][1]
+        assert (exchange["name"], exchange["location"]) == ("Tap water, at user", "RER")
+        assert exchange["amount"] == old["exchanges"][1]["amount"]
+    untouched_owner = doc.replace(data=[{**data[0], "code": "other-tap-water-user"}])
+    rejected = execute_background_migration(untouched_owner, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is untouched_owner
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
+def test_a100_zamak_ingot_and_casting_correction_use_separate_helpers():
+    rule_id = "bp-9ff26f9cc56aec97"
+    recipe_id = "clic-zamak-zl3-primary-ingot"
+    cast_recipe = "clic-zamak-primary-pressure-die-cast"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    scopes = {row["recipe_id"]: row for row in uvek_quality.reviewed_recipe_alternatives(decision)}
+    scope, cast_scope = scopes[recipe_id], scopes[cast_recipe]
+    (owner,) = scope["foregrounds"]
+    assert cast_scope["foregrounds"] == [owner]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **scope["exchange_match"]}
+    credit = {**demand, **cast_scope["exchange_match"], "database": "ecoinvent-3.12-cutoff"}
+    assert demand["amount"] == pytest.approx(0.072 / 0.7)
+    assert credit["amount"] == -0.072
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand, credit],
+    }
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    gpu, *helper_rows = result.value.data
+    helpers = {row["brightpath_conversion"]["recipe_id"]: row for row in helper_rows}
+    helper, casting = helpers[recipe_id], helpers[cast_recipe]
+    assert doc.data == before
+    assert [(e["input"][1], e["amount"]) for e in gpu["exchanges"][1:]] == [
+        (helper["code"], demand["amount"]),
+        (casting["code"], credit["amount"]),
+    ]
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs == pytest.approx(
+        {
+            "Zinc, primary, at regional storage": (1 - 0.04 - 0.000475) / 0.975,
+            "Aluminium, primary, at plant": 0.04,
+            "Magnesium, at plant": 0.000475,
+            "Electricity, medium voltage, production RER, at grid": 0.12,
+        }
+    )
+    inputs = {e["name"]: e for e in casting["exchanges"] if e["type"] == "technosphere"}
+    assert {name: e["amount"] for name, e in inputs.items()} == pytest.approx(
+        {
+            helper["name"]: 1.04,
+            "Electricity, medium voltage, production RER, at grid": 0.70,
+            "Natural gas, burned in industrial furnace 1MWth": 0.07 * 35.9,
+            "Tap water, at user": 1,
+            "Lubricating oil, at plant": 0.02 * 0.77,
+        }
+    )
+    for field in ("name", "reference product", "location", "unit"):
+        assert inputs[helper["name"]][field] == helper[field]
+    wrong_credit = {**credit, "comment": "Unrelated negative zinc exchange"}
+    mixed = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"][:2], wrong_credit]}])
+    blocked = execute_background_migration(mixed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is mixed
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_ronnskar_polyacrylamide_maps_only_the_twelve_reviewed_purchases():
+    rule_id = "bp-656e502f8a1766b9"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    alternatives = uvek_quality.reviewed_recipe_alternatives(decision)
+    approvals = [a for a in alternatives if a["recipe_id"] == "clic-tailings-polyacrylamide-powder"]
+    assert len(approvals) == 12
+    fields = ("name", "reference product", "location", "unit")
+    by_owner = {}
+    for approval in approvals:
+        (owner,) = approval["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        row = by_owner.setdefault(
+            owner["code"],
+            {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}]},
+        )
+        row["exchanges"].append({**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]})
+    assert len(by_owner) == 6 and all(len(row["exchanges"]) == 3 for row in by_owner.values())
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(
+        data=list(by_owner.values()), context=InventoryContext(FormatProfile("brightway_excel"), context)
+    )
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert len(result.value.data) == 7 and doc.data == before
+    by_code = {activity["code"]: activity for activity in result.value.data}
+    (helper_code,) = set(by_code) - {activity["code"] for activity in before}
+    for activity in before:
+        for mapped, source in zip(by_code[activity["code"]]["exchanges"][1:], activity["exchanges"][1:], strict=True):
+            assert mapped["input"][1] == helper_code and mapped["amount"] == source["amount"]
+
+    # The supplier name alone cannot approve a third purchase. Nor can either
+    # approval match ambiguously when the workbook contains a duplicate.
+    for amount in (before[0]["exchanges"][1]["amount"] * 2, before[0]["exchanges"][1]["amount"]):
+        mixed = deepcopy(before[0])
+        mixed["exchanges"].append({**mixed["exchanges"][1], "amount": amount})
+        source = doc.replace(data=[mixed])
+        blocked = execute_background_migration(source, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is source
+        assert any(
+            issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+            for issue in blocked.report.issues
+        )
+
+    first = approvals[0]
+    match = first["exchange_match"]
+    rounded = {**first, "exchange_match": {**match, "amount": float(format(match["amount"], ".16g"))}}
+    assert not uvek_quality._valid_recipe_alternative({**decision, "recipe_alternative": [*alternatives, rounded]})
+
+
+def test_ronnskar_ferrous_sulfate_and_trisodium_phosphate_preserve_reviewed_purchases():
+    ferrous, phosphate = "bp-51a403b26c08f41a", "bp-606f76acf685b311"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    fields = ("name", "reference product", "location", "unit")
+    by_owner = {}
+    for rule_id, alternatives in (
+        (ferrous, uvek_quality.reviewed_native_alternatives),
+        (phosphate, uvek_quality.reviewed_recipe_alternatives),
+    ):
+        decision = decisions[rule_id]
+        assert decision["confidence"] == "medium" and decision["alternatives_only"]
+        approvals = alternatives(decision)
+        assert len(approvals) == 6
+        for approval in approvals:
+            (owner,) = approval["foregrounds"]
+            identity = dict(zip(fields, owner["identity"], strict=True))
+            row = by_owner.setdefault(
+                owner["code"],
+                {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}]},
+            )
+            row["exchanges"].append({**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]})
+    assert len(by_owner) == 6 and all(len(row["exchanges"]) == 3 for row in by_owner.values())
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(
+        data=list(by_owner.values()), context=InventoryContext(FormatProfile("brightway_excel"), context)
+    )
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    *parents, helper = result.value.data
+    assert len(parents) == 6 and doc.data == before
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-anhydrous-trisodium-phosphate"
+    for mapped, old in zip(parents, before, strict=True):
+        assert mapped["exchanges"][1]["name"] == "Iron sulphate, at plant"
+        assert mapped["exchanges"][2]["input"][1] == helper["code"]
+        assert [e["amount"] for e in mapped["exchanges"]] == [e["amount"] for e in old["exchanges"]]
+
+    outside = doc.replace(data=[{**before[0], "code": "other-inventory"}])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside
+    assert {i.details.get("rule_id") for i in blocked.report.issues} >= {ferrous, phosphate}
+
+
+def test_aitik_coagulant_reuses_the_wet_recipe_for_the_reviewed_purchase_only():
+    rule_id = "bp-1094a3c05adbd862"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    assert approval["recipe_id"] == "clic-ronnskar-polyaluminium-chloride-solution"
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    production = {**identity, "type": "production", "amount": 1}
+    data = [{**identity, "code": owner["code"], "exchanges": [production, demand]}]
+    context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), context))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert parent["exchanges"][1]["input"][1] == helper["code"]
+    assert parent["exchanges"][1]["amount"] == demand["amount"]
+    assert doc.data == data
+    for code, amount in ((owner["code"], 2 * demand["amount"]), ("unreviewed-owner", demand["amount"])):
+        modified = doc.replace(
+            data=[{**data[0], "code": code, "exchanges": [production, {**demand, "amount": amount}]}]
+        )
+        blocked = execute_background_migration(modified, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is modified
+        assert any(i.details.get("rule_id") == rule_id for i in blocked.report.issues)
+    (direct_owner,) = decision["foregrounds"]
+    identity = dict(zip(fields, direct_owner["identity"], strict=True))
+    direct = doc.replace(
+        data=[
+            {
+                **identity,
+                "code": direct_owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+            }
+        ]
+    )
+    direct_result = execute_background_migration(direct, TARGET, provider, policy)
+    assert direct_result.succeeded, direct_result.report.to_json()
+    (converted,) = direct_result.value.data
+    assert converted["exchanges"][1]["name"] == "Aluminium hydroxide, at plant"
 
 
 def test_ronnskar_peroxide_uses_solution_mass_and_other_approved_uses_keep_active_mass():
@@ -16097,7 +20735,7 @@ def test_glass_supply_waste_markets_do_not_fall_back_to_swiss_incineration():
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(rejected, "reject")
+    } == {"bp-5b15ccb16041770d": "outside_foreground_scope", "bp-2c2bc6ea684a72c4": "reject"}
 
 
 @pytest.mark.parametrize(
@@ -17014,8 +21652,6 @@ def test_legacy_omission_cannot_discard_an_environmental_contribution():
         ("bp-55a841faae9fa9c8", "switchgrass, energy allocation", 0.03331966492550165, "cellulase preparation"),
         ("bp-4a404acf0533fc8b", "curing agent", 0.04, "m-xylylenediamine"),
         ("bp-e0d99723a54a3a56", "curing agent", 0.02, "2,4,6-tris(dimethylaminomethyl)phenol"),
-        ("bp-89484aa3a547e45c", "wave energy converter", 5625, "Transport, transoceanic freight ship"),
-        ("bp-89484aa3a547e45c", "wave energy converter", 257171610, "Transport, transoceanic freight ship"),
         ("bp-6486e8e7fd39dc3e", "co-firing wood and coal power plant, 50-50", 2, "Hard coal mix, at regional storage"),
         ("bp-7431264e8037a627", "co-firing wood and coal power plant, 80-20", 3, "Water, decarbonised, at plant"),
         (
@@ -17030,6 +21666,30 @@ def test_legacy_omission_cannot_discard_an_environmental_contribution():
             "sugarcane straw, system expansion",
             0.002144,
             "Sugar, from sugarcane, at sugar refinery",
+        ),
+        (
+            "bp-25c33488414236c6",
+            "tesla model s 2021",
+            0.00378,
+            "Glass fibre reinforced plastic, polyamide, injection moulding, at plant",
+        ),
+        (
+            "bp-ca080a54d1c79f8d",
+            "printing ink production, bio-based",
+            0.1335,
+            "Polyethylene terephthalate, granulate, amorphous, at plant",
+        ),
+        (
+            "bp-20d1279c4fa891d8",
+            "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040",
+            8.341430016,
+            "Magnesium-alloy, AZ91, at plant",
+        ),
+        (
+            "bp-7694b6f0ead2001f",
+            "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040",
+            144.9067649852462,
+            "Iron-nickel-chromium alloy, at plant",
         ),
     ],
 )
@@ -17194,7 +21854,136 @@ def test_lithium_air_pack_uses_reviewed_suppliers_without_widening_the_market_sc
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in blocked.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == {grade: "reject"}
+    } == {grade: "outside_foreground_scope"}
+
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][grade]
+    review = uvek_quality.reviewed_recipe_alternatives(decision)[0]
+    exact_demand = {**rule(grade)["source"], **review["exchange_match"], "type": "technosphere"}
+    reviewed = original.replace(data=[{**before[0], "exchanges": [*before[0]["exchanges"], exact_demand]}])
+    result = execute_background_migration(
+        reviewed, TARGET, catalog, MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    revised, helper = result.value.data
+    assert revised["exchanges"][:-1] == pack["exchanges"]
+    assert revised["exchanges"][-1]["amount"] == exact_demand["amount"]
+    assert revised["exchanges"][-1]["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-ae21-palm-alcohol-public-design"
+    alcohol, ethylene_oxide = helper["exchanges"][1:3]
+    assert alcohol["name"] == "Fatty alcohol, from palm oil, at plant"
+    incorporated_oxide = (21 * 44.0526) / (256.473 + 21 * 44.0526)
+    assert ethylene_oxide["amount"] == pytest.approx(incorporated_oxide / (1 - 2.44 / 3058.8))
+
+
+@pytest.mark.parametrize("index, amount", [(1, 0.014416037924436702), (2, 0.007036399463117914)])
+def test_genesis_pem_catalyst_layers_reuse_the_existing_ae21_helper(index, amount):
+    rid = "bp-d9aed37a6d25789d"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    alternative = uvek_quality.reviewed_recipe_alternatives(decisions[rid])[index]
+    (scope,) = alternative["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    demand = {**rule(rid)["source"], **alternative["exchange_match"], "type": "technosphere"}
+    ds = {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+    doc = InventoryDocument(data=[ds], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    catalog, policy = PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, catalog, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert converted["exchanges"][1]["amount"] == pytest.approx(amount)
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-ae21-palm-alcohol-public-design"
+    unreviewed = {**demand, "amount": 2 * demand["amount"]}
+    outside = doc.replace(data=[{**ds, "exchanges": [ds["exchanges"][0], unreviewed]}])
+    assert not execute_background_migration(outside, TARGET, catalog, policy).succeeded
+
+
+def test_genesis_enclosures_share_one_standalone_sheet_forming_helper():
+    from scripts.review_clic_supplier_endpoints import reviewed_genesis_sheet_thermoforming
+
+    rid = "bp-375f0e7086f58d48"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    records, demands = [], []
+    for alternative, expected in zip(
+        uvek_quality.reviewed_recipe_alternatives(decision), (25.77873254564984, 7.733619763694953), strict=True
+    ):
+        (owner,) = alternative["foregrounds"]
+        fields = ("name", "reference product", "location", "unit")
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        demand = {**rule(rid)["source"], **alternative["exchange_match"], "type": "technosphere"}
+        assert demand["amount"] == pytest.approx(expected)
+        demands.append(demand["amount"])
+        records.append(
+            {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+        )
+    doc = InventoryDocument(data=records, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    first, second, helper = result.value.data
+    linked = [ds["exchanges"][1] for ds in (first, second)]
+    assert [e["amount"] for e in linked] == demands and all(e["input"][1] == helper["code"] for e in linked)
+    definition = reviewed_genesis_sheet_thermoforming()
+    assert load_uvek_technosphere_resource()["recipes"][definition["recipe_id"]] == definition["recipe"]
+    assert helper["brightpath_conversion"]["recipe_id"] == definition["recipe_id"]
+    prod, electricity, heat = helper["exchanges"]
+    assert prod["amount"] == 1 and prod["unit"] == "kilogram"
+    assert (electricity["type"], electricity["location"], electricity["unit"]) == (
+        "technosphere",
+        "ENTSO-E",
+        "kilowatt hour",
+    )
+    assert electricity["amount"] == pytest.approx(0.71 / 0.5 + 0.05 * 0.503 / 3.36)
+    assert heat["type"] == "biosphere" and heat["amount"] == pytest.approx(electricity["amount"] * 3.6)
+
+    outside = doc.replace(data=[{**records[0], "code": "unreviewed-enclosure"}])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside
+    assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
+
+
+def test_chile_copper_coal_reuses_delivery_across_the_version_split():
+    from scripts.review_clic_supplier_endpoints import reviewed_chile_copper_coal_delivery
+
+    rids = ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    demands, owners = [], []
+    for rid in rids:
+        assert decisions[rid]["confidence"] == "medium"
+        alternatives = uvek_quality.reviewed_recipe_alternatives(decisions[rid])
+        assert len(alternatives) == 2
+        for alternative in alternatives:
+            (owner,) = alternative["foregrounds"]
+            owners.append(owner)
+            demands.append({**rule(rid)["source"], **alternative["exchange_match"], "type": "technosphere"})
+    assert len(demands) == 6 and all(o == owners[0] for o in owners)
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owners[0]["identity"], strict=True))
+    ds = {
+        **identity,
+        "code": owners[0]["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *demands],
+    }
+    doc = InventoryDocument(data=[ds], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    linked = converted["exchanges"][1:]
+    assert [e["amount"] for e in linked] == [d["amount"] for d in demands]
+    assert sum(e["amount"] for e in linked) == pytest.approx(0.0429822695035461)
+    assert all(e["input"][1] == helper["code"] for e in linked)
+    definition = reviewed_chile_copper_coal_delivery()
+    assert load_uvek_technosphere_resource()["recipes"][definition["recipe_id"]] == definition["recipe"]
+    assert helper["location"] == "CL" and helper["brightpath_conversion"]["recipe_id"] == definition["recipe_id"]
+    assert sum(e["amount"] for e in helper["exchanges"] if e["name"] == "Hard coal, at mine") == pytest.approx(1)
+    assert sum(e["amount"] for e in helper["exchanges"] if e["unit"] == "kilowatt hour") == pytest.approx(
+        0.0072 * 2904 / 2654
+    )
+    assert not any(e["name"] == "Electricity, medium voltage, at grid" for e in helper["exchanges"])
+    other = doc.replace(data=[{**ds, "code": "unreviewed-copper-supply"}])
+    blocked = execute_background_migration(other, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is other
 
 
 def test_hydraulic_sand_cannot_fall_back_to_the_swiss_joint_quarry():
@@ -18482,6 +23271,23 @@ def test_waste_boundary_rejections_also_block_permissive_conversion():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
 
 
+def test_printing_paperboard_cutoff_stock_keeps_the_signed_amount_without_treatment():
+    source = rule("bp-b1094da430d72900")["source"]
+    purchase = {**source, "type": "technosphere", "amount": -0.0882}
+    original = foreground(purchase)
+    result = execute_background_migration(
+        original, TARGET, PackageCatalogProvider(), MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    )
+    assert result.succeeded, result.report.to_json()
+    parent, stock = result.value.data
+    exchange = parent["exchanges"][1]
+    assert exchange["amount"] == purchase["amount"]
+    assert exchange["input"][1] == stock["code"]
+    assert stock["reference product"] == "waste paperboard, unsorted"
+    assert stock["brightpath_conversion"]["zero_burden"]
+    assert [(e["type"], e["amount"]) for e in stock["exchanges"]] == [("production", 1)]
+
+
 def test_empty_mixed_plastic_cutoff_stock_does_not_add_treatment():
     source = rule("bp-0054fbc2f6f7280f")["source"]
     original = foreground(*({**source, "type": "technosphere", "amount": amount} for amount in (1.75, -1.25)))
@@ -18714,6 +23520,7 @@ def test_active_acid_and_ethylene_oxide_keep_their_plant_gate_kilograms():
 
 def test_industrial_coproducts_and_conflicting_chemical_references_stay_blocked():
     cases = {
+        "bp-3369375e29c19826": "raw liquor would more than double the caustic",
         "bp-a6c687a778b5e5be": "economically allocated coproduct of viscose",
         "bp-7ced9ce7b949ea73": "a saleable grade for the exact source coproduct",
         "bp-f0a13a136ea855fd": "a common allocation and accounting boundary",
@@ -18834,3 +23641,579 @@ def test_no_unrestricted_link_for_unverified_grade_freight_or_reference_basis():
     assert issues.keys() == cases.keys()
     for k, reason in cases.items():
         assert issues[k].details["disposition"] == "reject" and reason in issues[k].message
+
+
+def test_pelamis_specialist_vessels_and_cargo_use_distinct_exchange_scopes():
+    rule_id = "bp-89484aa3a547e45c"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (cargo,) = uvek_quality.reviewed_native_alternatives(decision)
+    (vessels,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = vessels["foregrounds"]
+    assert cargo["foregrounds"] == [owner] and owner not in decision["foregrounds"]
+    conflict = {**decision, "recipe_alternative": {**vessels, "exchange_match": cargo["exchange_match"]}}
+    assert not uvek_quality._valid_recipe_alternative(conflict)
+
+    source = rule(rule_id)["source"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    demands = [{**source, "type": "technosphere", **scope["exchange_match"]} for scope in (cargo, vessels)]
+    data = [
+        {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, *demands]}
+    ]
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    doc = InventoryDocument(data=deepcopy(data), context=context)
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    platform, helper = converted.value.data
+    assert platform["exchanges"][1]["name"] == "Transport, transoceanic freight ship"
+    assert platform["exchanges"][1]["amount"] == 5625
+    assert platform["exchanges"][2]["input"][1] == helper["code"]
+    proxy_quantity = platform["exchanges"][2]["amount"]
+    assert proxy_quantity == 257171610
+    assert helper["brightpath_conversion"]["recipe_id"] == vessels["recipe_id"]
+    helper_inputs = {exchange["name"]: exchange for exchange in helper["exchanges"]}
+    assert helper_inputs["Diesel, at regional storage"]["amount"] * proxy_quantity == pytest.approx(213585.3 * 0.82)
+    assert helper_inputs["Carbon dioxide, fossil"]["amount"] * proxy_quantity == pytest.approx(213585.3 * 0.82 * 3.206)
+    assert doc.data == data
+    assert execute_background_migration(converted.value, TARGET, provider, policy).value.data == converted.value.data
+
+    changed = deepcopy(data)
+    changed[0]["exchanges"][2]["amount"] -= 1
+    changed_doc = InventoryDocument(data=changed, context=context)
+    blocked = execute_background_migration(changed_doc, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is changed_doc
+
+
+@pytest.mark.parametrize(
+    "rule_id, recipe_id, amounts, known_inputs",
+    [
+        (
+            "bp-d7d358d48a007a28",
+            "clic-caustic-soda-96-percent-flakes",
+            [1.18, 0.05],
+            {
+                "Sodium hydroxide, 50% in H2O, membrane cell, at plant": 0.96,
+                "Natural gas, high pressure, at consumer": 0.180 * 35.547,
+                "Carbon dioxide, fossil": 0.180 * 35.547 * 0.0561,
+            },
+        ),
+        (
+            "bp-391c1f3aaffca472",
+            "clic-high-purity-ground-limestone-delivered-cn",
+            [0.6, 0.7],
+            {
+                "Limestone, at mine": 1 / 0.965,
+                "Electricity, medium voltage, at grid": 0.1,
+                "Transport, freight, lorry, 16t-32t gross weight, fleet average": 0.1,
+                "Particulate Matter, < 2.5 um": (0.008 / 0.965 + 0.0003) / 1000,
+            },
+        ),
+        (
+            "bp-ce5ecd1ea12e4d9a",
+            "clic-spodumene-concentration-reagent-mix",
+            [0.015],
+            {
+                "Sodium carbonate from ammonium chloride production, at plant": 2 / 3,
+                "Diesel, at regional storage": 1 / 3,
+            },
+        ),
+    ],
+)
+def test_spodumene_reagents_use_the_reviewed_supply_without_rescaling_the_foreground(
+    rule_id, recipe_id, amounts, known_inputs
+):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    approvals = [row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id]
+    assert [row["exchange_match"]["amount"] for row in approvals] == amounts
+    source = rule(rule_id)["source"]
+    fields = ("name", "reference product", "location", "unit")
+    data = []
+    for row in approvals:
+        (owner,) = row["foregrounds"]
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        exchange = {**source, "type": "technosphere", **row["exchange_match"]}
+        data.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+            }
+        )
+    doc = InventoryDocument(data=deepcopy(data), context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    migrated = execute_background_migration(doc, TARGET, provider, policy)
+    assert migrated.succeeded, migrated.report.to_json()
+    *foregrounds, helper = migrated.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert [d["exchanges"][1]["amount"] for d in foregrounds] == amounts
+    assert all(d["exchanges"][1]["input"][1] == helper["code"] for d in foregrounds)
+    exchanges = {e["name"]: e["amount"] for e in helper["exchanges"]}
+    assert {key: exchanges[key] for key in known_inputs} == pytest.approx(known_inputs)
+    assert doc.data == data
+    assert execute_background_migration(migrated.value, TARGET, provider, policy).value.data == migrated.value.data
+
+    changed = deepcopy(data)
+    changed[0]["exchanges"][1]["amount"] += 0.01
+    blocker = InventoryDocument(data=changed, context=doc.context)
+    result = execute_background_migration(blocker, TARGET, provider, policy)
+    assert not result.succeeded and result.value is blocker
+
+
+@pytest.mark.parametrize(
+    "rule_id, original_name, target_name, factor",
+    [
+        ("bp-c5787d3324b33a1c", "smartphone supply, SHIFT6m, ready for sale", "Electricity, low voltage, at grid", 1),
+        (
+            "bp-27c6e14dd981fd39",
+            "dichlorosulfonimide production, synthesis route A",
+            "Urea, as N, at regional storehouse",
+            0.466,
+        ),
+        (
+            "bp-27c6e14dd981fd39",
+            "ethanol production, via fermentation, from corn starch, energy allocation",
+            "Urea, as N, at regional storehouse",
+            0.466,
+        ),
+        (
+            "bp-27c6e14dd981fd39",
+            "farming and supply of dry algae",
+            "Urea, as N, at regional storehouse",
+            0.466,
+        ),
+        (
+            "bp-debda812c6313c05",
+            "farming and supply of dry algae",
+            "Average mineral fertiliser, as N, at regional storehouse",
+            1,
+        ),
+        (
+            "bp-9bcfc79d3362fe6f",
+            "farming and supply of dry algae",
+            "Triple superphosphate, as P2O5, at regional storehouse",
+            1,
+        ),
+        (
+            "bp-f0abe48d8c3176d4",
+            "farming and supply of dry algae",
+            "Steel, converter, unalloyed, at plant",
+            1,
+        ),
+        ("bp-9ade4d0e5b828fc1", "farming and supply of dry algae", "xx Concrete block, at plant", 1),
+        (
+            "bp-1386bf062baff22f",
+            "printed matter supply",
+            "Packaging, corrugated board, mixed fibre, single wall, at plant",
+            1,
+        ),
+        (
+            "bp-adec20c1bc413276",
+            "charging station production, for regional aircraft, 2040 technology",
+            "Kraft paper, unbleached, at plant",
+            1,
+        ),
+        (
+            "bp-dfdca8db7c703a71",
+            "charging station production, for regional aircraft, 2040 technology",
+            "Natural rubber based sealing, at plant",
+            1,
+        ),
+    ],
+)
+def test_native_reuse_is_bound_to_the_exact_purchase(rule_id, original_name, target_name, factor):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        alternative
+        for alternative in uvek_quality.reviewed_native_alternatives(decision)
+        if alternative["foregrounds"][0]["identity"][0] == original_name
+    ]
+    (owner,) = [scope for scope in approval["foregrounds"] if scope["identity"][0] == original_name]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    production = {**identity, "amount": 1, "type": "production"}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    document = InventoryDocument(data=[deepcopy(dataset)], context=context)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    mapped = result.value.data[0]["exchanges"][1]
+    assert mapped["name"] == target_name
+    assert mapped["amount"] == pytest.approx(purchase["amount"] * factor)
+    assert document.data == [dataset]
+
+    wrong_owner = {**dataset, "code": "unreviewed"}
+    wrong_sign = {**dataset, "exchanges": [production, {**purchase, "amount": -purchase["amount"]}]}
+    for modified in (wrong_owner, wrong_sign):
+        altered = document.replace(data=[modified])
+        blocked = execute_background_migration(altered, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is altered
+        assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
+def test_congolese_rail_uses_one_generation_mix_at_two_delivery_voltages():
+    ids = ("bp-ba5b5464db40ce12", "bp-023f7765de659691")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    high, medium = (uvek_quality.reviewed_recipe_alternatives(decisions[rid])[0] for rid in ids)
+    assert high["foregrounds"] == medium["foregrounds"]
+    (owner,) = high["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    production = {**identity, "amount": 1, "type": "production"}
+    purchases = [
+        {**rule(rid)["source"], "type": "technosphere", **alt["exchange_match"]}
+        for rid, alt in zip(ids, (high, medium), strict=True)
+    ]
+    data = {**identity, "code": owner["code"], "exchanges": [production, *purchases]}
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    doc = InventoryDocument(data=[deepcopy(data)], context=context)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    converted = execute_background_migration(doc, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    parent, *helpers = converted.value.data
+    assert len(helpers) == 2
+    models = {d["brightpath_conversion"]["recipe_id"]: d for d in helpers}
+    for alt, old, new in zip((high, medium), purchases, parent["exchanges"][1:], strict=True):
+        assert new["amount"] == old["amount"]
+        assert new["input"][1] == models[alt["recipe_id"]]["code"]
+    mv, hv = models[medium["recipe_id"]], models[high["recipe_id"]]
+    high_identity = tuple(hv[field] for field in fields)
+    (transform,) = [
+        ex
+        for ex in mv["exchanges"]
+        if ex["type"] == "technosphere" and tuple(ex[field] for field in fields) == high_identity
+    ]
+    assert transform["amount"] == pytest.approx(1.01478779501836)
+    (evaporation,) = [
+        ex
+        for ex in hv["exchanges"]
+        if ex["type"] == "biosphere" and ex["name"] == "Water" and tuple(ex["categories"]) == ("air",)
+    ]
+    assert 0.04 < evaporation["amount"] < 0.12 and evaporation["unit"] == "cubic meter"
+    assert doc.data == [data]
+
+    other = doc.replace(data=[{**data, "code": "other-rail-inventory"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other
+
+
+def test_zambian_rail_high_voltage_stops_before_the_medium_voltage_network():
+    rule_id = "bp-88ab2922b5256f44"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    data = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    document = InventoryDocument(data=[data], context=context)
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    provider = PackageCatalogProvider()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    foreground, helper = result.value.data
+    assert foreground["exchanges"][1]["amount"] == purchase["amount"]
+    assert foreground["exchanges"][1]["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-zambia-high-voltage-electricity-2022"
+    assert "Transmission network, electricity, high voltage" in {e["name"] for e in helper["exchanges"]}
+    assert "Transmission network, electricity, medium voltage" not in {e["name"] for e in helper["exchanges"]}
+
+    other = document.replace(data=[{**data, "code": "unreviewed-rail"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other
+
+
+def test_francini_aspiration_resin_forming_and_recycling_stay_separate():
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    resin_id = "bp-e18cb40b07da40f8"
+    pvc_id = "bp-39114f65226ce281"
+    extrusion_id = "bp-5a888e9effec312f"
+    alloy_id = "bp-a595efdaf53773ed"
+    remelting_id = "bp-67e3eb6df0c9a26f"
+    copper_id = "bp-28b7819b1b73f3d7"
+    (owner,) = [
+        item for item in decisions[resin_id]["foregrounds"] if item["identity"][0] == "aspiration system production"
+    ]
+    (pvc,) = [
+        item for item in uvek_quality.reviewed_recipe_alternatives(decisions[pvc_id]) if owner in item["foregrounds"]
+    ]
+    (copper,) = uvek_quality.reviewed_recipe_alternatives(decisions[copper_id])
+    (extrusion_approval,) = uvek_quality.reviewed_native_alternatives(decisions[extrusion_id])
+    (alloy_approval,) = uvek_quality.reviewed_native_alternatives(decisions[alloy_id])
+    (remelting_approval,) = uvek_quality.reviewed_recipe_alternatives(decisions[remelting_id])
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchases = [
+        {**rule(rid)["source"], "type": "technosphere", **match}
+        for rid, match in (
+            (resin_id, {"amount": 4.206}),
+            (pvc_id, pvc["exchange_match"]),
+            (extrusion_id, extrusion_approval["exchange_match"]),
+            (copper_id, copper["exchange_match"]),
+            (alloy_id, alloy_approval["exchange_match"]),
+            (remelting_id, remelting_approval["exchange_match"]),
+        )
+    ]
+    data = {**identity, "code": owner["code"], "exchanges": [production, *purchases]}
+    document = InventoryDocument(data=[data], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    foreground, *helpers = result.value.data
+    helper_codes = {row["brightpath_conversion"]["recipe_id"]: row["code"] for row in helpers}
+    resin, pvc_waste, extrusion, copper_waste, alloy, aluminium_waste = foreground["exchanges"][1:]
+    assert "suspension polymer" in resin["name"].lower()
+    assert extrusion["name"] == "Section bar extrusion, aluminium"
+    assert pvc_waste["input"][1] == helper_codes["clic-lab-pvc-pipe-recycling-half-treatment"]
+    assert copper_waste["input"][1] == helper_codes["clic-francini-copper-electrorefining-treatment"]
+    assert alloy["name"] == "Aluminium, secondary, from new scrap, at plant"
+    remelting_code = helper_codes["clic-francini-aluminium-remelting-half-treatment"]
+    assert aluminium_waste["input"][1] == remelting_code
+    (remelting,) = [row for row in helpers if row["code"] == remelting_code]
+    supplies = {row["name"]: row["amount"] for row in remelting["exchanges"] if row["type"] == "technosphere"}
+    assert supplies["Electricity, medium voltage, production ENTSO-E, at grid"] == pytest.approx(0.124 * 0.5 / 1.041)
+    assert supplies["Natural gas, burned in industrial furnace 1MWth"] == pytest.approx(3.683 * 0.5 / 1.041)
+    assert not any("Aluminium scrap" in name or name.startswith("Transport") for name in supplies)
+    assert all(amount > 0 for amount in supplies.values())
+    assert [e["amount"] for e in foreground["exchanges"][1:]] == [4.206, 4.206, 4.206, 8.412, 4.206, 4.206]
+    other = document.replace(data=[{**data, "code": "other-ventilator"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other
+
+
+def test_swiss_paper_packaging_uses_a_scoped_non_gas_heat_mix():
+    rule_id = "bp-e1e78b3a4f5e06c7"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    production = {**identity, "type": "production", "amount": 1}
+    data = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    document = InventoryDocument(data=[data], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    foreground, helper = result.value.data
+    mapped = foreground["exchanges"][1]
+    assert mapped["amount"] == purchase["amount"] == pytest.approx(0.6479)
+    assert mapped["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-swiss-paper-non-gas-process-heat"
+    assert {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"} == {
+        "District heat, at consumer, waste from municipal waste incineration": 0.6,
+        "Heat, mixed chips from industry, at furnace 5000kW": 0.4,
+    }
+
+    for changed in (
+        {**data, "code": "another-converter"},
+        {**data, "exchanges": [production, {**purchase, "amount": 1}]},
+    ):
+        outside = document.replace(data=[changed])
+        rejected = execute_background_migration(outside, TARGET, provider, policy)
+        assert not rejected.succeeded and rejected.value is outside
+
+
+@pytest.mark.parametrize(
+    ("owner_name", "version", "amounts"),
+    (
+        pytest.param(
+            "mining and concentration of iron ore concentrate, in australia",
+            "3.12",
+            (0.0005, 0.0008, 0.0025),
+            id="iron-concentrate",
+        ),
+        pytest.param(
+            "cobalt production, from sulfide ore mining and nickel class 1 production through flash smelting, "
+            "in australia",
+            "3.10",
+            (20.98791625536888, 28.16775094456867, 6.38922549166946, 26.66007759113875),
+            id="flash-smelting-cobalt",
+        ),
+        pytest.param(
+            "nickel production, in australia, from sulfide ore through flash smelting",
+            "3.10",
+            (1.946230441338244, 2.612023684739544, 0.5924792626938588, 2.472215628506749),
+            id="flash-smelting-nickel",
+        ),
+        pytest.param(
+            "mining, concentration, production and refining of gold",
+            "3.10",
+            (4326.96944469074,),
+            id="allocated-gold",
+        ),
+        pytest.param(
+            "mining, concentration, production and refining of silver",
+            "3.10",
+            (56.15195861111686,),
+            id="allocated-silver",
+        ),
+    ),
+)
+def test_rawclic_australian_minerals_preserve_national_grid_purchases(owner_name, version, amounts):
+    rule_id = "bp-45c9f9c3254ce0de"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    approvals = [
+        alt
+        for alt in uvek_quality.reviewed_native_alternatives(decision)
+        if any(owner["identity"][0] == owner_name for owner in alt["foregrounds"])
+        and alt.get("exchange_match", {}).get("amount") in amounts
+    ]
+    assert len(approvals) == len(amounts)
+    (owner,) = approvals[0]["foregrounds"]
+    assert all(alt["foregrounds"] == [owner] for alt in approvals)
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    production = {**identity, "amount": 1, "type": "production"}
+    supplier = rule(rule_id)["source"]
+    purchases = [{**supplier, "type": "technosphere", **alt["exchange_match"]} for alt in approvals]
+    assert sorted(ex["amount"] for ex in purchases) == sorted(amounts)
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, *purchases]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version=version))
+    context = InventoryContext(FormatProfile("brightway_excel"), source)
+    document = InventoryDocument(data=[deepcopy(dataset)], context=context)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    for original, mapped in zip(purchases, converted["exchanges"][1:], strict=True):
+        assert mapped["name"] == "Electricity, medium voltage, at grid"
+        assert mapped["location"] == "AU"
+        assert mapped["amount"] == original["amount"]
+    assert document.data == [dataset]
+
+    other_owner = document.replace(data=[{**dataset, "code": "another-iron-mine"}])
+    rejected = execute_background_migration(other_owner, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other_owner
+
+    changed = {**purchases[0], "amount": 2 * purchases[0]["amount"]}
+    other_purchase = document.replace(data=[{**dataset, "exchanges": [production, changed, *purchases[1:]]}])
+    rejected = execute_background_migration(other_purchase, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is other_purchase
+
+
+def test_rawclic_municipal_landfill_preserves_waste_mass_after_regional_split():
+    rule_id = "bp-fe8d8ec75d2210a8"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    owners = [scope["foregrounds"][0] for scope in uvek_quality.reviewed_native_alternatives(decision)]
+    amounts = (-0.20998, -0.028)
+    fields = ("name", "reference product", "location", "unit")
+    datasets = []
+    for owner, amount in zip(owners, amounts, strict=True):
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+        datasets.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+            }
+        )
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    context = InventoryContext(FormatProfile("brightway_excel"), source)
+    document = InventoryDocument(data=deepcopy(datasets), context=context)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    for owner, amount in zip(result.value.data, amounts, strict=True):
+        exchanges = owner["exchanges"][1:]
+        assert len(exchanges) == 28
+        assert all(
+            ex["name"] == "Disposal, municipal solid waste, 22.9% water, to sanitary landfill"
+            and ex["location"] == "CH"
+            and ex["amount"] > 0
+            for ex in exchanges
+        )
+        assert sum(ex["amount"] for ex in exchanges) == pytest.approx(-amount)
+    assert document.data == datasets
+
+    unreviewed = document.replace(data=[{**datasets[0], "code": "other-mine"}])
+    rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is unreviewed
+
+
+def test_shift_printing_ink_uses_dry_alkyd_without_changing_its_purchase():
+    rule_id = "bp-d1cc2b755163ead8"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium"
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "amount": 1, "type": "production"}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    parent, helper = result.value.data
+    assert parent["exchanges"][1]["amount"] == purchase["amount"] == 0.362
+    assert parent["exchanges"][1]["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "uvek-long-oil-alkyd-resin-without-dilution-solvent"
+    names = {e["name"] for e in helper["exchanges"]}
+    assert "White spirit, at plant" not in names
+    assert {"Soya oil, at plant", "Phthalic anhydride, at plant", "Xylene, at plant"} <= names
+
+    changed = document.replace(data=[{**dataset, "exchanges": [production, {**purchase, "amount": 0.4}]}])
+    blocked = execute_background_migration(changed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is changed
+    assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
+def test_genesis_transformer_cores_use_electrical_steel_without_changing_ferrite_for_other_users():
+    rule_id = "bp-711b4feda57acd26"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert approval["recipe_id"] == "clic-grain-oriented-electrical-steel-coil-023mm"
+    assert len(approval["foregrounds"]) == 2
+    fields = ("name", "reference product", "location", "unit")
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    assert purchase["amount"] == 72612
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+
+    def foreground(owner, exchange):
+        identity = dict(zip(fields, owner["identity"], strict=True))
+        return {
+            **identity,
+            "code": owner["code"],
+            "exchanges": [{**identity, "amount": 1, "type": "production"}, exchange],
+        }
+
+    owners = [*approval["foregrounds"], decision["foregrounds"][0]]
+    document = InventoryDocument(data=[foreground(owner, purchase) for owner in owners], context=context)
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    first, second, unchanged_ferrite, helper = result.value.data
+    for dataset in (first, second):
+        core = dataset["exchanges"][1]
+        assert core["amount"] == 72612 and core["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == approval["recipe_id"]
+    assert "ferrite" in unchanged_ferrite["exchanges"][1]["name"].lower()
+    assert document.data[0]["exchanges"][1] == purchase
+
+    changed = foreground(owners[0], {**purchase, "amount": -72612})
+    altered = document.replace(data=[changed])
+    blocked = execute_background_migration(altered, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is altered

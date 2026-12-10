@@ -106,6 +106,17 @@ def load_uvek_quality_review():
                     or not ("native_alternative" in decision or "recipe_alternative" in decision)
                 )
             )
+            or (
+                "preserve_base_for_other_foregrounds" in decision
+                and (
+                    decision["preserve_base_for_other_foregrounds"] is not True
+                    or disposition != "keep"
+                    or foregrounds is not None
+                    or "alternatives_only" in decision
+                    or "native_alternative" not in decision
+                    or "recipe_alternative" in decision
+                )
+            )
             or ("native_alternative" in decision and not _valid_native_alternative(decision))
             or ("recipe_alternative" in decision and not _valid_recipe_alternative(decision))
             or ("foreground_quantity_basis" in decision and not _valid_foreground_quantity_basis(decision))
@@ -215,18 +226,22 @@ def _valid_native_alternative(decision):
         return False
     if not all(_valid_native_alternative_entry(alternative) for alternative in alternatives):
         return False
+    match_kinds = {"exchange_match" in entry for entry in alternatives}
+    return _alternative_scopes_are_disjoint(alternatives, decision.get("foregrounds", ())) and (
+        bool(decision.get("foregrounds")) or len(match_kinds) == 1
+    )
+
+
+def _alternative_scopes_are_disjoint(alternatives, whole_foregrounds=()):
     scopes = defaultdict(list)
-    for owner in decision.get("foregrounds", ()):
+    for owner in whole_foregrounds:
         scopes[owner["code"], tuple(owner["identity"])].append(None)
     for entry in alternatives:
         match = entry.get("exchange_match")
         key = (match["comment"], _workbook_amount(match["amount"])) if match is not None else None
         for owner in entry["foregrounds"]:
             scopes[owner["code"], tuple(owner["identity"])].append(key)
-    match_kinds = {"exchange_match" in entry for entry in alternatives}
-    return all(len(keys) == len(set(keys)) and (None not in keys or len(keys) == 1) for keys in scopes.values()) and (
-        bool(decision.get("foregrounds")) or len(match_kinds) == 1
-    )
+    return all(len(keys) == len(set(keys)) and (None not in keys or len(keys) == 1) for keys in scopes.values())
 
 
 def _valid_native_alternative_entry(alternative):
@@ -370,16 +385,10 @@ def _valid_recipe_alternative(decision):
         and all(_valid_recipe_alternative_entry(item) for item in alternatives)
     ):
         return False
-    scopes = [owner for item in alternatives for owner in item["foregrounds"]]
-    other_scopes = [
-        *decision.get("foregrounds", ()),
-        *(owner for item in reviewed_native_alternatives(decision) for owner in item["foregrounds"]),
-    ]
-    match_kinds = {"exchange_match" in item for item in (*alternatives, *reviewed_native_alternatives(decision))}
-    return (
-        _valid_foreground_scope(scopes)
-        and all(owner not in other_scopes for owner in scopes)
-        and (bool(decision.get("foregrounds")) or len(match_kinds) == 1)
+    scoped = (*alternatives, *reviewed_native_alternatives(decision))
+    match_kinds = {"exchange_match" in item for item in scoped}
+    return _alternative_scopes_are_disjoint(scoped, decision.get("foregrounds", ())) and (
+        bool(decision.get("foregrounds")) or len(match_kinds) == 1
     )
 
 
@@ -539,6 +548,10 @@ def supplier_review(
         if decision.get("alternatives_only"):
             # None of the reviewed alternatives matched. Never use the base candidate.
             return OUTSIDE_FOREGROUND_SCOPE, rule_id, decision["reason"]
+        if decision.get("preserve_base_for_other_foregrounds"):
+            # The original supplier remains approved, but it must not mask a
+            # changed exchange in an owner with a separately identified intent.
+            exchange_only = any(owner in entry["foregrounds"] for entry in alternatives)
         if exchange_only or (scope and owner not in scope):
             if owner in decision.get("provisional_foregrounds", ()):
                 provisional_recipe = decision.get("provisional_recipe")
@@ -586,7 +599,10 @@ def audit_uvek_supplier_quality(data, resource, source, target, foreground_targe
                     supplier_review(
                         resource, candidates, decisions, source, target, foreground=dataset, exchange=exchange
                     )
-                    if assessment[0] == OUTSIDE_FOREGROUND_SCOPE or alternate or recipe_alternate
+                    if assessment[0] == OUTSIDE_FOREGROUND_SCOPE
+                    or alternate
+                    or recipe_alternate
+                    or decision.get("preserve_base_for_other_foregrounds")
                     else assessment
                 )
                 if outcome[0] == "keep" and alternate:
