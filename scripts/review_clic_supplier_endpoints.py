@@ -18986,6 +18986,8 @@ def reviewed_clic_endpoints():
         ("bp-276d4285be1ebc99", "medium", "CH"),
         ("bp-0a3adf70b229b8a2", "high", "CH"),
         ("bp-23cf8c8ff561e8e2", "medium", "CH"),
+        ("bp-b4c32c48bb56c88d", "high", "CH"),
+        ("bp-a1dd26576539f6b7", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23211,6 +23213,77 @@ def reviewed_mauritius_rail_grid():
     )
 
 
+def reviewed_niger_rail_grid():
+    """Build the NIGELEC grid from its domestic generators and contracted imports."""
+    called, delivered, transmission_loss = 1_639_033, 1_412_620, 219_024  # MWh
+    high = called / delivered
+    # The sales gap includes commercial losses; use a regional technical distribution proxy.
+    medium = (1 / (1 - 0.051)) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+    diesel = 39_017.934 * 43 / delivered
+    hfo = 590.391 * 40.4 / delivered
+    utility_thermal = 177_039 / delivered
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Electricity, hydropower, at reservoir power plant", "BR", "kilowatt hour", 1_163_632 / delivered),
+            ("Electricity, lignite, at power plant", "GR", "kilowatt hour", 79_209 / delivered),
+            ("Electricity, oil, at power plant", "UCTE", "kilowatt hour", 207_915 / delivered),
+            ("Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", 11_238 / delivered),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel),
+            ("Heavy fuel oil, burned in power plant", "GR", "megajoule", hfo),
+        )
+    ]
+    generation.append(
+        {
+            "name": "Heat, waste",
+            "type": "biosphere",
+            "categories": ["air", "urban air close to ground"],
+            "unit": "megajoule",
+            # HFO already carries residual heat. Split utility thermal output in proportion to the fuel energy.
+            "amount": diesel * (1 - 3.6 * utility_thermal / (diesel + hfo)),
+        }
+    )
+    rules = ("bp-b4c32c48bb56c88d", "bp-a1dd26576539f6b7")
+    alternatives = _rail_grid_alternatives(
+        "NE",
+        "Niger",
+        rules,
+        generation,
+        high,
+        medium,
+        "Use NIGELEC's 2022 electricity balance. Use reservoir hydropower for the contracted Kainji "
+        "supply instead of Nigeria's national mix and include only electricity purchased from SONICHAR, "
+        "not its captive mine supply. Native lignite power is a low-rank coal proxy, not an assay "
+        "or ash inventory for the Anou Araren coal. A native liquid-fuel electricity mix represents "
+        "Istithmar's multi-fuel engines without assuming a measured crude, diesel or HFO split. "
+        "Keep NIGELEC's own reported diesel and HFO separate. Cooling, emissions and equipment are "
+        "technology proxies. Include utility auxiliary consumption in the electricity balance but "
+        "model only the reported grid loss as high-voltage heat. Use observed Ivorian technical "
+        "distribution losses and the native South African voltage split to estimate medium-voltage "
+        "losses without assigning Niger's total sales gap to physical losses. The public mix is an "
+        "average across supply zones, not a representation of their interconnection.",
+        [
+            "https://fr.scribd.com/document/1077953370/MOK-103202 "
+            "(NIGELEC activity report 2022, pp. 30–38, purchases, production, fuel and losses)",
+            "https://www.stat-niger.org/wp-content/uploads/annuaire_bulletin/annuaire/"
+            "annuaire_statistique_ins_2021_2025_vf.pdf#page=166 (INS electricity balance)",
+            "https://documents1.worldbank.org/curated/en/432331541438685373/pdf/"
+            "north-core-interconnector-pad-p162933-board-oct11-10122018-636768792806163856.pdf#page=28 "
+            "(Kainji hydro purchases over 132 kV lines)",
+            "https://documents1.worldbank.org/curated/en/663631468779975063/pdf/multi_page.pdf#page=53 "
+            "(Anou Araren low-rank coal characteristics)",
+            "https://www.iwafrica.com/en/inauguration-of-the-89-mw-goudel-power-plant-built-in-ppp/ "
+            "(Istithmar multi-fuel equipment)",
+            "https://www.ecreee.org/download/94/publications/35151/ecowas-energy-efficiency-report.pdf#page=68 "
+            "(Table 8, CIE technical distribution losses)",
+        ],
+    )
+    alternatives[rules[0], 2681]["recipe"]["inputs"] = generation + _rail_delivery_stage(
+        "high", 1 + transmission_loss / delivered
+    )
+    return alternatives
+
+
 def reviewed_cameroon_rail_grid():
     """Represent Cameroon's public power supply using independent utility and fuel accounts."""
     # CTR public utility output by source (GWh), excluding the wider UN autoproducer balance.
@@ -26021,6 +26094,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_cambodia_rail_grid(),
         **reviewed_gabon_rail_grid(),
         **reviewed_mauritius_rail_grid(),
+        **reviewed_niger_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

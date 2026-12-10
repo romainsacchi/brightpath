@@ -9924,6 +9924,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_mozambique_zimbabwe_rail_grids,
         reviewed_namibia_botswana_rail_grids,
         reviewed_nepal_rail_grid,
+        reviewed_niger_rail_grid,
         reviewed_oman_rail_grid,
         reviewed_rail_grid_pairs,
         reviewed_sri_lanka_rail_grid,
@@ -9937,6 +9938,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_cameroon_rail_grid(),
         **reviewed_gabon_rail_grid(),
         **reviewed_mauritius_rail_grid(),
+        **reviewed_niger_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -10001,6 +10003,21 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "NE":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            delivered = 1_412_620
+            assert inputs["Electricity, hydropower, at reservoir power plant"] == pytest.approx(1_163_632 / delivered)
+            assert inputs["Electricity, lignite, at power plant"] == pytest.approx(79_209 / delivered)
+            assert inputs["Electricity, oil, at power plant"] == pytest.approx(207_915 / delivered)
+            assert inputs["Diesel, burned in diesel-electric generating set"] == pytest.approx(
+                39_017.934 * 43 / delivered
+            )
+            heat = sum(
+                x["amount"]
+                for x in recipe["inputs"]
+                if x["name"] == "Heat, waste" and x.get("categories") in (["air"], ["soil"])
+            )
+            assert heat == pytest.approx(3.6 * 219_024 / delivered)
         elif recipe["location"] == "MU":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             stage = log(1.04321655875448) / log(1.04321655875448 * 1.01519091598406 * 1.08913377604687)

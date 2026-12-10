@@ -29730,6 +29730,18 @@ the two archived rail purchases.
 `Energy Observatory, 2022 conversion efficiency by fuel <https://eemo.govmu.org/Documents/Reports/Energy%20Observatory%20Report%202021-2022.pdf#page=41>`__,
 `Ramphull and Surroop, local combustion factors <https://doi.org/10.1016/j.jece.2017.11.027>`__.
 
+The Niger rail exchanges use NIGELEC's 2022 public supply. About 71%
+was purchased from Nigeria and is represented by reservoir hydropower
+from the documented Kainji supply, not the Nigerian national mix. The
+helpers count only the coal electricity sold by SONICHAR and keep
+NIGELEC's measured fuel purchases separate from the private plant's
+mixed liquid-fuel supply. Transmission heat follows reported line
+losses, excluding auxiliary use. Medium-voltage losses use a regional
+technical benchmark instead of treating the full billing gap as heat.
+Only the two archived rail purchases are approved, at medium confidence.
+`NIGELEC 2022 activity report, pp. 30–38, mirrored copy <https://fr.scribd.com/document/1077953370/MOK-103202>`__,
+`World Bank, North Core interconnector and Kainji supply <https://documents1.worldbank.org/curated/en/432331541438685373/pdf/north-core-interconnector-pad-p162933-board-oct11-10122018-636768792806163856.pdf#page=28>`__.
+
 The Angolan rail purchases use the 2022 public grid. Hydropower supplied
 about 82% of public generation. The helpers distinguish Cambambe's
 run-of-river stations from the large storage reservoirs, and use the
