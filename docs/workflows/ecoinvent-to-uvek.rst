@@ -29646,6 +29646,36 @@ Indian voltage stages. This is a proxy for grid delivery, not a measurement
 at the rail connection. The review covers only the two exact CLIC exchanges
 and preserves their amounts.
 
+The two Turkmen electricity purchases in rail record 2681 stay blocked.
+The Swiss high-voltage and global medium-voltage candidates include grid
+delivery but do not represent Turkmen supply. There is a native UVEK
+high-pressure gas supply for Turkmenistan. The native gas combustion
+process supplies a megajoule of fuel burned, not electricity, and its
+waste heat cannot be carried over unchanged into a delivered-grid model.
+
+The UN's 2022 electricity balance records 30.136 TWh of net generation,
+9.000 TWh exported, 3.144 TWh of losses and 17.992 TWh consumed. On that
+accounting basis, losses are 14.9% of the energy entering the domestic
+grid. The balance does not divide them by voltage. The reported 441.411
+PJ of gas gives 14.65 MJ per net kWh if exports draw from the same pool
+as domestic customers. Giving all exports the design efficiency of the
+new Mary combined-cycle block instead would leave 18.19 MJ per domestic
+kWh before grid losses. This is a sensitivity case, not an estimate of
+who consumed that plant's output. The IEA links the growth in exports
+to increased output from the Mary complex, but does not break down
+exports by generating unit or give the average gas use per exported kWh.
+
+The new Mary block draws cooling water from the Karakum Canal and uses
+surface condensers. Those facts do not establish how much water is
+withdrawn or returned. A future helper needs a defensible domestic fuel
+balance and cooling-water estimate. Keep the two voltage stages and
+the archived traction quantities separate when reviewing it.
+`UN, 2022 electricity profile (printed p. 209) <https://unstats.un.org/unsd/energystats/pubs/eprofiles/2023/prt.pdf>`_,
+`IEA, Electricity Market Report 2023 (p. 96) <https://iea.blob.core.windows.net/assets/255e9cba-da84-4681-8c1f-458ca1a3d9ca/ElectricityMarketReport2023.pdf#page=96>`_,
+`John Cockerill, Mary combined-cycle design <https://johncockerill.com/wp-content/uploads/2020/04/John-Cockerill_Energy_HRSG_MARY.pdf#page=2>`_,
+`Turkmen government, canal cooling-water supply <https://turkmenistan.gov.tm/en/post/9907/first-in-the-country-combined-cycle-gas-turbine-power-station-to-be-put-into-operation-this-year>`_,
+`Berksan, Mary plant equipment <https://www.berksan.com/en/mary-1500-mw-combined-cycle-power-plant-t40>`_.
+
 Other unmatched country grids stay blocked.
 The mapping from Canada without Quebec to all-Canada supply is blocked
 separately, because the national UVEK mix cannot preserve that exclusion.
