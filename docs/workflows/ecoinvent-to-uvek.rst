@@ -30673,46 +30673,42 @@ the plant-gate kilograms. Fibre mix, box design, energy, waste and
 recycling allocation differ. The US producer stops at unfolded boxes
 and is not covered by this approval.
 
-The sputtering inventory (1695) buys 0.0177 kg of corrugated boxes per
-square metre. The ecoinvent version migration splits this purchase into
-a US and a rest-of-world share. Only the US share, about 0.00533 kg, uses
-the native mixed-fibre single-wall box as a manufacturing proxy, followed
-by distribution for the empty boxes. The US corrugated product study
-provides the delivery distances and mode shares. Its road leg dominates;
-barge and ocean freight make smaller contributions. Native freight
-models stand in for the US fleets, and the native box does not reproduce
-the US fibre mix or conversion energy. Neither the original mass nor the
-split changes. The helper does not add any transport for the contents of
-the box or its disposal. The old testliner substitute stays blocked.
-Per kilogram of delivered box, the EF 3.1 screen gives 1.16 kg CO₂-eq
-and 0.50 m³ world-equivalent water use for the helper, compared with
-1.27 kg CO₂-eq and 0.39 m³ for the ecoinvent US market. The land-use
-indicator is about half the source value, a difference already present
-in the native box before adding delivery. These are supplier scores,
-not validation of the full sputtering inventory.
-`CLIC selective coating inventory <https://clic.psi.ch/datasets/selective-coating-sputtering/versions/1.0.1/>`_,
-`US corrugated product LCA, section 3.3 and Tables 22 and 24 <https://admin.fibrebox.org/wp-content/uploads/2024/03/2020_LCA-_Full_Report.pdf>`_.
+The original sputtering inventory (1695) specifies 0.0177 kg of mixed-fibre
+single-wall corrugated board and 0.000555 kg of bleached kraft paper per
+square metre, both at the factory gate. The archived board exchange uses
+a finished-box market that later splits into US and rest-of-world shares.
+Both shares now restore the named UVEK board, excluding box forming and
+delivery. The mass is unchanged. The separate kraft exchange restores the
+named bleached grade instead of a generic paper mix or unbleached kraft.
+These exact-scope decisions supersede the earlier US delivery scenario.
+The underlying UVEK mill and corrugation inventories still use their
+own materials, energy and emissions.
+`Original sputtering inventory, Table 10-3, columns 11 and 12 <https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117>`_,
+`CLIC selective coating inventory <https://clic.psi.ch/datasets/selective-coating-sputtering/versions/1.0.1/>`_.
 
-The delivered RoW box market used by the sputtering and battery-grade
-graphite inventories (1695 and 4559) remains blocked. Its lorry and rail
-delivery totals match the earlier reviewed market in aggregate, but the
-3.12 market has a different regional freight breakdown. The complete
-native box model covers manufacturing and incoming material transport,
-not distribution of finished boxes. The plant-gate approval does not
-remove that delivery requirement.
+The Chinese synthetic graphite inventory (4559) does buy finished
+corrugated boxes. The helper uses the native single-wall mixed-fibre box
+and a 10 km local freight proxy from a Chinese graphite-products plant.
+The box manufacturing and lorry inventories use European proxy data.
+This is not the observed route and does not imply imported boxes. Only
+the exact 0.020 kg box purchase can use this helper. It leaves the
+separate 0.020 kg of LDPE film and downstream waste unchanged.
+In the supplier-only EF 3.1 screen, climate and water use are 1.11 kg
+CO₂-eq and 0.45 m³ world-equivalent per kilogram of box, versus 1.30 and
+0.54 for the rest-of-world source market. Land use is about one third
+lower, a difference mostly attributable to the native box production.
+`Chinese graphite products footprint, Tables 3-5 and 3-8 <https://www.zjcps.cn/ueditor/php/upload/file/20230619/1687160733622325.pdf#page=9>`_,
+`RAWCLIC graphite workbook, PR2_SyntheticGraphite_CN rows 24 and 26 <https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx>`_.
 
-SHIFT6m printed matter (4128) is also outside that approval. Its original
-offset-printing inventory buys finished boxes from a European market.
-The separate transport services are for paper and ink, not the boxes.
-Box freight, including lorry, rail and barge, accounts for about 0.5%
-of climate impact and at most 1.1% of any indicator in a screen of
-15 matched positive background inputs. Replacing the entire box supplier
-changes freshwater ecotoxicity by about 19% and land use by about 14%
-on the same basis. These are not full-system results. Adding a generic
-road shipment alone would not address the production difference.
-The published 55 km European route is for packaging sent to food
-producers, not a distance observed for this printer or for the two
-rest-of-world uses.
+SHIFT6m printed matter (4128) already has a separate approval for the
+native box at the factory gate. Its original offset-printing inventory
+buys finished boxes from a European market. The separate transport
+services are for paper and ink, not the boxes. The earlier impact screen
+found that omitting box freight changes the climate impact by about 0.5%
+and at most 1.1% in any of the screened indicators for the matched
+positive background inputs. The native production itself gives larger
+differences in freshwater ecotoxicity and land use. The rest-of-world
+helpers do not alter this approval.
 `FEFCO corrugated box system boundaries <https://www.fefco.org/lca/methodology-questions/boundaries>`_,
 `FEFCO European box inventory, table 4 <https://www.fefco.org/lca/data>`_,
 `FEFCO comparative study, appendix 2 <https://cccabox.org/pdfs/FEFCO-LCA-2022-Ramboll-Study.pdf#page=91>`_,

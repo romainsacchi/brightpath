@@ -6738,41 +6738,71 @@ def test_paired_forest_ethanol_uses_existing_caustic_soda_and_dry_wood(code, fee
     assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
 
 
-def test_sputtering_us_box_preserves_reviewed_share_and_final_delivery():
-    rule_id = "bp-333938424ea1d662"
+def test_sputtering_restores_factory_gate_paper_and_board_after_box_market_split():
+    ids = ("bp-333938424ea1d662", "bp-0983209c5d8a55bf", "bp-0ec9a2bc21703b32")
+    ledger = uvek_quality.load_uvek_quality_review()["decisions"]
+    alternatives = [uvek_quality.reviewed_native_alternatives(ledger[key])[0] for key in ids]
+    (owner,) = alternatives[0]["foregrounds"]
+    assert all(scope["foregrounds"] == [owner] for scope in alternatives)
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    archived_box = {**rule(ids[1])["source"], "type": "technosphere", "amount": 0.0177}
+    archived_paper = {**rule(ids[2])["source"], "type": "technosphere", "amount": 0.000555}
+    record = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, archived_box, archived_paper],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[record], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    migrated = execute_background_migration(doc, TARGET, provider, policy)
+    assert migrated.succeeded, migrated.report.to_json()
+    assert doc.data == before
+    (result,) = migrated.value.data
+    board_name = "Corrugated board, mixed fibre, single wall, at plant"
+    assert sum(x["amount"] for x in result["exchanges"] if x["name"] == board_name) == pytest.approx(0.0177)
+    (paper,) = [x for x in result["exchanges"] if x["name"] == "Kraft paper, bleached, at plant"]
+    assert paper["amount"] == 0.000555
+    assert all(x["location"] == "RER" for x in result["exchanges"][1:])
+    for changed in (
+        {**record, "code": "unreviewed-sputtering"},
+        {**record, "exchanges": [record["exchanges"][0], {**archived_box, "amount": 0.02}, archived_paper]},
+    ):
+        outside = doc.replace(data=[changed])
+        blocked = execute_background_migration(outside, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
+        assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
+
+
+def test_graphite_box_reuses_finished_box_and_local_delivery():
+    rule_id = "bp-0983209c5d8a55bf"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium" and decision["alternatives_only"]
     (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
     (owner,) = approval["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
-    assert purchase["amount"] == pytest.approx(0.0053295533997533015)
-    record = {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, purchase]}
+    assert purchase["amount"] == 0.020
+    record = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
     original = foreground().replace(data=[record])
     provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
-    converted = execute_background_migration(original, TARGET, provider, policy)
-    assert converted.succeeded, converted.report.to_json()
-    result = {item["code"]: item for item in converted.value.data}
-    link = result[owner["code"]]["exchanges"][1]
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    by_code = {d["code"]: d for d in result.value.data}
+    _, link = by_code[owner["code"]]["exchanges"]
     assert link["amount"] == purchase["amount"]
-    box_inputs = result[link["input"][1]]["exchanges"][1:]
-    assert [item["name"] for item in box_inputs] == [
-        "Packaging, corrugated board, mixed fibre, single wall, at plant",
-        "Transport, freight, lorry, fleet average",
-        "Transport, barge",
-        "Transport, transoceanic freight ship",
-    ]
-    assert [item["amount"] for item in box_inputs] == pytest.approx([1, 0.255232, 0.00016, 0.003067])
-    assert [item["unit"] for item in box_inputs] == ["kilogram"] + ["ton kilometer"] * 3
-    assert original.data[0]["exchanges"][1] == purchase
-    for changed in (
-        {**record, "code": "unreviewed-us-box"},
-        {**record, "exchanges": [record["exchanges"][0], {**purchase, "amount": 0.0177}]},
-    ):
-        outside = original.replace(data=[changed])
-        blocked = execute_background_migration(outside, TARGET, provider, policy)
-        assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
-        assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
+    helper = by_code[link["input"][1]]
+    assert helper["location"] == "CN"
+    _, box, road = helper["exchanges"]
+    assert box["name"] == "Packaging, corrugated board, mixed fibre, single wall, at plant"
+    assert box["amount"] == 1 and box["unit"] == "kilogram"
+    assert road["name"] == "Transport, freight, lorry, 7.5t-16t gross weight, fleet average"
+    assert road["unit"] == "ton kilometer" and road["amount"] == 0.010
 
 
 def test_diammonium_phosphate_uses_both_native_nutrient_shares_once():

@@ -18825,7 +18825,22 @@ def reviewed_clic_endpoints():
         "factor": 1,
         "clear_shared_loss": True,
         "reason": "Verify the positive kilogram references only. Testliner is not a finished box. "
-        "Only the documented delivered-box alternative is approved for the reviewed US share.",
+        "The review restores single-wall corrugated board for the exact sputtering exchange.",
+        "evidence": ["Exact 3.12 and UVEK 2025 positive packaging-material reference outputs"],
+    }
+    reviews["bp-0ec9a2bc21703b32"] = {
+        "target": _native("Kraft paper, unbleached, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": "Verify the positive kilogram references only. The scoped review restores bleached kraft paper.",
+        "evidence": ["Exact 3.12 and UVEK 2025 positive kraft-paper reference outputs"],
+    }
+    reviews["bp-0983209c5d8a55bf"] = {
+        "target": _native("Corrugated board base paper, kraftliner, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": "Verify the positive kilogram references only. Kraftliner is not a finished box. "
+        "The review distinguishes factory-gate board from a delivered box for the exact purchases.",
         "evidence": ["Exact 3.12 and UVEK 2025 positive packaging-material reference outputs"],
     }
     reviews["bp-375f0e7086f58d48"] = {
@@ -24699,42 +24714,37 @@ def _reviewed_graphite_purification_effluent():
     }
 
 
-def _reviewed_sputtering_us_box():
-    """Represent the US share of the archived box purchase with independent delivery data."""
+def _reviewed_graphite_delivered_box():
+    """Reuse native finished boxes with a local empty-carton delivery proxy."""
     reason = (
-        "The 3.8 box purchase in CLIC 1695 splits into US and rest-of-world supply during version migration. "
-        "For the US share only, use the native European mixed-fibre, single-wall box inventory, including "
-        "paper manufacture, corrugation and box converting. Its fibre mix and production energy are proxies. "
-        "Add the US industry study's empty-product distribution by lorry, barge and ship, using native "
-        "transport inventories as fleet proxies. Keep the migrated kilograms and exclude filled-product "
-        "shipping and box end of life. The geography is a modelled supply share, not evidence of a US vendor."
+        "The Chinese synthetic graphite inventory buys corrugated boxes separately from film. Use the native "
+        "European mixed-fibre single-wall box, including board manufacture and box forming. Its fibre and "
+        "production assumptions are proxies. A Chinese graphite-products plant reports a local 10 km delivery "
+        "for empty cartons by 8-tonne diesel lorry. Use a native fleet proxy. This does not claim that the "
+        "original plant uses that route or imports European boxes. Keep the archived box and film quantities "
+        "and all separate freight and waste exchanges. Exclude transport of filled boxes and box disposal."
     )
     evidence = [
-        "https://zenodo.org/records/24278693 (CLIC 1695, exact corrugated box purchase)",
-        "https://admin.fibrebox.org/wp-content/uploads/2024/03/2020_LCA-_Full_Report.pdf "
-        "(2020 US corrugated product LCA, section 3.3, Table 22 and Table 24: corrugated product to use)",
-        "Exact UVEK 2025 mixed-fibre box-converting and freight inventories",
+        "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx "
+        "(PR2_SyntheticGraphite_CN, rows 24 and 26: separate box and film inputs)",
+        "https://www.zjcps.cn/ueditor/php/upload/file/20230619/1687160733622325.pdf#page=9 "
+        "(Chinese graphite sealing-products footprint, Tables 3-5 and 3-8: incoming empty cartons)",
+        "Exact UVEK 2025 finished box and fleet inventories",
     ]
-    native_box = "Packaging, corrugated board, mixed fibre, single wall, at plant"
+    box = "Packaging, corrugated board, mixed fibre, single wall, at plant"
+    truck = "Transport, freight, lorry, 7.5t-16t gross weight, fleet average"
     return {
-        "recipe_id": "clic-sputtering-us-delivered-corrugated-box",
+        "recipe_id": "clic-synthetic-graphite-delivered-corrugated-box",
         "reason": reason,
         "evidence": evidence,
         "recipe": {
-            "name": "Corrugated board box, mixed fibre, US delivery scenario",
+            "name": "Corrugated board box, for synthetic graphite, delivered",
             "reference product": "corrugated board box",
-            "location": "US",
+            "location": "CN",
             "unit": "kilogram",
             "inputs": [
-                {**_native(native_box, "RER", "kilogram"), "type": "technosphere", "amount": 1},
-                *(
-                    {**_native(name, location, "ton kilometer"), "type": "technosphere", "amount": share * km / 1000}
-                    for name, location, share, km in (
-                        ("Transport, freight, lorry, fleet average", "RER", 0.997, 256),
-                        ("Transport, barge", "RER", 0.002, 80),
-                        ("Transport, transoceanic freight ship", "OCE", 0.001, 3067),
-                    )
-                ),
+                {**_native(box, "RER", "kilogram"), "type": "technosphere", "amount": 1},
+                {**_native(truck, "RER", "ton kilometer"), "type": "technosphere", "amount": 0.010},
             ],
             "rationale": reason,
             "evidence": evidence,
@@ -25196,7 +25206,7 @@ def reviewed_clic_recipe_alternatives():
             },
         },
         ("bp-aaad45c466e08242", 4714): _reviewed_cerro_matoso_dolime(),
-        ("bp-333938424ea1d662", 1695): _reviewed_sputtering_us_box(),
+        ("bp-0983209c5d8a55bf", 4559): _reviewed_graphite_delivered_box(),
         **dict.fromkeys(
             ((rid, 4498) for rid in ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")),
             reviewed_chile_copper_coal_delivery(),

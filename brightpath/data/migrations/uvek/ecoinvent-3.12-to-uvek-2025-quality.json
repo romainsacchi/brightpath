@@ -30449,13 +30449,127 @@
       }
     },
     "bp-0983209c5d8a55bf": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished corrugated box is not base paper",
-      "fingerprint": "f5f488c28cbcf4b0f4cef40944c4c159865bd46d2d105f02b4af703963c1c22e",
-      "reason": "The source market supplies finished corrugated board boxes. The target supplies just one grade of base paper, without the other paper layers, corrugating, box conversion, or the finished-box market boundary. They both use kilograms, but not kilograms of the same product. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories.",
+      "fingerprint": "a4cdb5e666898c1a4c98d62b0a4c6e7592d582c02673869ec7b9d36f739c12fa",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117 (Table 10-3, printed p. 117, columns 11 and 12)",
+            "https://zenodo.org/records/24278693 (archived CLIC record 1695, packaging inputs)",
+            "Exact UVEK 2025 positive factory-gate references"
+          ],
+          "exchange_match": {
+            "amount": 0.012370446600246698,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "075d7c21e2b31e77b311f3a7b253da97",
+              "identity": [
+                "selective coating, sputtering",
+                "Selective coating, sputtering",
+                "GLO",
+                "square meter"
+              ]
+            }
+          ],
+          "reason": "The original sputtering table specifies factory-gate mixed-fibre single-wall corrugated board, not delivered boxes. Restore the board itself, including corrugation but not box forming or finished-product delivery. Preserve the exact migrated share of the one archived 0.0177 kg purchase.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 55,
+              "production": 1,
+              "technosphere": 17
+            },
+            "identity": [
+              "Corrugated board, mixed fibre, single wall, at plant",
+              "Corrugated board, mixed fibre, single wall, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "bc1a8d8409b05adb910bb91c26bca0408c8d1238b1e6a6558a16b4a590da3e7b",
+            "metadata_sha256": "24cebfee5eb00f43a066d693c2f190eebca885109946e63c5c83e73c980cbf52",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "Only the listed uses are approved. The generic substitute remains blocked. The original coating board purchase and the synthetic graphite finished-box purchase have different boundaries.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR2_SyntheticGraphite_CN, rows 24 and 26: separate box and film inputs)",
+            "https://www.zjcps.cn/ueditor/php/upload/file/20230619/1687160733622325.pdf#page=9 (Chinese graphite sealing-products footprint, Tables 3-5 and 3-8: incoming empty cartons)",
+            "Exact UVEK 2025 finished box and fleet inventories"
+          ],
+          "exchange_match": {
+            "amount": 0.02,
+            "comment": null
+          },
+          "fingerprint": "ab07c84947bf21de73a9ecd577b0bc09b430a39889a4d6310ad1d5597ae03cea",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0235",
+              "identity": [
+                "graphite production and refining, battery grade",
+                "graphite, battery grade",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Chinese synthetic graphite inventory buys corrugated boxes separately from film. Use the native European mixed-fibre single-wall box, including board manufacture and box forming. Its fibre and production assumptions are proxies. A Chinese graphite-products plant reports a local 10 km delivery for empty cartons by 8-tonne diesel lorry. Use a native fleet proxy. This does not claim that the original plant uses that route or imports European boxes. Keep the archived box and film quantities and all separate freight and waste exchanges. Exclude transport of filled boxes and box disposal.",
+          "recipe_id": "clic-synthetic-graphite-delivered-corrugated-box"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for corrugated board box","corrugated board box","RoW","kilogram"],"inventory_sha256":"ed4abba4c4f26088212049ed5bcde606c960f01686a6e20be81889eb3f9e40a0","metadata_sha256":"eecf600a6fd26810beb59a3b56841ac117ba4d21e140d45e819ffbdfcaa8d247","exchange_counts":{"production":1,"technosphere":8},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Corrugated board base paper, kraftliner, at plant","Corrugated board base paper, kraftliner, at plant","RER","kilogram"],"inventory_sha256":"c05979bb74b2a471e5ea7022285566a37779f5d0488f5076d01de672f3549e77","metadata_sha256":"ab761c6d83435436796b65baaa1dcc3ea389e72a4f42aecdd70b85df02f2ebf0","exchange_counts":{"biosphere":74,"production":1,"technosphere":60},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "market for corrugated board box",
+            "corrugated board box",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "ed4abba4c4f26088212049ed5bcde606c960f01686a6e20be81889eb3f9e40a0",
+          "metadata_sha256": "eecf600a6fd26810beb59a3b56841ac117ba4d21e140d45e819ffbdfcaa8d247",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 74,
+            "production": 1,
+            "technosphere": 60
+          },
+          "identity": [
+            "Corrugated board base paper, kraftliner, at plant",
+            "Corrugated board base paper, kraftliner, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "c05979bb74b2a471e5ea7022285566a37779f5d0488f5076d01de672f3549e77",
+          "metadata_sha256": "ab761c6d83435436796b65baaa1dcc3ea389e72a4f42aecdd70b85df02f2ebf0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-09861d1ec5979c19": {
@@ -45174,14 +45288,100 @@
       }
     },
     "bp-0ec9a2bc21703b32": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "high",
+      "disposition": "keep",
       "family": "kraft packaging paper by bleaching grade",
-      "fingerprint": "28a25b7249daa6ca65a967e1bd00ec1c02dff496189ceda1bbb3f2ef5edba02c",
-      "reason": "The source supplies a weighted mix of bleached and unbleached kraft paper. The target supplies only a single bleaching grade and drops the source grade mix.",
+      "fingerprint": "c8d10d1cb71d9314fc52d8275073be8b8242e852a1229641fd4b7a951e7f9023",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117 (Table 10-3, printed p. 117, columns 11 and 12)",
+            "https://zenodo.org/records/24278693 (archived CLIC record 1695, packaging inputs)",
+            "Exact UVEK 2025 positive factory-gate references"
+          ],
+          "exchange_match": {
+            "amount": 0.000555,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "075d7c21e2b31e77b311f3a7b253da97",
+              "identity": [
+                "selective coating, sputtering",
+                "Selective coating, sputtering",
+                "GLO",
+                "square meter"
+              ]
+            }
+          ],
+          "reason": "The original sputtering table specifies 0.000555 kg of separately purchased bleached kraft paper at the mill gate. Restore the named grade and preserve the recorded mass. The native mill uses its own inventory.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 7,
+              "production": 1,
+              "technosphere": 16
+            },
+            "identity": [
+              "Kraft paper, bleached, at plant",
+              "Kraft paper, bleached, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "2e847457e6fe2c27a1756e22d1f685a0f7442b8b23ee4f5ad032a84ee85f3b71",
+            "metadata_sha256": "23e2c1458661ba26f430fee1aebe4b25f17901101c9e5ab7a0aacff46060d2b6",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "Only the exact archived sputtering purchase is approved. The original source table establishes a different paper grade or point of supply from the generic replacement, which remains blocked.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 116,"production": 1,"technosphere": 58},"identity": ["kraft paper production","kraft paper","RER","kilogram"],"inventory_sha256": "adad85f8eb281aa2ad0e8bee82acce585d42eea4da89faa87e3dca49049caea5","metadata_sha256": "437f9c56d7803f98b9942d712d0e03ea6eab761973ce045b7d8f02d49298f30e","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 116,
+            "production": 1,
+            "technosphere": 58
+          },
+          "identity": [
+            "kraft paper production",
+            "kraft paper",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "adad85f8eb281aa2ad0e8bee82acce585d42eea4da89faa87e3dca49049caea5",
+          "metadata_sha256": "437f9c56d7803f98b9942d712d0e03ea6eab761973ce045b7d8f02d49298f30e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 98,"production": 1,"technosphere": 31},"identity": ["Kraft paper, unbleached, at plant","Kraft paper, unbleached, at plant","RER","kilogram"],"inventory_sha256": "6319a0df21331ecc348d40d33dc5baf2b6b81c089a301da467b4a3d73db20824","metadata_sha256": "ef936100e2f6e71bc2021aa0cda7386898330b813daeb77cdcd415585c75a11e","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 98,
+            "production": 1,
+            "technosphere": 31
+          },
+          "identity": [
+            "Kraft paper, unbleached, at plant",
+            "Kraft paper, unbleached, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "6319a0df21331ecc348d40d33dc5baf2b6b81c089a301da467b4a3d73db20824",
+          "metadata_sha256": "ef936100e2f6e71bc2021aa0cda7386898330b813daeb77cdcd415585c75a11e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -146565,23 +146765,21 @@
     },
     "bp-333938424ea1d662": {
       "alternatives_only": true,
-      "confidence": "medium",
+      "confidence": "high",
       "disposition": "keep",
       "family": "corrugated-board base paper",
-      "fingerprint": "fa19b185ab2e32c058d061bf12c67dbe17ea7fbf77a0818cf3a8f172a4884005",
-      "reason": "The source supplies finished corrugated boxes. UVEK supplies testliner, one of the papers used to make corrugated board. The rule would remove the other paper layers, corrugation and box forming. The testliner target remains blocked. Only the exact US share in the sputtering purchase can use the independently documented delivered box helper.",
-      "recipe_alternative": [
+      "fingerprint": "650e223587fb28a4fa484767e8b0d132bf7def33747b4f366b37d32dcc1aaa55",
+      "native_alternative": [
         {
           "evidence": [
-            "https://zenodo.org/records/24278693 (CLIC 1695, exact corrugated box purchase)",
-            "https://admin.fibrebox.org/wp-content/uploads/2024/03/2020_LCA-_Full_Report.pdf (2020 US corrugated product LCA, section 3.3, Table 22 and Table 24: corrugated product to use)",
-            "Exact UVEK 2025 mixed-fibre box-converting and freight inventories"
+            "https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117 (Table 10-3, printed p. 117, columns 11 and 12)",
+            "https://zenodo.org/records/24278693 (archived CLIC record 1695, packaging inputs)",
+            "Exact UVEK 2025 positive factory-gate references"
           ],
           "exchange_match": {
             "amount": 0.0053295533997533015,
             "comment": null
           },
-          "fingerprint": "eea0f284d8bd4f6a88743919f9505c10ec9a506a00629a80a63df21a00791f9d",
           "foregrounds": [
             {
               "code": "075d7c21e2b31e77b311f3a7b253da97",
@@ -146593,10 +146791,31 @@
               ]
             }
           ],
-          "reason": "The 3.8 box purchase in CLIC 1695 splits into US and rest-of-world supply during version migration. For the US share only, use the native European mixed-fibre, single-wall box inventory, including paper manufacture, corrugation and box converting. Its fibre mix and production energy are proxies. Add the US industry study's empty-product distribution by lorry, barge and ship, using native transport inventories as fleet proxies. Keep the migrated kilograms and exclude filled-product shipping and box end of life. The geography is a modelled supply share, not evidence of a US vendor.",
-          "recipe_id": "clic-sputtering-us-delivered-corrugated-box"
+          "reason": "The original sputtering table specifies factory-gate mixed-fibre single-wall corrugated board, not delivered boxes. Restore the board itself, including corrugation but not box forming or finished-product delivery. Preserve the exact migrated share of the one archived 0.0177 kg purchase.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 55,
+              "production": 1,
+              "technosphere": 17
+            },
+            "identity": [
+              "Corrugated board, mixed fibre, single wall, at plant",
+              "Corrugated board, mixed fibre, single wall, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "bc1a8d8409b05adb910bb91c26bca0408c8d1238b1e6a6558a16b4a590da3e7b",
+            "metadata_sha256": "24cebfee5eb00f43a066d693c2f190eebca885109946e63c5c83e73c980cbf52",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
+      "reason": "Only the exact archived sputtering purchase is approved. The original source table establishes a different paper grade or point of supply from the generic replacement, which remains blocked.",
       "witnesses": {
         "source": {
           "exchange_counts": {
