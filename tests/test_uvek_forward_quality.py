@@ -6,6 +6,7 @@ from copy import deepcopy
 from dataclasses import replace
 from functools import cache
 from itertools import product
+from math import log
 
 import pytest
 
@@ -9350,6 +9351,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_angola_rail_grid,
         reviewed_azerbaijan_rail_grid,
         reviewed_bahrain_rail_grid,
+        reviewed_benin_togo_rail_grids,
         reviewed_brunei_rail_grid,
         reviewed_cyprus_rail_grid,
         reviewed_libya_rail_grid,
@@ -9365,6 +9367,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_brunei_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
+        **reviewed_benin_togo_rail_grids(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
@@ -9392,6 +9395,13 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             if recipe["location"] == "CY":
                 assert parent["amount"] < 1 < parent["amount"] + local
                 assert local / (parent["amount"] + local) == pytest.approx(383 / 4_616)
+            elif recipe["location"] == "TG":
+                diesel = next(
+                    x for x in recipe["inputs"] if x.get("name") == "Diesel, burned in diesel-electric generating set"
+                )
+                medium = (1 / (1 - 0.09)) ** (log(1.01518587172113) / log(1.01518587172113 * 1.08910242033321))
+                assert parent["amount"] + local + diesel["amount"] * 0.36 / 3.6 == pytest.approx(medium)
+                assert local / medium == pytest.approx((82.8579 * 0.09 + 4.657) / 1726.86292063)
             else:
                 assert parent["amount"] > 1
                 assert local == 0
@@ -9450,6 +9460,27 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             assert power + sum(x["amount"] for x in inputs.values() if x["unit"] == "kilowatt hour") == pytest.approx(
                 high
             )
+        elif recipe["location"] in {"TG", "BJ"}:
+            inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            high = 3609.7 / 3473.20
+            nigerian = inputs["Electricity, high voltage, at grid"]
+            assert nigerian["location"] == "NG"
+            assert inputs["Natural gas, high pressure, at consumer"]["location"] == "NG"
+            assert inputs["Gas motor 206kW"]["amount"] > 0
+            if recipe["location"] == "TG":
+                total = 1711.319 - 0.09 * 82.8579
+                assert nigerian["amount"] == pytest.approx(high * 296.64180666 / total)
+                assert inputs["Gas combined cycle power plant, 400MWe"]["amount"] > 0
+            else:
+                assert 0.39 < nigerian["amount"] < 0.43
+                assert "Gas combined cycle power plant, 400MWe" not in inputs
+            methane = next(x["amount"] for x in recipe["inputs"] if x["name"] == "Methane, fossil")
+            heat = next(
+                x["amount"]
+                for x in recipe["inputs"]
+                if x["name"] == "Heat, waste" and x["categories"] == ["air", "urban air close to ground"]
+            )
+            assert methane > 0.001 and heat > 1
         elif recipe["location"] not in {"OM", "LY", "AZ", "BH"}:
             assert sum(x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour") > 1
             if recipe["location"] == "LK":

@@ -29434,6 +29434,20 @@ archived rail purchases are approved, at medium confidence.
 `PRODEL, 2022 output and fuel in the 2023 operating report <https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw40/nde2/~edisp/minfin4416614.pdf#page=18>`__,
 `IGAPE, 2022 technical and commercial electricity losses <https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw4z/njm1/~edisp/minfin3635464.pdf#page=64>`__.
 
+Benin and Togo share the CEB transmission network, but buy different
+electricity mixes. The Togo helpers use CEET's recorded purchases and
+keep part of Blitta's solar output, Kpimé hydro and small diesel
+generation at distribution. The Benin helpers use public generation
+and trade figures, excluding industrial self-generation. Benin's
+Nigerian and Ghanaian shares are estimated from the CEB import balance,
+not directly metered for this inventory. Both sets use the same
+recorded transmission loss and each country's physical distribution
+losses. Cooling and plant equipment are represented by proxies.
+Only these four archived rail purchases are approved, at medium confidence.
+`ARSE, 2022 shared network and Togo supplier data <https://www.arse.tg/wp-content/uploads/2024/06/Rapport_Annuel_ARSE_2022.pdf#page=104>`__,
+`UN Electricity Profiles, 2022 Benin public output and imports <https://digitallibrary.un.org/record/4113869>`__,
+`ECREEE, physical distribution losses <https://www.ecreee.org/download/98/regional-progress-reports/35776/rapport-de-progres-regionaux-de-la-cedeao-2023#page=57>`__.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,

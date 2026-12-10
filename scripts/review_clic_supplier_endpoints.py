@@ -18762,6 +18762,10 @@ def reviewed_clic_endpoints():
         ("bp-955d8965ef81b908", "medium", "GLO"),
         ("bp-c4f769edd60c7484", "high", "CH"),
         ("bp-15b8549d772610f8", "medium", "CH"),
+        ("bp-ff2e1d8cdaf90751", "high", "CH"),
+        ("bp-3a4fa25c32013697", "medium", "CH"),
+        ("bp-876d40631048fba2", "high", "CH"),
+        ("bp-119ffa0958f9af8d", "medium", "CH"),
         ("bp-e027c11eade90235", "high", "CH"),
         ("bp-1b258c6ed43df5f2", "medium", "CH"),
         ("bp-8ec0a7a2e0cf3d86", "high", "CH"),
@@ -22812,6 +22816,193 @@ def reviewed_angola_rail_grid():
     )
 
 
+def reviewed_benin_togo_rail_grids():
+    """Use distinct consumption mixes and the same observed CEB transport losses."""
+    # Metered 2022 purchases in GWh. Retain Togo's own small hydro and diesel at distribution.
+    tg_vra, tg_tcn, tg_hydro, tg_cgt, tg_pv, tg_kep = (
+        598.357968,
+        296.64180666,
+        12.98020533,
+        539.2804,
+        82.8579,
+        181.200529,
+    )
+    tg_local_pv = 0.09 * tg_pv  # Blitta's 33 kV local outlet, approximated from the documented local demand share.
+    tg_local_hydro, tg_local_diesel = 4.657, 7.25675190 - 4.657
+    # Benin's public supply excludes industrial self-generation. Apportion its import total after the shared
+    # hydro entitlement by the non-CEET balance of Nigerian/Ghanaian transmission receipts.
+    bj_hydro = 147.49 / 2
+    remaining_tcn, remaining_vra = 1150.33 - tg_tcn, 743.44 - tg_vra
+    bj_import = 834 - bj_hydro
+    bj_tcn = bj_import * remaining_tcn / (remaining_tcn + remaining_vra)
+    bj_vra = bj_import - bj_tcn
+    bj_thermal, bj_solar = 755, 31
+    high = 3609.7 / 3473.20  # Includes CEB auxiliary use as well as measured physical losses.
+    mv_fraction = log(1.01518587172113) / log(1.01518587172113 * 1.08910242033321)
+    shared_sources = [
+        "https://www.arse.tg/wp-content/uploads/2024/06/Rapport_Annuel_ARSE_2022.pdf#page=104 "
+        "(CEB transmission balance, CEET supplier purchases, plant and fuel tables)",
+        "https://www.ecreee.org/download/98/regional-progress-reports/35776/rapport-de-progres-regionaux-de-la-cedeao-2023#page=57 "
+        "(technical distribution losses, CEET and SBEE)",
+        "https://www.vra.com/resources/annual_reports/2022%20VRA%20Group%20Audited%20Annual%20Reports%20and%20Financial%20Statements.pdf#page=4 "
+        "(VRA supply and CEB sales)",
+        "https://www.vra.com/media/2025/VRA%20Tariff%20Proposal%20to%20PURC%20-%202025.pdf#page=12 (2022 liquid fuel)",
+        "https://www.energycom.gov.gh/index.php/planning/key-energy-statistics?download=720%3A2024-key-energy-statistics#page=29 "
+        "(2022 Ghanaian transmission loss)",
+        "https://nerc.gov.ng/wp-content/uploads/2024/09/2023_Annual_Report.pdf#page=177 (Nigerian utility generation mix)",
+        "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0 "
+        "(AP-42 section 3.2, lean-burn reciprocating engine factors)",
+    ]
+
+    def purchase(name, region, unit, amount):
+        return {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+
+    def generation(vra, tcn, hydro, pv, engines, turbines, gas_engines, gas_turbines, liquid):
+        scale = high / fsum((vra, tcn, hydro, pv, engines, turbines))
+        # Measured VRA portfolio. Apply Ghana-side losses once before the CEB delivery step.
+        vra_scale = vra * scale / ((6717 + 3483 + 2444 + 21) * (1 - 922 / 22_478))
+        vra_oil_mj = vra_scale * 8976.02 * 35_800 / 1e6
+        engine_mj, turbine_mj = scale * gas_engines, scale * gas_turbines
+        oil_mj = scale * liquid
+        inputs = [
+            purchase("Electricity, high voltage, at grid", "NG", "kilowatt hour", scale * tcn),
+            purchase(
+                "Electricity, hydropower, at reservoir power plant",
+                "BR",
+                "kilowatt hour",
+                scale * hydro + 5748 * vra_scale,
+            ),
+            purchase(
+                "Electricity, hydropower, at run-of-river power plant with reservoir",
+                "RER",
+                "kilowatt hour",
+                969 * vra_scale,
+            ),
+            purchase(
+                "Electricity, natural gas, at power plant", "MY", "kilowatt hour", vra_scale * (3483 + 2444 - 26.53567)
+            ),
+            purchase(
+                "Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", scale * pv + 21 * vra_scale
+            ),
+            purchase("Natural gas, high pressure, at consumer", "NG", "megajoule", engine_mj + turbine_mj),
+            purchase("Gas motor 206kW", "RER", "unit", engine_mj * 6.55e-09),
+            purchase("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", oil_mj + vra_oil_mj),
+        ]
+        if turbines:
+            inputs.append(purchase("Gas combined cycle power plant, 400MWe", "RER", "unit", turbine_mj * 2.2e-12))
+        # Keep the native gas stack for turbine power. For large lean-burn engines, account for methane
+        # slip and use the AP-42 partial-load CO and NOx factors as proxies, not local stack readings.
+        kg_per_mj = 0.45359237 / (1055.05585262 * 0.90)
+        engine_overrides = {"Methane, fossil": 1.25, "Nitrogen oxides": 0.847, "Carbon monoxide, fossil": 0.557}
+        stack = _rail_gas_stack(engine_mj + turbine_mj)
+        for flow in stack:
+            if flow["name"] in engine_overrides:
+                flow["amount"] *= turbine_mj / (engine_mj + turbine_mj)
+                flow["amount"] += engine_mj * engine_overrides[flow["name"]] * kg_per_mj
+        stack.append(
+            {
+                "name": "Heat, waste",
+                "type": "biosphere",
+                "categories": ["air", "urban air close to ground"],
+                "unit": "megajoule",
+                "amount": engine_mj
+                + turbine_mj
+                + oil_mj
+                - 3.6 * scale * (engines + turbines)
+                + vra_oil_mj
+                - 3.6 * 26.53567 * vra_scale,
+            }
+        )
+        return inputs + stack
+
+    # Energy units are millions of MJ per GWh-scale system. Kékéli's table repeats its combined-cycle
+    # generation as a gas volume and fails an energy balance. Use technology/phase efficiencies instead.
+    cgt_gas = 4_080_908 * 1055.05585262 * 0.90 / 1e6
+    kep_gas = (31.348 / 0.384 + 155.168 / 0.53) * 3.6 - 178_276.69 * 43 / 1e6
+    tg_liquid = (2_221_905 + 178_276.69) * 43 / 1e6
+    tg_generation = generation(
+        tg_vra, tg_tcn, tg_hydro, tg_pv - tg_local_pv, tg_cgt, tg_kep, cgt_gas, kep_gas, tg_liquid
+    )
+    bj_generation = generation(bj_vra, bj_tcn, bj_hydro, bj_solar, bj_thermal, 0, 148.06 * 41.868, 0, 0.64 * 41.868)
+    common = (
+        "Use shared CEB transmission losses and station use, and apportion the separately reported technical "
+        "distribution loss using native Nigerian medium- and low-voltage proportions. Exclude nontechnical "
+        "losses. Use native Nigerian high-voltage supply for the TCN purchase and the VRA portfolio for Ghanaian "
+        "imports, with native generation proxies and a Ghanaian transmission factor. Approximations include "
+        "Ghanaian thermal fuel supply, tropical reservoirs, local gas distribution, plant infrastructure and cooling."
+    )
+    bj_rules = ("bp-ff2e1d8cdaf90751", "bp-3a4fa25c32013697")
+    tg_rules = ("bp-876d40631048fba2", "bp-119ffa0958f9af8d")
+    alternatives = _rail_grid_alternatives(
+        "BJ",
+        "Benin",
+        bj_rules,
+        bj_generation,
+        high,
+        (1 / (1 - 0.096)) ** mv_fraction,
+        common + " Keep the public generation total, not industrial self-generation. Use the national fuel "
+        "balance and Maria Gléta engine design. Allocate half of Nangbéto's production to Benin within "
+        "reported imports. Estimate the remaining Nigerian and Ghanaian shares using transmission receipts "
+        "not sold to CEET, rather than treating those shares as measured Beninese purchases.",
+        shared_sources
+        + [
+            "https://digitallibrary.un.org/record/4113869 (UN 2022 Electricity Profiles, Benin public production and imports)",
+            "https://fr.scribd.com/document/841408925/Chiffres-Cles-SIE-2023-VERSION-PROVISOIRE "
+            "(Benin energy balance 2022, public plants, excluding autoproducers)",
+            "https://www.banquemondiale.org/content/dam/theworldbankgroupasset/document/2026/Benin-National-Energy-Compact-Mission-300.pdf#page=38 "
+            "(Nangbéto shared entitlement)",
+            "https://esa.afdb.org/sites/default/files/Maria%20Gleta%20IPP%20Phase%202%20Benin%20Updated%20ESIA%20final%201.0%2018Dec18%20with%20annexe....pdf#page=16 "
+            "(Maria Gléta engine design and gas connection)",
+        ],
+    )
+    medium = (1 / (1 - 0.09)) ** mv_fraction
+    tg = _rail_grid_alternatives(
+        "TG",
+        "Togo",
+        tg_rules,
+        tg_generation,
+        high,
+        medium,
+        common + " Use CEET supplier purchases as the national mix proxy. Separate ContourGlobal engines and "
+        "Kékéli's reported open- and combined-cycle output. Estimate Kékéli fuel from the two technology "
+        "efficiencies because reported gas volumes do not close the energy balance. Keep a small Blitta "
+        "solar share, Kpimé hydro and CEET diesel at distribution. Fold the minor cross-border and industrial "
+        "distribution purchases into the general bulk mix rather than assigning a separate supplier.",
+        shared_sources
+        + [
+            "https://www.miga.org/project/kekeli-efficient-power-sa-0 (natural gas and backup fuels, plant stages)",
+            "https://www.siemens-energy.com/global/en/home/products-services/product/sgt-800.html (simple-cycle efficiency)",
+            "https://togopresse.tg/le-chef-de-letat-inaugure-la-centrale-solaire-de-50-mwc-de-blitta/ (two voltage outlets)",
+        ],
+    )
+    local_gwh = tg_local_pv + tg_local_hydro + tg_local_diesel
+    local_scale = medium / 1726.86292063  # CEET Annex 32, energy entering distribution, GWh.
+    medium_inputs = tg[tg_rules[1], 2681]["recipe"]["inputs"]
+    medium_inputs[0]["amount"] -= local_scale * local_gwh
+    medium_inputs[1:1] = [
+        purchase(
+            "Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", local_scale * tg_local_pv
+        ),
+        purchase(
+            "Electricity, hydropower, at small hydropower plant", "RER", "kilowatt hour", local_scale * tg_local_hydro
+        ),
+        purchase(
+            "Diesel, burned in diesel-electric generating set",
+            "GLO",
+            "megajoule",
+            local_scale * tg_local_diesel * 3.6 / 0.36,
+        ),
+        {
+            "name": "Heat, waste",
+            "type": "biosphere",
+            "categories": ["air", "urban air close to ground"],
+            "unit": "megajoule",
+            "amount": local_scale * tg_local_diesel * 3.6 * (1 / 0.36 - 1),
+        },
+    ]
+    return alternatives | tg
+
+
 def reviewed_oman_rail_grid():
     """Deliver Omani 2022 electricity with its own fuel and a shared two-stage grid."""
     # MEM net electricity, including the imports within its other-sources row, MWh.
@@ -23887,6 +24078,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_brunei_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
+        **reviewed_benin_togo_rail_grids(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),

@@ -52656,14 +52656,90 @@
       }
     },
     "bp-119ffa0958f9af8d": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "8decff821a91607d7bb7bfb89481cea914c7de0e654e388b9ae569a8718b7f6d",
-      "reason": "The source supplies the TG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "5e23474b07877f737fa14b71020f10877fcd2dea99ddca86bcb426b44f6b4aa2",
+      "reason": "The source supplies the TG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.arse.tg/wp-content/uploads/2024/06/Rapport_Annuel_ARSE_2022.pdf#page=104 (CEB transmission balance, CEET supplier purchases, plant and fuel tables)",
+            "https://www.ecreee.org/download/98/regional-progress-reports/35776/rapport-de-progres-regionaux-de-la-cedeao-2023#page=57 (technical distribution losses, CEET and SBEE)",
+            "https://www.vra.com/resources/annual_reports/2022%20VRA%20Group%20Audited%20Annual%20Reports%20and%20Financial%20Statements.pdf#page=4 (VRA supply and CEB sales)",
+            "https://www.vra.com/media/2025/VRA%20Tariff%20Proposal%20to%20PURC%20-%202025.pdf#page=12 (2022 liquid fuel)",
+            "https://www.energycom.gov.gh/index.php/planning/key-energy-statistics?download=720%3A2024-key-energy-statistics#page=29 (2022 Ghanaian transmission loss)",
+            "https://nerc.gov.ng/wp-content/uploads/2024/09/2023_Annual_Report.pdf#page=177 (Nigerian utility generation mix)",
+            "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0 (AP-42 section 3.2, lean-burn reciprocating engine factors)",
+            "https://www.miga.org/project/kekeli-efficient-power-sa-0 (natural gas and backup fuels, plant stages)",
+            "https://www.siemens-energy.com/global/en/home/products-services/product/sgt-800.html (simple-cycle efficiency)",
+            "https://togopresse.tg/le-chef-de-letat-inaugure-la-centrale-solaire-de-50-mwc-de-blitta/ (two voltage outlets)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.312641986268066e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "256ac9e999e0870f60c69875b68caab796ded478cbc0b5cba174c3f1bf444c84",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use shared CEB transmission losses and station use, and apportion the separately reported technical distribution loss using native Nigerian medium- and low-voltage proportions. Exclude nontechnical losses. Use native Nigerian high-voltage supply for the TCN purchase and the VRA portfolio for Ghanaian imports, with native generation proxies and a Ghanaian transmission factor. Approximations include Ghanaian thermal fuel supply, tropical reservoirs, local gas distribution, plant infrastructure and cooling. Use CEET supplier purchases as the national mix proxy. Separate ContourGlobal engines and Kékéli's reported open- and combined-cycle output. Estimate Kékéli fuel from the two technology efficiencies because reported gas volumes do not close the energy balance. Keep a small Blitta solar share, Kpimé hydro and CEET diesel at distribution. Fold the minor cross-border and industrial distribution purchases into the general bulk mix rather than assigning a separate supplier. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-tg-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","TG","kilowatt hour"],"inventory_sha256": "80c1e090d0e7cef2931cb5067f99158f19aaecfecdecdef01d59857a7a2b3dd3","metadata_sha256": "455773174f00a00a4d5c18cbe938e1eb974bbf943cd524af4f7d68cb5024aa3f","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "TG",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "80c1e090d0e7cef2931cb5067f99158f19aaecfecdecdef01d59857a7a2b3dd3",
+          "metadata_sha256": "455773174f00a00a4d5c18cbe938e1eb974bbf943cd524af4f7d68cb5024aa3f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -164406,14 +164482,91 @@
       }
     },
     "bp-3a4fa25c32013697": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "476ef16857d1ff3e229ec04edbbdace590184c11af4b143983f34f93eb8b5424",
-      "reason": "The source supplies the BJ consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "ae50df6aed5a29c1b384f56e7b9c09278957bf0a9be14d991b7d004ad0d6a573",
+      "reason": "The source supplies the BJ consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.arse.tg/wp-content/uploads/2024/06/Rapport_Annuel_ARSE_2022.pdf#page=104 (CEB transmission balance, CEET supplier purchases, plant and fuel tables)",
+            "https://www.ecreee.org/download/98/regional-progress-reports/35776/rapport-de-progres-regionaux-de-la-cedeao-2023#page=57 (technical distribution losses, CEET and SBEE)",
+            "https://www.vra.com/resources/annual_reports/2022%20VRA%20Group%20Audited%20Annual%20Reports%20and%20Financial%20Statements.pdf#page=4 (VRA supply and CEB sales)",
+            "https://www.vra.com/media/2025/VRA%20Tariff%20Proposal%20to%20PURC%20-%202025.pdf#page=12 (2022 liquid fuel)",
+            "https://www.energycom.gov.gh/index.php/planning/key-energy-statistics?download=720%3A2024-key-energy-statistics#page=29 (2022 Ghanaian transmission loss)",
+            "https://nerc.gov.ng/wp-content/uploads/2024/09/2023_Annual_Report.pdf#page=177 (Nigerian utility generation mix)",
+            "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0 (AP-42 section 3.2, lean-burn reciprocating engine factors)",
+            "https://digitallibrary.un.org/record/4113869 (UN 2022 Electricity Profiles, Benin public production and imports)",
+            "https://fr.scribd.com/document/841408925/Chiffres-Cles-SIE-2023-VERSION-PROVISOIRE (Benin energy balance 2022, public plants, excluding autoproducers)",
+            "https://www.banquemondiale.org/content/dam/theworldbankgroupasset/document/2026/Benin-National-Energy-Compact-Mission-300.pdf#page=38 (Nangbéto shared entitlement)",
+            "https://esa.afdb.org/sites/default/files/Maria%20Gleta%20IPP%20Phase%202%20Benin%20Updated%20ESIA%20final%201.0%2018Dec18%20with%20annexe....pdf#page=16 (Maria Gléta engine design and gas connection)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.205215364790832e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "5ca52a04d24fb788abcf7635172a0460eefdc051d5645c002695525b8a819f1f",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use shared CEB transmission losses and station use, and apportion the separately reported technical distribution loss using native Nigerian medium- and low-voltage proportions. Exclude nontechnical losses. Use native Nigerian high-voltage supply for the TCN purchase and the VRA portfolio for Ghanaian imports, with native generation proxies and a Ghanaian transmission factor. Approximations include Ghanaian thermal fuel supply, tropical reservoirs, local gas distribution, plant infrastructure and cooling. Keep the public generation total, not industrial self-generation. Use the national fuel balance and Maria Gléta engine design. Allocate half of Nangbéto's production to Benin within reported imports. Estimate the remaining Nigerian and Ghanaian shares using transmission receipts not sold to CEET, rather than treating those shares as measured Beninese purchases. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-bj-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","BJ","kilowatt hour"],"inventory_sha256": "23a3abced7e1484904950d4bb09e0777855280ee36e36132439f1697c4b2e8ab","metadata_sha256": "98bed587cb435aee60f441318a485dc47c1e9f6f8093c1741dd098306890c659","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "BJ",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "23a3abced7e1484904950d4bb09e0777855280ee36e36132439f1697c4b2e8ab",
+          "metadata_sha256": "98bed587cb435aee60f441318a485dc47c1e9f6f8093c1741dd098306890c659",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -371878,14 +372031,90 @@
       }
     },
     "bp-876d40631048fba2": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "fd69431f854edf58a8bbf726925b4fbdd943309ec011713f219563a979fec193",
-      "reason": "The source supplies the TG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "185c33d2cdfa4ba2c496610de43124450f1ef0fb40d055fe9e027e1a26791819",
+      "reason": "The source supplies the TG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.arse.tg/wp-content/uploads/2024/06/Rapport_Annuel_ARSE_2022.pdf#page=104 (CEB transmission balance, CEET supplier purchases, plant and fuel tables)",
+            "https://www.ecreee.org/download/98/regional-progress-reports/35776/rapport-de-progres-regionaux-de-la-cedeao-2023#page=57 (technical distribution losses, CEET and SBEE)",
+            "https://www.vra.com/resources/annual_reports/2022%20VRA%20Group%20Audited%20Annual%20Reports%20and%20Financial%20Statements.pdf#page=4 (VRA supply and CEB sales)",
+            "https://www.vra.com/media/2025/VRA%20Tariff%20Proposal%20to%20PURC%20-%202025.pdf#page=12 (2022 liquid fuel)",
+            "https://www.energycom.gov.gh/index.php/planning/key-energy-statistics?download=720%3A2024-key-energy-statistics#page=29 (2022 Ghanaian transmission loss)",
+            "https://nerc.gov.ng/wp-content/uploads/2024/09/2023_Annual_Report.pdf#page=177 (Nigerian utility generation mix)",
+            "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0 (AP-42 section 3.2, lean-burn reciprocating engine factors)",
+            "https://www.miga.org/project/kekeli-efficient-power-sa-0 (natural gas and backup fuels, plant stages)",
+            "https://www.siemens-energy.com/global/en/home/products-services/product/sgt-800.html (simple-cycle efficiency)",
+            "https://togopresse.tg/le-chef-de-letat-inaugure-la-centrale-solaire-de-50-mwc-de-blitta/ (two voltage outlets)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 8.562465574334739e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "e2f0b194f72f29ba265c11561e2a54115c899385bf112ae98309643e15215f56",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use shared CEB transmission losses and station use, and apportion the separately reported technical distribution loss using native Nigerian medium- and low-voltage proportions. Exclude nontechnical losses. Use native Nigerian high-voltage supply for the TCN purchase and the VRA portfolio for Ghanaian imports, with native generation proxies and a Ghanaian transmission factor. Approximations include Ghanaian thermal fuel supply, tropical reservoirs, local gas distribution, plant infrastructure and cooling. Use CEET supplier purchases as the national mix proxy. Separate ContourGlobal engines and Kékéli's reported open- and combined-cycle output. Estimate Kékéli fuel from the two technology efficiencies because reported gas volumes do not close the energy balance. Keep a small Blitta solar share, Kpimé hydro and CEET diesel at distribution. Fold the minor cross-border and industrial distribution purchases into the general bulk mix rather than assigning a separate supplier. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-tg-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["market for electricity, high voltage","electricity, high voltage","TG","kilowatt hour"],"inventory_sha256": "caf6d2c28ae53598b63bd72bb65af5dc063dd0b15c88c09524eb85457d1cbd9b","metadata_sha256": "3e55f5e54f170ba559089d347b84f3225a3dac594b45feff018414b522922efc","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "TG",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "caf6d2c28ae53598b63bd72bb65af5dc063dd0b15c88c09524eb85457d1cbd9b",
+          "metadata_sha256": "3e55f5e54f170ba559089d347b84f3225a3dac594b45feff018414b522922efc",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -684175,14 +684404,91 @@
       }
     },
     "bp-ff2e1d8cdaf90751": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "9858c778814cc09131719eb70063b8b02ec213fe847051c8f08d85b84efca356",
-      "reason": "The source supplies the BJ consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "96781e6756168c0997499277cfa506c199484cb5a8193a74384111c09813fc0d",
+      "reason": "The source supplies the BJ consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.arse.tg/wp-content/uploads/2024/06/Rapport_Annuel_ARSE_2022.pdf#page=104 (CEB transmission balance, CEET supplier purchases, plant and fuel tables)",
+            "https://www.ecreee.org/download/98/regional-progress-reports/35776/rapport-de-progres-regionaux-de-la-cedeao-2023#page=57 (technical distribution losses, CEET and SBEE)",
+            "https://www.vra.com/resources/annual_reports/2022%20VRA%20Group%20Audited%20Annual%20Reports%20and%20Financial%20Statements.pdf#page=4 (VRA supply and CEB sales)",
+            "https://www.vra.com/media/2025/VRA%20Tariff%20Proposal%20to%20PURC%20-%202025.pdf#page=12 (2022 liquid fuel)",
+            "https://www.energycom.gov.gh/index.php/planning/key-energy-statistics?download=720%3A2024-key-energy-statistics#page=29 (2022 Ghanaian transmission loss)",
+            "https://nerc.gov.ng/wp-content/uploads/2024/09/2023_Annual_Report.pdf#page=177 (Nigerian utility generation mix)",
+            "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0 (AP-42 section 3.2, lean-burn reciprocating engine factors)",
+            "https://digitallibrary.un.org/record/4113869 (UN 2022 Electricity Profiles, Benin public production and imports)",
+            "https://fr.scribd.com/document/841408925/Chiffres-Cles-SIE-2023-VERSION-PROVISOIRE (Benin energy balance 2022, public plants, excluding autoproducers)",
+            "https://www.banquemondiale.org/content/dam/theworldbankgroupasset/document/2026/Benin-National-Energy-Compact-Mission-300.pdf#page=38 (Nangbéto shared entitlement)",
+            "https://esa.afdb.org/sites/default/files/Maria%20Gleta%20IPP%20Phase%202%20Benin%20Updated%20ESIA%20final%201.0%2018Dec18%20with%20annexe....pdf#page=16 (Maria Gléta engine design and gas connection)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 7.897305604227885e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "300292f4b5a8b025ae450fb6ffd9410fa41a63315a6753decbf7f27bf8db69d8",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use shared CEB transmission losses and station use, and apportion the separately reported technical distribution loss using native Nigerian medium- and low-voltage proportions. Exclude nontechnical losses. Use native Nigerian high-voltage supply for the TCN purchase and the VRA portfolio for Ghanaian imports, with native generation proxies and a Ghanaian transmission factor. Approximations include Ghanaian thermal fuel supply, tropical reservoirs, local gas distribution, plant infrastructure and cooling. Keep the public generation total, not industrial self-generation. Use the national fuel balance and Maria Gléta engine design. Allocate half of Nangbéto's production to Benin within reported imports. Estimate the remaining Nigerian and Ghanaian shares using transmission receipts not sold to CEET, rather than treating those shares as measured Beninese purchases. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-bj-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["market for electricity, high voltage","electricity, high voltage","BJ","kilowatt hour"],"inventory_sha256": "63065819c3918327f1655293e9bcd61807fbcf3ed7e8c84f132cabb75b0a2a50","metadata_sha256": "8e0c326055cbfd0e494c8b1ba4c472fb195cdd3b93a327049f64da679cfdcc00","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "BJ",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "63065819c3918327f1655293e9bcd61807fbcf3ed7e8c84f132cabb75b0a2a50",
+          "metadata_sha256": "8e0c326055cbfd0e494c8b1ba4c472fb195cdd3b93a327049f64da679cfdcc00",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
