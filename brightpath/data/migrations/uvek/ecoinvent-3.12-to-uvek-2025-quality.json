@@ -393797,14 +393797,88 @@
       }
     },
     "bp-8fc33e29bbf1bbdd": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "7d0565f0b48f812b685837eb0562a35ca9de3aa7e3787b05df1675cf4dd44956",
-      "reason": "The source supplies the CM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "06c882c8afe47427bf685ee5ca6f71f40bb9268c7e9931dc56e0da1125a555e7",
+      "reason": "The source supplies the CM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ctr.cm/wp-content/uploads/2024/02/RSEP-2022-Fr-final.pdf#page=83 (Cameroon 2022 public generation and SONATREL physical losses)",
+            "https://documents1.worldbank.org/curated/en/099945102202316750/pdf/IDU0429f0760047b504b6c0920d0b854326d2e2f.pdf#page=64 (technical and commercial loss estimates)",
+            "https://www.snh.cm/images/publications/Rapports%20annuels/Rapport_annuel_2022_VF.pdf#page=16 (Kribi fuel in standardized cubic feet, capacity and use)",
+            "https://globeleq.com/power-plants/kribi/ (engine model and offshore natural gas)",
+            "https://www.vivaenergy.com.au/ArticleDocuments/1193/VE%20GTP%20TechReportH_Air%20quality_exhibition.pdf.aspx#page=45 (Table 4-12, selected 50DF stack rates)",
+            "https://solvangship.no/wp-content/uploads/2025/08/methane-slip-from-gas-engines-mainreport-1492296.pdf#page=23 (W50DF methane slip benchmark)",
+            "https://eneocameroon.cm/index.php/en/production-en/la-production-a-eneo-en (hydro cascade and reservoir types)",
+            "https://desapublications.un.org/file/21035/download#page=50 (wider national balance and imports)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 4.443476669284888e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "79d696674ff558aca51324adde6892b9171e8ff3faaa49750d9ade9ea7f77d9c",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use 2022 public generation and 6% transmission losses including station auxiliaries. Use a 12% combined technical-loss benchmark and split the residual distribution loss by the native UVEK medium- and low-voltage proportions. Exclude commercial losses, captive power and separately reported small cross-border imports. Estimate Kribi output from installed capacity and reported use. Use reported gas energy, a Gulf of Guinea offshore gas proxy and combustion factors for the same lean-burn engine family. Model electricity only with no recovered heat. Engine infrastructure is a capacity-scaled native proxy with a 20-year scenario. The separate gas pipeline and pilot fuel are not modelled. Use European oil power for the residual thermal output, without claiming a measured local fuel split. Run-of-river hydro with storage represents the main cascade, not individual dams, and the South African PV process is a proxy for the small solar share. Stack values are benchmarks, not local monitoring results, and PM10 is conservatively assigned to fine particles. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-cm-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CM","kilowatt hour"],"inventory_sha256": "07cdc4ac4556714fe3411bcdf8a7648259f2aedb91a5e2b73007dd3fe0c48cc0","metadata_sha256": "fa398899ffecb64c34684c8aa3917198e07cf3e00b365c335ecd88f22d984042","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "CM",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "07cdc4ac4556714fe3411bcdf8a7648259f2aedb91a5e2b73007dd3fe0c48cc0",
+          "metadata_sha256": "fa398899ffecb64c34684c8aa3917198e07cf3e00b365c335ecd88f22d984042",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -620387,14 +620461,88 @@
       }
     },
     "bp-e5786e0557869eb6": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "a75592b4a830f99069b20eec4be885a147837ff2ede68255f9f42db1f22bde00",
-      "reason": "The source supplies the CM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "5ee77a468af73d72c07ac6fb9081a7397835594984d5d2db2d5918ebe650381f",
+      "reason": "The source supplies the CM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ctr.cm/wp-content/uploads/2024/02/RSEP-2022-Fr-final.pdf#page=83 (Cameroon 2022 public generation and SONATREL physical losses)",
+            "https://documents1.worldbank.org/curated/en/099945102202316750/pdf/IDU0429f0760047b504b6c0920d0b854326d2e2f.pdf#page=64 (technical and commercial loss estimates)",
+            "https://www.snh.cm/images/publications/Rapports%20annuels/Rapport_annuel_2022_VF.pdf#page=16 (Kribi fuel in standardized cubic feet, capacity and use)",
+            "https://globeleq.com/power-plants/kribi/ (engine model and offshore natural gas)",
+            "https://www.vivaenergy.com.au/ArticleDocuments/1193/VE%20GTP%20TechReportH_Air%20quality_exhibition.pdf.aspx#page=45 (Table 4-12, selected 50DF stack rates)",
+            "https://solvangship.no/wp-content/uploads/2025/08/methane-slip-from-gas-engines-mainreport-1492296.pdf#page=23 (W50DF methane slip benchmark)",
+            "https://eneocameroon.cm/index.php/en/production-en/la-production-a-eneo-en (hydro cascade and reservoir types)",
+            "https://desapublications.un.org/file/21035/download#page=50 (wider national balance and imports)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 2.932642183021721e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "a4d394c02f1f677db4429877405735fd71e175f2fc9f46a438688d6b7901222c",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use 2022 public generation and 6% transmission losses including station auxiliaries. Use a 12% combined technical-loss benchmark and split the residual distribution loss by the native UVEK medium- and low-voltage proportions. Exclude commercial losses, captive power and separately reported small cross-border imports. Estimate Kribi output from installed capacity and reported use. Use reported gas energy, a Gulf of Guinea offshore gas proxy and combustion factors for the same lean-burn engine family. Model electricity only with no recovered heat. Engine infrastructure is a capacity-scaled native proxy with a 20-year scenario. The separate gas pipeline and pilot fuel are not modelled. Use European oil power for the residual thermal output, without claiming a measured local fuel split. Run-of-river hydro with storage represents the main cascade, not individual dams, and the South African PV process is a proxy for the small solar share. Stack values are benchmarks, not local monitoring results, and PM10 is conservatively assigned to fine particles. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-cm-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["market for electricity, high voltage","electricity, high voltage","CM","kilowatt hour"],"inventory_sha256": "ce35c893830ecda0d5d10ab92f640ebce61a7e7818cd332b1d0b75ba45735da8","metadata_sha256": "c7576192d08a0449040690f7551e5c6b8f5b1dee829adf59e6987b131e543bb0","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "CM",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "ce35c893830ecda0d5d10ab92f640ebce61a7e7818cd332b1d0b75ba45735da8",
+          "metadata_sha256": "c7576192d08a0449040690f7551e5c6b8f5b1dee829adf59e6987b131e543bb0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -9914,8 +9914,9 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_azerbaijan_rail_grid,
         reviewed_bahrain_rail_grid,
         reviewed_benin_togo_rail_grids,
-        reviewed_coastal_west_africa_rail_grids,
         reviewed_brunei_rail_grid,
+        reviewed_cameroon_rail_grid,
+        reviewed_coastal_west_africa_rail_grids,
         reviewed_cyprus_rail_grid,
         reviewed_jordan_rail_grid,
         reviewed_libya_rail_grid,
@@ -9931,6 +9932,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_rail_grid_pairs(),
         **reviewed_cyprus_rail_grid(),
         **reviewed_brunei_rail_grid(),
+        **reviewed_cameroon_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -9984,6 +9986,20 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "CM":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            grid = 7_213 * 0.94
+            gas_output = 216 * 8_760 * 0.7002 / 1000
+            assert inputs["Electricity, hydropower, at run-of-river power plant with reservoir"] == pytest.approx(
+                5_266.04 / grid
+            )
+            assert inputs["Electricity, oil, at power plant"] == pytest.approx((1_946.1 - gas_output) / grid)
+            assert sum(x["amount"] for x in recipe["inputs"] if x.get("unit") == "kilowatt hour") == pytest.approx(
+                1 / 0.94 - gas_output / grid
+            )
+            fuel = 11_755 * 1_055.05585262 * 0.90 / 1000 / grid
+            assert inputs["Natural gas, at production offshore"] == pytest.approx(fuel / 36)
+            assert any(x["name"] == "Methane, fossil" and x["amount"] > 0 for x in recipe["inputs"])
         elif recipe["location"] == "CY":
             inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
             conventional = 4_243 / 4_526

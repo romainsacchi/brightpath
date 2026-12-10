@@ -29677,6 +29677,19 @@ neither number is a full life-cycle score.
 `Public Utilities Commission, July 2022 transmission tariffs <https://www.pucsl.gov.lk/wp-content/uploads/2022/10/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-July-to-Dec-2022.pdf#page=11>`__,
 `Sri Lanka Sustainable Energy Authority, 2022 energy balance, Table 9.1 <https://www.energy.gov.lk/images/energy-balance/energy-balance-2022.pdf>`__.
 
+The Cameroon rail exchanges use a 2022 public electricity model.
+Hydropower supplies about 73% of the modelled output. Reported gas
+deliveries and utilisation anchor the Kribi gas plant. The remaining
+thermal generation uses a UVEK oil-power proxy, and the reported solar
+output is kept separate. The medium-voltage helper reuses the
+high-voltage mix and adds distribution once. The model uses the
+reported 6% transmission losses and estimates the medium-voltage
+share of technical distribution losses. It does not count commercial
+losses as heat. The plant and delivery proxies do not describe an
+actual Cameroon rail contract or reconstruct each local power plant.
+`Cameroon 2022 public-enterprise report, electricity sector <https://ctr.cm/wp-content/uploads/2024/02/RSEP-2022-Fr-final.pdf#page=83>`_,
+`SNH 2022 annual report, Kribi gas and utilisation <https://www.snh.cm/images/publications/Rapports%20annuels/Rapport_annuel_2022_VF.pdf#page=16>`_.
+
 The Angolan rail purchases use the 2022 public grid. Hydropower supplied
 about 82% of public generation. The helpers distinguish Cambambe's
 run-of-river stations from the large storage reservoirs, and use the

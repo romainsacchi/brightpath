@@ -18978,6 +18978,8 @@ def reviewed_clic_endpoints():
         ("bp-d04eb50285426fed", "medium", "GLO"),
         ("bp-2fbc324851105979", "high", "CH"),
         ("bp-861c31642b2bf0b4", "medium", "GLO"),
+        ("bp-e5786e0557869eb6", "high", "CH"),
+        ("bp-8fc33e29bbf1bbdd", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -22948,6 +22950,92 @@ def reviewed_brunei_rail_grid():
     )
 
 
+def reviewed_cameroon_rail_grid():
+    """Represent Cameroon's public power supply using independent utility and fuel accounts."""
+    # CTR public utility output by source (GWh), excluding the wider UN autoproducer balance.
+    hydro, thermal, solar = 5_266.04, 1_946.1, 0.86
+    high = 1 / 0.94
+    # Do not treat commercial losses as physical heat. Use the native distribution-stage split.
+    medium = (0.94 / 0.88) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+    scale = high / fsum((hydro, thermal, solar))
+    kribi_gwh = 216 * 8_760 * 0.7002 / 1000
+    # SNH deliveries at 1,000 Btu/scf, converted from HHV to LHV.
+    gas_mj = scale * 11_755 * 1_055.05585262 * 0.90 / 1000
+    gas_kwh = scale * kribi_gwh
+    methane = gas_kwh * 0.00354  # same engine family, published marine duty benchmark
+    generation = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            (
+                "Electricity, hydropower, at run-of-river power plant with reservoir",
+                "RER",
+                "kilowatt hour",
+                scale * hydro,
+            ),
+            ("Electricity, oil, at power plant", "UCTE", "kilowatt hour", scale * (thermal - kribi_gwh)),
+            ("Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", scale * solar),
+            ("Natural gas, at production offshore", "NG", "cubic meter", gas_mj / 36),
+            ("Gas motor 206kW", "RER", "unit", scale * (216_000 / 206) / (20 * 1e6)),
+        )
+    ]
+    generation += [
+        {
+            "name": name,
+            "type": "biosphere",
+            "categories": ["air", "non-urban air or from high stacks"],
+            "unit": unit,
+            "amount": amount,
+        }
+        for name, unit, amount in (
+            ("Carbon dioxide, fossil", "kilogram", 0.056 * gas_mj - methane * 44 / 16),
+            ("Methane, fossil", "kilogram", methane),
+            ("Nitrogen oxides", "kilogram", 0.00120 * gas_kwh),
+            ("Carbon monoxide, fossil", "kilogram", 0.00090 * gas_kwh),
+            ("Formaldehyde", "kilogram", 0.00023 * gas_kwh),
+            ("NMVOC, non-methane volatile organic compounds", "kilogram", 0.00026 * gas_kwh),
+            ("Particulate Matter, < 2.5 um", "kilogram", 0.000064 * gas_kwh),
+            ("Heat, waste", "megajoule", gas_mj - 3.6 * gas_kwh),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "CM",
+        "Cameroon",
+        ("bp-e5786e0557869eb6", "bp-8fc33e29bbf1bbdd"),
+        generation,
+        high,
+        medium,
+        "Use 2022 public generation and 6% transmission losses including station auxiliaries. "
+        "Use a 12% combined technical-loss benchmark and split the residual distribution loss by the native "
+        "UVEK medium- and low-voltage proportions. Exclude commercial losses, captive power and separately "
+        "reported small cross-border imports. Estimate Kribi output from installed capacity and reported use. "
+        "Use reported gas energy, a Gulf of Guinea offshore gas proxy and combustion factors for the same "
+        "lean-burn engine family. Model electricity only with no recovered heat. Engine infrastructure is a "
+        "capacity-scaled native proxy with a 20-year scenario. The separate gas pipeline and pilot fuel "
+        "are not modelled. Use European oil power for the residual thermal output, without claiming a measured "
+        "local fuel split. Run-of-river hydro with storage represents the main cascade, not individual dams, "
+        "and the South African PV process is a proxy for the small solar share. Stack values are benchmarks, "
+        "not local monitoring results, and PM10 is conservatively assigned to fine particles.",
+        [
+            "https://ctr.cm/wp-content/uploads/2024/02/RSEP-2022-Fr-final.pdf#page=83 "
+            "(Cameroon 2022 public generation and SONATREL physical losses)",
+            "https://documents1.worldbank.org/curated/en/099945102202316750/pdf/"
+            "IDU0429f0760047b504b6c0920d0b854326d2e2f.pdf#page=64 (technical and commercial loss estimates)",
+            "https://www.snh.cm/images/publications/Rapports%20annuels/Rapport_annuel_2022_VF.pdf#page=16 "
+            "(Kribi fuel in standardized cubic feet, capacity and use)",
+            "https://globeleq.com/power-plants/kribi/ (engine model and offshore natural gas)",
+            "https://www.vivaenergy.com.au/ArticleDocuments/1193/"
+            "VE%20GTP%20TechReportH_Air%20quality_exhibition.pdf.aspx#page=45 "
+            "(Table 4-12, selected 50DF stack rates)",
+            "https://solvangship.no/wp-content/uploads/2025/08/"
+            "methane-slip-from-gas-engines-mainreport-1492296.pdf#page=23 "
+            "(W50DF methane slip benchmark)",
+            "https://eneocameroon.cm/index.php/en/production-en/la-production-a-eneo-en "
+            "(hydro cascade and reservoir types)",
+            "https://desapublications.un.org/file/21035/download#page=50 (wider national balance and imports)",
+        ],
+    )
+
+
 def reviewed_sri_lanka_rail_grid():
     """Separate utility supply and plant own use in the Sri Lankan grid."""
     # CEB monthly generation tables, GWh. Deduct CEB station use once and exclude small island diesel.
@@ -25668,6 +25756,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_rail_grid_pairs(),
         **reviewed_cyprus_rail_grid(),
         **reviewed_brunei_rail_grid(),
+        **reviewed_cameroon_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
