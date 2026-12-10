@@ -9352,6 +9352,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_azerbaijan_rail_grid,
         reviewed_bahrain_rail_grid,
         reviewed_benin_togo_rail_grids,
+        reviewed_coastal_west_africa_rail_grids,
         reviewed_brunei_rail_grid,
         reviewed_cyprus_rail_grid,
         reviewed_libya_rail_grid,
@@ -9368,6 +9369,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
+        **reviewed_coastal_west_africa_rail_grids(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
@@ -9402,6 +9404,15 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
                 medium = (1 / (1 - 0.09)) ** (log(1.01518587172113) / log(1.01518587172113 * 1.08910242033321))
                 assert parent["amount"] + local + diesel["amount"] * 0.36 / 3.6 == pytest.approx(medium)
                 assert local / medium == pytest.approx((82.8579 * 0.09 + 4.657) / 1726.86292063)
+            elif recipe["location"] == "GH":
+                loss = (10274 * 0.098 + 1307 * 0.109) / (10274 + 1307)
+                medium = (1 / (1 - loss)) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+                assert parent["amount"] + local == pytest.approx(medium)
+                assert local / (parent["amount"] + local) == pytest.approx(162 / (19341 + 162))
+                assert {x["name"] for x in recipe["inputs"] if x.get("unit") == "kilowatt hour"} == {
+                    "Electricity, production mix photovoltaic, at plant",
+                    "Electricity, at cogen with biogas engine, allocation exergy",
+                }
             else:
                 assert parent["amount"] > 1
                 assert local == 0
@@ -9481,6 +9492,34 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
                 if x["name"] == "Heat, waste" and x["categories"] == ["air", "urban air close to ground"]
             )
             assert methane > 0.001 and heat > 1
+        elif recipe["location"] in {"GH", "CI", "SN"}:
+            inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            if recipe["location"] == "SN":
+                assert inputs["Hard coal, burned in power plant"]["amount"] == pytest.approx(
+                    170_212_170.69 * 25.8 / (5688 * 1e6)
+                )
+                assert inputs["Heavy fuel oil, burned in power plant"]["amount"] == pytest.approx(
+                    (313_227_989.72 + 548_900_911.17) * 40.4 / (5688 * 1e6)
+                )
+                assert inputs["Electricity, at wind farm"]["amount"] == pytest.approx(395.56 / 5688)
+                assert inputs["Electricity, hydropower, at reservoir power plant"]["amount"] == pytest.approx(
+                    232 / 5688
+                )
+                assert not any("natural gas" in name for name in inputs)
+            else:
+                assert inputs["Natural gas, at production offshore"]["location"] == "AO"
+                assert inputs["Natural gas, high pressure, at consumer"]["location"] == "NG"
+                cooling = {
+                    x["name"]: x["amount"] for x in recipe["inputs"] if x.get("categories") == ["water", "ocean"]
+                }
+                intake = next(x["amount"] for x in recipe["inputs"] if x["name"] == "Water, salt, ocean")
+                # Ghana has documented coastal cooling, Côte d’Ivoire receives only the small imported portion.
+                assert intake > cooling["Water"] > 0
+                if recipe["location"] == "GH":
+                    assert 0.009 < intake < 0.011
+                    assert "Electricity, production mix photovoltaic, at plant" not in inputs
+                else:
+                    assert 0 < intake < 0.001
         elif recipe["location"] not in {"OM", "LY", "AZ", "BH"}:
             assert sum(x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour") > 1
             if recipe["location"] == "LK":

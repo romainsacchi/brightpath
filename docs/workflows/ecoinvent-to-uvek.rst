@@ -29448,6 +29448,19 @@ Only these four archived rail purchases are approved, at medium confidence.
 `UN Electricity Profiles, 2022 Benin public output and imports <https://digitallibrary.un.org/record/4113869>`__,
 `ECREEE, physical distribution losses <https://www.ecreee.org/download/98/regional-progress-reports/35776/rapport-de-progres-regionaux-de-la-cedeao-2023#page=57>`__.
 
+The Ghanaian, Ivorian and Senegalese rail purchases use three distinct
+2022 utility mixes. Ghana and Côte d’Ivoire traded small amounts of
+power in both directions, so the helpers use the exporting country's
+domestic generation for those imports and avoid a circular link.
+Ghana's embedded solar and biogas enter at distribution. Senegal's
+grid still ran mainly on fuel oil and retained measured coal, wind,
+solar and hydropower imports. The helpers use physical grid losses
+and approximate local fuel supply, equipment and water use. Only
+the six original rail purchases are approved, at medium confidence.
+`Ghana Energy Commission, 2022 grid flows and fuel use <https://energycom.gov.gh/index.php/planning/sub-codes?download=581%3A2023-energy-outlook#page=32>`__,
+`CI-ENERGIES, 2022 electricity and gas balances <https://www.cinergies.ci/wp-content/uploads/2023/07/CI-ENERGIES_Rapport_Gestion_Exercice-2022-_final.pdf#page=48>`__,
+`Senelec, 2022 power purchases and fuel use <https://www.senelec.sn/media/rapports/pdf/rapport-annuel-senelec-2022-compressed1693835195.pdf#page=27>`__.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,

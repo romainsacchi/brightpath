@@ -18766,6 +18766,12 @@ def reviewed_clic_endpoints():
         ("bp-3a4fa25c32013697", "medium", "CH"),
         ("bp-876d40631048fba2", "high", "CH"),
         ("bp-119ffa0958f9af8d", "medium", "CH"),
+        ("bp-b3fa0bd5f453e05d", "high", "CH"),
+        ("bp-ba60da0c7cfefa85", "medium", "CH"),
+        ("bp-5d16a27f3d2bda11", "high", "CH"),
+        ("bp-981f3de9e93c458c", "medium", "CH"),
+        ("bp-02bf9c77832a5523", "high", "CH"),
+        ("bp-5f603bb48862d872", "medium", "CH"),
         ("bp-e027c11eade90235", "high", "CH"),
         ("bp-1b258c6ed43df5f2", "medium", "CH"),
         ("bp-8ec0a7a2e0cf3d86", "high", "CH"),
@@ -23003,6 +23009,225 @@ def reviewed_benin_togo_rail_grids():
     return alternatives | tg
 
 
+def reviewed_coastal_west_africa_rail_grids():
+    """Use the national utilities' 2022 output, fuel, trade and voltage boundaries."""
+
+    def native(name, region, unit, amount):
+        return {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+
+    def flow(name, compartments, unit, amount):
+        return {"name": name, "type": "biosphere", "categories": compartments, "unit": unit, "amount": amount}
+
+    def heat(amount):
+        return flow("Heat, waste", ["air", "urban air close to ground"], "megajoule", amount)
+
+    def weighted_inputs(*groups):
+        result = {}
+        for weight, inputs in groups:
+            for exc in inputs:
+                key = (exc["type"], exc["name"], exc["unit"], exc.get("location"), tuple(exc.get("categories", ())))
+                if key not in result:
+                    result[key] = {**exc, "amount": 0.0}
+                result[key]["amount"] += weight * exc["amount"]
+        return list(result.values())
+
+    reservoir = ("Electricity, hydropower, at reservoir power plant", "BR", "kilowatt hour")
+    river = ("Electricity, hydropower, at run-of-river power plant with reservoir", "RER", "kilowatt hour")
+    solar = ("Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour")
+    diesel = ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule")
+    hfo = ("Heavy fuel oil, burned in power plant", "GR", "megajoule")
+    gh_hydro, gh_thermal = 5_748 + 1_474 + 969, 14_154
+    ci_hydro, ci_thermal = 2_846, 11_962 - 2_846
+    gh_total, ci_total = gh_hydro + gh_thermal, ci_hydro + ci_thermal
+    gh_high = 22_478 / (22_478 - 922)
+    ci_high = 1 / 0.9402
+
+    def gas_thermal(gas_volume, imported_fraction, net_output, diesel_mj, hfo_mj, once_through_gwh=0):
+        # Utility fuels in millions of cubic metres or MJ. The native gas heat basis is 36 MJ/m³.
+        gas_mj = gas_volume * 36
+        generation = [
+            native("Natural gas, at production offshore", "AO", "cubic meter", gas_volume * (1 - imported_fraction)),
+            native("Gas combined cycle power plant, 400MWe", "RER", "unit", gas_mj * 2.2e-12),
+            native(*diesel, diesel_mj),
+        ]
+        if imported_fraction:
+            generation.append(
+                native("Natural gas, high pressure, at consumer", "NG", "megajoule", gas_mj * imported_fraction)
+            )
+        if hfo_mj:
+            generation.append(native(*hfo, hfo_mj))
+        # Native HFO combustion already carries residual heat. Use direct heat for gas and diesel only.
+        air_heat = gas_mj + diesel_mj - 3.6 * net_output * (gas_mj + diesel_mj) / (gas_mj + diesel_mj + hfo_mj)
+        if once_through_gwh:
+            volume = once_through_gwh * 3.785411784e-6
+            intake = volume * 11_380
+            sea_heat = intake * 4 * 5  # 4 MJ/(m³·K), 5 K release temperature rise proxy
+            air_heat -= sea_heat
+            generation.extend(
+                [
+                    flow("Water, salt, ocean", ["natural resource", "in water"], "cubic meter", intake),
+                    flow("Water", ["water", "ocean"], "cubic meter", intake - volume * 100),
+                    flow("Heat, waste", ["water", "ocean"], "megajoule", sea_heat),
+                ]
+            )
+        return generation + _rail_gas_stack(gas_mj) + [heat(air_heat)]
+
+    # Ghana outlook fuel table: exclude embedded Genser gas, keep liquid fuel at the public producers.
+    gh = [native(*reservoir, 5_748 + 1_474), native(*river, 969)] + gas_thermal(
+        (113_054 - 7_879) * 0.028316846592,
+        0.145,
+        gh_thermal,
+        (185_187 * 35 + 115_201 * 35.8) * 158.987294928 / 1e6,
+        213_653 * 158.987294928 * 39.4 / 1e6,
+        2_480 + 2_444,
+    )
+    # CI-ENERGIES operator totals. Use reported net Soubré separately from the other hydro stations.
+    ci = [native(*reservoir, ci_hydro - 1_356.8), native(*river, 1_356.8)] + gas_thermal(
+        78_469 * 0.028316846592, 0, ci_thermal, 46.7 * 43 / 1000, 3_692.8 * 40.4 / 1000
+    )
+    # Use sending-country domestic output only for each small import, avoiding circular imports.
+    gh_supply, ci_supply = gh_total - 2_215 + 37, ci_total - 973 + 267
+    gh_generation = weighted_inputs(
+        (gh_high * (gh_supply - 37) / (gh_supply * gh_total), gh),
+        (gh_high * 37 * ci_high / (gh_supply * ci_total), ci),
+    )
+    ci_generation = weighted_inputs(
+        (ci_high * (ci_supply - 267) / (ci_supply * ci_total), ci),
+        (ci_high * 267 * gh_high / (ci_supply * gh_total), gh),
+    )
+
+    # Senelec net interconnected output. Separate the public oil/coal input from the isolated-system figures.
+    sn_supply, sn_delivered = 5_795.53, 5_688.00
+    sn_high = sn_supply / sn_delivered
+    sn_hydro, sn_pv, sn_wind, sn_coal = 301.06 + 184.72, 350.13 + 31.06, 395.56, 340.65
+    sn_oil = sn_supply - sn_hydro - sn_pv - sn_wind - sn_coal
+    sn_hfo = (313_227_989.72 + 548_900_911.17) * 40.4 / 1e6
+    sn_diesel = (4_723_300.16 + 1_280_109.18) * 43 / 1e6
+    sn_generation = weighted_inputs(
+        (
+            1 / sn_delivered,
+            [
+                native(*reservoir, 232),
+                native(*river, sn_hydro - 232),
+                native(*solar, sn_pv),
+                native("Electricity, at wind farm", "RER", "kilowatt hour", sn_wind),
+                native("Hard coal, burned in power plant", "ES", "megajoule", 170_212_170.69 * 25.8 / 1e6),
+                native(*hfo, sn_hfo),
+                native(*diesel, sn_diesel),
+                heat(sn_diesel * (1 - 3.6 * sn_oil / (sn_hfo + sn_diesel))),
+            ],
+        )
+    )
+    shared = [
+        "https://www.ecreee.org/download/98/regional-progress-reports/35778/ecowas-regional-progress-report-2023#page=57 "
+        "(utility technical distribution losses, distinct from nontechnical losses)",
+    ]
+    gh_ci_sources = [
+        "https://energycom.gov.gh/index.php/planning/sub-codes?download=581%3A2023-energy-outlook#page=32 "
+        "(Ghana Energy Outlook §2.2–2.3, NITS balance, grid output and plant fuels)",
+        "https://www.cinergies.ci/wp-content/uploads/2023/07/CI-ENERGIES_Rapport_Gestion_Exercice-2022-_final.pdf#page=48 "
+        "(Ivorian supply, imports, losses and gas quantities)",
+        "https://www.cie.ci/ebook/rapport_annuel_cie_2023/docs/rapport_annuel_cie_2023.pdf#page=10 "
+        "(2022 net output by fuel)",
+        "https://www.energycom.gov.gh/newsite/index.php/planning/key-energy-statistics?download=582%3A2023-key-energy-statistics#page=19 "
+        "(Ghanaian gas import fraction)",
+        "https://disclosures.ifc.org/project-detail/ESRS/30228/takoradi-international-company (Takoradi once-through seawater)",
+        "https://doi.org/10.1088/1748-9326/7/4/045802 (Macknick et al., once-through water benchmarks)",
+        "https://disclosures.ifc.org/project-detail/ESRS/39270/fcs-re-azito-4 (dry-cooled Ivorian gas plant)",
+        "https://climatecarbon.com/project/soubre-hydropower-project/ (Soubré run-of-river with reservoir)",
+        "https://www.cie.ci/ebook/ag2023/rapport_developmt_durable.pdf#page=49 (CIE supplementary liquid fuel)",
+    ]
+    gh_ci_reason = (
+        "Separate the domestic and imported public grid supplies. Represent imports with the sending country's "
+        "domestic supply and grid losses, without circular purchases. Use connected output and actual fuel "
+        "accounts. Angolan offshore gas represents local offshore production and Nigerian gas represents "
+        "pipeline imports. Local pipework, combustion technology, hydropower and equipment are approximations. "
+        "Use once-through seawater benchmarks for Takoradi I and II only. Air cooling is used by major Ivorian "
+        "gas plants. Other cooling, minor oil in independent Ivorian plants and backup fuels are not resolved."
+    )
+    alternatives = {}
+    mv_fraction = log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687)
+    gh_dist_loss = (10_274 * 0.098 + 1_307 * 0.109) / (10_274 + 1_307)  # ECG and NEDCo delivery weights
+    for loc, country, rules, supply, high, losses, reason, sources in (
+        (
+            "GH",
+            "Ghana",
+            ("bp-b3fa0bd5f453e05d", "bp-ba60da0c7cfefa85"),
+            gh_generation,
+            gh_high,
+            gh_dist_loss,
+            gh_ci_reason + " Keep embedded solar and biogas in distribution rather than in transmission. "
+            "Weight reported ECG and NEDCo distribution losses by their deliveries and leave minor EPC outside this estimate.",
+            gh_ci_sources + [
+                "https://www.energycom.gov.gh/index.php/planning/ipsmp-data?download=413%3Aintegrated-power-sector-master-plan-for-ghana-volume-2-march-2023#page=28 "
+                "(Ghana Integrated Power Sector Master Plan, Table 5 distribution volumes)"
+            ],
+        ),
+        (
+            "CI",
+            "Côte d’Ivoire",
+            ("bp-5d16a27f3d2bda11", "bp-981f3de9e93c458c"),
+            ci_generation,
+            ci_high,
+            0.044,
+            gh_ci_reason + " Exclude isolated production and separate Soubré from storage reservoirs.",
+            gh_ci_sources,
+        ),
+        (
+            "SN",
+            "Senegal",
+            ("bp-02bf9c77832a5523", "bp-5f603bb48862d872"),
+            sn_generation,
+            sn_high,
+            0.116,
+            "Use net interconnected output and reported fuel oil, diesel and coal use. Retain liquid fuels rather "
+            "than substituting prospective natural gas. Distinguish the Manantali reservoir from Félou and Gouina "
+            "run-of-river imports, which are already measured at the utility handoff. Native coal combustion uses "
+            "a Spanish power-plant proxy, not Sendou's actual South African coal supply, stack and cooling. Native "
+            "oil and diesel are equipment and fuel-delivery proxies. Exclude isolated generation.",
+            [
+                "https://www.senelec.sn/media/rapports/pdf/rapport-annuel-senelec-2022-compressed1693835195.pdf#page=27 "
+                "(Senelec net generation, fuel and transmission accounts)",
+                "https://www.crse.sn/wp-content/uploads/2024/11/RAPPORT-ACTIVITES-CRSE-2022-2023_COMPRESSED-2.PDF.pdf#page=68 "
+                "(observed interconnected transport loss)",
+                "https://cda-omvs.org/wp-content/uploads/2021/12/14901Actualisation_Etude-nomenclature-seuils-autorisation_declaration-_prelevements_rejets_deau-fleuve-senegal_Rapport-finalFINAL-1.pdf#page=45 "
+                "(OMVS hydro designs)",
+                "https://aconsole-static.s3.amazonaws.com/media/public/cases/Compliance_Review_Report_SENDOU_ENGLISH_2.PDF#page=36 "
+                "(Sendou coal procurement plan)",
+                "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf#page=19 "
+                "(default coal net calorific value, not a measured Sendou grade)",
+            ],
+        ),
+    ):
+        medium = (1 / (1 - losses)) ** mv_fraction
+        result = _rail_grid_alternatives(
+            loc,
+            country,
+            rules,
+            supply,
+            high,
+            medium,
+            reason + " Use reported technical distribution losses and native South African voltage proportions. "
+            "Do not treat unbilled electricity as a physical grid loss.",
+            shared + sources,
+        )
+        if loc == "GH":
+            inputs = result[rules[1], 2681]["recipe"]["inputs"]
+            embedded = medium * 162 / (19_341 + 162)
+            inputs[0]["amount"] -= embedded
+            inputs[1:1] = [
+                native(*solar, embedded * (162 - 0.19) / 162),
+                native(
+                    "Electricity, at cogen with biogas engine, allocation exergy",
+                    "CH",
+                    "kilowatt hour",
+                    embedded * 0.19 / 162,
+                ),
+            ]
+        alternatives.update(result)
+    return alternatives
+
+
 def reviewed_oman_rail_grid():
     """Deliver Omani 2022 electricity with its own fuel and a shared two-stage grid."""
     # MEM net electricity, including the imports within its other-sources row, MWh.
@@ -24079,6 +24304,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
+        **reviewed_coastal_west_africa_rail_grids(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
