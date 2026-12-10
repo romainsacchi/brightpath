@@ -18752,6 +18752,10 @@ def reviewed_clic_endpoints():
         ("bp-4a3ed40ec98ff91d", "medium", "GLO"),
         ("bp-935b7b7658459ec9", "high", "CH"),
         ("bp-5fe15d7b5531ffd6", "medium", "GLO"),
+        ("bp-b99bb1d39e0ca7c9", "high", "CH"),
+        ("bp-d04eb50285426fed", "medium", "GLO"),
+        ("bp-2fbc324851105979", "high", "CH"),
+        ("bp-861c31642b2bf0b4", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
         ("bp-955d8965ef81b908", "medium", "GLO"),
         ("bp-e027c11eade90235", "high", "CH"),
@@ -22466,6 +22470,87 @@ def reviewed_rail_grid_pairs():
     return alternatives
 
 
+def reviewed_cyprus_rail_grid():
+    """Build the physical grid rather than a guarantee-of-origin or residual mix."""
+    # CERA Fig. 16, GWh. Reverse flow is part of the distribution renewables, not extra generation.
+    conventional, wind_direct, reverse = 4_243, 173, 163
+    bulk_to_distribution, distributed = 4_233, 693 - reverse - 147
+    high_supply = conventional + wind_direct + reverse
+    distribution_supply = bulk_to_distribution + distributed
+    high = high_supply / (high_supply - 53)
+    medium = (distribution_supply / (distribution_supply - 91)) ** (
+        log(1.01522210275198) / log(1.01522210275198 * 1.08932766403119)
+    )
+
+    def distributed_renewables(amount, direct_wind=0):
+        # Split exported local output after removing estimated behind-the-meter PV use.
+        technologies = [
+            ("Electricity, at wind farm", "RER", amount * (224 - wind_direct) / 546 + direct_wind),
+            ("Electricity, production mix photovoltaic, at plant", "GR", amount * (601 - 147) / 546),
+            ("Electricity, at cogen with biogas engine, allocation exergy", "CH", amount * 41 / 546),
+        ]
+        return [
+            {**_native(name, region, "kilowatt hour"), "type": "technosphere", "amount": kwh}
+            for name, region, kwh in technologies
+        ]
+
+    # Apply EAC's recorded fuel per net EAC kWh to all conventional injections.
+    conventional_kwh = high * conventional / high_supply
+    hfo_mj = conventional_kwh * 658_640 * 40.4 / 4_170_264
+    diesel_mj = conventional_kwh * 320_310 * 43.0 / 4_170_264
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Heavy fuel oil, burned in power plant", "GR", "megajoule", hfo_mj),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel_mj),
+        )
+    ] + distributed_renewables(high * reverse / high_supply, high * wind_direct / high_supply)
+    generation.append(
+        {
+            "name": "Heat, waste",
+            "type": "biosphere",
+            "categories": ["air"],
+            "unit": "megajoule",
+            "amount": diesel_mj * (1 - 3.6 * conventional_kwh / (hfo_mj + diesel_mj)),
+        }
+    )
+    rules = ("bp-b99bb1d39e0ca7c9", "bp-d04eb50285426fed")
+    alternatives = _rail_grid_alternatives(
+        "CY",
+        "Cyprus",
+        rules,
+        generation,
+        high,
+        medium,
+        "Use the physical 2022 Republic of Cyprus grid, not a market-based residual mix. Track heavy fuel oil "
+        "and diesel separately using the authority's reported fuel and net generation and native UVEK "
+        "combustion inventories. The generators and water and air emissions are technology proxies, not local "
+        "cooling or diesel turbine models. Use the regulator's separate conventional, direct wind and reverse "
+        "flows into transmission. Allocate renewable reverse flow and local supply proportionally after assigning "
+        "reported self-use to PV. The medium-voltage recipe adds local renewables only to the imported "
+        "transmission share. Split measured distribution loss using native Greek voltage proportions.",
+        [
+            "https://www.cera.org.cy/Templates/00001/data/ektheseis/2022_en.pdf#page=76 "
+            "(Fig. 16 physical power flows, behind-the-meter use and grid losses)",
+            "https://www.eac.com.cy/EN/EAC/Sustainability/PublishingImages/Pages/SustainabilityReports/"
+            "EAC%27s%20sustainable%20development%20report_2023.pdf#page=49 (actual fuel use in 2022)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl//pdf/2_Volume2/V2_1_Ch1_Introduction.pdf#page=18 "
+            "(fuel calorific values)",
+        ],
+    )
+    alternatives[rules[1], 2681]["recipe"]["inputs"] = (
+        [
+            {
+                "recipe": alternatives[rules[0], 2681]["recipe_id"],
+                "amount": medium * bulk_to_distribution / distribution_supply,
+            }
+        ]
+        + distributed_renewables(medium * distributed / distribution_supply)
+        + _rail_delivery_stage("medium", medium)
+    )
+    return alternatives
+
+
 def _rail_gas_stack(gas_mj):
     return [
         {
@@ -22502,6 +22587,72 @@ def _rail_gas_stack(gas_mj):
             ("Toluene", 1.5e-09),
         )
     ]
+
+
+def reviewed_brunei_rail_grid():
+    """Separate the public electricity supply from industrial captive power."""
+    # BTR public electricity CO2 (kt), yearbook output (GWh), and UN losses (GWh).
+    public_gwh = 4_389.52
+    full = public_gwh / (public_gwh - 504)
+    # Use only the relative voltage-stage split of the neighbouring native UVEK grid.
+    stages = tuple(map(log, (1.02902424005648, 1.01016104271981, 1.05847021194252)))
+    high, medium = (full ** (stage / fsum(stages)) for stage in stages[:2])
+    # Assign UN diesel input to the public diesel station as an upper estimate.
+    diesel_mj = high * 449 / public_gwh
+    diesel_kwh = diesel_mj * 0.36 / 3.6
+    pv_kwh = high * 1 / public_gwh  # UN main-activity solar, not industrial PV.
+    gas_kwh = high - diesel_kwh - pv_kwh
+    gas_mj = high * (2_940 - 449 * 0.0741) / (public_gwh * 0.056)
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Natural gas, high pressure, at consumer", "MY", "megajoule", gas_mj),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", gas_mj * 2.2e-12),
+            ("Water, decarbonised, at plant", "RER", "kilogram", gas_kwh * 2 * 3.785411784 / 1000),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel_mj),
+            ("Electricity, production mix photovoltaic, at plant", "MY", "kilowatt hour", pv_kwh),
+        )
+    ]
+    generation += _rail_gas_stack(gas_mj)
+    generation.append(
+        {
+            "name": "Heat, waste",
+            "type": "biosphere",
+            "categories": ["air", "urban air close to ground"],
+            "unit": "megajoule",
+            "amount": gas_mj + diesel_mj - 3.6 * (gas_kwh + diesel_kwh),
+        }
+    )
+    return _rail_grid_alternatives(
+        "BN",
+        "Brunei",
+        ("bp-2fbc324851105979", "bp-861c31642b2bf0b4"),
+        generation,
+        high,
+        medium,
+        "Represent grid electricity purchased by rail. Do not carry over coal from the source national mix: "
+        "the coal plant and captive oil and gas generation do not supply the public grid. Infer the public gas "
+        "input from reported direct CO2 after allowing for diesel. The country-average public mix includes the "
+        "small diesel supply to the then-isolated Temburong district, not a physical flow into the main grid. "
+        "Use reported plant production as a proxy for grid injections without adding another station-use factor. "
+        "Assign reported country grid losses to public supply and split them by native Malaysian voltage-stage "
+        "proportions. Use Malaysian gas supply and PV proxies, native gas-turbine infrastructure and per-MJ "
+        "stack factors, and an assumed 36% diesel electrical efficiency. Model open-cycle and documented air-cooled "
+        "plant operation without a wet condenser; treated auxiliary water and gas plant infrastructure and non-CO2 "
+        "combustion emissions are technology proxies, not a plant census.",
+        [
+            "https://cdn.climatepolicyradar.org/navigator/BRN/2024/"
+            "brunei-darussalam-biennial-transparency-report-btr1_c05e66096b7b7f5f59009750620d4612.pdf#page=32 "
+            "(public utilities and captive plant boundary; Table 2.6 and 2.7a public power CO2 and fuel scope)",
+            "https://www.mof.gov.bn/wp-content/uploads/2025/10/BDSYB.pdf#page=166 (public output)",
+            "https://desapublications.un.org/file/21035/download#page=44 (loss, solar and diesel totals)",
+            "https://openjicareport.jica.go.jp/pdf/1000055597.pdf#page=19 (no power imports or exports)",
+            "https://aperc.or.jp/file/2022/9/2/APEC_Energy_Overview_2022.pdf#page=34 (open-cycle fleet)",
+            "https://engx.theiet.org/b/blogs/posts/technical-visit-to-bukit-panggal-power-station (air condenser)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf "
+            "(diesel CO2 factor)",
+        ],
+    )
 
 
 def reviewed_oman_rail_grid():
@@ -23575,6 +23726,8 @@ def reviewed_clic_recipe_alternatives():
     ]
     return {
         **reviewed_rail_grid_pairs(),
+        **reviewed_cyprus_rail_grid(),
+        **reviewed_brunei_rail_grid(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),

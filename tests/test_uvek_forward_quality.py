@@ -9330,6 +9330,8 @@ def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
         "bp-252ec999ee1fc358",
         "bp-4a3ed40ec98ff91d",
         "bp-5fe15d7b5531ffd6",
+        "bp-d04eb50285426fed",
+        "bp-861c31642b2bf0b4",
         "bp-955d8965ef81b908",
         "bp-ce118b23c8f8cd5c",
         "bp-80aa08a836e8caf6",
@@ -9346,6 +9348,8 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
     from scripts.review_clic_supplier_endpoints import (
         reviewed_azerbaijan_rail_grid,
         reviewed_bahrain_rail_grid,
+        reviewed_brunei_rail_grid,
+        reviewed_cyprus_rail_grid,
         reviewed_libya_rail_grid,
         reviewed_nepal_rail_grid,
         reviewed_oman_rail_grid,
@@ -9354,6 +9358,8 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
 
     definitions = {
         **reviewed_rail_grid_pairs(),
+        **reviewed_cyprus_rail_grid(),
+        **reviewed_brunei_rail_grid(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
@@ -9377,8 +9383,38 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         if "medium voltage" in recipe["reference product"]:
             (parent,) = [x for x in recipe["inputs"] if "recipe" in x]
             assert parent["recipe"] == definition["recipe_id"].replace("medium-voltage", "high-voltage")
-            assert parent["amount"] > 1
-            assert not any(x.get("unit") == "kilowatt hour" for x in recipe["inputs"])
+            local = sum(x["amount"] for x in recipe["inputs"] if x.get("unit") == "kilowatt hour")
+            if recipe["location"] == "CY":
+                assert parent["amount"] < 1 < parent["amount"] + local
+                assert local / (parent["amount"] + local) == pytest.approx(383 / 4_616)
+            else:
+                assert parent["amount"] > 1
+                assert local == 0
+        elif recipe["location"] == "CY":
+            inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            conventional = 4_243 / 4_526
+            hfo, diesel = (
+                inputs["Heavy fuel oil, burned in power plant"],
+                inputs["Diesel, burned in diesel-electric generating set"],
+            )
+            assert hfo["unit"] == diesel["unit"] == "megajoule"
+            assert hfo["amount"] == pytest.approx(conventional * 658_640 * 40.4 / 4_170_264)
+            assert diesel["amount"] == pytest.approx(conventional * 320_310 * 43.0 / 4_170_264)
+            renewable = sum(x["amount"] for x in inputs.values() if x["unit"] == "kilowatt hour")
+            assert conventional + renewable == pytest.approx(4_579 / 4_526)
+        elif recipe["location"] == "BN":
+            inputs = {x["name"]: x for x in recipe["inputs"]}
+            pv, gas, diesel = (
+                inputs["Electricity, production mix photovoltaic, at plant"],
+                inputs["Natural gas, high pressure, at consumer"],
+                inputs["Diesel, burned in diesel-electric generating set"],
+            )
+            assert pv["location"] == gas["location"] == "MY"
+            high = pv["amount"] * 4_389.52
+            assert high > 1
+            assert diesel["amount"] / high == pytest.approx(449 / 4_389.52)
+            assert (gas["amount"] * 0.056 + diesel["amount"] * 0.0741) / high == pytest.approx(2_940 / 4_389.52)
+            assert not any("coal" in x["name"].lower() for x in recipe["inputs"])
         elif recipe["location"] not in {"OM", "LY", "AZ", "BH"}:
             assert sum(x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour") > 1
             if recipe["location"] == "TJ":

@@ -29307,6 +29307,24 @@ technology proxies. The medium-voltage loss share is estimated. Only the two
 archived rail purchases receive medium-confidence approval.
 `UNECE, 2022 Kyrgyz electricity balance and trade agreements <https://unece.org/sites/default/files/2023-11/EN_Energy%20Connectivity%20in%20Central%20Asia_V2.pdf#page=98>`_.
 
+The two Cyprus purchases use the physical electricity mix rather than the
+guarantee-of-origin or residual mix. The transmission helper uses separately
+reported heavy fuel oil and diesel consumption. The medium-voltage helper adds
+only renewable generation that remains on the local grid, leaving out on-site
+use and renewable electricity already included in transmission. Fuel and grid
+proxies do not reproduce local engines or cooling. Both approvals are limited to
+the original rail exchanges at medium confidence.
+`Cyprus Energy Regulatory Authority, 2022 grid flows <https://www.cera.org.cy/Templates/00001/data/ektheseis/2022_en.pdf#page=76>`_.
+
+The two Brunei rail purchases use the public electricity supply. The source
+national mix includes coal, but Brunei's coal plant serves an industrial site
+off the public grid. The helpers therefore leave it out, as well as captive
+generation for oil and gas operations, and keep the small public diesel and
+solar contributions. Public power emissions and output anchor the fuel
+estimate. Malaysian gas supply, solar and voltage loss proportions are proxies.
+Both approvals are limited to the archived rail exchanges at medium confidence.
+`Brunei first Biennial Transparency Report <https://cdn.climatepolicyradar.org/navigator/BRN/2024/brunei-darussalam-biennial-transparency-report-btr1_c05e66096b7b7f5f59009750620d4612.pdf#page=32>`__.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,
