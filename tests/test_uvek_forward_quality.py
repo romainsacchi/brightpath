@@ -4619,6 +4619,35 @@ def test_cardboard_packaging_uses_unburned_lpg_without_reopening_the_market():
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_vanadium_steel_air_uses_the_reviewed_six_bar_supply_network():
+    rule_id = "bp-7aa48e4120eb21bf"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (scope,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    air = {**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere"}
+    assert air["amount"] == 0.014422205101856
+    owner = {**identity, "code": scope["code"], "exchanges": [production, air]}
+    doc = foreground().replace(data=[owner])
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == before, result.report.to_json()
+    (converted,) = result.value.data
+    supply = converted["exchanges"][1]
+    assert supply["name"] == "Compressed air, average installation, >30kW, 6 bar gauge, at supply network"
+    assert converted["exchanges"][1]["amount"] == air["amount"]
+    for changed in (
+        {**owner, "code": "unreviewed"},
+        {**owner, "exchanges": [production, {**air, "amount": -air["amount"]}]},
+    ):
+        outside = doc.replace(data=[changed])
+        rejected = execute_background_migration(outside, TARGET, provider, policy)
+        assert not rejected.succeeded and rejected.value is outside
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
 def test_sorted_iron_scrap_accepts_generic_prepared_product_only():
     accepted = ("bp-e4307d9cef13afb5", "bp-327d0c866d27be98", "bp-5035f50ce749863f")
     policy = MigrationPolicy.permissive()

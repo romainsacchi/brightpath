@@ -2825,6 +2825,8 @@ def reviewed_clic_endpoints():
         ),
         # The scoped LPG alternatives carry their own target. Keep the baseline MJ unit factor explicit.
         "bp-aa2e22f8b719163b": {"base_factor_only": 1},
+        # The scoped six-bar air alternative selects the delivered network, not the base compressor outlet.
+        "bp-7aa48e4120eb21bf": {"base_factor_only": 1},
         # Same active mass for the reviewed ferric chloride and sodium cyanide purchases.
         "bp-b735e6a7fd3c5bb9": {"base_factor_only": 1},
         "bp-ba1de44d9cf37e65": {"base_factor_only": 1},

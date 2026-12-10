@@ -340756,14 +340756,165 @@
       }
     },
     "bp-7aa48e4120eb21bf": {
-      "disposition": "reject",
-      "family": "compressed air pressure and delivery basis",
-      "fingerprint": "874386be1d273a548a64fcbd5787fc871f4c05b6151a822a773b1ee510ba5ca8",
-      "reason": "The market supplies usable compressed air from several network and compressor models. The proposed UVEK reference is one power class at the compressor outlet. It would lose the delivered-volume basis and the market configuration.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for compressed air, 600 kPa gauge","compressed air, 600 kPa gauge","RoW","cubic meter"],"inventory_sha256": "3811f363f94348e1bf3a0d58fe156bb25c5673888f1a9f13e511ca2d85499e20","metadata_sha256": "f26371a0d134a794cfaacfa3d936d8fc567320b1e60ac75fdd3f04311995aef8","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "compressed air production, 600 kPa gauge, >30kW, average generation",
+            "compressed air, 600 kPa gauge",
+            "RoW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "1fcd87bbfb1b3e820d50e6904285a4bf63b113a920394e1f688d76cc36904279",
+          "metadata_sha256": "517f5ebf86c58a051c6dbff3466d1cd328d48365cf6eabe8752f3676a287ee76",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 6},"identity": ["Compressed air, best generation, >30kW, 6 bar gauge, at compressor","Compressed air, best generation, >30kW, 6 bar gauge, at compressor","RER","cubic meter"],"inventory_sha256": "e5d617daf3265f8789e37f71e50165315946d7c0270e331d078eaef26ad446b4","metadata_sha256": "08ba8875acaffc81b877e5c465968aef7cd5acff530e85fce5c91b1b2e12b9a8","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "compressed air production, 600 kPa gauge, >30kW, best generation",
+            "compressed air, 600 kPa gauge",
+            "RoW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "8472c3919c65ee483ce8dbb4eb76efc9ef86b4f1bd334ef0c4af54f3b4caae57",
+          "metadata_sha256": "94ccba934e40b560eb72e6c0925ef216dfcdcca34f99f6afa0cae4652033f0cb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "compressed air production, 600 kPa gauge, >30kW, optimized generation",
+            "compressed air, 600 kPa gauge",
+            "RoW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "32f64984999599235f98cc87805f730789d43bdca2ea5390791a723070f1b3dc",
+          "metadata_sha256": "017fdda9cdcf753efe5a2d9ccd4e5f30e2339795d0312cc8cdd7caafa361fb66",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        }
+      ],
+      "disposition": "keep",
+      "family": "network-delivered industrial compressed air at 6 bar gauge",
+      "fingerprint": "0a7a2ea64cc137c86d88b0c0705dc87bc65d160f42d7ecad1f9d984cefe7df35",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC record 1406, publication 4475, exact compressed-air purchase)",
+            "https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/ (600 kPa gauge exchange)",
+            "https://publications.jrc.ec.europa.eu/repository/handle/JRC69967 (inventory references BOF materials and utilities)",
+            "https://esu-services.ch/fileadmin/download/Frischknecht-2008_engineering_080314.pdf#page=17 (6 bar, large compressor and standard-volume basis)",
+            "Exact ecoinvent 3.12 and UVEK 2025 network references and producer checks"
+          ],
+          "exchange_match": {
+            "amount": 0.014422205101856,
+            "comment": "geometric mean of Remus et al. (2013) data range"
+          },
+          "foregrounds": [
+            {
+              "code": "debeef010e9940d31f52d931a7ecb6b2",
+              "identity": [
+                "vanadium pentoxide and unalloyed steel production",
+                "vanadium pentoxide and unalloyed steel",
+                "CN",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The archive records compressed air as a separate 600 kPa gauge demand. Its large-compressor market includes distribution. Reuse the already reviewed UVEK 6 bar gauge supply network on the same normal cubic metre basis, preserving the positive volume and separate process electricity. This replaces a mix of three compressor efficiencies with the native European average installation, including its own power mix, pipework and losses. It is not site-specific Chinese compression or an air conversion at compressor pressure.",
+          "target_witness": {
+            "exchange_counts": {
+              "production": 1,
+              "technosphere": 5
+            },
+            "identity": [
+              "Compressed air, average installation, >30kW, 6 bar gauge, at supply network",
+              "Compressed air, average installation, >30kW, 6 bar gauge, at supply network",
+              "RER",
+              "cubic meter"
+            ],
+            "inventory_sha256": "7bcd6f9cdd8f21bcd4bd0b7ceed905dadb91ee5fb58553f4973a81625005db23",
+            "metadata_sha256": "6727b4339e9d2a7ed1195adb4d5684bc0b05426ff5540203f1f61b4ede363e96",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The compressor outlet remains blocked as a substitute for air delivered through a network. The reviewed native network alternative only covers the exact joint steel and vanadium inventory purchase.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for compressed air, 600 kPa gauge",
+            "compressed air, 600 kPa gauge",
+            "RoW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "3811f363f94348e1bf3a0d58fe156bb25c5673888f1a9f13e511ca2d85499e20",
+          "metadata_sha256": "f26371a0d134a794cfaacfa3d936d8fc567320b1e60ac75fdd3f04311995aef8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Compressed air, best generation, >30kW, 6 bar gauge, at compressor",
+            "Compressed air, best generation, >30kW, 6 bar gauge, at compressor",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "e5d617daf3265f8789e37f71e50165315946d7c0270e331d078eaef26ad446b4",
+          "metadata_sha256": "08ba8875acaffc81b877e5c465968aef7cd5acff530e85fce5c91b1b2e12b9a8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -14794,6 +14794,20 @@ at 8 bar. The compressor mix, electricity and leakage assumptions differ.
 `CLIC carbon-fibre exhaust treatment <https://clic.psi.ch/datasets/carbon-fiber-production-exhaust-gas-treatment-2/versions/1.0.0/>`_,
 `Lai et al., metal supply inventories <https://doi.org/10.1016/j.resconrec.2025.108709>`_.
 
+The joint vanadium and unalloyed-steel inventory (1406) reuses the
+reviewed large-installation UVEK compressed-air network at 6 bar gauge.
+It keeps the archived 0.01442 cubic metres of delivered air and the
+separate electricity demand. The old candidate stopped at the compressor.
+The approved supplier covers compression and on-site distribution,
+including network losses. It uses the European average installation
+and electricity supply in place of the source mix of three compressor
+efficiencies. For the air exchange alone, the EF 3.1 screen changes
+climate change by −51%, water use by −9%, and land use by +47%. These
+are not changes to the full steel inventory. The approval does not cover
+other users of the market or clear the remaining material and waste links.
+`CLIC joint steel and vanadium inventory <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.1/>`_,
+`Frischknecht and Steiner, compressed-air generation and supply <https://esu-services.ch/fileadmin/download/Frischknecht-2008_engineering_080314.pdf#page=17>`_.
+
 The transmission compressor assembly (2042) uses the compressed air,
 metalworking machinery, replacement rubber and used-oil incineration
 from its exact UVEK counterpart. The air is delivered at 7 bar gauge.
