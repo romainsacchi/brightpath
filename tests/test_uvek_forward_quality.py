@@ -217,9 +217,7 @@ def test_manganese_blocks_the_two_wrong_reagents_and_restores_non_sulfidic_dispo
 def test_gypsum_preserves_only_the_reviewed_purchase_and_credit(recipe_id, amount, freight):
     rule_id = "bp-3931a2f1ded65270"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (approved,) = (
-        row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id
-    )
+    (approved,) = (row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id)
     (scope,) = approved["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
     demand = {**rule(rule_id)["source"], **approved["exchange_match"], "type": "technosphere"}
@@ -10044,7 +10042,9 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
                 fuel_oil = inputs["Heavy fuel oil, at regional storage"]["amount"]
                 fossil_co2 = flows["Carbon dioxide, fossil", ("air", "non-urban air or from high stacks")]
                 assert fossil_co2 == pytest.approx(
-                    coal * 22 * 0.0961 + fuel_oil * 40.4 * 0.0774 + inputs["Limestone, crushed, washed"]["amount"] * 0.44
+                    coal * 22 * 0.0961
+                    + fuel_oil * 40.4 * 0.0774
+                    + inputs["Limestone, crushed, washed"]["amount"] * 0.44
                 )
                 waste_heat = flows["Heat, waste", ("air", "urban air close to ground")]
                 coal_output = (coal * 22 + fuel_oil * 40.4 - waste_heat) / 3.6
