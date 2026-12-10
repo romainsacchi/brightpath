@@ -7725,10 +7725,16 @@ The helper combines 0.18 kg of the nitrogen record and 0.46 kg of the
 phosphate record per kilogram of product. These are the two allocated
 shares of one supply chain, not two fertiliser purchases. The helper
 keeps the recorded dose with UVEK's regional delivery model. It does not
-authorize the chemically distinct use as a precursor for vanadium
-phosphate (1410).
+authorize its use as a precursor for vanadium phosphate (1410). The
+latter workbook names diammonium hydrogen phosphate and gives 0.13206 kg,
+the mass of one mole of the pure salt. It selects a Chinese supplier,
+although the archived exchange links to the European market. The
+18-46-0 helper supplies fertiliser by commercial product mass, not a
+mole of pure precursor. Keep the archived dose and leave this separate
+link open for a suitable chemical-grade supply.
 `FAO, commercial diammonium phosphate specification <https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/plantnutrition/fertspecs/en/>`_,
-`Canadian Fuel LCA model, paired nutrient accounting <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_.
+`Canadian Fuel LCA model, paired nutrient accounting <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_,
+`Zhang et al., inventory_chemical row 64 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
 
 The two eucalyptus ethanol variants also use the native loose
 hydrated lime at the archived 0.0677 kg per kilogram of ethanol.
@@ -30667,8 +30673,28 @@ the plant-gate kilograms. Fibre mix, box design, energy, waste and
 recycling allocation differ. The US producer stops at unfolded boxes
 and is not covered by this approval.
 
+The sputtering inventory (1695) buys 0.0177 kg of corrugated boxes per
+square metre. The ecoinvent version migration splits this purchase into
+a US and a rest-of-world share. Only the US share, about 0.00533 kg, uses
+the native mixed-fibre single-wall box as a manufacturing proxy, followed
+by distribution for the empty boxes. The US corrugated product study
+provides the delivery distances and mode shares. Its road leg dominates;
+barge and ocean freight make smaller contributions. Native freight
+models stand in for the US fleets, and the native box does not reproduce
+the US fibre mix or conversion energy. Neither the original mass nor the
+split changes. The helper does not add any transport for the contents of
+the box or its disposal. The old testliner substitute stays blocked.
+Per kilogram of delivered box, the EF 3.1 screen gives 1.16 kg CO₂-eq
+and 0.50 m³ world-equivalent water use for the helper, compared with
+1.27 kg CO₂-eq and 0.39 m³ for the ecoinvent US market. The land-use
+indicator is about half the source value, a difference already present
+in the native box before adding delivery. These are supplier scores,
+not validation of the full sputtering inventory.
+`CLIC selective coating inventory <https://clic.psi.ch/datasets/selective-coating-sputtering/versions/1.0.1/>`_,
+`US corrugated product LCA, section 3.3 and Tables 22 and 24 <https://admin.fibrebox.org/wp-content/uploads/2024/03/2020_LCA-_Full_Report.pdf>`_.
+
 The delivered RoW box market used by the sputtering and battery-grade
-graphite inventories (1695 and 4559) stays blocked. Its lorry and rail
+graphite inventories (1695 and 4559) remains blocked. Its lorry and rail
 delivery totals match the earlier reviewed market in aggregate, but the
 3.12 market has a different regional freight breakdown. The complete
 native box model covers manufacturing and incoming material transport,

@@ -6738,6 +6738,43 @@ def test_paired_forest_ethanol_uses_existing_caustic_soda_and_dry_wood(code, fee
     assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
 
 
+def test_sputtering_us_box_preserves_reviewed_share_and_final_delivery():
+    rule_id = "bp-333938424ea1d662"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    assert purchase["amount"] == pytest.approx(0.0053295533997533015)
+    record = {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, purchase]}
+    original = foreground().replace(data=[record])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    converted = execute_background_migration(original, TARGET, provider, policy)
+    assert converted.succeeded, converted.report.to_json()
+    result = {item["code"]: item for item in converted.value.data}
+    link = result[owner["code"]]["exchanges"][1]
+    assert link["amount"] == purchase["amount"]
+    box_inputs = result[link["input"][1]]["exchanges"][1:]
+    assert [item["name"] for item in box_inputs] == [
+        "Packaging, corrugated board, mixed fibre, single wall, at plant",
+        "Transport, freight, lorry, fleet average",
+        "Transport, barge",
+        "Transport, transoceanic freight ship",
+    ]
+    assert [item["amount"] for item in box_inputs] == pytest.approx([1, 0.255232, 0.00016, 0.003067])
+    assert [item["unit"] for item in box_inputs] == ["kilogram"] + ["ton kilometer"] * 3
+    assert original.data[0]["exchanges"][1] == purchase
+    for changed in (
+        {**record, "code": "unreviewed-us-box"},
+        {**record, "exchanges": [record["exchanges"][0], {**purchase, "amount": 0.0177}]},
+    ):
+        outside = original.replace(data=[changed])
+        blocked = execute_background_migration(outside, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is outside and not blocked.report.changes
+        assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
+
+
 def test_diammonium_phosphate_uses_both_native_nutrient_shares_once():
     rule_id = "bp-1a584938c62a256a"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

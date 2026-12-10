@@ -146564,14 +146564,80 @@
       }
     },
     "bp-333938424ea1d662": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "corrugated-board base paper",
-      "fingerprint": "abbef1326b2288e2fad1605ecc2cc073d13500c2bf08b52b526716e00ff40b62",
-      "reason": "The source supplies finished corrugated boxes. UVEK supplies testliner, one of the papers used to make corrugated board. The rule would remove the other paper layers, corrugation and box forming.",
+      "fingerprint": "fa19b185ab2e32c058d061bf12c67dbe17ea7fbf77a0818cf3a8f172a4884005",
+      "reason": "The source supplies finished corrugated boxes. UVEK supplies testliner, one of the papers used to make corrugated board. The rule would remove the other paper layers, corrugation and box forming. The testliner target remains blocked. Only the exact US share in the sputtering purchase can use the independently documented delivered box helper.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 1695, exact corrugated box purchase)",
+            "https://admin.fibrebox.org/wp-content/uploads/2024/03/2020_LCA-_Full_Report.pdf (2020 US corrugated product LCA, section 3.3, Table 22 and Table 24: corrugated product to use)",
+            "Exact UVEK 2025 mixed-fibre box-converting and freight inventories"
+          ],
+          "exchange_match": {
+            "amount": 0.0053295533997533015,
+            "comment": null
+          },
+          "fingerprint": "eea0f284d8bd4f6a88743919f9505c10ec9a506a00629a80a63df21a00791f9d",
+          "foregrounds": [
+            {
+              "code": "075d7c21e2b31e77b311f3a7b253da97",
+              "identity": [
+                "selective coating, sputtering",
+                "Selective coating, sputtering",
+                "GLO",
+                "square meter"
+              ]
+            }
+          ],
+          "reason": "The 3.8 box purchase in CLIC 1695 splits into US and rest-of-world supply during version migration. For the US share only, use the native European mixed-fibre, single-wall box inventory, including paper manufacture, corrugation and box converting. Its fibre mix and production energy are proxies. Add the US industry study's empty-product distribution by lorry, barge and ship, using native transport inventories as fleet proxies. Keep the migrated kilograms and exclude filled-product shipping and box end of life. The geography is a modelled supply share, not evidence of a US vendor.",
+          "recipe_id": "clic-sputtering-us-delivered-corrugated-box"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for corrugated board box","corrugated board box","US","kilogram"],"inventory_sha256": "e4ca760e65fe629391ae16d2deb575e293aa59f544902b187d044cedc040828a","metadata_sha256": "df20ccb21b5a885c696fd6b44f4770ac0ccf5e6afafaeff885520bf3ab3e6e1a","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for corrugated board box",
+            "corrugated board box",
+            "US",
+            "kilogram"
+          ],
+          "inventory_sha256": "e4ca760e65fe629391ae16d2deb575e293aa59f544902b187d044cedc040828a",
+          "metadata_sha256": "df20ccb21b5a885c696fd6b44f4770ac0ccf5e6afafaeff885520bf3ab3e6e1a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 100,"production": 1,"technosphere": 38},"identity": ["Corrugated board base paper, testliner, at plant","Corrugated board base paper, testliner, at plant","RER","kilogram"],"inventory_sha256": "b35c6e44e1ad57963ce143e4fb7951a9a517a701add357e1e045a725f69085d2","metadata_sha256": "6abe95de6ec7118408484e7dfb146cfb33992ac82551ccd04244f306221859db","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 100,
+            "production": 1,
+            "technosphere": 38
+          },
+          "identity": [
+            "Corrugated board base paper, testliner, at plant",
+            "Corrugated board base paper, testliner, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "b35c6e44e1ad57963ce143e4fb7951a9a517a701add357e1e045a725f69085d2",
+          "metadata_sha256": "6abe95de6ec7118408484e7dfb146cfb33992ac82551ccd04244f306221859db",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

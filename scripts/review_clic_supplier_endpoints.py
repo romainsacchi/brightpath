@@ -18820,6 +18820,14 @@ def reviewed_clic_endpoints():
         "Only the delivered anhydrous pyrophosphate recipe is approved for the reviewed nickel exchanges.",
         "evidence": ["Exact 3.12 and UVEK 2025 positive chemical reference outputs"],
     }
+    reviews["bp-333938424ea1d662"] = {
+        "target": _native("Corrugated board base paper, testliner, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": "Verify the positive kilogram references only. Testliner is not a finished box. "
+        "Only the documented delivered-box alternative is approved for the reviewed US share.",
+        "evidence": ["Exact 3.12 and UVEK 2025 positive packaging-material reference outputs"],
+    }
     reviews["bp-375f0e7086f58d48"] = {
         "target": _native("Thermoforming, with calendering", "RER", "kilogram"),
         "factor": 1,
@@ -24691,6 +24699,49 @@ def _reviewed_graphite_purification_effluent():
     }
 
 
+def _reviewed_sputtering_us_box():
+    """Represent the US share of the archived box purchase with independent delivery data."""
+    reason = (
+        "The 3.8 box purchase in CLIC 1695 splits into US and rest-of-world supply during version migration. "
+        "For the US share only, use the native European mixed-fibre, single-wall box inventory, including "
+        "paper manufacture, corrugation and box converting. Its fibre mix and production energy are proxies. "
+        "Add the US industry study's empty-product distribution by lorry, barge and ship, using native "
+        "transport inventories as fleet proxies. Keep the migrated kilograms and exclude filled-product "
+        "shipping and box end of life. The geography is a modelled supply share, not evidence of a US vendor."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 1695, exact corrugated box purchase)",
+        "https://admin.fibrebox.org/wp-content/uploads/2024/03/2020_LCA-_Full_Report.pdf "
+        "(2020 US corrugated product LCA, section 3.3, Table 22 and Table 24: corrugated product to use)",
+        "Exact UVEK 2025 mixed-fibre box-converting and freight inventories",
+    ]
+    native_box = "Packaging, corrugated board, mixed fibre, single wall, at plant"
+    return {
+        "recipe_id": "clic-sputtering-us-delivered-corrugated-box",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Corrugated board box, mixed fibre, US delivery scenario",
+            "reference product": "corrugated board box",
+            "location": "US",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(native_box, "RER", "kilogram"), "type": "technosphere", "amount": 1},
+                *(
+                    {**_native(name, location, "ton kilometer"), "type": "technosphere", "amount": share * km / 1000}
+                    for name, location, share, km in (
+                        ("Transport, freight, lorry, fleet average", "RER", 0.997, 256),
+                        ("Transport, barge", "RER", 0.002, 80),
+                        ("Transport, transoceanic freight ship", "OCE", 0.001, 3067),
+                    )
+                ),
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -25145,6 +25196,7 @@ def reviewed_clic_recipe_alternatives():
             },
         },
         ("bp-aaad45c466e08242", 4714): _reviewed_cerro_matoso_dolime(),
+        ("bp-333938424ea1d662", 1695): _reviewed_sputtering_us_box(),
         **dict.fromkeys(
             ((rid, 4498) for rid in ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")),
             reviewed_chile_copper_coal_delivery(),
