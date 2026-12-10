@@ -9927,6 +9927,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_niger_rail_grid,
         reviewed_oman_rail_grid,
         reviewed_rail_grid_pairs,
+        reviewed_republic_of_the_congo_rail_grid,
         reviewed_sri_lanka_rail_grid,
     )
 
@@ -9939,6 +9940,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_gabon_rail_grid(),
         **reviewed_mauritius_rail_grid(),
         **reviewed_niger_rail_grid(),
+        **reviewed_republic_of_the_congo_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -10003,6 +10005,21 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "CG":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            stage = log(1.04321655875448) / log(1.04321655875448 * 1.01519091598406 * 1.08913377604687)
+            retained = 3_307.841 - 226.849
+            scale = (1 / (1 - 0.0777)) ** stage / (retained + 11.320)
+            domestic = retained / (451.074 + 646.722 + 2175.778)
+            gas_kwh = scale * domestic * 2175.778
+            assert inputs["Electricity, hydropower, at reservoir power plant"] == pytest.approx(
+                scale * domestic * 646.722
+            )
+            assert inputs["Electricity, hydropower, at run-of-river power plant with reservoir"] == pytest.approx(
+                scale * (domestic * 451.074 + 11.320)
+            )
+            assert inputs["Natural gas, at production offshore"] == pytest.approx(gas_kwh * 3.6 / (0.34 * 36))
+            assert inputs["Gas turbine, 10MWe, at production plant"] == pytest.approx(gas_kwh / (10_000 * 150_000))
         elif recipe["location"] == "NE":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             delivered = 1_412_620

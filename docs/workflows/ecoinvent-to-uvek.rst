@@ -29742,6 +29742,18 @@ Only the two archived rail purchases are approved, at medium confidence.
 `NIGELEC 2022 activity report, pp. 30–38, mirrored copy <https://fr.scribd.com/document/1077953370/MOK-103202>`__,
 `World Bank, North Core interconnector and Kainji supply <https://documents1.worldbank.org/curated/en/432331541438685373/pdf/north-core-interconnector-pad-p162933-board-oct11-10122018-636768792806163856.pdf#page=28>`__.
 
+The Republic of the Congo rail exchanges use the 2022 public supply.
+The helpers distinguish Imboulou reservoir hydro, Moukoukoulou river
+hydro and Côte Matève open-cycle gas generation. The model subtracts
+exports to the Democratic Republic of the Congo from domestic supply
+in proportion to production and adds the much smaller Inga imports.
+Fuel use is estimated from the turbine design. The model uses
+technical grid losses, with the split by voltage estimated, and
+excludes losses from billing. Only the two archived rail purchases
+are approved, at medium confidence.
+`Ministry of Finance, 2022 generation and bilateral electricity flows <https://www.unicongo.cg/wp-content/uploads/2024/10/Bilan-Congo-1958-2023.pdf#page=168>`__,
+`Ministry of Finance, Côte Matève open-cycle turbines <https://www.finances.gouv.cg/fr/articles/visite-de-la-centrale-%C3%A9lectrique-du-congo>`__.
+
 The Angolan rail purchases use the 2022 public grid. Hydropower supplied
 about 82% of public generation. The helpers distinguish Cambambe's
 run-of-river stations from the large storage reservoirs, and use the

@@ -18988,6 +18988,8 @@ def reviewed_clic_endpoints():
         ("bp-23cf8c8ff561e8e2", "medium", "CH"),
         ("bp-b4c32c48bb56c88d", "high", "CH"),
         ("bp-a1dd26576539f6b7", "medium", "CH"),
+        ("bp-e7509886bd1d82a8", "high", "CH"),
+        ("bp-5c016f108a069b41", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23284,6 +23286,78 @@ def reviewed_niger_rail_grid():
     return alternatives
 
 
+def reviewed_republic_of_the_congo_rail_grid():
+    """Use public production and bilateral trade rather than total national fuel accounts."""
+    moukoukoulou, imboulou, cote_mateve = 451.074, 646.722, 2_175.778
+    # Distribute exports and the unassigned remainder pro rata across named public production.
+    retained = 3_307.841 - 226.849
+    inga = 11.320
+    retain_scale = retained / fsum((moukoukoulou, imboulou, cote_mateve))
+    stages = tuple(map(log, (1.04321655875448, 1.01519091598406, 1.08913377604687)))
+    full = 1 / (1 - 0.0777)
+    high, medium = (full ** (stage / fsum(stages)) for stage in stages[:2])
+    scale = high / (retained + inga)
+    gas_kwh = scale * retain_scale * cote_mateve
+    gas_mj = gas_kwh * 3.6 / 0.34
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Electricity, hydropower, at reservoir power plant", "BR", "kilowatt hour", scale * retain_scale * imboulou),
+            (
+                "Electricity, hydropower, at run-of-river power plant with reservoir",
+                "RER",
+                "kilowatt hour",
+                scale * (retain_scale * moukoukoulou + inga),
+            ),
+            ("Natural gas, at production offshore", "AO", "cubic meter", gas_mj / 36),
+            ("Gas turbine, 10MWe, at production plant", "RER", "unit", gas_kwh / (10_000 * 150_000)),
+        )
+    ]
+    generation += _rail_gas_stack(gas_mj) + [
+        {
+            "name": "Heat, waste",
+            "type": "biosphere",
+            "categories": ["air", "non-urban air or from high stacks"],
+            "unit": "megajoule",
+            "amount": gas_mj - 3.6 * gas_kwh,
+        }
+    ]
+    return _rail_grid_alternatives(
+        "CG",
+        "Republic of the Congo",
+        ("bp-e7509886bd1d82a8", "bp-5c016f108a069b41"),
+        generation,
+        high,
+        medium,
+        "Use the ministry's public electricity balance, not the wider national combustible-fuel total. "
+        "Allocate exported power and the small unassigned production balance in proportion to the reported "
+        "generation. Represent documented Inga purchases separately before normalising the remaining supply. "
+        "Use reservoir hydro for Imboulou and river hydro with limited storage for Moukoukoulou and Inga. "
+        "Represent Côte Matève's open-cycle turbines with 34% electrical efficiency as a model benchmark, "
+        "not reported fuel use. Use native Gulf of Guinea offshore gas and turbine equipment proxies, "
+        "without avoided flaring credits. Local gas processing, stack measurements, auxiliary cooling "
+        "water and collection losses are not represented. Base waste heat on the open-cycle energy "
+        "balance, not a heat-recovery system. Split the public technical-loss estimate using the native "
+        "South African stage proportions and exclude nontechnical billing losses.",
+        [
+            "https://www.unicongo.cg/wp-content/uploads/2024/10/Bilan-Congo-1958-2023.pdf#page=168 "
+            "(Ministry of Finance, production and cross-border trade in 2022)",
+            "https://sgg.cg/JO/2023/congo-jo-2023-28.pdf#page=14 (Inga cross-border corridor)",
+            "https://rccdams.co.uk/dams/imboulou/?page=6 (Imboulou storage)",
+            "https://www.gem.wiki/Moukoukoulou_hydroelectric_plant (Moukoukoulou hydro technology)",
+            "https://www.finances.gouv.cg/fr/articles/visite-de-la-centrale-%C3%A9lectrique-du-congo "
+            "(open-cycle equipment at Côte Matève)",
+            "https://www.unicongo.cg/wp-content/uploads/2021/04/J-ECO-17-1.pdf#page=33 (V94.2 turbine family)",
+            "https://www.ansaldoenergia.com/fileadmin/Brochure/AnsaldoEnergia-HeavydutyGasTurbine-20220907.pdf#page=2 "
+            "(manufacturer simple-cycle performance benchmark)",
+            "https://fichiers.itie.cg/Rapport%20ITIE%20Congo%202022_"
+            "%28Version%20finale%20sign%C3%A9e%2017%2012%2024%29.pdf#page=70 (2022 Marine XII gas supply)",
+            "https://fr.scribd.com/document/1071915031/RAPPORTETUDECNEF-MARS2026-2 "
+            "(CNEF 2026, table 13, 2022 technical losses)",
+        ],
+    )
+
+
 def reviewed_cameroon_rail_grid():
     """Represent Cameroon's public power supply using independent utility and fuel accounts."""
     # CTR public utility output by source (GWh), excluding the wider UN autoproducer balance.
@@ -26095,6 +26169,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_gabon_rail_grid(),
         **reviewed_mauritius_rail_grid(),
         **reviewed_niger_rail_grid(),
+        **reviewed_republic_of_the_congo_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

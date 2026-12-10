@@ -256601,14 +256601,89 @@
       }
     },
     "bp-5c016f108a069b41": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "bcf95f1559dc8b7da2cc68e1a67e7bdb72cd44f4ee07ca8957d07ce75009582d",
-      "reason": "The source supplies the CG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "769dd9c93e92d574e73a80f6e19c0fd93487614f908aa79cee57abffd129badc",
+      "reason": "The source supplies the CG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.unicongo.cg/wp-content/uploads/2024/10/Bilan-Congo-1958-2023.pdf#page=168 (Ministry of Finance, production and cross-border trade in 2022)",
+            "https://sgg.cg/JO/2023/congo-jo-2023-28.pdf#page=14 (Inga cross-border corridor)",
+            "https://rccdams.co.uk/dams/imboulou/?page=6 (Imboulou storage)",
+            "https://www.gem.wiki/Moukoukoulou_hydroelectric_plant (Moukoukoulou hydro technology)",
+            "https://www.finances.gouv.cg/fr/articles/visite-de-la-centrale-%C3%A9lectrique-du-congo (open-cycle equipment at Côte Matève)",
+            "https://www.unicongo.cg/wp-content/uploads/2021/04/J-ECO-17-1.pdf#page=33 (V94.2 turbine family)",
+            "https://www.ansaldoenergia.com/fileadmin/Brochure/AnsaldoEnergia-HeavydutyGasTurbine-20220907.pdf#page=2 (manufacturer simple-cycle performance benchmark)",
+            "https://fichiers.itie.cg/Rapport%20ITIE%20Congo%202022_%28Version%20finale%20sign%C3%A9e%2017%2012%2024%29.pdf#page=70 (2022 Marine XII gas supply)",
+            "https://fr.scribd.com/document/1071915031/RAPPORTETUDECNEF-MARS2026-2 (CNEF 2026, table 13, 2022 technical losses)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 5.818885325175847e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "e13f0f8316682946b791a820191884cbcc11e1f307f7c60bfe6ffec600df0c79",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the ministry's public electricity balance, not the wider national combustible-fuel total. Allocate exported power and the small unassigned production balance in proportion to the reported generation. Represent documented Inga purchases separately before normalising the remaining supply. Use reservoir hydro for Imboulou and river hydro with limited storage for Moukoukoulou and Inga. Represent Côte Matève's open-cycle turbines with 34% electrical efficiency as a model benchmark, not reported fuel use. Use native Gulf of Guinea offshore gas and turbine equipment proxies, without avoided flaring credits. Local gas processing, stack measurements, auxiliary cooling water and collection losses are not represented. Base waste heat on the open-cycle energy balance, not a heat-recovery system. Split the public technical-loss estimate using the native South African stage proportions and exclude nontechnical billing losses. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-cg-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","CG","kilowatt hour"],"inventory_sha256": "cb33377ec24cea809206901f71b12bd1d68bdf383ecd2c00c8c3661c06a014e4","metadata_sha256": "f9356305726b3e3a177893ae3111fa5e2c05f1c545debd8c82850415b43aed31","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "CG",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "cb33377ec24cea809206901f71b12bd1d68bdf383ecd2c00c8c3661c06a014e4",
+          "metadata_sha256": "f9356305726b3e3a177893ae3111fa5e2c05f1c545debd8c82850415b43aed31",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -625455,14 +625530,89 @@
       }
     },
     "bp-e7509886bd1d82a8": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "5f29cc8f41964c4bfc361b3cedf36e886baef337e12bee630063d96957fd4c5b",
-      "reason": "The source supplies the CG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "f59317b16285ceb6cc120657679293f3716b1f694fc821833928169a7a283e31",
+      "reason": "The source supplies the CG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.unicongo.cg/wp-content/uploads/2024/10/Bilan-Congo-1958-2023.pdf#page=168 (Ministry of Finance, production and cross-border trade in 2022)",
+            "https://sgg.cg/JO/2023/congo-jo-2023-28.pdf#page=14 (Inga cross-border corridor)",
+            "https://rccdams.co.uk/dams/imboulou/?page=6 (Imboulou storage)",
+            "https://www.gem.wiki/Moukoukoulou_hydroelectric_plant (Moukoukoulou hydro technology)",
+            "https://www.finances.gouv.cg/fr/articles/visite-de-la-centrale-%C3%A9lectrique-du-congo (open-cycle equipment at Côte Matève)",
+            "https://www.unicongo.cg/wp-content/uploads/2021/04/J-ECO-17-1.pdf#page=33 (V94.2 turbine family)",
+            "https://www.ansaldoenergia.com/fileadmin/Brochure/AnsaldoEnergia-HeavydutyGasTurbine-20220907.pdf#page=2 (manufacturer simple-cycle performance benchmark)",
+            "https://fichiers.itie.cg/Rapport%20ITIE%20Congo%202022_%28Version%20finale%20sign%C3%A9e%2017%2012%2024%29.pdf#page=70 (2022 Marine XII gas supply)",
+            "https://fr.scribd.com/document/1071915031/RAPPORTETUDECNEF-MARS2026-2 (CNEF 2026, table 13, 2022 technical losses)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 3.981284446926821e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "21414bca5b22310aa079816030c719779f4fd85f4354e6593268db06b471c4e4",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the ministry's public electricity balance, not the wider national combustible-fuel total. Allocate exported power and the small unassigned production balance in proportion to the reported generation. Represent documented Inga purchases separately before normalising the remaining supply. Use reservoir hydro for Imboulou and river hydro with limited storage for Moukoukoulou and Inga. Represent Côte Matève's open-cycle turbines with 34% electrical efficiency as a model benchmark, not reported fuel use. Use native Gulf of Guinea offshore gas and turbine equipment proxies, without avoided flaring credits. Local gas processing, stack measurements, auxiliary cooling water and collection losses are not represented. Base waste heat on the open-cycle energy balance, not a heat-recovery system. Split the public technical-loss estimate using the native South African stage proportions and exclude nontechnical billing losses. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-cg-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["market for electricity, high voltage","electricity, high voltage","CG","kilowatt hour"],"inventory_sha256": "d49fe0cd6acf1a3ae23f419534fcb5d9b885453c150c7a845bc061948ba29714","metadata_sha256": "9a84e13d6127ea2966fe2fba6da523e286a2690afcd99b685bd3c874684536fa","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "CG",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "d49fe0cd6acf1a3ae23f419534fcb5d9b885453c150c7a845bc061948ba29714",
+          "metadata_sha256": "9a84e13d6127ea2966fe2fba6da523e286a2690afcd99b685bd3c874684536fa",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
