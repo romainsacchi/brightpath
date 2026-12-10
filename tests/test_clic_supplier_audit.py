@@ -2362,6 +2362,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         1411,
         1412,
         1414,
+        1695,
         2060,
         3822,
         3825,
@@ -2402,7 +2403,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 119
+    assert len(reviews) == 122
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -2436,6 +2437,9 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
             target[2] = "CH"
             invalid = {**review, "links": [{**link, "supplier_identity": target}]}
             assert not reviewed_exchange_edits(dataset, source, proof={"background_supplier_corrections": [invalid]})
+            if exchange["name"].startswith("treatment of "):
+                formula = {**dataset, "exchanges": [{**exchange, "formula": "mass"}]}
+                assert not prepare_clic_foregrounds([formula], source)
         if not exchange["amount"]:
             formula_exchange = {**dataset, "exchanges": [{**exchange, "formula": "mass"}]}
             assert not prepare_clic_foregrounds([formula_exchange], source)
@@ -2676,7 +2680,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4010, 6211, [21], ["spent carbon reactivation service"]),
         (4011, 6212, [17], ["spent carbon reactivation service"]),
         (4013, 6214, [19], ["spent carbon reactivation service"]),
-        (1695, 4748, [16], ["cut-off reference is negative"]),
         (4014, 6215, [13], ["spent carbon reactivation service"]),
         (4015, 6216, [13], ["spent carbon reactivation service"]),
         (4277, 6478, [57, 93], ["solid thermoplastic polyurethane", "aggregate takes absolute values"]),

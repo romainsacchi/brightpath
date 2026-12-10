@@ -30686,6 +30686,20 @@ own materials, energy and emissions.
 `Original sputtering inventory, Table 10-3, columns 11 and 12 <https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117>`_,
 `CLIC selective coating inventory <https://clic.psi.ch/datasets/selective-coating-sputtering/versions/1.0.1/>`_.
 
+The same table specifies tin at European regional storage and three
+Swiss treatment services. The archived 0.00862 kg tin input now uses the
+native regional supply. The 0.00341 kg of wet municipal waste goes to
+incineration, the 0.000773 kg of spent oil goes to hazardous-waste
+incineration, and 0.000227 m³ of wastewater goes to class 2 sewage
+treatment. The archived waste rows are positive even though their
+ecoinvent references are negative. BrightPath corrects those three
+exact rows before the version migration, then expresses them as positive
+UVEK treatment demands. The seven regional shares arising from the
+municipal waste split together preserve the one original quantity. They
+do not use the separate landfill approval for fuel distribution. No
+material inputs, releases or additional freight are added.
+`Original sputtering inventory, Table 10-3, tin and treatment columns <https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117>`_.
+
 The Chinese synthetic graphite inventory (4559) does buy finished
 corrugated boxes. The helper uses the native single-wall mixed-fibre box
 and a 10 km local freight proxy from a Chinese graphite-products plant.

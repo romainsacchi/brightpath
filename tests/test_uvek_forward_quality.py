@@ -6775,6 +6775,67 @@ def test_sputtering_restores_factory_gate_paper_and_board_after_box_market_split
         assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
 
 
+def test_sputtering_restores_documented_treatment_demands_and_regional_tin():
+    data = {
+        "name": "selective coating, sputtering",
+        "reference product": "Selective coating, sputtering",
+        "location": "GLO",
+        "unit": "square meter",
+    }
+    demands = [
+        ("market for municipal solid waste", "municipal solid waste", "kilogram", 0.00341),
+        ("tin production", "tin", "kilogram", 0.00862),
+        ("treatment of waste mineral oil, hazardous waste incineration", "waste mineral oil", "kilogram", 0.000773),
+        (
+            "treatment of wastewater, from residence, capacity 1.1E10l/year",
+            "wastewater, from residence",
+            "cubic meter",
+            0.000227,
+        ),
+    ]
+    exchanges = [
+        {
+            "name": name,
+            "reference product": product,
+            "location": "RoW",
+            "unit": unit,
+            "amount": amount,
+            "database": "lci-buses",
+            "type": "technosphere",
+        }
+        for name, product, unit, amount in demands
+    ]
+    record = {
+        **data,
+        "code": "075d7c21e2b31e77b311f3a7b253da97",
+        "exchanges": [{**data, "type": "production", "amount": 1}, *exchanges],
+    }
+    profile = BackgroundContext(TechnosphereProfile("ecoinvent", "3.8", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[record], context=InventoryContext(FormatProfile("brightway_excel"), profile))
+    before = deepcopy(doc.data)
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    assert doc.data == before
+    (converted,) = result.value.data
+    totals = {}
+    for exchange in converted["exchanges"][1:]:
+        key = (exchange["name"], exchange["location"], exchange["unit"])
+        assert exchange["amount"] > 0
+        totals[key] = totals.get(key, 0) + exchange["amount"]
+    assert totals == pytest.approx(
+        {
+            ("Disposal, municipal solid waste, 22.9% water, to municipal incineration", "CH", "kilogram"): 0.00341,
+            ("Tin, at regional storage", "RER", "kilogram"): 0.00862,
+            ("Disposal, used mineral oil, 10% water, to hazardous waste incineration", "CH", "kilogram"): 0.000773,
+            ("Treatment, sewage, to wastewater treatment, class 2", "CH", "cubic meter"): 0.000227,
+        }
+    )
+    other = doc.replace(data=[{**record, "code": "unreviewed-sputtering"}])
+    blocked = execute_background_migration(other, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+
+
 def test_graphite_box_reuses_finished_box_and_local_delivery():
     rule_id = "bp-0983209c5d8a55bf"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

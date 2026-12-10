@@ -223,8 +223,15 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
                 continue
             if review.get("restore_treatment_demand") is True:
                 direct_treatment = archived < 0 and target[0].startswith("treatment of ")
-                waste_market = archived > 0 and tuple(target) == identity and target[0].startswith("market for ")
-                if corrected != -archived or target[3] != identity[3] or not (direct_treatment or waste_market):
+                negative_reference = (
+                    archived > 0
+                    and tuple(target) == identity
+                    and (
+                        target[0].startswith("market for ")
+                        or (target[0].startswith("treatment of ") and not exchange.get("formula"))
+                    )
+                )
+                if corrected != -archived or target[3] != identity[3] or not (direct_treatment or negative_reference):
                     continue
             elif archived * corrected <= 0:
                 continue

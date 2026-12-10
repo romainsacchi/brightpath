@@ -3,6 +3,132 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for municipal solid waste",
+        "municipal solid waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0.00341,
+      "archived_amount_sign": 1,
+      "restore_treatment_demand": true,
+      "corrected_amount": -0.00341,
+      "basis": "The original table specifies Swiss municipal incineration for wet mixed waste at 22.9% water. Preserve the demand's magnitude and record it as negative against the cut-off waste reference before migration, so UVEK receives a positive treatment demand. The original quantity is not a byproduct credit.",
+      "links": [
+        {
+          "consumer_id": 1695,
+          "consumer_publication": 4748,
+          "exchange_index": 9,
+          "archived_database": "lci-buses",
+          "archived_comment": null,
+          "supplier_identity": [
+            "market for municipal solid waste",
+            "municipal solid waste",
+            "RoW",
+            "kilogram"
+          ],
+          "runtime_owner": {
+            "code": "075d7c21e2b31e77b311f3a7b253da97",
+            "identity": [
+              "selective coating, sputtering",
+              "Selective coating, sputtering",
+              "GLO",
+              "square meter"
+            ],
+            "source_version": "3.8"
+          }
+        }
+      ],
+      "evidence": [
+        "https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117 (Table 10-3, original sputtering inputs and treatment demands)",
+        "https://zenodo.org/records/24278693 (CLIC record 1695, exact archived exchanges)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "treatment of waste mineral oil, hazardous waste incineration",
+        "waste mineral oil",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0.000773,
+      "archived_amount_sign": 1,
+      "restore_treatment_demand": true,
+      "corrected_amount": -0.000773,
+      "basis": "The original table specifies Swiss hazardous waste incineration for spent oil at 10% water. Preserve the demand's magnitude and record it as negative against the cut-off waste reference before migration, so UVEK receives a positive treatment demand. The original quantity is not a byproduct credit.",
+      "links": [
+        {
+          "consumer_id": 1695,
+          "consumer_publication": 4748,
+          "exchange_index": 16,
+          "archived_database": "lci-buses",
+          "archived_comment": null,
+          "supplier_identity": [
+            "treatment of waste mineral oil, hazardous waste incineration",
+            "waste mineral oil",
+            "RoW",
+            "kilogram"
+          ],
+          "runtime_owner": {
+            "code": "075d7c21e2b31e77b311f3a7b253da97",
+            "identity": [
+              "selective coating, sputtering",
+              "Selective coating, sputtering",
+              "GLO",
+              "square meter"
+            ],
+            "source_version": "3.8"
+          }
+        }
+      ],
+      "evidence": [
+        "https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117 (Table 10-3, original sputtering inputs and treatment demands)",
+        "https://zenodo.org/records/24278693 (CLIC record 1695, exact archived exchanges)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "treatment of wastewater, from residence, capacity 1.1E10l/year",
+        "wastewater, from residence",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount": 0.000227,
+      "archived_amount_sign": 1,
+      "restore_treatment_demand": true,
+      "corrected_amount": -0.000227,
+      "basis": "The original table specifies Swiss class 2 sewage treatment, with collection from the property. Preserve the demand's magnitude and record it as negative against the cut-off waste reference before migration, so UVEK receives a positive treatment demand. The original quantity is not a byproduct credit.",
+      "links": [
+        {
+          "consumer_id": 1695,
+          "consumer_publication": 4748,
+          "exchange_index": 17,
+          "archived_database": "lci-buses",
+          "archived_comment": null,
+          "supplier_identity": [
+            "treatment of wastewater, from residence, capacity 1.1E10l/year",
+            "wastewater, from residence",
+            "RoW",
+            "cubic meter"
+          ],
+          "runtime_owner": {
+            "code": "075d7c21e2b31e77b311f3a7b253da97",
+            "identity": [
+              "selective coating, sputtering",
+              "Selective coating, sputtering",
+              "GLO",
+              "square meter"
+            ],
+            "source_version": "3.8"
+          }
+        }
+      ],
+      "evidence": [
+        "https://www.izt.de/media/2022/10/IZT_WB97-1.pdf#page=117 (Table 10-3, original sputtering inputs and treatment demands)",
+        "https://zenodo.org/records/24278693 (CLIC record 1695, exact archived exchanges)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for transport, freight, sea, ferry",
         "transport, freight, sea, ferry",
         "GLO",
@@ -7682,39 +7808,6 @@
         "https://doi.org/10.1007/s11367-021-01925-x (supplementary Table S4, generic solid waste landfill pathway)",
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (municipal solid waste deposition at the baseline amount)",
         "https://zenodo.org/records/15075067 (RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 39)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "treatment of waste mineral oil, hazardous waste incineration",
-        "waste mineral oil",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount": 0.000773,
-      "archived_amount_sign": 1,
-      "basis": "The archived spent lubricant is a positive exchange against a treatment route whose cut-off reference is negative. It is not a second fresh lubricant purchase. Confirm the foreground sign before conversion to the positive native UVEK treatment demand.",
-      "links": [
-        {
-          "consumer_id": 1695,
-          "consumer_publication": 4748,
-          "exchange_index": 16,
-          "archived_database": "lci-buses",
-          "runtime_owner": {
-            "code": "075d7c21e2b31e77b311f3a7b253da97",
-            "identity": [
-              "selective coating, sputtering",
-              "Selective coating, sputtering",
-              "GLO",
-              "square meter"
-            ],
-            "source_version": "3.8"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693 (CLIC record 1695, selective coating, paired oil input and waste rows)",
-        "https://doi.org/10.1007/s11367-015-0986-4 (study linked by the archived sputtering inventory)"
       ]
     },
     {
