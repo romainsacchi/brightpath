@@ -18774,6 +18774,10 @@ def reviewed_clic_endpoints():
         ("bp-5f603bb48862d872", "medium", "CH"),
         ("bp-08d8c259738477bb", "high", "CH"),
         ("bp-76a93ba6f52c0e8f", "medium", "GLO"),
+        ("bp-11ce2e6d1712d4e9", "high", "CH"),
+        ("bp-d8060f4fdb01d890", "medium", "CH"),
+        ("bp-a3cc6435e8c53853", "high", "CH"),
+        ("bp-09ce36833ac56021", "medium", "CH"),
         ("bp-e027c11eade90235", "high", "CH"),
         ("bp-1b258c6ed43df5f2", "medium", "CH"),
         ("bp-8ec0a7a2e0cf3d86", "high", "CH"),
@@ -23354,6 +23358,189 @@ def reviewed_jordan_rail_grid():
     )
 
 
+def reviewed_namibia_botswana_rail_grids():
+    """Keep the two 2022 utility grids separate while sharing their import proxies."""
+    eskom = ("Electricity, high voltage, at grid", "ZA")
+    coal = ("Electricity, hard coal, at power plant", "IN")
+    reservoir = ("Electricity, hydropower, at reservoir power plant", "BR")
+    pv = ("Electricity, production mix photovoltaic, at plant", "ZA")
+    sapp = {coal: 0.5974, reservoir: 1 - 0.5974}
+    # Match the regulator's 2022 Zambian sent-out mix as a proxy for ZESCO's exports.
+    zambia = {
+        reservoir: 17_088_838.47,
+        coal: 2_164_699.65,
+        pv: 143_107.71,
+        ("Electricity, at cogen 300kWth, diesel, allocation exergy", "CH"): 2_467.63,
+        eskom: 17_761.90,
+    }
+    distribution_medium_share = log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687)
+
+    def electricity(purchases, scale):
+        amounts = {}
+        for mwh, mix in purchases:
+            total = fsum(mix.values())
+            for key, weight in mix.items():
+                amounts[key] = amounts.get(key, 0) + mwh * weight / total
+        return [
+            {**_native(name, region, "kilowatt hour"), "type": "technosphere", "amount": mwh * scale}
+            for (name, region), mwh in amounts.items()
+        ]
+
+    # Use the regulator's calendar-year totals with the bracketing fiscal-year supplier proportions.
+    local, imported = 1_198, 2_790
+    na_high = (local + imported) / (local + imported - 467)
+    na_medium = ((2_357 + 228) / 2_357) ** distribution_medium_share
+    ipp_wind = 364 * 5 / (126.5 + 5)  # split IPP output by installed capacity, not metered generation
+    domestic = {
+        ("Electricity, hydropower, at run-of-river power plant", "RER"): (781 + 1_323) / 2,
+        coal: (18 + 30) / 2,
+        ("Electricity, oil, at power plant", "UCTE"): (2 + 6) / 2,
+        pv: (14.56 + 60) / 2 + 364 - ipp_wind,
+        ("Electricity, at wind farm", "RER"): ipp_wind,
+    }
+    # The separately billed cross-border customers are not an extra supply to the national grid.
+    na_imports = [
+        (1_253 + 466, {eskom: 1}),
+        (1_018 + 1_478, zambia),
+        (390 + 330, {coal: 0.5, reservoir: 0.5}),
+        (256 + 210 + 0.4, sapp),  # include the immaterial 0.4 GWh BPC purchase here
+    ]
+    fiscal_imports = fsum(gwh for gwh, _ in na_imports)
+    na_purchases = [(local, domestic)] + [(imported * gwh / fiscal_imports, mix) for gwh, mix in na_imports]
+    na_generation = electricity(na_purchases, na_high / (local + imported))
+    shared_sources = [
+        "https://www.erb.org.zm/wp-content/uploads/statBullet2022.pdf (Zambian sent-out generation and imports)",
+        "https://documents1.worldbank.org/curated/en/099183503022339451/pdf/P1773280b293570f0a9b705c86d66aacfe.pdf#page=5 "
+        "(Ruacana, IPP capacity, ZPC contract and regional trading mix proxy)",
+    ]
+
+    # Q4 Table 9 repeats Q3. Use the separate Q4 chart's rounded supplier shares
+    # and normalize them to the measured Q4 volume. Exclude direct border-village deliveries.
+    per_share = 276_257 / 100.1
+    bw_imports = [
+        (147_438 + 75_458 + 120_133 + 44.4 * per_share, {eskom: 1}),
+        (121_976 + 3_040 + 1_320 + 20.9 * per_share, zambia),
+        (36_295 + 28_800 + 15.6 * per_share, {reservoir: 1}),
+        (33_270 + 53_137 + 109_838 + 11.0 * per_share, sapp),
+        (7_572 + 2_942 + 0.2 * per_share, domestic),
+    ]
+    # Combined utility losses include commercial losses. Use a physical loss scenario instead.
+    bw_high = 1 / (1 - 0.035)
+    bw_medium = (1 / (1 - 0.10) / bw_high) ** distribution_medium_share
+    scale = bw_high / (3_173_396 + fsum(mwh for mwh, _ in bw_imports))
+    bw_generation = electricity(bw_imports, scale)
+    diesel = fsum(
+        mwh * share for mwh, share in ((638_501, 0.012), (937_597, 0.007), (789_354, 0.009), (807_943, 0.022))
+    )
+    output = (3_173_396 - diesel) * scale
+    # Adjacent FY 2022/23 utility fuel, limestone and water totals per sent-out kWh from both stations.
+    sent_out = (551.67 + 2_828) * 1e6
+    coal_kg = output * (379_128.1 + 1_531_000) * 1000 / sent_out
+    hfo_kg = output * 8_054.24 * 1000 / sent_out
+    hfo_mj = hfo_kg * 40.4
+    limestone = output * 65_000 * 1000 / sent_out
+    coal_mj = coal_kg * 22
+    fossil_co2 = coal_mj * 0.0961 + hfo_mj * 0.0774 + limestone * 44 / 100
+    # 10% CO2 (dry standard basis) translates the two plants' approximate stack concentrations.
+    flue_nm3 = fossil_co2 / (1.964 * 0.10)
+    a_share = 551.67 / (551.67 + 2_828)
+    bw_generation += [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Hard coal, at mine", "ZA", "kilogram", coal_kg),
+            ("Hard coal power plant", "RER", "unit", coal_mj * 1.3e-12),
+            ("Limestone, crushed, washed", "CH", "kilogram", limestone),
+            ("Heavy fuel oil, at regional storage", "RER", "kilogram", hfo_kg),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel * scale * 3.6 / 0.36),
+            ("Disposal, hard coal ash, 0% water, to residual material landfill", "ES", "kilogram", coal_kg * 0.244),
+        )
+    ]
+    bw_generation += [
+        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Carbon dioxide, fossil", ("air", "non-urban air or from high stacks"), "kilogram", fossil_co2),
+            (
+                "Nitrogen oxides",
+                ("air", "non-urban air or from high stacks"),
+                "kilogram",
+                flue_nm3 * (201 * (1 - a_share) + 150 * a_share) / 1e6,
+            ),
+            (
+                "Sulfur dioxide",
+                ("air", "non-urban air or from high stacks"),
+                "kilogram",
+                flue_nm3 * (722 * (1 - a_share) + 3_400 * a_share) / 1e6,
+            ),
+            ("Heat, waste", ("air", "urban air close to ground"), "megajoule", coal_mj + hfo_mj - 3.6 * output),
+            (
+                "Water, unspecified natural origin",
+                ("natural resource", "in water"),
+                "cubic meter",
+                output * (452_792 + 1_189_000) / sent_out,
+            ),
+        )
+    ]
+    return {
+        **_rail_grid_alternatives(
+            "NA",
+            "Namibia",
+            ("bp-11ce2e6d1712d4e9", "bp-d8060f4fdb01d890"),
+            na_generation,
+            na_high,
+            na_medium,
+            "Use reported calendar 2022 public-grid generation, imports and separate grid losses. Exclude direct "
+            "cross-border customer supplies, on-site generation and the unaccounted balance. Estimate plant and "
+            "supplier shares from the two fiscal years that overlap 2022. Use Ruacana run-of-river hydro, distinct "
+            "Eskom and ZESCO supplies and a coal and reservoir proxy for the firm Zimbabwean contract and spot market. "
+            "Use capacity to split the small independent wind share and South African voltage shares to split "
+            "the observed distribution loss. Plant locations, coal origin and reservoir emissions are proxies.",
+            [
+                "https://www.ecb.org.na/wp-content/uploads/2026/01/ELECTRICITY-CONTROL-BOARD-ESI-STATISTIC-2023-1.pdf#page=25 "
+                "(public generation, imports and distinct grid losses)",
+                "https://www.nampower.com.na/public/docs/annual-reports/NamPower_Annual_Financial%20Statements%202023.pdf#page=7 "
+                "(fiscal 2022 and 2023 station and supplier data)",
+                *shared_sources,
+            ],
+        ),
+        **_rail_grid_alternatives(
+            "BW",
+            "Botswana",
+            ("bp-a3cc6435e8c53853", "bp-09ce36833ac56021"),
+            bw_generation,
+            bw_high,
+            bw_medium,
+            "Use 2022 local electricity and import totals and reported quarterly coal and emergency diesel shares. "
+            "Use Figure 3 for fourth-quarter supplier shares because Table 9 repeats the third-quarter data. "
+            "Exclude separately supplied border villages. Use reservoir hydro for EDM's non-firm exports and the "
+            "Namibian domestic portfolio for the small NamPower purchase to avoid circular imports. Model Morupule "
+            "coal with the utility's fuel and water accounts and a neighboring mining proxy rather than a generic "
+            "wet-cooled coal plant. CO2 uses the sub-bituminous default and limestone mass balance. Other stack "
+            "emissions are estimates using the reported concentrations. Raw water intake, ash handling, plant "
+            "infrastructure and export mixes are approximations. Assume 3.5% physical transmission and 10% combined "
+            "physical losses, excluding commercial losses, with the distribution remainder split by South African voltage.",
+            [
+                "https://www.statsbots.org.bw/sites/default/files/publications/Electricity%20Generation%20%20Distribution%20Q4%202022.pdf "
+                "(calendar MWh totals and quarterly generation)",
+                "https://www.statsbots.org.bw/electricity-generation-distribution-stats-brief-q1-2022 (first quarter imports)",
+                "https://www.statsbots.org.bw/electricity-generation-distribution-stats-brief-quarter-2-2022 (second quarter imports)",
+                "https://www.statsbots.org.bw/sites/default/files/publications/Electricity%20Generation%20and%20Distribution%20Stats%20Brief%20%20Q3%202022.pdf "
+                "(third quarter imports)",
+                "https://www.bpc.bw/wp-content/uploads/2025/12/BPC-Integrated-Report-2023.pdf#page=61 "
+                "(Morupule A/B net electricity, material and fuel totals, and stack concentrations)",
+                "https://www.afdb.org/en/projects-and-operations/p-bw-fa0-001 (Morupule B CFB and dry cooling)",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC9630044/ (Morupule coal calorific value and ash)",
+                "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf "
+                "(sub-bituminous coal and residual fuel oil stationary CO2 factors)",
+                "https://documents1.worldbank.org/curated/en/099052523142041725/pdf/BOSIB01b322c500400a2fa0bb794a916257.pdf#page=29 "
+                "(15.5% combined technical and commercial losses)",
+                "https://iea.blob.core.windows.net/assets/7829e75d-980a-40da-99b1-f8953a510ba4/Mozambique2024.pdf#page=55 "
+                "(Cahora Bassa as the principal source of exportable power)",
+                *shared_sources,
+            ],
+        ),
+    }
+
+
 def reviewed_oman_rail_grid():
     """Deliver Omani 2022 electricity with its own fuel and a shared two-stage grid."""
     # MEM net electricity, including the imports within its other-sources row, MWh.
@@ -24432,6 +24619,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_benin_togo_rail_grids(),
         **reviewed_coastal_west_africa_rail_grids(),
         **reviewed_jordan_rail_grid(),
+        **reviewed_namibia_botswana_rail_grids(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),

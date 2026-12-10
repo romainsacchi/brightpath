@@ -29474,6 +29474,21 @@ two original rail purchases are approved, at medium confidence.
 `NEPCO, 2022 fuel in Table 8 of its 2024 report <https://www.nepco.com.jo/store/DOCS/web/2024_EN.pdf#page=30>`__,
 `Attarat Power Company, plant and mine design <https://attaratpower.com.jo/our-power-plant/>`__.
 
+The Namibian and Botswana rail purchases use separate public-grid mixes.
+Namibia uses recorded 2022 supply and grid losses, with plant and supplier
+shares estimated from the two overlapping financial years. Dedicated
+cross-border customers are excluded. Botswana uses quarterly generation,
+local Morupule coal-plant inputs and regional electricity imports.
+Botswana's fourth-quarter supplier table repeats the third-quarter figures,
+so the model uses the fourth-quarter shares reported in the chart with
+the measured import volume. Botswana's technical losses are estimated without counting
+commercial losses as heat. Only the four documented rail purchases are
+approved, at medium confidence.
+`Namibia Electricity Control Board, 2022 grid balance <https://www.ecb.org.na/wp-content/uploads/2026/01/ELECTRICITY-CONTROL-BOARD-ESI-STATISTIC-2023-1.pdf#page=25>`__,
+`NamPower, supplier accounts <https://www.nampower.com.na/public/docs/annual-reports/NamPower_Annual_Financial%20Statements%202023.pdf#page=7>`__,
+`Statistics Botswana, 2022 electricity balance <https://www.statsbots.org.bw/sites/default/files/publications/Electricity%20Generation%20%20Distribution%20Q4%202022.pdf>`__,
+`Botswana Power Corporation, Morupule plant accounts <https://www.bpc.bw/wp-content/uploads/2025/12/BPC-Integrated-Report-2023.pdf#page=61>`__.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,
