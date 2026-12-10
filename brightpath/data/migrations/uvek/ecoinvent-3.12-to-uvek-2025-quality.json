@@ -64663,14 +64663,87 @@
       }
     },
     "bp-15b8549d772610f8": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "4b0ff25d70b65e1356a45ec49932ac43d80706d28cd37c95e9937a2fb95811f7",
-      "reason": "The source supplies the AO consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "1cf38b6c2d87ccf4baeed4b9db3d803db7b5aefa3ab0d9816f21e16024aaabc0",
+      "reason": "The source supplies the AO consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw40/nde2/~edisp/minfin4416614.pdf#page=18 (PRODEL Table 2, 2022 public output and fuel, pp. 24–27 hydro/PV and pp. 29–33 Soyo and producer fuel)",
+            "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw4z/njm1/~edisp/minfin3635464.pdf#page=64 (IGAPE producer, transmission and distribution technical balances)",
+            "https://c2a.portais.gov.ao/uploads/Plano_Director_do_Gas_DP_72_25_Aprovado_d3725c0829.pdf#page=14 (Gas Master Plan, Soyo and Malembo gas routes)",
+            "https://repositorio.ipl.pt/server/api/core/bitstreams/e57df12a-1eb4-47cd-8bf7-82cd2750bc7a/content (Soyo construction, section 4.5 on cooling towers)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (Macknick et al., tables 1 and 2, combined-cycle towers)",
+            "https://www.aler-renovaveis.org/contents/activitiesdocuments/aler-relatorio-angola_9528.pdf#page=131 (NamPower supply to Ondjiva)",
+            "https://documents1.worldbank.org/curated/en/099082423185010789/pdf/P1793770eba49b0908afc0e67be145c3d7.pdf#page=15 (Namibia's reliance on imports and Eskom)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.273284478398142e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "b461c94a9dbf0a8f9cd013a1f7e918dea0fe45239b4fc7ff1e4f5eb8ae15f1a7",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use PRODEL's 2022 public electricity and fuel totals. Use the technical production-to-sale difference as the producer's own-use proxy. Separate Cambambe from the main storage reservoirs and use native run-of-river and tropical-reservoir proxies. Pool the regional grids for the national purchase. Use bagasse for the small private contribution and South African high-voltage electricity as a proxy for the small Namibian supply to southern Angola. Keep utility solar and assume an even split of the 0.24% hybrid output. Exclude fuel supplied separately to outside producers and municipal and water facilities. Use Angolan offshore gas production, without a route-specific treatment or pipeline inventory, and native combustion factors. Approximate liquid fuel, including the small Jet B share, by native diesel combustion. Scale waste heat from the aggregate fuel-to-electricity balance. Estimate Soyo tower cooling from its 2023 output scaled by public gas use and published combined-cycle water factors. The water source, other plants' cooling, and local equipment remain uncertain. Apply physical transmission losses and split physical distribution losses by native South African medium- and low-voltage proportions. Exclude billing and collection losses. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ao-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","AO","kilowatt hour"],"inventory_sha256": "0edc34c83371e108da1d8f310de65558994a1828b244ce2c96a34062dca1d47f","metadata_sha256": "f62f3966aa7eae430c4ff3ea38647f2e5e4f297a8eb8f4876db585f3f4debd57","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "AO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "0edc34c83371e108da1d8f310de65558994a1828b244ce2c96a34062dca1d47f",
+          "metadata_sha256": "f62f3966aa7eae430c4ff3ea38647f2e5e4f297a8eb8f4876db585f3f4debd57",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -529381,14 +529454,87 @@
       }
     },
     "bp-c4f769edd60c7484": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "6d5e3fb47ffa7e97bc09b37323410c4fcfc5131359faf221564b349c9316488e",
-      "reason": "The source supplies the AO consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "49bb77c6fc79feb3467715bea02ead2c2c9c42f3a8e0a14e0467667fe130d47c",
+      "reason": "The source supplies the AO consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw40/nde2/~edisp/minfin4416614.pdf#page=18 (PRODEL Table 2, 2022 public output and fuel, pp. 24–27 hydro/PV and pp. 29–33 Soyo and producer fuel)",
+            "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw4z/njm1/~edisp/minfin3635464.pdf#page=64 (IGAPE producer, transmission and distribution technical balances)",
+            "https://c2a.portais.gov.ao/uploads/Plano_Director_do_Gas_DP_72_25_Aprovado_d3725c0829.pdf#page=14 (Gas Master Plan, Soyo and Malembo gas routes)",
+            "https://repositorio.ipl.pt/server/api/core/bitstreams/e57df12a-1eb4-47cd-8bf7-82cd2750bc7a/content (Soyo construction, section 4.5 on cooling towers)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (Macknick et al., tables 1 and 2, combined-cycle towers)",
+            "https://www.aler-renovaveis.org/contents/activitiesdocuments/aler-relatorio-angola_9528.pdf#page=131 (NamPower supply to Ondjiva)",
+            "https://documents1.worldbank.org/curated/en/099082423185010789/pdf/P1793770eba49b0908afc0e67be145c3d7.pdf#page=15 (Namibia's reliance on imports and Eskom)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 8.287317832843088e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "34d35225c04326e5242752884e6904eb5756a424668eb3b33545235fe0a59b33",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use PRODEL's 2022 public electricity and fuel totals. Use the technical production-to-sale difference as the producer's own-use proxy. Separate Cambambe from the main storage reservoirs and use native run-of-river and tropical-reservoir proxies. Pool the regional grids for the national purchase. Use bagasse for the small private contribution and South African high-voltage electricity as a proxy for the small Namibian supply to southern Angola. Keep utility solar and assume an even split of the 0.24% hybrid output. Exclude fuel supplied separately to outside producers and municipal and water facilities. Use Angolan offshore gas production, without a route-specific treatment or pipeline inventory, and native combustion factors. Approximate liquid fuel, including the small Jet B share, by native diesel combustion. Scale waste heat from the aggregate fuel-to-electricity balance. Estimate Soyo tower cooling from its 2023 output scaled by public gas use and published combined-cycle water factors. The water source, other plants' cooling, and local equipment remain uncertain. Apply physical transmission losses and split physical distribution losses by native South African medium- and low-voltage proportions. Exclude billing and collection losses. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ao-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 5},"identity": ["market for electricity, high voltage","electricity, high voltage","AO","kilowatt hour"],"inventory_sha256": "1f954904bc7a1345b14cdcaba3a727375dcb29488612d8efc15d65155666b137","metadata_sha256": "ee4a47f2a464a212db4d0f7d8e724c0f1aa97d77272b3cec5120ecc542f3b46a","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "AO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "1f954904bc7a1345b14cdcaba3a727375dcb29488612d8efc15d65155666b137",
+          "metadata_sha256": "ee4a47f2a464a212db4d0f7d8e724c0f1aa97d77272b3cec5120ecc542f3b46a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

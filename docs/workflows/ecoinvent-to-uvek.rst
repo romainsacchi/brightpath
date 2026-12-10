@@ -29421,6 +29421,19 @@ neither number is a full life-cycle score.
 `Public Utilities Commission, July 2022 transmission tariffs <https://www.pucsl.gov.lk/wp-content/uploads/2022/10/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-July-to-Dec-2022.pdf#page=11>`__,
 `Sri Lanka Sustainable Energy Authority, 2022 energy balance, Table 9.1 <https://www.energy.gov.lk/images/energy-balance/energy-balance-2022.pdf>`__.
 
+The Angolan rail purchases use the 2022 public grid. Hydropower supplied
+about 82% of public generation. The helpers distinguish Cambambe's
+run-of-river stations from the large storage reservoirs, and use the
+public producer's gas and diesel accounts for thermal generation.
+The transmission loss is about 2.5%. The reported distribution loss
+of 11.5% covers more than one voltage, so the medium-voltage helper
+uses only the portion estimated from native South African grid data.
+Unpaid bills and unbilled use are not treated as heat losses.
+Plant infrastructure and cooling are approximations. Only the two
+archived rail purchases are approved, at medium confidence.
+`PRODEL, 2022 output and fuel in the 2023 operating report <https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw40/nde2/~edisp/minfin4416614.pdf#page=18>`__,
+`IGAPE, 2022 technical and commercial electricity losses <https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw4z/njm1/~edisp/minfin3635464.pdf#page=64>`__.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,

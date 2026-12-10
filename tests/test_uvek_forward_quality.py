@@ -9347,6 +9347,7 @@ def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
 
 def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
     from scripts.review_clic_supplier_endpoints import (
+        reviewed_angola_rail_grid,
         reviewed_azerbaijan_rail_grid,
         reviewed_bahrain_rail_grid,
         reviewed_brunei_rail_grid,
@@ -9363,6 +9364,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_cyprus_rail_grid(),
         **reviewed_brunei_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
+        **reviewed_angola_rail_grid(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
@@ -9418,6 +9420,36 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             assert diesel["amount"] / high == pytest.approx(449 / 4_389.52)
             assert (gas["amount"] * 0.056 + diesel["amount"] * 0.0741) / high == pytest.approx(2_940 / 4_389.52)
             assert not any("coal" in x["name"].lower() for x in recipe["inputs"])
+        elif recipe["location"] == "AO":
+            inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            hydro = [x for x in inputs.values() if "hydropower" in x["name"]]
+            assert {x["location"] for x in hydro} == {"BR", "RER"}
+            high = 14_716.2 / 14_344
+            total = 14_678.69890590 + 8.52383 + 31.16946
+            scale = high / total
+            assert sum(x["amount"] for x in hydro) == pytest.approx(
+                scale * 14_678.69890590 * 12_210.74926 / 14_951.32494
+            )
+            gas = inputs["Natural gas, at production offshore"]
+            assert gas["location"] == "AO"
+            assert gas["amount"] * 36 == pytest.approx(scale * 13_391_017.01 * 1_055.05585262 * 0.90 / 1e6)
+            liquid = inputs["Diesel, burned in diesel-electric generating set"]
+            assert liquid["amount"] == pytest.approx(scale * (576_172_029.55 * 35.8 + 7_094_437.64 * 34) / 1e6)
+            flows = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere"
+            }
+            assert (
+                flows["Water, cooling, unspecified natural origin", ("natural resource", "in water")]
+                > flows["Water", ("water",)]
+                > 0
+            )
+            stack_heat = flows["Heat, waste", ("air", "urban air close to ground")]
+            power = (gas["amount"] * 36 + liquid["amount"] - stack_heat) / 3.6
+            assert power + sum(x["amount"] for x in inputs.values() if x["unit"] == "kilowatt hour") == pytest.approx(
+                high
+            )
         elif recipe["location"] not in {"OM", "LY", "AZ", "BH"}:
             assert sum(x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour") > 1
             if recipe["location"] == "LK":

@@ -18760,6 +18760,8 @@ def reviewed_clic_endpoints():
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
         ("bp-955d8965ef81b908", "medium", "GLO"),
+        ("bp-c4f769edd60c7484", "high", "CH"),
+        ("bp-15b8549d772610f8", "medium", "CH"),
         ("bp-e027c11eade90235", "high", "CH"),
         ("bp-1b258c6ed43df5f2", "medium", "CH"),
         ("bp-8ec0a7a2e0cf3d86", "high", "CH"),
@@ -22710,6 +22712,106 @@ def reviewed_sri_lanka_rail_grid():
     )
 
 
+def reviewed_angola_rail_grid():
+    """Use public-grid output and fuel accounts instead of a Swiss grid."""
+    # PRODEL output in GWh. The producer's technical loss precedes the transmission stage.
+    gross = 14_951.32494
+    sent_out = 14_678.69890590
+    net = sent_out / gross
+    private, imports = 8.52383, 31.16946
+    hydro, cambambe = 12_210.74926, 1_158.66002 + 2_267.791
+    solar = gross * (0.0042 + 0.5 * 0.0024)  # Assign half of unseparated PV-diesel hybrid output to solar.
+    thermal = gross - hydro - solar
+    high = 14_716.2 / 14_344
+    distribution = 14_152.790547 / 12_525.219634
+    medium = distribution ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+    scale = high / (sent_out + private + imports)
+    # Public producer fuel only. Convert reported MMBtu as HHV to LHV and assign Jet B to the liquid-fuel proxy.
+    gas_mmbtu = 13_391_017.01
+    gas_mj = scale * gas_mmbtu * 1_055.05585262 * 0.90 / 1e6
+    diesel_mj = scale * (576_172_029.55 * 35.8 + 7_094_437.64 * 34) / 1e6
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            (
+                "Electricity, hydropower, at reservoir power plant",
+                "BR",
+                "kilowatt hour",
+                scale * net * (hydro - cambambe),
+            ),
+            (
+                "Electricity, hydropower, at run-of-river power plant with reservoir",
+                "RER",
+                "kilowatt hour",
+                scale * net * cambambe,
+            ),
+            ("Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", scale * net * solar),
+            ("Electricity, bagasse, sugarcane, at fermentation plant", "BR", "kilowatt hour", scale * private),
+            ("Electricity, high voltage, at grid", "ZA", "kilowatt hour", scale * imports),
+            ("Natural gas, at production offshore", "AO", "cubic meter", gas_mj / 36),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", gas_mj * 2.2e-12),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel_mj),
+        )
+    ]
+    # Scale Soyo's reported 2023 gross output by the change in utility gas consumption solely to size cooling.
+    soyo_kwh = scale * 554.509 * gas_mmbtu / 10_917_098.67
+    cooling = soyo_kwh * 3.785411784e-6  # cubic metres per kWh per US gallon/MWh
+    generation += _rail_gas_stack(gas_mj) + [
+        {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            (
+                "Water, cooling, unspecified natural origin",
+                ("natural resource", "in water"),
+                "cubic meter",
+                255 * cooling,
+            ),
+            ("Water", ("water",), "cubic meter", (255 - 205) * cooling),
+            (
+                "Heat, waste",
+                ("air", "urban air close to ground"),
+                "megajoule",
+                gas_mj + diesel_mj - 3.6 * scale * net * thermal,
+            ),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "AO",
+        "Angola",
+        ("bp-c4f769edd60c7484", "bp-15b8549d772610f8"),
+        generation,
+        high,
+        medium,
+        "Use PRODEL's 2022 public electricity and fuel totals. Use the technical production-to-sale difference "
+        "as the producer's own-use proxy. Separate Cambambe from the main storage reservoirs and use native "
+        "run-of-river and tropical-reservoir proxies. Pool the regional grids for the national purchase. "
+        "Use bagasse for the small private contribution and South African high-voltage electricity as a proxy "
+        "for the small Namibian supply to southern Angola. Keep utility solar and assume an even split of the "
+        "0.24% hybrid output. Exclude fuel supplied separately to outside producers and municipal and water "
+        "facilities. Use Angolan offshore gas production, without a route-specific treatment or pipeline inventory, "
+        "and native combustion factors. Approximate liquid fuel, including the small Jet B share, by native diesel "
+        "combustion. Scale waste heat from the aggregate fuel-to-electricity balance. Estimate Soyo tower cooling "
+        "from its 2023 output scaled by public gas use and published combined-cycle water factors. The water source, "
+        "other plants' cooling, and local equipment remain uncertain. Apply physical transmission losses and split "
+        "physical distribution losses by native South African medium- and low-voltage proportions. Exclude billing "
+        "and collection losses.",
+        [
+            "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw40/nde2/~edisp/minfin4416614.pdf#page=18 "
+            "(PRODEL Table 2, 2022 public output and fuel, pp. 24–27 hydro/PV and pp. 29–33 Soyo and producer fuel)",
+            "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw4z/njm1/~edisp/minfin3635464.pdf#page=64 "
+            "(IGAPE producer, transmission and distribution technical balances)",
+            "https://c2a.portais.gov.ao/uploads/Plano_Director_do_Gas_DP_72_25_Aprovado_d3725c0829.pdf#page=14 "
+            "(Gas Master Plan, Soyo and Malembo gas routes)",
+            "https://repositorio.ipl.pt/server/api/core/bitstreams/e57df12a-1eb4-47cd-8bf7-82cd2750bc7a/content "
+            "(Soyo construction, section 4.5 on cooling towers)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (Macknick et al., tables 1 and 2, combined-cycle towers)",
+            "https://www.aler-renovaveis.org/contents/activitiesdocuments/aler-relatorio-angola_9528.pdf#page=131 "
+            "(NamPower supply to Ondjiva)",
+            "https://documents1.worldbank.org/curated/en/099082423185010789/pdf/P1793770eba49b0908afc0e67be145c3d7.pdf#page=15 "
+            "(Namibia's reliance on imports and Eskom)",
+        ],
+    )
+
+
 def reviewed_oman_rail_grid():
     """Deliver Omani 2022 electricity with its own fuel and a shared two-stage grid."""
     # MEM net electricity, including the imports within its other-sources row, MWh.
@@ -23784,6 +23886,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_cyprus_rail_grid(),
         **reviewed_brunei_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
+        **reviewed_angola_rail_grid(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
