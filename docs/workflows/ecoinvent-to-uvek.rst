@@ -32308,11 +32308,26 @@ a destination in central Galicia. The study does not identify that
 supplier, a packaging type or an exact application grade. This is
 natural calcium sulfate dihydrate, not calcined plaster. The helper's
 climate score ranges from 0.031 to 0.116 kg CO₂-eq per kilogram of gypsum
-when varying road delivery from 150 to 600 km. The approval does not
-cover the separate Shandong steelworks gypsum credit (4581).
+when varying road delivery from 150 to 600 km.
 `CLIC eucalyptus inventory <https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/>`_,
 `Spanish natural gypsum, product declaration <https://www.environdec.com/library/epd9685>`_,
 `Portuguese agricultural gypsum product sheet <https://www.biocal.pt/wp-content/uploads/2024/11/Biocal-Gypsum_v2024-en.pdf>`_.
+
+The Shandong sinter inventory (4581) explicitly treats its gypsum
+coproduct as a substitute for mined mineral gypsum. BrightPath keeps the
+archived credit of 0.00491 kg of displaced gypsum per kilogram of sinter.
+A separate helper represents the avoided supply with native mineral
+gypsum and a 75 km bulk truck scenario, using Tai'an and Jinan as example
+regional endpoints. A Shandong mining disclosure documents bulk truck
+delivery of natural gypsum. A separate Shandong sinter project reports
+selling scrubber gypsum for building materials. Neither establishes
+the original plant's buyer or a measured substitution ratio. The helper
+translates the published accounting choice and does not add an avoided
+waste-treatment credit, change the sinter inventory, or approve other
+gypsum credits.
+`RAWCLIC workbook, PR3_Steel_CN_Shandong rows 6 and 17 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Sincap prospectus, p. 92 <https://links.sgx.com/FileOpen/Sincap%20Group%20Limited.ashx?App=IPO&FileID=3836#page=96>`_,
+`Qingdao steel sinter project EIA, p. 10 <https://qdtg.citicsteel.com/ueditor/php/upload/file/20190702/1562056419350838.pdf#page=10>`_.
 
 The low-carbon BAT4EVER nickel matte sensitivity (3881) uses the native
 European producer for its dry wood pellets. Both reference outputs

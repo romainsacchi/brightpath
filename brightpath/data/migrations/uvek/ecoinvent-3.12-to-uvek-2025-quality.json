@@ -162281,8 +162281,8 @@
       ],
       "disposition": "keep",
       "family": "finished construction material delivery",
-      "fingerprint": "11ec3a8427fd5a43aec440928f96a1bf69b2f3d86015500d49862654260b9513",
-      "reason": "The mine supplier provides natural gypsum but no outbound delivery. The reviewed delivered recipe applies only to the positive gypsum purchase for Galicia forestry. Shandong steel credit and generic markets remain outside this approval.",
+      "fingerprint": "327c3654cc8a8b36dca8519336563c424444b8c6a5398f90163590a98d5b7726",
+      "reason": "The mine supplier provides natural gypsum but no outbound delivery. Scope the two delivered recipes separately to the positive Galicia forestry purchase and the negative Shandong sinter substitution. Neither approval covers a generic mineral gypsum market use.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -162297,7 +162297,7 @@
             "amount": 0.0025315814789499,
             "comment": "from ecoinvent's hardwood forestry, eucalyptus ssp., planted forest management"
           },
-          "fingerprint": "a5622b2c45cbe8d849f77c6215729a08f5e034562ab28cb4f9400406d70c0bf0",
+          "fingerprint": "e895fef32ca23a6a7fc48bfa0102919e57e83ff46701e51bb20cccf4acfd6fe2",
           "foregrounds": [
             {
               "code": "0e684d21ca2e9dd6bce55b840f507acd",
@@ -162311,6 +162311,33 @@
           ],
           "reason": "The CLIC Galicia forestry inventory buys natural mineral gypsum on a commercial kilogram basis. Use the native mined calcium sulfate dihydrate plus bulk truck delivery. The default 280 km is the rounded road distance from an example agricultural gypsum supplier town in Portugal to central Galicia, not evidence of historical sourcing. The Swiss quarry and European lorry represent extraction and freight. The inventory does not document a specific grade, package or additional processing. Do not substitute calcined plaster or use this positive supply recipe for a credit for steelworks gypsum.",
           "recipe_id": "clic-galicia-forestry-mineral-gypsum"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, rows 6 and 17)",
+            "https://doi.org/10.1016/j.jenvman.2018.07.027 (underlying steel inventory; no verified gypsum outlet)",
+            "https://links.sgx.com/FileOpen/Sincap%20Group%20Limited.ashx?App=IPO&FileID=3836#page=96 (Sincap prospectus, p. 92, Shandong natural gypsum truck deliveries)",
+            "https://qdtg.citicsteel.com/ueditor/php/upload/file/20190702/1562056419350838.pdf#page=10 (Shandong Qingdao sinter project, building-material outlet for scrubber gypsum, an independent example)",
+            "https://fromto.travel/en/china/taian/sh-jinan (approximately 74 km by road)"
+          ],
+          "exchange_match": {
+            "amount": -0.004907692307692307,
+            "comment": "B11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 17."
+          },
+          "fingerprint": "cb2694a31cecb090ba1557383f006e26a6d8c35de08feaa4bd8c75fcd52e5a57",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0257",
+              "identity": [
+                "iron sinter production, in shandong, china",
+                "iron sinter",
+                "CN-SD",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "RAWCLIC explicitly credits displaced natural mineral gypsum for this Shandong sintering exchange. Preserve the negative kilograms in that published scenario. Local disclosures support bulk road delivery of mined gypsum and a building-material outlet for sinter scrubber gypsum, but do not establish this plant's outlet or a measured substitution ratio. Use 75 km as a rounded regional road scenario between Tai'an and Jinan, with Swiss quarry and European lorry proxies. Do not credit calcined plaster, assume avoided waste treatment, or apply this scenario to other gypsum credits.",
+          "recipe_id": "clic-shandong-sinter-displaced-mineral-gypsum"
         }
       ],
       "witnesses": {

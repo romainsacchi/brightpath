@@ -18817,7 +18817,7 @@ def reviewed_clic_endpoints():
         "factor": 1,
         "clear_shared_loss": True,
         "reason": "Verify the positive mineral gypsum reference outputs. The mine gate is not the delivered market. "
-        "Only the delivered gypsum scenario is approved for the reviewed forestry purchase.",
+        "Use only a delivered gypsum scenario scoped to the exact reviewed purchase or substitution credit.",
         "evidence": ["Exact 3.12 and UVEK 2025 positive mineral gypsum reference outputs"],
     }
     reviews["bp-511888b7076dcccb"] = {
@@ -24660,14 +24660,44 @@ def _reviewed_eucalyptus_mineral_gypsum():
         "https://www.calcularruta.com/de-santiago-de-compostela-a-estarreja.html (approximately 278 km by road)",
         "Exact UVEK 2025 natural gypsum and freight references",
     ]
+    return _delivered_mineral_gypsum(
+        "clic-galicia-forestry-mineral-gypsum", "Galicia forestry", "ES", 280, reason, evidence
+    )
+
+
+def _reviewed_shandong_mineral_gypsum_credit():
+    """Keep the archived credit for displaced natural gypsum separate from its coproduct."""
+    reason = (
+        "RAWCLIC explicitly credits displaced natural mineral gypsum for this Shandong sintering exchange. "
+        "Preserve the negative kilograms in that published scenario. Local disclosures support bulk road delivery "
+        "of mined gypsum and a building-material outlet for sinter scrubber gypsum, but do not establish this "
+        "plant's outlet or a measured substitution ratio. Use 75 km as a rounded regional road scenario "
+        "between Tai'an and Jinan, with Swiss quarry and European lorry proxies. Do not credit calcined "
+        "plaster, assume avoided waste treatment, or apply this scenario to other gypsum credits."
+    )
+    evidence = [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, rows 6 and 17)",
+        "https://doi.org/10.1016/j.jenvman.2018.07.027 (underlying steel inventory; no verified gypsum outlet)",
+        "https://links.sgx.com/FileOpen/Sincap%20Group%20Limited.ashx?App=IPO&FileID=3836#page=96 "
+        "(Sincap prospectus, p. 92, Shandong natural gypsum truck deliveries)",
+        "https://qdtg.citicsteel.com/ueditor/php/upload/file/20190702/1562056419350838.pdf#page=10 "
+        "(Shandong Qingdao sinter project, building-material outlet for scrubber gypsum, an independent example)",
+        "https://fromto.travel/en/china/taian/sh-jinan (approximately 74 km by road)",
+    ]
+    return _delivered_mineral_gypsum(
+        "clic-shandong-sinter-displaced-mineral-gypsum", "Shandong sinter substitution", "CN", 75, reason, evidence
+    )
+
+
+def _delivered_mineral_gypsum(recipe_id, use, location, distance_km, reason, evidence):
     return {
-        "recipe_id": "clic-galicia-forestry-mineral-gypsum",
+        "recipe_id": recipe_id,
         "reason": reason,
         "evidence": evidence,
         "recipe": {
-            "name": "Mineral gypsum, bulk delivery scenario for Galicia forestry",
+            "name": f"Mineral gypsum, bulk delivery scenario for {use}",
             "reference product": "gypsum, mineral",
-            "location": "ES",
+            "location": location,
             "unit": "kilogram",
             "inputs": [
                 {
@@ -24678,7 +24708,7 @@ def _reviewed_eucalyptus_mineral_gypsum():
                 {
                     **_native("Transport, freight, lorry, fleet average", "RER", "ton kilometer"),
                     "type": "technosphere",
-                    "amount": 0.28,
+                    "amount": distance_km / 1_000,
                 },
             ],
             "rationale": reason,
@@ -25179,6 +25209,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_nickel_sodium_bisulfite(),
         **reviewed_nickel_sodium_pyrophosphate(),
         ("bp-3931a2f1ded65270", 1567): _reviewed_eucalyptus_mineral_gypsum(),
+        ("bp-3931a2f1ded65270", 4581): _reviewed_shandong_mineral_gypsum_credit(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),

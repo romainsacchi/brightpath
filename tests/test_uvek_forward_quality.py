@@ -68,14 +68,23 @@ def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rul
     )
 
 
-def test_galicia_gypsum_preserves_positive_purchase_and_keeps_credit_blocked():
+@pytest.mark.parametrize(
+    "recipe_id, amount, freight",
+    [
+        ("clic-galicia-forestry-mineral-gypsum", 0.0025315814789499, 0.28),
+        ("clic-shandong-sinter-displaced-mineral-gypsum", -0.004907692307692307, 0.075),
+    ],
+)
+def test_gypsum_preserves_only_the_reviewed_purchase_and_credit(recipe_id, amount, freight):
     rule_id = "bp-3931a2f1ded65270"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (approved,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (approved,) = (
+        row for row in uvek_quality.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id
+    )
     (scope,) = approved["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
     demand = {**rule(rule_id)["source"], **approved["exchange_match"], "type": "technosphere"}
-    assert demand["amount"] == 0.0025315814789499
+    assert demand["amount"] == amount
     owner = {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
     context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
     provider = PackageCatalogProvider()
@@ -83,11 +92,12 @@ def test_galicia_gypsum_preserves_positive_purchase_and_keeps_credit_blocked():
     result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
     assert result.succeeded, result.report.to_json()
     converted, helper = result.value.data
-    assert converted["exchanges"][1]["amount"] == demand["amount"]
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert converted["exchanges"][1]["amount"] == amount
     assert converted["exchanges"][1]["input"][1] == helper["code"]
     assert [(e["name"], e["amount"]) for e in helper["exchanges"] if e["type"] == "technosphere"] == [
         ("Gypsum, mineral, at mine", 1),
-        ("Transport, freight, lorry, fleet average", 0.28),
+        ("Transport, freight, lorry, fleet average", freight),
     ]
     for changed in (
         {**owner, "code": "unreviewed"},
