@@ -8705,19 +8705,22 @@ deposited waste basis and a nickel-specific treatment are established.
 `Published CLIC nickel concentrator <https://clic.psi.ch/datasets/concentration-of-nickel-concentrate/versions/1.0.0/>`_,
 `Doka, UVEK generic sulfidic tailings inventory and its limitations, sections 4–5 <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`_.
 
-Two other links in the nickel chain need distinct chemical suppliers.
-Sodium hydrogen sulfite is an aqueous bisulfite reagent. Neither the
-generic inorganic chemical average nor the dry sodium sulfite plant
-supplies that reagent. The Kutch engineering assessment gives a
-stoichiometric carbonate-route balance on an active bisulfite basis,
-and the Solvay plant confirms a commercial route. A supplier model
-still needs solution strength, utility and waste-treatment data on the
-same production basis. The transport load must reflect the solution
-supplied, not just its active mass. A New York permit confirms that
-commercial liquid finishing uses off-gas scrubbing and a facility-wide
-steam supply. A stack test cited in the Indiana permit covers a line
-shared by three bisulfite salts. Neither provides a complete balance
-per kilogram of sodium bisulfite.
+Three nickel inventories use one shared helper for four sodium bisulfite
+purchases. It delivers a 38% solution but keeps the archived doses in
+kilograms of active reagent. It uses native liquid sulfur dioxide and
+membrane caustic soda. The European industrial reference supplies the
+liquid production route and ranges for heat, electricity and controlled
+releases. The helper includes an estimated sulfate discharge from
+neutralised cleaning water and road and rail freight for the full solution
+mass. These are industry scenarios, not plant measurements or claims
+about the actual supplier. Varying the utilities and releases across
+the documented ranges gives 0.64–0.81 kg CO₂ equivalent per kilogram of
+active bisulfite in the UVEK-based sensitivity check. The generic
+inorganic chemical and dry sodium sulfite remain unsuitable substitutes.
+`EU chemical sector reference, section 7.16 and Tables 7.88–7.90 <https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610>`__,
+`ILO/WHO international chemical safety card, 38–40% solution <https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1134&p_lang=en>`__,
+`New York DEC, commercial bisulfite emissions unit <https://extapps.dec.ny.gov/data/dar/afs/permits/914020043500037_r2.pdf#page=5>`__,
+`RAWCLIC nickel workbook <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`__.
 
 The sodium pyrophosphate reference is dry tetrasodium pyrophosphate.
 The native material is trisodium orthophosphate, a different compound.
@@ -8727,10 +8730,6 @@ The Changde inventory instead refines pre-existing pyrophosphate into
 decahydrate. Neither identifies a complete, compatible calcination
 inventory for the dry product. Keep the two reagents and their
 recorded doses separate.
-`Kutch plant assessment, sodium bisulfite balance, p. 42 <https://environmentclearance.nic.in/writereaddata/modification/previousTOR/11042016ET4TIB60Form-I.pdf#page=42>`_,
-`Solvay, sodium bisulfite solution manufacture <https://www.solvay.com/sites/g/files/srpend221/files/2021-01/PSS-Sodium-Bisulfite-Solution.pdf#page=2>`_,
-`New York DEC, bisulfite emission unit U-00080 <https://extapps.dec.ny.gov/data/dar/afs/permits/914020043500037_r2.pdf#page=5>`_,
-`Indiana air permit, Hydrite bisulfite stack test, Appendix A <https://permits.air.idem.in.gov/29848f.pdf#page=30>`_,
 `US EPA, industry process profile, process 42 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000ZRGC.TXT>`_,
 `Changde assessment, refining crude pyrophosphate to decahydrate <https://sthjj.changde.gov.cn/group1/M00/05/1E/ClADFGk6aeyANZbZABTWxDdzOE4278.pdf#page=42>`_.
 

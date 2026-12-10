@@ -18804,6 +18804,14 @@ def reviewed_clic_endpoints():
             "The quality ledger restricts the national alternative to the documented rail exchange.",
             "evidence": ["Exact 3.12 and UVEK 2025 positive grid reference outputs"],
         }
+    reviews["bp-3d5ec01310f44efd"] = {
+        "target": _native("Chemicals inorganic, at plant", "GLO", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": "Verify the positive kilogram reference. The generic chemical substitute stays blocked. "
+        "The quality ledger restricts the named bisulfite solution to the reviewed nickel exchanges.",
+        "evidence": ["Exact 3.12 and UVEK 2025 positive chemical reference outputs"],
+    }
     reviews["bp-375f0e7086f58d48"] = {
         "target": _native("Thermoforming, with calendering", "RER", "kilogram"),
         "factor": 1,
@@ -24418,6 +24426,77 @@ def _reviewed_delivered_manganese_concentrate():
     return {("bp-0a0e296a60383232", cid): definition for cid in (1325, 1362)}
 
 
+def reviewed_nickel_sodium_bisulfite():
+    """Supply one active kilogram of delivered aqueous sodium bisulfite."""
+    solution = 1 / 0.38
+    sulfate = 0.00025 * solution  # middle of the BREF's 0–0.5 kg/t sector range
+    so2_to_air = 0.001 * solution  # half the BREF's reaction-stage upper benchmark
+    caustic = 39.997 / 104.06 + sulfate * (2 * 39.997 / 96.06)
+    liquid_so2 = 64.066 / 104.06 + so2_to_air + sulfate * (64.066 / 96.06)
+    wash_water = sulfate / 0.0025  # kg water at 2.5 g/L post-treatment sulfate
+    makeup_water = solution - 1 - caustic  # native 50% caustic carries its own water
+    recipe_id = "clic-sodium-bisulfite-solution-delivered"
+    reason = (
+        "Supply the named bisulfite, not dry sodium sulfite, metabisulfite or average inorganic chemicals. "
+        "Keep the archived active reagent demand. Use the public European caustic and liquid SO2 route with "
+        "a commercial 38% aqueous grade. Use the public sector steam and electricity midpoints and a controlled "
+        "SO2 and sulfate scenario. Represent oxidised and neutralised cleaning effluent as a sulfate release "
+        "after treatment, not as raw bisulfite or a separate municipal treatment. Cooling uses the sector's "
+        "returned-water scenario, without a measured net loss. Utilities, releases and European road and rail "
+        "delivery of the full solution are representative, not measurements of the nickel inventories' suppliers."
+    )
+    evidence = [
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/node/42 "
+        "(LVIC-S BREF, section 7.16 and Tables 7.88–7.90, route, energy, abatement and releases)",
+        "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610 (Tables 7.88–7.90)",
+        "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1134&p_lang=en (38–40% commercial solution)",
+        CHEMICAL_DELIVERY,
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni, row 152)",
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11, nickel bisulfite demand)",
+        "Exact UVEK 2025 liquid SO2, membrane caustic, chemical heat, electricity and freight references",
+    ]
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Sodium hydroxide, 50% in H2O, membrane cell, at plant", "RER", "kilogram", caustic),
+            ("Sulphur dioxide, liquid, at plant", "RER", "kilogram", liquid_so2),
+            ("Tap water, at user", "RER", "kilogram", makeup_water + wash_water),
+            ("Heat, unspecific, in chemical plant", "RER", "megajoule", 0.2 * 2.75 * solution),
+            ("Electricity, medium voltage, at grid", "ENTSO-E", "kilowatt hour", 0.075 * solution / 3.6),
+            (
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                "RER",
+                "ton kilometer",
+                0.1 * solution,
+            ),
+            ("Transport, freight, rail", "RER", "ton kilometer", 0.6 * solution),
+        )
+    ]
+    inputs += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Sulfur dioxide", ["air", "non-urban air or from high stacks"], "kilogram", so2_to_air),
+            ("Sulfate", ["water", "surface water"], "kilogram", sulfate),
+            ("Water", ["water", "surface water"], "cubic meter", wash_water / 1000),
+        )
+    ]
+    definition = {
+        "recipe_id": recipe_id,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Sodium bisulfite, 38% solution, delivered, active mass",
+            "reference product": "sodium hydrogen sulfite",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+    return {("bp-3d5ec01310f44efd", cid): definition for cid in (3880, 4734, 4736)}
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -24789,6 +24868,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_jordan_rail_grid(),
         **reviewed_namibia_botswana_rail_grids(),
         **reviewed_mozambique_zimbabwe_rail_grids(),
+        **reviewed_nickel_sodium_bisulfite(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),

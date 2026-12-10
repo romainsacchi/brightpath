@@ -174268,14 +174268,170 @@
       }
     },
     "bp-3d5ec01310f44efd": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "missing market delivery",
-      "fingerprint": "455dc742aef86fe7e26cd1c1d2000e27de2e7e5760c8376cb435fe20d68f3ea6",
-      "reason": "The exact source is sodium hydrogen sulfite (aqueous bisulfite). The native candidate is a generic inorganic-chemical average and does not supply the named reagent. Native dry sodium sulfite is also chemically distinct. The Kutch reaction balance closes on active bisulfite but does not define the delivered solution grade or the line-specific utility and waste-treatment loads. Solvay confirms commercial carbonate-route solution manufacture. Keep the mapping rejected pending a complete active-basis supplier and defensible finished-solution delivery. Evidence: https://environmentclearance.nic.in/writereaddata/modification/previousTOR/11042016ET4TIB60Form-I.pdf#page=42 (sodium bisulfite balance) | https://www.solvay.com/sites/g/files/srpend221/files/2021-01/PSS-Sodium-Bisulfite-Solution.pdf#page=2 (commercial aqueous product)",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for sodium hydrogen sulfite","sodium hydrogen sulfite","GLO","kilogram"],"inventory_sha256": "9fa8df0992755899194e8cc94b18b4ee281ae0eaf6662afea986bba6ac17787f","metadata_sha256": "293f024b5f0bf4513ecb3f362fab0ca1af29b67cb5cb297d025622b7a6e72ad5","reference_outputs": [[1.0,true]]
+      "fingerprint": "55a7b7cad740081fdedc0de5620fc38e759dca3fa82727072d1913809e075e5a",
+      "reason": "The original market counts pure reagent. The generic substitute supplies a different material and remains blocked. The delivered solution helper applies only to the four compatible uses documented in the scoped approvals.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/node/42 (LVIC-S BREF, section 7.16 and Tables 7.88–7.90, route, energy, abatement and releases)",
+            "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610 (Tables 7.88–7.90)",
+            "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1134&p_lang=en (38–40% commercial solution)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf",
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni, row 152)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11, nickel bisulfite demand)",
+            "Exact UVEK 2025 liquid SO2, membrane caustic, chemical heat, electricity and freight references"
+          ],
+          "exchange_match": {
+            "amount": 0.00049,
+            "comment": "Source 0.Ni!A152; published amount 0.00049 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "afea8ca94d9c9c697c06ee764192bf475ce68f85bdfcfcc549ee07eeb2507f2d",
+          "foregrounds": [
+            {
+              "code": "66adfd71206e5821bace788e446b26f5",
+              "identity": [
+                "nickel sulfate production, supply sensitivity, low case",
+                "nickel sulfate",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply the named bisulfite, not dry sodium sulfite, metabisulfite or average inorganic chemicals. Keep the archived active reagent demand. Use the public European caustic and liquid SO2 route with a commercial 38% aqueous grade. Use the public sector steam and electricity midpoints and a controlled SO2 and sulfate scenario. Represent oxidised and neutralised cleaning effluent as a sulfate release after treatment, not as raw bisulfite or a separate municipal treatment. Cooling uses the sector's returned-water scenario, without a measured net loss. Utilities, releases and European road and rail delivery of the full solution are representative, not measurements of the nickel inventories' suppliers.",
+          "recipe_id": "clic-sodium-bisulfite-solution-delivered"
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals inorganic, at plant","Chemicals inorganic, at plant","GLO","kilogram"],"inventory_sha256": "41fc1997b287260e46ef25fcc7a99946879c88dcdba2a5b86232bc430290c0c0","metadata_sha256": "44ff515992b033456c41d0835db3695e8d2f87dbf9a9a2c15d920df0fdd1823d","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/node/42 (LVIC-S BREF, section 7.16 and Tables 7.88–7.90, route, energy, abatement and releases)",
+            "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610 (Tables 7.88–7.90)",
+            "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1134&p_lang=en (38–40% commercial solution)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf",
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni, row 152)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11, nickel bisulfite demand)",
+            "Exact UVEK 2025 liquid SO2, membrane caustic, chemical heat, electricity and freight references"
+          ],
+          "exchange_match": {
+            "amount": 0.001166666666666667,
+            "comment": null
+          },
+          "fingerprint": "afea8ca94d9c9c697c06ee764192bf475ce68f85bdfcfcc549ee07eeb2507f2d",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0410",
+              "identity": [
+                "concentration of nickel concentrate",
+                "nickel concentrate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply the named bisulfite, not dry sodium sulfite, metabisulfite or average inorganic chemicals. Keep the archived active reagent demand. Use the public European caustic and liquid SO2 route with a commercial 38% aqueous grade. Use the public sector steam and electricity midpoints and a controlled SO2 and sulfate scenario. Represent oxidised and neutralised cleaning effluent as a sulfate release after treatment, not as raw bisulfite or a separate municipal treatment. Cooling uses the sector's returned-water scenario, without a measured net loss. Utilities, releases and European road and rail delivery of the full solution are representative, not measurements of the nickel inventories' suppliers.",
+          "recipe_id": "clic-sodium-bisulfite-solution-delivered"
+        },
+        {
+          "evidence": [
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/node/42 (LVIC-S BREF, section 7.16 and Tables 7.88–7.90, route, energy, abatement and releases)",
+            "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610 (Tables 7.88–7.90)",
+            "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1134&p_lang=en (38–40% commercial solution)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf",
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni, row 152)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11, nickel bisulfite demand)",
+            "Exact UVEK 2025 liquid SO2, membrane caustic, chemical heat, electricity and freight references"
+          ],
+          "exchange_match": {
+            "amount": 0.0003135358521764137,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR11_NiSO4_World / row 199."
+          },
+          "fingerprint": "afea8ca94d9c9c697c06ee764192bf475ce68f85bdfcfcc549ee07eeb2507f2d",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0412",
+              "identity": [
+                "nickel sulfate production, multiproduct hydrometallurgical route",
+                "nickel sulfate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply the named bisulfite, not dry sodium sulfite, metabisulfite or average inorganic chemicals. Keep the archived active reagent demand. Use the public European caustic and liquid SO2 route with a commercial 38% aqueous grade. Use the public sector steam and electricity midpoints and a controlled SO2 and sulfate scenario. Represent oxidised and neutralised cleaning effluent as a sulfate release after treatment, not as raw bisulfite or a separate municipal treatment. Cooling uses the sector's returned-water scenario, without a measured net loss. Utilities, releases and European road and rail delivery of the full solution are representative, not measurements of the nickel inventories' suppliers.",
+          "recipe_id": "clic-sodium-bisulfite-solution-delivered"
+        },
+        {
+          "evidence": [
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/node/42 (LVIC-S BREF, section 7.16 and Tables 7.88–7.90, route, energy, abatement and releases)",
+            "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610 (Tables 7.88–7.90)",
+            "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1134&p_lang=en (38–40% commercial solution)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf",
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni, row 152)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11, nickel bisulfite demand)",
+            "Exact UVEK 2025 liquid SO2, membrane caustic, chemical heat, electricity and freight references"
+          ],
+          "exchange_match": {
+            "amount": 0.0003007384704549274,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR11_NiSO4_World / row 200."
+          },
+          "fingerprint": "afea8ca94d9c9c697c06ee764192bf475ce68f85bdfcfcc549ee07eeb2507f2d",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0412",
+              "identity": [
+                "nickel sulfate production, multiproduct hydrometallurgical route",
+                "nickel sulfate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply the named bisulfite, not dry sodium sulfite, metabisulfite or average inorganic chemicals. Keep the archived active reagent demand. Use the public European caustic and liquid SO2 route with a commercial 38% aqueous grade. Use the public sector steam and electricity midpoints and a controlled SO2 and sulfate scenario. Represent oxidised and neutralised cleaning effluent as a sulfate release after treatment, not as raw bisulfite or a separate municipal treatment. Cooling uses the sector's returned-water scenario, without a measured net loss. Utilities, releases and European road and rail delivery of the full solution are representative, not measurements of the nickel inventories' suppliers.",
+          "recipe_id": "clic-sodium-bisulfite-solution-delivered"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "market for sodium hydrogen sulfite",
+            "sodium hydrogen sulfite",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "9fa8df0992755899194e8cc94b18b4ee281ae0eaf6662afea986bba6ac17787f",
+          "metadata_sha256": "293f024b5f0bf4513ecb3f362fab0ca1af29b67cb5cb297d025622b7a6e72ad5",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Chemicals inorganic, at plant",
+            "Chemicals inorganic, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "41fc1997b287260e46ef25fcc7a99946879c88dcdba2a5b86232bc430290c0c0",
+          "metadata_sha256": "44ff515992b033456c41d0835db3695e8d2f87dbf9a9a2c15d920df0fdd1823d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

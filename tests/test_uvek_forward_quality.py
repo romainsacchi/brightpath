@@ -16502,6 +16502,53 @@ def test_gansu_municipal_waste_preserves_each_stage_mass_and_reverses_treatment_
     assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
 
+def test_nickel_bisulfite_uses_active_mass_and_only_reviewed_purchases():
+    from scripts.review_clic_supplier_endpoints import reviewed_nickel_sodium_bisulfite
+
+    rule_id = "bp-3d5ec01310f44efd"
+    recipe_id = "clic-sodium-bisulfite-solution-delivered"
+    recipe = load_uvek_technosphere_resource()["recipes"][recipe_id]
+    assert all(definition["recipe"] == recipe for definition in reviewed_nickel_sodium_bisulfite().values())
+    by_name = {e["name"]: e["amount"] for e in recipe["inputs"]}
+    assert by_name["Transport, freight, rail"] == pytest.approx(0.6 / 0.38)
+    assert by_name["Sulphur dioxide, liquid, at plant"] - by_name["Sulfur dioxide"] - by_name[
+        "Sulfate"
+    ] * 64.066 / 96.06 == pytest.approx(64.066 / 104.06)
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    scopes = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert len(scopes) == 4 and all(scope["recipe_id"] == recipe_id for scope in scopes)
+    datasets = {}
+    for scope in scopes:
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        entry = datasets.setdefault(
+            owner["code"],
+            {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}]},
+        )
+        entry["exchanges"].append({**rule(rule_id)["source"], "type": "technosphere", **scope["exchange_match"]})
+    assert len(datasets) == 3
+    doc = InventoryDocument(
+        data=list(datasets.values()), context=InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    )
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded
+    for code, dataset in datasets.items():
+        (converted,) = [row for row in result.value.data if row.get("code") == code]
+        for original, exchange in zip(dataset["exchanges"][1:], converted["exchanges"][1:], strict=True):
+            assert exchange["amount"] == original["amount"]
+            assert exchange["name"].startswith(recipe["name"])
+    blocked = execute_background_migration(
+        foreground({**rule(rule_id)["source"], "type": "technosphere", **scopes[0]["exchange_match"]}),
+        TARGET,
+        provider,
+        policy,
+    )
+    assert not blocked.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_gansu_flotation_and_matte_reagents_reuse_two_existing_recipes():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     formulas = (
