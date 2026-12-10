@@ -14973,6 +14973,18 @@ UVEK 2025 validation with their dependencies.
 `Glans et al., LCI per kWh rows 4, 14 and 51 and ecoinvent datasets sheet <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_,
 `Yang et al., adipic acid dihydrazide synthesis <https://doi.org/10.13353/j.issn.1004.9533.2014.02.004>`_.
 
+The Tesla Model S 2021 also has a separate carbon-fibre purchase on
+row 8. Its original factory-gate proxy uses polypropylene rather than
+polyamide. BrightPath keeps the 0.03213 kg per kWh and uses a
+30%-carbon-fibre polypropylene compound, with one injection-moulding
+step and no market delivery. The compounding energy comes from a
+public calculation for polypropylene with glass filler, used as
+a process-energy proxy only. This is not a measured Tesla formulation.
+The distinct glue and sealer remain open.
+`Glans et al., LCI per kWh row 8 and supplier sheet row 21 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_,
+`Addiplast, automotive carbon-fibre polypropylene <https://www.addiplast-group.com/en/compounds-and-masterbatches-automotive-mobility-markets/>`_,
+`EuCIA, polypropylene compounding calculation, Table 5 <https://ecocalculator.eucia.eu/Account/TermsAndConditionsDownload#page=19>`_.
+
 The Porsche Taycan uses the same finished composite proxy from row 14.
 The existing helper preserves the positive composite mass and includes
 moulding once. The pack still needs a match for its thermal paste.

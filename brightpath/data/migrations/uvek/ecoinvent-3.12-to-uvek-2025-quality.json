@@ -96888,15 +96888,49 @@
       }
     },
     "bp-2004fd7c84cb445a": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Carbon fiber production, fiber drying and sizing","Carbon fiber production, fiber drying and sizing","RER","kilogram"],"inventory_sha256": "46c757dfe2df1d9377ce73e914893b2cc22c91796cbe75c68b3b93d267bf75fb","metadata_sha256": "70ac6837e3b84791878154120675611433018f2347aa5963ed3617f43da5f7ce","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 391,"production": 1,"technosphere": 17},"identity": ["Polypropylene, granulate, at plant","Polypropylene, granulate, at plant","RER","kilogram"],"inventory_sha256": "cc3b191801fca4661abae819d71a47b91df7117e6cd5433f66514f400712cd2a","metadata_sha256": "b5d9262bb3281712d6c5a5c39040aad32a13f4fd4e68fc0855a017fb624d8d4c","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 17},"identity": ["Injection moulding","Injection moulding","RER","kilogram"],"inventory_sha256": "f09114a18d1501db8dbc9d87b512627b090ba7dfe59889afd85661de198f2f3e","metadata_sha256": "e3b9274c37f0f0775f3a88d793be84910ab1e954c6703cc62d6d4a87af284cf0","reference_outputs": [[1.0,true]],"role": "target"}
+      ],
+      "disposition": "keep",
       "family": "carbon fibre composite replaced with glass fibre composite",
-      "fingerprint": "de9c93739576e1b541b45acf8fe90419688b485056fb9fe068cb43719dc4e403",
-      "reason": "The source supplies an injection-moulded carbon fibre composite. The native target uses glass-filled polyamide and changes the reinforcement and material properties.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["carbon fibre reinforced plastic, injection moulded","carbon fibre reinforced plastic, injection moulded","GLO","kilogram"],"inventory_sha256": "ea7437da937433a4c78e2c39eb40851e37c8ced42cde326b8ce3282e07941449","metadata_sha256": "caf5dfcf2e43273fd8487a954db3a97d71926c398ddf07f5a29fa5df3ae468b8","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Glass fibre reinforced plastic, polyamide, injection moulding, at plant","Glass fibre reinforced plastic, polyamide, injection moulding, at plant","RER","kilogram"],"inventory_sha256": "05ca3dd35a27b5d9865bd518f43104a6495297e045ef1fea24b40a6c9f0b65f2","metadata_sha256": "80695f9f0962a1c3efd4e74447f05aaa86957929234af7b470a8e053b77baa86","reference_outputs": [[1.0,true]]
+      "fingerprint": "29396d97021f8916e1b703d1ea41ca567fea931d224f1c62c9df7d4b79f55aba",
+      "reason": "The source supplies an injection-moulded carbon fibre composite. The native target uses glass-filled polyamide and changes the reinforcement and material properties. The original candidate remains blocked. Only the exact exchange may use the reviewed delivered supply scenario.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (LCI per kWh row 8 and supplier sheet row 21)",
+            "https://www.addiplast-group.com/en/compounds-and-masterbatches-automotive-mobility-markets/ (commercial 30% carbon fibre PP automotive compound)",
+            "https://ecocalculator.eucia.eu/Account/TermsAndConditionsDownload#page=19 (Table 5, independently calculated 30%-filled polypropylene compounding energy; glass filler proxy)",
+            "Exact UVEK 2025 sized carbon fibre, polypropylene, electricity and injection moulding inventories"
+          ],
+          "exchange_match": {
+            "amount": 0.03213,
+            "comment": "Source row 8 (Carbon fiber); 0.03213 kg published material per kWh × 1 provider share = 0.03213 kg. Published mapping: Carbon fibre reinforced plastic, injection moulded {GLO}| carbon fibre reinforced plastic, injection moulded | Cut-off, U. Exact name, reference-product and location match from the published ecoinvent 3.11 mapping."
+          },
+          "fingerprint": "b3c7fd814e9be670ac83c3f1c22009d93353fb40c40dbc6dc2db8f01470b038a",
+          "foregrounds": [
+            {
+              "code": "2ada7a34283c5e81a8f0ce36d825cbd7",
+              "identity": [
+                "battery pack component production, excluding cells, Tesla Model S 2021, NCA chemistry",
+                "battery pack components, excluding cells, Tesla Model S 2021, NCA chemistry, per kWh specified capacity",
+                "GLO",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Glans row 8 uses a factory-gate injection-moulded carbon composite for the measured Tesla fibre part. Retain the source model's polypropylene matrix, rather than reusing PA66 or substituting glass fibre. A public automotive compound specification supports 30% carbon fibre in PP. Use the EuCIA calculated energy for 30%-filled PP as a compounding proxy and the native injection moulding service once. The helper preserves finished mass, omits post-plant delivery and does not identify Tesla's actual resin, fibre length, additives or processing site.",
+          "recipe_id": "clic-tesla-moulded-carbon-fibre-polypropylene"
         }
+      ],
+      "witnesses": {
+        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 13},"identity": ["carbon fibre reinforced plastic, injection moulded","carbon fibre reinforced plastic, injection moulded","GLO","kilogram"],"inventory_sha256": "ea7437da937433a4c78e2c39eb40851e37c8ced42cde326b8ce3282e07941449","metadata_sha256": "caf5dfcf2e43273fd8487a954db3a97d71926c398ddf07f5a29fa5df3ae468b8","reference_outputs": [[1.0,true]]},
+        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Glass fibre reinforced plastic, polyamide, injection moulding, at plant","Glass fibre reinforced plastic, polyamide, injection moulding, at plant","RER","kilogram"],"inventory_sha256": "05ca3dd35a27b5d9865bd518f43104a6495297e045ef1fea24b40a6c9f0b65f2","metadata_sha256": "80695f9f0962a1c3efd4e74447f05aaa86957929234af7b470a8e053b77baa86","reference_outputs": [[1.0,true]]}
       }
     },
     "bp-2007081f5443ef18": {

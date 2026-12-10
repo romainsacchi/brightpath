@@ -1535,7 +1535,6 @@ def reviewed_battery_pack_carbon_fibre_composite():
         "Exact UVEK 2025 fibre, nylon 66, electricity and moulding endpoints and moulding yield",
         "Read-only EF 3.1 screen of ecoinvent 3.12 composite market finished-product freight",
     ]
-    moulding_yield = 0.994
     return {
         "target": {"recipe_ref": "clic-battery-pack-moulded-carbon-fibre-composite"},
         "factor": 1,
@@ -1547,15 +1546,54 @@ def reviewed_battery_pack_carbon_fibre_composite():
             "reference product": "carbon fibre reinforced plastic, injection moulded",
             "location": "RER",
             "unit": "kilogram",
-            "inputs": [
-                {**_native(name, location, unit), "type": "technosphere", "amount": amount / moulding_yield}
-                for name, location, unit, amount in (
-                    ("Carbon fiber production, fiber drying and sizing", "RER", "kilogram", 0.30),
-                    ("Nylon 66, at plant", "RER", "kilogram", 0.70),
-                    ("Electricity, medium voltage, production ENTSO-E, at grid", "ENTSO-E", "kilowatt hour", 0.820),
-                    ("Injection moulding", "RER", "kilogram", 1.0),
-                )
-            ],
+            "inputs": _moulded_carbon_fibre_inputs("Nylon 66, at plant", 0.820),
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _moulded_carbon_fibre_inputs(polymer, compounding_power):
+    moulding_yield = 0.994
+    return [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount / moulding_yield}
+        for name, location, unit, amount in (
+            ("Carbon fiber production, fiber drying and sizing", "RER", "kilogram", 0.30),
+            (polymer, "RER", "kilogram", 0.70),
+            ("Electricity, medium voltage, production ENTSO-E, at grid", "ENTSO-E", "kilowatt hour", compounding_power),
+            ("Injection moulding", "RER", "kilogram", 1.0),
+        )
+    ]
+
+
+def _reviewed_tesla_carbon_fibre_polypropylene():
+    reason = (
+        "Glans row 8 uses a factory-gate injection-moulded carbon composite for the measured Tesla fibre part. "
+        "Retain the source model's polypropylene matrix, rather than reusing PA66 or substituting glass fibre. "
+        "A public automotive compound specification supports 30% carbon fibre in PP. Use the EuCIA calculated "
+        "energy for 30%-filled PP as a compounding proxy and the native injection moulding service once. "
+        "The helper preserves finished mass, omits post-plant delivery and does not identify Tesla's actual resin, "
+        "fibre length, additives or processing site."
+    )
+    evidence = [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx "
+        "(LCI per kWh row 8 and supplier sheet row 21)",
+        "https://www.addiplast-group.com/en/compounds-and-masterbatches-automotive-mobility-markets/ "
+        "(commercial 30% carbon fibre PP automotive compound)",
+        "https://ecocalculator.eucia.eu/Account/TermsAndConditionsDownload#page=19 "
+        "(Table 5, independently calculated 30%-filled polypropylene compounding energy; glass filler proxy)",
+        "Exact UVEK 2025 sized carbon fibre, polypropylene, electricity and injection moulding inventories",
+    ]
+    return {
+        "recipe_id": "clic-tesla-moulded-carbon-fibre-polypropylene",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Carbon fibre reinforced polypropylene, injection moulded, at plant",
+            "reference product": "carbon fibre reinforced plastic, injection moulded",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": _moulded_carbon_fibre_inputs("Polypropylene, granulate, at plant", 0.845),
             "rationale": reason,
             "evidence": evidence,
         },
@@ -2827,6 +2865,15 @@ def reviewed_clic_endpoints():
         "bp-aa2e22f8b719163b": {"base_factor_only": 1},
         # The scoped six-bar air alternative selects the delivered network, not the base compressor outlet.
         "bp-7aa48e4120eb21bf": {"base_factor_only": 1},
+        "bp-2004fd7c84cb445a": {
+            "target": _native(
+                "Glass fibre reinforced plastic, polyamide, injection moulding, at plant", "RER", "kilogram"
+            ),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": "Verify positive finished composite references only. Glass reinforcement remains blocked.",
+            "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive finished composite outputs"],
+        },
         "bp-d7457c6fa22d98cf": {
             "target": _native("Wood chips, hardwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"),
             "factor": 1,
@@ -25300,6 +25347,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_mozambique_zimbabwe_rail_grids(),
         **reviewed_nickel_sodium_bisulfite(),
         **reviewed_nickel_sodium_pyrophosphate(),
+        ("bp-2004fd7c84cb445a", 3984): _reviewed_tesla_carbon_fibre_polypropylene(),
         **_reviewed_delivered_wood_and_linerboard(),
         ("bp-3931a2f1ded65270", 1567): _reviewed_eucalyptus_mineral_gypsum(),
         ("bp-3931a2f1ded65270", 4581): _reviewed_shandong_mineral_gypsum_credit(),
