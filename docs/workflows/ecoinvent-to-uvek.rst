@@ -14045,8 +14045,17 @@ streams and record the volumes as negative demands. The audit records the
 flotation and purification questions separately, with the affected
 exchanges identified in both published versions of the process. The native
 UVEK municipal, ceramic and wafer-effluent datasets treat different
-influents. Both links remain open pending evidence about the water sent to
-further treatment.
+influents. The two purification exchanges now reuse one helper for
+flocculation, filtration and discharge to surface water through an
+industrial high-salinity network. The Qingdao commissioning report
+measured about 2.91 mg/L fluoride and 21.4 g/L dissolved solids at the
+outlet. These are a two-day industrial proxy, not measurements of the
+CLIC plant. An independent graphite-wastewater trial provides a polymer
+dose scenario and the helper reuses the existing polymer inventory.
+Lime, sludge and the original volumes are unchanged. The helper does
+not cover flotation wastewater, which remains open.
+`Qingdao graphite plant commissioning report, Tables 9-4 and 9-7 <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E9%9D%92%E5%B2%9B%E6%96%B0%E6%B3%B0%E5%92%8C%E8%83%BD%E6%BA%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%90%83%E5%BD%A2%E7%9F%B3%E5%A2%A8%E5%8F%8A%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%EF%BC%88%E4%B8%80%E6%9C%9F%EF%BC%89%E7%AB%A3%E5%B7%A5%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E9%AA%8C%E6%94%B6%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_220359302_134820696.pdf#page=52>`__,
+`Deng et al., graphite effluent treatment <https://doi.org/10.1016/j.seppur.2023.124771>`__.
 `Engels et al., supplementary tables 5–7 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
 `Lai et al., graphite workbook, PR1_NaturalGraphite_CN, rows 38 and 77 <https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx>`_.
 

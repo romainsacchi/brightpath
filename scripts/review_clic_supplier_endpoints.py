@@ -24611,6 +24611,86 @@ def reviewed_nickel_sodium_pyrophosphate():
     return {("bp-511888b7076dcccb", cid): definition for cid in (4734, 4736)}
 
 
+def _reviewed_graphite_purification_effluent():
+    """Finish the treatment of the two reviewed post-lime graphite streams."""
+    # Qingdao acceptance, table 9-4, eight outlet samples on 28–29 July 2020.
+    concentrations = {
+        "COD, Chemical Oxygen Demand": (39, 46, 45, 44, 39, 45, 46, 44),
+        "Nitrogen": (12.6, 13.6, 14.8, 12.2, 12.4, 13.8, 13.2, 12.8),
+        "Suspended solids, unspecified": (8, 9, 7, 8, 7, 9, 7, 8),
+        "Fluoride": (2.94, 2.84, 2.93, 2.88, 2.92, 2.94, 2.95, 2.88),
+        "Dissolved solids": (21400, 21200, 22000, 21700, 21100, 21600, 20900, 21500),
+    }
+    loads = {name: sum(samples) / len(samples) / 1000 for name, samples in concentrations.items()}
+    # Keep the bulk salts without double counting the separately reported dissolved fluoride.
+    loads["Dissolved solids"] -= loads["Fluoride"]
+    reason = (
+        "Only the reviewed graphite purification rows represent the remaining liquid after lime treatment. "
+        "Use the Qingdao operating example of flocculation, filtration and high-salinity industrial drainage "
+        "to surface water, rather than sending it to conventional municipal sewage treatment. The outlet "
+        "concentrations are a two-day proxy, not measurements from the source study's plant. Use a published "
+        "graphite-effluent dry polymer dose and reuse the reviewed anionic powder supply. Represent filter "
+        "and mixing power with a 0.10 kWh per cubic metre engineering scenario plus the published network "
+        "pumping and monitoring allowance. The water is returned, not assumed consumed. Keep the existing "
+        "foreground lime and the separate sludge treatment or its existing omission. Do not add another lime "
+        "dose, a second sludge stream, a desalination credit, or inferred chloride and sulfate speciation. "
+        "Equipment construction and filter media replacement are not quantified. Do not extend the approval "
+        "to the separate flotation wastewater."
+    )
+    evidence = [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., supplementary Table 7)",
+        "https://qxb-img-osscache.qixin.com/qianlima/"
+        "%E5%85%B3%E4%BA%8E%E9%9D%92%E5%B2%9B%E6%96%B0%E6%B3%B0%E5%92%8C%E8%83%BD%E6%BA%90%E6%9D%90%E6%96%99"
+        "%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%90%83%E5%BD%A2%E7%9F%B3%E5%A2%A8%E5%8F%8A%E9%94%82%E7%A6%BB"
+        "%E5%AD%90%E7%94%B5%E6%B1%A0%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%EF%BC%88%E4%B8%80"
+        "%E6%9C%9F%EF%BC%89%E7%AB%A3%E5%B7%A5%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E9%AA%8C%E6%94%B6%E7%9A%84"
+        "%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_220359302_134820696.pdf#page=52 (Tables 9-4 and 9-7)",
+        "https://doi.org/10.1016/j.seppur.2023.124771 (graphite wastewater PAM pilot dose)",
+        "https://patents.google.com/patent/CN116969637A/en (anionic PAM following neutralisation of graphite wastewater)",
+        "Qingdao Xinhe high-salinity network upgrade assessment, Table 8, 43,800 kWh/year for 10,000 m3/day",
+        "https://zenodo.org/records/24278693 (CLIC records 2003 and 4556, exact post-lime wastewater exchange)",
+    ]
+    inputs = [
+        {
+            **_native("Electricity, medium voltage, at grid", "CN", "kilowatt hour"),
+            "type": "technosphere",
+            "amount": 0.10 + 43_800 / (365 * 10_000),
+        },
+        {"recipe": "clic-tailings-polyacrylamide-powder", "amount": 0.00231},
+        {
+            "name": "Water",
+            "type": "biosphere",
+            "categories": ["water", "surface water"],
+            "unit": "cubic meter",
+            "amount": 1,
+        },
+    ]
+    inputs += [
+        {
+            "name": name,
+            "categories": ["water", "surface water"],
+            "unit": "kilogram",
+            "type": "biosphere",
+            "amount": amount,
+        }
+        for name, amount in loads.items()
+    ]
+    return {
+        "recipe_id": "clic-graphite-purification-effluent-finish",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Treatment, graphite purification wastewater, after lime neutralisation",
+            "reference product": "graphite purification wastewater treatment",
+            "location": "CN",
+            "unit": "cubic meter",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -25077,6 +25157,10 @@ def reviewed_clic_recipe_alternatives():
         ("bp-6d6bd5e2524913cf", 3882): _reviewed_sodium_sulfide_purchases(),
         ("bp-ac5bc38712aa35c5", 4623): _reviewed_south_china_lead_slag(),
         ("bp-3c10f9aaee8ffe42", 4742): _reviewed_araxa_industrial_effluent(),
+        **dict.fromkeys(
+            (("bp-3c10f9aaee8ffe42", owner) for owner in (2003, 4556)),
+            _reviewed_graphite_purification_effluent(),
+        ),
         ("bp-3c10f9aaee8ffe42", 4801): _reviewed_mountain_pass_mine_water(),
         **dict.fromkeys(
             (("bp-3c10f9aaee8ffe42", owner) for owner in (4975, 4976, 4977, 5037, 5038)),

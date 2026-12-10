@@ -2806,7 +2806,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4370, 6571, [3], ["magnesium fluoride"]),
         (4373, 6574, [2, 3], ["anode binder", "supply of recovered material"]),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
-        (4556, 6757, [11, 12], ["Remaining fluoride and salt loads", "calcium sludge from graphite acid purification"]),
+        (4556, 6757, [12], ["calcium sludge from graphite acid purification"]),
         (1607, 4662, [8], ["combine sorbitol and corn steep liquor"]),
         (1608, 4663, [8], ["combine sorbitol and corn steep liquor"]),
         (

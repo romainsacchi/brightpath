@@ -13241,56 +13241,6 @@
     },
     {
       "archived_identity": [
-        "market for wastewater, average",
-        "wastewater, average",
-        "RoW",
-        "cubic meter"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "Engels et al. Table 7 reports the water after acid purification as neutralized and sends calcium sludge to landfill separately. Both archived exchanges match the water volume and both inventories already include the lime. RAWCLIC 4556 includes a separate sludge exchange at the reported mass under a refinery-sludge label. CLIC 2003 omits the sludge exchange. Review the missing or mislabelled sludge separately rather than hiding it in the water link. Remaining fluoride and salt loads, the receiving process and any further treatment are unspecified. Verify these before assigning a downstream treatment to either water exchange.",
-      "links": [
-        {
-          "consumer_id": 2003,
-          "consumer_publication": 2003,
-          "exchange_index": 13,
-          "runtime_owner": {
-            "code": "69859a6be21519d46956ecabc572d616",
-            "identity": [
-              "graphite purification",
-              "graphite, purified",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.9"
-          },
-          "archived_database": null,
-          "archived_amount": -0.024773
-        },
-        {
-          "consumer_id": 4556,
-          "consumer_publication": 6757,
-          "exchange_index": 11,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0232",
-            "identity": [
-              "purified spherical graphite production and refining",
-              "purified spherical graphite",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.024773
-        }
-      ],
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 7)",
-        "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR1_NaturalGraphite_CN, rows 69–81)"
-      ]
-    },
-    {
-      "archived_identity": [
         "treatment of refinery sludge, sanitary landfill",
         "refinery sludge",
         "RoW",
@@ -14856,6 +14806,57 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Engels et al. Table 7 reports the water after graphite acid purification as neutralized. The exact wastewater exchange in each inventory uses the reviewed post-lime finishing recipe. The Qingdao industrial reference supports filtration and a representative final high-salinity release, not an identified receiving plant for CLIC. RAWCLIC 4556 retains its separately flagged calcium-sludge exchange. CLIC 2003 omits sludge. The water conversion neither adds nor replaces either foreground sludge decision.",
+      "links": [
+        {
+          "consumer_id": 2003,
+          "consumer_publication": 2003,
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "69859a6be21519d46956ecabc572d616",
+            "identity": [
+              "graphite purification",
+              "graphite, purified",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.024773
+        },
+        {
+          "consumer_id": 4556,
+          "consumer_publication": 6757,
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0232",
+            "identity": [
+              "purified spherical graphite production and refining",
+              "purified spherical graphite",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.024773
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 7)",
+        "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR1_NaturalGraphite_CN, rows 69–81)",
+        "Scoped UVEK rule bp-3c10f9aaee8ffe42, graphite-purification-effluent finish, Qingdao commissioning report Tables 9-4 and 9-7"
+      ]
+    },
     {
       "archived_identity": [
         "market for sodium chloride, brine solution",

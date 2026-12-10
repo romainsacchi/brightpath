@@ -170920,7 +170920,50 @@
             ]
           }
         },
-        {"foregrounds":[{"code":"b3f415b4d0c0089b80affd961202a4dc","identity":["solid oxide fuel cell plant production, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","solid oxide fuel cell plant, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","GLO","unit"]}],"target_witness":{"exchange_counts":{"biosphere":104,"production":1,"technosphere":30},"identity":["Treatment, sewage, to wastewater treatment, class 3","Treatment, sewage, to wastewater treatment, class 3","CH","cubic meter"],"inventory_sha256":"acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389","metadata_sha256":"feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e","reference_outputs":[[1.0,true]]},"exchange_match":{"amount":-0.13867784913144,"comment":"Waste treatment associated with lanthanum manganite manufacture, lanthanum nitrate manufacture and strontium nitrate manufacture. Negative sign follows the waste supplier’s convention, without implying a recycling credit."},"reason":"The GENESIS 2050 SOFC cathode workbook sends three manufacturing water streams to average collection and treatment. Expanding the lanthanum manganite and lanthanum and strontium nitrate recipes reproduces the archived combined volume. Reuse the same native Swiss class 3 average collection and treatment service approved in the GENESIS powerplant inventories. Express the recorded volume as a positive treatment demand and preserve separate water and precursor purchases. This is a volume-based manufacturing proxy, not a finding of clean water or proof of nitrate, citrate or metal removal. The workbook does not identify the residual concentrations or receiving plant. UVEK applies its own influent, sewer and sludge assumptions.","evidence":["https://zenodo.org/records/8250228 (GENESIS complete long-term SOFC-bat workbook, SOFC rows 79–80, 92–93, 111, 126, 152 and 155–156)","https://zenodo.org/records/24278693 (CLIC 4314 exact manufacturing wastewater exchange)","https://www.doka.ch/13_IV_WastewaterTreatment.pdf (Swiss class 3 conventional wastewater treatment and sewer inventory)"]}
+        {
+          "evidence": [
+            "https://zenodo.org/records/8250228 (GENESIS complete long-term SOFC-bat workbook, SOFC rows 79–80, 92–93, 111, 126, 152 and 155–156)",
+            "https://zenodo.org/records/24278693 (CLIC 4314 exact manufacturing wastewater exchange)",
+            "https://www.doka.ch/13_IV_WastewaterTreatment.pdf (Swiss class 3 conventional wastewater treatment and sewer inventory)"
+          ],
+          "exchange_match": {
+            "amount": -0.13867784913144,
+            "comment": "Waste treatment associated with lanthanum manganite manufacture, lanthanum nitrate manufacture and strontium nitrate manufacture. Negative sign follows the waste supplier’s convention, without implying a recycling credit."
+          },
+          "foregrounds": [
+            {
+              "code": "b3f415b4d0c0089b80affd961202a4dc",
+              "identity": [
+                "solid oxide fuel cell plant production, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+                "solid oxide fuel cell plant, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The GENESIS 2050 SOFC cathode workbook sends three manufacturing water streams to average collection and treatment. Expanding the lanthanum manganite and lanthanum and strontium nitrate recipes reproduces the archived combined volume. Reuse the same native Swiss class 3 average collection and treatment service approved in the GENESIS powerplant inventories. Express the recorded volume as a positive treatment demand and preserve separate water and precursor purchases. This is a volume-based manufacturing proxy, not a finding of clean water or proof of nitrate, citrate or metal removal. The workbook does not identify the residual concentrations or receiving plant. UVEK applies its own influent, sewer and sludge assumptions.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 104,
+              "production": 1,
+              "technosphere": 30
+            },
+            "identity": [
+              "Treatment, sewage, to wastewater treatment, class 3",
+              "Treatment, sewage, to wastewater treatment, class 3",
+              "CH",
+              "cubic meter"
+            ],
+            "inventory_sha256": "acc0163c8bca3e7584ce7b34b98d5b553140db389b7a7422aa6b2f4633ed3389",
+            "metadata_sha256": "feaced043a178fedd7d0566ffe8b97e43ebe0c8f69ccc1adf17a66bb673ca14e",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
       ],
       "reason": "The five reviewed rare-earth processes count deionised process water plus reaction water less water consumed by lime hydration. Their balances assign captured fluoride to solid waste and the remaining excess hydrogen fluoride to air. The issued water volume follows that balance. Use the native Swiss class 3 volume-based treatment service for this modelled water. It includes collection and treatment infrastructure and utilities under its own assumptions. The reviewed battery assembly and anode-paste inventories track the entire recorded deionised water input as a matching wastewater volume. The same native service represents collection and treatment of that nominal water volume. The link replaces the generic wastewater composition, untreated share and sewer mix. Invert the waste sign once and preserve the volume, solid residues and air releases. Actual discharge composition, residual dissolved contaminants and the receiving facility remain unspecified. The historical combustion equipment books its full tap-water mass as a nominal wastewater volume, using 1000 kilograms per cubic metre. Use the same volume-based class 3 sewer and treatment service for this utility proxy. Keep the separate used oil, glycol and residue disposal. The archived inventory does not specify the manufacturing effluent chemistry or receiving plant. Four Wickerts electrolyte intermediate inventories send the full modelled cooling-water volume to wastewater treatment and account for organic residues separately. The Swiss class 3 sewer and treatment service represents that cooling-water load by cubic metre. Keep the published water withdrawal, separate spent-solvent treatment and wastewater volume, and convert its sign once. The service uses Swiss sewer, plant and sludge assumptions. The study does not specify a receiving plant or cooling-water contaminants. The two cobalt sulfate refining allocations return the full modelled cooling-water volume to average wastewater treatment. Reuse the existing Swiss class 3 service for that volume. Keep separate reaction water and hazardous residue. The original model assumes cooling use and gives no actual effluent assay. The gasket inventory sends the full nominal deionised-water volume to average wastewater treatment and reports hazardous residues separately. Reuse the existing volume-based collection and treatment proxy for that reported water balance. The inventory does not quantify residual dissolved contaminants. The retained combustion-equipment manufacturing worksheet sends a wastewater volume equal to its nominal process tap-water input at 1,000 kilograms per cubic metre. Reuse the volume-based wastewater service and preserve the separate materials and wastes.",
       "recipe_alternative": [
@@ -171136,6 +171179,62 @@
           ],
           "reason": "Gediga et al. report incoming wastewater as a water supply separate from virgin and tap water. Treat the incoming volume as non-potable recovered water. Use the Australian mineral sands industry's documented ultrafiltration route as a reference for a polishing scenario. Model sand filtration and conventional ultrafiltration with Australian electricity and native chemicals using published pilot-based quantities. The 96% and 87% recoveries set the inlet volumes for the two stages. Incoming secondary effluent carries no upstream sewage-treatment burden under the cut-off assumption. The model excludes unquantified local conveyance and capital, cleaning citric acid where there is no exact native supplier, and further treatment of residual backwash at the existing works. This is a representative supply at the reclamation gate, not a measured site balance, potable water, freshwater abstraction, or removal of any foreground discharge. Retain the archived magnitude and use the positive volume as supply. Do not map the larger outgoing wastewater exchange to this helper.",
           "recipe_id": "clic-mineral-sands-reclaimed-process-water"
+        },
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., supplementary Table 7)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E9%9D%92%E5%B2%9B%E6%96%B0%E6%B3%B0%E5%92%8C%E8%83%BD%E6%BA%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%90%83%E5%BD%A2%E7%9F%B3%E5%A2%A8%E5%8F%8A%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%EF%BC%88%E4%B8%80%E6%9C%9F%EF%BC%89%E7%AB%A3%E5%B7%A5%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E9%AA%8C%E6%94%B6%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_220359302_134820696.pdf#page=52 (Tables 9-4 and 9-7)",
+            "https://doi.org/10.1016/j.seppur.2023.124771 (graphite wastewater PAM pilot dose)",
+            "https://patents.google.com/patent/CN116969637A/en (anionic PAM following neutralisation of graphite wastewater)",
+            "Qingdao Xinhe high-salinity network upgrade assessment, Table 8, 43,800 kWh/year for 10,000 m3/day",
+            "https://zenodo.org/records/24278693 (CLIC records 2003 and 4556, exact post-lime wastewater exchange)"
+          ],
+          "exchange_match": {
+            "amount": -0.024773,
+            "comment": null
+          },
+          "fingerprint": "6271bd1148e6137fa53f3f5377ebcb16856986e55c1ffbfd7727684b9f640eb4",
+          "foregrounds": [
+            {
+              "code": "69859a6be21519d46956ecabc572d616",
+              "identity": [
+                "graphite purification",
+                "graphite, purified",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Only the reviewed graphite purification rows represent the remaining liquid after lime treatment. Use the Qingdao operating example of flocculation, filtration and high-salinity industrial drainage to surface water, rather than sending it to conventional municipal sewage treatment. The outlet concentrations are a two-day proxy, not measurements from the source study's plant. Use a published graphite-effluent dry polymer dose and reuse the reviewed anionic powder supply. Represent filter and mixing power with a 0.10 kWh per cubic metre engineering scenario plus the published network pumping and monitoring allowance. The water is returned, not assumed consumed. Keep the existing foreground lime and the separate sludge treatment or its existing omission. Do not add another lime dose, a second sludge stream, a desalination credit, or inferred chloride and sulfate speciation. Equipment construction and filter media replacement are not quantified. Do not extend the approval to the separate flotation wastewater.",
+          "recipe_id": "clic-graphite-purification-effluent-finish"
+        },
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., supplementary Table 7)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E9%9D%92%E5%B2%9B%E6%96%B0%E6%B3%B0%E5%92%8C%E8%83%BD%E6%BA%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%90%83%E5%BD%A2%E7%9F%B3%E5%A2%A8%E5%8F%8A%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E8%B4%9F%E6%9E%81%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%EF%BC%88%E4%B8%80%E6%9C%9F%EF%BC%89%E7%AB%A3%E5%B7%A5%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E9%AA%8C%E6%94%B6%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_220359302_134820696.pdf#page=52 (Tables 9-4 and 9-7)",
+            "https://doi.org/10.1016/j.seppur.2023.124771 (graphite wastewater PAM pilot dose)",
+            "https://patents.google.com/patent/CN116969637A/en (anionic PAM following neutralisation of graphite wastewater)",
+            "Qingdao Xinhe high-salinity network upgrade assessment, Table 8, 43,800 kWh/year for 10,000 m3/day",
+            "https://zenodo.org/records/24278693 (CLIC records 2003 and 4556, exact post-lime wastewater exchange)"
+          ],
+          "exchange_match": {
+            "amount": -0.024773,
+            "comment": null
+          },
+          "fingerprint": "6271bd1148e6137fa53f3f5377ebcb16856986e55c1ffbfd7727684b9f640eb4",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0232",
+              "identity": [
+                "purified spherical graphite production and refining",
+                "purified spherical graphite",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Only the reviewed graphite purification rows represent the remaining liquid after lime treatment. Use the Qingdao operating example of flocculation, filtration and high-salinity industrial drainage to surface water, rather than sending it to conventional municipal sewage treatment. The outlet concentrations are a two-day proxy, not measurements from the source study's plant. Use a published graphite-effluent dry polymer dose and reuse the reviewed anionic powder supply. Represent filter and mixing power with a 0.10 kWh per cubic metre engineering scenario plus the published network pumping and monitoring allowance. The water is returned, not assumed consumed. Keep the existing foreground lime and the separate sludge treatment or its existing omission. Do not add another lime dose, a second sludge stream, a desalination credit, or inferred chloride and sulfate speciation. Equipment construction and filter media replacement are not quantified. Do not extend the approval to the separate flotation wastewater.",
+          "recipe_id": "clic-graphite-purification-effluent-finish"
         }
       ],
       "witnesses": {

@@ -16565,6 +16565,66 @@ def test_nickel_reagents_use_active_mass_and_only_reviewed_purchases(
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_graphite_purification_keeps_wastewater_volume_without_repeating_lime_or_sludge():
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+    from scripts.review_clic_supplier_endpoints import _reviewed_graphite_purification_effluent
+
+    rule_id = "bp-3c10f9aaee8ffe42"
+    definition = _reviewed_graphite_purification_effluent()
+    recipe_id = definition["recipe_id"]
+    recipe = load_uvek_technosphere_resource()["recipes"][recipe_id]
+    assert recipe == definition["recipe"]
+    water_loads = {e["name"]: e["amount"] for e in recipe["inputs"] if e.get("type") == "biosphere"}
+    assert water_loads["Water"] == 1
+    assert water_loads["Fluoride"] == pytest.approx(0.00291)
+    assert water_loads["Dissolved solids"] + water_loads["Fluoride"] == pytest.approx(21.425)
+    assert not any(
+        "lime" in e.get("name", "").lower() or "sludge" in e.get("name", "").lower() for e in recipe["inputs"]
+    )
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    scopes = [a for a in uvek_quality.reviewed_recipe_alternatives(decision) if a["recipe_id"] == recipe_id]
+    assert len(scopes) == 2
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    (note,) = [
+        n
+        for n in proof["reviewed_supplier_intent_notes"]
+        if n["archived_identity"][0] == "market for wastewater, average"
+        and {row["consumer_id"] for row in n["links"]} == {2003, 4556}
+    ]
+    links = {row["runtime_owner"]["code"]: row for row in note["links"]}
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    for scope in scopes:
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        exc = {**rule(rule_id)["source"], "type": "technosphere", **scope["exchange_match"]}
+        archive_link = links[owner["code"]]
+        assert exc["amount"] == archive_link["archived_amount"]
+        original_profile = TechnosphereProfile("ecoinvent", archive_link["runtime_owner"]["source_version"], "cutoff")
+        doc = InventoryDocument(
+            data=[
+                {
+                    **identity,
+                    "code": owner["code"],
+                    "exchanges": [{**identity, "type": "production", "amount": 1}, exc],
+                }
+            ],
+            context=InventoryContext(FormatProfile("brightway_excel"), SOURCE),
+        )
+        assert not reviewed_clic_exchange_blockers(
+            [{**doc.data[0], "exchanges": [{**exc, "database": archive_link["archived_database"]}]}], original_profile
+        )
+        result = execute_background_migration(doc, TARGET, provider, policy)
+        assert result.succeeded, result.report.to_json()
+        (converted,) = [d for d in result.value.data if d.get("code") == owner["code"]]
+        _, link = converted["exchanges"]
+        assert link["name"].startswith(recipe["name"])
+        assert link["amount"] == -exc["amount"]
+        assert doc.data[0]["exchanges"][1]["amount"] == exc["amount"] < 0
+    unreviewed = execute_background_migration(foreground(exc), TARGET, provider, policy)
+    assert not unreviewed.succeeded
+    assert any(i.details.get("disposition") == "outside_foreground_scope" for i in unreviewed.report.issues)
+
+
 def test_gansu_flotation_and_matte_reagents_reuse_two_existing_recipes():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     formulas = (
