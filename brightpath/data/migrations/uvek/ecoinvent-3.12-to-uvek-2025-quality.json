@@ -137117,7 +137117,7 @@
       "disposition": "keep",
       "family": "different substance versus cobalt sulfate",
       "fingerprint": "8510140a1b0b654cc5c3e925c40b0e0aabdbf8d27f96058d257773f5f1bf4f5c",
-      "reason": "The exact ecoinvent reference specifies copper sulfate, a different material from the native cobalt sulfate. Its delivered market is dominated by a separate chemical production process with a minor zinc-processing coproduct. The market description gives the anhydrous CAS number while the dominant producer description says pentahydrate, and the direct reactant requirements are closer to the anhydrous stoichiometric basis. The distinction affects the delivered copper per kilogram. Do not infer the archived dose for every use or substitute copper oxide, cobalt sulfate, anhydrous sulfate or pentahydrate merely from the label. Native copper(II) oxide can be a precursor, not the purchased salt. A scoped helper needs a verified foreground hydration or active-copper basis and separately supported finishing, effluent and delivery assumptions. Evidence: Exact local 3.12 consumption mix and producer, and the native UVEK precursor. | https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (producer describes pentahydrate) | https://pubchem.ncbi.nlm.nih.gov/compound/7758-99-8 (pentahydrate properties and manufacture) | https://www.ams.usda.gov/sites/default/files/media/NOPCopperProductsTR2022.pdf#page=17 (different direct production and coproduct recovery routes). Scope check for Guangdong CLIC 4425, 4563, 4627 and 5026: all archived copper sulfate to lime mass ratios reproduce the original 625 g to 10,250 g per tonne of ore. The study does not identify the hydration or active-mass basis. A later Fankou tender specifies bagged pentahydrate, and Tongling reports a 99.4% pentahydrate assay, neither of which establishes the historical reported basis. The Tongling crystal line's whole-phase steam budget is below the older EPA model's steam requirements before allocating any to other lines. The older utility basis therefore cannot fill the plant data gap. Evidence: https://doi.org/10.1016/j.jclepro.2019.117833 (Table 2) | https://m.chinabidding.cn/zbgg/U-vzYjQQG.html (2026 Fankou procurement) | https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (crystal specification and Table 3.4-3) | https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000XM3N.TXT (Table 4-3). The cobalt salt remains blocked; only the exact Guangdong purchases may use the finished pentahydrate scenario.",
+      "reason": "The exact ecoinvent reference specifies copper sulfate, a different material from the native cobalt sulfate. Its delivered market is dominated by a separate chemical production process with a minor zinc-processing coproduct. The market description gives the anhydrous CAS number while the dominant producer description says pentahydrate, and the direct reactant requirements are closer to the anhydrous stoichiometric basis. The distinction affects the delivered copper per kilogram. Do not infer the archived dose for every use or substitute copper oxide, cobalt sulfate, anhydrous sulfate or pentahydrate merely from the label. Native copper(II) oxide can be a precursor, not the purchased salt. A scoped helper needs a verified foreground hydration or active-copper basis and separately supported finishing, effluent and delivery assumptions. Evidence: Exact local 3.12 consumption mix and producer, and the native UVEK precursor. | https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (producer describes pentahydrate) | https://pubchem.ncbi.nlm.nih.gov/compound/7758-99-8 (pentahydrate properties and manufacture) | https://www.ams.usda.gov/sites/default/files/media/NOPCopperProductsTR2022.pdf#page=17 (different direct production and coproduct recovery routes). Scope check for Guangdong CLIC 4425, 4563, 4627 and 5026: all archived copper sulfate to lime mass ratios reproduce the original 625 g to 10,250 g per tonne of ore. The study does not identify the hydration or active-mass basis. A later Fankou tender specifies bagged pentahydrate, and Tongling reports a 99.4% pentahydrate assay, neither of which establishes the historical reported basis. The Tongling crystal line's whole-phase steam budget is below the older EPA model's steam requirements before allocating any to other lines. The older utility basis therefore cannot fill the plant data gap. Evidence: https://doi.org/10.1016/j.jclepro.2019.117833 (Table 2) | https://m.chinabidding.cn/zbgg/U-vzYjQQG.html (2026 Fankou procurement) | https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (crystal specification and Table 3.4-3) | https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000XM3N.TXT (Table 4-3). The cobalt salt remains blocked; only the exact reviewed Chinese purchases may use the finished pentahydrate scenario.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -137197,6 +137197,132 @@
             }
           ],
           "reason": "These four linked Guangdong flotation inventories share the same published copper sulfate purchase. The archived supplier models pentahydrate, consistent with the grade named in the later Fankou tender. Keep the archived modelled mass. This does not establish the hydration basis of the historical plant dose. Use Tongling's oxygen leach, crystallization and drying design for bagged pentahydrate. The on-site cuttings are made from high-purity copper, represented by native primary refined copper and a separate remelting power allowance. Use line-specific materials, water, filter residue and controlled stack emissions, not the gross releases. Allow stoichiometric caustic for captured acid and send the reported wastewater volumes to native treatment. The paper report does not meter line energy. Model electricity from comparable casting, pumping, centrifuging, ventilation and finishing equipment, and steam heat from a partial-load hot-air scenario. European input, waste treatment and freight technologies are proxies where there is no Chinese counterpart. The packing and delivery scenario is not the mine's observed supply chain. Do not apply this reconstruction to a verified anhydrous or recovered-feed route.",
+          "recipe_id": "clic-guangdong-copper-sulfate-pentahydrate"
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.1007/s11367-018-01578-3 (Figure 1, lead concentration)",
+            "https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (source product boundary only; no inventory data)",
+            "https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (Tongling, sections 3.7, 3.8.3, 3.8.10; Tables 3.10-3 and 3.11-31; DA004 releases)",
+            "https://www.read-eurowire.com/rautomead2.html (1000 kW and 3 t/h copper remelt and casting analogue)",
+            "https://sgby.net.cn/pumps/122.html (11 kW acid transfer pump analogue)",
+            "https://huadacentrifuges.com/screen-worm-centrifuges/ (11 kW LLW350 motor and 0.5–1.5 t/h solids)",
+            "https://www.sdruitu.com/professional-salt-drying-machinery-product/ (comparable fluid-bed dryer drive)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100YGBR.txt (scrubber fan pressure basis)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf (generic chemical distribution scenario, 100 km road plus 600 km rail)"
+          ],
+          "exchange_match": {
+            "amount": 0.000102,
+            "comment": null
+          },
+          "fingerprint": "58893b35da722cc800040531b49eaf306f4f72b61df5dcd26886a7266595fbf3",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0294",
+              "identity": [
+                "mining and concentration of lead, concentrate",
+                "lead concentrate",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Yang et al. Figure 1 identifies 153 g of copper sulfate for 1.50 tonnes of lead concentrate. The archived purchase matches that ratio exactly. Reuse the Tongling delivered pentahydrate helper without changing the amount. This preserves the archived supplier's chemical form and default purchase boundary. The study does not identify the actual supplier or specify a different hydration or recovered-feed supply.",
+          "recipe_id": "clic-guangdong-copper-sulfate-pentahydrate"
+        },
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg (Figure 2, zinc concentration)",
+            "https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (source product boundary only; no inventory data)",
+            "https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (Tongling, sections 3.7, 3.8.3, 3.8.10; Tables 3.10-3 and 3.11-31; DA004 releases)",
+            "https://www.read-eurowire.com/rautomead2.html (1000 kW and 3 t/h copper remelt and casting analogue)",
+            "https://sgby.net.cn/pumps/122.html (11 kW acid transfer pump analogue)",
+            "https://huadacentrifuges.com/screen-worm-centrifuges/ (11 kW LLW350 motor and 0.5–1.5 t/h solids)",
+            "https://www.sdruitu.com/professional-salt-drying-machinery-product/ (comparable fluid-bed dryer drive)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100YGBR.txt (scrubber fan pressure basis)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf (generic chemical distribution scenario, 100 km road plus 600 km rail)"
+          ],
+          "exchange_match": {
+            "amount": 0.004439716312056737,
+            "comment": null
+          },
+          "fingerprint": "58893b35da722cc800040531b49eaf306f4f72b61df5dcd26886a7266595fbf3",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0699",
+              "identity": [
+                "mining and concentration of zinc concentrate in jiangxi, china",
+                "zinc concentrate",
+                "CN-JX",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Qi et al. Figure 2 identifies 6.26 kg of copper sulfate for 1.41 tonnes of zinc concentrate. The archived purchase matches that ratio exactly. Reuse the Tongling delivered pentahydrate helper without changing the amount. This preserves the archived supplier's chemical form and default purchase boundary. The study does not identify the actual supplier or specify a different hydration or recovered-feed supply.",
+          "recipe_id": "clic-guangdong-copper-sulfate-pentahydrate"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 22)",
+            "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Table S18, Ma comparison; mining and hydrometallurgy listed separately)",
+            "https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (source product boundary only; no inventory data)",
+            "https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (Tongling, sections 3.7, 3.8.3, 3.8.10; Tables 3.10-3 and 3.11-31; DA004 releases)",
+            "https://www.read-eurowire.com/rautomead2.html (1000 kW and 3 t/h copper remelt and casting analogue)",
+            "https://sgby.net.cn/pumps/122.html (11 kW acid transfer pump analogue)",
+            "https://huadacentrifuges.com/screen-worm-centrifuges/ (11 kW LLW350 motor and 0.5–1.5 t/h solids)",
+            "https://www.sdruitu.com/professional-salt-drying-machinery-product/ (comparable fluid-bed dryer drive)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100YGBR.txt (scrubber fan pressure basis)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf (generic chemical distribution scenario, 100 km road plus 600 km rail)"
+          ],
+          "exchange_match": {
+            "amount": 0.01702127659574468,
+            "comment": null
+          },
+          "fingerprint": "58893b35da722cc800040531b49eaf306f4f72b61df5dcd26886a7266595fbf3",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0658",
+              "identity": [
+                "mining and concentration of tungsten, concentrate",
+                "tungsten concentrate",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The tungsten workbook records the copper sulfate purchase in mining and concentration. Multiplying the archived dose by its 1.88 kg concentrate requirement reproduces the 0.032 kg of copper sulfate per kilogram of carbide in the independent Ma inventory comparison. Reuse the Tongling delivered pentahydrate helper without changing the amount. This preserves the archived supplier's chemical form and default purchase boundary. The study does not identify the actual supplier or specify a different hydration or recovered-feed supply.",
+          "recipe_id": "clic-guangdong-copper-sulfate-pentahydrate"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 54)",
+            "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf (Table S18, Ma comparison; mining and hydrometallurgy listed separately)",
+            "https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (source product boundary only; no inventory data)",
+            "https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (Tongling, sections 3.7, 3.8.3, 3.8.10; Tables 3.10-3 and 3.11-31; DA004 releases)",
+            "https://www.read-eurowire.com/rautomead2.html (1000 kW and 3 t/h copper remelt and casting analogue)",
+            "https://sgby.net.cn/pumps/122.html (11 kW acid transfer pump analogue)",
+            "https://huadacentrifuges.com/screen-worm-centrifuges/ (11 kW LLW350 motor and 0.5–1.5 t/h solids)",
+            "https://www.sdruitu.com/professional-salt-drying-machinery-product/ (comparable fluid-bed dryer drive)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100YGBR.txt (scrubber fan pressure basis)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf (generic chemical distribution scenario, 100 km road plus 600 km rail)"
+          ],
+          "exchange_match": {
+            "amount": 0.02324,
+            "comment": null
+          },
+          "fingerprint": "58893b35da722cc800040531b49eaf306f4f72b61df5dcd26886a7266595fbf3",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0659",
+              "identity": [
+                "tungsten carbide production and refining, powder",
+                "tungsten carbide powder",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The tungsten carbide workbook records this copper sulfate purchase separately in refining. Furberg et al. report the Ma inventory's hydrometallurgy dose as 0.023 kg per kilogram of carbide, consistent with the archived 0.02324 kg. Do not move it to mining or merge the two stages. Reuse the Tongling delivered pentahydrate helper without changing the amount. This preserves the archived supplier's chemical form and default purchase boundary. The study does not identify the actual supplier or specify a different hydration or recovered-feed supply.",
           "recipe_id": "clic-guangdong-copper-sulfate-pentahydrate"
         }
       ],

@@ -24944,7 +24944,50 @@ def _reviewed_guangdong_copper_sulfate():
             "evidence": evidence,
         },
     }
-    return {("bp-2fe923231e331f54", cid): definition for cid in (4425, 4563, 4627, 5026)}
+    cases = {
+        4618: (
+            "Yang et al. Figure 1 identifies 153 g of copper sulfate for 1.50 tonnes of lead concentrate. "
+            "The archived purchase matches that ratio exactly.",
+            "https://doi.org/10.1007/s11367-018-01578-3 (Figure 1, lead concentration)",
+        ),
+        5023: (
+            "Qi et al. Figure 2 identifies 6.26 kg of copper sulfate for 1.41 tonnes of zinc concentrate. "
+            "The archived purchase matches that ratio exactly.",
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg (Figure 2, zinc concentration)",
+        ),
+        4982: (
+            "The tungsten workbook records the copper sulfate purchase in mining and concentration. "
+            "Multiplying the archived dose by its 1.88 kg concentrate requirement reproduces the 0.032 kg "
+            "of copper sulfate per kilogram of carbide in the independent Ma inventory comparison.",
+            "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 22)",
+        ),
+        4983: (
+            "The tungsten carbide workbook records this copper sulfate purchase separately in refining. "
+            "Furberg et al. report the Ma inventory's hydrometallurgy dose as 0.023 kg per kilogram of carbide, "
+            "consistent with the archived 0.02324 kg. Do not move it to mining or merge the two stages.",
+            "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 54)",
+        ),
+    }
+    reuse = (
+        " Reuse the Tongling delivered pentahydrate helper without changing the amount. This preserves the "
+        "archived supplier's chemical form and default purchase boundary. The study does not identify the "
+        "actual supplier or specify a different hydration or recovered-feed supply."
+    )
+    furberg = (
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf "
+        "(Table S18, Ma comparison; mining and hydrometallurgy listed separately)"
+    )
+    return {
+        **dict.fromkeys((("bp-2fe923231e331f54", cid) for cid in (4425, 4563, 4627, 5026)), definition),
+        **{
+            ("bp-2fe923231e331f54", cid): {
+                **definition,
+                "reason": case_reason + reuse,
+                "evidence": [source, *([furberg] if cid in (4982, 4983) else []), *evidence[1:]],
+            }
+            for cid, (case_reason, source) in cases.items()
+        },
+    }
 
 
 def _reviewed_eucalyptus_mineral_gypsum():

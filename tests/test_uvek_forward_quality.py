@@ -238,15 +238,24 @@ def test_polyurethane_label_distinguishes_uncured_glue_and_finished_tape(recipe_
         assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
 
 
-def test_guangdong_copper_sulfate_uses_one_finished_crystal_recipe_for_exact_purchases():
+def test_chinese_copper_sulfate_uses_one_finished_crystal_recipe_for_exact_purchases():
     rule_id = "bp-2fe923231e331f54"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     alternatives = uvek_quality.reviewed_recipe_alternatives(decision)
     occurrences = [
         (scope, approval["exchange_match"]) for approval in alternatives for scope in approval["foregrounds"]
     ]
-    assert len(occurrences) == 4
-    assert sorted(match["amount"] for _, match in occurrences) == [0.003222732322572553] + [0.003518350698009931] * 3
+    assert len(occurrences) == 8
+    assert sorted(match["amount"] for _, match in occurrences) == [
+        0.000102,
+        0.003222732322572553,
+        0.003518350698009931,
+        0.003518350698009931,
+        0.003518350698009931,
+        0.004439716312056737,
+        0.01702127659574468,
+        0.02324,
+    ]
     provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
     for scope, match in occurrences:
         identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))

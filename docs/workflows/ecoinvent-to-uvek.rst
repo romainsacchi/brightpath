@@ -12943,10 +12943,10 @@ measurements cover the evaporation stage of a coproduct route. They give
 no finished-crystal output on the same basis. The Yiyang assessment gives
 a documented pentahydrate purity for a separate etching-waste recovery
 project. Its electricity and heat budgets cover several recovery lines.
-Neither source resolves the Tongling crystal line's electricity and
-drying heat. Keep both Jiangxi copper sulfate purchases open while the
-line-level utilities, cuttings supply and reported reagent basis are
-unverified.
+Neither source measures the Tongling crystal line's electricity or
+drying heat. The scoped reuse below relies on the documented design
+and engineering estimates for those utilities, not on substituting
+measurements from a refinery coproduct.
 `Wang et al., refinery operating data, Tables 5 and 7 <https://enfijournals.enfi.com.cn/zgysyj/article/pdf/20230208>`_,
 `Aoshikang Yiyang assessment, Table 2-5 and sections 7.3–7.4 <https://www.yiyang.gov.cn/yyshjbhj/uploadfiles/202408/2024081315392954745.pdf>`_.
 
@@ -12995,11 +12995,23 @@ and generic distribution. These are scenario estimates, not plant
 measurements. In a UVEK-only check of the background inputs, varying
 the power and heat from the low to the higher line scenarios changed
 the climate score from 0.88 to 1.21 kg CO₂-eq per kilogram of crystals.
-This approval does not extend to other copper sulfate uses or to
-refinery-recovery routes.
+This approval does not extend to anhydrous grades or to refinery-recovery
+routes.
 `Tao et al., Guangdong mine inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2019.117833>`_,
 `Fankou pentahydrate tender <https://m.chinabidding.cn/zbgg/U-vzYjQQG.html>`_,
 `Tongling assessment, sections 3.7, 3.8.3 and 3.8.10 and Table 3.10-3 <https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf>`_.
+
+Four further purchases reuse the same copper sulfate helper. Yang's lead
+diagram and Qi's zinc diagram give 153 g per 1.50 tonnes and 6.26 kg per
+1.41 tonnes of concentrate, respectively. These reconcile with the two
+Jiangxi exchanges. The Ma inventory comparison confirms separate copper
+sulfate doses for tungsten concentration and carbide refining. The
+conversion keeps both, including their original units and quantities.
+These sources name the reagent and its dose but do not identify the
+actual suppliers, so the helper still represents a Chinese supply scenario.
+`Yang et al., Figure 1 <https://doi.org/10.1007/s11367-018-01578-3>`_,
+`Qi et al., Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`Furberg et al., Table S18 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
 
 The earlier Chaerhan inventory divides the same process into ion exchange,
 membrane separation and carbonate precipitation. Its original workbook
@@ -17962,7 +17974,9 @@ their manufacture. Guangdong plant assessments document pentahydrate
 recovery from mixed metal and circuit-board waste. That is a different
 feed and allocation boundary from a standalone primary supplier, and
 the assessments do not establish which route supplied the studied mine.
-The three links remain outside the approved conversion.
+The exact copper sulfate exchanges now use the separately reviewed
+Tongling pentahydrate scenario. That approval does not cover either
+xanthate collector or imply that the mine bought from Tongling.
 `UNIDO Fankou process description, section 3 <https://www.unido.org/publications/ot/9658102/pdf#page=3>`_,
 `Fankou operator's flotation patent <https://patents.google.com/patent/CN101823023A/zh>`_,
 `Fankou pentahydrate tender <https://m.chinabidding.cn/zbgg/U-vzYjQQG.html>`_,
