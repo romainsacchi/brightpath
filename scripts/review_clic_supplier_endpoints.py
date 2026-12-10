@@ -1600,6 +1600,66 @@ def _reviewed_tesla_carbon_fibre_polypropylene():
     }
 
 
+def _reviewed_tesla_polyurethane_adhesive():
+    reason = (
+        "Glans row 26 uses a one-part moisture-curing wood adhesive as the proxy for the measured glue. "
+        "Preserve the modelled purchase of uncured adhesive, not rigid polyurethane foam, acrylic mortar "
+        "or cured joint tape. Ren's PU5050 gives a mass-balanced proxy for the adhesive formulation. Use "
+        "native European MDI and polyether polyols, and triethanolamine as a minor oxygenated-amine proxy "
+        "for the DMDEE catalyst. Model preparation with a published polyurethane mixing electricity analogue "
+        "and a sensible-heat allowance for the reaction temperature. Nitrogen blanketing is a three-headspace-"
+        "volume scenario (0.3 L per kg per volume at 1.25 g/L), not measured use. Add FEICA's road delivery "
+        "scenario, not a claimed origin or shipping route. Bulk container production, plant infrastructure, "
+        "site-specific releases and application or cure are not inventoried. This does not identify Tesla's "
+        "actual adhesive grade."
+    )
+    evidence = [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx "
+        "(LCI per kWh row 26 and supplier sheet row 49)",
+        "https://vtechworks.lib.vt.edu/bitstream/handle/10919/29866/Ren_D_D_2010.pdf#page=140 "
+        "(Ren, section 5.2 and Table 5-1, PU5050 composition and reaction conditions)",
+        "https://www.kiilto.com/product/kestopur-1010/ (commercial one-part moisture-curing CLT adhesive)",
+        "https://doi.org/10.1002/mame.70336 "
+        "(Table 6: 0.014 kWh per 0.307383 kg of liquid polyurethane adhesive, mixing analogue only)",
+        "https://www.bostik.com/files/live/sites/shared_bostik/files/documents-brochures/Poland/Documents/"
+        "DoP/BOSTIK%20HIGH%20TACK%20H785_EPD.pdf#page=7 (FEICA module A4, 1000 km road scenario only)",
+        "Exact positive UVEK 2025 chemical, grid electricity and European freight references",
+    ]
+    catalyst = 0.005
+    mdi = (1 - catalyst) * 0.654
+    # Mixing benchmark plus sensible heat from 20 to 80 °C at an assumed 2 kJ/(kg K).
+    electricity = 0.014 / 0.307383 + 2 * (80 - 20) / 3600
+    return {
+        "recipe_id": "clic-tesla-one-part-polyurethane-adhesive",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Polyurethane adhesive, one-part moisture-curing, delivered",
+            "reference product": "polyurethane adhesive",
+            "location": "RER",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    ("Methylene diphenyl diisocyanate, at plant", "RER", "kilogram", mdi),
+                    ("Polyols, at plant", "RER", "kilogram", (1 - catalyst) * (1 - 0.654)),
+                    ("Triethanolamine, at plant", "RER", "kilogram", catalyst),
+                    ("Nitrogen, liquid, at plant", "RER", "kilogram", 3 * 0.3 * 0.00125),
+                    (
+                        "Electricity, medium voltage, production ENTSO-E, at grid",
+                        "ENTSO-E",
+                        "kilowatt hour",
+                        electricity,
+                    ),
+                    ("Transport, freight, lorry, 32t-40t gross weight, fleet average", "RER", "ton kilometer", 1.0),
+                )
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def reviewed_battery_binder_rubber():
     """Return the UVEK battery binder inventory with a corrected wastewater unit."""
     recipe_id = "clic-battery-binder-emulsion-sbr"
@@ -2873,6 +2933,13 @@ def reviewed_clic_endpoints():
             "clear_shared_loss": True,
             "reason": "Verify positive finished composite references only. Glass reinforcement remains blocked.",
             "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive finished composite outputs"],
+        },
+        "bp-045b6a464072d21a": {
+            "target": _native("Polyurethane, rigid foam, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": "Verify positive kilogram outputs only. Rigid polyurethane foam remains blocked for glue.",
+            "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs"],
         },
         "bp-d7457c6fa22d98cf": {
             "target": _native("Wood chips, hardwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"),
@@ -25348,6 +25415,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_nickel_sodium_bisulfite(),
         **reviewed_nickel_sodium_pyrophosphate(),
         ("bp-2004fd7c84cb445a", 3984): _reviewed_tesla_carbon_fibre_polypropylene(),
+        ("bp-045b6a464072d21a", 3984): _reviewed_tesla_polyurethane_adhesive(),
         **_reviewed_delivered_wood_and_linerboard(),
         ("bp-3931a2f1ded65270", 1567): _reviewed_eucalyptus_mineral_gypsum(),
         ("bp-3931a2f1ded65270", 4581): _reviewed_shandong_mineral_gypsum_credit(),

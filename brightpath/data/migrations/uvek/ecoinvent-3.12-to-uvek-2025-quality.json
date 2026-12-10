@@ -17141,15 +17141,53 @@
       }
     },
     "bp-045b6a464072d21a": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Methylene diphenyl diisocyanate, at plant","Methylene diphenyl diisocyanate, at plant","RER","kilogram"],"inventory_sha256": "13dab75178eb71ef48da7a0c567884e71b45e13f8a4d51905d8b268791c2febe","metadata_sha256": "5c0fc3110bc50f98f98a7ef22c2154410889be7972cd7f1efa4105548c8c991e","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 138,"production": 1,"technosphere": 8},"identity": ["Polyols, at plant","Polyols, at plant","RER","kilogram"],"inventory_sha256": "cb409ca8e9e5222164fefef05d14d4d44407d2bbf2c1b1dc99eff947026f4d34","metadata_sha256": "fd53ff5024b91cae60eecb2234ad8296fc134a4a33f9ab816dafd30fe840dabc","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["Triethanolamine, at plant","Triethanolamine, at plant","RER","kilogram"],"inventory_sha256": "d22719580c1c6c545f584c2f1b9d81de79b4869c66abfb7b29c20be5222f81c4","metadata_sha256": "e73385a831e233fda7d9e6adbeb7b7e60297dadee50df142ab3ba85411d9b880","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Nitrogen, liquid, at plant","Nitrogen, liquid, at plant","RER","kilogram"],"inventory_sha256": "81040a2f4b26a7c17ae5aa043d745afada9b2cef1e3c0f907923e89e0a5a8914","metadata_sha256": "ffa0ab3c4ba098b36feee2fc6ea82cb1bfd20ef3950eb734312dbb01bd10e082","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average","Transport, freight, lorry, 32t-40t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b","metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72","reference_outputs": [[1.0,true]],"role": "target"}
+      ],
+      "disposition": "keep",
       "family": "rigid polyurethane foam grade",
-      "fingerprint": "89b07c7fe8957bdb29c540f728be6c7e1377ee6556be6bb6349f36f25614bc79",
-      "reason": "The ecoinvent reference supplies polyurethane adhesive. UVEK supplies rigid foam. The links share polymer chemistry but provide different physical products and functions.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyurethane adhesive","polyurethane adhesive","GLO","kilogram"],"inventory_sha256": "2da25b140f11e882d839f696b4e8c8e4fab3dbf14b72c76364a5dfa7f747f1ed","metadata_sha256": "1f27132d8519f917330a84f18bc584377ad2a5d04b87fb1b1423cbf6447d9879","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Polyurethane, rigid foam, at plant","Polyurethane, rigid foam, at plant","RER","kilogram"],"inventory_sha256": "6bb27332b9a54ac7a8a5fd4aa023222c481179d0c21c48ab385eeeec822d26d7","metadata_sha256": "e12310ae61e8be641ff1b6cde9f25d3bda3934c85acdafd87bdd86e7b72d74c9","reference_outputs": [[1.0,true]]
+      "fingerprint": "0571bae48ff9a6633cc2a9cc9c1221294b465064e118f74d4f8fd2d3785f334f",
+      "reason": "The ecoinvent reference supplies polyurethane adhesive. UVEK supplies rigid foam. The links share polymer chemistry but provide different physical products and functions. The original candidate remains blocked. Only the exact exchange may use the reviewed delivered supply scenario.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (LCI per kWh row 26 and supplier sheet row 49)",
+            "https://vtechworks.lib.vt.edu/bitstream/handle/10919/29866/Ren_D_D_2010.pdf#page=140 (Ren, section 5.2 and Table 5-1, PU5050 composition and reaction conditions)",
+            "https://www.kiilto.com/product/kestopur-1010/ (commercial one-part moisture-curing CLT adhesive)",
+            "https://doi.org/10.1002/mame.70336 (Table 6: 0.014 kWh per 0.307383 kg of liquid polyurethane adhesive, mixing analogue only)",
+            "https://www.bostik.com/files/live/sites/shared_bostik/files/documents-brochures/Poland/Documents/DoP/BOSTIK%20HIGH%20TACK%20H785_EPD.pdf#page=7 (FEICA module A4, 1000 km road scenario only)",
+            "Exact positive UVEK 2025 chemical, grid electricity and European freight references"
+          ],
+          "exchange_match": {
+            "amount": 0.00785,
+            "comment": "Source row 26 (Glue); 0.00785 kg published material per kWh × 1 provider share = 0.00785 kg. Published mapping: Polyurethane adhesive {GLO}| market for polyurethane adhesive | Cut-off, U. Exact name, reference-product and location match from the published ecoinvent 3.11 mapping."
+          },
+          "fingerprint": "eae15a4822fe98f47db4eb7563742f7ec592d29cff85bce17f122ae0f0a51a08",
+          "foregrounds": [
+            {
+              "code": "2ada7a34283c5e81a8f0ce36d825cbd7",
+              "identity": [
+                "battery pack component production, excluding cells, Tesla Model S 2021, NCA chemistry",
+                "battery pack components, excluding cells, Tesla Model S 2021, NCA chemistry, per kWh specified capacity",
+                "GLO",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Glans row 26 uses a one-part moisture-curing wood adhesive as the proxy for the measured glue. Preserve the modelled purchase of uncured adhesive, not rigid polyurethane foam, acrylic mortar or cured joint tape. Ren's PU5050 gives a mass-balanced proxy for the adhesive formulation. Use native European MDI and polyether polyols, and triethanolamine as a minor oxygenated-amine proxy for the DMDEE catalyst. Model preparation with a published polyurethane mixing electricity analogue and a sensible-heat allowance for the reaction temperature. Nitrogen blanketing is a three-headspace-volume scenario (0.3 L per kg per volume at 1.25 g/L), not measured use. Add FEICA's road delivery scenario, not a claimed origin or shipping route. Bulk container production, plant infrastructure, site-specific releases and application or cure are not inventoried. This does not identify Tesla's actual adhesive grade.",
+          "recipe_id": "clic-tesla-one-part-polyurethane-adhesive"
         }
+      ],
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyurethane adhesive","polyurethane adhesive","GLO","kilogram"],"inventory_sha256": "2da25b140f11e882d839f696b4e8c8e4fab3dbf14b72c76364a5dfa7f747f1ed","metadata_sha256": "1f27132d8519f917330a84f18bc584377ad2a5d04b87fb1b1423cbf6447d9879","reference_outputs": [[1.0,true]]},
+        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["Polyurethane, rigid foam, at plant","Polyurethane, rigid foam, at plant","RER","kilogram"],"inventory_sha256": "6bb27332b9a54ac7a8a5fd4aa023222c481179d0c21c48ab385eeeec822d26d7","metadata_sha256": "e12310ae61e8be641ff1b6cde9f25d3bda3934c85acdafd87bdd86e7b72d74c9","reference_outputs": [[1.0,true]]}
       }
     },
     "bp-045f05b4c539071a": {

@@ -14980,10 +14980,22 @@ polyamide. BrightPath keeps the 0.03213 kg per kWh and uses a
 step and no market delivery. The compounding energy comes from a
 public calculation for polypropylene with glass filler, used as
 a process-energy proxy only. This is not a measured Tesla formulation.
-The distinct glue and sealer remain open.
+The separate sealer remains open.
 `Glans et al., LCI per kWh row 8 and supplier sheet row 21 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_,
 `Addiplast, automotive carbon-fibre polypropylene <https://www.addiplast-group.com/en/compounds-and-masterbatches-automotive-mobility-markets/>`_,
 `EuCIA, polypropylene compounding calculation, Table 5 <https://ecocalculator.eucia.eu/Account/TermsAndConditionsDownload#page=19>`_.
+
+The same pack's 0.00785 kg per kWh of glue uses a one-part,
+moisture-curing wood adhesive as its published proxy. BrightPath
+keeps that purchase and uses one helper built from a public
+polyurethane formulation. It combines native UVEK MDI and polyether
+polyols, with small allowances for catalyst, nitrogen, mixing and
+heating. It includes a generic road delivery scenario. It does not
+identify the actual Tesla formulation or delivery route, and does
+not cover application, cure or the cured joint tape in another
+CLIC inventory.
+`Glans et al., LCI per kWh row 26 and supplier sheet row 49 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_,
+`Ren, polyurethane wood adhesives, Table 5-1 <https://vtechworks.lib.vt.edu/bitstream/handle/10919/29866/Ren_D_D_2010.pdf#page=140>`_.
 
 The Porsche Taycan uses the same finished composite proxy from row 14.
 The existing helper preserves the positive composite mass and includes

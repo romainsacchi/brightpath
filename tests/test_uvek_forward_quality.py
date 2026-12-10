@@ -177,6 +177,45 @@ def test_tesla_carbon_composite_keeps_polypropylene_and_moulds_once():
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
 
 
+def test_tesla_glue_keeps_the_uncured_adhesive_purchase_scoped():
+    rule_id = "bp-045b6a464072d21a"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (scope,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    glue = {**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere"}
+    owner = {**identity, "code": scope["code"], "exchanges": [production, glue]}
+    doc = foreground().replace(data=[owner])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert converted["exchanges"][1]["amount"] == glue["amount"] == 0.00785
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-tesla-one-part-polyurethane-adhesive"
+    assert helper["reference product"] == "polyurethane adhesive"
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs == pytest.approx(
+        {
+            "Methylene diphenyl diisocyanate, at plant": 0.65073,
+            "Polyols, at plant": 0.34427,
+            "Triethanolamine, at plant": 0.005,
+            "Nitrogen, liquid, at plant": 0.001125,
+            "Electricity, medium voltage, production ENTSO-E, at grid": 0.014 / 0.307383 + 120 / 3600,
+            "Transport, freight, lorry, 32t-40t gross weight, fleet average": 1,
+        }
+    )
+    for alternative in (
+        {**owner, "code": "other"},
+        {**owner, "exchanges": [production, {**glue, "comment": "Cured elastomer joint tape"}]},
+    ):
+        outside = doc.replace(data=[alternative])
+        rejected = execute_background_migration(outside, TARGET, provider, policy)
+        assert not rejected.succeeded and rejected.value is outside
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
 def test_softwood_pulp_bark_preserves_dry_mass_without_approving_mixed_fibre_bark():
     ids = ("bp-a2c99befd2f10afa", "bp-b5418d14d6a6cc83", "bp-d697a42560ea7d02", "bp-4b4710e664557d8c")
     doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": i} for i, k in enumerate(ids, 1)))
