@@ -32560,14 +32560,90 @@
       }
     },
     "bp-0a3adf70b229b8a2": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "8d793274bf145fd190cd0bfc13990aed2e975429a99c903a258a1f5fef870346",
-      "reason": "The source supplies the MU consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "49fafa1c7d3ed80fec3634236a088de74e002088282a410d54abbbe65a4cb65f",
+      "reason": "The source supplies the MU consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://data.govmu.org/dataset/electricity-exported-central-electricity-board (2022 IPP exports by fuel)",
+            "https://statsmauritius.govmu.org/Documents/Statistics/ESI/2023/EI1722/Energy_Water_Yr22_060623.pdf#page=19 (Tables 8–9, public generation and exported electricity)",
+            "https://eemo.govmu.org/Documents/Reports/Energy%20Observatory%20Report%202021-2022.pdf#page=41 (Table 3.4, local conversion efficiencies)",
+            "https://doi.org/10.1016/j.jece.2017.11.027 (local fossil CO2 factors)",
+            "https://doi.org/10.1016/j.jclepro.2014.11.033 (Mauritian technology, fuel and shipping routes)",
+            "https://environment.govmu.org/Documents/eia/eiareports/carbonburnout/chapt3.pdf#page=13 (coal sulfur)",
+            "https://www.sciencedirect.com/science/article/pii/S0959652607002314 (bagasse coproduct pathway)",
+            "https://www.mauport.com/terminals/ (Port Louis coal and petroleum imports)",
+            "https://ceb.mu/fact-sheets/system-losses--maximum-demand (2022 CEB total system losses)",
+            "https://thedocs.worldbank.org/en/doc/376531670430101915-0560011987/original/WorldBankGroupArchivesFolder30189635.pdf#page=123 (historical commercial loss range, not a 2022 reading)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 7.966015059023414e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "23bc68188aa1da161bf4ddf787c2aac6f1ba3ee789b2040c3b47285b5af05793",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Model the main island, excluding Rodrigues and electricity retained by private generators. Keep measured exports of coal, bagasse, solar, wind and landfill-gas electricity separate. Use local fuel intensities and fossil CO2 factors for coal and utility oil generation with native South African coal, a European refinery proxy for Indian fuel and estimated ship and coal road routes. Use native technology proxies for plant equipment, non-CO2 stack emissions and auxiliary water. Coal SO2 assumes the published fuel sulfur is released, not measured abatement. Heat rejection is assigned to air, and actual cooling-water volumes and the net ash treatment balance are not established. Use allocated Brazilian sugarcane cogeneration for delivered bagasse electricity, without adding captive sugar-mill heat, and generic biogas cogeneration for the small landfill-gas contribution. Subtract an estimated commercial share from CEB system losses and apportion the remaining loss by native South African voltage-stage ratios. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-mu-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 5},"identity": ["market for electricity, high voltage","electricity, high voltage","MU","kilowatt hour"],"inventory_sha256": "0ec9b8760ef67f6b18f719d785354093c73df7d2e7e664cd04cb43e7e97c0656","metadata_sha256": "786eed3cf50259c237b8d4cc3fb87aba93009a5333fb148bf9a0a5ba086a54d1","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "MU",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "0ec9b8760ef67f6b18f719d785354093c73df7d2e7e664cd04cb43e7e97c0656",
+          "metadata_sha256": "786eed3cf50259c237b8d4cc3fb87aba93009a5333fb148bf9a0a5ba086a54d1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -107635,14 +107711,90 @@
       }
     },
     "bp-23cf8c8ff561e8e2": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "49edf4dedfb8e0d203cce452c1b533b02f2583d3a2416f6dde881616044f97c4",
-      "reason": "The source supplies the MU consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "edca416d37f0e5fa17c3851f8939173bd12399025965f10a06111b1c72925a91",
+      "reason": "The source supplies the MU consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://data.govmu.org/dataset/electricity-exported-central-electricity-board (2022 IPP exports by fuel)",
+            "https://statsmauritius.govmu.org/Documents/Statistics/ESI/2023/EI1722/Energy_Water_Yr22_060623.pdf#page=19 (Tables 8–9, public generation and exported electricity)",
+            "https://eemo.govmu.org/Documents/Reports/Energy%20Observatory%20Report%202021-2022.pdf#page=41 (Table 3.4, local conversion efficiencies)",
+            "https://doi.org/10.1016/j.jece.2017.11.027 (local fossil CO2 factors)",
+            "https://doi.org/10.1016/j.jclepro.2014.11.033 (Mauritian technology, fuel and shipping routes)",
+            "https://environment.govmu.org/Documents/eia/eiareports/carbonburnout/chapt3.pdf#page=13 (coal sulfur)",
+            "https://www.sciencedirect.com/science/article/pii/S0959652607002314 (bagasse coproduct pathway)",
+            "https://www.mauport.com/terminals/ (Port Louis coal and petroleum imports)",
+            "https://ceb.mu/fact-sheets/system-losses--maximum-demand (2022 CEB total system losses)",
+            "https://thedocs.worldbank.org/en/doc/376531670430101915-0560011987/original/WorldBankGroupArchivesFolder30189635.pdf#page=123 (historical commercial loss range, not a 2022 reading)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.226725073858452e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "34fc2aa5fc1d5919e9a1ed77cb4598be3b53d03160664938b4a5d309cc601e5b",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Model the main island, excluding Rodrigues and electricity retained by private generators. Keep measured exports of coal, bagasse, solar, wind and landfill-gas electricity separate. Use local fuel intensities and fossil CO2 factors for coal and utility oil generation with native South African coal, a European refinery proxy for Indian fuel and estimated ship and coal road routes. Use native technology proxies for plant equipment, non-CO2 stack emissions and auxiliary water. Coal SO2 assumes the published fuel sulfur is released, not measured abatement. Heat rejection is assigned to air, and actual cooling-water volumes and the net ash treatment balance are not established. Use allocated Brazilian sugarcane cogeneration for delivered bagasse electricity, without adding captive sugar-mill heat, and generic biogas cogeneration for the small landfill-gas contribution. Subtract an estimated commercial share from CEB system losses and apportion the remaining loss by native South African voltage-stage ratios. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-mu-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","MU","kilowatt hour"],"inventory_sha256": "59d31eb44fcf2a75d9b0011020dee98fdfdf0f5dce79854625afbecba5b3058a","metadata_sha256": "a06548df32d129a643578329bda503ff947ce3a4a869b18cfcb9ecd983746f97","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "MU",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "59d31eb44fcf2a75d9b0011020dee98fdfdf0f5dce79854625afbecba5b3058a",
+          "metadata_sha256": "a06548df32d129a643578329bda503ff947ce3a4a869b18cfcb9ecd983746f97",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -29716,6 +29716,20 @@ limited to the two archived rail exchanges, at medium confidence.
 `Gabon, national greenhouse-gas inventory, Table A.V.12 <https://unfccc.int/sites/default/files/resource/NIR_Gabon_2024.pdf#page=332>`__,
 `Gabon National Energy Compact, losses <https://www.banquemondiale.org/content/dam/theworldbankgroupasset/document/2026/m300-energy-compacts/Gabon-National-Energy-Compact-Mission-300.pdf#page=40>`__.
 
+The Mauritius rail exchanges use the main island's 2022 public grid.
+Independent producers exported 186.4 GWh of bagasse electricity and
+891.6 GWh of coal electricity. The helpers keep those measured
+exports separate and exclude power the mills used themselves, as well
+as the separate Rodrigues grid. The coal and oil inputs use local fuel
+intensities and carbon dioxide factors. Allocated Brazilian sugarcane
+cogeneration represents the bagasse power, not Mauritian farming or
+its precise allocation. Cooling, ash and the loss split by voltage
+are not measured. These are medium-confidence approvals limited to
+the two archived rail purchases.
+`Statistics Mauritius, electricity exported to the CEB <https://data.govmu.org/dataset/electricity-exported-central-electricity-board>`__,
+`Energy Observatory, 2022 conversion efficiency by fuel <https://eemo.govmu.org/Documents/Reports/Energy%20Observatory%20Report%202021-2022.pdf#page=41>`__,
+`Ramphull and Surroop, local combustion factors <https://doi.org/10.1016/j.jece.2017.11.027>`__.
+
 The Angolan rail purchases use the 2022 public grid. Hydropower supplied
 about 82% of public generation. The helpers distinguish Cambambe's
 run-of-river stations from the large storage reservoirs, and use the

@@ -9920,6 +9920,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_gabon_rail_grid,
         reviewed_jordan_rail_grid,
         reviewed_libya_rail_grid,
+        reviewed_mauritius_rail_grid,
         reviewed_mozambique_zimbabwe_rail_grids,
         reviewed_namibia_botswana_rail_grids,
         reviewed_nepal_rail_grid,
@@ -9935,6 +9936,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_cambodia_rail_grid(),
         **reviewed_cameroon_rail_grid(),
         **reviewed_gabon_rail_grid(),
+        **reviewed_mauritius_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -9999,6 +10001,16 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "MU":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            stage = log(1.04321655875448) / log(1.04321655875448 * 1.01519091598406 * 1.08913377604687)
+            scale = (1 / (1 - 0.0622 + 0.0075)) ** stage / 2870.2
+            assert inputs["Electricity, bagasse, sugarcane, at fermentation plant"] == pytest.approx(scale * 186.4)
+            assert inputs["Electricity, production mix photovoltaic, at plant"] == pytest.approx(scale * 139.3)
+            coal_mj = scale * 891.6 * 342.8 * 41.868 / 983.9
+            assert inputs["Hard coal, at regional storage"] == pytest.approx(coal_mj / 25)
+            fossil_co2 = next(x["amount"] for x in recipe["inputs"] if x["name"] == "Carbon dioxide, fossil")
+            assert fossil_co2 == pytest.approx(0.090445 * coal_mj + scale * 41.868 * (285 * 0.076186 + 0.8 * 0.074355))
         elif recipe["location"] == "GA":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             physical_loss = 0.15 * 604 / 3141

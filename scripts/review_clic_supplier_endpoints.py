@@ -18984,6 +18984,8 @@ def reviewed_clic_endpoints():
         ("bp-2a1d57517c1c9c50", "medium", "GLO"),
         ("bp-266e70df2db9073d", "high", "CH"),
         ("bp-276d4285be1ebc99", "medium", "CH"),
+        ("bp-0a3adf70b229b8a2", "high", "CH"),
+        ("bp-23cf8c8ff561e8e2", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23112,6 +23114,103 @@ def reviewed_gabon_rail_grid():
     )
 
 
+def reviewed_mauritius_rail_grid():
+    """Represent the main island's grid using fuel-specific sales and public generation."""
+    hydro, oil, kerosene, utility_pv = 128.3, 1_491.6, 2.2, 6.5
+    coal, bagasse, sold_pv, wind, landfill_gas = 891.6, 186.4, 132.8, 13.6, 17.2
+    sent_out = fsum((hydro, oil, kerosene, utility_pv, coal, bagasse, sold_pv, wind, landfill_gas))
+    # Take the midpoint of the older local non-technical loss estimate from the measured overall loss.
+    stages = tuple(map(log, (1.04321655875448, 1.01519091598406, 1.08913377604687)))
+    full = 1 / (1 - (0.0622 - 0.0075))
+    high, medium = (full ** (stage / fsum(stages)) for stage in stages[:2])
+    scale = high / sent_out
+
+    # Observatory input per generated kWh at each plant type, applied to power supplied to the public grid.
+    coal_mj = scale * coal * 342.8 * 41.868 / 983.9
+    oil_mj = scale * 285 * 41.868
+    jet_mj = scale * 0.8 * 41.868
+    coal_mass, oil_mass = coal_mj / 25, oil_mj / 40.4
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Electricity, hydropower, at reservoir power plant", "BR", "kilowatt hour", scale * hydro),
+            ("Electricity, bagasse, sugarcane, at fermentation plant", "BR", "kilowatt hour", scale * bagasse),
+            ("Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", scale * (utility_pv + sold_pv)),
+            ("Electricity, at wind farm", "RER", "kilowatt hour", scale * wind),
+            ("Electricity, at cogen with biogas engine, allocation exergy", "CH", "kilowatt hour", scale * landfill_gas),
+            ("Hard coal, at regional storage", "ZA", "kilogram", coal_mass),
+            ("Heavy fuel oil, at refinery", "RER", "kilogram", oil_mass),
+            ("Kerosene, at regional storage", "RER", "kilogram", jet_mj / 43.8),
+            ("Transport, transoceanic freight ship", "OCE", "ton kilometer", coal_mass * 2.8),
+            ("Transport, transoceanic tanker", "OCE", "ton kilometer", (oil_mass + jet_mj / 43.8) * 4.7),
+            ("Transport, freight, lorry, 32t-40t gross weight, fleet average", "RER", "ton kilometer", coal_mass * 0.035),
+            ("Hard coal power plant", "RER", "unit", scale * coal * 1e9 / (100e6 * 150_000)),
+            (
+                "Diesel-electric generating set production 10MW",
+                "RER",
+                "unit",
+                scale * (oil + kerosene) * 1e9 / (10e6 * 150_000),
+            ),
+            ("Water, decarbonised, at plant", "RER", "kilogram", 0.15 * coal_mj + 0.01 * oil_mj),
+        )
+    ]
+    generation += [
+        {
+            "name": name,
+            "type": "biosphere",
+            "categories": ["air", "non-urban air or from high stacks"],
+            "unit": unit,
+            "amount": amount,
+        }
+        for name, unit, amount in (
+            ("Carbon dioxide, fossil", "kilogram", 0.090445 * coal_mj + 0.076186 * oil_mj + 0.074355 * jet_mj),
+            ("Methane, fossil", "kilogram", 1e-5 * coal_mj + 4.2553e-6 * (oil_mj + jet_mj)),
+            ("Dinitrogen monoxide", "kilogram", 1.5e-6 * coal_mj + 1e-5 * (oil_mj + jet_mj)),
+            ("Carbon monoxide, fossil", "kilogram", 8.7e-6 * coal_mj + 6.6e-5 * (oil_mj + jet_mj)),
+            ("Nitrogen oxides", "kilogram", 0.0001189 * coal_mj + 0.00138 * oil_mj + 8.4e-5 * jet_mj),
+            ("Particulate Matter, < 2.5 um", "kilogram", 6.02e-6 * coal_mj + 1.25e-5 * (oil_mj + jet_mj)),
+            ("Particulate Matter, > 2.5 um and < 10um", "kilogram", 8.59e-6 * coal_mj + 1.25e-5 * oil_mj),
+            ("Particulate Matter, > 10 um", "kilogram", 7.69e-6 * coal_mj + 2.5e-5 * oil_mj),
+            ("Sulfur dioxide", "kilogram", 2 * 0.006 * coal_mass + 0.0006 * oil_mj),
+            ("Heat, waste", "megajoule", coal_mj + oil_mj + jet_mj - 3.6 * scale * (coal + oil + kerosene)),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "MU",
+        "Mauritius",
+        ("bp-0a3adf70b229b8a2", "bp-23cf8c8ff561e8e2"),
+        generation,
+        high,
+        medium,
+        "Model the main island, excluding Rodrigues and electricity retained by private generators. "
+        "Keep measured exports of coal, bagasse, solar, wind and landfill-gas electricity separate. "
+        "Use local fuel intensities and fossil CO2 factors for coal and utility oil generation with native "
+        "South African coal, a European refinery proxy for Indian fuel and estimated ship and coal road routes. "
+        "Use native technology proxies for plant equipment, non-CO2 stack emissions and auxiliary water. "
+        "Coal SO2 assumes the published fuel sulfur is released, not measured abatement. Heat rejection "
+        "is assigned to air, and actual cooling-water volumes and the net ash treatment balance are not "
+        "established. Use allocated Brazilian sugarcane cogeneration for delivered bagasse electricity, "
+        "without adding captive sugar-mill heat, and generic biogas cogeneration for the small landfill-gas "
+        "contribution. Subtract an estimated commercial share from CEB system losses and apportion the "
+        "remaining loss by native South African voltage-stage ratios.",
+        [
+            "https://data.govmu.org/dataset/electricity-exported-central-electricity-board (2022 IPP exports by fuel)",
+            "https://statsmauritius.govmu.org/Documents/Statistics/ESI/2023/EI1722/Energy_Water_Yr22_060623.pdf#page=19 "
+            "(Tables 8–9, public generation and exported electricity)",
+            "https://eemo.govmu.org/Documents/Reports/Energy%20Observatory%20Report%202021-2022.pdf#page=41 "
+            "(Table 3.4, local conversion efficiencies)",
+            "https://doi.org/10.1016/j.jece.2017.11.027 (local fossil CO2 factors)",
+            "https://doi.org/10.1016/j.jclepro.2014.11.033 (Mauritian technology, fuel and shipping routes)",
+            "https://environment.govmu.org/Documents/eia/eiareports/carbonburnout/chapt3.pdf#page=13 (coal sulfur)",
+            "https://www.sciencedirect.com/science/article/pii/S0959652607002314 (bagasse coproduct pathway)",
+            "https://www.mauport.com/terminals/ (Port Louis coal and petroleum imports)",
+            "https://ceb.mu/fact-sheets/system-losses--maximum-demand (2022 CEB total system losses)",
+            "https://thedocs.worldbank.org/en/doc/376531670430101915-0560011987/original/"
+            "WorldBankGroupArchivesFolder30189635.pdf#page=123 (historical commercial loss range, not a 2022 reading)",
+        ],
+    )
+
+
 def reviewed_cameroon_rail_grid():
     """Represent Cameroon's public power supply using independent utility and fuel accounts."""
     # CTR public utility output by source (GWh), excluding the wider UN autoproducer balance.
@@ -25921,6 +26020,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_cameroon_rail_grid(),
         **reviewed_cambodia_rail_grid(),
         **reviewed_gabon_rail_grid(),
+        **reviewed_mauritius_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
