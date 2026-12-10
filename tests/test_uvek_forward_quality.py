@@ -9917,6 +9917,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_cameroon_rail_grid,
         reviewed_coastal_west_africa_rail_grids,
         reviewed_cyprus_rail_grid,
+        reviewed_gabon_rail_grid,
         reviewed_jordan_rail_grid,
         reviewed_libya_rail_grid,
         reviewed_mozambique_zimbabwe_rail_grids,
@@ -9933,6 +9934,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_brunei_rail_grid(),
         **reviewed_cambodia_rail_grid(),
         **reviewed_cameroon_rail_grid(),
+        **reviewed_gabon_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -9997,6 +9999,26 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "GA":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            physical_loss = 0.15 * 604 / 3141
+            high = (1 / (1 - physical_loss)) ** (
+                log(1.04321655875448) / log(1.04321655875448 * 1.01519091598406 * 1.08913377604687)
+            )
+            scale = high / 2776
+            hydro = (
+                inputs["Electricity, hydropower, at reservoir power plant"]
+                + inputs["Electricity, hydropower, at run-of-river power plant with reservoir"]
+            )
+            assert hydro == pytest.approx(1254 * scale)
+            assert inputs["Natural gas, high pressure, at consumer"] == pytest.approx(371.083 * 36 * scale)
+            assert inputs["Diesel, burned in diesel-electric generating set"] == pytest.approx(48.603 * 43 * scale)
+            heat = next(
+                x["amount"]
+                for x in recipe["inputs"]
+                if x.get("categories") == ["air", "urban air close to ground"] and x["name"] == "Heat, waste"
+            )
+            assert heat == pytest.approx((371.083 * 36 + 48.603 * 43 - 3.6 * 1520) * scale)
         elif recipe["location"] == "KH":
             kwh = {
                 (x["name"], x["location"]): x["amount"] for x in recipe["inputs"] if x.get("unit") == "kilowatt hour"

@@ -114220,14 +114220,87 @@
       }
     },
     "bp-266e70df2db9073d": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "c4e2f8bc264b531c807fe4dbd700654a335910529c850a0e10642667c20ef01e",
-      "reason": "The source supplies the GA consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "c33b2e64698e510c5f6d80c538f899ff05fa0fe85cf17553ed29c3bcb48a7c81",
+      "reason": "The source supplies the GA consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://digitallibrary.un.org/nanna/record/4113869/files/ST_ESA_STAT_SER.W_42-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=89 (UN 2022 electricity profile, Gabon main-activity output and total losses)",
+            "https://directinfosgabon.com/wp-content/uploads/2024/01/DGELF-TBE-SITUATION-2022_PERSPECTIVES-2023-2024_WEB-1.pdf#page=56 (public utility output check)",
+            "https://unfccc.int/sites/default/files/resource/NIR_Gabon_2024.pdf#page=332 (Table A.V.12, 2022 fuel use)",
+            "https://www.banquemondiale.org/content/dam/theworldbankgroupasset/document/2026/m300-energy-compacts/Gabon-National-Energy-Compact-Mission-300.pdf#page=40 (2022 commercial-loss share)",
+            "https://www.futurewater.nl/wp-content/uploads/2017/07/Gabon_Mbe_v12_FW168_lowres.pdf#page=15 (reported annual output at Tchimbélé and Kinguélé and main storage reservoir)",
+            "https://disclosuresservice.ifc.org/project-detail/ESRS/41172/kinguele-aval-hydro (Mbé cascade)",
+            "https://au-afrec.org/sites/default/files/2022-11/Appendices_African%20Oil%20%20Gas%20Domestic%20Market.pdf#page=24 (domestic gas supply to power plants)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.392903921355809e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "efc441a9f4ca367cec00609fa0784c10f8e755af00ab9f2e50dad2f866cb7620",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use UN main-activity electricity output, not captive power, and cross-check total public output against Gabon's economic yearbook. Use the national inventory's power-plant gas and gasoil as a fleet fuel estimate without assuming a plant-specific fuel or generation split. Model the Kinguélé share of the Mbé cascade separately from storage hydropower. Use Gulf of Guinea high-pressure gas and native gas plant, combustion and diesel-generator proxies. Gas machinery, stack pollution and the air-only heat release are proxies for the mixed fleet; actual cooling-water demand is not resolved. Use the technical share of reported network losses and divide it across stages using native South African voltage proportions without representing missing revenue as heat. The same public generation mix is used at both voltages, a national average over the separate networks, not a claim that they are interconnected. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ga-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["market for electricity, high voltage","electricity, high voltage","GA","kilowatt hour"],"inventory_sha256": "53943e0d2734c96f1e48a988ab82f5d1369f904436c911c80567a7cf865965ed","metadata_sha256": "95b90c5ca55875b9148b1e52600e87daf52c98ce0c4d4ad70ef3f883d1f8e42d","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "GA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "53943e0d2734c96f1e48a988ab82f5d1369f904436c911c80567a7cf865965ed",
+          "metadata_sha256": "95b90c5ca55875b9148b1e52600e87daf52c98ce0c4d4ad70ef3f883d1f8e42d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -116076,14 +116149,87 @@
       }
     },
     "bp-276d4285be1ebc99": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "a5058f7b1e577e5b052ae85faf220de85d6823b9617afd1c80b3bf9633940250",
-      "reason": "The source supplies the GA consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "43fa91f7a32838b73d526bf1a0fd9150d5c588be0bd43ca3273fd3f2d2d75314",
+      "reason": "The source supplies the GA consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://digitallibrary.un.org/nanna/record/4113869/files/ST_ESA_STAT_SER.W_42-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=89 (UN 2022 electricity profile, Gabon main-activity output and total losses)",
+            "https://directinfosgabon.com/wp-content/uploads/2024/01/DGELF-TBE-SITUATION-2022_PERSPECTIVES-2023-2024_WEB-1.pdf#page=56 (public utility output check)",
+            "https://unfccc.int/sites/default/files/resource/NIR_Gabon_2024.pdf#page=332 (Table A.V.12, 2022 fuel use)",
+            "https://www.banquemondiale.org/content/dam/theworldbankgroupasset/document/2026/m300-energy-compacts/Gabon-National-Energy-Compact-Mission-300.pdf#page=40 (2022 commercial-loss share)",
+            "https://www.futurewater.nl/wp-content/uploads/2017/07/Gabon_Mbe_v12_FW168_lowres.pdf#page=15 (reported annual output at Tchimbélé and Kinguélé and main storage reservoir)",
+            "https://disclosuresservice.ifc.org/project-detail/ESRS/41172/kinguele-aval-hydro (Mbé cascade)",
+            "https://au-afrec.org/sites/default/files/2022-11/Appendices_African%20Oil%20%20Gas%20Domestic%20Market.pdf#page=24 (domestic gas supply to power plants)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 2.134004172867707e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "d38351ae23704448f3f0a16bcd2a276846bd1bc9eafcffeb283dbf9757a15a63",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use UN main-activity electricity output, not captive power, and cross-check total public output against Gabon's economic yearbook. Use the national inventory's power-plant gas and gasoil as a fleet fuel estimate without assuming a plant-specific fuel or generation split. Model the Kinguélé share of the Mbé cascade separately from storage hydropower. Use Gulf of Guinea high-pressure gas and native gas plant, combustion and diesel-generator proxies. Gas machinery, stack pollution and the air-only heat release are proxies for the mixed fleet; actual cooling-water demand is not resolved. Use the technical share of reported network losses and divide it across stages using native South African voltage proportions without representing missing revenue as heat. The same public generation mix is used at both voltages, a national average over the separate networks, not a claim that they are interconnected. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ga-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","GA","kilowatt hour"],"inventory_sha256": "09d784f76c9abb50f452668188f25c1375bb528be37d10bcd31191529101f55e","metadata_sha256": "e3667c01078d977daa0ad471d44ff866c53a681d324697917313f80062d330aa","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "GA",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "09d784f76c9abb50f452668188f25c1375bb528be37d10bcd31191529101f55e",
+          "metadata_sha256": "e3667c01078d977daa0ad471d44ff866c53a681d324697917313f80062d330aa",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

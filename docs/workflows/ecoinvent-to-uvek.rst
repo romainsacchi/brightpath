@@ -29704,6 +29704,18 @@ medium confidence, not measurements of the railway's own supply.
 `Electricity Authority of Cambodia, 2022 power sector report, Annexes 2(a) and 2(c) <https://data.opendevelopmentmekong.net/dataset/70d4e036-a784-463d-a264-f7d135141bdb/resource/7c62092c-5ed8-4fc3-82b8-eebcc34d4ee9/download/eac_annual_report_2022__00.00.2023.pdf#page=84>`__,
 `Mega First, Don Sahong 2022 operating report <https://mega-first.com/wp-content/uploads/2025/05/ar_2022.pdf#page=30>`__.
 
+The Gabonese rail exchanges use the 2022 public electricity mix,
+excluding captive generation. Hydropower supplies about 45% of the
+modelled output. Reported gas and diesel use determines the thermal
+part. The helpers use technology proxies for dams, generators and
+cooling, and do not assume that Gabon's separate grids are connected.
+The high- and medium-voltage helpers add only the estimated physical
+losses, not electricity that was supplied but not billed. Approval is
+limited to the two archived rail exchanges, at medium confidence.
+`UN 2022 Electricity Profiles, Gabon <https://digitallibrary.un.org/nanna/record/4113869/files/ST_ESA_STAT_SER.W_42-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=89>`__,
+`Gabon, national greenhouse-gas inventory, Table A.V.12 <https://unfccc.int/sites/default/files/resource/NIR_Gabon_2024.pdf#page=332>`__,
+`Gabon National Energy Compact, losses <https://www.banquemondiale.org/content/dam/theworldbankgroupasset/document/2026/m300-energy-compacts/Gabon-National-Energy-Compact-Mission-300.pdf#page=40>`__.
+
 The Angolan rail purchases use the 2022 public grid. Hydropower supplied
 about 82% of public generation. The helpers distinguish Cambambe's
 run-of-river stations from the large storage reservoirs, and use the

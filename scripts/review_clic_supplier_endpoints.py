@@ -18982,6 +18982,8 @@ def reviewed_clic_endpoints():
         ("bp-8fc33e29bbf1bbdd", "medium", "CH"),
         ("bp-473ee2dcfefd2c7f", "high", "CH"),
         ("bp-2a1d57517c1c9c50", "medium", "GLO"),
+        ("bp-266e70df2db9073d", "high", "CH"),
+        ("bp-276d4285be1ebc99", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23042,6 +23044,74 @@ def reviewed_cambodia_rail_grid():
     return alternatives
 
 
+def reviewed_gabon_rail_grid():
+    """Separate public power and physical grid losses from their wider national totals."""
+    hydro, thermal, solar = 1_254, 1_520, 2  # UN main-activity output, GWh
+    # Kinguélé has little storage; divide reported typical Mbé output by capacity as a proxy.
+    river = 680 * 57.6 / (57.6 + 68.4)
+    # Apply the reported commercial-loss fraction to the UN loss line, not to total electricity.
+    full = 1 / (1 - (1 - 0.85) * 604 / 3_141)
+    # Use all three stage ratios from the native South African grid.
+    stages = tuple(map(log, (1.04321655875448, 1.01519091598406, 1.08913377604687)))
+    high, medium = (full ** (stage / fsum(stages)) for stage in stages[:2])
+    scale = high / (hydro + thermal + solar)
+    # National inventory reports m³ of gas and tonnes of gasoil consumed by power plants.
+    gas = scale * 371.083 * 36
+    diesel = scale * 48_603 * 43 / 1000
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Electricity, hydropower, at reservoir power plant", "BR", "kilowatt hour", scale * (hydro - river)),
+            ("Electricity, hydropower, at run-of-river power plant with reservoir", "RER", "kilowatt hour", scale * river),
+            ("Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", scale * solar),
+            ("Natural gas, high pressure, at consumer", "NG", "megajoule", gas),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", gas * 2.2e-12),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel),
+        )
+    ]
+    generation += _rail_gas_stack(gas) + [
+        {
+            "name": "Heat, waste",
+            "type": "biosphere",
+            "categories": ["air", "urban air close to ground"],
+            "unit": "megajoule",
+            "amount": gas + diesel - 3.6 * scale * thermal,
+        }
+    ]
+    return _rail_grid_alternatives(
+        "GA",
+        "Gabon",
+        ("bp-266e70df2db9073d", "bp-276d4285be1ebc99"),
+        generation,
+        high,
+        medium,
+        "Use UN main-activity electricity output, not captive power, and cross-check total public output "
+        "against Gabon's economic yearbook. Use the national inventory's power-plant gas and gasoil as a fleet "
+        "fuel estimate without assuming a plant-specific fuel or generation split. Model the Kinguélé share "
+        "of the Mbé cascade separately from storage hydropower. Use Gulf of Guinea high-pressure gas and native "
+        "gas plant, combustion and diesel-generator proxies. Gas machinery, stack pollution and the air-only "
+        "heat release are proxies for the mixed fleet; actual cooling-water demand is not resolved. Use the "
+        "technical share of reported network losses and divide it across stages using native South African voltage "
+        "proportions without representing missing revenue as heat. The same public generation mix is used at "
+        "both voltages, a national average over the separate networks, not a claim that they are interconnected.",
+        [
+            "https://digitallibrary.un.org/nanna/record/4113869/files/ST_ESA_STAT_SER.W_42-EN.pdf"
+            "?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=89 "
+            "(UN 2022 electricity profile, Gabon main-activity output and total losses)",
+            "https://directinfosgabon.com/wp-content/uploads/2024/01/"
+            "DGELF-TBE-SITUATION-2022_PERSPECTIVES-2023-2024_WEB-1.pdf#page=56 (public utility output check)",
+            "https://unfccc.int/sites/default/files/resource/NIR_Gabon_2024.pdf#page=332 (Table A.V.12, 2022 fuel use)",
+            "https://www.banquemondiale.org/content/dam/theworldbankgroupasset/document/2026/"
+            "m300-energy-compacts/Gabon-National-Energy-Compact-Mission-300.pdf#page=40 (2022 commercial-loss share)",
+            "https://www.futurewater.nl/wp-content/uploads/2017/07/Gabon_Mbe_v12_FW168_lowres.pdf#page=15 "
+            "(reported annual output at Tchimbélé and Kinguélé and main storage reservoir)",
+            "https://disclosuresservice.ifc.org/project-detail/ESRS/41172/kinguele-aval-hydro (Mbé cascade)",
+            "https://au-afrec.org/sites/default/files/2022-11/"
+            "Appendices_African%20Oil%20%20Gas%20Domestic%20Market.pdf#page=24 (domestic gas supply to power plants)",
+        ],
+    )
+
+
 def reviewed_cameroon_rail_grid():
     """Represent Cameroon's public power supply using independent utility and fuel accounts."""
     # CTR public utility output by source (GWh), excluding the wider UN autoproducer balance.
@@ -25850,6 +25920,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_brunei_rail_grid(),
         **reviewed_cameroon_rail_grid(),
         **reviewed_cambodia_rail_grid(),
+        **reviewed_gabon_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
