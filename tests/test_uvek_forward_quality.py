@@ -9326,6 +9326,8 @@ def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
     rail_only = {
         "bp-a2e521d9e65f4ff0",
         "bp-d473095afebaa05b",
+        "bp-7da13dbcf5478734",
+        "bp-252ec999ee1fc358",
         "bp-955d8965ef81b908",
         "bp-ce118b23c8f8cd5c",
         "bp-80aa08a836e8caf6",
@@ -9377,6 +9379,23 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             assert not any(x.get("unit") == "kilowatt hour" for x in recipe["inputs"])
         elif recipe["location"] not in {"OM", "LY", "AZ", "BH"}:
             assert sum(x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour") > 1
+            if recipe["location"] == "TJ":
+                generation = [x for x in recipe["inputs"] if x["unit"] == "kilowatt hour"]
+                assert sum(x["amount"] for x in generation) == pytest.approx(1 / (1 - 0.035))
+                hydro = sum(x["amount"] for x in generation if "hydropower" in x["name"])
+                assert 0.88 < hydro / sum(x["amount"] for x in generation) < 0.9
+                assert all("at grid" not in x["name"] for x in generation)
+            if recipe["location"] == "AM":
+                by_generation = {
+                    (x["name"], x["location"]): x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour"
+                }
+                high_loss_factor = 7_171.4 / (7_171.4 - (605.6 - 459))
+                assert sum(by_generation.values()) == pytest.approx(high_loss_factor)
+                assert by_generation["Electricity, production mix", "IR"] == pytest.approx(
+                    high_loss_factor * 22.6 / 7_171.4
+                )
+                assert 0.35 < by_generation["Electricity, nuclear, at power plant pressure water reactor", "CH"] < 0.38
+                assert 0.21 < by_generation["Electricity, natural gas, at power plant", "HU"] < 0.23
             if recipe["location"] == "NP":
                 (imports,) = [x for x in recipe["inputs"] if x.get("location") == "IN"]
                 assert imports["name"] == "Electricity, high voltage, at grid"

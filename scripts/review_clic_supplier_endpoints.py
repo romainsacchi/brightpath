@@ -18744,6 +18744,10 @@ def reviewed_clic_endpoints():
         ("bp-a2e521d9e65f4ff0", "medium", "GLO"),
         ("bp-c4ab9ed45e7901b6", "high", "CH"),
         ("bp-d473095afebaa05b", "medium", "GLO"),
+        ("bp-a99134b230e04da7", "high", "CH"),
+        ("bp-7da13dbcf5478734", "medium", "GLO"),
+        ("bp-cdbca6bc26027ce4", "high", "CH"),
+        ("bp-252ec999ee1fc358", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
         ("bp-955d8965ef81b908", "medium", "GLO"),
         ("bp-e027c11eade90235", "high", "CH"),
@@ -22172,9 +22176,11 @@ def reviewed_rail_grid_pairs():
     ]
     uz_net = 72_572 / 74_268
     fuel_total = fsum(fuel_tj for _, _, fuel_tj in uz_fuels)
-    uz_supply = [(name, region, uz_net * 67_348 * fuel_tj / fuel_total) for name, region, fuel_tj in uz_fuels] + [
+    uz_domestic = [(name, region, uz_net * 67_348 * fuel_tj / fuel_total) for name, region, fuel_tj in uz_fuels] + [
         ("Electricity, hydropower, at reservoir power plant", "CH", uz_net * 6_484),
         ("Electricity, production mix photovoltaic, at plant", "CN", uz_net * 436),
+    ]
+    uz_supply = uz_domestic + [
         ("Electricity, natural gas, at power plant", "RU", 3_903.640),  # Turkmenistan imports
         ("Electricity, hydropower, at reservoir power plant", "CH", 823.202),  # Tajikistan imports
         ("Electricity mix", "KZ", 4_977 - 3_903.640 - 823.202),  # unallocated import balance
@@ -22183,6 +22189,47 @@ def reviewed_rail_grid_pairs():
     uz_total_factor = uz_grid_supply / (uz_grid_supply - 3_380)
     uz_weight = log(uz_total_factor) / log(1.03420684755929 * 1.0119930879593 * 1.0695009074534)
     uz_high, uz_medium = 1.03420684755929**uz_weight, 1.0119930879593**uz_weight
+    kazakh_medium_fraction = log(1.0119930879593) / log(1.0119930879593 * 1.0695009074534)
+
+    # Tajikistan 2022, GWh. Represent mostly seasonal hydro exports by removing them from net hydro, not coal.
+    # Nurek typical annual output and reported Rogun output estimate the reservoir share of domestic hydro.
+    tj_net = 21_177 / 21_399
+    tj_hydro = 19_924 * tj_net - 3_341
+    tj_reservoir_share = (11_200 + 1_654) / 19_924
+    tj_supply = [
+        ("Electricity, hydropower, at reservoir power plant", "CH", tj_hydro * tj_reservoir_share),
+        ("Electricity, hydropower, at run-of-river power plant", "RER", tj_hydro * (1 - tj_reservoir_share)),
+        ("Electricity, hard coal, at power plant", "RU", 1_475 * tj_net),
+        *((name, region, 797 * output / 72_572) for name, region, output in uz_domestic),
+    ]
+    # Use the 2022/23 transmission baseline. Split the remaining technical losses, not commercial losses,
+    # between the two downstream stages using the same native Kazakh voltage ratios as for Uzbekistan.
+    tj_high = 1 / (1 - 0.035)
+    tj_medium = ((1 / (1 - 0.16)) / tj_high) ** kazakh_medium_fraction
+
+    # Armenia 2022, GWh. Include grid-fed solar but exclude the 159.2 GWh consumed behind the meter.
+    am_domestic = [
+        ("Electricity, nuclear, at power plant pressure water reactor", "CH", 2_846.2),
+        ("Electricity, natural gas, at power plant", "HU", 1_761.7 + 1_220.5),  # Yerevan and ArmPower CCGT
+        ("Electricity, natural gas, at power plant", "SI", 890 + 3 + 3.5),  # other gas generation
+        ("Electricity, hydropower, at run-of-river power plant with reservoir", "RER", 390.6 + 740.1),
+        ("Electricity, hydropower, at run-of-river power plant", "RER", 809.2),
+        ("Electricity, production mix photovoltaic, at plant", "TR", 241.3 + 123),
+        ("Electricity, at wind farm", "RER", 1.8),
+    ]
+    am_net = (9_030.9 - 412.1) / 9_030.9
+    # Iran swap exports come from the CCGT pool. The remaining exports are assigned proportionally.
+    am_retain = (9_030.9 * am_net - 1_571.2) / (9_030.9 * am_net - 1_178.3)
+    am_supply = [
+        (name, region, (output * am_net - (1_178.3 if region == "HU" else 0)) * am_retain)
+        for name, region, output in am_domestic
+    ] + [
+        ("Electricity, hydropower, at run-of-river power plant", "RER", 101.2),  # seasonal Georgian imports
+        ("Electricity, production mix", "IR", 22.6),
+    ]
+    am_grid = fsum(output for _, _, output in am_supply)
+    am_high = am_grid / (am_grid - (605.6 - 459))
+    am_medium = ((am_grid / (am_grid - 605.6)) / am_high) ** kazakh_medium_fraction
     models = (
         (
             "HK",
@@ -22234,6 +22281,70 @@ def reviewed_rail_grid_pairs():
                 "(Kazakhstan also supplies imports)",
                 "https://unece.org/sites/default/files/2023-11/EN_Energy%20Connectivity%20in%20Central%20Asia_V2.pdf "
                 "(regional generation technologies and grid interconnections)",
+            ],
+        ),
+        (
+            "TJ",
+            "Tajikistan",
+            ("bp-a99134b230e04da7", "bp-7da13dbcf5478734"),
+            tj_supply,
+            tj_high,
+            tj_medium,
+            "Use the UN 2022 net supply balance, with plant own use allocated proportionally. Approximate reservoir "
+            "output with typical Nurek and reported Rogun generation and represent the remaining hydro with "
+            "run-of-river power. Assign seasonal exports proportionally to the hydro pool as an approximation. "
+            "Use a native regional hard-coal technology proxy for domestic coal CHP, not a model of its heat "
+            "allocation, and reuse Uzbek domestic generation for the imports without cycling Tajik imports back "
+            "into the model. Use the World Bank technical loss estimate and measured transmission baseline, "
+            "splitting remaining technical losses using native Kazakh voltage proportions. Native plants and "
+            "grid proxies do not reproduce local cooling, reservoir evaporation, fuel or network infrastructure.",
+            [
+                "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/prt.pdf#page=35 "
+                "(Tajikistan 2022 generation, fuel and trade balance)",
+                "https://www.bigt.tj/en/ (typical Nurek generation)",
+                "https://cawater-info.net/library/eng/sic-icwc-policy-brief-08-2025_e.pdf#page=6 "
+                "(Rogun 2022 generation)",
+                "https://www.iea.org/reports/cross-border-electricity-trading-for-tajikistan-a-roadmap/tajik-context "
+                "(plant types and cross-border trade)",
+                "https://www.worldbank.org/en/news/press-release/2021/12/21/"
+                "second-phase-of-the-nurek-hydropower-rehabilitation-project "
+                "(Nurek supplies most exports)",
+                "https://wits.worldbank.org/trade/comtrade/en/country/TJK/year/2022/tradeflow/Imports/partner/ALL/"
+                "product/271600 (Uzbekistan accounts for nearly all imports in the UN balance)",
+                "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=9 "
+                "(domestic Uzbek generation)",
+                "https://documents1.worldbank.org/curated/en/099062023233046775/pdf/"
+                "P178333031d3b300308b9c0b290fad45c26.pdf#page=36 (technical network loss estimate)",
+                "https://documents1.worldbank.org/curated/en/099071725092023566/pdf/"
+                "BOSIB-db11c559-f0c1-4050-9c5b-da2a6ced29f5.pdf#page=40 (2022/23 transmission baseline)",
+            ],
+        ),
+        (
+            "AM",
+            "Armenia",
+            ("bp-cdbca6bc26027ce4", "bp-252ec999ee1fc358"),
+            am_supply,
+            am_high,
+            am_medium,
+            "Use the 2022 grid balance, excluding behind-the-meter solar. Subtract Iranian barter exports "
+            "from combined-cycle generation and spread other exports and plant own use proportionally. Use "
+            "seasonal hydro for Georgian imports and native Iranian production for the small Iranian import. "
+            "Choose native inland pressurised-water nuclear, hydro and gas plant proxies. Match national gas "
+            "fuel rates approximately using separate combined-cycle and other generation proxies, without "
+            "reproducing local gas supply, cooling, reservoir losses or the Metsamor fuel cycle. Subtract "
+            "reported distribution losses from national losses to estimate transmission and split downstream "
+            "losses using the native Kazakh voltage proportions, not a measured Armenian medium-voltage rate.",
+            [
+                "https://api.mtad.am/storage/pages/files/2024/02/pdf/01_12-46-sc431-65bb5a7225c82.pdf#page=9 "
+                "(Armenia 2022 technology output, trade and losses)",
+                "https://www.armstat.am/file/doc/99565658.pdf#page=1 "
+                "(electricity balance, generator own use and grid-fed distributed solar)",
+                "https://unfccc.int/sites/default/files/resource/1_Armenia%20NID_2022.pdf#page=69 "
+                "(plant natural-gas use and Iranian swap generation)",
+                "https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1815_web.pdf#page=13 "
+                "(Metsamor pressurised-water reactor type)",
+                "https://energyagency.am/en/page_pdf/hidroenergetika (hydro cascades and small plants)",
+                "https://www.ena.am/downloads/ENA_AnnualReport_2022_en.pdf#page=35 (distribution losses)",
             ],
         ),
     )

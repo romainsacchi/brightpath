@@ -29269,6 +29269,27 @@ or claims of equal impacts.
 `APEC, Hong Kong electricity balance <https://www.apec.org/docs/default-source/publications/2026/6/226_ewg_apec-energy-statistics-2023.pdf#page=65>`_,
 `UN, Uzbekistan energy balance <https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=9>`_.
 
+Two more inputs in the same inventory use a Tajikistan grid reconstruction.
+It keeps reservoir and run-of-river hydro separate, accounts for coal generation
+and Uzbek imports, and models high- and medium-voltage delivery separately.
+Reported national data anchor the mix. The hydro split, export composition and
+medium-voltage loss are estimates, and plant and grid infrastructure use native
+UVEK proxies. Only the two exact rail purchases are approved at medium confidence.
+The generic Swiss and global grid substitutions remain blocked.
+`UN, Tajikistan 2022 electricity profile <https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/prt.pdf#page=35>`_,
+`World Bank, technical grid losses <https://documents1.worldbank.org/curated/en/099062023233046775/pdf/P178333031d3b300308b9c0b290fad45c26.pdf#page=36>`_.
+
+The two Armenian rail purchases use the same voltage structure. The 2022 mix
+excludes on-site solar consumption and removes gas-for-electricity exports to
+Iran from the combined-cycle share. It distinguishes reservoir-fed hydro and
+smaller run-of-river plants. The input from Iran uses the native Iranian
+generation mix. The gas and nuclear inventories are technology proxies, not
+local inventories of fuel supply or cooling. The medium-confidence approval
+preserves the two archived electricity quantities and does not extend to other
+owners.
+`Armenia, 2022 energy balance <https://api.mtad.am/storage/pages/files/2024/02/pdf/01_12-46-sc431-65bb5a7225c82.pdf#page=9>`_,
+`Electric Networks of Armenia, 2022 annual report <https://www.ena.am/downloads/ENA_AnnualReport_2022_en.pdf#page=35>`_.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,
