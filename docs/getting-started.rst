@@ -4,12 +4,14 @@ Getting started
 Installation
 ------------
 
-BrightPath supports Python 3.12.
-Pin the alpha version for reproducible workflows:
+BrightPath supports Python 3.12. Use this command to install it directly from GitHub.
 
 .. code-block:: console
 
-   python -m pip install "brightpath==1.0.0a11"
+   python -m pip install "git+https://github.com/romainsacchi/brightpath.git"
+
+For reproducible workflows, append ``@`` followed by a release tag or a full
+commit SHA to the URL.
 
 Installation includes mandatory ``olca-schema`` and ``pyecospold`` dependencies
 for openLCA JSON-LD exchange and ecoSpold1/2 schema validation. No optional extra
