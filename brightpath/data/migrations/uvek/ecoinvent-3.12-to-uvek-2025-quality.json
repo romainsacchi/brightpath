@@ -188526,33 +188526,73 @@
       }
     },
     "bp-42d716c87784d074": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for coke","coke","CN","megajoule"],"inventory_sha256": "1ebdfd464fde3e60c55566595c3bfe2bfc394b1c9abb1e39306588466331290a","metadata_sha256": "af7795a78fcf1ad548044c812db13c1f6f83ef186cb47b742f05e4dd46b84d59","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for petroleum coke","petroleum coke","GLO","kilogram"],"inventory_sha256": "d8b5659ff0d20cdc4442cdaca416ada829af9f2473d1f1ef8c508935b7d0e93d","metadata_sha256": "01885071ba67db6bdd051d42c1a373fdd9f822a510add03e6dad64d851f40eb3","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for silica sand","silica sand","GLO","kilogram"],"inventory_sha256": "e249e1b50d2ceb4f52f6c9639a1ea49a98f313a4823c91501e8958f481fe32b3","metadata_sha256": "1bec2f5f6012282abc46490e2f970e41f3299078b39859d7f0390284a74d8d06","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for steel, unalloyed","steel, unalloyed","GLO","kilogram"],"inventory_sha256": "d007454552541ffa1a8d187cccd20c47739b4d8f2e193b05ade5cec5d9196c1b","metadata_sha256": "11a3b41736c503ddf56eea3620df37683f6cbbc68b13b260efb2931f6d65fa9b","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 9},"identity": ["Silicon, solar grade, modified Siemens process, at plant","Silicon, solar grade, modified Siemens process, at plant","APAC","kilogram"],"inventory_sha256": "062b9c4739999060c7d47b2cefb67effbd5fb26ff8b90a0312a4a94aa6f359f2","metadata_sha256": "6d9010069594c1d12ff5a6d444b15bbdfc09eb58c7d2654bf8074b0ac9ec2c73","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 9},"identity": ["Silicon, solar grade, modified Siemens process, at plant","Silicon, solar grade, modified Siemens process, at plant","CN","kilogram"],"inventory_sha256": "0b6da142afcf0a8f35c7748218478f6666432006435085fad89bc0dc16422ba1","metadata_sha256": "bbe863fce74c73ddcd169eed32749fbcf18b0a9f5a7a1cce240e4e1e1b37a9d7","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 12},"identity": ["Silicon, solar grade, modified Siemens process, at plant","Silicon, solar grade, modified Siemens process, at plant","RER","kilogram"],"inventory_sha256": "c1839abbb8a3097f4596322d550e62d8d923ae09c34fae7fc8f2c438258d7144","metadata_sha256": "4db44025b38d2a30ef796cd50765d7bf6389a3a662627fb59b7b3bb1e957eef0","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 10},"identity": ["Silicon, solar grade, modified Siemens process, at plant","Silicon, solar grade, modified Siemens process, at plant","US","kilogram"],"inventory_sha256": "3bf98a03bc1bb61deb730e466299921a8bc82daeb8bda320e059726d98d95bd0","metadata_sha256": "2d6cf2d79138c6a49d7f7bc050c71159913aabf4e3caff8fc578afeece25ae53","reference_outputs": [[1.0,true]],"role": "target"
+        {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for coke","coke","CN","megajoule"],"inventory_sha256": "1ebdfd464fde3e60c55566595c3bfe2bfc394b1c9abb1e39306588466331290a","metadata_sha256": "af7795a78fcf1ad548044c812db13c1f6f83ef186cb47b742f05e4dd46b84d59","reference_outputs": [[1.0,true]],"role": "source"},
+        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for petroleum coke","petroleum coke","GLO","kilogram"],"inventory_sha256": "d8b5659ff0d20cdc4442cdaca416ada829af9f2473d1f1ef8c508935b7d0e93d","metadata_sha256": "01885071ba67db6bdd051d42c1a373fdd9f822a510add03e6dad64d851f40eb3","reference_outputs": [[1.0,true]],"role": "source"},
+        {"exchange_counts": {"production": 1,"technosphere": 8},"identity": ["market for silica sand","silica sand","GLO","kilogram"],"inventory_sha256": "e249e1b50d2ceb4f52f6c9639a1ea49a98f313a4823c91501e8958f481fe32b3","metadata_sha256": "1bec2f5f6012282abc46490e2f970e41f3299078b39859d7f0390284a74d8d06","reference_outputs": [[1.0,true]],"role": "source"},
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for steel, unalloyed","steel, unalloyed","GLO","kilogram"],"inventory_sha256": "d007454552541ffa1a8d187cccd20c47739b4d8f2e193b05ade5cec5d9196c1b","metadata_sha256": "11a3b41736c503ddf56eea3620df37683f6cbbc68b13b260efb2931f6d65fa9b","reference_outputs": [[1.0,true]],"role": "source"},
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 9},"identity": ["Silicon, solar grade, modified Siemens process, at plant","Silicon, solar grade, modified Siemens process, at plant","APAC","kilogram"],"inventory_sha256": "062b9c4739999060c7d47b2cefb67effbd5fb26ff8b90a0312a4a94aa6f359f2","metadata_sha256": "6d9010069594c1d12ff5a6d444b15bbdfc09eb58c7d2654bf8074b0ac9ec2c73","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 9},"identity": ["Silicon, solar grade, modified Siemens process, at plant","Silicon, solar grade, modified Siemens process, at plant","CN","kilogram"],"inventory_sha256": "0b6da142afcf0a8f35c7748218478f6666432006435085fad89bc0dc16422ba1","metadata_sha256": "bbe863fce74c73ddcd169eed32749fbcf18b0a9f5a7a1cce240e4e1e1b37a9d7","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 12},"identity": ["Silicon, solar grade, modified Siemens process, at plant","Silicon, solar grade, modified Siemens process, at plant","RER","kilogram"],"inventory_sha256": "c1839abbb8a3097f4596322d550e62d8d923ae09c34fae7fc8f2c438258d7144","metadata_sha256": "4db44025b38d2a30ef796cd50765d7bf6389a3a662627fb59b7b3bb1e957eef0","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 12,"production": 1,"technosphere": 10},"identity": ["Silicon, solar grade, modified Siemens process, at plant","Silicon, solar grade, modified Siemens process, at plant","US","kilogram"],"inventory_sha256": "3bf98a03bc1bb61deb730e466299921a8bc82daeb8bda320e059726d98d95bd0","metadata_sha256": "2d6cf2d79138c6a49d7f7bc050c71159913aabf4e3caff8fc578afeece25ae53","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 60,"production": 1,"technosphere": 8},"identity": ["Hard coal coke, at plant","Hard coal coke, at plant","RER","megajoule"],"inventory_sha256": "83812df80bbb7b282928d52dd6145013973b67fc5bfd4d4ab05d7866cc74653b","metadata_sha256": "9ac5a9c89a26f42be1e2b216ccdb780f7da855307bd657ffc9c8457b46508381","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Silica sand, at plant","Silica sand, at plant","DE","kilogram"],"inventory_sha256": "27faa5893110728e7897e662b47a804433d8c005bd1e301d95df98204f229a40","metadata_sha256": "fe5b762b3ec90b89b81a8edd54d491a822e0e09d94cf48331fa6040c8a9cdc03","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["Iron scrap, at plant","Iron scrap, at plant","RER","kilogram"],"inventory_sha256": "5e0b83f8d844af50e0e65041776ed8a2ea20402054c63892494b6c1d07f8a406","metadata_sha256": "88536c441d7790c70e7a71411a1f3eaec07c3a4662ac848a58d4674dabe3d87b","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["Graphite, at plant","Graphite, at plant","RER","kilogram"],"inventory_sha256": "b7dcdf6e53447ca7698a139ce9875b4051faae15d70f8b6e029535ecd9f433c3","metadata_sha256": "d3ca92d9854842f0f5aaec0d9b94b94c16db7887d98a7abe60e1260d3b130005","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 36},"identity": ["Transport, freight, lorry, 16t-32t gross weight, fleet average","Transport, freight, lorry, 16t-32t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "9d5c053efd481303713a6567d27ad9ab91ee5affe3b17a91dd9e9c7a14ff8587","metadata_sha256": "037e6543207d50f7b2c8c01d87faa42c1b3e0a873a053fed184132294da11234","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 5,"production": 1,"technosphere": 7},"identity": ["Electric arc furnace converter","Electric arc furnace converter","RER","unit"],"inventory_sha256": "710147876ed7b1b61b6eb7e340c48a1dbc28461f6fb162ddfa255f6c01720e62","metadata_sha256": "e085fc1a956afb1961ababd2a25475a5bf2529b042351b7f0f3da66d15bfca61","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 14},"identity": ["Tap water, at user","Tap water, at user","RER","kilogram"],"inventory_sha256": "2c5f9fd380578e5019a542c6b65bf126f7389ef2b66f8b813a4b07db0126cefe","metadata_sha256": "dc085ea6852d9af61f56aef543d02ea02ca102a7365bc31d581bcec6da173e02","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 61,"production": 1,"technosphere": 18},"identity": ["Disposal, inert waste, 5% water, to construction waste landfill","Disposal, inert waste, 5% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "c644fae1aef8d6d2c4f56d8ed37d63059d1003fa01c456a6f64c235986b3ad1a","metadata_sha256": "223a7020554d60b470e5434abf40d26b5d14092ba4722401f84bf99c6d0551fb","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 59,"production": 1,"technosphere": 18},"identity": ["Disposal, slag from MG silicon prod., 0% water, to construction waste landfill","Disposal, slag from MG silicon prod., 0% water, to construction waste landfill","CH","kilogram"],"inventory_sha256": "273fa2be1b9d8415292947d1b4acdcc4e5995b89eb6ac7edbb96145d1cf5b559","metadata_sha256": "9b6b241cd89efb595a4eab6ce92de76fe9eee9df99d86012fa266c468343d546","reference_outputs": [[1.0,true]],"role": "target"}
+      ],
+      "disposition": "keep",
+      "family": "ferrosilicon alloy replaced by photovoltaic silicon",
+      "fingerprint": "119de04d1184a20bdd46cb9c50544d49a325da4cb2471d8ea13fae9649536125",
+      "reason": "The source supplies ferrosilicon, an iron-silicon alloy for metallurgical use. The candidate supplies silicon for photovoltaics. The grade and presence of iron are part of the source product. The original candidate remains blocked. Only the exact Shandong charge may use the existing FeSi75 helper.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 68)",
+            "https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/ (CLIC 4583)",
+            "https://www.elkem.com/products/silicon/ferrosilicon/ (steelmaking application and commercial grades)",
+            "Exact ecoinvent 3.12 Chinese ferrosilicon producer metadata, technology and factory-gate boundary only",
+            "Read-only UVEK 2025 EF 3.1 screen of the existing helper's background inputs and separate freight",
+            "https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/2026-03/Task%204%20LCA%20analysis_0.pdf",
+            "https://www.usgs.gov/centers/national-minerals-information-center/china",
+            "https://cdn.ymaws.com/www.intlmag.org/resource/resmgr/docs/membership_central/mg_industry_studies/IMA_Life_Cycle_Analysis_Stud.pdf",
+            "https://files.sciengine.com/pdfs/1007-7545/9DE56A51D4D84BB28DD9947A31C0A471.pdf",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_4_Ch4_Metal_Industry.pdf",
+            "https://www.miljodirektoratet.no/globalassets/publikasjoner/M704/M704.pdf",
+            "https://environmentclearance.nic.in/writereaddata/Online/TOR/22_Jun_2022_18235964792131372PFRwithAnnexure.pdf",
+            "UVEK 2025 Chinese metallurgical-grade silicon, coke and furnace inventory documentation"
+          ],
+          "exchange_match": {
+            "amount": 0.0006885245901639344,
+            "comment": null
+          },
+          "fingerprint": "9f8ea78393ce4b026ecd90da400349f41faba003ff37db07a3f703776a7d3c5c",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0259",
+              "identity": [
+                "refining of steel in shandong, china",
+                "steel",
+                "CN-SD",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Shandong workbook buys a positive mass of Chinese ferrosilicon at the producer. Reuse the existing Chinese FeSi75 submerged-arc alloy helper, not photovoltaic silicon. The workbook does not name an alloy assay. The 200 km road allowance in the reused helper extends the producer boundary. It contributes under 8.7% of the helper's background-input scores in each of the 16 screened EF 3.1 categories. Keep the published alloy mass and the separate ferromanganese, manganese oxide and other refining inputs.",
+          "recipe_id": "clic-ferrosilicon-75-chinese-procurement"
         }
       ],
-      "disposition": "reject",
-      "family": "ferrosilicon alloy replaced by photovoltaic silicon",
-      "fingerprint": "1e912d0c1c6995b13cce151f6c7cca6296554a94453bd1bc68b85051530f6589",
-      "reason": "The source supplies ferrosilicon, an iron-silicon alloy for metallurgical use. The candidate supplies silicon for photovoltaics. The grade and presence of iron are part of the source product.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 13},"identity": ["ferrosilicon production","ferrosilicon","CN","kilogram"],"inventory_sha256": "59a75d6439ba32a5d7a1c3714815e6e5a9d4f9d4cfae1be0f43bab2f9a4e2f70","metadata_sha256": "65a96db87f6f566f2207d5913145cd33091bcbd4c6bb114c9b7ea37118e16a70","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["Silicon, production mix, photovoltaics, at plant","Silicon, production mix, photovoltaics, at plant","CN","kilogram"],"inventory_sha256": "2c054316f44badc74403492f6bac7134a7289d04f4bf949bbdc053052a12aaf6","metadata_sha256": "4090646079bdf1b8a8010f7e89255ebca6da910f962a73eebe22291e96ca1e05","reference_outputs": [[1.0,true]]
-        }
+        "source": {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 13},"identity": ["ferrosilicon production","ferrosilicon","CN","kilogram"],"inventory_sha256": "59a75d6439ba32a5d7a1c3714815e6e5a9d4f9d4cfae1be0f43bab2f9a4e2f70","metadata_sha256": "65a96db87f6f566f2207d5913145cd33091bcbd4c6bb114c9b7ea37118e16a70","reference_outputs": [[1.0,true]]},
+        "target": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["Silicon, production mix, photovoltaics, at plant","Silicon, production mix, photovoltaics, at plant","CN","kilogram"],"inventory_sha256": "2c054316f44badc74403492f6bac7134a7289d04f4bf949bbdc053052a12aaf6","metadata_sha256": "4090646079bdf1b8a8010f7e89255ebca6da910f962a73eebe22291e96ca1e05","reference_outputs": [[1.0,true]]}
       }
     },
     "bp-42dafe266d0ff6dd": {

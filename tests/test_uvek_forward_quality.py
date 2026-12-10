@@ -119,9 +119,15 @@ def test_gypsum_preserves_only_the_reviewed_purchase_and_credit(recipe_id, amoun
             0.08966,
             (50.1 / 65.9, 15.8 / 65.9, 0.2096, 0.3022),
         ),
+        (
+            "bp-42d716c87784d074",
+            "clic-ferrosilicon-75-chinese-procurement",
+            0.0006885245901639344,
+            (8.5, 28.6, 1.9, 0.24, 0.06, 0.2, 1 / 25_000_000_000, 0.5, 0.25, 0.025),
+        ),
     ],
 )
-def test_delivered_wood_and_linerboard_keep_the_exact_foreground_purchase(rule_id, recipe_id, amount, input_amounts):
+def test_scoped_delivered_helpers_keep_the_exact_purchase(rule_id, recipe_id, amount, input_amounts):
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
     (scope,) = approval["foregrounds"]

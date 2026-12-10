@@ -3000,6 +3000,13 @@ def reviewed_clic_endpoints():
             "reason": "Verify positive kilogram outputs only. Rigid polyurethane foam remains blocked for glue.",
             "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs"],
         },
+        "bp-42d716c87784d074": {
+            "target": _native("Silicon, production mix, photovoltaics, at plant", "CN", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": "Verify positive kilogram outputs only. Silicon for photovoltaics remains blocked for ferrosilicon.",
+            "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs"],
+        },
         "bp-2fe923231e331f54": {
             "target": _native("Cobalt sulfate", "GLO", "kilogram"),
             "factor": 1,
@@ -24838,6 +24845,30 @@ def reviewed_nickel_sodium_pyrophosphate():
     return {("bp-511888b7076dcccb", cid): definition for cid in (4734, 4736)}
 
 
+def _reviewed_shandong_refining_ferrosilicon():
+    existing = reviewed_clic_endpoints()["bp-ab66d17baa663f1c"]
+    return {
+        "recipe_id": existing["target"]["recipe_ref"],
+        "recipe": existing["recipe"],
+        "reason": (
+            "The Shandong workbook buys a positive mass of Chinese ferrosilicon at the producer. "
+            "Reuse the existing Chinese FeSi75 submerged-arc alloy helper, not photovoltaic silicon. "
+            "The workbook does not name an alloy assay. The 200 km road allowance in the reused helper "
+            "extends the producer boundary. It contributes under 8.7% of the helper's background-input "
+            "scores in each of the 16 screened EF 3.1 categories. Keep the published alloy mass and "
+            "the separate ferromanganese, manganese oxide and other refining inputs."
+        ),
+        "evidence": [
+            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 68)",
+            "https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/ (CLIC 4583)",
+            "https://www.elkem.com/products/silicon/ferrosilicon/ (steelmaking application and commercial grades)",
+            "Exact ecoinvent 3.12 Chinese ferrosilicon producer metadata, technology and factory-gate boundary only",
+            "Read-only UVEK 2025 EF 3.1 screen of the existing helper's background inputs and separate freight",
+            *existing["evidence"],
+        ],
+    }
+
+
 def _reviewed_guangdong_copper_sulfate():
     reason = (
         "These four linked Guangdong flotation inventories share the same published copper sulfate purchase. "
@@ -25632,6 +25663,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_mozambique_zimbabwe_rail_grids(),
         **reviewed_nickel_sodium_bisulfite(),
         **reviewed_nickel_sodium_pyrophosphate(),
+        ("bp-42d716c87784d074", 4583): _reviewed_shandong_refining_ferrosilicon(),
         **_reviewed_guangdong_copper_sulfate(),
         ("bp-2004fd7c84cb445a", 3984): _reviewed_tesla_carbon_fibre_polypropylene(),
         ("bp-045b6a464072d21a", 3984): _reviewed_tesla_polyurethane_adhesive(),

@@ -3856,6 +3856,16 @@ China or confirming the actual mill's alloy assay.
 `RAWCLIC Shandong steel, PR3 rows 69–70 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `CLIC joint vanadium pentoxide and unalloyed steel inventory <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/versions/1.0.0/>`_.
 
+The Shandong refining inventory (4583) also keeps its separate
+0.689 g per kg purchase of Chinese ferrosilicon. It reuses the
+existing Chinese FeSi75 supplier instead of photovoltaic silicon.
+The workbook does not specify the alloy grade. The reused helper
+includes 200 km of road delivery beyond the original factory gate.
+That delivery contributes less than 8.7% in each of the 16 screened
+EF 3.1 categories for its background inputs. The ferromanganese
+and manganese oxide exchanges are unchanged.
+`RAWCLIC Shandong steel, PR3 row 68 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
 The same steel workbook lists 0.818 g of generic graphite per kilogram
 of steel, separately from the anode and activated carbon. The source
 market buys mined and milled graphite. The native European plant
