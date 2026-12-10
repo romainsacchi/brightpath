@@ -17439,9 +17439,15 @@ glazing polysulfide sealant and the European low-iron solar glass
 stock. The polysulfide remains the material proxy for the original
 joint tape. The solar glass stock includes imports and uses flat-glass
 production as its proxy. The native polymer and chemical suppliers
-end at the plant gate. The review keeps the archived material masses
-and leaves the polyurethane joint tape and the separate electronics
-scrap and copper-intermediate links open.
+end at the plant gate. A separate helper maps the original GaBi
+polyurethane joint tape to finished flexible foam strip, adding cutting,
+trim, paper lining and packaging to native UVEK foam. It keeps the
+archived tape mass, uses German electricity for finishing and stops
+before site delivery. The trim and finishing inputs are engineering
+estimates, not measurements from the original supplier. It does not
+map any uncured glue. The separate electronics scrap and
+copper-intermediate links remain open.
+`ÖKOBAUDAT, elastomer joint tape, technology description <https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?lang=en&uuid=83cf5d3d-0567-4493-894f-df30ff71e375&version=20.19.120>`_.
 `Published CLIC archive, records 347 and 350 <https://zenodo.org/records/24278693>`_.
 
 The European-energy SHIFT6m logic chip (4108) restores the naphtha

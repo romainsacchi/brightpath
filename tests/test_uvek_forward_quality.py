@@ -177,10 +177,42 @@ def test_tesla_carbon_composite_keeps_polypropylene_and_moulds_once():
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
 
 
-def test_tesla_glue_keeps_the_uncured_adhesive_purchase_scoped():
+@pytest.mark.parametrize(
+    "recipe_id, amount, product, inputs",
+    [
+        (
+            "clic-tesla-one-part-polyurethane-adhesive",
+            0.00785,
+            "polyurethane adhesive",
+            {
+                "Methylene diphenyl diisocyanate, at plant": 0.65073,
+                "Polyols, at plant": 0.34427,
+                "Triethanolamine, at plant": 0.005,
+                "Nitrogen, liquid, at plant": 0.001125,
+                "Electricity, medium voltage, production ENTSO-E, at grid": 0.014 / 0.307383 + 120 / 3600,
+                "Transport, freight, lorry, 32t-40t gross weight, fleet average": 1,
+            },
+        ),
+        (
+            "clic-perovskite-flexible-polyurethane-joint-tape",
+            0.004997538424302081,
+            "joint tape, flexible polyurethane foam",
+            {
+                "Polyurethane, flexible foam, at plant": 1 / 0.9408,
+                "Electricity, medium voltage, at grid": 0.035430839,
+                "Kraft paper, unbleached, at plant": 0.004960317,
+                "Disposal, packaging paper, 13.7% water, to municipal incineration": 0.004960317,
+                "Packaging film, LDPE, at plant": 0.026844134,
+            },
+        ),
+    ],
+)
+def test_polyurethane_label_distinguishes_uncured_glue_and_finished_tape(recipe_id, amount, product, inputs):
     rule_id = "bp-045b6a464072d21a"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    alternatives = uvek_quality.reviewed_recipe_alternatives(decision)
+    (approval,) = (entry for entry in alternatives if entry["recipe_id"] == recipe_id)
+    (other,) = (entry for entry in alternatives if entry["recipe_id"] != recipe_id)
     (scope,) = approval["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
     production = {**identity, "type": "production", "amount": 1}
@@ -191,24 +223,14 @@ def test_tesla_glue_keeps_the_uncured_adhesive_purchase_scoped():
     result = execute_background_migration(doc, TARGET, provider, policy)
     assert result.succeeded, result.report.to_json()
     converted, helper = result.value.data
-    assert converted["exchanges"][1]["amount"] == glue["amount"] == 0.00785
+    assert converted["exchanges"][1]["amount"] == glue["amount"] == amount
     assert converted["exchanges"][1]["input"][1] == helper["code"]
-    assert helper["brightpath_conversion"]["recipe_id"] == "clic-tesla-one-part-polyurethane-adhesive"
-    assert helper["reference product"] == "polyurethane adhesive"
-    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
-    assert inputs == pytest.approx(
-        {
-            "Methylene diphenyl diisocyanate, at plant": 0.65073,
-            "Polyols, at plant": 0.34427,
-            "Triethanolamine, at plant": 0.005,
-            "Nitrogen, liquid, at plant": 0.001125,
-            "Electricity, medium voltage, production ENTSO-E, at grid": 0.014 / 0.307383 + 120 / 3600,
-            "Transport, freight, lorry, 32t-40t gross weight, fleet average": 1,
-        }
-    )
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert helper["reference product"] == product
+    assert {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"} == pytest.approx(inputs)
     for alternative in (
         {**owner, "code": "other"},
-        {**owner, "exchanges": [production, {**glue, "comment": "Cured elastomer joint tape"}]},
+        {**owner, "exchanges": [production, {**glue, **other["exchange_match"]}]},
     ):
         outside = doc.replace(data=[alternative])
         rejected = execute_background_migration(outside, TARGET, provider, policy)

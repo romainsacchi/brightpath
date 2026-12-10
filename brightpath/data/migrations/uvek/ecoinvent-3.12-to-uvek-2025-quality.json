@@ -17149,12 +17149,17 @@
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 7},"identity": ["Triethanolamine, at plant","Triethanolamine, at plant","RER","kilogram"],"inventory_sha256": "d22719580c1c6c545f584c2f1b9d81de79b4869c66abfb7b29c20be5222f81c4","metadata_sha256": "e73385a831e233fda7d9e6adbeb7b7e60297dadee50df142ab3ba85411d9b880","reference_outputs": [[1.0,true]],"role": "target"},
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Nitrogen, liquid, at plant","Nitrogen, liquid, at plant","RER","kilogram"],"inventory_sha256": "81040a2f4b26a7c17ae5aa043d745afada9b2cef1e3c0f907923e89e0a5a8914","metadata_sha256": "ffa0ab3c4ba098b36feee2fc6ea82cb1bfd20ef3950eb734312dbb01bd10e082","reference_outputs": [[1.0,true]],"role": "target"},
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, production ENTSO-E, at grid","Electricity, medium voltage, production ENTSO-E, at grid","ENTSO-E","kilowatt hour"],"inventory_sha256": "76f276df1632a44b0af60e76a878ca6a70a9e8671822f008079392090a249108","metadata_sha256": "1311bd9315ed59c4607ad0c9157603e5f0b7ecc8a0a7e959ed1829d6bd6ab62e","reference_outputs": [[1.0,true]],"role": "target"},
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average","Transport, freight, lorry, 32t-40t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b","metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72","reference_outputs": [[1.0,true]],"role": "target"}
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average","Transport, freight, lorry, 32t-40t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b","metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 6},"identity": ["Polyurethane, flexible foam, at plant","Polyurethane, flexible foam, at plant","RER","kilogram"],"inventory_sha256": "a98415cf78b02c5d1e967ab8157d20fc1502f3621241d34b7cc3049e87f63f23","metadata_sha256": "bc8cfa8bb928dfd25437a649a2d6752d98dc360fa692ed90706adb73a1d9ae5f","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","DE","kilowatt hour"],"inventory_sha256": "8998aba342a233078bc62f31a5a0c7155a9bbcc8738f85719ff88bcdbecb27f4","metadata_sha256": "8708f20840cc24be4e25dd771b8118fe38bd485380cab1dd4088049a9429e801","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 98,"production": 1,"technosphere": 31},"identity": ["Kraft paper, unbleached, at plant","Kraft paper, unbleached, at plant","RER","kilogram"],"inventory_sha256": "6319a0df21331ecc348d40d33dc5baf2b6b81c089a301da467b4a3d73db20824","metadata_sha256": "ef936100e2f6e71bc2021aa0cda7386898330b813daeb77cdcd415585c75a11e","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 116,"production": 1,"technosphere": 20},"identity": ["Disposal, packaging paper, 13.7% water, to municipal incineration","Disposal, packaging paper, 13.7% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "536c0dc2ebd8e48aafc9f8c3b87df6250d92b3791f867e0ce75e6845d9543ee6","metadata_sha256": "bb1f0b1f531e3faebebddbf3f36d1edcd368c6b9d491893d5a6e0f4efc2635f8","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Packaging film, LDPE, at plant","Packaging film, LDPE, at plant","RER","kilogram"],"inventory_sha256": "bec56438e770849fddda5cf814419001da9d5c88d8da278ec3c39e3f50c95d0d","metadata_sha256": "70cec854ed491ee674e769dd97e94c5a8186deeb48b2ce9e01c1eed70ed75a01","reference_outputs": [[1.0,true]],"role": "target"}
       ],
       "disposition": "keep",
       "family": "rigid polyurethane foam grade",
       "fingerprint": "0571bae48ff9a6633cc2a9cc9c1221294b465064e118f74d4f8fd2d3785f334f",
-      "reason": "The ecoinvent reference supplies polyurethane adhesive. UVEK supplies rigid foam. The links share polymer chemistry but provide different physical products and functions. The original candidate remains blocked. Only the exact exchange may use the reviewed delivered supply scenario.",
+      "reason": "Rigid foam remains blocked. Only exact reviewed exchanges may use their own alternatives. The Tesla exchange is uncured adhesive and the perovskite exchange is finished flexible joint tape.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -17183,6 +17188,37 @@
           ],
           "reason": "Glans row 26 uses a one-part moisture-curing wood adhesive as the proxy for the measured glue. Preserve the modelled purchase of uncured adhesive, not rigid polyurethane foam, acrylic mortar or cured joint tape. Ren's PU5050 gives a mass-balanced proxy for the adhesive formulation. Use native European MDI and polyether polyols, and triethanolamine as a minor oxygenated-amine proxy for the DMDEE catalyst. Model preparation with a published polyurethane mixing electricity analogue and a sensible-heat allowance for the reaction temperature. Nitrogen blanketing is a three-headspace-volume scenario (0.3 L per kg per volume at 1.25 g/L), not measured use. Add FEICA's road delivery scenario, not a claimed origin or shipping route. Bulk container production, plant infrastructure, site-specific releases and application or cure are not inventoried. This does not identify Tesla's actual adhesive grade.",
           "recipe_id": "clic-tesla-one-part-polyurethane-adhesive"
+        },
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/perovskite-photovoltaic-module-assembly/versions/1.0.0/ (exact GaBi tape annotation)",
+            "https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?lang=en&uuid=83cf5d3d-0567-4493-894f-df30ff71e375&version=20.19.120 (finished strip, A1–A3)",
+            "https://europur.org/wp-content/uploads/2023/09/Safety-Guidelines-2023-1.pdf#page=7 (commercial block geometry, foam density range and lining)",
+            "https://europur.org/wp-content/uploads/2022/04/EoL-Brochure-2021-EUROPUR.pdf#page=6 (separate recovery route for clean flexible foam trim, not a tape-specific loss rate)",
+            "https://www.sunkist-machinery.com/wp-content/uploads/SA-8A.pdf (profiling/splitting machine dimensions, cutting speed and electrical rating)",
+            "https://www.asau.ru/files/pdf/2229027.pdf#page=67 (foam liner kraft paper specification)",
+            "https://www.dl-chem.com/en/product/index/index/id/1176/ (packing quantity of similar open-cell PU strip)",
+            "https://elke-plastic.com/products/ldpe-tubular-film-50-microns (LDPE bag thickness specification)",
+            "Exact UVEK 2025 flexible foam, German grid, kraft, paper disposal service and finished packaging film"
+          ],
+          "exchange_match": {
+            "amount": 0.004997538424302081,
+            "comment": "Original activity in GaBi: Elastomer joint tape, polyurethane (EN15804 A1-A3)"
+          },
+          "fingerprint": "18b998b171cfc7ea42a70440d424b7353f6807edd626cbc3369ccd9a1d14f046",
+          "foregrounds": [
+            {
+              "code": "c58d877e3bb9652951a03e9ac7260941",
+              "identity": [
+                "perovskite photovoltaic module assembly",
+                "perovskite photovoltaic module",
+                "DE",
+                "square meter"
+              ]
+            }
+          ],
+          "reason": "The module assembly names the German GaBi polyurethane elastomer joint tape. Its original supplier makes a finished, cut, milled and packaged flexible foam strip at the factory gate. Use native European flexible TDI/polyether foam and add finishing once. For a representative 2 m by 1 m block at 30 kg/m³, assume 20 mm edge trim on all four sides and charge the gross foam to the tape without a recovery credit. Clean trim leaves for recovery. Use two passes of the published 12 kW machine analogue at 10 m/min and 20 mm thickness, with German grid electricity. Calculate the discarded kraft lining from the bottom and two sides of the block using 70 g/m² paper. Estimate LDPE packaging from a 1.1 m by 0.5 m, 50 µm lay-flat bag for 200 one-metre lengths of comparable 20 mm round strip. The grade, trim and packaging are scenario assumptions. Transport to the module plant, installation and tape disposal are excluded.",
+          "recipe_id": "clic-perovskite-flexible-polyurethane-joint-tape"
         }
       ],
       "witnesses": {

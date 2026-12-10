@@ -1,7 +1,7 @@
 """Author exact 3.12 supplier changes for the published CLIC inventories."""
 
 import json
-from math import fsum, log
+from math import fsum, log, pi
 
 from brightpath import DATA_DIR
 from brightpath.background.migration import UVEK_IMPORT_SOURCE
@@ -1652,6 +1652,65 @@ def _reviewed_tesla_polyurethane_adhesive():
                         electricity,
                     ),
                     ("Transport, freight, lorry, 32t-40t gross weight, fleet average", "RER", "ton kilometer", 1.0),
+                )
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_perovskite_polyurethane_joint_tape():
+    reason = (
+        "The module assembly names the German GaBi polyurethane elastomer joint tape. Its original "
+        "supplier makes a finished, cut, milled and packaged flexible foam strip at the factory gate. "
+        "Use native European flexible TDI/polyether foam and add finishing once. For a representative "
+        "2 m by 1 m block at 30 kg/m³, assume 20 mm edge trim on all four sides and charge the gross "
+        "foam to the tape without a recovery credit. Clean trim leaves for recovery. Use two passes "
+        "of the published 12 kW machine analogue at 10 m/min and 20 mm thickness, with German grid "
+        "electricity. Calculate the discarded kraft lining from the bottom and two sides of the block "
+        "using 70 g/m² paper. Estimate LDPE packaging from a 1.1 m by 0.5 m, 50 µm lay-flat bag for "
+        "200 one-metre lengths of comparable 20 mm round strip. The grade, trim and packaging are "
+        "scenario assumptions. Transport to the module plant, installation and tape disposal are excluded."
+    )
+    evidence = [
+        "https://clic.psi.ch/datasets/perovskite-photovoltaic-module-assembly/versions/1.0.0/ "
+        "(exact GaBi tape annotation)",
+        "https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?"
+        "lang=en&uuid=83cf5d3d-0567-4493-894f-df30ff71e375&version=20.19.120 (finished strip, A1–A3)",
+        "https://europur.org/wp-content/uploads/2023/09/Safety-Guidelines-2023-1.pdf#page=7 "
+        "(commercial block geometry, foam density range and lining)",
+        "https://europur.org/wp-content/uploads/2022/04/EoL-Brochure-2021-EUROPUR.pdf#page=6 "
+        "(separate recovery route for clean flexible foam trim, not a tape-specific loss rate)",
+        "https://www.sunkist-machinery.com/wp-content/uploads/SA-8A.pdf "
+        "(profiling/splitting machine dimensions, cutting speed and electrical rating)",
+        "https://www.asau.ru/files/pdf/2229027.pdf#page=67 (foam liner kraft paper specification)",
+        "https://www.dl-chem.com/en/product/index/index/id/1176/ (packing quantity of similar open-cell PU strip)",
+        "https://elke-plastic.com/products/ldpe-tubular-film-50-microns (LDPE bag thickness specification)",
+        "Exact UVEK 2025 flexible foam, German grid, kraft, paper disposal service and finished packaging film",
+    ]
+    width, height, density, edge_trim = 2, 1, 30, 0.02
+    foam = width * height / ((width - 2 * edge_trim) * (height - 2 * edge_trim))
+    lining = foam * (width + 2 * height) * 0.07 / (width * height * density)
+    cutting = foam * 2 * 12 / (60 * 10 * width * 0.02 * density)
+    packaging = (2 * 1.1 * 0.5 * 50e-6 * 920) / (200 * pi * 0.01**2 * density)
+    return {
+        "recipe_id": "clic-perovskite-flexible-polyurethane-joint-tape",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Joint tape, flexible polyurethane foam, at plant",
+            "reference product": "joint tape, flexible polyurethane foam",
+            "location": "DE",
+            "unit": "kilogram",
+            "inputs": [
+                {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+                for name, location, unit, amount in (
+                    ("Polyurethane, flexible foam, at plant", "RER", "kilogram", foam),
+                    ("Electricity, medium voltage, at grid", "DE", "kilowatt hour", cutting),
+                    ("Kraft paper, unbleached, at plant", "RER", "kilogram", lining),
+                    ("Disposal, packaging paper, 13.7% water, to municipal incineration", "CH", "kilogram", lining),
+                    ("Packaging film, LDPE, at plant", "RER", "kilogram", packaging),
                 )
             ],
             "rationale": reason,
@@ -25416,6 +25475,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_nickel_sodium_pyrophosphate(),
         ("bp-2004fd7c84cb445a", 3984): _reviewed_tesla_carbon_fibre_polypropylene(),
         ("bp-045b6a464072d21a", 3984): _reviewed_tesla_polyurethane_adhesive(),
+        ("bp-045b6a464072d21a", 350): _reviewed_perovskite_polyurethane_joint_tape(),
         **_reviewed_delivered_wood_and_linerboard(),
         ("bp-3931a2f1ded65270", 1567): _reviewed_eucalyptus_mineral_gypsum(),
         ("bp-3931a2f1ded65270", 4581): _reviewed_shandong_mineral_gypsum_credit(),
