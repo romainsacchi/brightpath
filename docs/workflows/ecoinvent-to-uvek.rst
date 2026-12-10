@@ -2712,6 +2712,13 @@ trip twice. The producer represents one coal route with its own steam
 and scaled construction inventory. This approval applies only to the
 specified heat exchange and does not create a general UVEK mapping for
 coal-based methanol.
+The older ecoinvent leg would otherwise translate the residential heat
+exchange into the Chinese coal-methanol producer listed in the original
+score gaps. Archive preparation binds it to CLIC 2028 first. The separate
+coal-gasification hydrogen inventory (2027) also links to that supplier.
+Both consumers and the supplier passed the strict archive replay with
+their dependencies. This closes the listed CLIC uses without adding a
+direct background mapping.
 `Published CLIC archive, records 2028, 2152, 2155 and 2909 <https://zenodo.org/records/24278693>`_,
 `Sacchi and Bauer, sections 4.4–4.7 <https://www.psi.ch/en/media/97706/download?attachment=>`_.
 
@@ -5043,6 +5050,21 @@ times the native dry brine sludge landfill on freshwater ecotoxicity.
 The native pulp and paper sludge landfill scores roughly 110 times
 as much. These are different waste compositions, not alternative
 estimates of Sanming's emissions. Do not select a route by score.
+
+Two rare-earth recycling assessments put water at about 40% and 60%
+of their respective industrial wastewater sludges. At the Sanming
+reported mass, those examples would imply 0.86–1.28 kg of dry matter
+per tonne of oxides if the original number were for wet cake. Neither
+assessment uses the same feed as the proposed Sanming separation line.
+Longnan sends its sludge to industrial landfill. The Leshan design
+keeps its sludge under hazardous-waste management pending testing.
+An operating Fujian site also distinguishes ordinary neutralization
+residue from mixed industrial sludge. These examples support separate
+checks on solids and classification before selecting a disposal route.
+They do not establish a dry-mass factor or receiver for Sanming.
+`Longnan Nanyu wastewater sludge assessment, p. 165 <https://qxb-img-osscache.qixin.com/qianlima/%E9%BE%99%E5%8D%97%E5%8E%BF%E5%8D%97%E8%A3%95%E7%A8%80%E5%9C%9F%E8%B5%84%E6%BA%90%E7%BB%BC%E5%90%88%E5%88%A9%E7%94%A8%E6%9C%89%E9%99%90%E8%B4%A3%E4%BB%BB%E5%85%AC%E5%8F%B8%E9%BE%99%E5%8D%97%E5%8D%97%E8%A3%95%E7%A8%80%E5%9C%9F%E6%B8%A3%E7%BB%BC%E5%90%88%E5%88%A9%E7%94%A8%E5%89%8D%E7%AB%AF%E9%A2%84%E5%A4%84%E7%90%86%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E6%8B%9F%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_363071701_230140138.pdf#page=166>`__,
+`Leshan rare-earth recycling assessment, industrial wastewater sludge <https://www.leshan.gov.cn/lsswszf/hpgs/88be2d690f6741199fab49ab2/f1d6f656e59d4817811f92ff0ba8b7f9.pdf#page=184>`__,
+`Fujian operator, 2020 semiannual report, industrial solid wastes <https://static.cninfo.com.cn/finalpage/2020-08-22/1208227718.PDF#page=68>`__.
 
 The conversion now checks the exact Fujian foreground exchange before
 it can use the generic dried-sludge mapping. It remains blocked even
@@ -8116,6 +8138,16 @@ the recorded polymer mass and reuses the same wastewater unit
 correction. The complete NMC955 paste inventory passes its link checks.
 `Crenna et al., Supplement 2, chemistry sheets, rows 145–154 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_,
 `Published CLIC archive, records 1215, 1219, 1225, 1231 and 3642 <https://zenodo.org/records/24278693>`_.
+
+The older SBR inventory (1249) listed the individual inputs and
+utilities for polymerisation. Its ecoinvent version migration produced
+eleven of the original score-list entries, including six regional
+styrene suppliers. The current publication buys the complete
+emulsion-polymerised rubber instead. The archive replay converts that
+purchase with the existing SBR helper and passes with dependencies.
+Do not add the old ingredients or utilities alongside the complete
+rubber supply.
+`Published CLIC archive, record 1249 and publication 4392 <https://zenodo.org/records/24278693>`__.
 
 The Li-S synthesis, sugarcane-straw fermentation and selected
 BAT4EVER and RAWCLIC refining inventories reuse delivered European
