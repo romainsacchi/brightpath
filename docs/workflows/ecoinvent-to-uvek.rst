@@ -19881,13 +19881,36 @@ production of actual ammonium thiocyanate is unaffected.
 `RAWCLIC copper workbook, PR3_Cu_CN_Recycling_Scrap row 25 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `TianGong NGL secondary copper inventory <https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges>`_.
 
-The Chinese manganese inventory (4682) still needs a sodium dichromate
-supplier. The only native UVEK 2025 plant for the substance has two direct
-wastewater rows labelled chromium VI. Both ecoinvent producers and the
-UVEK 2026 ecoSpold2 file label one of those rows chromium III, at the same
-mass. The hash-checked 2025 input workbook already carries the two
-chromium VI labels. BrightPath did not introduce the difference.
-The global market candidate and both former plant approvals are blocked.
+The Chinese manganese inventory (4682) has three separate supplier
+mismatches. The published inventory uses 0.00057 kg of potassium
+dichromate and 0.00110 kg of selenium dioxide per kilogram of manganese.
+RAWCLIC keeps those amounts but links them to sodium dichromate and
+elemental selenium. Those two purchases stay blocked. The archive also
+links 4.10 kg of off-site non-sulfidic tailings to a sulfidic impoundment.
+BrightPath restores the non-sulfidic treatment and reuses the approved
+native global disposal inventory. This keeps the recorded mass and
+expresses it as positive treatment demand. The native treatment does
+not model a particular facility or a separate haul. The 2.34 kg
+tailings entry is unchanged.
+`Abdelbaky, Appendix A.1, Table C.1 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=182>`_,
+`RAWCLIC manganese workbook, PR1_Mn_CN rows 18, 20, 28 and 29 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
+
+An elemental selenium helper would omit oxidation and finishing. A
+public peroxide-route example gives a product yield and a selenium
+recycle stream, but no measured plant utilities or release inventory.
+The dissertation's modeled utility figures are identical for selenium
+dioxide and potassium dichromate. They are not independent plant data.
+`US2616791A, example 1 <https://patents.google.com/patent/US2616791A/en>`_,
+`Abdelbaky, Appendix A.3, Tables 1.1 and 1.2 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=247>`_.
+
+There is a separate problem with the native UVEK 2025 sodium dichromate
+plant. It has two direct wastewater rows labelled chromium VI. Both
+ecoinvent producers and the UVEK 2026 ecoSpold2 file label one of those
+rows chromium III, at the same mass. The hash-checked 2025 input workbook
+already carries the two chromium VI labels. BrightPath did not introduce
+the difference. The global market candidate and both former plant
+approvals are blocked. Correcting that plant would not by itself supply
+potassium dichromate.
 
 The landfill is a separate issue. Its UVEK releases match older
 ecoinvent cut-off data. From ecoinvent 3.10, the updated regional

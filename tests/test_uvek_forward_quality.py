@@ -109,6 +109,64 @@ def test_manganese_reuses_delivered_anhydrous_ammonia_only_for_the_reviewed_purc
     )
 
 
+def test_manganese_blocks_the_two_wrong_reagents_and_restores_non_sulfidic_disposal():
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+
+    dataset = {
+        "code": "rawclic-reviewed-0358",
+        "name": "mining, concentration, production and refining of manganese, metal",
+        "reference product": "manganese, metal",
+        "location": "CN",
+        "unit": "kilogram",
+    }
+    purchases = [
+        ("market for selenium", "selenium", 0.0011),
+        ("market for sodium dichromate", "sodium dichromate", 0.00057),
+        ("treatment of sulfidic tailings, generic, tailings impoundment", "sulfidic tailings, generic", -4.1),
+        ("market for sulfidic tailings, generic", "sulfidic tailings, generic", -2.34),
+    ]
+    dataset["exchanges"] = [
+        {
+            "name": name,
+            "reference product": product,
+            "location": "GLO",
+            "unit": "kilogram",
+            "database": "ecoinvent-3.10-cutoff",
+            "type": "technosphere",
+            "amount": amount,
+        }
+        for name, product, amount in purchases
+    ]
+    source = TechnosphereProfile("ecoinvent", "3.10", "cutoff")
+    prior = deepcopy(dataset)
+    findings = reviewed_clic_exchange_blockers([dataset], source)
+    assert dataset == prior
+    assert [finding.path for finding in findings] == ["datasets[0].exchanges[0]", "datasets[0].exchanges[1]"]
+    for finding, intent in zip(findings, ("selenium dioxide", "potassium dichromate"), strict=True):
+        assert finding.code == "migration.clic_supplier_intent_unresolved"
+        assert intent in finding.message
+    assert not reviewed_clic_exchange_blockers([{**dataset, "code": "unrelated"}], source)
+
+    identity = {key: value for key, value in dataset.items() if key not in ("code", "exchanges")}
+    tailings_only = {
+        **dataset,
+        "exchanges": [{**identity, "type": "production", "amount": 1}, dataset["exchanges"][2]],
+    }
+    context = InventoryContext(FormatProfile("brightway_excel"), BackgroundContext(source, BIOSPHERE))
+    doc = InventoryDocument(data=[tailings_only], context=context)
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded
+    (converted,) = result.value.data
+    exchange = converted["exchanges"][1]
+    assert (exchange["name"], exchange["location"], exchange["amount"]) == (
+        "Disposal, non-sulfidic tailings, off-site",
+        "GLO",
+        4.1,
+    )
+    assert doc.data[0]["exchanges"][1]["amount"] == -4.1
+
+
 @pytest.mark.parametrize(
     "recipe_id, amount, freight",
     [

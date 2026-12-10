@@ -3,6 +3,48 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "treatment of sulfidic tailings, generic, tailings impoundment",
+        "sulfidic tailings, generic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": -4.1,
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 4682,
+          "consumer_publication": 6883,
+          "exchange_index": 20,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0358",
+            "identity": [
+              "mining, concentration, production and refining of manganese, metal",
+              "manganese, metal",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "supplier_identity": [
+            "treatment of non-sulfidic tailing, off-site",
+            "non-sulfidic tailing, off-site",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "basis": "The published manganese inventory reports 4.1 kg of non-sulfidic tailings managed off site, not sulfidic tailings. Restore the matching generic off-site treatment identity. Keep the negative kilograms during preparation and invert them once for positive UVEK disposal demand. The native model represents generic off-site disposal, not a verified local facility or separate haul. The distinct 2.34 kg tailings exchange is unchanged.",
+      "evidence": [
+        "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=182 (Abdelbaky, Appendix A.1, Table C.1, electrolytic manganese metal inventory)",
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN row 29)",
+        "https://zenodo.org/records/24278693 (CLIC record 4682, publication 6883)"
+      ],
+      "restore_treatment_route": true
+    },
+    {
+      "archived_identity": [
         "market for municipal solid waste",
         "municipal solid waste",
         "RoW",
@@ -4559,6 +4601,76 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market for selenium",
+        "selenium",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0011,
+      "archived_amount_sign": 1,
+      "links": [
+        {
+          "consumer_id": 4682,
+          "consumer_publication": 6883,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0358",
+            "identity": [
+              "mining, concentration, production and refining of manganese, metal",
+              "manganese, metal",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "basis": "The published manganese inventory reports 0.0011 kg of selenium dioxide, not elemental selenium. The RAWCLIC and archived masses match but the supplier omits oxidation and its utilities and releases. Do not substitute the elemental selenium helper. The mass is the compound dose, not a selenium-equivalent mass. Use an independently reviewed selenium dioxide supplier before resolving this exchange.",
+      "evidence": [
+        "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1, Table C.1, electrolytic manganese metal inventory)",
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN row 18)",
+        "https://zenodo.org/records/24278693 (CLIC record 4682, publication 6883)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium dichromate",
+        "sodium dichromate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00057,
+      "archived_amount_sign": 1,
+      "links": [
+        {
+          "consumer_id": 4682,
+          "consumer_publication": 6883,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0358",
+            "identity": [
+              "mining, concentration, production and refining of manganese, metal",
+              "manganese, metal",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "basis": "The published manganese inventory reports 0.00057 kg of potassium dichromate, not sodium dichromate. The archived quantity is the same but refers to a different salt. An approved sodium dichromate producer would still not represent the potassium product without a reviewed conversion process. Do not change the dose or use the sodium plant directly.",
+      "evidence": [
+        "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1, Table C.1, electrolytic manganese metal inventory)",
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN row 20)",
+        "https://zenodo.org/records/24278693 (CLIC record 4682, publication 6883)"
+      ]
+    },
     {
       "archived_identity": [
         "market for sodium cyanide",
