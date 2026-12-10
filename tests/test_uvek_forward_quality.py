@@ -15711,11 +15711,13 @@ def test_control_board_offcuts_share_one_recipe_and_preserve_the_signed_mass():
 def test_anode_paste_uses_one_calcined_coke_recipe_and_keeps_green_coke_separate():
     rule_id = "bp-ed9567d915d3e1af"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (alternate,) = [
+    alternatives = [
         a
         for a in uvek_quality.reviewed_recipe_alternatives(decision)
         if a["recipe_id"] == "clic-anode-grade-calcined-petroleum-coke"
     ]
+    (alternate,) = [a for a in alternatives if "exchange_match" not in a]
+    (graphite_scope,) = [a for a in alternatives if "exchange_match" in a]
     assert len(alternate["foregrounds"]) == 8
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.5}
     fields = ("name", "reference product", "location", "unit")
@@ -15729,18 +15731,30 @@ def test_anode_paste_uses_one_calcined_coke_recipe_and_keeps_green_coke_separate
                 "exchanges": [{**identity, "type": "production", "amount": 1}, demand.copy()],
             }
         )
+    (graphite_owner,) = graphite_scope["foregrounds"]
+    identity = dict(zip(fields, graphite_owner["identity"], strict=True))
+    graphite_demand = {**demand, **graphite_scope["exchange_match"]}
+    assert graphite_demand["amount"] == 2.03
+    graphite_record = {
+        **identity,
+        "code": graphite_owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, graphite_demand],
+    }
+    owners.append(graphite_record)
     document = InventoryDocument(data=owners, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
     provider = PackageCatalogProvider()
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     result = execute_background_migration(document, TARGET, provider, policy)
 
     assert result.succeeded, result.report.to_json()
-    *paste, green_coke, helper = result.value.data
+    *paste, green_coke, graphite, helper = result.value.data
     assert helper["brightpath_conversion"]["recipe_id"] == "clic-anode-grade-calcined-petroleum-coke"
     assert len(paste) == 8
     assert all(row["exchanges"][1]["input"][1] == helper["code"] for row in paste)
     assert all(row["exchanges"][1]["amount"] == 2.5 for row in [*paste, green_coke])
     assert green_coke["exchanges"][1]["name"] == "Petroleum coke, at refinery"
+    assert graphite["exchanges"][1]["input"][1] == helper["code"]
+    assert graphite["exchanges"][1]["amount"] == 2.03
     inputs = {
         exchange["name"]: exchange["amount"] for exchange in helper["exchanges"] if exchange["type"] != "production"
     }
@@ -15751,6 +15765,10 @@ def test_anode_paste_uses_one_calcined_coke_recipe_and_keeps_green_coke_separate
     assert document.data == owners
 
     unreviewed = document.replace(data=[{**owners[0], "code": "unreviewed-coke-use"}])
+    blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unreviewed
+    changed = {**graphite_record, "exchanges": [graphite_record["exchanges"][0], {**graphite_demand, "amount": 2.04}]}
+    unreviewed = document.replace(data=[changed])
     blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is unreviewed
 

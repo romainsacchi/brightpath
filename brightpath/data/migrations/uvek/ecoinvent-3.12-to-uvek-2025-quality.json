@@ -640112,6 +640112,32 @@
       "recipe_alternative": [
         {
           "evidence": [
+            "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR2_SyntheticGraphite_CN, rows 10–15 and 19)",
+            "https://doi.org/10.1039/D5VA00171D (Pandey et al., Figure 1: 2.03 kg of calcined coke for milling)",
+            "https://www.rsc.org/suppdata/d5/va/d5va00171d/d5va00171d1.pdf (Pandey et al., sections S1 and S2, same Vizag calciner for the graphite route)",
+            "https://zenodo.org/records/24278693 (CLIC record 4559, exact petroleum coke purchase)"
+          ],
+          "exchange_match": {
+            "amount": 2.03,
+            "comment": null
+          },
+          "fingerprint": "144c688fec91c5c7029522f40b7eeb018fccb79889a4969db08f3630ed408083",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0235",
+              "identity": [
+                "graphite production and refining, battery grade",
+                "graphite, battery grade",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The workbook buys 2.03 kg through a generic petroleum coke market. The independent reconstruction identifies this exact scale as calcined coke before milling, separate from metallurgical packing coke and coating pitch. It also uses the Vizag calciner as the calcination proxy. Reuse the existing UVEK-linked helper at the purchased mass. Refinery supply, calciner geography, allocation and emissions follow the helper; Chinese procurement, exact coke grade and final delivery are not established.",
+          "recipe_id": "clic-anode-grade-calcined-petroleum-coke"
+        },
+        {
+          "evidence": [
             "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1–PR8, anode-paste coke rows)",
             "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (regional product sheets, Calcined Coke, kg/t product)",
             "https://raincarbon.com/Upload/PDF/2020-icsoba-sustainable-cpc-production-at-the-vizag-calciner.pdf (Edwards et al., 2019 operating data in Table 1 and sections 2.1, 3 and 4.1)",
