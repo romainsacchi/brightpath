@@ -206427,13 +206427,86 @@
       }
     },
     "bp-4a3ed40ec98ff91d": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "27a26abe17eb67a1cfa7b0d32b0acb2783df562124e42e767383edd2027aead2",
-      "reason": "The source supplies the GE medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "87c4b83a16bf046b6e82c854fd1ee3f3dd6f0b7c073b96b16d314fab427ed921",
+      "reason": "The source supplies the GE medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://esco.ge/files/data/Balance/energobalans_2022_eng.pdf (national plant output, own use, exports and transit)",
+            "https://www.solarwirtschaft.de/datawall/uploads/2023/11/enabling_pv_georgia_2023.pdf#page=19 (Russian, Armenian and Azerbaijani import volumes)",
+            "https://gnerc.org/files/Annual%20Reports/Reports%20English/2022%20Activity%20Report%20-%20Eng.pdf (Fig. 2.10 import shares and Fig. 2.25 network losses)",
+            "https://www.geostat.ge/media/59181/Publication-Energy-balance-of-Georgia_2022.pdf#page=15 (plant fuel use)",
+            "https://api.mtad.am/storage/pages/files/2024/02/pdf/01_12-46-sc431-65bb5a7225c82.pdf#page=9 (Armenian domestic generation)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 9.966961088865104e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "4fd6b925aec48b981d1029e2672e043594f30b54b91e19ace8ae55ef8107d541",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the national 2022 delivery mix, including deliveries to Abkhazia in the published balance but excluding electricity transiting to Turkey. Allocate plant own use proportionally. Treat summer exports as hydro and use regulated hydro output to approximate the reservoir share. Distinguish Gardabani combined cycle from other thermal output using native gas plant heat-rate proxies. Use native Russian production, a gas generation proxy for Azerbaijan and Armenian domestic generation without imported power or distribution. Use reported national transmission and total losses, splitting downstream losses by native Kazakh voltage proportions. Plant cooling, fuel origin, cross-border link infrastructure and reservoir evaporation do not reproduce site inventories. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ge-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","GE","kilowatt hour"],"inventory_sha256":"bfc4c956068cc6ba09a359798efac259c611667529c2b5eda67fe07aa0fbf210","metadata_sha256":"3fb66c98be15f3ab62a2b9fc1742a7b10966b12776c4c99656a23a8fd9737c37","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "GE",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "bfc4c956068cc6ba09a359798efac259c611667529c2b5eda67fe07aa0fbf210",
+          "metadata_sha256": "3fb66c98be15f3ab62a2b9fc1742a7b10966b12776c4c99656a23a8fd9737c37",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-4a3ee4e4ba5a1859": {
@@ -263625,13 +263698,86 @@
       }
     },
     "bp-5fe15d7b5531ffd6": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "354495f3e1637148644f6187d367f6cb087dda2757e1ee54b55d37c6cc2b5e28",
-      "reason": "The source supplies the KG medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "ab46df3f1a3e36f1f048df942ced6a966f85d097d8d5d3d1383e68c1db9325a1",
+      "reason": "The source supplies the KG medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://esep.energo.kg/wp-content/uploads/2023/05/%D0%91%D0%B0%D0%BB%D0%B0%D0%BD%D1%81-%D0%B7%D0%B0-2022.pdf (2022 operator generation, imports, exports and network losses)",
+            "https://unece.org/sites/default/files/2023-11/EN_Energy%20Connectivity%20in%20Central%20Asia_V2.pdf#page=98 (Naryn cascade, Toktogul and import agreements on page 107)",
+            "https://desapublications.un.org/file/21035/download#page=127 (Kyrgyz thermal fuel inputs)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=9 (Uzbek thermal fuel intensity)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2023/prt.pdf (Turkmen thermal fuel intensity)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.255558685679382e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "52a597ebfd42a36b2cf0869279bc9a2707cd370eea2cd6b197552ab988778140",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the national 2022 operator balance. Separate Toktogul reservoir generation from the rest of the Naryn cascade and smaller hydro and assign summer exports proportionally to the hydro pool. Approximate thermal electricity shares from reported fuel input. Use native Kazakh production and distinguish Uzbek gas-to-power deliveries from Turkmen gas power that only transits Uzbekistan. The Turkmen proxy uses less gas per kilowatt-hour than the national balance suggests. Neither gas power proxy represents local fuel supply or cooling. The small Tajik flow uses reservoir hydro. Apply measured aggregate high-voltage and system losses and estimate the medium-voltage portion from native Kazakh voltage proportions. Plant cooling, CHP allocation, reservoirs and interconnector infrastructure are not site-specific. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-kg-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","KG","kilowatt hour"],"inventory_sha256":"ef002abc88bf681bfd678637ef6eb2c5bcde8bcfd0cb5704a991892d12d8c6a0","metadata_sha256":"576ae5296992a75d4a94e07eba67571ae67f0d415cfe2f7e164a74108becef64","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "KG",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "ef002abc88bf681bfd678637ef6eb2c5bcde8bcfd0cb5704a991892d12d8c6a0",
+          "metadata_sha256": "576ae5296992a75d4a94e07eba67571ae67f0d415cfe2f7e164a74108becef64",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-5fe909be80d04a0e": {
@@ -399504,14 +399650,85 @@
       }
     },
     "bp-935b7b7658459ec9": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "fb76ff91042b6ae4af0bb8aea8c67d055d81cd6fb44eab30eb4ce5f6faee5b34",
-      "reason": "The source supplies the KG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "f26a66bee6a56730469f831c86ba410334d4810f9a5309439aaa9247061e748b",
+      "reason": "The source supplies the KG consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://esep.energo.kg/wp-content/uploads/2023/05/%D0%91%D0%B0%D0%BB%D0%B0%D0%BD%D1%81-%D0%B7%D0%B0-2022.pdf (2022 operator generation, imports, exports and network losses)",
+            "https://unece.org/sites/default/files/2023-11/EN_Energy%20Connectivity%20in%20Central%20Asia_V2.pdf#page=98 (Naryn cascade, Toktogul and import agreements on page 107)",
+            "https://desapublications.un.org/file/21035/download#page=127 (Kyrgyz thermal fuel inputs)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=9 (Uzbek thermal fuel intensity)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2023/prt.pdf (Turkmen thermal fuel intensity)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 8.22700263793158e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "b78aa9c6d4016334af619cabec5038aa72f355fa1bb923854b9a84ae797ad4a5",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the national 2022 operator balance. Separate Toktogul reservoir generation from the rest of the Naryn cascade and smaller hydro and assign summer exports proportionally to the hydro pool. Approximate thermal electricity shares from reported fuel input. Use native Kazakh production and distinguish Uzbek gas-to-power deliveries from Turkmen gas power that only transits Uzbekistan. The Turkmen proxy uses less gas per kilowatt-hour than the national balance suggests. Neither gas power proxy represents local fuel supply or cooling. The small Tajik flow uses reservoir hydro. Apply measured aggregate high-voltage and system losses and estimate the medium-voltage portion from native Kazakh voltage proportions. Plant cooling, CHP allocation, reservoirs and interconnector infrastructure are not site-specific. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-kg-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["market for electricity, high voltage","electricity, high voltage","KG","kilowatt hour"],"inventory_sha256": "dbd8a2b338ac1484709baed5354c7631e534caeffdb464bf5310ac0eae7a3671","metadata_sha256": "8c488f5dd4d8f660e7098940b7b0be54dad3a91f88222e1669606ad206a10c90","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "KG",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "dbd8a2b338ac1484709baed5354c7631e534caeffdb464bf5310ac0eae7a3671",
+          "metadata_sha256": "8c488f5dd4d8f660e7098940b7b0be54dad3a91f88222e1669606ad206a10c90",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -457355,14 +457572,85 @@
       }
     },
     "bp-a93ca786f6eb9694": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "e2c6ad4a2743bf2d04ae99b9e918c931f62e6b934779da4494ad92ab447c092c",
-      "reason": "The source supplies the GE consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "8470304ba927e648189e732144a1fca8901668aa38a0f3a20bef2d74afd415ca",
+      "reason": "The source supplies the GE consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://esco.ge/files/data/Balance/energobalans_2022_eng.pdf (national plant output, own use, exports and transit)",
+            "https://www.solarwirtschaft.de/datawall/uploads/2023/11/enabling_pv_georgia_2023.pdf#page=19 (Russian, Armenian and Azerbaijani import volumes)",
+            "https://gnerc.org/files/Annual%20Reports/Reports%20English/2022%20Activity%20Report%20-%20Eng.pdf (Fig. 2.10 import shares and Fig. 2.25 network losses)",
+            "https://www.geostat.ge/media/59181/Publication-Energy-balance-of-Georgia_2022.pdf#page=15 (plant fuel use)",
+            "https://api.mtad.am/storage/pages/files/2024/02/pdf/01_12-46-sc431-65bb5a7225c82.pdf#page=9 (Armenian domestic generation)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 6.461776505099601e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "21d9af4fa11ad4a0b1727ba1217add75adb1040047cab04a049875bd22c0ad87",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the national 2022 delivery mix, including deliveries to Abkhazia in the published balance but excluding electricity transiting to Turkey. Allocate plant own use proportionally. Treat summer exports as hydro and use regulated hydro output to approximate the reservoir share. Distinguish Gardabani combined cycle from other thermal output using native gas plant heat-rate proxies. Use native Russian production, a gas generation proxy for Azerbaijan and Armenian domestic generation without imported power or distribution. Use reported national transmission and total losses, splitting downstream losses by native Kazakh voltage proportions. Plant cooling, fuel origin, cross-border link infrastructure and reservoir evaporation do not reproduce site inventories. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ge-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["market for electricity, high voltage","electricity, high voltage","GE","kilowatt hour"],"inventory_sha256": "a53e53bff2185567501f218be7f8f6e6923a6fe5ac23a4dfc4b6aebf9f54921d","metadata_sha256": "8543f35449b467e6eb5d77e75e640daad1abe91cac062e7416a12a47a2330832","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "GE",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "a53e53bff2185567501f218be7f8f6e6923a6fe5ac23a4dfc4b6aebf9f54921d",
+          "metadata_sha256": "8543f35449b467e6eb5d77e75e640daad1abe91cac062e7416a12a47a2330832",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

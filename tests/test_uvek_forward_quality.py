@@ -9328,6 +9328,8 @@ def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
         "bp-d473095afebaa05b",
         "bp-7da13dbcf5478734",
         "bp-252ec999ee1fc358",
+        "bp-4a3ed40ec98ff91d",
+        "bp-5fe15d7b5531ffd6",
         "bp-955d8965ef81b908",
         "bp-ce118b23c8f8cd5c",
         "bp-80aa08a836e8caf6",
@@ -9385,6 +9387,16 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
                 hydro = sum(x["amount"] for x in generation if "hydropower" in x["name"])
                 assert 0.88 < hydro / sum(x["amount"] for x in generation) < 0.9
                 assert all("at grid" not in x["name"] for x in generation)
+            if recipe["location"] == "KG":
+                generation = [x for x in recipe["inputs"] if x["unit"] == "kilowatt hour"]
+                high_loss_factor = 15_807.660 / (15_807.660 - 782.102)
+                grid_supply = 16_272.127 - 550.027
+                assert sum(x["amount"] for x in generation) == pytest.approx(high_loss_factor)
+                (kazakh_power,) = [x for x in generation if x["location"] == "KZ"]
+                assert kazakh_power["name"] == "Electricity, production mix"
+                assert kazakh_power["amount"] == pytest.approx(high_loss_factor * 696.622 / grid_supply)
+                (turkmen_power_proxy,) = [x for x in generation if x["location"] == "BG"]
+                assert turkmen_power_proxy["amount"] == pytest.approx(high_loss_factor * 813.452 / grid_supply)
             if recipe["location"] == "AM":
                 by_generation = {
                     (x["name"], x["location"]): x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour"
@@ -9396,6 +9408,16 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
                 )
                 assert 0.35 < by_generation["Electricity, nuclear, at power plant pressure water reactor", "CH"] < 0.38
                 assert 0.21 < by_generation["Electricity, natural gas, at power plant", "HU"] < 0.23
+            if recipe["location"] == "GE":
+                generation = [x for x in recipe["inputs"] if x["unit"] == "kilowatt hour"]
+                high_loss_factor = 1 / (1 - 0.0197)
+                assert sum(x["amount"] for x in generation) == pytest.approx(high_loss_factor)
+                (russian_power,) = [x for x in generation if x["location"] == "RU"]
+                assert russian_power["name"] == "Electricity, production mix"
+                assert russian_power["amount"] == pytest.approx(
+                    high_loss_factor * 1_265.2 / (14_246.6 - 258.6 - 971.1 + 1_533.2)
+                )
+                assert all("at grid" not in x["name"] for x in generation)
             if recipe["location"] == "NP":
                 (imports,) = [x for x in recipe["inputs"] if x.get("location") == "IN"]
                 assert imports["name"] == "Electricity, high voltage, at grid"

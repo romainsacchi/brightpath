@@ -18748,6 +18748,10 @@ def reviewed_clic_endpoints():
         ("bp-7da13dbcf5478734", "medium", "GLO"),
         ("bp-cdbca6bc26027ce4", "high", "CH"),
         ("bp-252ec999ee1fc358", "medium", "GLO"),
+        ("bp-a93ca786f6eb9694", "high", "CH"),
+        ("bp-4a3ed40ec98ff91d", "medium", "GLO"),
+        ("bp-935b7b7658459ec9", "high", "CH"),
+        ("bp-5fe15d7b5531ffd6", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
         ("bp-955d8965ef81b908", "medium", "GLO"),
         ("bp-e027c11eade90235", "high", "CH"),
@@ -22230,6 +22234,48 @@ def reviewed_rail_grid_pairs():
     am_grid = fsum(output for _, _, output in am_supply)
     am_high = am_grid / (am_grid - (605.6 - 459))
     am_medium = ((am_grid / (am_grid - 605.6)) / am_high) ** kazakh_medium_fraction
+
+    # Georgia 2022, GWh. Use the national grid boundary, including Abkhazia but not through-transit.
+    # Almost all exports occurred May–September, when hydro dominates the reported output.
+    ge_net = (14_246.6 - 258.6) / 14_246.6
+    ge_hydro = 10_771.4 * ge_net - 971.1
+    ge_reservoir_fraction = 5_658.3 / 10_771.4
+    ge_supply = [
+        ("Electricity, hydropower, at reservoir power plant", "CH", ge_hydro * ge_reservoir_fraction),
+        ("Electricity, hydropower, at run-of-river power plant", "RER", ge_hydro * (1 - ge_reservoir_fraction)),
+        ("Electricity, natural gas, at power plant", "HU", (1_161.3 + 1_164.7) * ge_net),
+        ("Electricity, natural gas, at power plant", "SI", (3_387.7 - 1_161.3 - 1_164.7) * ge_net),
+        ("Electricity, at wind farm", "RER", 87.5 * ge_net),
+        ("Electricity, production mix", "RU", 1_265.2),
+        ("Electricity, natural gas, at power plant", "HU", 129.5),  # gas-dominated Azerbaijan imports
+        *((name, region, 138.5 * output / 9_030.9) for name, region, output in am_domestic),
+    ]
+    ge_high = 1 / (1 - 0.0197)
+    ge_medium = ((1 / (1 - 0.0608)) / ge_high) ** kazakh_medium_fraction
+
+    # Kyrgyzstan 2022, GWh. The operator separates gross output and injections into the power system.
+    kg_net = 13_457.011 / 13_837.757
+    kg_hydro = 11_906.852
+    kg_hydro_retain = (kg_hydro * kg_net - 550.027) / kg_hydro
+    kg_fuels = [
+        ("Electricity, hard coal, at power plant", "RU", 7_266),
+        ("Electricity, lignite, at power plant", "GR", 15_138),
+        ("Electricity, oil, at power plant", "UCTE", 929),
+        ("Electricity, natural gas, at power plant", "SI", 2_832),
+    ]
+    kg_fuel_total = fsum(energy for _, _, energy in kg_fuels)
+    kg_supply = [
+        ("Electricity, hydropower, at reservoir power plant", "CH", 4_276.4 * kg_hydro_retain),
+        ("Electricity, hydropower, at run-of-river power plant with reservoir", "RER", 6_708.3 * kg_hydro_retain),
+        ("Electricity, hydropower, at run-of-river power plant", "RER", (kg_hydro - 10_984.7) * kg_hydro_retain),
+        *((name, region, 1_930.905 * kg_net * energy / kg_fuel_total) for name, region, energy in kg_fuels),
+        ("Electricity, production mix", "KZ", 219.748 + 473.245 + 3.629),
+        ("Electricity, natural gas, at power plant", "SI", 1_300 + 0.792),  # Uzbek gas-to-power agreement
+        ("Electricity, natural gas, at power plant", "BG", 813.452),  # Turkmen power transiting Uzbekistan
+        ("Electricity, hydropower, at reservoir power plant", "CH", 4.249),  # small Tajik system flow
+    ]
+    kg_high = 15_807.660 / (15_807.660 - 782.102)
+    kg_medium = ((1 / (1 - 2_344.727 / 16_272.127)) / kg_high) ** kazakh_medium_fraction
     models = (
         (
             "HK",
@@ -22345,6 +22391,62 @@ def reviewed_rail_grid_pairs():
                 "(Metsamor pressurised-water reactor type)",
                 "https://energyagency.am/en/page_pdf/hidroenergetika (hydro cascades and small plants)",
                 "https://www.ena.am/downloads/ENA_AnnualReport_2022_en.pdf#page=35 (distribution losses)",
+            ],
+        ),
+        (
+            "GE",
+            "Georgia",
+            ("bp-a93ca786f6eb9694", "bp-4a3ed40ec98ff91d"),
+            ge_supply,
+            ge_high,
+            ge_medium,
+            "Use the national 2022 delivery mix, including deliveries to Abkhazia in the published balance but "
+            "excluding electricity transiting to Turkey. Allocate plant own use proportionally. Treat summer "
+            "exports as hydro and use regulated hydro output to approximate the reservoir share. Distinguish "
+            "Gardabani combined cycle from other thermal output using native gas plant heat-rate proxies. Use "
+            "native Russian production, a gas generation proxy for Azerbaijan and Armenian domestic generation "
+            "without imported power or distribution. Use reported national transmission and total losses, "
+            "splitting downstream losses by native Kazakh voltage proportions. Plant cooling, fuel origin, "
+            "cross-border link infrastructure and reservoir evaporation do not reproduce site inventories.",
+            [
+                "https://esco.ge/files/data/Balance/energobalans_2022_eng.pdf "
+                "(national plant output, own use, exports and transit)",
+                "https://www.solarwirtschaft.de/datawall/uploads/2023/11/enabling_pv_georgia_2023.pdf#page=19 "
+                "(Russian, Armenian and Azerbaijani import volumes)",
+                "https://gnerc.org/files/Annual%20Reports/Reports%20English/2022%20Activity%20Report%20-%20Eng.pdf "
+                "(Fig. 2.10 import shares and Fig. 2.25 network losses)",
+                "https://www.geostat.ge/media/59181/Publication-Energy-balance-of-Georgia_2022.pdf#page=15 "
+                "(plant fuel use)",
+                "https://api.mtad.am/storage/pages/files/2024/02/pdf/01_12-46-sc431-65bb5a7225c82.pdf#page=9 "
+                "(Armenian domestic generation)",
+            ],
+        ),
+        (
+            "KG",
+            "Kyrgyzstan",
+            ("bp-935b7b7658459ec9", "bp-5fe15d7b5531ffd6"),
+            kg_supply,
+            kg_high,
+            kg_medium,
+            "Use the national 2022 operator balance. Separate Toktogul reservoir generation from the rest of "
+            "the Naryn cascade and smaller hydro and assign summer exports proportionally to the hydro pool. "
+            "Approximate thermal electricity shares from reported fuel input. Use native Kazakh production "
+            "and distinguish Uzbek gas-to-power deliveries from Turkmen gas power that only transits Uzbekistan. "
+            "The Turkmen proxy uses less gas per kilowatt-hour than the national balance suggests. Neither gas "
+            "power proxy represents local fuel supply or cooling. The small Tajik flow uses reservoir hydro. "
+            "Apply measured aggregate high-voltage and "
+            "system losses and estimate the medium-voltage portion from native Kazakh voltage proportions. "
+            "Plant cooling, CHP allocation, reservoirs and interconnector infrastructure are not site-specific.",
+            [
+                "https://esep.energo.kg/wp-content/uploads/2023/05/%D0%91%D0%B0%D0%BB%D0%B0%D0%BD%D1%81-"
+                "%D0%B7%D0%B0-2022.pdf (2022 operator generation, imports, exports and network losses)",
+                "https://unece.org/sites/default/files/2023-11/EN_Energy%20Connectivity%20in%20Central%20Asia_V2.pdf"
+                "#page=98 (Naryn cascade, Toktogul and import agreements on page 107)",
+                "https://desapublications.un.org/file/21035/download#page=127 (Kyrgyz thermal fuel inputs)",
+                "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=9 "
+                "(Uzbek thermal fuel intensity)",
+                "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2023/prt.pdf "
+                "(Turkmen thermal fuel intensity)",
             ],
         ),
     )

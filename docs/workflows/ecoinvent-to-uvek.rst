@@ -29290,6 +29290,23 @@ owners.
 `Armenia, 2022 energy balance <https://api.mtad.am/storage/pages/files/2024/02/pdf/01_12-46-sc431-65bb5a7225c82.pdf#page=9>`_,
 `Electric Networks of Armenia, 2022 annual report <https://www.ena.am/downloads/ENA_AnnualReport_2022_en.pdf#page=35>`_.
 
+The two Georgian rail purchases use the 2022 domestic electricity balance.
+The mix includes cross-border imports delivered to Georgian consumers but excludes
+electricity passing through to Turkey. Reservoir hydro, run-of-river hydro,
+combined-cycle gas and other gas plants have separate shares. Reported transmission
+and total losses anchor the delivery stages, but the medium-voltage share is an
+estimate. Only the two archived purchases are approved at medium confidence.
+`Georgian electricity market operator, 2022 balance <https://esco.ge/files/data/Balance/energobalans_2022_eng.pdf>`_,
+`Georgian energy regulator, 2022 report <https://gnerc.org/files/Annual%20Reports/Reports%20English/2022%20Activity%20Report%20-%20Eng.pdf>`_.
+
+The two Kyrgyz rail purchases use the operator's measured net generation and
+transmission losses. The mix distinguishes Toktogul from other hydro, includes
+coal and other thermal generation, and treats Turkmen imports routed through
+Uzbekistan separately from Uzbek generation. The imported gas generators are
+technology proxies. The medium-voltage loss share is estimated. Only the two
+archived rail purchases receive medium-confidence approval.
+`UNECE, 2022 Kyrgyz electricity balance and trade agreements <https://unece.org/sites/default/files/2023-11/EN_Energy%20Connectivity%20in%20Central%20Asia_V2.pdf#page=98>`_.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,
