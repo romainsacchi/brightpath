@@ -10922,6 +10922,30 @@ neutralisation unchanged.
 `Chinese beta-acid patent CN101372466A, Examples 4–5 <https://patents.google.com/patent/CN101372466A/en>`_,
 `RAWCLIC nickel workbook, PR11 row 194 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
+The Pingluo plant assessment describes how to polish industrial
+naphthalene by staged crystallisation rather than assuming that the
+95% industrial cut is the finished feed. It gives a refined-grade
+crystallisation specification and describes the use of pumps, cooling
+and remelting, but reports utilities for the integrated site. Its
+downstream sulfonation produces a mixture for 1- and 2-naphthol, not
+an isolated beta acid. Do not allocate all site steam or wastewater
+to the purchased acid.
+
+Separate tonne-scale beta-acid purification examples give product
+mass and purity. The calcium hydroxide example yields 6.30 tonnes of
+active beta acid from 6.52 tonnes if the stated incoming concentration
+is read as active beta acid. That implies about 97% recovery, compared
+with the reported 87.6% stable yield. The publication does not resolve
+the denominator or give the alkali dose, the finished free sulfuric
+acid content, or the amounts and treatment of filter cake and mother
+liquor. The mother liquor can feed a different dispersant process,
+which is not part of either CLIC foreground. Do not assign an avoided
+product credit or merge this result with the acid-recycling patent's
+different process. The replay confirms that this is the only direct
+blocker for records 3839 and 4736. Both doses remain unchanged.
+`Pingluo assessment, sections 3.1.4–3.1.5 and 3.2.1–3.2.2 <https://pingluo.gov.cn/xxgk/zdlyxxgk/hjbh/hjyxpj/201906/W020190626610581841559.pdf#page=72>`__,
+`Tonne-scale beta-acid purification, example 2 <https://patents.google.com/patent/CN112174858A/zh#description>`__.
+
 For baseline manganese acetate, the workbook labels its proxy manganese
 dioxide and calculates the reagent quantity as manganese hydroxide.
 The reviewed mapping uses native Chinese manganese sesquioxide at the
