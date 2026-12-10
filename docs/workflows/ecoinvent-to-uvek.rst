@@ -22125,6 +22125,33 @@ links. Other supplier gaps remain in the three inventories.
 `RAWCLIC silicon workbook, PR1 rows 32–43 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
 `Babich et al., wood-charcoal tests for blast-furnace injection <https://www.jstage.jst.go.jp/article/isijinternational/50/1/50_1_81/_article>`_.
 
+The Chinese metallurgical-silicon inventory (4929) also keeps its 0.329 kg
+of wet wood chips measured as dry mass. The helper uses the native mixed
+forest and sawmill chip supply and models 70 km of bulk truck delivery.
+At 50% moisture by wet mass, the freight carries two wet kilograms per
+kilogram of dry chips. These are regional supply assumptions, not
+measurements of the Chinese furnace feed. The separate charcoal, coke
+and foreground emissions are unchanged. In an EF 3.1 screen of the
+chip supply alone, the target climate score is about 20% higher and
+the water-use score about ten times larger. The UVEK freight proxy
+contributes over half the target water-use score. This is not a
+measure of water consumption at the Chinese furnace.
+`RAWCLIC silicon workbook, PR1 row 33 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
+`Thünen Institute, fresh chip moisture and haul scenario <https://literatur.thuenen.de/digbib_extern/bitv/dn050060.pdf#page=25>`_.
+
+The Tesla Model S pack inventory (3984) uses delivered linerboard for
+the 0.08966 kg of cardboard per kWh in Glans et al.'s model. The helper
+combines roughly 24% testliner and 76% kraftliner based on the share of
+fully recycled and other linerboard in a public US industry study. It
+adds mill-to-converter road and rail freight. The two UVEK mills are
+European proxies. The link preserves the paper purchase without
+adding corrugation, box assembly or waste treatment. In the same
+supplier-only screen, the linerboard climate score falls about 20%
+and the land-use score rises about 60%.
+`Glans et al., materials and supplier workbook <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`_,
+`Fibre Box Association, US linerboard shares in Table 5 <https://www.fibrebox.org/assets/2024/03/2020_LCA-_Full_Report.pdf#page=37>`_,
+`US mill-to-converter transport, Table 11 <https://doi.org/10.3390/resources12020022>`_.
+
 The niobium separation and nickel-alloy inventories (3644 and 3646)
 buy nominal 66 percent ferroniobium by mass. De Lima and colleagues
 publish a plant study for the standard commodity, including the mining,

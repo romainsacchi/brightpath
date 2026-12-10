@@ -256264,15 +256264,48 @@
       }
     },
     "bp-5c2c460f6691b675": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 74,"production": 1,"technosphere": 60},"identity": ["Corrugated board base paper, kraftliner, at plant","Corrugated board base paper, kraftliner, at plant","RER","kilogram"],"inventory_sha256": "c05979bb74b2a471e5ea7022285566a37779f5d0488f5076d01de672f3549e77","metadata_sha256": "ab761c6d83435436796b65baaa1dcc3ea389e72a4f42aecdd70b85df02f2ebf0","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 100,"production": 1,"technosphere": 38},"identity": ["Corrugated board base paper, testliner, at plant","Corrugated board base paper, testliner, at plant","RER","kilogram"],"inventory_sha256": "b35c6e44e1ad57963ce143e4fb7951a9a517a701add357e1e045a725f69085d2","metadata_sha256": "6abe95de6ec7118408484e7dfb146cfb33992ac82551ccd04244f306221859db","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"}
+      ],
+      "disposition": "keep",
       "family": "linerboard replaced by aerogel insulation",
-      "fingerprint": "fa9d64b44fe9399bb62fbc0db938f39c61484f1150102dbd5a97c3e9275f6767",
-      "reason": "The original market delivers paper linerboard for packaging. The native candidate supplies aerogel insulation board.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for containerboard, linerboard","containerboard, linerboard","RoW","kilogram"],"inventory_sha256": "e53f1400c0c8ec62956f450772caff841a36ed88abd46390901b90ca7eb7e163","metadata_sha256": "198e8ac4eaf86310688db874498dafb8439fe429e325c5467fa3d91a1f039351","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["Aerogel board, at regional storage","Aerogel board, at regional storage","CH","kilogram"],"inventory_sha256": "f0a9a9465e911aad9a1d8ed914f0b970716ce6438a97416a27958d5674e61c01","metadata_sha256": "e83c456cfa6ccd021bf55c38f7a729449d7c014588ab9310a0908d7b1f52ce79","reference_outputs": [[1.0,true]]
+      "fingerprint": "518e43fc312e8d4eb263d1b27ae7f6ab019e945e676d99fda28be832da2565cf",
+      "reason": "The original market delivers paper linerboard for packaging. The native candidate supplies aerogel insulation board. The original candidate remains blocked. Only the exact exchange may use the reviewed delivered supply scenario.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (LCI per kWh row 9 and ecoinvent datasets row 22)",
+            "https://www.fibrebox.org/assets/2024/03/2020_LCA-_Full_Report.pdf#page=37 (FBA Table 5, linerboard grades)",
+            "https://doi.org/10.3390/resources12020022 (Table 11, mill-to-converter truck and rail)"
+          ],
+          "exchange_match": {
+            "amount": 0.08966,
+            "comment": "Source row 9 (Cardboard); 0.08966 kg published material per kWh × 1 provider share = 0.08966 kg. Published mapping: Containerboard, linerboard {RoW}| market for containerboard, linerboard | Cut-off, U. Exact name, reference-product and location match from the published ecoinvent 3.11 mapping."
+          },
+          "fingerprint": "fc44dad4f55de026396e3d5b9afc114b866ed1137f3db895eb1b22d61a0f7358",
+          "foregrounds": [
+            {
+              "code": "2ada7a34283c5e81a8f0ce36d825cbd7",
+              "identity": [
+                "battery pack component production, excluding cells, Tesla Model S 2021, NCA chemistry",
+                "battery pack components, excluding cells, Tesla Model S 2021, NCA chemistry, per kWh specified capacity",
+                "GLO",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Keep the Glans cardboard-to-linerboard proxy and its measured mass. Model the testliner and other linerboard shares among US domestic linerboard only using native European testliner and kraftliner. Use published US mill-to-converter road and rail scenarios. This models delivered liner paper, not finished corrugated board, fluting or vehicle packaging disposal. The grade shares, freight and mill geography do not identify the actual Tesla part supplier.",
+          "recipe_id": "clic-tesla-cardboard-linerboard-delivered"
         }
+      ],
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for containerboard, linerboard","containerboard, linerboard","RoW","kilogram"],"inventory_sha256": "e53f1400c0c8ec62956f450772caff841a36ed88abd46390901b90ca7eb7e163","metadata_sha256": "198e8ac4eaf86310688db874498dafb8439fe429e325c5467fa3d91a1f039351","reference_outputs": [[1.0,true]]},
+        "target": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["Aerogel board, at regional storage","Aerogel board, at regional storage","CH","kilogram"],"inventory_sha256": "f0a9a9465e911aad9a1d8ed914f0b970716ce6438a97416a27958d5674e61c01","metadata_sha256": "e83c456cfa6ccd021bf55c38f7a729449d7c014588ab9310a0908d7b1f52ce79","reference_outputs": [[1.0,true]]}
       }
     },
     "bp-5c3087cb6de3d1fc": {
@@ -579695,15 +579728,47 @@
       }
     },
     "bp-d7457c6fa22d98cf": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","RER","kilogram"],"inventory_sha256": "51a968d9c39b15d3501e88519fb24743be8461a960c759eedaea72142d1ad93b","metadata_sha256": "5987327d81d6aba95727ecb1c50cf63962da9ef2ced5e27f326a72a35dcef603","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"}
+      ],
+      "disposition": "keep",
       "family": "wet sawmill wood chips",
-      "fingerprint": "183f9a326443ad69c58f303bc1bd4d08a9c31d3627cd483d08e91c5e4f0b48b8",
-      "reason": "The source supplies regional green chips from a mix that contains hardwood and softwood. UVEK supplies a single hardwood sawmill stream. The existing rule replaces the physical supply mix and uses a different transport boundary.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c","metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]]
+      "fingerprint": "0144c9624d5b66f7920b1a9f4af0cfcc0d19d80eb55c2c18b39c4a14210d2aac",
+      "reason": "The source supplies regional green chips from a mix that contains hardwood and softwood. UVEK supplies a single hardwood sawmill stream. The existing rule replaces the physical supply mix and uses a different transport boundary. The original candidate remains blocked. Only the exact exchange may use the reviewed delivered supply scenario.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx (PR1, row 33, dry-mass chips)",
+            "https://doi.org/10.1007/s12633-020-00670-4 (Chinese silicon production context)",
+            "https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf (mixed chips, RER)",
+            "https://literatur.thuenen.de/digbib_extern/bitv/dn050060.pdf#page=25 (fresh wood moisture and 70 km road scenario)"
+          ],
+          "exchange_match": {
+            "amount": 0.3285714285714286,
+            "comment": null
+          },
+          "fingerprint": "ddd00975d4fcf8cac7455def64a96e8be5d447fe857fecbbfc5bacc780ddd7a8",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0605",
+              "identity": [
+                "metallurgical-grade silicon production and refining",
+                "silicon, metallurgical grade",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use mixed wet forest and sawmill chips at the published dry kilograms, not hardwood alone, dry fuel or charcoal. Supplement the native European mix with a 70 km regional road scenario for fresh chips. At 50% moisture by wet mass, one dry kilogram involves two wet kilograms of freight. The distance, moisture and European inventories are proxies, not the identified Chinese supplier or a moisture correction to the furnace charge. Keep separate charcoal and direct emissions.",
+          "recipe_id": "clic-silicon-wood-chips-delivered"
         }
+      ],
+      "witnesses": {
+        "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for wood chips, green, measured as dry mass","wood chips, green, measured as dry mass","RoW","kilogram"],"inventory_sha256": "29c51f3a0ff90d800e2df340e10bc36c026148c785b8c29cc88e8026e7e1748c","metadata_sha256": "b12924dcbf0064c624f803b049ff631e704af19d4ef80cc33f1e9704d4beb2d9","reference_outputs": [[1.0,true]]},
+        "target": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["Wood chips, hardwood, wet, measured as dry mass, at sawmill","Wood chips, hardwood, wet, measured as dry mass, at sawmill","CH","kilogram"],"inventory_sha256": "f536edcf3aaa9e8663576c99a00b9942c6612b1a96f53482660947a17b7b03db","metadata_sha256": "92f619d0518e569646b776cb83e0e7ad9441f4b383202e35c772dce6bc41b39d","reference_outputs": [[1.0,true]]}
       }
     },
     "bp-d749ee5487b78622": {

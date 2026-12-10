@@ -109,6 +109,42 @@ def test_gypsum_preserves_only_the_reviewed_purchase_and_credit(recipe_id, amoun
         assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in result.report.issues)
 
 
+@pytest.mark.parametrize(
+    "rule_id, recipe_id, amount, input_amounts",
+    [
+        ("bp-d7457c6fa22d98cf", "clic-silicon-wood-chips-delivered", 0.3285714285714286, (1, 0.14)),
+        (
+            "bp-5c2c460f6691b675",
+            "clic-tesla-cardboard-linerboard-delivered",
+            0.08966,
+            (50.1 / 65.9, 15.8 / 65.9, 0.2096, 0.3022),
+        ),
+    ],
+)
+def test_delivered_wood_and_linerboard_keep_the_exact_foreground_purchase(rule_id, recipe_id, amount, input_amounts):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (scope,) = approval["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    demand = {**rule(rule_id)["source"], **approval["exchange_match"], "type": "technosphere"}
+    owner = {**identity, "code": scope["code"], "exchanges": [production, demand]}
+    doc = foreground().replace(data=[owner])
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert converted["exchanges"][1]["amount"] == demand["amount"] == amount
+    assert [e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"] == pytest.approx(input_amounts)
+
+    outside = doc.replace(data=[{**owner, "exchanges": [production, {**demand, "amount": -amount}]}])
+    rejected = execute_background_migration(outside, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
 def test_softwood_pulp_bark_preserves_dry_mass_without_approving_mixed_fibre_bark():
     ids = ("bp-a2c99befd2f10afa", "bp-b5418d14d6a6cc83", "bp-d697a42560ea7d02", "bp-4b4710e664557d8c")
     doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": i} for i, k in enumerate(ids, 1)))

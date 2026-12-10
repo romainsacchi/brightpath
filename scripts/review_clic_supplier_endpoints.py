@@ -2827,6 +2827,20 @@ def reviewed_clic_endpoints():
         "bp-aa2e22f8b719163b": {"base_factor_only": 1},
         # The scoped six-bar air alternative selects the delivered network, not the base compressor outlet.
         "bp-7aa48e4120eb21bf": {"base_factor_only": 1},
+        "bp-d7457c6fa22d98cf": {
+            "target": _native("Wood chips, hardwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": "Verify the positive dry-mass references. A hardwood-only sawmill supply remains blocked.",
+            "evidence": ["Exact 3.12 and UVEK 2025 positive dry-mass wood-chip references"],
+        },
+        "bp-5c2c460f6691b675": {
+            "target": _native("Aerogel board, at regional storage", "CH", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": "Verify the positive kilogram references only. Aerogel board remains blocked for linerboard.",
+            "evidence": ["Exact 3.12 and UVEK 2025 positive board reference outputs"],
+        },
         # Same active mass for the reviewed ferric chloride and sodium cyanide purchases.
         "bp-b735e6a7fd3c5bb9": {"base_factor_only": 1},
         "bp-ba1de44d9cf37e65": {"base_factor_only": 1},
@@ -24719,6 +24733,82 @@ def _delivered_mineral_gypsum(recipe_id, use, location, distance_km, reason, evi
     }
 
 
+def _reviewed_delivered_wood_and_linerboard():
+    wood = "Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill"
+    road = ("Transport, freight, lorry, fleet average", "RER", "ton kilometer")
+    rail = ("Transport, freight, rail", "RER", "ton kilometer")
+    # FBA Table 5 distinguishes linerboard from fluting. Normalize within linerboard only.
+    recycled_liner = 15.8 / 65.9
+    definitions = {
+        ("bp-d7457c6fa22d98cf", 4929): (
+            "clic-silicon-wood-chips-delivered",
+            "Wet mixed wood chips, delivered to silicon furnace, dry mass",
+            "wood chips, green, measured as dry mass",
+            "CN",
+            (
+                "Use mixed wet forest and sawmill chips at the published dry kilograms, not hardwood alone, dry fuel "
+                "or charcoal. Supplement the native European mix with a 70 km regional road scenario for fresh chips. "
+                "At 50% moisture by wet mass, one dry kilogram involves two wet kilograms of freight. The distance, "
+                "moisture and European inventories are proxies, not the identified Chinese supplier or a moisture "
+                "correction to the furnace charge. Keep separate charcoal and direct emissions."
+            ),
+            [
+                "https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx (PR1, row 33, dry-mass chips)",
+                "https://doi.org/10.1007/s12633-020-00670-4 (Chinese silicon production context)",
+                "https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf (mixed chips, RER)",
+                "https://literatur.thuenen.de/digbib_extern/bitv/dn050060.pdf#page=25 "
+                "(fresh wood moisture and 70 km road scenario)",
+            ],
+            [((wood, "RER", "kilogram"), 1), (road, 2 * 70 / 1_000)],
+        ),
+        ("bp-5c2c460f6691b675", 3984): (
+            "clic-tesla-cardboard-linerboard-delivered",
+            "Linerboard, mixed fibre grades, delivered to converter",
+            "containerboard, linerboard",
+            "GLO",
+            (
+                "Keep the Glans cardboard-to-linerboard proxy and its measured mass. Model the testliner and other "
+                "linerboard shares among US domestic linerboard only using native European testliner and kraftliner. "
+                "Use published US mill-to-converter road and rail scenarios. This models delivered liner paper, "
+                "not finished corrugated board, fluting or vehicle packaging disposal. The grade shares, freight "
+                "and mill geography do not identify the actual Tesla part supplier."
+            ),
+            [
+                "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx "
+                "(LCI per kWh row 9 and ecoinvent datasets row 22)",
+                "https://www.fibrebox.org/assets/2024/03/2020_LCA-_Full_Report.pdf#page=37 "
+                "(FBA Table 5, linerboard grades)",
+                "https://doi.org/10.3390/resources12020022 (Table 11, mill-to-converter truck and rail)",
+            ],
+            [
+                (("Corrugated board base paper, kraftliner, at plant", "RER", "kilogram"), 1 - recycled_liner),
+                (("Corrugated board base paper, testliner, at plant", "RER", "kilogram"), recycled_liner),
+                (road, 0.8 * 262 / 1_000),
+                (rail, 0.2 * 1511 / 1_000),
+            ],
+        ),
+    }
+    return {
+        key: {
+            "recipe_id": recipe_id,
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": name,
+                "reference product": product,
+                "location": location,
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native(*identity), "type": "technosphere", "amount": amount} for identity, amount in inputs
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+        for key, (recipe_id, name, product, location, reason, evidence, inputs) in definitions.items()
+    }
+
+
 def _reviewed_graphite_purification_effluent():
     """Finish the treatment of the two reviewed post-lime graphite streams."""
     # Qingdao acceptance, table 9-4, eight outlet samples on 28–29 July 2020.
@@ -25210,6 +25300,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_mozambique_zimbabwe_rail_grids(),
         **reviewed_nickel_sodium_bisulfite(),
         **reviewed_nickel_sodium_pyrophosphate(),
+        **_reviewed_delivered_wood_and_linerboard(),
         ("bp-3931a2f1ded65270", 1567): _reviewed_eucalyptus_mineral_gypsum(),
         ("bp-3931a2f1ded65270", 4581): _reviewed_shandong_mineral_gypsum_credit(),
         **reviewed_oman_rail_grid(),
