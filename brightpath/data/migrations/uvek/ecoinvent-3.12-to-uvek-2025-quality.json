@@ -177919,14 +177919,100 @@
       }
     },
     "bp-3eb67dbea29bc212": {
-      "disposition": "reject",
-      "family": "different battery, electronic or electrode product",
-      "fingerprint": "f319271630f073b091bf12f4f7bb24a1ee245b4737356b3566ab6e3abfd088a0",
-      "reason": "The ecoinvent reference supplies dodecanol. The inspected UVEK inventory supplies Anode. The references represent different materials, equipment, components or services per unit.",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "exact ammonium paratungstate solvent proxy",
+      "fingerprint": "d9f27525fd2b21b85f90a908efd12f675cfd087875644900a1871e0c63dfeaa6",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=6 (Furberg et al., Table S2)",
+            "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US row 41)",
+            "https://zenodo.org/records/24278693 (CLIC 4987, publication 7188, exchange 4)",
+            "Exact petrochemical fatty alcohol plant-gate references and reviewed decision bp-9c64fae926817169."
+          ],
+          "exchange_match": {
+            "amount": 0.1098901098901099,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0663",
+              "identity": [
+                "ammonium paratungstate production",
+                "ammonium paratungstate",
+                "US",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Furberg et al. identify the extraction solvent as decanol and model it with rest-of-world petrochemical fatty alcohol production. The RAWCLIC worksheet instead uses a dodecanol market, a different chain length with other production routes. Restore the original study’s plant-gate proxy and retain the archived kilograms, separate extraction chemicals and waste exchanges. The native European plant supplies a fatty alcohol mixture, not pure decanol or dodecanol.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 26,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Fatty alcohol, petrochemical, at plant",
+              "Fatty alcohol, petrochemical, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "4eae0218b5afedcc0ffb7665404d8df394b96b2eb816d398c36fabddc51fdb8a",
+            "metadata_sha256": "db3e04a57b1991c4f7f8ce16f53cfb17bfa9c56cf547e736236f2b56ed8ce01f",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The default UVEK candidate is an anode and must never be used for dodecanol. The exact reviewed ammonium paratungstate purchase can use the native plant as the original study’s petrochemical fatty alcohol proxy for decanol. It does not establish a general mapping for dodecanol.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for dodecanol","dodecanol","GLO","kilogram"],"inventory_sha256": "9ea2f41f7d622a8fa3851acd48028c89470ff3018f210022584337b7dabde683","metadata_sha256": "407f324941db3b61e1f05d21ecb34f4506979de8b41cebce61b66610c0e344de","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for dodecanol",
+            "dodecanol",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "9ea2f41f7d622a8fa3851acd48028c89470ff3018f210022584337b7dabde683",
+          "metadata_sha256": "407f324941db3b61e1f05d21ecb34f4506979de8b41cebce61b66610c0e344de",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Anode","Anode","GLO","kilogram"],"inventory_sha256": "60786223cec837cdc8e72ade3cf4ee3aa40677467d87b71acbb8f6a272d4735e","metadata_sha256": "9fa50313f3f698dfa3747bbb7bedd142e18744dbfdc936bc0d7f89eba5244e6b","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 26,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "Fatty alcohol, petrochemical, at plant",
+            "Fatty alcohol, petrochemical, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "4eae0218b5afedcc0ffb7665404d8df394b96b2eb816d398c36fabddc51fdb8a",
+          "metadata_sha256": "db3e04a57b1991c4f7f8ce16f53cfb17bfa9c56cf547e736236f2b56ed8ce01f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

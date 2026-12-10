@@ -109,6 +109,46 @@ def test_manganese_reuses_delivered_anhydrous_ammonia_only_for_the_reviewed_purc
     )
 
 
+def test_tungsten_solvent_restores_the_original_fatty_alcohol_proxy():
+    rule_id = "bp-3eb67dbea29bc212"
+    identity = {
+        "name": "ammonium paratungstate production",
+        "reference product": "ammonium paratungstate",
+        "location": "US",
+        "unit": "kilogram",
+    }
+    amount = 0.1098901098901099
+    data = {
+        **identity,
+        "code": "rawclic-reviewed-0663",
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+        ],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[data], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == before
+    (converted,) = result.value.data
+    exchange = converted["exchanges"][1]
+    assert (exchange["name"], exchange["location"], exchange["amount"]) == (
+        "Fatty alcohol, petrochemical, at plant",
+        "RER",
+        amount,
+    )
+    other = doc.replace(data=[{**data, "code": "other-dodecanol-user"}])
+    rejected = execute_background_migration(other, TARGET, provider, policy)
+    assert not rejected.succeeded
+    assert any(
+        issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in rejected.report.issues
+    )
+
+
 def test_manganese_blocks_the_two_wrong_reagents_and_restores_non_sulfidic_disposal():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
 

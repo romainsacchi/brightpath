@@ -7456,6 +7456,17 @@ proxy uses a single reforming route and road delivery.
 `US Department of Energy, hydrogen tube trailers <https://www.energy.gov/cmei/fuels/hydrogen-tube-trailers>`_,
 `Schmid and Deden, 200-bar delivery scenario, Appendix A.1 <https://link.springer.com/article/10.1007/s11573-025-01229-8>`_.
 
+The US ammonium paratungstate inventory (4987) keeps its 0.10989 kg
+solvent purchase. The source study uses decanol and represents it with
+petrochemical fatty alcohol production. The archived dodecanol market
+changes the chemical and supply route. This exact exchange now uses
+the native European petrochemical fatty alcohol plant, preserving the
+study's proxy and the archived mass. It does not supply pure decanol,
+approve other dodecanol uses, or change the separate extractant and
+waste streams.
+`Furberg et al., supplementary Table S2 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=6>`_,
+`RAWCLIC tungsten workbook, PR2_WC_US row 41 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
 Five tungsten, rare-earth and titanium dioxide inventories buy solid
 sodium silicate. The native European furnace pieces supply the same dry
 material by kilogram, with a comparable silica-to-alkali ratio. Preserve

@@ -3007,6 +3007,20 @@ def reviewed_clic_endpoints():
             "reason": "Verify positive kilogram outputs only. Silicon for photovoltaics remains blocked for ferrosilicon.",
             "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs"],
         },
+        "bp-3eb67dbea29bc212": {
+            "target": _native("Fatty alcohol, petrochemical, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": (
+                "Verify the positive kilogram references for the exact ammonium paratungstate solvent scope. "
+                "The native petrochemical mixture restores that study's proxy, not a general dodecanol supplier."
+            ),
+            "evidence": [
+                "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=6 "
+                "(Furberg et al., Table S2)",
+                "Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs",
+            ],
+        },
         "bp-2fe923231e331f54": {
             "target": _native("Cobalt sulfate", "GLO", "kilogram"),
             "factor": 1,
