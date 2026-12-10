@@ -9920,6 +9920,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_eritrea_rail_grid,
         reviewed_gabon_rail_grid,
         reviewed_jordan_rail_grid,
+        reviewed_lebanon_rail_grid,
         reviewed_libya_rail_grid,
         reviewed_mauritius_rail_grid,
         reviewed_mozambique_zimbabwe_rail_grids,
@@ -9943,6 +9944,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_niger_rail_grid(),
         **reviewed_republic_of_the_congo_rail_grid(),
         **reviewed_eritrea_rail_grid(),
+        **reviewed_lebanon_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -9977,6 +9979,13 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             if recipe["location"] == "CY":
                 assert parent["amount"] < 1 < parent["amount"] + local
                 assert local / (parent["amount"] + local) == pytest.approx(383 / 4_616)
+            elif recipe["location"] == "LB":
+                ratios = (1.04330419816609, 1.01522210275198, 1.08932766403119)
+                base = log(ratios[0] * ratios[1] * ratios[2])
+                full = 1 / (1 - 0.189)
+                high, medium = (full ** (log(ratio) / base) for ratio in ratios[:2])
+                assert parent["amount"] + local == pytest.approx(medium)
+                assert local / medium == pytest.approx(18 / (2771 / high + 18))
             elif recipe["location"] == "KH":
                 high = 1 / (1 - 4.93 / 218.89)
                 medium = (1 / (1 - 0.0717)) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
@@ -10007,6 +10016,22 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "LB":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            flows = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere"
+            }
+            stage = log(1.04330419816609) / log(1.04330419816609 * 1.01522210275198 * 1.08932766403119)
+            scale = (1 / (1 - 0.189)) ** stage / 2771
+            assert inputs["Diesel, at regional storage"] == pytest.approx(scale * 365)
+            assert inputs["Heavy fuel oil, burned in power plant"] == pytest.approx(scale * 65 * 40.4)
+            assert inputs["Electricity, hydropower, at reservoir power plant"] == pytest.approx(scale * 577.9)
+            assert not any("photovoltaic" in name.lower() for name in inputs)
+            assert flows["Water, salt, ocean", ("natural resource", "in water")] == pytest.approx(
+                scale * (2138 - 240) * 33_915 / 450_000
+            )
         elif recipe["location"] == "ER":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             flows = {

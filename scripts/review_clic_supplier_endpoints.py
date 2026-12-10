@@ -18992,6 +18992,8 @@ def reviewed_clic_endpoints():
         ("bp-5c016f108a069b41", "medium", "CH"),
         ("bp-f892a94f248132b5", "high", "CH"),
         ("bp-58a7c9d96d92e2a7", "medium", "CH"),
+        ("bp-530bd2a8b5eafe30", "high", "CH"),
+        ("bp-536e79a61db3df53", "medium", "GLO"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23448,6 +23450,109 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_lebanon_rail_grid():
+    """Keep EDL generation separate from neighbourhood diesel and rooftop solar."""
+    litani, other_hydro, thermal, naameh = 577.9, 633 - 577.9, 2_138, 18  # GWh
+    # Use the observed system technical loss and the neighbouring Mediterranean voltage split.
+    stages = tuple(map(log, (1.04330419816609, 1.01522210275198, 1.08932766403119)))
+    high, medium = ((1 / (1 - 0.189)) ** (stage / fsum(stages)) for stage in stages[:2])
+    bulk = thermal + litani + other_hydro
+    scale = high / bulk
+    # Approximate the two fuel totals and HFO share from Figures 5 and 8 of the national inventory.
+    diesel_mass, hfo = scale * 365, scale * 65 * 40.4
+    diesel = diesel_mass * 42.8
+    diesel_kwh = scale * (thermal - 240)
+    seawater = diesel_kwh * 33_915 / 450_000
+    sea_heat = seawater * 4 * 5  # representative rise, not a monitored outlet value
+    nox = diesel * 656e-6 * 0.25 * 20.9 / (20.9 - 15)  # Nm³/MJ dry flue gas corrected to 15% O₂
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Electricity, hydropower, at reservoir power plant", "BR", "kilowatt hour", scale * litani),
+            (
+                "Electricity, hydropower, at run-of-river power plant with reservoir",
+                "RER",
+                "kilowatt hour",
+                scale * other_hydro,
+            ),
+            ("Diesel, at regional storage", "RER", "kilogram", diesel_mass),
+            ("Heavy fuel oil, burned in power plant", "GR", "megajoule", hfo),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", diesel_kwh / (400_000 * 150_000)),
+        )
+    ]
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, salt, ocean", ["natural resource", "in water"], "cubic meter", seawater),
+            ("Water", ["water", "ocean"], "cubic meter", seawater),
+            ("Heat, waste", ["water", "ocean"], "megajoule", sea_heat),
+            (
+                "Heat, waste",
+                ["air", "non-urban air or from high stacks"],
+                "megajoule",
+                diesel - 3.6 * diesel_kwh - sea_heat,
+            ),
+            *(
+                (name, ["air", "non-urban air or from high stacks"], "kilogram", amount)
+                for name, amount in (
+                    ("Carbon dioxide, fossil", diesel_mass * 0.863 * 44 / 12),
+                    ("Nitrogen oxides", nox),
+                    ("Sulfur dioxide", diesel_mass * 2 * 0.001),  # 0.1% sulfur scenario
+                    ("Carbon monoxide, fossil", diesel * 6.6e-5),
+                    ("Methane, fossil", diesel * 4.2553e-6),
+                    ("Dinitrogen monoxide", diesel * 1e-5),
+                    ("Particulate Matter, < 2.5 um", diesel * 1.25e-5),
+                )
+            ),
+        )
+    ]
+    rules = ("bp-530bd2a8b5eafe30", "bp-536e79a61db3df53")
+    alternatives = _rail_grid_alternatives(
+        "LB",
+        "Lebanon",
+        rules,
+        generation,
+        high,
+        medium,
+        "Represent reported 2022 public-grid generation, not private neighbourhood diesel, behind-the-meter "
+        "solar or proposed cross-border imports. The main combined-cycle units burned diesel, not natural gas. "
+        "Use approximate chart-read fuel inputs, locally tested diesel carbon and heating value, and the "
+        "2018 Deir Ammar NOx stack measurement as a benchmark, not a 2022 fleet-wide test. Use Greek oil "
+        "combustion for residual HFO, a European diesel delivery proxy and native equipment. Sulfur and "
+        "other stack factors are scenarios or technology proxies. Estimate both coastal units' seawater demand "
+        "from the Deir Ammar intake design and a 5 K heat-discharge scenario. Return seawater without "
+        "counting it as freshwater consumption and do not add desalination outputs. Retain public hydro "
+        "and add Naameh at medium voltage using a native gas-engine power proxy. Use reported technical "
+        "grid losses only, split by native Greek grid proportions, not the sales shortfall.",
+        [
+            "https://cdn.climatepolicyradar.org/navigator/LBN/2024/"
+            "lebanon-national-inventory-report-nir-2024_9a9f6544d3ca39ca7d2a6bea31836565.pdf#page=39 "
+            "(Table 9, public and private supply; Figures 5 and 8, thermal output and fuel; p. 156, diesel tests)",
+            "https://lcec.org.lb/sites/default/files/2025-10/NREAP-of-Lebanon-2025_2030.pdf#page=31 "
+            "(Table 1, 2022 Litani generation)",
+            "https://energyandwater.gov.lb/mediafiles/articles/doc-100768-2022_02_18_02_55_01.pdf#page=81 "
+            "(Deir Ammar design seawater intake and gasoil NOx stack measurement)",
+            "https://primesouth.com.lb/work/project/dair-amar-zahrani-power-plant/ (both coastal combined-cycle plants)",
+            "https://www.en.dgo.gov.lb/category/1 (Deir Ammar electrical capacity)",
+            "https://www.greenpeace.org/static/planet4-mena-stateless/2019/07/3bad3d64-no-more-excuses-en.pdf#page=9 "
+            "(Naameh medium-voltage grid connection)",
+            "https://desapublications.un.org/file/21035/download#page=130 (2022 trade check)",
+        ],
+    )
+    delivered_bulk = bulk / high
+    medium_gwh = delivered_bulk + naameh
+    alternatives[rules[1], 2681]["recipe"]["inputs"] = [
+        {"recipe": alternatives[rules[0], 2681]["recipe_id"], "amount": medium * delivered_bulk / medium_gwh},
+        {
+            **_native("Electricity, at cogen with biogas engine, allocation exergy", "CH", "kilowatt hour"),
+            "type": "technosphere",
+            "amount": medium * naameh / medium_gwh,
+        },
+        *_rail_delivery_stage("medium", medium),
+    ]
+    return alternatives
+
+
 def reviewed_cameroon_rail_grid():
     """Represent Cameroon's public power supply using independent utility and fuel accounts."""
     # CTR public utility output by source (GWh), excluding the wider UN autoproducer balance.
@@ -26261,6 +26366,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_niger_rail_grid(),
         **reviewed_republic_of_the_congo_rail_grid(),
         **reviewed_eritrea_rail_grid(),
+        **reviewed_lebanon_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

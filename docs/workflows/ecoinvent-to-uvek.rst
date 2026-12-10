@@ -29765,6 +29765,18 @@ archived rail purchases are approved, at medium confidence.
 `World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
 `World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
 
+The Lebanon rail exchanges use the 2022 public grid, excluding rooftop
+solar and neighbourhood diesel generators. Large combined-cycle
+plants ran on diesel, not natural gas. The helpers use the reported
+public hydro output, estimate power-station fuel use from the national
+inventory and add Naameh landfill-gas power at medium voltage, where
+it enters the grid. They use the reported technical losses and estimate
+the split by voltage. Seawater intake is based on engineering design,
+not measured annual withdrawals. Only the two archived purchases are
+approved, at medium confidence.
+`Lebanon national greenhouse-gas inventory, 2022 electricity balance <https://cdn.climatepolicyradar.org/navigator/LBN/2024/lebanon-national-inventory-report-nir-2024_9a9f6544d3ca39ca7d2a6bea31836565.pdf#page=39>`__,
+`Ministry of Energy and Water, Deir Ammar environmental review <https://energyandwater.gov.lb/mediafiles/articles/doc-100768-2022_02_18_02_55_01.pdf#page=81>`__.
+
 The Angolan rail purchases use the 2022 public grid. Hydropower supplied
 about 82% of public generation. The helpers distinguish Cambambe's
 run-of-river stations from the large storage reservoirs, and use the

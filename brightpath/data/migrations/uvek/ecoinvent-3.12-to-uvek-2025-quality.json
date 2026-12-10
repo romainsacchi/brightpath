@@ -231488,14 +231488,87 @@
       }
     },
     "bp-530bd2a8b5eafe30": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "c2890b5e654b1ea1a2b05815698d60f6e2b25916ab023443122ccbecb7be60d5",
-      "reason": "The source supplies the LB consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "ba18a6fae437fe14f9e605fb212bd1af23300bffd9309b2f9af618d5807655ce",
+      "reason": "The source supplies the LB consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://cdn.climatepolicyradar.org/navigator/LBN/2024/lebanon-national-inventory-report-nir-2024_9a9f6544d3ca39ca7d2a6bea31836565.pdf#page=39 (Table 9, public and private supply; Figures 5 and 8, thermal output and fuel; p. 156, diesel tests)",
+            "https://lcec.org.lb/sites/default/files/2025-10/NREAP-of-Lebanon-2025_2030.pdf#page=31 (Table 1, 2022 Litani generation)",
+            "https://energyandwater.gov.lb/mediafiles/articles/doc-100768-2022_02_18_02_55_01.pdf#page=81 (Deir Ammar design seawater intake and gasoil NOx stack measurement)",
+            "https://primesouth.com.lb/work/project/dair-amar-zahrani-power-plant/ (both coastal combined-cycle plants)",
+            "https://www.en.dgo.gov.lb/category/1 (Deir Ammar electrical capacity)",
+            "https://www.greenpeace.org/static/planet4-mena-stateless/2019/07/3bad3d64-no-more-excuses-en.pdf#page=9 (Naameh medium-voltage grid connection)",
+            "https://desapublications.un.org/file/21035/download#page=130 (2022 trade check)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 7.859290233767599e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "3e33d44f2ee168d1b38fd208fc949cf31efe5c327c4eb7564b54012718a52763",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Represent reported 2022 public-grid generation, not private neighbourhood diesel, behind-the-meter solar or proposed cross-border imports. The main combined-cycle units burned diesel, not natural gas. Use approximate chart-read fuel inputs, locally tested diesel carbon and heating value, and the 2018 Deir Ammar NOx stack measurement as a benchmark, not a 2022 fleet-wide test. Use Greek oil combustion for residual HFO, a European diesel delivery proxy and native equipment. Sulfur and other stack factors are scenarios or technology proxies. Estimate both coastal units' seawater demand from the Deir Ammar intake design and a 5 K heat-discharge scenario. Return seawater without counting it as freshwater consumption and do not add desalination outputs. Retain public hydro and add Naameh at medium voltage using a native gas-engine power proxy. Use reported technical grid losses only, split by native Greek grid proportions, not the sales shortfall. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-lb-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["market for electricity, high voltage","electricity, high voltage","LB","kilowatt hour"],"inventory_sha256": "a45e3fd72120cbc3a756e19d9ee1cbea52e585a7a9cdc38d80f0e3ce54456419","metadata_sha256": "4e58e7959ffcf691c33ae7b99dc005659715a69e8a6c8ded59c7a741a4ecb187","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "LB",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "a45e3fd72120cbc3a756e19d9ee1cbea52e585a7a9cdc38d80f0e3ce54456419",
+          "metadata_sha256": "4e58e7959ffcf691c33ae7b99dc005659715a69e8a6c8ded59c7a741a4ecb187",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -232220,13 +232293,88 @@
       }
     },
     "bp-536e79a61db3df53": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "43c265dfdc3d51140e6a36d159c5bf84ab247230d2f2c071279fa0919381445c",
-      "reason": "The source supplies the LB medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "b8249736931f262bfeb6b2573eeb27bcec38b8b86b99cfeaea6ebfe8cc6426d4",
+      "reason": "The source supplies the LB medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://cdn.climatepolicyradar.org/navigator/LBN/2024/lebanon-national-inventory-report-nir-2024_9a9f6544d3ca39ca7d2a6bea31836565.pdf#page=39 (Table 9, public and private supply; Figures 5 and 8, thermal output and fuel; p. 156, diesel tests)",
+            "https://lcec.org.lb/sites/default/files/2025-10/NREAP-of-Lebanon-2025_2030.pdf#page=31 (Table 1, 2022 Litani generation)",
+            "https://energyandwater.gov.lb/mediafiles/articles/doc-100768-2022_02_18_02_55_01.pdf#page=81 (Deir Ammar design seawater intake and gasoil NOx stack measurement)",
+            "https://primesouth.com.lb/work/project/dair-amar-zahrani-power-plant/ (both coastal combined-cycle plants)",
+            "https://www.en.dgo.gov.lb/category/1 (Deir Ammar electrical capacity)",
+            "https://www.greenpeace.org/static/planet4-mena-stateless/2019/07/3bad3d64-no-more-excuses-en.pdf#page=9 (Naameh medium-voltage grid connection)",
+            "https://desapublications.un.org/file/21035/download#page=130 (2022 trade check)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.208633560177401e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "6fbad0eff3a9a42071e3bce24904c9ae336179bbaa7f3c4e0cfe6de4a5ddcfe2",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Represent reported 2022 public-grid generation, not private neighbourhood diesel, behind-the-meter solar or proposed cross-border imports. The main combined-cycle units burned diesel, not natural gas. Use approximate chart-read fuel inputs, locally tested diesel carbon and heating value, and the 2018 Deir Ammar NOx stack measurement as a benchmark, not a 2022 fleet-wide test. Use Greek oil combustion for residual HFO, a European diesel delivery proxy and native equipment. Sulfur and other stack factors are scenarios or technology proxies. Estimate both coastal units' seawater demand from the Deir Ammar intake design and a 5 K heat-discharge scenario. Return seawater without counting it as freshwater consumption and do not add desalination outputs. Retain public hydro and add Naameh at medium voltage using a native gas-engine power proxy. Use reported technical grid losses only, split by native Greek grid proportions, not the sales shortfall. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-lb-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","LB","kilowatt hour"],"inventory_sha256":"eaac5da23308a6e649f017cbecb7a829ce2e9277df572bbefa8e3c5dd6b243b2","metadata_sha256":"bba3b75eba8613a0154758de446ed3e0a556c672ac155219e1d1014a2028d4d3","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "LB",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "eaac5da23308a6e649f017cbecb7a829ce2e9277df572bbefa8e3c5dd6b243b2",
+          "metadata_sha256": "bba3b75eba8613a0154758de446ed3e0a556c672ac155219e1d1014a2028d4d3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-53741c8a7a159aad": {
