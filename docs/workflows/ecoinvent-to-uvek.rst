@@ -12969,36 +12969,37 @@ process treats hazardous waste. The RESTORE prototype study labels its
 input pentahydrate, but the copper and acid amounts in Table 2 are close
 to the anhydrous mass balance when divided by its reported product mass
 in Table 1. It also does not inventory crystal finishing on that basis.
-Neither is suitable for inserting a missing utility factor into the
-Tongling crystal line. A line-specific power and heat balance and the
-handling of the captured acid and solids are still missing.
+Neither is suitable for supplying a measured utility factor for the
+Tongling crystal line. The Guangdong scenario below instead uses
+reported line flows and separately estimated utilities.
 `Tongling assessment, section 3.8.3, Table 3.10-3 and DA004 stack table <https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf>`_,
 `Hubei Rongmeng environmental disclosure, Table 2-1 <https://hbrmhb.cn/nd.jsp?id=48>`_,
 `RESTORE prototype, Tables 1 and 2 <https://doi.org/10.3303/CET25117078>`_.
 
 The four Guangdong flotation workbooks (4425, 4563, 4627 and 5026)
 use the same copper-sulfate-to-lime ratio as Tao et al.'s per-tonne ore
-inventory. The amounts are traceable, but the study does not say whether
-the copper sulfate is reported as crystals or as anhydrous equivalent.
-The later Fankou tender specifies pentahydrate but cannot establish which
-basis the older study used. Converting an active anhydrous kilogram to
-pure pentahydrate would require about 1.56 kilograms, so retaining or
-changing the amount would have different consequences.
+inventory. The older study does not state the hydration basis, but the
+archived supplier represents pentahydrate and the later Fankou tender
+specifies that grade. The four exact conversions keep the workbook
+amount and supply pentahydrate. They preserve the published model and
+do not reinterpret a kilogram as an anhydrous equivalent.
 
 The Tongling specification explicitly reports a 99.4% pentahydrate assay.
-Its full first-phase steam budget allows at most 1.67 kg steam per kilogram
-of crystals even if no other line used steam. The historic US EPA model
-requires 4.54 kg/kg, so it is not a defensible replacement for the missing
-Tongling steam data. A UVEK-only screen of the Tongling materials and
-stack releases gives about 0.55–0.89 kg CO₂-equivalent per kilogram of
-crystals. It varies heat from the minimum dryer evaporation duty to the
-whole site's first-phase steam cap, uses the EPA power figure only as a
-sensitivity input, and excludes cuttings preparation, captured-waste
-treatment, package production and finished delivery. It is not a complete
-crystal inventory. The mapping stays blocked.
+The Guangdong helper uses its crystal-line material balance, controlled
+stack releases, cooling and scrubber water, and hazardous filter
+residue. The assessment confirms that the plant makes its cuttings
+from high-purity copper. The helper adds a remelting allowance to
+native refined copper, estimates line power from equipment ratings and
+uses a partial-load hot-air drying scenario. It includes bag production
+and generic distribution. These are scenario estimates, not plant
+measurements. In a UVEK-only check of the background inputs, varying
+the power and heat from the low to the higher line scenarios changed
+the climate score from 0.88 to 1.21 kg CO₂-eq per kilogram of crystals.
+This approval does not extend to other copper sulfate uses or to
+refinery-recovery routes.
 `Tao et al., Guangdong mine inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2019.117833>`_,
-`Tongling assessment, product specification, Table 3.4-3 and Table 3.10-3 <https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf>`_,
-`US EPA, copper sulfate model plant, Table 4-3 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000XM3N.TXT>`_.
+`Fankou pentahydrate tender <https://m.chinabidding.cn/zbgg/U-vzYjQQG.html>`_,
+`Tongling assessment, sections 3.7, 3.8.3 and 3.8.10 and Table 3.10-3 <https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf>`_.
 
 The earlier Chaerhan inventory divides the same process into ion exchange,
 membrane separation and carbonate precipitation. Its original workbook

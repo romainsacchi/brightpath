@@ -3000,6 +3000,13 @@ def reviewed_clic_endpoints():
             "reason": "Verify positive kilogram outputs only. Rigid polyurethane foam remains blocked for glue.",
             "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs"],
         },
+        "bp-2fe923231e331f54": {
+            "target": _native("Cobalt sulfate", "GLO", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": "Verify positive kilogram references only. Cobalt sulfate remains blocked for copper sulfate.",
+            "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs"],
+        },
         "bp-d7457c6fa22d98cf": {
             "target": _native("Wood chips, hardwood, wet, measured as dry mass, at sawmill", "CH", "kilogram"),
             "factor": 1,
@@ -24831,6 +24838,115 @@ def reviewed_nickel_sodium_pyrophosphate():
     return {("bp-511888b7076dcccb", cid): definition for cid in (4734, 4736)}
 
 
+def _reviewed_guangdong_copper_sulfate():
+    reason = (
+        "These four linked Guangdong flotation inventories share the same published copper sulfate purchase. "
+        "The archived supplier models pentahydrate, consistent with the grade named in the later Fankou tender. "
+        "Keep the archived modelled mass. This does not establish the hydration basis of the historical plant dose. "
+        "Use Tongling's oxygen leach, crystallization and drying design for bagged pentahydrate. The on-site "
+        "cuttings are made from high-purity copper, represented by native primary refined copper and a separate "
+        "remelting power allowance. Use line-specific materials, water, filter residue and controlled stack "
+        "emissions, not the gross releases. Allow stoichiometric caustic for captured acid and send the reported "
+        "wastewater volumes to native treatment. The paper report does not meter line energy. Model electricity "
+        "from comparable casting, pumping, centrifuging, ventilation and finishing equipment, and steam heat "
+        "from a partial-load hot-air scenario. European input, waste treatment and freight technologies are "
+        "proxies where there is no Chinese counterpart. The packing and delivery scenario is not the mine's "
+        "observed supply chain. Do not apply this reconstruction to a verified anhydrous or recovered-feed route."
+    )
+    evidence = [
+        "https://doi.org/10.1016/j.jclepro.2019.117833 (Tao et al., Table 2, Guangdong flotation doses)",
+        "https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (source product boundary only; no inventory data)",
+        "https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf "
+        "(Tongling, sections 3.7, 3.8.3, 3.8.10; Tables 3.10-3 and 3.11-31; DA004 releases)",
+        "https://www.read-eurowire.com/rautomead2.html (1000 kW and 3 t/h copper remelt and casting analogue)",
+        "https://sgby.net.cn/pumps/122.html (11 kW acid transfer pump analogue)",
+        "https://huadacentrifuges.com/screen-worm-centrifuges/ (11 kW LLW350 motor and 0.5–1.5 t/h solids)",
+        "https://www.sdruitu.com/professional-salt-drying-machinery-product/ (comparable fluid-bed dryer drive)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100YGBR.txt (scrubber fan pressure basis)",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf "
+        "(generic chemical distribution scenario, 100 km road plus 600 km rail)",
+    ]
+    finished = 2_400_000  # kg/year, line output
+    copper, acid_solution, oxygen, deionised = (1_000 * tonnes / finished for tonnes in (607.8, 962.4, 160, 691.44))
+    gas_flow, annual_hours = 15_000, 7_200  # DA004 design flow and exposure time
+    # Casting electricity plus one equivalent continuous pump, exhaust fan, batch centrifuge and finishing line.
+    fan_kw = gas_flow / 3_600 * 1_500 / 0.65 / 1_000
+    electricity = copper * (1_000 / 3_000) + (11 + fan_kw) * annual_hours / finished + (11 + 4.4 + 5) / 1_000
+    # Scenario: 1 tonne of crystals per active hour, half the extracted air heated from 20 to 60 °C.
+    water_evaporated = 15_918 / finished
+    heat = gas_flow * 0.5 * 1.2 * 1 * 40 / 1_000 / 1_000 + water_evaporated * 2.4
+    acid_captured = 1_000 * (3.674 - 0.184) / finished
+    # Table 3.7-2: cooling make-up/bleed per day. Table 3.7-3: dedicated scrubber make-up/bleed per hour.
+    tap_water = (0.9 * 300 + 0.042 * annual_hours) * 1_000 / finished
+    sewage = (0.36 * 300 + 0.014 * annual_hours) / finished
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Copper, primary, at refinery", "GLO", "kilogram", copper),
+            ("Sulphuric acid, liquid, at plant", "RER", "kilogram", acid_solution * 0.98),
+            ("Oxygen, liquid, at plant", "RER", "kilogram", oxygen),
+            (
+                "Water, deionised, water balance according to MoeK 2013, at plant",
+                "CN",
+                "kilogram",
+                deionised + acid_solution * 0.02,
+            ),
+            ("Tap water, water balance according to MoeK 2013, at user", "CN", "kilogram", tap_water),
+            (
+                "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+                "RER",
+                "kilogram",
+                acid_captured * (2 * 40 / 98.08) / 0.5,
+            ),
+            ("Electricity, medium voltage, at grid", "CN", "kilowatt hour", electricity),
+            ("Heat, hard coal, at cogen, allocation exergy", "CN", "megajoule", heat),
+            ("Treatment, sewage, to wastewater treatment, class 1", "CH", "cubic meter", sewage),
+            ("Disposal, hazardous waste, 25% water, to hazardous waste incineration", "CH", "kilogram", 843 / finished),
+            ("Packaging film, LDPE, at plant", "RER", "kilogram", 0.1 / 25),  # 100 g bag per 25 kg crystals
+            (
+                "Transport, freight, lorry, 32t-40t gross weight, fleet average",
+                "RER",
+                "ton kilometer",
+                0.1 * (1 + copper + acid_solution + oxygen),
+            ),
+            ("Transport, freight, rail", "RER", "ton kilometer", 0.6),
+        )
+    ]
+    air = ["air", "non-urban air or from high stacks"]
+    inputs += [
+        {"name": name, "categories": air, "type": "biosphere", "unit": "kilogram", "amount": kg / finished}
+        for name, kg in (
+            ("Sulfuric acid", 184),
+            ("Copper ion", 15),
+            ("Particulate Matter, > 2.5 um and < 10um", 60 - 15),
+        )
+    ]
+    inputs.append(
+        {
+            "name": "Water",
+            "categories": ["air"],
+            "type": "biosphere",
+            "unit": "cubic meter",
+            "amount": (water_evaporated + (0.54 * 300 + 0.028 * annual_hours) * 1_000 / finished) / 1_000,
+        }
+    )
+    definition = {
+        "recipe_id": "clic-guangdong-copper-sulfate-pentahydrate",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Copper sulfate pentahydrate, from refined copper, delivered",
+            "reference product": "copper sulfate",
+            "location": "CN",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+    return {("bp-2fe923231e331f54", cid): definition for cid in (4425, 4563, 4627, 5026)}
+
+
 def _reviewed_eucalyptus_mineral_gypsum():
     """Supply mined gypsum with a bounded Iberian delivery scenario."""
     reason = (
@@ -25473,6 +25589,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_mozambique_zimbabwe_rail_grids(),
         **reviewed_nickel_sodium_bisulfite(),
         **reviewed_nickel_sodium_pyrophosphate(),
+        **_reviewed_guangdong_copper_sulfate(),
         ("bp-2004fd7c84cb445a", 3984): _reviewed_tesla_carbon_fibre_polypropylene(),
         ("bp-045b6a464072d21a", 3984): _reviewed_tesla_polyurethane_adhesive(),
         ("bp-045b6a464072d21a", 350): _reviewed_perovskite_polyurethane_joint_tape(),

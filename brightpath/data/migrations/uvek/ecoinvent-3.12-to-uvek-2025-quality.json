@@ -137093,140 +137093,116 @@
       }
     },
     "bp-2fe923231e331f54": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 12},"identity": ["copper sulfate production","copper sulfate","GLO","kilogram"],"inventory_sha256": "2246b837321b72e960fc983ca20b68b79434dcdf50cb10b044a602a8e17296bf","metadata_sha256": "5e176a10716b5f5083fc4aad15d2e60035be4c78d771d7dd64a60902416e3dc3","reference_outputs": [[1.0,true]],"role": "source"},
+        {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 355},"identity": ["primary zinc production from concentrate","copper sulfate","RoW","kilogram"],"inventory_sha256": "683a545e3c4099a308a4e05b7cefd4f8cce9bc3857bbcbb600dcefdbed8e7ae1","metadata_sha256": "ee5726a43760a3354e274687007c8c803de8f0ec5c24b2c7fc0430244918ef37","reference_outputs": [[1.0,true]],"role": "source"},
+        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for copper oxide","copper oxide","GLO","kilogram"],"inventory_sha256": "7e0605e5293a7f318fd60d7da23be01f29e3dfbf7cae31e48a98603f81b83df0","metadata_sha256": "48c30c2b0c1da22c9b6d3aba21349412a7f435cbd23579001718d3b2d67775f3","reference_outputs": [[1.0,true]],"role": "source"},
+        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 8},"identity": ["Copper oxide, at plant","Copper oxide, at plant","RER","kilogram"],"inventory_sha256": "900c6d1a2953f05c47a80097f0ec455e21fdd8f1360bfd05fd235f2ab7a2af57","metadata_sha256": "285ea0c47d4c6cb230d8cbd0d90f980c335fb5bb3d1e8e868c6af51fe72ed146","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 33,"production": 1,"technosphere": 14},"identity": ["Copper, primary, at refinery","Copper, primary, at refinery","GLO","kilogram"],"inventory_sha256": "4302ff288c1f634897a7d1858705d24c229afdf2e4984d138061557869904232","metadata_sha256": "2d7356e9356e1fea76a43de7fec75ca4b5f6861ef09a0672cffcf3112147598c","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 11,"production": 1,"technosphere": 7},"identity": ["Sulphuric acid, liquid, at plant","Sulphuric acid, liquid, at plant","RER","kilogram"],"inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8","metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Oxygen, liquid, at plant","Oxygen, liquid, at plant","RER","kilogram"],"inventory_sha256": "6b951360bd6264593d081d048c55622a28514dcada48e35ff283caeb119ab059","metadata_sha256": "2bc53ecc62784d682a25557f20b0971aea1342df500872f43d5f5d4877502955","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 7},"identity": ["Water, deionised, water balance according to MoeK 2013, at plant","Water, deionised, water balance according to MoeK 2013, at plant","CN","kilogram"],"inventory_sha256": "02268aa55fd69b3e07a1b9e3e3a6f4368997c468efd9369adad4c359fb51888f","metadata_sha256": "49107ad0e3f9d4d49ba57d8dcb8e1af7f7c9b456e83ddac60062a8d225af78bd","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 6,"production": 1,"technosphere": 14},"identity": ["Tap water, water balance according to MoeK 2013, at user","Tap water, water balance according to MoeK 2013, at user","CN","kilogram"],"inventory_sha256": "dc8957a35cc5796841435c816d5af8c771ff5f0a9ebd204668c877afa6890cef","metadata_sha256": "5a8f0505ec9469cc5860d13d96f6d470763cfbaaf95cd526a7d4f568ae76f43b","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 13},"identity": ["Sodium hydroxide, 50% in H2O, membrane cell, at plant","Sodium hydroxide, 50% in H2O, membrane cell, at plant","RER","kilogram"],"inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d","metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256": "cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256": "45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Heat, hard coal, at cogen, allocation exergy","Heat, hard coal, at cogen, allocation exergy","CN","megajoule"],"inventory_sha256": "3387f272c141a3ed1b011f6c381dcc7ed617367465e89dfda1767d295740c844","metadata_sha256": "5da058b801c6afc5c04fa81ab3db4f8ecb2cf109262dd71bf0ce51bf6dfa8a3f","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 104,"production": 1,"technosphere": 30},"identity": ["Treatment, sewage, to wastewater treatment, class 1","Treatment, sewage, to wastewater treatment, class 1","CH","cubic meter"],"inventory_sha256": "325deffc585f7e9186114d29a52ef831e90c393a5246ccdba4d7b8fe699ba1e2","metadata_sha256": "9f594f4139d789ec83bb14819ba02dd891f77e2259a819508c2fa490a2f9da37","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 58,"production": 1,"technosphere": 21},"identity": ["Disposal, hazardous waste, 25% water, to hazardous waste incineration","Disposal, hazardous waste, 25% water, to hazardous waste incineration","CH","kilogram"],"inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5","metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Packaging film, LDPE, at plant","Packaging film, LDPE, at plant","RER","kilogram"],"inventory_sha256": "bec56438e770849fddda5cf814419001da9d5c88d8da278ec3c39e3f50c95d0d","metadata_sha256": "70cec854ed491ee674e769dd97e94c5a8186deeb48b2ce9e01c1eed70ed75a01","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Transport, freight, lorry, 32t-40t gross weight, fleet average","Transport, freight, lorry, 32t-40t gross weight, fleet average","RER","ton kilometer"],"inventory_sha256": "3282aee3b1e8943b1ec07e35b0fb672ea37b717843dac5417a3170c3e0313c8b","metadata_sha256": "615ccdb1b1771989ba96b17f01291796bc0907d429b85a5ea644c6703d4aec72","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"}
+      ],
+      "disposition": "keep",
+      "family": "different substance versus cobalt sulfate",
+      "fingerprint": "8510140a1b0b654cc5c3e925c40b0e0aabdbf8d27f96058d257773f5f1bf4f5c",
+      "reason": "The exact ecoinvent reference specifies copper sulfate, a different material from the native cobalt sulfate. Its delivered market is dominated by a separate chemical production process with a minor zinc-processing coproduct. The market description gives the anhydrous CAS number while the dominant producer description says pentahydrate, and the direct reactant requirements are closer to the anhydrous stoichiometric basis. The distinction affects the delivered copper per kilogram. Do not infer the archived dose for every use or substitute copper oxide, cobalt sulfate, anhydrous sulfate or pentahydrate merely from the label. Native copper(II) oxide can be a precursor, not the purchased salt. A scoped helper needs a verified foreground hydration or active-copper basis and separately supported finishing, effluent and delivery assumptions. Evidence: Exact local 3.12 consumption mix and producer, and the native UVEK precursor. | https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (producer describes pentahydrate) | https://pubchem.ncbi.nlm.nih.gov/compound/7758-99-8 (pentahydrate properties and manufacture) | https://www.ams.usda.gov/sites/default/files/media/NOPCopperProductsTR2022.pdf#page=17 (different direct production and coproduct recovery routes). Scope check for Guangdong CLIC 4425, 4563, 4627 and 5026: all archived copper sulfate to lime mass ratios reproduce the original 625 g to 10,250 g per tonne of ore. The study does not identify the hydration or active-mass basis. A later Fankou tender specifies bagged pentahydrate, and Tongling reports a 99.4% pentahydrate assay, neither of which establishes the historical reported basis. The Tongling crystal line's whole-phase steam budget is below the older EPA model's steam requirements before allocating any to other lines. The older utility basis therefore cannot fill the plant data gap. Evidence: https://doi.org/10.1016/j.jclepro.2019.117833 (Table 2) | https://m.chinabidding.cn/zbgg/U-vzYjQQG.html (2026 Fankou procurement) | https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (crystal specification and Table 3.4-3) | https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000XM3N.TXT (Table 4-3). The cobalt salt remains blocked; only the exact Guangdong purchases may use the finished pentahydrate scenario.",
+      "recipe_alternative": [
         {
-          "exchange_counts": {
-            "biosphere": 7,
-            "production": 1,
-            "technosphere": 12
+          "evidence": [
+            "https://doi.org/10.1016/j.jclepro.2019.117833 (Tao et al., Table 2, Guangdong flotation doses)",
+            "https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (source product boundary only; no inventory data)",
+            "https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (Tongling, sections 3.7, 3.8.3, 3.8.10; Tables 3.10-3 and 3.11-31; DA004 releases)",
+            "https://www.read-eurowire.com/rautomead2.html (1000 kW and 3 t/h copper remelt and casting analogue)",
+            "https://sgby.net.cn/pumps/122.html (11 kW acid transfer pump analogue)",
+            "https://huadacentrifuges.com/screen-worm-centrifuges/ (11 kW LLW350 motor and 0.5–1.5 t/h solids)",
+            "https://www.sdruitu.com/professional-salt-drying-machinery-product/ (comparable fluid-bed dryer drive)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100YGBR.txt (scrubber fan pressure basis)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf (generic chemical distribution scenario, 100 km road plus 600 km rail)"
+          ],
+          "exchange_match": {
+            "amount": 0.003222732322572553,
+            "comment": null
           },
-          "identity": [
-            "copper sulfate production",
-            "copper sulfate",
-            "GLO",
-            "kilogram"
+          "fingerprint": "58893b35da722cc800040531b49eaf306f4f72b61df5dcd26886a7266595fbf3",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0303",
+              "identity": [
+                "mining and concentration of lead concentrate, zinc",
+                "lead concentrate",
+                "CN",
+                "kilogram"
+              ]
+            }
           ],
-          "inventory_sha256": "2246b837321b72e960fc983ca20b68b79434dcdf50cb10b044a602a8e17296bf",
-          "metadata_sha256": "5e176a10716b5f5083fc4aad15d2e60035be4c78d771d7dd64a60902416e3dc3",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
+          "reason": "These four linked Guangdong flotation inventories share the same published copper sulfate purchase. The archived supplier models pentahydrate, consistent with the grade named in the later Fankou tender. Keep the archived modelled mass. This does not establish the hydration basis of the historical plant dose. Use Tongling's oxygen leach, crystallization and drying design for bagged pentahydrate. The on-site cuttings are made from high-purity copper, represented by native primary refined copper and a separate remelting power allowance. Use line-specific materials, water, filter residue and controlled stack emissions, not the gross releases. Allow stoichiometric caustic for captured acid and send the reported wastewater volumes to native treatment. The paper report does not meter line energy. Model electricity from comparable casting, pumping, centrifuging, ventilation and finishing equipment, and steam heat from a partial-load hot-air scenario. European input, waste treatment and freight technologies are proxies where there is no Chinese counterpart. The packing and delivery scenario is not the mine's observed supply chain. Do not apply this reconstruction to a verified anhydrous or recovered-feed route.",
+          "recipe_id": "clic-guangdong-copper-sulfate-pentahydrate"
         },
         {
-          "exchange_counts": {
-            "biosphere": 92,
-            "production": 1,
-            "technosphere": 355
+          "evidence": [
+            "https://doi.org/10.1016/j.jclepro.2019.117833 (Tao et al., Table 2, Guangdong flotation doses)",
+            "https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (source product boundary only; no inventory data)",
+            "https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (Tongling, sections 3.7, 3.8.3, 3.8.10; Tables 3.10-3 and 3.11-31; DA004 releases)",
+            "https://www.read-eurowire.com/rautomead2.html (1000 kW and 3 t/h copper remelt and casting analogue)",
+            "https://sgby.net.cn/pumps/122.html (11 kW acid transfer pump analogue)",
+            "https://huadacentrifuges.com/screen-worm-centrifuges/ (11 kW LLW350 motor and 0.5–1.5 t/h solids)",
+            "https://www.sdruitu.com/professional-salt-drying-machinery-product/ (comparable fluid-bed dryer drive)",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100YGBR.txt (scrubber fan pressure basis)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf (generic chemical distribution scenario, 100 km road plus 600 km rail)"
+          ],
+          "exchange_match": {
+            "amount": 0.003518350698009931,
+            "comment": null
           },
-          "identity": [
-            "primary zinc production from concentrate",
-            "copper sulfate",
-            "RoW",
-            "kilogram"
+          "fingerprint": "58893b35da722cc800040531b49eaf306f4f72b61df5dcd26886a7266595fbf3",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0101",
+              "identity": [
+                "mining and concentration of zinc concentrate, for cadmium supply chain",
+                "zinc concentrate",
+                "CN",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0239",
+              "identity": [
+                "mining and concentration of zinc concentrate, for indium supply chain",
+                "zinc concentrate",
+                "CN",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "rawclic-reviewed-0702",
+              "identity": [
+                "mining and concentration of zinc concentrate in guangdong, china",
+                "zinc concentrate",
+                "CN-GD",
+                "kilogram"
+              ]
+            }
           ],
-          "inventory_sha256": "683a545e3c4099a308a4e05b7cefd4f8cce9bc3857bbcbb600dcefdbed8e7ae1",
-          "metadata_sha256": "ee5726a43760a3354e274687007c8c803de8f0ec5c24b2c7fc0430244918ef37",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
-        },
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 6
-          },
-          "identity": [
-            "market for copper oxide",
-            "copper oxide",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "7e0605e5293a7f318fd60d7da23be01f29e3dfbf7cae31e48a98603f81b83df0",
-          "metadata_sha256": "48c30c2b0c1da22c9b6d3aba21349412a7f435cbd23579001718d3b2d67775f3",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
-        },
-        {
-          "exchange_counts": {
-            "biosphere": 7,
-            "production": 1,
-            "technosphere": 8
-          },
-          "identity": [
-            "Copper oxide, at plant",
-            "Copper oxide, at plant",
-            "RER",
-            "kilogram"
-          ],
-          "inventory_sha256": "900c6d1a2953f05c47a80097f0ec455e21fdd8f1360bfd05fd235f2ab7a2af57",
-          "metadata_sha256": "285ea0c47d4c6cb230d8cbd0d90f980c335fb5bb3d1e8e868c6af51fe72ed146",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "target"
+          "reason": "These four linked Guangdong flotation inventories share the same published copper sulfate purchase. The archived supplier models pentahydrate, consistent with the grade named in the later Fankou tender. Keep the archived modelled mass. This does not establish the hydration basis of the historical plant dose. Use Tongling's oxygen leach, crystallization and drying design for bagged pentahydrate. The on-site cuttings are made from high-purity copper, represented by native primary refined copper and a separate remelting power allowance. Use line-specific materials, water, filter residue and controlled stack emissions, not the gross releases. Allow stoichiometric caustic for captured acid and send the reported wastewater volumes to native treatment. The paper report does not meter line energy. Model electricity from comparable casting, pumping, centrifuging, ventilation and finishing equipment, and steam heat from a partial-load hot-air scenario. European input, waste treatment and freight technologies are proxies where there is no Chinese counterpart. The packing and delivery scenario is not the mine's observed supply chain. Do not apply this reconstruction to a verified anhydrous or recovered-feed route.",
+          "recipe_id": "clic-guangdong-copper-sulfate-pentahydrate"
         }
       ],
-      "disposition": "reject",
-      "family": "different substance versus cobalt sulfate",
-      "fingerprint": "fae3797be306511c9323ca12ad770cdf8abd4f172cb76a1d47288a9760ed8bd7",
-      "reason": "The exact ecoinvent reference specifies copper sulfate, a different material from the native cobalt sulfate. Its delivered market is dominated by a separate chemical production process with a minor zinc-processing coproduct. The market description gives the anhydrous CAS number while the dominant producer description says pentahydrate, and the direct reactant requirements are closer to the anhydrous stoichiometric basis. The distinction affects the delivered copper per kilogram. Do not infer the archived dose for every use or substitute copper oxide, cobalt sulfate, anhydrous sulfate or pentahydrate merely from the label. Native copper(II) oxide can be a precursor, not the purchased salt. A scoped helper needs a verified foreground hydration or active-copper basis and separately supported finishing, effluent and delivery assumptions. Evidence: Exact local 3.12 consumption mix and producer, and the native UVEK precursor. | https://ecoquery.ecoinvent.org/3.12/EN15804/dataset/1269 (producer describes pentahydrate) | https://pubchem.ncbi.nlm.nih.gov/compound/7758-99-8 (pentahydrate properties and manufacture) | https://www.ams.usda.gov/sites/default/files/media/NOPCopperProductsTR2022.pdf#page=17 (different direct production and coproduct recovery routes). Scope check for Guangdong CLIC 4425, 4563, 4627 and 5026: all archived copper sulfate to lime mass ratios reproduce the original 625 g to 10,250 g per tonne of ore. The study does not identify the hydration or active-mass basis. A later Fankou tender specifies bagged pentahydrate, and Tongling reports a 99.4% pentahydrate assay, neither of which establishes the historical reported basis. The Tongling crystal line's whole-phase steam budget is below the older EPA model's steam requirements before allocating any to other lines. The older utility basis therefore cannot fill the plant data gap. Evidence: https://doi.org/10.1016/j.jclepro.2019.117833 (Table 2) | https://m.chinabidding.cn/zbgg/U-vzYjQQG.html (2026 Fankou procurement) | https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/1793595461072367616/YcQ8xkln.pdf (crystal specification and Table 3.4-3) | https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000XM3N.TXT (Table 4-3).",
       "witnesses": {
-        "source": {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 6
-          },
-          "identity": [
-            "market for copper sulfate",
-            "copper sulfate",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "2bad52639b32c4390f439187239d67b41a37a0acd5c0039a1084f6c02a842b57",
-          "metadata_sha256": "8939842fa631112ffbb11232d1eb6249b252cf21f91faec3325a078b81690974",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
-        },
-        "target": {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 5
-          },
-          "identity": [
-            "Cobalt sulfate",
-            "Cobalt sulfate",
-            "GLO",
-            "kilogram"
-          ],
-          "inventory_sha256": "993dbba7352e5926102de771a39f2cbb0f13226478201d901009cd8ef93c2be9",
-          "metadata_sha256": "485491eda767f618204d2d6045dc4ae92d26d810b550fadf40659581ee58b49a",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ]
-        }
+        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for copper sulfate","copper sulfate","GLO","kilogram"],"inventory_sha256": "2bad52639b32c4390f439187239d67b41a37a0acd5c0039a1084f6c02a842b57","metadata_sha256": "8939842fa631112ffbb11232d1eb6249b252cf21f91faec3325a078b81690974","reference_outputs": [[1.0,true]]},
+        "target": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cobalt sulfate","Cobalt sulfate","GLO","kilogram"],"inventory_sha256": "993dbba7352e5926102de771a39f2cbb0f13226478201d901009cd8ef93c2be9","metadata_sha256": "485491eda767f618204d2d6045dc4ae92d26d810b550fadf40659581ee58b49a","reference_outputs": [[1.0,true]]}
       }
     },
     "bp-2fe925b88a8d0c69": {

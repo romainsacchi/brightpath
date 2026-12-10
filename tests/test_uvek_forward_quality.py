@@ -238,6 +238,41 @@ def test_polyurethane_label_distinguishes_uncured_glue_and_finished_tape(recipe_
         assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
 
 
+def test_guangdong_copper_sulfate_uses_one_finished_crystal_recipe_for_exact_purchases():
+    rule_id = "bp-2fe923231e331f54"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    alternatives = uvek_quality.reviewed_recipe_alternatives(decision)
+    occurrences = [
+        (scope, approval["exchange_match"]) for approval in alternatives for scope in approval["foregrounds"]
+    ]
+    assert len(occurrences) == 4
+    assert sorted(match["amount"] for _, match in occurrences) == [0.003222732322572553] + [0.003518350698009931] * 3
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    for scope, match in occurrences:
+        identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        purchase = {**rule(rule_id)["source"], **match, "type": "technosphere"}
+        owner = {**identity, "code": scope["code"], "exchanges": [production, purchase]}
+        doc = foreground().replace(data=[owner])
+        result = execute_background_migration(doc, TARGET, provider, policy)
+        assert result.succeeded, result.report.to_json()
+        converted, helper = result.value.data
+        assert converted["exchanges"][1]["amount"] == match["amount"]
+        assert converted["exchanges"][1]["input"][1] == helper["code"]
+        assert helper["brightpath_conversion"]["recipe_id"] == "clic-guangdong-copper-sulfate-pentahydrate"
+        inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] != "production"}
+        assert inputs["Copper, primary, at refinery"] == pytest.approx(607.8 / 2400)
+        assert inputs["Sulphuric acid, liquid, at plant"] == pytest.approx(962.4 / 2400 * 0.98)
+        assert inputs["Sulfuric acid"] == pytest.approx(0.184 / 2400)
+        assert inputs["Copper ion"] == pytest.approx(0.015 / 2400)
+        assert "Cobalt sulfate" not in inputs
+
+    outside = doc.replace(data=[{**owner, "code": "unreviewed"}])
+    rejected = execute_background_migration(outside, TARGET, provider, policy)
+    assert not rejected.succeeded and rejected.value is outside
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
+
+
 def test_softwood_pulp_bark_preserves_dry_mass_without_approving_mixed_fibre_bark():
     ids = ("bp-a2c99befd2f10afa", "bp-b5418d14d6a6cc83", "bp-d697a42560ea7d02", "bp-4b4710e664557d8c")
     doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": i} for i, k in enumerate(ids, 1)))
