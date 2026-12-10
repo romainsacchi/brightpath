@@ -4954,12 +4954,16 @@ markets from those measured per kilogram of contained metal. Its
 and economic allocation behind the individual oxide inventories.
 The production inventories still contain upstream gaps, including
 treatment services and oxalic acid in the Fujian separation chain.
-The targeted UVEK 2025 replay accepts each oxide market and its
-calcium-reduction consumer individually. Both dependency chains stop at
-the Fujian separation inventory (4888), which requires Chinese oxalic
-acid production and a route for industrial sludge recorded as dried
-sewage sludge. The terbium chain also needs the global oxalic acid
-market in the separate solvent-extraction inventory (4865). Premise's
+The targeted UVEK 2025 replay accepts both oxide markets and their
+calcium-reduction consumers individually. Their dependency chains still
+stop at the Fujian separation inventory (4888). A later replay accepts
+the oxalic acid links at Fujian and in the separate solvent-extraction
+inventory (4865). The remaining Fujian blocker is industrial sludge
+recorded as dried sewage sludge. All nine tested consumers of the
+reviewed oxide markets depend on that link. Six also depend on the
+Sichuan separation inventory (4781), whose calcium fluoride credit and
+P507 purchase remain open. Adding direct oxide-to-UVEK mappings would
+bypass the reviewed CLIC supply chains. Premise's
 current archive preparation still treats the two oxide purchases as
 background links. To use the reviewed published markets in Premise,
 the archive resolver needs to load those suppliers and their verified
@@ -14042,6 +14046,20 @@ tailings and water routes before assigning additional treatment.
 `Xinhe high-salt network assessment, figure 6 and tables 11–12 <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E9%9D%92%E5%B2%9B%E6%96%B0%E6%B2%B3%E7%94%9F%E6%80%81%E5%8C%96%E5%B7%A5%E7%A7%91%E6%8A%80%E4%BA%A7%E4%B8%9A%E5%9F%BA%E5%9C%B0%E7%AE%A1%E7%90%86%E5%A7%94%E5%91%98%E4%BC%9A%E9%AB%98%E7%9B%90%E7%AE%A1%E7%BD%91%E6%8F%90%E5%8D%87%E6%94%B9%E9%80%A0%E9%A1%B9%E7%9B%AE%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_260706193_164744185.pdf>`_,
 `Ministry of Ecology and Environment, Luobei graphite district inspection <https://www.mee.gov.cn/ywgz/zysthjbhdc/dcjl/202112/t20211216_964308.shtml>`_.
 
+A separate Luobei district assessment documents flotation plants that send
+process water to a tailings pond and pump the clarified water back to the
+mill. The Jixi environmental authority documents a different route for a
+proposed graphite purification plant in the same province. Its process water
+would go through on-site and industrial-park treatment before reuse, without
+routine direct discharge. These examples do not establish the fate of the
+original supplier's 2019 wastewater. For flotation, verify whether the
+listed volume denotes water sent to the tailings circuit or a net discharge
+after recirculation. For purification, identify the receiving treatment after
+the lime step and its residual fluoride and dissolved-salt loads. No quantities
+or links change.
+`Luobei development-zone assessment, existing plants, printed p. 196 <https://qxb-img-osscache.qixin.com/qianlima/%E9%BB%91%E9%BE%99%E6%B1%9F%E8%90%9D%E5%8C%97%E7%BB%8F%E6%B5%8E%E5%BC%80%E5%8F%91%E5%8C%BA%E6%80%BB%E4%BD%93%E8%A7%84%EF%BC%882021-2025%E5%B9%B4%EF%BC%89%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%A8%E6%9C%AC%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_285372556_184399985.pdf#page=199>`_,
+`Jixi environmental authority, Didao graphite project, water impacts <https://www.jixi.gov.cn/jixi/c100079/202312/c06_281868.shtml>`_.
+
 Several waste streams in the flow-battery retirement inventories use the
 treatments specified by Weber et al. The stack, electrolyte tank and
 peripheral equipment send their separated plastic waste to municipal
@@ -18677,6 +18695,24 @@ The archived volume for waste sludge corresponds to an assumed
 `Boliden Aitik environmental report, section 8.1.3, sewage-treatment chemicals <https://gallivare.se/download/18.71df302b18ad7104de92066b/1696183511198/Bilaga%207.%20Milj%C3%B6rapport%202022.pdf#page=22>`_,
 `Boliden Aitik environmental report, sections 14.2–14.3 <https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf>`_.
 
+The Aitik mine's waste-oil row selects a collection market. The same
+study uses a direct hazardous incinerator for the separate Rönnskär
+smelter oil row. Do not apply the smelter choice to the mine. Swedish
+statistics for hazardous used oils show that energy recovery accounted
+for 29,630 of 41,205 tonnes treated in 2014 and 21,594 of 27,454 tonnes
+in 2016. Disposal incineration was a separate, smaller route. These
+figures describe treatment in Sweden, not the fate of all Swedish
+collections, including exported oil. In 2015 a Swedish operator
+reported conditioning some waste oil into a saleable recovered fuel.
+That adds a further possibility distinct from both disposal incineration
+and re-refining to base oil. A mine-specific helper needs evidence of
+the collection destination and of the receiving process or point at
+which the waste became a product. Keep the original mass and leave the
+existing incineration approval limited to its documented uses.
+`Aitik mine and Rönnskär smelter inventories, SM-A row 29 and SM-B row 39 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`__,
+`Eurostat, Sweden, hazardous used oils by treatment, 2014 and 2016 <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wastrt?lang=en&geo=SE&waste=W013&hazard=HAZ&unit=T&sinceTimePeriod=2014&untilTimePeriod=2016>`__,
+`Swedish waste-oil conditioning for energy recovery, 2015 <https://www.recyclingnet.se/article/view/515755/farligt_avfall_kan_omvandlas_till_hallbar_produkt>`__.
+
 The six Rönnskär metal inventories use native barite for the study's
 barium sulfate purchase and native sodium carbonate for the separately
 reported soda purchase. The mapping retains both positive masses.
@@ -18951,6 +18987,15 @@ waste-oil flow separate. The reviewed UVEK proxy treats the whole mass at
 a Swiss municipal facility. The Swiss background has different moisture,
 composition, energy recovery and residue handling. It does not establish
 the receiving plant or actual composition of this Swedish waste.
+
+Eleven country-specific waste-treatment identities in the original
+priority list came from splitting that one rest-of-world exchange.
+The runtime restores the Swedish route before splitting can occur.
+An isolated conversion of the exact municipal waste exchange from each
+of the six records reaches the reviewed Swiss treatment, with the
+original mass and a single sign change. No new country mappings are
+needed for those eleven historical branches. The six complete
+inventories still have unrelated blockers.
 
 The third flow is the separate waste-paint output. The original study
 models municipal incineration. Restore that route using the reviewed
