@@ -18772,6 +18772,8 @@ def reviewed_clic_endpoints():
         ("bp-981f3de9e93c458c", "medium", "CH"),
         ("bp-02bf9c77832a5523", "high", "CH"),
         ("bp-5f603bb48862d872", "medium", "CH"),
+        ("bp-08d8c259738477bb", "high", "CH"),
+        ("bp-76a93ba6f52c0e8f", "medium", "GLO"),
         ("bp-e027c11eade90235", "high", "CH"),
         ("bp-1b258c6ed43df5f2", "medium", "CH"),
         ("bp-8ec0a7a2e0cf3d86", "high", "CH"),
@@ -23228,6 +23230,130 @@ def reviewed_coastal_west_africa_rail_grids():
     return alternatives
 
 
+def reviewed_jordan_rail_grid():
+    """Use Jordan's 2022 utility purchase and fuel accounts, including oil shale."""
+    # NEPCO's purchases and sales are in GWh. Fuel table quantities are in ktoe.
+    sold = 20_446.2
+    high = 20_763.2 / sold
+    medium = (1 / (1 - 0.09)) ** (log(1.01438237936708) / log(1.01438237936708 * 1.08412356716542))
+    gas_kwh, shale_kwh = 15_515.9 / sold, 993 / sold
+    gas_mj, shale_mj = 3_308.8 * 41.868 / sold, 270 * 41.868 / sold
+    diesel_mj, hfo_mj = 2.7 * 41.868 / sold, 0.42 * 41.868 / sold
+    # Normalize the measured regional trade volumes and Risha supply to NEPCO's fuel-energy balance.
+    risha_bcm = 5_382 * 0.028316846592 / 1000
+    total_bcm = 2.7 + 0.7 + 0.09 + risha_bcm
+    lhv = 36
+    combined_share = 13_672.5 / 15_515.9
+    # Measure shale energy with NEPCO, then infer mass with Attarat's reported operating LHV.
+    shale_kg = shale_mj / 3.8
+    excavation_m3 = shale_kg * (1 + 1.2) / 1800
+    dry_ash_kg = shale_kg * 6.5 / 10.5  # midpoints of the public ash and mine handling capacities
+    gas_water_kg = gas_kwh * 2 * 3.785411784 / 1000
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Electricity, at wind farm", "RER", "kilowatt hour", 1_748.2 / sold),
+            ("Electricity, production mix photovoltaic, at plant", "IL", "kilowatt hour", 2_222.3 / sold),
+            ("Electricity, hydropower, at reservoir power plant", "CH", "kilowatt hour", 19.1 / sold),
+            ("Electricity, high voltage, at grid", "EG", "kilowatt hour", 262.5 / sold),
+            ("Electricity, production mix", "RME", "kilowatt hour", 0.1 / sold),
+            ("Natural gas, at production offshore", "EG", "cubic meter", gas_mj * 2.7 / (total_bcm * lhv)),
+            ("Natural gas, high pressure, at consumer", "EG", "megajoule", gas_mj * 0.7 / total_bcm),
+            ("Natural gas, at production onshore", "EG", "cubic meter", gas_mj * risha_bcm / (total_bcm * lhv)),
+            (
+                "Natural gas, production US, at evaporation plant",
+                "RoW",
+                "cubic meter",
+                gas_mj * 0.09 / (total_bcm * lhv),
+            ),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", gas_mj * combined_share * 2.2e-12),
+            ("Gas turbine, 10MWe, at production plant", "RER", "unit", gas_mj * (1 - combined_share) * 1.15e-10),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel_mj),
+            ("Heavy fuel oil, burned in power plant", "GR", "megajoule", hfo_mj),
+            ("Water, decarbonised, at plant", "RER", "kilogram", gas_water_kg),
+            ("Excavation, hydraulic digger, average", "CH", "cubic meter", excavation_m3),
+            ("Lignite power plant", "RER", "unit", shale_mj * 9.72e-13),
+            ("Disposal, hard coal ash, 0% water, to residual material landfill", "ES", "kilogram", dry_ash_kg),
+        )
+    ]
+    inputs += _rail_gas_stack(gas_mj)
+    # Keep local organic carbon and partial carbonate decomposition distinct from the gas stack.
+    shale_co2 = shale_kg * (0.1053 * 44 / 12 + 0.189 * 0.70)
+    for e in inputs:
+        if e["name"] == "Carbon dioxide, fossil":
+            e["amount"] += shale_co2
+        elif e["name"] in {"Carbon monoxide, fossil", "Nitrogen oxides", "Sulfur dioxide"}:
+            # Stack concentrations are unavailable at Attarat. Use technology-matched CFB benchmarks.
+            e["amount"] += (
+                shale_kwh
+                * {
+                    "Carbon monoxide, fossil": 0.00018,
+                    "Nitrogen oxides": 0.00061,
+                    "Sulfur dioxide": 0.00021,
+                }[e["name"]]
+            )
+    inputs += [
+        {
+            "name": "Heat, waste",
+            "type": "biosphere",
+            "categories": ["air", "urban air close to ground"],
+            "unit": "megajoule",
+            "amount": gas_mj + diesel_mj + shale_mj - 3.6 * (gas_kwh + shale_kwh),
+        },
+        {
+            "name": "Water, well, in ground",
+            "type": "biosphere",
+            "categories": ["natural resource", "in water"],
+            "unit": "cubic meter",
+            "amount": shale_kwh * 4e6 / 3.7e9,
+        },
+    ]
+    return _rail_grid_alternatives(
+        "JO",
+        "Jordan",
+        ("bp-08d8c259738477bb", "bp-76a93ba6f52c0e8f"),
+        inputs,
+        high,
+        medium,
+        "Use NEPCO's 2022 sent-out purchases, sales and energy inputs, excluding behind-the-meter electricity. "
+        "Distinguish Egyptian electricity, Egyptian pipeline gas, offshore Leviathan gas, onshore Risha gas "
+        "and the small LNG component. Native Egyptian offshore and onshore gas are production proxies where "
+        "no local inventory exists. The LNG route uses the main reported cargo origin as a proxy for the "
+        "small LNG volume. Do not treat pipeline imports as LNG. The gas stack and mostly air-cooled plant "
+        "equipment are approximations. Represent Attarat oil shale separately with plant fuel accounts, "
+        "site carbon content, a dry ash handling proxy and a capacity-based well-water estimate. Apply an "
+        "oil-shale CFB carbonate-decomposition and stack proxy, not measured Attarat stack values. "
+        "Excavation accounts for rock and overburden but not site-specific hauling or land use. Do not add "
+        "credits for possible ash carbonation or reuse. Use the observed transmission balance. The joint "
+        "physical distribution loss is unmeasured here, so use 9% as a physical-loss scenario informed by "
+        "the public efficiency benchmark, split by native Egyptian voltage proportions. The reported combined "
+        "distribution and commercial loss is not treated as dissipated electricity.",
+        [
+            "https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf#page=34 (purchases, sales, fuel breakdown and voltages)",
+            "https://www.nepco.com.jo/store/DOCS/web/2024_EN.pdf#page=30 (2022 fuel-energy accounts, Table 8)",
+            "https://www.memr.gov.jo/ebv4.0/root_storage/en/eb_list_page/annual_report_2022.pdf#page=27 (Risha and total gas)",
+            "https://delek-group.com/wp-content/uploads/2023/04/Delek-Group-Annual-Report-Q4_2022_Eng_Final_NM-1.pdf#page=83 "
+            "(2022 pipeline and LNG supply)",
+            "https://wits.worldbank.org/trade/comtrade/en/country/JOR/year/2022/tradeflow/Imports/partner/ALL/product/271111 "
+            "(2022 LNG origin rather than volume basis)",
+            "https://www.bv.com/en-US/projects/black-and-veatch-designed-first-new-jordanian-combined-cycle-power-plant "
+            "(Samra dry cooling)",
+            "https://attaratpower.com.jo/our-power-plant/ (mine and ash rates, groundwater capacity, CFB design)",
+            "https://www.powermag.com/attarat-power-plant-unlocks-domestic-energy-source-for-jordan/ (Attarat LHV and dry cooling)",
+            "https://www.researchgate.net/publication/337084874_Exploration_and_evaluation_of_oil_shale_resources_from_Attarat_area_central_Jordan "
+            "(Attarat organic carbon in borehole assays)",
+            "https://madar-ju.com/storage/images/files/file_1738774858ObEYV.pdf#page=12 (MEMR Attarat carbonate CO₂ and overburden ratio)",
+            "https://kirj.ee/wp-content/plugins/kirj/pub/OS-1-2005-51-63_20230313205747.pdf#page=3 (Attarat rock density)",
+            "https://kirj.ee/wp-content/plugins/kirj/pub/OS-4S-2005-381-397_20221003171100.pdf#page=12 "
+            "(Narva CFB carbonate decomposition, about 73%; comparable boiler, different fuel)",
+            "https://media.voog.com/0000/0050/7864/files/082_life_cycle_analysis_of_oil_shale_industry_of_estonia_03_12_05_ff-1.pdf#page=46 "
+            "(CFB operational stack benchmarks, table 19)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (air-cooled combined-cycle water benchmark)",
+            "https://www.elibrary.imf.org/view/journals/002/2024/345/article-A001-en.xml (Jordan distribution loss range and target)",
+        ],
+    )
+
+
 def reviewed_oman_rail_grid():
     """Deliver Omani 2022 electricity with its own fuel and a shared two-stage grid."""
     # MEM net electricity, including the imports within its other-sources row, MWh.
@@ -24305,6 +24431,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
         **reviewed_coastal_west_africa_rail_grids(),
+        **reviewed_jordan_rail_grid(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),

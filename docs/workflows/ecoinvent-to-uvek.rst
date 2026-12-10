@@ -29461,6 +29461,19 @@ the six original rail purchases are approved, at medium confidence.
 `CI-ENERGIES, 2022 electricity and gas balances <https://www.cinergies.ci/wp-content/uploads/2023/07/CI-ENERGIES_Rapport_Gestion_Exercice-2022-_final.pdf#page=48>`__,
 `Senelec, 2022 power purchases and fuel use <https://www.senelec.sn/media/rapports/pdf/rapport-annuel-senelec-2022-compressed1693835195.pdf#page=27>`__.
 
+The Jordanian rail purchases use NEPCO's 2022 utility mix, including
+Egyptian electricity imports and Jordan's first year of commercial
+oil-shale generation. Pipeline gas and LNG are modelled separately.
+The oil-shale component uses Attarat's fuel and rock data and estimates
+ash, water use and stack emissions. These are not plant measurements.
+The transmission loss is measured. The medium-voltage loss is estimated
+from a physical-loss scenario because the available 2022 distribution
+total does not separate technical from commercial losses. Only the
+two original rail purchases are approved, at medium confidence.
+`NEPCO, 2022 purchases and sales <https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf#page=34>`__,
+`NEPCO, 2022 fuel in Table 8 of its 2024 report <https://www.nepco.com.jo/store/DOCS/web/2024_EN.pdf#page=30>`__,
+`Attarat Power Company, plant and mine design <https://attaratpower.com.jo/our-power-plant/>`__.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,

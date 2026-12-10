@@ -9338,6 +9338,7 @@ def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
         "bp-ce118b23c8f8cd5c",
         "bp-80aa08a836e8caf6",
         "bp-905f2bdaa88e6266",
+        "bp-76a93ba6f52c0e8f",
     }
     assert {key: finding.details["disposition"] for key, finding in findings.items()} == {
         key: "outside_foreground_scope" if key in rail_only else "reject" for key in findings
@@ -9355,6 +9356,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_coastal_west_africa_rail_grids,
         reviewed_brunei_rail_grid,
         reviewed_cyprus_rail_grid,
+        reviewed_jordan_rail_grid,
         reviewed_libya_rail_grid,
         reviewed_nepal_rail_grid,
         reviewed_oman_rail_grid,
@@ -9370,6 +9372,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
         **reviewed_coastal_west_africa_rail_grids(),
+        **reviewed_jordan_rail_grid(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
@@ -9520,6 +9523,25 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
                     assert "Electricity, production mix photovoltaic, at plant" not in inputs
                 else:
                     assert 0 < intake < 0.001
+        elif recipe["location"] == "JO":
+            inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            delivered = 20_446.2
+            gas_mj, shale_mj = 3308.8 * 41.868 / delivered, 270 * 41.868 / delivered
+            gas = {
+                name: x["amount"] * (36 if x["unit"] == "cubic meter" else 1)
+                for name, x in inputs.items()
+                if name.startswith("Natural gas")
+            }
+            assert len(gas) == 4
+            assert sum(gas.values()) == pytest.approx(gas_mj)
+            assert gas["Natural gas, at production offshore"] / gas_mj == pytest.approx(0.74, abs=0.003)
+            assert gas["Natural gas, production US, at evaporation plant"] / gas_mj < 0.03
+            assert inputs["Electricity, high voltage, at grid"]["location"] == "EG"
+            assert inputs["Electricity, high voltage, at grid"]["amount"] == pytest.approx(262.5 / delivered)
+            ash = inputs["Disposal, hard coal ash, 0% water, to residual material landfill"]
+            assert ash["amount"] == pytest.approx(shale_mj / 3.8 * 6.5 / 10.5)
+            stack = next(x["amount"] for x in recipe["inputs"] if x["name"] == "Carbon dioxide, fossil")
+            assert (stack - 0.056 * gas_mj) / (993 / delivered) == pytest.approx(1.55, abs=0.05)
         elif recipe["location"] not in {"OM", "LY", "AZ", "BH"}:
             assert sum(x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour") > 1
             if recipe["location"] == "LK":

@@ -28049,14 +28049,95 @@
       }
     },
     "bp-08d8c259738477bb": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "ed6ee7df75793a20b8109f65f876b5a44793d12bdf0533841a17bf8bbb2245eb",
-      "reason": "The source supplies the JO consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "db5a646c1ae82b23d68d2d43bc08a806c0e7bc88f66c208e090580955b745f0d",
+      "reason": "The source supplies the JO consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf#page=34 (purchases, sales, fuel breakdown and voltages)",
+            "https://www.nepco.com.jo/store/DOCS/web/2024_EN.pdf#page=30 (2022 fuel-energy accounts, Table 8)",
+            "https://www.memr.gov.jo/ebv4.0/root_storage/en/eb_list_page/annual_report_2022.pdf#page=27 (Risha and total gas)",
+            "https://delek-group.com/wp-content/uploads/2023/04/Delek-Group-Annual-Report-Q4_2022_Eng_Final_NM-1.pdf#page=83 (2022 pipeline and LNG supply)",
+            "https://wits.worldbank.org/trade/comtrade/en/country/JOR/year/2022/tradeflow/Imports/partner/ALL/product/271111 (2022 LNG origin rather than volume basis)",
+            "https://www.bv.com/en-US/projects/black-and-veatch-designed-first-new-jordanian-combined-cycle-power-plant (Samra dry cooling)",
+            "https://attaratpower.com.jo/our-power-plant/ (mine and ash rates, groundwater capacity, CFB design)",
+            "https://www.powermag.com/attarat-power-plant-unlocks-domestic-energy-source-for-jordan/ (Attarat LHV and dry cooling)",
+            "https://www.researchgate.net/publication/337084874_Exploration_and_evaluation_of_oil_shale_resources_from_Attarat_area_central_Jordan (Attarat organic carbon in borehole assays)",
+            "https://madar-ju.com/storage/images/files/file_1738774858ObEYV.pdf#page=12 (MEMR Attarat carbonate CO₂ and overburden ratio)",
+            "https://kirj.ee/wp-content/plugins/kirj/pub/OS-1-2005-51-63_20230313205747.pdf#page=3 (Attarat rock density)",
+            "https://kirj.ee/wp-content/plugins/kirj/pub/OS-4S-2005-381-397_20221003171100.pdf#page=12 (Narva CFB carbonate decomposition, about 73%; comparable boiler, different fuel)",
+            "https://media.voog.com/0000/0050/7864/files/082_life_cycle_analysis_of_oil_shale_industry_of_estonia_03_12_05_ff-1.pdf#page=46 (CFB operational stack benchmarks, table 19)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (air-cooled combined-cycle water benchmark)",
+            "https://www.elibrary.imf.org/view/journals/002/2024/345/article-A001-en.xml (Jordan distribution loss range and target)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 9.326732178882363e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "4a2c1ba6b6786c17996fed5eeaabc398c5f5b2bdbfc11678afd136b9bc090162",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use NEPCO's 2022 sent-out purchases, sales and energy inputs, excluding behind-the-meter electricity. Distinguish Egyptian electricity, Egyptian pipeline gas, offshore Leviathan gas, onshore Risha gas and the small LNG component. Native Egyptian offshore and onshore gas are production proxies where no local inventory exists. The LNG route uses the main reported cargo origin as a proxy for the small LNG volume. Do not treat pipeline imports as LNG. The gas stack and mostly air-cooled plant equipment are approximations. Represent Attarat oil shale separately with plant fuel accounts, site carbon content, a dry ash handling proxy and a capacity-based well-water estimate. Apply an oil-shale CFB carbonate-decomposition and stack proxy, not measured Attarat stack values. Excavation accounts for rock and overburden but not site-specific hauling or land use. Do not add credits for possible ash carbonation or reuse. Use the observed transmission balance. The joint physical distribution loss is unmeasured here, so use 9% as a physical-loss scenario informed by the public efficiency benchmark, split by native Egyptian voltage proportions. The reported combined distribution and commercial loss is not treated as dissipated electricity. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-jo-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["market for electricity, high voltage","electricity, high voltage","JO","kilowatt hour"],"inventory_sha256": "e8be65108e8d5c6e57f9ff41ec9d24be42538a2740d9ea51d3345cd1e903775d","metadata_sha256": "a0ff68409e80a37ae6d3dee4f26ba9a9274db58e31aadfe7ad978708d16e95cf","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "JO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "e8be65108e8d5c6e57f9ff41ec9d24be42538a2740d9ea51d3345cd1e903775d",
+          "metadata_sha256": "a0ff68409e80a37ae6d3dee4f26ba9a9274db58e31aadfe7ad978708d16e95cf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -329930,13 +330011,96 @@
       }
     },
     "bp-76a93ba6f52c0e8f": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "4f84d49289c97101df9f60a4d26ad4cfb45115b5fef52439f2cf45f0efb85441",
-      "reason": "The source supplies the JO medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "0a18972c871159a4d90951338a5859e8c9f2cf41e8090dc05daa13c91878177a",
+      "reason": "The source supplies the JO medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.nepco.com.jo/store/DOCS/web/2022_EN.pdf#page=34 (purchases, sales, fuel breakdown and voltages)",
+            "https://www.nepco.com.jo/store/DOCS/web/2024_EN.pdf#page=30 (2022 fuel-energy accounts, Table 8)",
+            "https://www.memr.gov.jo/ebv4.0/root_storage/en/eb_list_page/annual_report_2022.pdf#page=27 (Risha and total gas)",
+            "https://delek-group.com/wp-content/uploads/2023/04/Delek-Group-Annual-Report-Q4_2022_Eng_Final_NM-1.pdf#page=83 (2022 pipeline and LNG supply)",
+            "https://wits.worldbank.org/trade/comtrade/en/country/JOR/year/2022/tradeflow/Imports/partner/ALL/product/271111 (2022 LNG origin rather than volume basis)",
+            "https://www.bv.com/en-US/projects/black-and-veatch-designed-first-new-jordanian-combined-cycle-power-plant (Samra dry cooling)",
+            "https://attaratpower.com.jo/our-power-plant/ (mine and ash rates, groundwater capacity, CFB design)",
+            "https://www.powermag.com/attarat-power-plant-unlocks-domestic-energy-source-for-jordan/ (Attarat LHV and dry cooling)",
+            "https://www.researchgate.net/publication/337084874_Exploration_and_evaluation_of_oil_shale_resources_from_Attarat_area_central_Jordan (Attarat organic carbon in borehole assays)",
+            "https://madar-ju.com/storage/images/files/file_1738774858ObEYV.pdf#page=12 (MEMR Attarat carbonate CO₂ and overburden ratio)",
+            "https://kirj.ee/wp-content/plugins/kirj/pub/OS-1-2005-51-63_20230313205747.pdf#page=3 (Attarat rock density)",
+            "https://kirj.ee/wp-content/plugins/kirj/pub/OS-4S-2005-381-397_20221003171100.pdf#page=12 (Narva CFB carbonate decomposition, about 73%; comparable boiler, different fuel)",
+            "https://media.voog.com/0000/0050/7864/files/082_life_cycle_analysis_of_oil_shale_industry_of_estonia_03_12_05_ff-1.pdf#page=46 (CFB operational stack benchmarks, table 19)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (air-cooled combined-cycle water benchmark)",
+            "https://www.elibrary.imf.org/view/journals/002/2024/345/article-A001-en.xml (Jordan distribution loss range and target)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.423735886511755e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "480a9aa2d64b3141f40765b101c40b2748842c9cfabfb225ed0a46aa047f5c79",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use NEPCO's 2022 sent-out purchases, sales and energy inputs, excluding behind-the-meter electricity. Distinguish Egyptian electricity, Egyptian pipeline gas, offshore Leviathan gas, onshore Risha gas and the small LNG component. Native Egyptian offshore and onshore gas are production proxies where no local inventory exists. The LNG route uses the main reported cargo origin as a proxy for the small LNG volume. Do not treat pipeline imports as LNG. The gas stack and mostly air-cooled plant equipment are approximations. Represent Attarat oil shale separately with plant fuel accounts, site carbon content, a dry ash handling proxy and a capacity-based well-water estimate. Apply an oil-shale CFB carbonate-decomposition and stack proxy, not measured Attarat stack values. Excavation accounts for rock and overburden but not site-specific hauling or land use. Do not add credits for possible ash carbonation or reuse. Use the observed transmission balance. The joint physical distribution loss is unmeasured here, so use 9% as a physical-loss scenario informed by the public efficiency benchmark, split by native Egyptian voltage proportions. The reported combined distribution and commercial loss is not treated as dissipated electricity. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-jo-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","JO","kilowatt hour"],"inventory_sha256":"60256f8d54b214f2da27d74b2993760ef1ec4950a5132dcd0ca81e5fa28b035a","metadata_sha256":"d476c9ac7c1eb320d47ce2e7837da2118d0f10c891fb1f0db4c5f034ac81e9c3","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "JO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "60256f8d54b214f2da27d74b2993760ef1ec4950a5132dcd0ca81e5fa28b035a",
+          "metadata_sha256": "d476c9ac7c1eb320d47ce2e7837da2118d0f10c891fb1f0db4c5f034ac81e9c3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-76ad756f367db4db": {
