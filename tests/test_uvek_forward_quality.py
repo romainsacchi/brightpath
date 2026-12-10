@@ -9358,6 +9358,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_cyprus_rail_grid,
         reviewed_jordan_rail_grid,
         reviewed_libya_rail_grid,
+        reviewed_mozambique_zimbabwe_rail_grids,
         reviewed_namibia_botswana_rail_grids,
         reviewed_nepal_rail_grid,
         reviewed_oman_rail_grid,
@@ -9375,6 +9376,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_coastal_west_africa_rail_grids(),
         **reviewed_jordan_rail_grid(),
         **reviewed_namibia_botswana_rail_grids(),
+        **reviewed_mozambique_zimbabwe_rail_grids(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
@@ -9471,6 +9473,24 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
                 coal_output = (coal * 22 + fuel_oil * 40.4 - waste_heat) / 3.6
                 diesel_output = inputs["Diesel, burned in diesel-electric generating set"]["amount"] * 0.36 / 3.6
                 assert supplied + coal_output + diesel_output == pytest.approx(1 / (1 - 0.035))
+        elif recipe["location"] in {"MZ", "ZW"}:
+            inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            flows = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere"
+            }
+            reservoir_kwh = inputs["Reservoir hydropower plant"]["amount"] / 8.888888889e-14
+            supplied = sum(x["amount"] for x in inputs.values() if x["unit"] == "kilowatt hour") + reservoir_kwh
+            evaporation = flows["Water", ("air",)]
+            if recipe["location"] == "MZ":
+                gas_mj = inputs["Natural gas, at production onshore"]["amount"] * 37.3
+                gas_output = (gas_mj - flows["Heat, waste", ("air", "urban air close to ground")]) / 3.6
+                assert supplied + gas_output == pytest.approx(1 / (1 - 0.07))
+                assert evaporation == pytest.approx(reservoir_kwh * 0.296)
+            else:
+                assert supplied == pytest.approx(1 / (1 - 0.0327))
+                assert 0.9 < evaporation / reservoir_kwh < 1.04
         elif recipe["location"] == "AO":
             inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
             hydro = [x for x in inputs.values() if "hydropower" in x["name"]]

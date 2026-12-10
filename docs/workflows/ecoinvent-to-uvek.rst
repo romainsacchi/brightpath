@@ -29489,6 +29489,19 @@ approved, at medium confidence.
 `Statistics Botswana, 2022 electricity balance <https://www.statsbots.org.bw/sites/default/files/publications/Electricity%20Generation%20%20Distribution%20Q4%202022.pdf>`__,
 `Botswana Power Corporation, Morupule plant accounts <https://www.bpc.bw/wp-content/uploads/2025/12/BPC-Integrated-Report-2023.pdf#page=61>`__.
 
+Mozambique and Zimbabwe use separate 2022 utility mixes. Mozambique uses
+EDM's power purchases, including local pipeline-gas generation. It
+excludes separately supplied border villages and treats EDM exports as
+surplus Cahora Bassa hydropower. Zimbabwe separates Kariba generation,
+local coal and imported power, and removes its dedicated exports to
+Namibia. The helpers use different long-run evaporation factors for
+Kariba and Cahora Bassa. Grid losses come from utility engineering
+studies, not from unpaid or unmetered electricity. Only the four
+documented rail purchases are approved, at medium confidence.
+`EDM, 2022 station and import balance <https://bpms.edm.co.mz/wp-content/uploads/2023/12/Relatorio-Anual-de-Estatistica-2022.pdf#page=36>`__,
+`ZERA data reproduced by JICA, Zimbabwe 2022 supply and trade <https://openjicareport.jica.go.jp/pdf/12394417.pdf#page=15>`__,
+`CRIDF, reservoir evaporation per kWh <https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137>`__.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,

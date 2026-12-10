@@ -1825,6 +1825,32 @@ def reviewed_southwest_china_electricity():
     }
 
 
+def _southern_african_reservoir_flows(evaporation):
+    """Reuse native tropical reservoir flows with site-specific evaporation."""
+    return (
+        (
+            "Carbon dioxide, from soil or biomass stock",
+            ["air", "non-urban air or from high stacks"],
+            "kilogram",
+            0.03085106322,
+        ),
+        ("Energy, potential (in hydropower reservoir), converted", ["natural resource", "in water"], "megajoule", 3.79),
+        ("Methane, non-fossil", ["air", "non-urban air or from high stacks"], "kilogram", 0.000556068375),
+        ("Occupation, industrial area", ["natural resource", "land"], "square meter-year", 0.00018),
+        ("Occupation, lake, artificial", ["natural resource", "land"], "square meter-year", 0.018),
+        ("Oils, unspecified", ["water", "surface water"], "kilogram", 2.268e-08),
+        ("Oils, unspecified", ["soil", "industrial"], "kilogram", 9.76e-09),
+        ("Sulfur hexafluoride", ["air", "non-urban air or from high stacks"], "kilogram", 3.4e-13),
+        ("Transformation, from forest, extensive", ["natural resource", "land"], "square meter", 0.0001212),
+        ("Transformation, to industrial area", ["natural resource", "land"], "square meter", 1.2e-06),
+        ("Transformation, to unspecified", ["natural resource", "land"], "square meter", 0.00012),
+        ("Volume occupied, reservoir", ["natural resource", "in water"], "cubic meter-year", 0.2533333333),
+        ("Water", ["air"], "cubic meter", evaporation),
+        ("Water", ["water"], "cubic meter", 0.2901312),
+        ("Water, turbine use, unspecified natural origin", ["natural resource", "in water"], "cubic meter", 0.2901312),
+    )
+
+
 def reviewed_zambian_electricity():
     """Return a delivered 2022 grid mix for the reviewed Zambian purchases."""
     recipe_id = "clic-zambia-medium-voltage-electricity-2022"
@@ -1863,28 +1889,7 @@ def reviewed_zambian_electricity():
     high_voltage = 1.01478779501836
     generated = high_voltage * 1.04208333455314
     hydro_per_delivered_kwh = hydro * generated / total
-    reservoir_flows = (
-        (
-            "Carbon dioxide, from soil or biomass stock",
-            ["air", "non-urban air or from high stacks"],
-            "kilogram",
-            0.03085106322,
-        ),
-        ("Energy, potential (in hydropower reservoir), converted", ["natural resource", "in water"], "megajoule", 3.79),
-        ("Methane, non-fossil", ["air", "non-urban air or from high stacks"], "kilogram", 0.000556068375),
-        ("Occupation, industrial area", ["natural resource", "land"], "square meter-year", 0.00018),
-        ("Occupation, lake, artificial", ["natural resource", "land"], "square meter-year", 0.018),
-        ("Oils, unspecified", ["water", "surface water"], "kilogram", 2.268e-08),
-        ("Oils, unspecified", ["soil", "industrial"], "kilogram", 9.76e-09),
-        ("Sulfur hexafluoride", ["air", "non-urban air or from high stacks"], "kilogram", 3.4e-13),
-        ("Transformation, from forest, extensive", ["natural resource", "land"], "square meter", 0.0001212),
-        ("Transformation, to industrial area", ["natural resource", "land"], "square meter", 1.2e-06),
-        ("Transformation, to unspecified", ["natural resource", "land"], "square meter", 0.00012),
-        ("Volume occupied, reservoir", ["natural resource", "in water"], "cubic meter-year", 0.2533333333),
-        ("Water", ["air"], "cubic meter", evaporation),
-        ("Water", ["water"], "cubic meter", 0.2901312),
-        ("Water, turbine use, unspecified natural origin", ["natural resource", "in water"], "cubic meter", 0.2901312),
-    )
+    reservoir_flows = _southern_african_reservoir_flows(evaporation)
     return {
         "target": {"recipe_ref": recipe_id},
         "factor": 1,
@@ -18778,6 +18783,10 @@ def reviewed_clic_endpoints():
         ("bp-d8060f4fdb01d890", "medium", "CH"),
         ("bp-a3cc6435e8c53853", "high", "CH"),
         ("bp-09ce36833ac56021", "medium", "CH"),
+        ("bp-c417012f5584640e", "high", "CH"),
+        ("bp-a434e4b89a9c2fc5", "medium", "CH"),
+        ("bp-83b07ce941d98bc2", "high", "CH"),
+        ("bp-f16087e7f4f03b32", "medium", "CH"),
         ("bp-e027c11eade90235", "high", "CH"),
         ("bp-1b258c6ed43df5f2", "medium", "CH"),
         ("bp-8ec0a7a2e0cf3d86", "high", "CH"),
@@ -23541,6 +23550,165 @@ def reviewed_namibia_botswana_rail_grids():
     }
 
 
+def reviewed_mozambique_zimbabwe_rail_grids():
+    """Represent the two 2022 grids without circular regional imports."""
+    eskom = ("Electricity, high voltage, at grid", "ZA")
+    coal = ("Electricity, hard coal, at power plant", "IN")
+    run_of_river = ("Electricity, hydropower, at run-of-river power plant", "RER")
+    pv = ("Electricity, production mix photovoltaic, at plant", "ZA")
+    distribution_medium_share = log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687)
+
+    def native(name, region, unit, amount):
+        return {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+
+    def flow(name, categories, unit, amount):
+        return {"name": name, "type": "biosphere", "categories": list(categories), "unit": unit, "amount": amount}
+
+    def electricity(purchases, scale):
+        return [native(name, region, "kilowatt hour", volume * scale) for (name, region), volume in purchases]
+
+    def reservoir(kwh, evaporation):
+        return [
+            native("Reservoir hydropower plant", "BR", "unit", 8.888888889e-14 * kwh),
+            native("Lubricating oil, at plant", "RER", "kilogram", 3.244e-08 * kwh),
+            native("Sulphur hexafluoride, liquid, at plant", "RER", "kilogram", 3.4e-13 * kwh),
+        ] + [
+            flow(name, categories, unit, rate * kwh)
+            for name, categories, unit, rate in _southern_african_reservoir_flows(evaporation)
+        ]
+
+    def delivery(transmission_loss, distribution_loss):
+        return 1 / (1 - transmission_loss), (1 / (1 - distribution_loss)) ** distribution_medium_share
+
+    # EDM Table 10 receipts, MWh. Treat the exports as mainly surplus Cahora Bassa power.
+    # Exclude the separate direct supply to border villages. Do not add upstream HCB line losses
+    # to the power already reported in EDM's Southern and Central/Northern receipts.
+    cahora = 4_532_429 - 1_729_613
+    moz_hydro, moz_pv, moz_imports = 419_839, 66_018 + 3_776, 74_616
+    moz_hfo = 124_212
+    moz_ccgt, moz_engines = 597_861, 19_286 + 1_133_791 + 861_834 + 307_317
+    mz_high, mz_medium = delivery(0.07, 0.09)
+    mz_scale = mz_high / fsum((cahora, moz_hydro, moz_pv, moz_imports, moz_hfo, moz_ccgt, moz_engines))
+    engine_mj, combined_mj = moz_engines * mz_scale * 3.6 / 0.46, moz_ccgt * mz_scale * 3.6 / 0.502
+    gas_mj = engine_mj + combined_mj
+    gas_m3 = gas_mj / 37.3  # local public gross heating value times 0.90 for a representative LHV
+    mz_generation = electricity(((run_of_river, moz_hydro), (pv, moz_pv), (eskom, moz_imports)), mz_scale)
+    mz_generation += reservoir(cahora * mz_scale, 0.296)
+    mz_generation += [
+        native("Natural gas, at production onshore", "EG", "cubic meter", gas_m3),
+        native(
+            "Transport, natural gas, onshore pipeline, long distance", "CO", "ton kilometer", gas_m3 * 0.00074 * 650
+        ),
+        native("Gas motor 206kW", "RER", "unit", engine_mj * 6.55e-09),
+        native("Gas combined cycle power plant, 400MWe", "RER", "unit", combined_mj * 2.2e-12),
+        native("Electricity, oil, at power plant", "UCTE", "kilowatt hour", moz_hfo * mz_scale),
+        native("Water, decarbonised, at plant", "RER", "kilogram", moz_ccgt * mz_scale * 2 * 3.785411784 / 1000),
+        flow(
+            "Heat, waste",
+            ("air", "urban air close to ground"),
+            "megajoule",
+            gas_mj - (moz_engines + moz_ccgt) * mz_scale * 3.6,
+        ),
+    ]
+    # Use the same native gas and large lean-burn engine stack proxies as the West African rail grids.
+    stack = _rail_gas_stack(gas_mj)
+    engine_overrides = {"Methane, fossil": 1.25, "Nitrogen oxides": 0.847, "Carbon monoxide, fossil": 0.557}
+    for emission in stack:
+        if emission["name"] in engine_overrides:
+            emission["amount"] = emission["amount"] * combined_mj / gas_mj + engine_mj * engine_overrides[
+                emission["name"]
+            ] * 0.45359237 / (1055.05585262 * 0.90)
+    mz_generation += stack
+
+    # ZERA/JICA Table 2-5 in GWh. The dedicated NamPower contract is half coal; net SAPP spot re-exports.
+    kariba = 5_757.1 - 384.5 / 2
+    zim_coal = 2_559.7 + 24.6 + 66.1 + 38.7 + 232.1 - 384.5 / 2
+    zim_hydro, zim_pv = 121.3 + 11.2 + 1.8, 4.2 + 3.7 + 7.6
+    zim_bagasse = 3.3
+    zam_import, sa_import, moz_import, spot = 354.2, 1_064.7, 458.3 + 330.4, 66.9 - 10.7
+    zam_hydro, zam_coal, zam_pv, zam_diesel, zam_grid = 17_088_838.47, 2_164_699.65, 143_107.71, 2_467.63, 17_761.90
+    zam_scale = zam_import / fsum((zam_hydro, zam_coal, zam_pv, zam_diesel, zam_grid))
+    # Use separate Kariba, Cahora Bassa and Zambian generation/evaporation components before pooling.
+    domestic_reservoir = kariba + moz_import + zam_hydro * zam_scale + spot * (1 - 0.5974)
+    zam_evaporation = (1.04 * (3_615_147.10 + 1_501_197) + 0.064 * (zam_hydro - 3_615_147.10 - 1_501_197)) / zam_hydro
+    weighted_evaporation = (
+        kariba * 1.04 + (moz_import + spot * (1 - 0.5974)) * 0.296 + zam_hydro * zam_scale * zam_evaporation
+    ) / domestic_reservoir
+    zw_high, zw_medium = delivery(0.0327, 0.1558)
+    zw_scale = zw_high / fsum(
+        (kariba, zim_coal, zim_hydro, zim_pv, zim_bagasse, zam_import, sa_import, moz_import, spot)
+    )
+    zw_generation = electricity(
+        (
+            (coal, zim_coal + zam_coal * zam_scale + spot * 0.5974),
+            (run_of_river, zim_hydro),
+            (pv, zim_pv + zam_pv * zam_scale),
+            (eskom, sa_import + zam_grid * zam_scale),
+            (("Electricity, at cogen 300kWth, diesel, allocation exergy", "CH"), zam_diesel * zam_scale),
+            (("Electricity, at cogen 1MWth, wood chips, allocation exergy", "CH"), zim_bagasse),
+        ),
+        zw_scale,
+    ) + reservoir(domestic_reservoir * zw_scale, weighted_evaporation)
+    shared = [
+        "https://documents1.worldbank.org/curated/en/121521574783671207/pdf/The-First-International-Research-Conference-on-Carbon-Pricing.pdf#page=307 "
+        "(utility technical-loss studies for both countries; engineering proxy, not a calendar 2022 meter balance)",
+        "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 "
+        "(plant-specific long-run consumptive evaporation at Cahora Bassa, Kariba and Kafue)",
+    ]
+    return {
+        **_rail_grid_alternatives(
+            "MZ",
+            "Mozambique",
+            ("bp-c417012f5584640e", "bp-a434e4b89a9c2fc5"),
+            mz_generation,
+            mz_high,
+            mz_medium,
+            "Use EDM's 2022 station and contract receipts. Exclude separate supplies to border villages and assume "
+            "EDM exports draw from surplus Cahora Bassa hydro. Do not count HCB's separate export contracts or add "
+            "HCB transmission losses again to EDM's metered receipts. Model Cahora Bassa with a tropical reservoir "
+            "proxy and local evaporation. Distinguish local Pande and Temane pipeline gas, reciprocating engines, "
+            "combined-cycle generation, heavy fuel oil, PV and provincial hydro. Use native supply-chain and plant "
+            "proxies, design efficiencies and engine stack factors rather than plant measurements. Use the utility "
+            "engineering loss study and apportion physical distribution losses using native voltage shares.",
+            [
+                "https://bpms.edm.co.mz/wp-content/uploads/2023/12/Relatorio-Anual-de-Estatistica-2022.pdf#page=36 "
+                "(Tables 3, 4 and 10 and power plant design: volumes and exports)",
+                "https://iea.blob.core.windows.net/assets/7829e75d-980a-40da-99b1-f8953a510ba4/Mozambique2024.pdf#page=55 "
+                "(export boundary and evidence for using reservoir hydro as the export proxy)",
+                "https://www.inp.gov.mz/en/producao/ (Pande/Temane gas and public heating-value basis)",
+                "https://www.miga.org/project/central-termica-de-ressano-garcia-2 (engines, gas source and pipeline)",
+                "https://www.wartsila.com/energy/solutions/engine-power-plants/wartsila-34sg-gas-engine (engine efficiencies)",
+                "https://www.epa.gov/sites/default/files/2020-09/documents/3.2_natural_gas-fired_reciprocating_engines.pdf "
+                "(large lean-burn engine emissions proxy)",
+                *shared,
+            ],
+        ),
+        **_rail_grid_alternatives(
+            "ZW",
+            "Zimbabwe",
+            ("bp-83b07ce941d98bc2", "bp-f16087e7f4f03b32"),
+            zw_generation,
+            zw_high,
+            zw_medium,
+            "Use 2022 Zimbabwean utility supply by station and trading partner. Remove the dedicated NamPower "
+            "export half from coal and half from Kariba, and net day-ahead re-exports against spot purchases. "
+            "Distinguish purchased Eskom power, Cahora Bassa, ZESCO generation and pooled spot supply without "
+            "linking the national grids back to each other. Use local long-run hydro evaporation and native "
+            "tropical reservoir operations. The Indian hard-coal plant approximates Hwange and smaller coal "
+            "plants. The very small bagasse share uses a native solid-biomass CHP proxy. Use the utility "
+            "engineering loss study and apportion physical distribution losses using native voltage shares.",
+            [
+                "https://openjicareport.jica.go.jp/pdf/12394417.pdf#page=15 (ZERA Table 2-5, station and trade balance)",
+                "https://www.erb.org.zm/wp-content/uploads/statBullet2022.pdf (Zambia, 2022 sent-out mix)",
+                "https://zpc.co.zw/hwange-power-station/ (coal plant technology)",
+                "https://documents1.worldbank.org/curated/en/099183503022339451/pdf/P1773280b293570f0a9b705c86d66aacfe.pdf#page=5 "
+                "(NamPower contract split and regional spot proxy)",
+                *shared,
+            ],
+        ),
+    }
+
+
 def reviewed_oman_rail_grid():
     """Deliver Omani 2022 electricity with its own fuel and a shared two-stage grid."""
     # MEM net electricity, including the imports within its other-sources row, MWh.
@@ -24620,6 +24788,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_coastal_west_africa_rail_grids(),
         **reviewed_jordan_rail_grid(),
         **reviewed_namibia_botswana_rail_grids(),
+        **reviewed_mozambique_zimbabwe_rail_grids(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
