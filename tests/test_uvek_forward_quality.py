@@ -16502,22 +16502,38 @@ def test_gansu_municipal_waste_preserves_each_stage_mass_and_reverses_treatment_
     assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
 
-def test_nickel_bisulfite_uses_active_mass_and_only_reviewed_purchases():
-    from scripts.review_clic_supplier_endpoints import reviewed_nickel_sodium_bisulfite
+@pytest.mark.parametrize(
+    "rule_id, recipe_id, recipe_builder, grade, owner_count, exchange_count",
+    [
+        ("bp-3d5ec01310f44efd", "clic-sodium-bisulfite-solution-delivered", "bisulfite", 0.38, 3, 4),
+        ("bp-511888b7076dcccb", "clic-tetrasodium-pyrophosphate-dry-delivered", "pyrophosphate", 0.965, 2, 2),
+    ],
+)
+def test_nickel_reagents_use_active_mass_and_only_reviewed_purchases(
+    rule_id, recipe_id, recipe_builder, grade, owner_count, exchange_count
+):
+    from scripts import review_clic_supplier_endpoints as endpoints
 
-    rule_id = "bp-3d5ec01310f44efd"
-    recipe_id = "clic-sodium-bisulfite-solution-delivered"
     recipe = load_uvek_technosphere_resource()["recipes"][recipe_id]
-    assert all(definition["recipe"] == recipe for definition in reviewed_nickel_sodium_bisulfite().values())
+    definitions = getattr(endpoints, f"reviewed_nickel_sodium_{recipe_builder}")()
+    assert all(definition["recipe"] == recipe for definition in definitions.values())
     by_name = {e["name"]: e["amount"] for e in recipe["inputs"]}
-    assert by_name["Transport, freight, rail"] == pytest.approx(0.6 / 0.38)
-    assert by_name["Sulphur dioxide, liquid, at plant"] - by_name["Sulfur dioxide"] - by_name[
-        "Sulfate"
-    ] * 64.066 / 96.06 == pytest.approx(64.066 / 104.06)
+    assert by_name["Transport, freight, rail"] == pytest.approx(0.6 / grade)
+    if recipe_builder == "bisulfite":
+        assert by_name["Sulphur dioxide, liquid, at plant"] - by_name["Sulfur dioxide"] - by_name[
+            "Sulfate"
+        ] * 64.066 / 96.06 == pytest.approx(64.066 / 104.06)
+    else:
+        assert by_name["Phosphoric acid, industrial grade, 85% in H2O, at plant"] == pytest.approx(
+            2 * 97.995 / 265.90, rel=0.002
+        )
+        assert by_name["Carbon dioxide, fossil"] - 0.056 * by_name[
+            "Natural gas, high pressure, at consumer"
+        ] == pytest.approx(2 * 44.01 / 265.90)
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium" and decision["alternatives_only"]
     scopes = uvek_quality.reviewed_recipe_alternatives(decision)
-    assert len(scopes) == 4 and all(scope["recipe_id"] == recipe_id for scope in scopes)
+    assert len(scopes) == exchange_count and all(scope["recipe_id"] == recipe_id for scope in scopes)
     datasets = {}
     for scope in scopes:
         (owner,) = scope["foregrounds"]
@@ -16527,7 +16543,7 @@ def test_nickel_bisulfite_uses_active_mass_and_only_reviewed_purchases():
             {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}]},
         )
         entry["exchanges"].append({**rule(rule_id)["source"], "type": "technosphere", **scope["exchange_match"]})
-    assert len(datasets) == 3
+    assert len(datasets) == owner_count
     doc = InventoryDocument(
         data=list(datasets.values()), context=InventoryContext(FormatProfile("brightway_excel"), SOURCE)
     )

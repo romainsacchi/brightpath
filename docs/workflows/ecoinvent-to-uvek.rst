@@ -8722,16 +8722,17 @@ inorganic chemical and dry sodium sulfite remain unsuitable substitutes.
 `New York DEC, commercial bisulfite emissions unit <https://extapps.dec.ny.gov/data/dar/afs/permits/914020043500037_r2.pdf#page=5>`__,
 `RAWCLIC nickel workbook <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`__.
 
-The sodium pyrophosphate reference is dry tetrasodium pyrophosphate.
-The native material is trisodium orthophosphate, a different compound.
-The US EPA profiles identify disodium orthophosphate as a suitable
-precursor and give a range of fuel use for several phosphate products.
-The Changde inventory instead refines pre-existing pyrophosphate into
-decahydrate. Neither identifies a complete, compatible calcination
-inventory for the dry product. Keep the two reagents and their
-recorded doses separate.
-`US EPA, industry process profile, process 42 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000ZRGC.TXT>`_,
-`Changde assessment, refining crude pyrophosphate to decahydrate <https://sthjj.changde.gov.cn/group1/M00/05/1E/ClADFGk6aeyANZbZABTWxDdzOE4278.pdf#page=42>`_.
+The two nickel inventories that buy sodium pyrophosphate keep their
+recorded doses of dry tetrasodium pyrophosphate. A shared helper uses
+the public Chongqing design for neutralisation with soda ash, spray
+drying and calcination. It includes carbonate CO₂, controlled stack
+emissions, filter residue treatment and freight. The plant's electricity
+is allocated by mass, and a drying balance supplies heat not covered by
+the reported on-line gas. The acid, waste treatment and delivery are
+representative scenarios, not evidence of the actual supplier. Trisodium
+orthophosphate and the hydrated salt remain unsuitable substitutes.
+`Chongqing assessment, Table 3.5-8 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201901/P020250331367394229411.pdf#page=68>`__,
+`US EPA, industry process profile, process 42 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000ZRGC.TXT>`__.
 
 The cobalt and tungsten effluent-treatment inventories reuse the same
 ferric chloride delivery helper. Their source workbooks specify active

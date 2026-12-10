@@ -225291,14 +225291,109 @@
       }
     },
     "bp-511888b7076dcccb": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "distinct chemical products",
-      "fingerprint": "db815bdf0b54728ec75a6ffb96031234f63eeba44a413f27827cbc453853b791",
-      "reason": "The source delivers dry tetrasodium pyrophosphate. The UVEK candidate supplies trisodium orthophosphate on an active-mass basis. The technical manufacturing reference identifies disodium orthophosphate as a precursor and requires a separate calcination step. US EPA data give fuel ranges shared across phosphate products, while the Changde assessment refines purchased pyrophosphate into decahydrate. Neither defines a complete dry tetrasodium pyrophosphate supplier. Keep the mapping rejected. Evidence: https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/11726/export (dry tetrasodium pyrophosphate reference) | https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000ZRGC.TXT (process 42) | https://sthjj.changde.gov.cn/group1/M00/05/1E/ClADFGk6aeyANbZABTWxDdzOE4278.pdf#page=42 (decahydrate refining)",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for sodium pyrophosphate","sodium pyrophosphate","GLO","kilogram"],"inventory_sha256": "aa64934abbf767a51d1451070777e1e76a84d8b3dcbb98046db4838ca5f5feef","metadata_sha256": "41c2fb0b442ad3698b383cdebe5b8592c548041f77f2fe2ff22b44d785b66b1d","reference_outputs": [[1.0,true]]
+      "fingerprint": "c62c6d22bb2a632dd8f9fa4c8716980a3fd321be904fd7edd52f7b888a45c7d1",
+      "reason": "The market counts the dry tetrasodium salt. Trisodium orthophosphate supplies a different compound and remains blocked. The delivered anhydrous powder scenario applies only to the two reviewed nickel purchases.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201901/P020250331367394229411.pdf#page=68 (Chongqing design, Tables 3.2, 3.5-4, 3.5-8 and 5.2-29 and stack G2-1/2/3 (4))",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000ZRGC.TXT (Process 42, calcination and generic fuel range)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11 nickel reagent purchases)",
+            "Exact UVEK 2025 industrial acid, soda ash, water, fuel, heat, electricity, disposal and freight references"
+          ],
+          "exchange_match": {
+            "amount": 6.258333333333333e-06,
+            "comment": null
+          },
+          "fingerprint": "c89c3043945583f05cb8483079bac8de911bae062a4ca594a577609c759eab01",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0410",
+              "identity": [
+                "concentration of nickel concentrate",
+                "nickel concentrate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the published soda ash and phosphoric acid neutralisation, spray drying and calcination route for dry tetrasodium pyrophosphate, not trisodium orthophosphate or pyrophosphate decahydrate. Normalise the line material balance to one active kilogram of the 96.5% powder. Model carbonate CO2, direct drying gas and controlled stack releases, with residual dust conservatively represented as fine particles because the design gives no size split. Wash water is recirculated. The offsite hazardous treatment destination is not specified, so use a native hazardous treatment proxy for the filter residue. Model purchased purified wet-process acid rather than assuming the integrated site's thermal-acid mix. Allocate site electricity by product mass as a proxy and include additional process heat from an evaporation balance rather than assuming the reported burner gas covers all heat. Road and rail delivery covers the full commercial powder mass. This is a representative supply scenario, not the identified nickel supplier or a reconstruction of the global market.",
+          "recipe_id": "clic-tetrasodium-pyrophosphate-dry-delivered"
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["Sodium phosphate, at plant","Sodium phosphate, at plant","RER","kilogram"],"inventory_sha256": "ec182d4ab303c901b015bc91808afc3f4e2672b92f15b8efc551ccef4940295d","metadata_sha256": "508dca9093c67a2cbf2bff2954c59ddebb39d1d4adad0e933a10ae2849b8ed4e","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/201901/P020250331367394229411.pdf#page=68 (Chongqing design, Tables 3.2, 3.5-4, 3.5-8 and 5.2-29 and stack G2-1/2/3 (4))",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000ZRGC.TXT (Process 42, calcination and generic fuel range)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC141275/JRC141275_01.pdf",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11 nickel reagent purchases)",
+            "Exact UVEK 2025 industrial acid, soda ash, water, fuel, heat, electricity, disposal and freight references"
+          ],
+          "exchange_match": {
+            "amount": 0.000281542397872698,
+            "comment": null
+          },
+          "fingerprint": "c89c3043945583f05cb8483079bac8de911bae062a4ca594a577609c759eab01",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0412",
+              "identity": [
+                "nickel sulfate production, multiproduct hydrometallurgical route",
+                "nickel sulfate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the published soda ash and phosphoric acid neutralisation, spray drying and calcination route for dry tetrasodium pyrophosphate, not trisodium orthophosphate or pyrophosphate decahydrate. Normalise the line material balance to one active kilogram of the 96.5% powder. Model carbonate CO2, direct drying gas and controlled stack releases, with residual dust conservatively represented as fine particles because the design gives no size split. Wash water is recirculated. The offsite hazardous treatment destination is not specified, so use a native hazardous treatment proxy for the filter residue. Model purchased purified wet-process acid rather than assuming the integrated site's thermal-acid mix. Allocate site electricity by product mass as a proxy and include additional process heat from an evaporation balance rather than assuming the reported burner gas covers all heat. Road and rail delivery covers the full commercial powder mass. This is a representative supply scenario, not the identified nickel supplier or a reconstruction of the global market.",
+          "recipe_id": "clic-tetrasodium-pyrophosphate-dry-delivered"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for sodium pyrophosphate",
+            "sodium pyrophosphate",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "aa64934abbf767a51d1451070777e1e76a84d8b3dcbb98046db4838ca5f5feef",
+          "metadata_sha256": "41c2fb0b442ad3698b383cdebe5b8592c548041f77f2fe2ff22b44d785b66b1d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Sodium phosphate, at plant",
+            "Sodium phosphate, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ec182d4ab303c901b015bc91808afc3f4e2672b92f15b8efc551ccef4940295d",
+          "metadata_sha256": "508dca9093c67a2cbf2bff2954c59ddebb39d1d4adad0e933a10ae2849b8ed4e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

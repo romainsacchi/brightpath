@@ -18812,6 +18812,14 @@ def reviewed_clic_endpoints():
         "The quality ledger restricts the named bisulfite solution to the reviewed nickel exchanges.",
         "evidence": ["Exact 3.12 and UVEK 2025 positive chemical reference outputs"],
     }
+    reviews["bp-511888b7076dcccb"] = {
+        "target": _native("Sodium phosphate, at plant", "RER", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": "Verify the positive kilogram reference. Trisodium orthophosphate stays blocked. "
+        "Only the delivered anhydrous pyrophosphate recipe is approved for the reviewed nickel exchanges.",
+        "evidence": ["Exact 3.12 and UVEK 2025 positive chemical reference outputs"],
+    }
     reviews["bp-375f0e7086f58d48"] = {
         "target": _native("Thermoforming, with calendering", "RER", "kilogram"),
         "factor": 1,
@@ -24497,6 +24505,112 @@ def reviewed_nickel_sodium_bisulfite():
     return {("bp-3d5ec01310f44efd", cid): definition for cid in (3880, 4734, 4736)}
 
 
+def reviewed_nickel_sodium_pyrophosphate():
+    """Supply dry tetrasodium pyrophosphate on an active-mass basis."""
+    grade = 0.965
+    active_kg = 10_000_000 * grade
+    acid_solution = 8_375_400 / active_kg
+    process_water = 4_100_000 / active_kg
+    direct_gas = 200_000 * 35.8 / active_kg
+    evaporated_feed_water = process_water + acid_solution * 0.15 + 3 * 18.015 / 265.90
+    # Useful heat scenario from the evaporation load plus a small allowance for sensible heating.
+    supplemental_heat = 2.3 * evaporated_feed_water + 0.2 - direct_gas
+    recipe_id = "clic-tetrasodium-pyrophosphate-dry-delivered"
+    reason = (
+        "Use the published soda ash and phosphoric acid neutralisation, spray drying and calcination route "
+        "for dry tetrasodium pyrophosphate, not trisodium orthophosphate or pyrophosphate decahydrate. "
+        "Normalise the line material balance to one active kilogram of the 96.5% powder. Model carbonate CO2, "
+        "direct drying gas and controlled stack releases, with residual dust conservatively represented as fine "
+        "particles because the design gives no size split. Wash water is recirculated. The offsite hazardous "
+        "treatment destination is not specified, so use a native hazardous treatment proxy for the filter residue. "
+        "Model purchased purified wet-process acid rather than assuming the integrated site's thermal-acid mix. "
+        "Allocate site electricity by product mass as a proxy and include additional process heat from an "
+        "evaporation balance rather than assuming the reported burner gas covers all heat. Road and rail "
+        "delivery covers the full commercial powder mass. This is a representative supply scenario, not "
+        "the identified nickel supplier or a reconstruction of the global market."
+    )
+    assessment = (
+        "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/"
+        "201901/P020250331367394229411.pdf"
+    )
+    evidence = [
+        f"{assessment}#page=68 (Chongqing design, Tables 3.2, 3.5-4, 3.5-8 and 5.2-29 and stack G2-1/2/3 (4))",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000ZRGC.TXT (Process 42, calcination and generic fuel range)",
+        CHEMICAL_DELIVERY,
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR11 nickel reagent purchases)",
+        "Exact UVEK 2025 industrial acid, soda ash, water, fuel, heat, electricity, disposal and freight references",
+    ]
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Phosphoric acid, industrial grade, 85% in H2O, at plant", "RER", "kilogram", acid_solution * 0.85),
+            ("Sodium carbonate from ammonium chloride production, at plant", "GLO", "kilogram", 7_738_680 / active_kg),
+            (
+                "Water, deionised, water balance according to MoeK 2013, at plant",
+                "CN",
+                "kilogram",
+                process_water,
+            ),
+            ("Natural gas, high pressure, at consumer", "CN", "megajoule", direct_gas),
+            ("Heat, unspecific, in chemical plant", "RER", "megajoule", supplemental_heat),
+            ("Electricity, medium voltage, at grid", "CN", "kilowatt hour", 19_800_000 / 100_000_000 / grade),
+            (
+                "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+                "CH",
+                "kilogram",
+                47_400 / active_kg,
+            ),
+            (
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                "RER",
+                "ton kilometer",
+                0.1 / grade,
+            ),
+            ("Transport, freight, rail", "RER", "ton kilometer", 0.6 / grade),
+        )
+    ]
+    inputs += [
+        {
+            "name": name,
+            "type": "biosphere",
+            "categories": ["air", "non-urban air or from high stacks"],
+            "unit": "kilogram",
+            "amount": amount,
+        }
+        for name, amount in (
+            ("Carbon dioxide, fossil", 2 * 44.01 / 265.90 + 0.056 * direct_gas),
+            ("Nitrogen oxides", 352 / active_kg),
+            ("Sulfur dioxide", 40 / active_kg),
+            ("Phosphoric acid", 234 * 0.2 / active_kg),  # apply the stated 80% removal to the untreated mass
+            ("Particulate Matter, < 2.5 um", (201 + 28 + 519) / active_kg),
+        )
+    ]
+    inputs.append(
+        {
+            "name": "Water",
+            "type": "biosphere",
+            "categories": ["air"],
+            "unit": "cubic meter",
+            "amount": (evaporated_feed_water + 322_830 / active_kg) / 1000,
+        }
+    )
+    definition = {
+        "recipe_id": recipe_id,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Tetrasodium pyrophosphate, anhydrous powder, delivered, active mass",
+            "reference product": "sodium pyrophosphate",
+            "location": "GLO",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+    return {("bp-511888b7076dcccb", cid): definition for cid in (4734, 4736)}
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -24869,6 +24983,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_namibia_botswana_rail_grids(),
         **reviewed_mozambique_zimbabwe_rail_grids(),
         **reviewed_nickel_sodium_bisulfite(),
+        **reviewed_nickel_sodium_pyrophosphate(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
