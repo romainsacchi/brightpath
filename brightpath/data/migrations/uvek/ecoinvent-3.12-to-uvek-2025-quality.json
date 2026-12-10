@@ -162256,6 +162256,8 @@
       }
     },
     "bp-3931a2f1ded65270": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 80},"identity": ["gypsum quarry operation","gypsum, mineral","RoW","kilogram"],"inventory_sha256": "51abe8a6de9a41917f7b39b233392176d5e276d0e8db30b830e883357c89952d","metadata_sha256": "cf5885f1c8b9d411a78f050fe1f44cf3be557965793959bd422afb0898c603d0","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -162274,12 +162276,43 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","RoW","ton kilometer"],"inventory_sha256": "5812c5771e934906a9aef266cd058a40e2e177ce2814c55efd5e6f5f7b8d57bd","metadata_sha256": "cc97905db8e47f4f3d552e7ea63c239aeae485e00d27008cf3748587c3f74621","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, train, fleet average","transport, freight, train, fleet average","US","ton kilometer"],"inventory_sha256": "da657aa80a95c48bd4b360da41bb66a1f91eb45fa50a680a82048ad7c1a474cb","metadata_sha256": "05b85fbf2368dca12a8537c5880474733391a9ce0f75935ab7c0d608cc54f55b","reference_outputs": [[1.0,true]],"role": "source"
+        },
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"}
+      ],
+      "disposition": "keep",
+      "family": "finished construction material delivery",
+      "fingerprint": "11ec3a8427fd5a43aec440928f96a1bf69b2f3d86015500d49862654260b9513",
+      "reason": "The mine supplier provides natural gypsum but no outbound delivery. The reviewed delivered recipe applies only to the positive gypsum purchase for Galicia forestry. Shandong steel credit and generic markets remain outside this approval.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/ (positive gypsum purchase)",
+            "https://doi.org/10.1016/j.scitotenv.2012.07.044 (Galician forestry boundary)",
+            "https://www.environdec.com/library/epd9685 (Spanish natural quarry gypsum suitable for agricultural use)",
+            "https://www.biocal.pt/wp-content/uploads/2024/11/Biocal-Gypsum_v2024-en.pdf (Estarreja supply example)",
+            "https://www.calcularruta.com/de-santiago-de-compostela-a-estarreja.html (approximately 278 km by road)",
+            "Exact UVEK 2025 natural gypsum and freight references"
+          ],
+          "exchange_match": {
+            "amount": 0.0025315814789499,
+            "comment": "from ecoinvent's hardwood forestry, eucalyptus ssp., planted forest management"
+          },
+          "fingerprint": "a5622b2c45cbe8d849f77c6215729a08f5e034562ab28cb4f9400406d70c0bf0",
+          "foregrounds": [
+            {
+              "code": "0e684d21ca2e9dd6bce55b840f507acd",
+              "identity": [
+                "farming and supply of eucalyptus",
+                "Eucalyptus, harvested, at ethanol plant",
+                "ES",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The CLIC Galicia forestry inventory buys natural mineral gypsum on a commercial kilogram basis. Use the native mined calcium sulfate dihydrate plus bulk truck delivery. The default 280 km is the rounded road distance from an example agricultural gypsum supplier town in Portugal to central Galicia, not evidence of historical sourcing. The Swiss quarry and European lorry represent extraction and freight. The inventory does not document a specific grade, package or additional processing. Do not substitute calcined plaster or use this positive supply recipe for a credit for steelworks gypsum.",
+          "recipe_id": "clic-galicia-forestry-mineral-gypsum"
         }
       ],
-      "disposition": "reject",
-      "family": "finished construction material delivery",
-      "fingerprint": "510488d654bb67c9e1dd2642b4121430e69c0de391069af57eb2f5bd41b2e241",
-      "reason": "The ecoinvent market buys the finished reference and accounts separately for delivery, including transport, freight, inland waterways, barge, diesel and transport, freight, light commercial vehicle, fleet average. The UVEK activity is the plant or mine stage. Its production or packing inputs do not substitute for delivery of the finished product to the user.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for gypsum, mineral","gypsum, mineral","RoW","kilogram"],"inventory_sha256": "698442bf6ea9878224c45afc117fc8ecf5c4c5749d799cceacbb43b142631373","metadata_sha256": "333aa396425efac3693cb18a9e389128281a1457d112f072d12e8a6b25c52a47","reference_outputs": [[1.0,true]]
         },

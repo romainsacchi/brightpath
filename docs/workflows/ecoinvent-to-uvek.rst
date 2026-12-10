@@ -32300,6 +32300,20 @@ other users of the global market are outside this approval.
 `CLIC eucalyptus inventory <https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/>`_,
 `RAWCLIC nickel workbook, PR6_Ni_CN_GFEM row 111 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
+The eucalyptus forestry inventory (1567) keeps its 0.00253 kg of mineral
+gypsum per kilogram of wood. Its helper combines native quarried gypsum
+with bulk road delivery. The 280 km delivery is a regional scenario,
+based on an example agricultural gypsum supplier town in Portugal and
+a destination in central Galicia. The study does not identify that
+supplier, a packaging type or an exact application grade. This is
+natural calcium sulfate dihydrate, not calcined plaster. The helper's
+climate score ranges from 0.031 to 0.116 kg CO₂-eq per kilogram of gypsum
+when varying road delivery from 150 to 600 km. The approval does not
+cover the separate Shandong steelworks gypsum credit (4581).
+`CLIC eucalyptus inventory <https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/>`_,
+`Spanish natural gypsum, product declaration <https://www.environdec.com/library/epd9685>`_,
+`Portuguese agricultural gypsum product sheet <https://www.biocal.pt/wp-content/uploads/2024/11/Biocal-Gypsum_v2024-en.pdf>`_.
+
 The low-carbon BAT4EVER nickel matte sensitivity (3881) uses the native
 European producer for its dry wood pellets. Both reference outputs
 are one kilogram of finished pellets measured as dry mass. The native

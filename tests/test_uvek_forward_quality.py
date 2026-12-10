@@ -68,6 +68,37 @@ def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rul
     )
 
 
+def test_galicia_gypsum_preserves_positive_purchase_and_keeps_credit_blocked():
+    rule_id = "bp-3931a2f1ded65270"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approved,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (scope,) = approved["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    demand = {**rule(rule_id)["source"], **approved["exchange_match"], "type": "technosphere"}
+    assert demand["amount"] == 0.0025315814789499
+    owner = {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+    context = InventoryContext(FormatProfile("brightway_excel"), SOURCE)
+    provider = PackageCatalogProvider()
+    doc = InventoryDocument(data=[owner], context=context)
+    result = execute_background_migration(doc, TARGET, provider, MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert converted["exchanges"][1]["amount"] == demand["amount"]
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert [(e["name"], e["amount"]) for e in helper["exchanges"] if e["type"] == "technosphere"] == [
+        ("Gypsum, mineral, at mine", 1),
+        ("Transport, freight, lorry, fleet average", 0.28),
+    ]
+    for changed in (
+        {**owner, "code": "unreviewed"},
+        {**owner, "exchanges": [owner["exchanges"][0], {**demand, "amount": -demand["amount"]}]},
+    ):
+        blocked = InventoryDocument(data=[changed], context=context)
+        result = execute_background_migration(blocked, TARGET, provider, MigrationPolicy.permissive())
+        assert not result.succeeded and result.value is blocked
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in result.report.issues)
+
+
 def test_softwood_pulp_bark_preserves_dry_mass_without_approving_mixed_fibre_bark():
     ids = ("bp-a2c99befd2f10afa", "bp-b5418d14d6a6cc83", "bp-d697a42560ea7d02", "bp-4b4710e664557d8c")
     doc = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": i} for i, k in enumerate(ids, 1)))

@@ -18812,6 +18812,14 @@ def reviewed_clic_endpoints():
         "The quality ledger restricts the named bisulfite solution to the reviewed nickel exchanges.",
         "evidence": ["Exact 3.12 and UVEK 2025 positive chemical reference outputs"],
     }
+    reviews["bp-3931a2f1ded65270"] = {
+        "target": _native("Gypsum, mineral, at mine", "CH", "kilogram"),
+        "factor": 1,
+        "clear_shared_loss": True,
+        "reason": "Verify the positive mineral gypsum reference outputs. The mine gate is not the delivered market. "
+        "Only the delivered gypsum scenario is approved for the reviewed forestry purchase.",
+        "evidence": ["Exact 3.12 and UVEK 2025 positive mineral gypsum reference outputs"],
+    }
     reviews["bp-511888b7076dcccb"] = {
         "target": _native("Sodium phosphate, at plant", "RER", "kilogram"),
         "factor": 1,
@@ -24634,6 +24642,51 @@ def reviewed_nickel_sodium_pyrophosphate():
     return {("bp-511888b7076dcccb", cid): definition for cid in (4734, 4736)}
 
 
+def _reviewed_eucalyptus_mineral_gypsum():
+    """Supply mined gypsum with a bounded Iberian delivery scenario."""
+    reason = (
+        "The CLIC Galicia forestry inventory buys natural mineral gypsum on a commercial kilogram basis. "
+        "Use the native mined calcium sulfate dihydrate plus bulk truck delivery. The default 280 km is the "
+        "rounded road distance from an example agricultural gypsum supplier town in Portugal to central Galicia, "
+        "not evidence of historical sourcing. The Swiss quarry and European lorry represent extraction and freight. "
+        "The inventory does not document a specific grade, package or additional processing. Do not substitute "
+        "calcined plaster or use this positive supply recipe for a credit for steelworks gypsum."
+    )
+    evidence = [
+        "https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/ (positive gypsum purchase)",
+        "https://doi.org/10.1016/j.scitotenv.2012.07.044 (Galician forestry boundary)",
+        "https://www.environdec.com/library/epd9685 (Spanish natural quarry gypsum suitable for agricultural use)",
+        "https://www.biocal.pt/wp-content/uploads/2024/11/Biocal-Gypsum_v2024-en.pdf (Estarreja supply example)",
+        "https://www.calcularruta.com/de-santiago-de-compostela-a-estarreja.html (approximately 278 km by road)",
+        "Exact UVEK 2025 natural gypsum and freight references",
+    ]
+    return {
+        "recipe_id": "clic-galicia-forestry-mineral-gypsum",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Mineral gypsum, bulk delivery scenario for Galicia forestry",
+            "reference product": "gypsum, mineral",
+            "location": "ES",
+            "unit": "kilogram",
+            "inputs": [
+                {
+                    **_native("Gypsum, mineral, at mine", "CH", "kilogram"),
+                    "type": "technosphere",
+                    "amount": 1,
+                },
+                {
+                    **_native("Transport, freight, lorry, fleet average", "RER", "ton kilometer"),
+                    "type": "technosphere",
+                    "amount": 0.28,
+                },
+            ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def _reviewed_graphite_purification_effluent():
     """Finish the treatment of the two reviewed post-lime graphite streams."""
     # Qingdao acceptance, table 9-4, eight outlet samples on 28–29 July 2020.
@@ -25125,6 +25178,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_mozambique_zimbabwe_rail_grids(),
         **reviewed_nickel_sodium_bisulfite(),
         **reviewed_nickel_sodium_pyrophosphate(),
+        ("bp-3931a2f1ded65270", 1567): _reviewed_eucalyptus_mineral_gypsum(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
