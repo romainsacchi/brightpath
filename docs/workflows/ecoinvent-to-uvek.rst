@@ -29754,6 +29754,17 @@ are approved, at medium confidence.
 `Ministry of Finance, 2022 generation and bilateral electricity flows <https://www.unicongo.cg/wp-content/uploads/2024/10/Bilan-Congo-1958-2023.pdf#page=168>`__,
 `Ministry of Finance, Côte Matève open-cycle turbines <https://www.finances.gouv.cg/fr/articles/visite-de-la-centrale-%C3%A9lectrique-du-congo>`__.
 
+The Eritrean rail exchanges use the 2022 public electricity balance,
+excluding estimated captive diesel generation. The helpers keep heavy
+fuel oil and diesel separate and model Hirgigo's seawater cooling from
+its published pump design. The model returns the seawater and does not
+count it as freshwater consumption. Fuel use by station, actual pump
+operation and grid losses at each voltage are estimates. Only the two
+archived rail purchases are approved, at medium confidence.
+`UN 2022 Electricity Profiles, Eritrea <https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pcf.pdf#page=32>`__,
+`World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
+`World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
+
 The Angolan rail purchases use the 2022 public grid. Hydropower supplied
 about 82% of public generation. The helpers distinguish Cambambe's
 run-of-river stations from the large storage reservoirs, and use the

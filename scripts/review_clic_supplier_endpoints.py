@@ -18990,6 +18990,8 @@ def reviewed_clic_endpoints():
         ("bp-a1dd26576539f6b7", "medium", "CH"),
         ("bp-e7509886bd1d82a8", "high", "CH"),
         ("bp-5c016f108a069b41", "medium", "CH"),
+        ("bp-f892a94f248132b5", "high", "CH"),
+        ("bp-58a7c9d96d92e2a7", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23358,6 +23360,94 @@ def reviewed_republic_of_the_congo_rail_grid():
     )
 
 
+def reviewed_eritrea_rail_grid():
+    """Use reported public generation and model the coastal heavy-oil cooling circuit explicitly."""
+    # UN 2022 generation, GWh. Treat the 1 GWh rounding gap as renewable generation.
+    gross, thermal, own_use = 380, 368, 19
+    sent_out = gross - own_use
+    public_thermal = thermal - own_use  # allocate the reported station use to thermal stations
+    # Allocate non-public combustion to diesel at the national fossil fleet's mean fuel intensity.
+    diesel_tj = 1_597 - (388 - thermal) * (1_597 + 3_017) / 388
+    hfo_tj = 3_017
+    stages = tuple(map(log, (1.04321655875448, 1.01519091598406, 1.08913377604687)))
+    full = 1 / (1 - 0.119)
+    high, medium = (full ** (stage / fsum(stages)) for stage in stages[:2])
+    scale = high / sent_out
+    hfo_kwh = scale * public_thermal * hfo_tj / (hfo_tj + diesel_tj)
+    water = hfo_kwh * (2 * 1_850 / 88_000)
+    sea_heat = water * 4  # the engineering study reports a 1 K rise at the bay outfall
+    hfo, diesel = scale * hfo_tj, scale * diesel_tj
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Heavy fuel oil, at regional storage", "RER", "kilogram", hfo / 40.4),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel),
+            ("Diesel-electric generating set production 10MW", "RER", "unit", hfo_kwh / (10_000 * 150_000)),
+            ("Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", scale * (gross - thermal)),
+        )
+    ]
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, salt, ocean", ["natural resource", "in water"], "cubic meter", water),
+            ("Water", ["water", "ocean"], "cubic meter", water),
+            ("Heat, waste", ["water", "ocean"], "megajoule", sea_heat),
+            (
+                "Heat, waste",
+                ["air", "urban air close to ground"],
+                "megajoule",
+                hfo + diesel - 3.6 * scale * public_thermal - sea_heat,
+            ),
+            *(
+                (name, ["air", "non-urban air or from high stacks"], "kilogram", hfo * factor)
+                for name, factor in (
+                    ("Carbon dioxide, fossil", 0.0774),
+                    ("Carbon monoxide, fossil", 6.6e-5),
+                    ("Dinitrogen monoxide", 1e-5),
+                    ("Methane, fossil", 4.2553e-6),
+                    ("Nitrogen oxides", 0.00138),
+                    ("Particulate Matter, < 2.5 um", 1.25e-5),
+                    ("Particulate Matter, > 2.5 um and < 10um", 1.25e-5),
+                    ("Particulate Matter, > 10 um", 2.5e-5),
+                    ("Sulfur dioxide", 0.0006),
+                )
+            ),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "ER",
+        "Eritrea",
+        ("bp-f892a94f248132b5", "bp-58a7c9d96d92e2a7"),
+        generation,
+        high,
+        medium,
+        "Use the UN public-generation balance, excluding estimated captive diesel and accounting for "
+        "station auxiliary use before network losses. Public supply includes utility-run isolated systems "
+        "as a country average, not as physical transfers into the main grid. Represent the small nonfossil "
+        "share with native solar electricity. Estimate the HFO share using reported fuel energy and a "
+        "common thermal efficiency, not station-specific generation. Use Hirgigo seawater design flow "
+        "and the reported discharge temperature rise, with equal intake and return and no modelled "
+        "desalination or oily waste volumes. HFO delivery, equipment and non-CO2 factors use native "
+        "technology proxies, not a refinery of identified origin or measured stack emissions. Use 11.9% "
+        "as an upper proxy for physical grid losses, without adding the larger overall utility loss, "
+        "and estimate the voltage-stage proportions using the native South African grid.",
+        [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pcf.pdf#page=32 "
+            "(UN 2022 public production, own use and fuel totals)",
+            "https://www.afdb.org/sites/default/files/documents/projects-and-operations/"
+            "eritrea_-_dekemhare_30_mw_solar_pv_project_-_project_appraisal_report.pdf#page=11 "
+            "(national grid, isolated utility supply, captive generation and overall system losses)",
+            "https://www.afdb.org/sites/default/files/htpp_environmental_and_social_audit_final_revised_report.pdf#page=11 "
+            "(Hirgigo coastal engine technology and cooling circuit)",
+            "https://documents1.worldbank.org/curated/en/451431468038053663/pdf/"
+            "E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102 (Hirgigo pump design and temperature rise at outfall)",
+            "https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS?locations=ER (2022 network-loss proxy)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf "
+            "(residual fuel oil combustion CO2 factor)",
+        ],
+    )
+
+
 def reviewed_cameroon_rail_grid():
     """Represent Cameroon's public power supply using independent utility and fuel accounts."""
     # CTR public utility output by source (GWh), excluding the wider UN autoproducer balance.
@@ -26170,6 +26260,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_mauritius_rail_grid(),
         **reviewed_niger_rail_grid(),
         **reviewed_republic_of_the_congo_rail_grid(),
+        **reviewed_eritrea_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

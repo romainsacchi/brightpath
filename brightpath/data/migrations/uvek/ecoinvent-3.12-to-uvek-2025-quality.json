@@ -246535,14 +246535,86 @@
       }
     },
     "bp-58a7c9d96d92e2a7": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "dd57f3a2d433674fd4099b5cd74ed1a63ea20e42b2580bda0aed63f31f041af6",
-      "reason": "The source supplies the ER consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "3c43ffd65e9371bafbc56dcae10ce47284eb7278c12340755a602cc4f7e5ed59",
+      "reason": "The source supplies the ER consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pcf.pdf#page=32 (UN 2022 public production, own use and fuel totals)",
+            "https://www.afdb.org/sites/default/files/documents/projects-and-operations/eritrea_-_dekemhare_30_mw_solar_pv_project_-_project_appraisal_report.pdf#page=11 (national grid, isolated utility supply, captive generation and overall system losses)",
+            "https://www.afdb.org/sites/default/files/htpp_environmental_and_social_audit_final_revised_report.pdf#page=11 (Hirgigo coastal engine technology and cooling circuit)",
+            "https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102 (Hirgigo pump design and temperature rise at outfall)",
+            "https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS?locations=ER (2022 network-loss proxy)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (residual fuel oil combustion CO2 factor)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 3.56016612763367e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "64fe604721cf51231b189f3ef7a93390dcd0708b6736b2ddb6c7415509bc991b",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the UN public-generation balance, excluding estimated captive diesel and accounting for station auxiliary use before network losses. Public supply includes utility-run isolated systems as a country average, not as physical transfers into the main grid. Represent the small nonfossil share with native solar electricity. Estimate the HFO share using reported fuel energy and a common thermal efficiency, not station-specific generation. Use Hirgigo seawater design flow and the reported discharge temperature rise, with equal intake and return and no modelled desalination or oily waste volumes. HFO delivery, equipment and non-CO2 factors use native technology proxies, not a refinery of identified origin or measured stack emissions. Use 11.9% as an upper proxy for physical grid losses, without adding the larger overall utility loss, and estimate the voltage-stage proportions using the native South African grid. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-er-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","ER","kilowatt hour"],"inventory_sha256": "b22cd9b3a86ee86a2ec6253b3de787a9e09a9945602870356c2fc68a08c6a96a","metadata_sha256": "9a60e3e6d8c3bdd6fbdc3f9e6a9e5f352fc5c15878ddb4b5da73bed17bd9b3ab","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "ER",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b22cd9b3a86ee86a2ec6253b3de787a9e09a9945602870356c2fc68a08c6a96a",
+          "metadata_sha256": "9a60e3e6d8c3bdd6fbdc3f9e6a9e5f352fc5c15878ddb4b5da73bed17bd9b3ab",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -672019,14 +672091,86 @@
       }
     },
     "bp-f892a94f248132b5": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "62cba9b5f7a6e6bdceb35cb07110945f09acfbfebcd437a7017a9209125e2d89",
-      "reason": "The source supplies the ER consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "b8a8ec00b770f7f510117664e9a5b2e02e0970403f2828791616c94fe47399f4",
+      "reason": "The source supplies the ER consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pcf.pdf#page=32 (UN 2022 public production, own use and fuel totals)",
+            "https://www.afdb.org/sites/default/files/documents/projects-and-operations/eritrea_-_dekemhare_30_mw_solar_pv_project_-_project_appraisal_report.pdf#page=11 (national grid, isolated utility supply, captive generation and overall system losses)",
+            "https://www.afdb.org/sites/default/files/htpp_environmental_and_social_audit_final_revised_report.pdf#page=11 (Hirgigo coastal engine technology and cooling circuit)",
+            "https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102 (Hirgigo pump design and temperature rise at outfall)",
+            "https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS?locations=ER (2022 network-loss proxy)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (residual fuel oil combustion CO2 factor)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 2.327866079921322e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "6ec059a3c1c0a855520a5f431881b72108e613c77809c5e19513811e2903c034",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the UN public-generation balance, excluding estimated captive diesel and accounting for station auxiliary use before network losses. Public supply includes utility-run isolated systems as a country average, not as physical transfers into the main grid. Represent the small nonfossil share with native solar electricity. Estimate the HFO share using reported fuel energy and a common thermal efficiency, not station-specific generation. Use Hirgigo seawater design flow and the reported discharge temperature rise, with equal intake and return and no modelled desalination or oily waste volumes. HFO delivery, equipment and non-CO2 factors use native technology proxies, not a refinery of identified origin or measured stack emissions. Use 11.9% as an upper proxy for physical grid losses, without adding the larger overall utility loss, and estimate the voltage-stage proportions using the native South African grid. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-er-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["market for electricity, high voltage","electricity, high voltage","ER","kilowatt hour"],"inventory_sha256": "253509004a705e519808ea43a700cb06448f6e5b76e8cff8ad8f23baf6488918","metadata_sha256": "5070c1345426367ea795860d218ef59e4f2d2e4f567421e94390f2f8552d9b44","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "ER",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "253509004a705e519808ea43a700cb06448f6e5b76e8cff8ad8f23baf6488918",
+          "metadata_sha256": "5070c1345426367ea795860d218ef59e4f2d2e4f567421e94390f2f8552d9b44",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

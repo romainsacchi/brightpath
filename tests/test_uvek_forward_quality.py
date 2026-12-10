@@ -9917,6 +9917,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_cameroon_rail_grid,
         reviewed_coastal_west_africa_rail_grids,
         reviewed_cyprus_rail_grid,
+        reviewed_eritrea_rail_grid,
         reviewed_gabon_rail_grid,
         reviewed_jordan_rail_grid,
         reviewed_libya_rail_grid,
@@ -9941,6 +9942,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_mauritius_rail_grid(),
         **reviewed_niger_rail_grid(),
         **reviewed_republic_of_the_congo_rail_grid(),
+        **reviewed_eritrea_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -10005,6 +10007,22 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "ER":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            flows = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere"
+            }
+            stage = log(1.04321655875448) / log(1.04321655875448 * 1.01519091598406 * 1.08913377604687)
+            scale = (1 / (1 - 0.119)) ** stage / 361
+            diesel_tj = 1597 - 20 * (1597 + 3017) / 388
+            assert inputs["Heavy fuel oil, at regional storage"] == pytest.approx(scale * 3017 / 40.4)
+            assert inputs["Diesel, burned in diesel-electric generating set"] == pytest.approx(scale * diesel_tj)
+            intake = scale * 349 * 3017 / (3017 + diesel_tj) * 3700 / 88000
+            assert flows["Water, salt, ocean", ("natural resource", "in water")] == pytest.approx(intake)
+            assert flows["Water", ("water", "ocean")] == pytest.approx(intake)
+            assert flows["Heat, waste", ("water", "ocean")] == pytest.approx(intake * 4)
         elif recipe["location"] == "CG":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             stage = log(1.04321655875448) / log(1.04321655875448 * 1.01519091598406 * 1.08913377604687)
