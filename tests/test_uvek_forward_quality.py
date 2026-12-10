@@ -69,6 +69,47 @@ def test_historical_market_reviews_do_not_authorize_unreviewed_hub_consumers(rul
 
 
 @pytest.mark.parametrize(
+    "amount, comment, succeeds", [(0.0505, None, True), (0.0505, "different purchase", False), (-0.0505, None, False)]
+)
+def test_manganese_reuses_delivered_anhydrous_ammonia_only_for_the_reviewed_purchase(amount, comment, succeeds):
+    rule_id = "bp-8d3e02760638dae3"
+    identity = {
+        "name": "mining, concentration, production and refining of manganese, metal",
+        "reference product": "manganese, metal",
+        "location": "CN",
+        "unit": "kilogram",
+    }
+    dataset = {
+        **identity,
+        "code": "rawclic-reviewed-0358",
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {**rule(rule_id)["source"], "type": "technosphere", "amount": amount, "comment": comment},
+        ],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert doc.data == before
+    assert result.succeeded is succeeds
+    if not succeeds:
+        assert any(
+            issue.details.get("rule_id") == rule_id and issue.details.get("disposition") == "outside_foreground_scope"
+            for issue in result.report.issues
+        )
+        return
+    (converted,) = result.value.data
+    exchange = converted["exchanges"][1]
+    assert (exchange["name"], exchange["location"], exchange["amount"]) == (
+        "Ammonia, liquid, at regional storehouse",
+        "RER",
+        0.0505,
+    )
+
+
+@pytest.mark.parametrize(
     "recipe_id, amount, freight",
     [
         ("clic-galicia-forestry-mineral-gypsum", 0.0025315814789499, 0.28),

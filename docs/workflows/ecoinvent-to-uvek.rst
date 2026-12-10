@@ -5239,6 +5239,16 @@ its supply scenarios.
 `Published CLIC archive <https://zenodo.org/records/24278693>`_,
 `Lai et al., Bayan Obo workbook, PR3_REO_CN_BayanObo_Bast-Mona, rows 139 and 176 <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
 
+The Chinese electrolytic manganese inventory (4682) also reuses the
+European regional-storehouse supplier. The original study and workbook
+specify 0.0505 kg of anhydrous liquid ammonia per kilogram of manganese.
+The conversion preserves that amount and keeps the separately reported
+ammonia release unchanged. The native supply includes delivery, but
+its European production and distribution do not reproduce the South
+Asian market. The approval covers only this exact purchase.
+`Abdelbaky, Appendix A.1 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=182>`_,
+`RAWCLIC manganese workbook, PR1_Mn_CN row 16 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
+
 The Mt Weld monazite crushing and milling inventory buys generic unalloyed
 steel by mass. The original workbook gives no specific grade or supplier.
 Use the existing European UVEK converter steel as a proxy for that material

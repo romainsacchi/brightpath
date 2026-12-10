@@ -387794,7 +387794,7 @@
     "bp-8d3e02760638dae3": {
       "confidence": "medium",
       "disposition": "keep",
-      "family": "original display glass ammonia supply",
+      "family": "scoped delivered anhydrous ammonia for display glass and manganese",
       "fingerprint": "047b89eacf979dcec16b065a0973c86cbbd1f7496bd63c2aefbc0ee429e53e95",
       "native_alternative": [
         {
@@ -387839,9 +387839,53 @@
               ]
             ]
           }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 4682, publication 6883, exchange 7)",
+            "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN, row 16)",
+            "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=182 (Abdelbaky, Appendix A.1, electrolytic manganese metal inventory)",
+            "Exact ecoinvent 3.12 South Asian market and UVEK 2025 European regional-storehouse signed reference inventories."
+          ],
+          "exchange_match": {
+            "amount": 0.0505,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0358",
+              "identity": [
+                "mining, concentration, production and refining of manganese, metal",
+                "manganese, metal",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original manganese inventory explicitly purchases 0.0505 kg of anhydrous liquid ammonia per kilogram of electrolytic manganese metal and reports ammonia emissions separately. The native UVEK regional storehouse provides liquid ammonia including distribution, not an aqueous reagent or a combustion service. Preserve the recorded mass without dilution or a second transport exchange. Treat the European feedstocks, production and freight as a proxy for the South Asian market; this is not evidence of the plant’s actual procurement.",
+          "target_witness": {
+            "exchange_counts": {
+              "production": 1,
+              "technosphere": 4
+            },
+            "identity": [
+              "Ammonia, liquid, at regional storehouse",
+              "Ammonia, liquid, at regional storehouse",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "ae8c219b7e4dc6838da23fb324eb0eb8d785b2c13abf0c6f1ea0c8912a29faae",
+            "metadata_sha256": "dcf3c174db622016b491301383b9141dabe466e38e19f2e8d6d9a59f2a0ba11e",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
-      "reason": "The original SHIFT6m display-glass inventory lists positive kilograms of liquid anhydrous ammonia from regional markets. Reuse the European delivered liquid supply for the reviewed glass purchases, preserving each kilogram and separate water, other reagents and releases. The target uses conventional reforming and partial oxidation with European distribution. It does not reproduce the original production geography and technology mix. The seven replacements together change each of the 16 screened positive background input scores by less than 0.32 percent. The calculation excludes direct releases and waste; all 29 distinct positive suppliers matched the source catalog.",
+      "reason": "Reuse the native European storehouse for the exact reviewed display-glass and manganese purchases of liquid anhydrous ammonia. Preserve the active reagent mass and keep the foreground operations and releases separate. This native supplier uses its own production technologies and distribution and does not represent the source region. The evidence and scope for each exchange are recorded separately.",
       "witnesses": {
         "source": {
           "exchange_counts": {
