@@ -27168,6 +27168,12 @@ direct combustion CO2 per kWh of foreground output. The workbook captures
 about 0.845 kg on the same basis. The oil supplier remains open pending a
 generation and capture model that can supply the recorded captured mass on a
 consistent basis.
+The workbook calculates both fossil CO₂ rows from 0.809 kg per kWh.
+It subtracts 95% of that baseline and separately adds 5% labelled
+as leakage. If that 5% was intended as uncaptured combustion CO₂,
+the residual from the generation input already includes it. If it
+was intended as additional leakage, the interpretation needs its own
+evidence. A change of generation supplier alone cannot settle this.
 `CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_.
 
 The CARMA syngas and wood-to-gas inventories (69–72) use a carbon
