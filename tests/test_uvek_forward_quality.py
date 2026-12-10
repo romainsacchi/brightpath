@@ -9913,6 +9913,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_bahrain_rail_grid,
         reviewed_benin_togo_rail_grids,
         reviewed_brunei_rail_grid,
+        reviewed_cambodia_rail_grid,
         reviewed_cameroon_rail_grid,
         reviewed_coastal_west_africa_rail_grids,
         reviewed_cyprus_rail_grid,
@@ -9930,6 +9931,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_rail_grid_pairs(),
         **reviewed_cyprus_rail_grid(),
         **reviewed_brunei_rail_grid(),
+        **reviewed_cambodia_rail_grid(),
         **reviewed_cameroon_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
@@ -9965,6 +9967,17 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             if recipe["location"] == "CY":
                 assert parent["amount"] < 1 < parent["amount"] + local
                 assert local / (parent["amount"] + local) == pytest.approx(383 / 4_616)
+            elif recipe["location"] == "KH":
+                high = 1 / (1 - 4.93 / 218.89)
+                medium = (1 / (1 - 0.0717)) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+                assert parent["amount"] + local == pytest.approx(medium)
+                assert local / medium == pytest.approx(540.63 / (14_355.45 / high + 540.63))
+                assert {
+                    x["location"] for x in recipe["inputs"] if x.get("name") == "Electricity, medium voltage, at grid"
+                } == {
+                    "TH",
+                    "VN",
+                }
             elif recipe["location"] == "TG":
                 diesel = next(
                     x for x in recipe["inputs"] if x.get("name") == "Diesel, burned in diesel-electric generating set"
@@ -9984,6 +9997,17 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "KH":
+            kwh = {
+                (x["name"], x["location"]): x["amount"] for x in recipe["inputs"] if x.get("unit") == "kilowatt hour"
+            }
+            scale = 1 / ((1 - 4.93 / 218.89) * 14_355.45)
+            assert sum(kwh.values()) == pytest.approx(scale * 14_355.45)
+            assert kwh["Electricity, high voltage, at grid", "VN"] == pytest.approx(scale * 962.12)
+            assert kwh["Electricity, high voltage, at grid", "TH"] == pytest.approx(scale * 566.53)
+            assert kwh["Electricity, hydropower, at run-of-river power plant", "RER"] == pytest.approx(
+                scale * 2028 * 195 / 260
+            )
         elif recipe["location"] == "CM":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             grid = 7_213 * 0.94

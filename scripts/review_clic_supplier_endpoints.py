@@ -18980,6 +18980,8 @@ def reviewed_clic_endpoints():
         ("bp-861c31642b2bf0b4", "medium", "GLO"),
         ("bp-e5786e0557869eb6", "high", "CH"),
         ("bp-8fc33e29bbf1bbdd", "medium", "CH"),
+        ("bp-473ee2dcfefd2c7f", "high", "CH"),
+        ("bp-2a1d57517c1c9c50", "medium", "GLO"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -22950,6 +22952,96 @@ def reviewed_brunei_rail_grid():
     )
 
 
+def reviewed_cambodia_rail_grid():
+    """Use observed domestic generation and border purchases at each voltage."""
+    report = (
+        "https://data.opendevelopmentmekong.net/dataset/70d4e036-a784-463d-a264-f7d135141bdb/"
+        "resource/7c62092c-5ed8-4fc3-82b8-eebcc34d4ee9/download/eac_annual_report_2022__00.00.2023.pdf"
+    )
+    reservoir = "Electricity, hydropower, at reservoir power plant"
+    lignite = "Electricity, lignite, at power plant"
+    high_name = "Electricity, high voltage, at grid"
+    medium_name = "Electricity, medium voltage, at grid"
+    # Estimate the dedicated Don Sahong share from its contract capacity fraction and typical output.
+    # Approximate the remaining Lao supply with the domestic pool, not its export-heavy national mix.
+    don_sahong = 2_028 * 195 / 260
+    lao_lignite_share = 100 * 8_760 / 1000 / 9_705
+    lao_high = 2_730.16 - don_sahong
+    high = 1 / (1 - 4.93 / 218.89)
+    # Use a regional technical distribution benchmark and the native medium/low allocation.
+    medium = (1 / (1 - 0.0717)) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+    bulk = [
+        (reservoir, "BR", 5_898.32 + lao_high * (1 - lao_lignite_share)),
+        ("Electricity, hard coal, at power plant", "CN", 3_144.39),
+        ("Electricity, production mix photovoltaic, at plant", "TH", 695.52),
+        ("Electricity, oil, at power plant", "UCTE", 345.99),
+        ("Electricity, at cogen 1MWth, wood chips, allocation exergy", "CH", 12.42),
+        (high_name, "VN", 962.12),
+        (high_name, "TH", 566.53),
+        ("Electricity, hydropower, at run-of-river power plant", "RER", don_sahong),
+        (lignite, "GR", lao_high * lao_lignite_share),
+    ]
+    direct = [
+        (medium_name, "VN", 322.85),
+        (medium_name, "TH", 213.59),
+        (reservoir, "BR", 4.19 * (1 - lao_lignite_share)),
+        (lignite, "GR", 4.19 * lao_lignite_share),
+    ]
+    bulk_gwh = fsum(output for _, _, output in bulk)
+    bulk_delivered_gwh = bulk_gwh / high
+    medium_gwh = bulk_delivered_gwh + fsum(output for _, _, output in direct)
+
+    def purchases(supply, scale):
+        return [
+            {**_native(name, region, "kilowatt hour"), "type": "technosphere", "amount": scale * output}
+            for name, region, output in supply
+        ]
+
+    rules = ("bp-473ee2dcfefd2c7f", "bp-2a1d57517c1c9c50")
+    alternatives = _rail_grid_alternatives(
+        "KH",
+        "Cambodia",
+        rules,
+        purchases(bulk, high / bulk_gwh),
+        high,
+        medium,
+        "Use Cambodia's recorded 2022 generation and border purchases by voltage. Medium-voltage border "
+        "purchases enter distribution directly. Use native Thai and Vietnamese grid proxies and a small-headpond "
+        "Don Sahong proxy estimated from contracted capacity and reported annual output. Represent remaining Lao "
+        "supply with predominantly reservoir hydro and an upper-end lignite share from Hongsa's original EDL "
+        "contract capacity and reported Lao domestic sales. This is not a measured residual export mix. "
+        "Use native technology proxies for domestic generation and allocate it to the bulk grid in the "
+        "absence of a complete split by injection voltage. Use Phnom Penh's modelled project transmission loss "
+        "and Sarawak's observed technical distribution loss, not Cambodia's unseparated total reported losses. "
+        "Use native grid infrastructure and split technical distribution losses by native voltage proportions.",
+        [
+            report + "#page=84 (Annex 2a, border purchases by voltage)",
+            report + "#page=86 (Annex 2c, domestic sent-out generation by fuel)",
+            "https://mega-first.com/wp-content/uploads/2025/05/ar_2022.pdf#page=30 "
+            "(Don Sahong capacity, headpond and annual output)",
+            "https://www.information.gov.kh/articles/4154 (Don Sahong cross-border contract)",
+            "https://www.hongsapower.com/index.php?id=16&layout=page&model=cms&view=item "
+            "(Hongsa original EDL contract capacity)",
+            "https://edlgen.com.la/uploads/webcast/en/EDL-Gen_Opportunity%20Day_final%202023.pdf#page=5 "
+            "(Lao domestic electricity sold in 2022)",
+            "https://www.eria.org/uploads/Energy-Security-White-Paper-Lao-full-report-web.pdf#page=96 "
+            "(hydro-dominated EDL supply and dedicated lignite exports to Thailand)",
+            "https://data.opendevelopmentmekong.net/dataset/7d17d706-a70d-4e7f-8db6-7dcb648ef27a/"
+            "resource/6d6c3b3d-cbf0-4cfc-a0ed-2aba491dd9ac/download/"
+            "edcpreparatorysurveyforphnom-penhtransmissionlineanddistributionsystemconstructionproject2012.pdf#page=199 "
+            "(JICA Table 9.3, transmission loss for plan 3)",
+            "https://www.sarawakenergy.com/assets/pdf/INTERACTIVE-PDF-Sarawak-Energy-ASR2023.pdf#page=90 "
+            "(2022 technical distribution loss benchmark)",
+        ],
+    )
+    alternatives[rules[1], 2681]["recipe"]["inputs"] = (
+        [{"recipe": alternatives[rules[0], 2681]["recipe_id"], "amount": medium * bulk_delivered_gwh / medium_gwh}]
+        + purchases(direct, medium / medium_gwh)
+        + _rail_delivery_stage("medium", medium)
+    )
+    return alternatives
+
+
 def reviewed_cameroon_rail_grid():
     """Represent Cameroon's public power supply using independent utility and fuel accounts."""
     # CTR public utility output by source (GWh), excluding the wider UN autoproducer balance.
@@ -25757,6 +25849,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_cyprus_rail_grid(),
         **reviewed_brunei_rail_grid(),
         **reviewed_cameroon_rail_grid(),
+        **reviewed_cambodia_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

@@ -29690,6 +29690,20 @@ actual Cameroon rail contract or reconstruct each local power plant.
 `Cameroon 2022 public-enterprise report, electricity sector <https://ctr.cm/wp-content/uploads/2024/02/RSEP-2022-Fr-final.pdf#page=83>`_,
 `SNH 2022 annual report, Kribi gas and utilisation <https://www.snh.cm/images/publications/Rapports%20annuels/Rapport_annuel_2022_VF.pdf#page=16>`_.
 
+The Cambodian rail exchanges use the country's 2022 electricity
+balance. Imports made up about 32% of measured supply, so the helpers
+retain the separate Thai, Vietnamese and Lao purchases. About 541 GWh
+entered directly at medium voltage and does not pass through the
+Cambodian high-voltage helper. Don Sahong is represented by
+run-of-river hydro, while the rest of the Lao imports uses a
+hydro-dominated proxy with a small lignite share. The grid-loss
+estimates use a Phnom Penh engineering study and a regional
+technical-loss benchmark, not billing losses. These are national
+grid estimates for the two archived rail purchases, approved at
+medium confidence, not measurements of the railway's own supply.
+`Electricity Authority of Cambodia, 2022 power sector report, Annexes 2(a) and 2(c) <https://data.opendevelopmentmekong.net/dataset/70d4e036-a784-463d-a264-f7d135141bdb/resource/7c62092c-5ed8-4fc3-82b8-eebcc34d4ee9/download/eac_annual_report_2022__00.00.2023.pdf#page=84>`__,
+`Mega First, Don Sahong 2022 operating report <https://mega-first.com/wp-content/uploads/2025/05/ar_2022.pdf#page=30>`__.
+
 The Angolan rail purchases use the 2022 public grid. Hydropower supplied
 about 82% of public generation. The helpers distinguish Cambambe's
 run-of-river stations from the large storage reservoirs, and use the

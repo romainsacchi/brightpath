@@ -124115,13 +124115,90 @@
       }
     },
     "bp-2a1d57517c1c9c50": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "b42a2065964571f0e5612c5b3817fd220756ed23a65beccabe73a59cd4b291af",
-      "reason": "The source supplies the KH medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "aa6650e01372b6881d5ec2026d77e90f3a622c290e08e450f98b826922308fcd",
+      "reason": "The source supplies the KH medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://data.opendevelopmentmekong.net/dataset/70d4e036-a784-463d-a264-f7d135141bdb/resource/7c62092c-5ed8-4fc3-82b8-eebcc34d4ee9/download/eac_annual_report_2022__00.00.2023.pdf#page=84 (Annex 2a, border purchases by voltage)",
+            "https://data.opendevelopmentmekong.net/dataset/70d4e036-a784-463d-a264-f7d135141bdb/resource/7c62092c-5ed8-4fc3-82b8-eebcc34d4ee9/download/eac_annual_report_2022__00.00.2023.pdf#page=86 (Annex 2c, domestic sent-out generation by fuel)",
+            "https://mega-first.com/wp-content/uploads/2025/05/ar_2022.pdf#page=30 (Don Sahong capacity, headpond and annual output)",
+            "https://www.information.gov.kh/articles/4154 (Don Sahong cross-border contract)",
+            "https://www.hongsapower.com/index.php?id=16&layout=page&model=cms&view=item (Hongsa original EDL contract capacity)",
+            "https://edlgen.com.la/uploads/webcast/en/EDL-Gen_Opportunity%20Day_final%202023.pdf#page=5 (Lao domestic electricity sold in 2022)",
+            "https://www.eria.org/uploads/Energy-Security-White-Paper-Lao-full-report-web.pdf#page=96 (hydro-dominated EDL supply and dedicated lignite exports to Thailand)",
+            "https://data.opendevelopmentmekong.net/dataset/7d17d706-a70d-4e7f-8db6-7dcb648ef27a/resource/6d6c3b3d-cbf0-4cfc-a0ed-2aba491dd9ac/download/edcpreparatorysurveyforphnom-penhtransmissionlineanddistributionsystemconstructionproject2012.pdf#page=199 (JICA Table 9.3, transmission loss for plan 3)",
+            "https://www.sarawakenergy.com/assets/pdf/INTERACTIVE-PDF-Sarawak-Energy-ASR2023.pdf#page=90 (2022 technical distribution loss benchmark)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 9.874892334507632e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "9a3ac565f043f5991a0c53d5b8ea2a2a1a35767ed36b9a29f5856750f084fe5c",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use Cambodia's recorded 2022 generation and border purchases by voltage. Medium-voltage border purchases enter distribution directly. Use native Thai and Vietnamese grid proxies and a small-headpond Don Sahong proxy estimated from contracted capacity and reported annual output. Represent remaining Lao supply with predominantly reservoir hydro and an upper-end lignite share from Hongsa's original EDL contract capacity and reported Lao domestic sales. This is not a measured residual export mix. Use native technology proxies for domestic generation and allocate it to the bulk grid in the absence of a complete split by injection voltage. Use Phnom Penh's modelled project transmission loss and Sarawak's observed technical distribution loss, not Cambodia's unseparated total reported losses. Use native grid infrastructure and split technical distribution losses by native voltage proportions. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-kh-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","KH","kilowatt hour"],"inventory_sha256":"34cb90e597179ce6e3a05ba5af6575936c7373108e218ff5c92c5c926512b7aa","metadata_sha256":"c415dc88e90cabcf5206956282d199e1751a18679e920f7c9233bc46d3d73bf8","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "KH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "34cb90e597179ce6e3a05ba5af6575936c7373108e218ff5c92c5c926512b7aa",
+          "metadata_sha256": "c415dc88e90cabcf5206956282d199e1751a18679e920f7c9233bc46d3d73bf8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-2a20e2c59176a128": {
@@ -200442,14 +200519,89 @@
       }
     },
     "bp-473ee2dcfefd2c7f": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "dd768d24239ee232a73784c1557525166cd377d44d2918da37b9352d486994a2",
-      "reason": "The source supplies the KH consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "b709fba3cdab0bbe1fd23ae9c867c61bc3aca152096e71c5aaac6b4d8d5c232b",
+      "reason": "The source supplies the KH consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://data.opendevelopmentmekong.net/dataset/70d4e036-a784-463d-a264-f7d135141bdb/resource/7c62092c-5ed8-4fc3-82b8-eebcc34d4ee9/download/eac_annual_report_2022__00.00.2023.pdf#page=84 (Annex 2a, border purchases by voltage)",
+            "https://data.opendevelopmentmekong.net/dataset/70d4e036-a784-463d-a264-f7d135141bdb/resource/7c62092c-5ed8-4fc3-82b8-eebcc34d4ee9/download/eac_annual_report_2022__00.00.2023.pdf#page=86 (Annex 2c, domestic sent-out generation by fuel)",
+            "https://mega-first.com/wp-content/uploads/2025/05/ar_2022.pdf#page=30 (Don Sahong capacity, headpond and annual output)",
+            "https://www.information.gov.kh/articles/4154 (Don Sahong cross-border contract)",
+            "https://www.hongsapower.com/index.php?id=16&layout=page&model=cms&view=item (Hongsa original EDL contract capacity)",
+            "https://edlgen.com.la/uploads/webcast/en/EDL-Gen_Opportunity%20Day_final%202023.pdf#page=5 (Lao domestic electricity sold in 2022)",
+            "https://www.eria.org/uploads/Energy-Security-White-Paper-Lao-full-report-web.pdf#page=96 (hydro-dominated EDL supply and dedicated lignite exports to Thailand)",
+            "https://data.opendevelopmentmekong.net/dataset/7d17d706-a70d-4e7f-8db6-7dcb648ef27a/resource/6d6c3b3d-cbf0-4cfc-a0ed-2aba491dd9ac/download/edcpreparatorysurveyforphnom-penhtransmissionlineanddistributionsystemconstructionproject2012.pdf#page=199 (JICA Table 9.3, transmission loss for plan 3)",
+            "https://www.sarawakenergy.com/assets/pdf/INTERACTIVE-PDF-Sarawak-Energy-ASR2023.pdf#page=90 (2022 technical distribution loss benchmark)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 6.420160531906446e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "c480b837913bf8316621cd3e1274302e38dcb1f311883cb281e006f7a48c8fe5",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use Cambodia's recorded 2022 generation and border purchases by voltage. Medium-voltage border purchases enter distribution directly. Use native Thai and Vietnamese grid proxies and a small-headpond Don Sahong proxy estimated from contracted capacity and reported annual output. Represent remaining Lao supply with predominantly reservoir hydro and an upper-end lignite share from Hongsa's original EDL contract capacity and reported Lao domestic sales. This is not a measured residual export mix. Use native technology proxies for domestic generation and allocate it to the bulk grid in the absence of a complete split by injection voltage. Use Phnom Penh's modelled project transmission loss and Sarawak's observed technical distribution loss, not Cambodia's unseparated total reported losses. Use native grid infrastructure and split technical distribution losses by native voltage proportions. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-kh-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["market for electricity, high voltage","electricity, high voltage","KH","kilowatt hour"],"inventory_sha256": "603df97d8cbe4deb9805a4fe0c5224d8584d15b287818e7336f5b315befff860","metadata_sha256": "d46e2859cda01e74b54213c1c027a93dd1490b8d108f2537d7c92e23c6bdb923","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "KH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "603df97d8cbe4deb9805a4fe0c5224d8584d15b287818e7336f5b315befff860",
+          "metadata_sha256": "d46e2859cda01e74b54213c1c027a93dd1490b8d108f2537d7c92e23c6bdb923",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
