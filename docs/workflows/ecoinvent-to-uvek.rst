@@ -12869,6 +12869,20 @@ larger process-water exchange still needs a treatment match.
 `Qi et al., Jiangxi zinc-concentration flows, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
 `RAWCLIC zinc workbook, PR1_Zn_CN_Jiangxi_Hydro, rows 15, 21 and 24–25 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_.
 
+The Jiangxi lead and zinc concentration inventories (4618 and 5023)
+also reuse the delivered virgin hard-coal granular activated carbon
+helper. The original studies report 24.1 g per 1.50 tonnes of lead
+concentrate and 0.99 kg per 1.41 tonnes of zinc concentrate. Both
+match the workbook purchases of granular activated carbon. An
+independent sulfide-flotation study supports the use of granular
+carbon in process water. It does not establish either site's grade
+or treatment setup. The helper represents the purchased carbon, with
+generic European delivery. It does not change the quantities, add
+reactivation, or replace the separate wastewater and waste treatments.
+`Yang et al., lead concentration, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3>`_,
+`Qi et al., zinc concentration, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`Granular carbon in sulfide-flotation process water, section 3.3 <https://doi.org/10.3390/min12030279>`_.
+
 The Brazilian iron-concentration workbook (4575) records the entire
 starch dose under potato starch. Table 4.7 of Ferreira's thesis gives
 0.763 kg of maize starch and 0.404 kg of cassava starch per tonne of

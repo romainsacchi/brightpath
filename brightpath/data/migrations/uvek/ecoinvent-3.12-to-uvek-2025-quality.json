@@ -598409,6 +598409,60 @@
           ],
           "reason": "Use a virgin hard-coal granular carbon proxy for the CLIC 3650 catalyst support. The Bayer and Muñoz models specify a three kilogram coal feed per kilogram of virgin granular carbon. Use one kilogram of the native European coal mix for the retained solid and model the remaining two kilograms with native industrial coal combustion using its documented heating value. This is a burn-off emissions proxy for the activated-carbon kiln. Preserve the published process electricity and activation water, the supplemental natural-gas input and the 400 km European delivery scenario. Native coal sourcing, electricity, furnace emissions, heat recovery assumptions and final freight replace the original global producer and delivery mixture. The source market also includes reactivated carbon. This engineering foreground specifies no secondary support content, particle acceptance test, pore structure, acidity or ash limit. The proxy covers granular material production. Specific grade washing, purification and manufacturing effluent remain unspecified. Preserve the original positive mass and the separate palladium, fabrication and spent catalyst flows. The BAT4EVER gas-phase PVDF route records granular activated carbon for its VDF precursor stage. The mass matches the published activated carbon balance. The source market buys coal-based granules, including regenerated material. Use the existing reviewed virgin granular hard-coal catalyst-support proxy, not powdered lignite for air pollution control. The publication does not specify the supplier, pore grade or a reactivation cycle. Keep the recorded mass and all separate catalyst, energy and process exchanges; the proxy excludes regeneration and finished-granule delivery.",
           "recipe_id": "clic-virgin-granular-hard-coal-activated-carbon"
+        },
+        {
+          "evidence": [
+            "https://link.springer.com/article/10.1007/s11367-018-01578-3 (Yang et al., Fig. 1, 24.1 g active carbon per 1.50 t concentrate)",
+            "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR1_Pb_CN_Jiangxi row 21, CLIC 4618, publication 6819)",
+            "https://doi.org/10.3390/min12030279 (section 3.3, granular carbon in sulfide flotation process water)",
+            "https://www.calgoncarbon.com/app/uploads/DS_FILTRASORB_400_FINAL_02212025.pdf (commercial bituminous-coal granular carbon for industrial water)",
+            "Existing reviewed virgin hard-coal granule production and delivery scenario, independent foreground recipe coefficients and native UVEK inputs."
+          ],
+          "exchange_match": {
+            "amount": 1.606666666666667e-05,
+            "comment": null
+          },
+          "fingerprint": "b9044f3f6f0c7f78c1b28ba29a07cc1b634fade4acc5e48dc4dae28f2a889c99",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0294",
+              "identity": [
+                "mining and concentration of lead, concentrate",
+                "lead concentrate",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Jiangxi study lists purchased active carbon for the mining and concentration stage. Its reported mass per tonne matches the RAWCLIC worksheet, which specifies granular activated carbon. An independent sulfide-flotation study demonstrates granular carbon use for removal of residual flotation reagent from process water. Reuse the existing virgin hard-coal granule supply, including its generic European road delivery. This represents the recorded purchase, not a claim about the Jiangxi site’s actual grade, feedstock, adsorption capacity, treatment stage or haul. The historical market also includes reactivated stock. Keep the original amount and all separate water and waste treatment exchanges.",
+          "recipe_id": "clic-virgin-granular-hard-coal-activated-carbon"
+        },
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg (Qi et al., Fig. 2, 0.99 kg active carbon per 1.41 t concentrate)",
+            "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR1_Zn_CN_Jiangxi_Hydro row 20, CLIC 5023, publication 7224)",
+            "https://doi.org/10.3390/min12030279 (section 3.3, granular carbon in sulfide flotation process water)",
+            "https://www.calgoncarbon.com/app/uploads/DS_FILTRASORB_400_FINAL_02212025.pdf (commercial bituminous-coal granular carbon for industrial water)",
+            "Existing reviewed virgin hard-coal granule production and delivery scenario, independent foreground recipe coefficients and native UVEK inputs."
+          ],
+          "exchange_match": {
+            "amount": 0.000702127659574468,
+            "comment": null
+          },
+          "fingerprint": "b9044f3f6f0c7f78c1b28ba29a07cc1b634fade4acc5e48dc4dae28f2a889c99",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0699",
+              "identity": [
+                "mining and concentration of zinc concentrate in jiangxi, china",
+                "zinc concentrate",
+                "CN-JX",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Jiangxi study lists purchased active carbon for the mining and concentration stage. Its reported mass per tonne matches the RAWCLIC worksheet, which specifies granular activated carbon. An independent sulfide-flotation study demonstrates granular carbon use for removal of residual flotation reagent from process water. Reuse the existing virgin hard-coal granule supply, including its generic European road delivery. This represents the recorded purchase, not a claim about the Jiangxi site’s actual grade, feedstock, adsorption capacity, treatment stage or haul. The historical market also includes reactivated stock. Keep the original amount and all separate water and waste treatment exchanges.",
+          "recipe_id": "clic-virgin-granular-hard-coal-activated-carbon"
         }
       ],
       "witnesses": {

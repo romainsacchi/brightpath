@@ -6054,6 +6054,51 @@ def test_organometallic_pvdf_uses_reviewed_reagents_without_changing_the_recipe(
     assert not rejected.succeeded and rejected.value is other and not rejected.report.changes
 
 
+def test_jiangxi_concentrates_share_one_delivered_granular_carbon_helper():
+    rule_id = "bp-dd3e07b2dd28af80"
+    purchases = [
+        (
+            "rawclic-reviewed-0294",
+            "mining and concentration of lead, concentrate",
+            "lead concentrate",
+            "CN",
+            1.606666666666667e-05,
+        ),
+        (
+            "rawclic-reviewed-0699",
+            "mining and concentration of zinc concentrate in jiangxi, china",
+            "zinc concentrate",
+            "CN-JX",
+            0.000702127659574468,
+        ),
+    ]
+    datasets = []
+    for code, name, product, location, amount in purchases:
+        key = {"name": name, "reference product": product, "location": location, "unit": "kilogram"}
+        datasets.append(
+            {
+                **key,
+                "code": code,
+                "exchanges": [
+                    {**key, "type": "production", "amount": 1},
+                    {**rule(rule_id)["source"], "type": "technosphere", "amount": amount},
+                ],
+            }
+        )
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+    before = deepcopy(doc.data)
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == before
+    lead, zinc, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-virgin-granular-hard-coal-activated-carbon"
+    for dataset, purchase in zip((lead, zinc), purchases, strict=True):
+        converted = dataset["exchanges"][1]
+        assert converted["amount"] == purchase[-1] and converted["input"][1] == helper["code"]
+
+
 def test_gas_phase_pvdf_restores_copper_and_reuses_only_the_reviewed_carbon_grade():
     identity = {
         "name": "polyvinylidene fluoride production, gas-phase polymerisation",
