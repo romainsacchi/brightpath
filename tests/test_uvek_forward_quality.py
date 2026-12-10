@@ -9332,6 +9332,7 @@ def test_medium_voltage_grid_rejections_preserve_the_requested_geography():
         "bp-5fe15d7b5531ffd6",
         "bp-d04eb50285426fed",
         "bp-861c31642b2bf0b4",
+        "bp-2da44aa49b59c390",
         "bp-955d8965ef81b908",
         "bp-ce118b23c8f8cd5c",
         "bp-80aa08a836e8caf6",
@@ -9354,12 +9355,14 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_nepal_rail_grid,
         reviewed_oman_rail_grid,
         reviewed_rail_grid_pairs,
+        reviewed_sri_lanka_rail_grid,
     )
 
     definitions = {
         **reviewed_rail_grid_pairs(),
         **reviewed_cyprus_rail_grid(),
         **reviewed_brunei_rail_grid(),
+        **reviewed_sri_lanka_rail_grid(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
@@ -9417,6 +9420,20 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             assert not any("coal" in x["name"].lower() for x in recipe["inputs"])
         elif recipe["location"] not in {"OM", "LY", "AZ", "BH"}:
             assert sum(x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour") > 1
+            if recipe["location"] == "LK":
+                generation = {x["name"]: x["amount"] for x in recipe["inputs"] if x["unit"] == "kilowatt hour"}
+                high = 1 / (1 - 0.0279)
+                connected = 15_942.236 - 529.663 - 2.575
+                assert sum(generation.values()) == pytest.approx(high)
+                assert generation["Electricity, hard coal, at power plant"] == pytest.approx(
+                    high * 5_173.776 / connected
+                )
+                assert generation["Electricity, production mix photovoltaic, at plant"] == pytest.approx(
+                    high * 190.280 / connected
+                )
+                assert generation["Electricity, oil, at power plant"] == pytest.approx(
+                    high * (1_339.441 - 2.575 + 1_127.749) / connected
+                )
             if recipe["location"] == "TJ":
                 generation = [x for x in recipe["inputs"] if x["unit"] == "kilowatt hour"]
                 assert sum(x["amount"] for x in generation) == pytest.approx(1 / (1 - 0.035))

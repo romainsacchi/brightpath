@@ -29402,6 +29402,25 @@ estimate. Malaysian gas supply, solar and voltage loss proportions are proxies.
 Both approvals are limited to the archived rail exchanges at medium confidence.
 `Brunei first Biennial Transparency Report <https://cdn.climatepolicyradar.org/navigator/BRN/2024/brunei-darussalam-biennial-transparency-report-btr1_c05e66096b7b7f5f59009750620d4612.pdf#page=32>`__.
 
+The Sri Lankan rail purchases use the 2022 utility grid. The helpers
+exclude the reported rooftop solar category and diesel for isolated
+islands, and retain utility solar. They distinguish small hydro and
+Upper Kotmale from the other major hydro stations. Station electricity
+use is deducted once. Native UVEK plant proxies supply the measured
+generation mix, but do not reproduce Lakvijaya's imported coal or
+seawater cooling. The regulator's tariff factor approximates
+transmission loss. The remaining system loss is split using native
+Indian voltage proportions. Only the two archived purchases are
+approved, at medium confidence.
+The two fossil plant proxies emit about 0.44 kg of direct fossil CO₂
+per kWh of the reconstructed mix before grid loss. The energy authority
+reports about 0.42 kg CO₂ per kWh on its national basis. This checks
+the scale of combustion emissions only. The boundaries differ, and
+neither number is a full life-cycle score.
+`Ceylon Electricity Board, 2022 generation and loss data <https://ceb.lk/front_img/img_reports/1696388802Sales_and_Generation_Data_Book_2022.pdf#page=77>`__,
+`Public Utilities Commission, July 2022 transmission tariffs <https://www.pucsl.gov.lk/wp-content/uploads/2022/10/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-July-to-Dec-2022.pdf#page=11>`__,
+`Sri Lanka Sustainable Energy Authority, 2022 energy balance, Table 9.1 <https://www.energy.gov.lk/images/energy-balance/energy-balance-2022.pdf>`__.
+
 The Omani high- and medium-voltage rail inputs reuse the same two-stage
 design. The high-voltage helper uses the reported 2022 supply and
 transmission losses. Its most important fuel input is native Omani gas,

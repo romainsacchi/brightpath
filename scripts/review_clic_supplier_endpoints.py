@@ -18756,6 +18756,8 @@ def reviewed_clic_endpoints():
         ("bp-d04eb50285426fed", "medium", "GLO"),
         ("bp-2fbc324851105979", "high", "CH"),
         ("bp-861c31642b2bf0b4", "medium", "GLO"),
+        ("bp-bb31ec3fed7580a8", "high", "CH"),
+        ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
         ("bp-955d8965ef81b908", "medium", "GLO"),
         ("bp-e027c11eade90235", "high", "CH"),
@@ -22655,6 +22657,59 @@ def reviewed_brunei_rail_grid():
     )
 
 
+def reviewed_sri_lanka_rail_grid():
+    """Separate utility supply and plant own use in the Sri Lankan grid."""
+    # CEB monthly generation tables, GWh. Deduct CEB station use once and exclude small island diesel.
+    major_hydro = 5_364.290
+    upper_kotmale = 507.062 * major_hydro / 5_382.715
+    supply = [
+        ("Electricity, hydropower, at reservoir power plant, non alpine regions", "RER", major_hydro - upper_kotmale),
+        ("Electricity, hydropower, at run-of-river power plant with reservoir", "RER", upper_kotmale),
+        ("Electricity, hydropower, at small hydropower plant", "RER", 1_376.748),
+        ("Electricity, hard coal, at power plant", "CN", 5_173.776),
+        ("Electricity, oil, at power plant", "UCTE", 1_339.441 - 2.575 + 1_127.749),
+        ("Electricity, at wind farm", "RER", 347.217 + 375.907),
+        ("Electricity, production mix photovoltaic, at plant", "TH", 190.280),
+        ("Electricity, at cogen 1MWth, wood chips, allocation exergy", "CH", 46.657 + 0.587),
+        ("Electricity from waste, at municipal waste incineration plant", "CH", 69.920),
+    ]
+    total = fsum(gwh for _, _, gwh in supply)
+    high = 1 / (1 - 0.0279)  # PUCSL transmission loss factor used in the second-half bulk tariffs.
+    medium = ((1 / (1 - 0.088)) / high) ** (log(1.01432858410341) / log(1.01432858410341 * 1.08379133805375))
+    generation = [
+        {**_native(name, region, "kilowatt hour"), "type": "technosphere", "amount": high * gwh / total}
+        for name, region, gwh in supply
+    ]
+    return _rail_grid_alternatives(
+        "LK",
+        "Sri Lanka",
+        ("bp-bb31ec3fed7580a8", "bp-2da44aa49b59c390"),
+        generation,
+        high,
+        medium,
+        "Use recorded 2022 station output net of CEB own use and exclude small island diesel and the separately "
+        "reported rooftop solar category. The accounts do not separate rooftop self-use or identify reverse flow "
+        "to medium and high voltage. Keep utility solar. Distinguish Upper Kotmale diversion and small hydro from "
+        "the remaining major reservoir and cascade plants. Approximate unmetered IPP own use as already net in "
+        "the purchase figures, and pool utility purchases when assigning the voltage stages. The Chinese coal "
+        "plant is a process proxy for Lakvijaya, not its coal import route or seawater cooling inventory. "
+        "The European oil power mix represents liquid-fuel generation but not the actual grades or turbine share. "
+        "Wood cogeneration and municipal waste use native power references with their own allocation. "
+        "Use the tariff transmission factor as a proxy for actual transmission losses, and split the remainder "
+        "of measured system losses by native Indian distribution-stage proportions.",
+        [
+            "https://ceb.lk/front_img/img_reports/1696388802Sales_and_Generation_Data_Book_2022.pdf#page=77 "
+            "(CEB monthly generation, actual auxiliary consumption and 8.8% system loss, printed pp. 3 and 73–75)",
+            "https://www.pucsl.gov.lk/wp-content/uploads/2022/10/"
+            "DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-July-to-Dec-2022.pdf#page=11 (2.79% tariff factor)",
+            "https://www.energy.gov.lk/images/energy-balance/energy-balance-2022.pdf#page=52 "
+            "(grid and rooftop solar schemes)",
+            "https://energymin.gov.lk/index.php/portfolio/upper-kotmale/ (Upper Kotmale run-of-river design)",
+            "https://www.lhi.lk/projects-detail.php?id=7 (Lakvijaya cooling-water boundary)",
+        ],
+    )
+
+
 def reviewed_oman_rail_grid():
     """Deliver Omani 2022 electricity with its own fuel and a shared two-stage grid."""
     # MEM net electricity, including the imports within its other-sources row, MWh.
@@ -23728,6 +23783,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_rail_grid_pairs(),
         **reviewed_cyprus_rail_grid(),
         **reviewed_brunei_rail_grid(),
+        **reviewed_sri_lanka_rail_grid(),
         **reviewed_oman_rail_grid(),
         **reviewed_libya_rail_grid(),
         **reviewed_azerbaijan_rail_grid(),
