@@ -3897,7 +3897,74 @@
         "source_mass_fraction": 1,
         "target_mass_fraction": 0.15
       },
-      "reason": "Keep the recorded active NaOCl in exactly the reviewed 2040 GENESIS ionomer and RAWCLIC copper-concentration purchases. Weber’s downloadable model underlying the 2040 recipe explicitly uses a cut-off supplier counted without water. The copper author workbook specifies the active-mass market directly and retains it after version migration. Use the native UVEK 15% solution at 1/0.15 kilograms of solution per kilogram of active NaOCl. No other dose or chemical is changed. The source is a delivered US and rest-of-world membrane-cell mix. The European target uses captured chlorine and its own caustic supply up to the factory gate. Neither foreground selects the cell route as a technical requirement or specifies a supplier site. In a 16-category EF 3.1 source-market screen, final freight accounts for less than 2% in every category. This supports omitting modelled final freight for these purchases, not assuming equivalent upstream impacts or delivering European chemical to China. The 2050 GENESIS purchase stays outside this approval because its ionomer dose inherits a documented foreground scaling error. Evidence: https://zenodo.org/records/8155003 (2040 PEM fuel-cell workbook, Manufacturing row 247) | https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S2 and downloadable ecoinvent 3.3 cut-off JSON-LD Nafion model with the exact active-mass flow) | https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR16_Cu_CN_Pyro row 17) | https://zenodo.org/records/24278693 (CLIC records 4283 and 4511, exact modelled active-chemical purchases) | https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (native 15% solution, section 4.21 and Figure 25) | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference checks and source-market EF 3.1 final-freight screen.",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+            "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+            "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+            "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+          ],
+          "exchange_match": {
+            "amount": 1.5089940959677701,
+            "comment": "Input to perfluorosulfonic acid ionomer manufacture."
+          },
+          "foregrounds": [
+            {
+              "code": "e44813e536690c160df55a65826ad820",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "mass_basis": {
+            "evidence": [
+              "https://zenodo.org/records/8155003 (2040 PEM fuel-cell workbook, Manufacturing row 247)",
+              "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S2 and downloadable ecoinvent 3.3 cut-off JSON-LD Nafion model with the exact active-mass flow)",
+              "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR16_Cu_CN_Pyro row 17)",
+              "https://zenodo.org/records/24278693 (CLIC records 4283 and 4511, exact modelled active-chemical purchases)",
+              "https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (native 15% solution, section 4.21 and Figure 25)",
+              "Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference checks and source-market EF 3.1 final-freight screen.",
+              "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+              "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+              "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+              "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+            ],
+            "quantity": "kilograms of active sodium hypochlorite",
+            "source_mass_fraction": 1,
+            "target_mass_fraction": 0.15
+          },
+          "reason": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. Both GENESIS models inherit the same active sodium hypochlorite row from Weber. The existing UVEK 15% solution link represents the corrected active mass, applying the 1/0.15 conversion once.",
+          "runtime_foreground_codes": {
+            "clic-d7cec933589d4b3cbe05b478e555eaa2": "e44813e536690c160df55a65826ad820"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 2,
+              "production": 1,
+              "technosphere": 6
+            },
+            "identity": [
+              "Sodium hypochlorite, 15% in H2O, at plant",
+              "Sodium hypochlorite, 15% in H2O, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
+            "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "Keep the recorded active NaOCl in exactly the reviewed 2040 GENESIS ionomer and RAWCLIC copper-concentration purchases. Weber’s downloadable model underlying the 2040 recipe explicitly uses a cut-off supplier counted without water. The copper author workbook specifies the active-mass market directly and retains it after version migration. Use the native UVEK 15% solution at 1/0.15 kilograms of solution per kilogram of active NaOCl. No other dose or chemical is changed. The source is a delivered US and rest-of-world membrane-cell mix. The European target uses captured chlorine and its own caustic supply up to the factory gate. Neither foreground selects the cell route as a technical requirement or specifies a supplier site. In a 16-category EF 3.1 source-market screen, final freight accounts for less than 2% in every category. This supports omitting modelled final freight for these purchases, not assuming equivalent upstream impacts or delivering European chemical to China. Evidence: https://zenodo.org/records/8155003 (2040 PEM fuel-cell workbook, Manufacturing row 247) | https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S2 and downloadable ecoinvent 3.3 cut-off JSON-LD Nafion model with the exact active-mass flow) | https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR16_Cu_CN_Pyro row 17) | https://zenodo.org/records/24278693 (CLIC records 4283 and 4511, exact modelled active-chemical purchases) | https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (native 15% solution, section 4.21 and Figure 25) | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference checks and source-market EF 3.1 final-freight screen.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -269142,7 +269209,13 @@
             ]
           ],
           "role": "target"
-        }
+        },
+        {"exchange_counts":{"biosphere":12,"production":1,"technosphere":11},"identity":["1-butanol, propylene hydroformylation, at plant","1-butanol, propylene hydroformylation, at plant","RER","kilogram"],"inventory_sha256":"22ea005fbe9b5a06ab89ffd885c41cc78e134f0f77f552e87e9716b0e7f305f8","metadata_sha256":"6588f3062985e614d097ba4a2e70c3d8383ca550d11fdbd4078516bb7f5a63ad","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":5,"production":1,"technosphere":8},"identity":["Carbon disulfide, at plant","Carbon disulfide, at plant","GLO","kilogram"],"inventory_sha256":"e4cfd1245da2a43e3bad7b5861037bd5c361a45287f20e23bac9fa84d7bc4158","metadata_sha256":"9996490d2b66ad8196f4f0a40eccf9bd6f1d2d926bba72d2238fa85a6bbeeece","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CN","kilowatt hour"],"inventory_sha256":"cc50bbf88869a29a7e9a2281b396bb963fbb8e84a3775ba9bd0a01545e930522","metadata_sha256":"45eee534096f93abbdc218d3422343ff11936fb6061529271f9699659c900d68","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":19},"identity":["Natural gas, high pressure, at consumer","Natural gas, high pressure, at consumer","CN","megajoule"],"inventory_sha256":"d6a698a14f0df0e0c9100c341548d910f8ebb30d2c346cebcb9284a1730cc4d7","metadata_sha256":"444a10560571837b0337d02b8331f04c22798e4d610135a0fd6bd73b9e57bd42","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":6,"production":1,"technosphere":10},"identity":["Sodium chloride, powder, at plant","Sodium chloride, powder, at plant","RER","kilogram"],"inventory_sha256":"61dea0c85c784c619ccc9c0c00e15a10cdb7c67640415cfdc2dfb193e1e862d9","metadata_sha256":"15a8d258f1b40f9b24e4f056256a51c6d325734260ed0e33c5d0cb950f19d022","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":104,"production":1,"technosphere":30},"identity":["Treatment, sewage, to wastewater treatment, class 4","Treatment, sewage, to wastewater treatment, class 4","CH","cubic meter"],"inventory_sha256":"1b5a504f3e89e881c33da6d476089e2c4d7802a2ad9352c92634b21a449906ad","metadata_sha256":"78238abc62ac8ef6a9366087c3ef4eb0e70e2f3d9d0d59594a7244cc30d261b3","reference_outputs":[[1.0,true]],"role":"target"}
       ],
       "disposition": "keep",
       "family": "South African delivered xanthate manufacturing proxy",
@@ -269246,7 +269319,8 @@
             }
           ],
           "reason": "Tao et al. Table 2 separates ethyl and butyl xanthate at 77 and 643 g per tonne of ore. The workbook preserves their mass ratio under allocation. The Fankou operator names the two sodium salts in its sulfide circuit. Reuse the existing active-equivalent production and delivery proxy only for the separate ethyl dose. The South African liquid scenario has its own feedstocks, electricity, solution concentration and haul. It does not establish the commercial grade or actual route in Guangdong. Do not use its 40% concentration to scale the archived demand, and keep the butyl dose blocked. The replacement changed each of the 16 matched positive-input indicators by less than 0.018% at the recorded ethyl dose, with at most 0.0015% attributable to the helper haul. Direct releases and waste are excluded.",
-          "recipe_id": "clic-liquid-sodium-ethyl-xanthate-za"
+          "recipe_id": "clic-liquid-sodium-ethyl-xanthate-za",
+          "runtime_foreground_codes": {"clic-8c874d6f3c7a425ca4d12513debd7897": "rawclic-reviewed-0101"}
         },
         {
           "evidence": [
@@ -269273,7 +269347,8 @@
             }
           ],
           "reason": "Tao et al. Table 2 separates ethyl and butyl xanthate at 77 and 643 g per tonne of ore. The workbook preserves their mass ratio under allocation. The Fankou operator names the two sodium salts in its sulfide circuit. Reuse the existing active-equivalent production and delivery proxy only for the separate ethyl dose. The South African liquid scenario has its own feedstocks, electricity, solution concentration and haul. It does not establish the commercial grade or actual route in Guangdong. Do not use its 40% concentration to scale the archived demand, and keep the butyl dose blocked. The replacement changed each of the 16 matched positive-input indicators by less than 0.018% at the recorded ethyl dose, with at most 0.0015% attributable to the helper haul. Direct releases and waste are excluded.",
-          "recipe_id": "clic-liquid-sodium-ethyl-xanthate-za"
+          "recipe_id": "clic-liquid-sodium-ethyl-xanthate-za",
+          "runtime_foreground_codes": {"clic-7f8ff74331084c76a15f2aca7ca7cac3": "rawclic-reviewed-0239"}
         },
         {
           "evidence": [
@@ -269300,7 +269375,8 @@
             }
           ],
           "reason": "Tao et al. Table 2 separates ethyl and butyl xanthate at 77 and 643 g per tonne of ore. The workbook preserves their mass ratio under allocation. The Fankou operator names the two sodium salts in its sulfide circuit. Reuse the existing active-equivalent production and delivery proxy only for the separate ethyl dose. The South African liquid scenario has its own feedstocks, electricity, solution concentration and haul. It does not establish the commercial grade or actual route in Guangdong. Do not use its 40% concentration to scale the archived demand, and keep the butyl dose blocked. The replacement changed each of the 16 matched positive-input indicators by less than 0.018% at the recorded ethyl dose, with at most 0.0015% attributable to the helper haul. Direct releases and waste are excluded.",
-          "recipe_id": "clic-liquid-sodium-ethyl-xanthate-za"
+          "recipe_id": "clic-liquid-sodium-ethyl-xanthate-za",
+          "runtime_foreground_codes": {"clic-7b53583c4c9745ec8e4558e7d8c22f7a": "rawclic-reviewed-0303"}
         },
         {
           "evidence": [
@@ -269327,9 +269403,14 @@
             }
           ],
           "reason": "Tao et al. Table 2 separates ethyl and butyl xanthate at 77 and 643 g per tonne of ore. The workbook preserves their mass ratio under allocation. The Fankou operator names the two sodium salts in its sulfide circuit. Reuse the existing active-equivalent production and delivery proxy only for the separate ethyl dose. The South African liquid scenario has its own feedstocks, electricity, solution concentration and haul. It does not establish the commercial grade or actual route in Guangdong. Do not use its 40% concentration to scale the archived demand, and keep the butyl dose blocked. The replacement changed each of the 16 matched positive-input indicators by less than 0.018% at the recorded ethyl dose, with at most 0.0015% attributable to the helper haul. Direct releases and waste are excluded.",
-          "recipe_id": "clic-liquid-sodium-ethyl-xanthate-za"
+          "recipe_id": "clic-liquid-sodium-ethyl-xanthate-za",
+          "runtime_foreground_codes": {"clic-2b9dde8e8b56421da69aafbe29ff5a04": "rawclic-reviewed-0702"}
         },
-        {"evidence":["https://link.springer.com/article/10.1007/s11367-018-01578-3/figures/1 (Yang et al., lead-concentrate xanthate)","https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR1_Pb_CN_Jiangxi row 12)","https://hj.chncgri.cn/cn/article/pdf/preview/8d7effc5-4e03-470e-9e40-d66f0fe68a3f.pdf#page=5 (lead flotation ethyl xanthate, separate zinc butyl xanthate)","https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271077115428.pdf#page=25 (Jiangxi Yanshan plant local sodium ethyl production, not supplier attribution)"],"exchange_match":{"amount":6.666666666666667e-06,"comment":null},"fingerprint":"713439683896489861dde9fcd1d9475f4d552cf2f2f2cf91edf7f9828d1ace9e","foregrounds":[{"code":"rawclic-reviewed-0294","identity":["mining and concentration of lead, concentrate","lead concentrate","CN","kilogram"]}],"reason":"Yang et al. specify 10 g of a xanthate collector per 1.50 tonnes of lead concentrate. The RAWCLIC model uses sodium ethyl xanthate at that same mass. Related Chinese lead flotation uses ethyl xanthate, and a Jiangxi producer explicitly makes the sodium ethyl salt. Neither source identifies this mine’s measured formulation. Preserve the foreground’s sodium ethyl proxy and its positive active-equivalent dose, without rescaling for the liquid model. The existing South African production and freight represent the purchased reagent, not its actual origin, commercial grade or performance. Do not extend this lead approval to the separate zinc circuit, for which other xanthate collectors are documented.","recipe_id":"clic-liquid-sodium-ethyl-xanthate-za"}
+        {"evidence":["https://link.springer.com/article/10.1007/s11367-018-01578-3/figures/1 (Yang et al., lead-concentrate xanthate)","https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR1_Pb_CN_Jiangxi row 12)","https://hj.chncgri.cn/cn/article/pdf/preview/8d7effc5-4e03-470e-9e40-d66f0fe68a3f.pdf#page=5 (lead flotation ethyl xanthate, separate zinc butyl xanthate)","https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271077115428.pdf#page=25 (Jiangxi Yanshan plant local sodium ethyl production, not supplier attribution)"],"exchange_match":{"amount":6.666666666666667e-06,"comment":null},"fingerprint":"713439683896489861dde9fcd1d9475f4d552cf2f2f2cf91edf7f9828d1ace9e","foregrounds":[{"code":"rawclic-reviewed-0294","identity":["mining and concentration of lead, concentrate","lead concentrate","CN","kilogram"]}],"reason":"Yang et al. specify 10 g of a xanthate collector per 1.50 tonnes of lead concentrate. The RAWCLIC model uses sodium ethyl xanthate at that same mass. Related Chinese lead flotation uses ethyl xanthate, and a Jiangxi producer explicitly makes the sodium ethyl salt. Neither source identifies this mine’s measured formulation. Preserve the foreground’s sodium ethyl proxy and its positive active-equivalent dose, without rescaling for the liquid model. The existing South African production and freight represent the purchased reagent, not its actual origin, commercial grade or performance. Do not extend this lead approval to the separate zinc circuit, for which other xanthate collectors are documented.","recipe_id":"clic-liquid-sodium-ethyl-xanthate-za"},
+        {"evidence":["https://doi.org/10.1016/j.jclepro.2019.117833 (Tao et al., Table 2, 643 g butyl and 77 g ethyl collector per tonne of ore)","https://patents.google.com/patent/CN101823023A/zh (Fankou operator uses the two distinct sodium salts)","https://www.bidcenter.com.cn/news-323200627-1.html (Fankou tender for first-grade powder)","https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F18F9BBB19E05397BE0A0AB44A (Chinese industrial butyl xanthate product standard)","https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=34 (Ji’an isobutyl powder design, commercial mass balance and batch duration; Tables 2.6.1.5-1 and 2.9.1-1 for capacity and motor ratings)","https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Chihong theoretical sodium butyl balance permits normal or isobutyl feed; its alkali label is inconsistent with its mass and is not used)","https://www.chinaagrisci.com/EN/abstract/abstract23805.shtml (200 km domestic chemical transport scenario, not a known Fankou route)","https://zenodo.org/records/15075067/files/Cd_LCIs_BW_Final_v1.xlsx (PR2_Cd_CN_Yangtze_Hydro, row 20)","https://zenodo.org/records/24278693 (CLIC record 4425, publication 6626, exact larger collector demand)"],"exchange_match":{"amount":0.003619679198112617,"comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cd_LCIs_BW_Final_v1.xlsx / PR2_Cd_CN_Yangtze_Hydro / row 20."},"fingerprint":"d63405cd138ad417f1c8d2017d0129b7c1cf8cb711a41399b445145b96bcca2a","foregrounds":[{"code":"rawclic-reviewed-0101","identity":["mining and concentration of zinc concentrate, for cadmium supply chain","zinc concentrate","CN","kilogram"]}],"reason":"The later Fankou tender requires a commercial sodium butyl xanthate powder. Model one delivered kilogram of that grade family on the recorded purchase basis. Adapt the documented Ji’an powder mass balance as a manufacturing analogue and replace the isobutyl feed by the same mass of the normal isomer so the model does not substitute an isobutyl collector for the named butyl reagent. Use the existing reviewed dry caustic-flake model rather than feeding 50% solution directly. Estimate mixer power from nameplate power at 3.25 hours and the two documented batch sizes weighted by plant output; allow continuous rated shared exhaust fans and pumps per kilogram of the listed workshop capacity. Use a conservative direct carbon disulfide release equal to all uncharacterized raw process off-gas. This does not claim the gas is pure carbon disulfide, omit the recorded gas mass, or award a capture credit. The exhaust is collected in the design; its treated composition, scrubber consumables and residual waste are not reported. No separate powder drying is indicated. Cooling, packaging and specific waste-treatment inputs are not quantified. Add 200 km of domestic road freight as a procurement scenario. This is not a measured Fankou material assay, supplier or shipment. Preserve the reported collector purchase mass without scaling it to pure chemical. In the 16-category matched positive-input EF 3.1 screen the largest absolute change across the production, delivery and raw off-gas scenarios was 0.115% of this foreground baseline. That screen does not establish direct toxicity or full-system equivalence.","recipe_id":"clic-fankou-delivered-sodium-butyl-xanthate-powder","runtime_foreground_codes":{"clic-8c874d6f3c7a425ca4d12513debd7897":"rawclic-reviewed-0101"}},
+        {"evidence":["https://doi.org/10.1016/j.jclepro.2019.117833 (Tao et al., Table 2, 643 g butyl and 77 g ethyl collector per tonne of ore)","https://patents.google.com/patent/CN101823023A/zh (Fankou operator uses the two distinct sodium salts)","https://www.bidcenter.com.cn/news-323200627-1.html (Fankou tender for first-grade powder)","https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F18F9BBB19E05397BE0A0AB44A (Chinese industrial butyl xanthate product standard)","https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=34 (Ji’an isobutyl powder design, commercial mass balance and batch duration; Tables 2.6.1.5-1 and 2.9.1-1 for capacity and motor ratings)","https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Chihong theoretical sodium butyl balance permits normal or isobutyl feed; its alkali label is inconsistent with its mass and is not used)","https://www.chinaagrisci.com/EN/abstract/abstract23805.shtml (200 km domestic chemical transport scenario, not a known Fankou route)","https://zenodo.org/records/15075067/files/In_LCIs_BW_Final_v1.xlsx (PR2_In_CN_Yangtze_Hydro, row 20)","https://zenodo.org/records/24278693 (CLIC record 4563, publication 6764, exact larger collector demand)"],"exchange_match":{"amount":0.003619679198112617,"comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): In_LCIs_BW_Final_v1.xlsx / PR2_In_CN_Yangtze_Hydro / row 20."},"fingerprint":"d63405cd138ad417f1c8d2017d0129b7c1cf8cb711a41399b445145b96bcca2a","foregrounds":[{"code":"rawclic-reviewed-0239","identity":["mining and concentration of zinc concentrate, for indium supply chain","zinc concentrate","CN","kilogram"]}],"reason":"The later Fankou tender requires a commercial sodium butyl xanthate powder. Model one delivered kilogram of that grade family on the recorded purchase basis. Adapt the documented Ji’an powder mass balance as a manufacturing analogue and replace the isobutyl feed by the same mass of the normal isomer so the model does not substitute an isobutyl collector for the named butyl reagent. Use the existing reviewed dry caustic-flake model rather than feeding 50% solution directly. Estimate mixer power from nameplate power at 3.25 hours and the two documented batch sizes weighted by plant output; allow continuous rated shared exhaust fans and pumps per kilogram of the listed workshop capacity. Use a conservative direct carbon disulfide release equal to all uncharacterized raw process off-gas. This does not claim the gas is pure carbon disulfide, omit the recorded gas mass, or award a capture credit. The exhaust is collected in the design; its treated composition, scrubber consumables and residual waste are not reported. No separate powder drying is indicated. Cooling, packaging and specific waste-treatment inputs are not quantified. Add 200 km of domestic road freight as a procurement scenario. This is not a measured Fankou material assay, supplier or shipment. Preserve the reported collector purchase mass without scaling it to pure chemical. In the 16-category matched positive-input EF 3.1 screen the largest absolute change across the production, delivery and raw off-gas scenarios was 0.099% of this foreground baseline. That screen does not establish direct toxicity or full-system equivalence.","recipe_id":"clic-fankou-delivered-sodium-butyl-xanthate-powder","runtime_foreground_codes":{"clic-7f8ff74331084c76a15f2aca7ca7cac3":"rawclic-reviewed-0239"}},
+        {"evidence":["https://doi.org/10.1016/j.jclepro.2019.117833 (Tao et al., Table 2, 643 g butyl and 77 g ethyl collector per tonne of ore)","https://patents.google.com/patent/CN101823023A/zh (Fankou operator uses the two distinct sodium salts)","https://www.bidcenter.com.cn/news-323200627-1.html (Fankou tender for first-grade powder)","https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F18F9BBB19E05397BE0A0AB44A (Chinese industrial butyl xanthate product standard)","https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=34 (Ji’an isobutyl powder design, commercial mass balance and batch duration; Tables 2.6.1.5-1 and 2.9.1-1 for capacity and motor ratings)","https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Chihong theoretical sodium butyl balance permits normal or isobutyl feed; its alkali label is inconsistent with its mass and is not used)","https://www.chinaagrisci.com/EN/abstract/abstract23805.shtml (200 km domestic chemical transport scenario, not a known Fankou route)","https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR4_Pb_CN_Guangdong, row 20)","https://zenodo.org/records/24278693 (CLIC record 4627, publication 6828, exact larger collector demand)"],"exchange_match":{"amount":0.003315547013462642,"comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Pb_LCIs_BW_Final_v2.xlsx / PR4_Pb_CN_Guangdong / row 20."},"fingerprint":"d63405cd138ad417f1c8d2017d0129b7c1cf8cb711a41399b445145b96bcca2a","foregrounds":[{"code":"rawclic-reviewed-0303","identity":["mining and concentration of lead concentrate, zinc","lead concentrate","CN","kilogram"]}],"reason":"The later Fankou tender requires a commercial sodium butyl xanthate powder. Model one delivered kilogram of that grade family on the recorded purchase basis. Adapt the documented Ji’an powder mass balance as a manufacturing analogue and replace the isobutyl feed by the same mass of the normal isomer so the model does not substitute an isobutyl collector for the named butyl reagent. Use the existing reviewed dry caustic-flake model rather than feeding 50% solution directly. Estimate mixer power from nameplate power at 3.25 hours and the two documented batch sizes weighted by plant output; allow continuous rated shared exhaust fans and pumps per kilogram of the listed workshop capacity. Use a conservative direct carbon disulfide release equal to all uncharacterized raw process off-gas. This does not claim the gas is pure carbon disulfide, omit the recorded gas mass, or award a capture credit. The exhaust is collected in the design; its treated composition, scrubber consumables and residual waste are not reported. No separate powder drying is indicated. Cooling, packaging and specific waste-treatment inputs are not quantified. Add 200 km of domestic road freight as a procurement scenario. This is not a measured Fankou material assay, supplier or shipment. Preserve the reported collector purchase mass without scaling it to pure chemical. In the 16-category matched positive-input EF 3.1 screen the largest absolute change across the production, delivery and raw off-gas scenarios was 0.115% of this foreground baseline. That screen does not establish direct toxicity or full-system equivalence.","recipe_id":"clic-fankou-delivered-sodium-butyl-xanthate-powder","runtime_foreground_codes":{"clic-7b53583c4c9745ec8e4558e7d8c22f7a":"rawclic-reviewed-0303"}},
+        {"evidence":["https://doi.org/10.1016/j.jclepro.2019.117833 (Tao et al., Table 2, 643 g butyl and 77 g ethyl collector per tonne of ore)","https://patents.google.com/patent/CN101823023A/zh (Fankou operator uses the two distinct sodium salts)","https://www.bidcenter.com.cn/news-323200627-1.html (Fankou tender for first-grade powder)","https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F18F9BBB19E05397BE0A0AB44A (Chinese industrial butyl xanthate product standard)","https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=34 (Ji’an isobutyl powder design, commercial mass balance and batch duration; Tables 2.6.1.5-1 and 2.9.1-1 for capacity and motor ratings)","https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Chihong theoretical sodium butyl balance permits normal or isobutyl feed; its alkali label is inconsistent with its mass and is not used)","https://www.chinaagrisci.com/EN/abstract/abstract23805.shtml (200 km domestic chemical transport scenario, not a known Fankou route)","https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR2_Zn_CN_Yangtze_Hydro, row 20)","https://zenodo.org/records/24278693 (CLIC record 5026, publication 7227, exact larger collector demand)"],"exchange_match":{"amount":0.003619679198112617,"comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Zn_LCIs_BW_Final_v2.xlsx / PR2_Zn_CN_Yangtze_Hydro / row 20."},"fingerprint":"d63405cd138ad417f1c8d2017d0129b7c1cf8cb711a41399b445145b96bcca2a","foregrounds":[{"code":"rawclic-reviewed-0702","identity":["mining and concentration of zinc concentrate in guangdong, china","zinc concentrate","CN-GD","kilogram"]}],"reason":"The later Fankou tender requires a commercial sodium butyl xanthate powder. Model one delivered kilogram of that grade family on the recorded purchase basis. Adapt the documented Ji’an powder mass balance as a manufacturing analogue and replace the isobutyl feed by the same mass of the normal isomer so the model does not substitute an isobutyl collector for the named butyl reagent. Use the existing reviewed dry caustic-flake model rather than feeding 50% solution directly. Estimate mixer power from nameplate power at 3.25 hours and the two documented batch sizes weighted by plant output; allow continuous rated shared exhaust fans and pumps per kilogram of the listed workshop capacity. Use a conservative direct carbon disulfide release equal to all uncharacterized raw process off-gas. This does not claim the gas is pure carbon disulfide, omit the recorded gas mass, or award a capture credit. The exhaust is collected in the design; its treated composition, scrubber consumables and residual waste are not reported. No separate powder drying is indicated. Cooling, packaging and specific waste-treatment inputs are not quantified. Add 200 km of domestic road freight as a procurement scenario. This is not a measured Fankou material assay, supplier or shipment. Preserve the reported collector purchase mass without scaling it to pure chemical. In the 16-category matched positive-input EF 3.1 screen the largest absolute change across the production, delivery and raw off-gas scenarios was 0.115% of this foreground baseline. That screen does not establish direct toxicity or full-system equivalence.","recipe_id":"clic-fankou-delivered-sodium-butyl-xanthate-powder","runtime_foreground_codes":{"clic-2b9dde8e8b56421da69aafbe29ff5a04":"rawclic-reviewed-0702"}}
       ],
       "witnesses": {
         "source": {
@@ -322216,7 +322297,6 @@
             "amount": 5.983765801605792,
             "comment": "Input to perfluorosulfonic acid ionomer manufacture."
           },
-          "runtime_foreground_codes": {"clic-b7bff880ddb543d7b53f923f759da7c6":"91c001abef324560dbcef691fcd40243"},
           "foregrounds": [
             {
               "code": "91c001abef324560dbcef691fcd40243",
@@ -322228,7 +322308,58 @@
               ]
             }
           ],
-          "reason": "Three GENESIS 2040 ionomer branches explicitly purchase hexafluoroethane. Their scaled catalyst-layer and membrane quantities reproduce the recorded dose. Use the existing UVEK global plant-gate supply of the same modeled fluorochemical. This preserves the published material proxy but does not model ionomer synthesis in the supplier or establish a specific fluoropolymer recipe. Do not extend to the 2050 inventory, whose membrane branch has the separately documented gram to kilogram error.",
+          "reason": "Three GENESIS 2040 ionomer branches explicitly purchase hexafluoroethane. Their scaled catalyst-layer and membrane quantities reproduce the recorded dose. Use the existing UVEK global plant-gate supply of the same modeled fluorochemical. This preserves the published material proxy but does not model ionomer synthesis in the supplier or establish a specific fluoropolymer recipe.",
+          "runtime_foreground_codes": {
+            "clic-b7bff880ddb543d7b53f923f759da7c6": "91c001abef324560dbcef691fcd40243"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 7,
+              "production": 1,
+              "technosphere": 10
+            },
+            "identity": [
+              "Hexafluorethane, at plant",
+              "Hexafluorethane, at plant",
+              "GLO",
+              "kilogram"
+            ],
+            "inventory_sha256": "04839d8661477be0f7a90d516150dd34da9a90b0df16a08699c606d90e760695",
+            "metadata_sha256": "bc0d513ae2430775e2bc39a5b8b0e3ad097bf83505944929a0bbb067dca2d390",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+            "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+            "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+            "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+          ],
+          "exchange_match": {
+            "amount": 1.6095937023656215,
+            "comment": "Input to perfluorosulfonic acid ionomer manufacture."
+          },
+          "foregrounds": [
+            {
+              "code": "e44813e536690c160df55a65826ad820",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This is the same explicit hexafluoropropene proxy as in the 2040 GENESIS foreground. The native production is not a new hexafluoropropene inventory.",
+          "runtime_foreground_codes": {
+            "clic-d7cec933589d4b3cbe05b478e555eaa2": "e44813e536690c160df55a65826ad820"
+          },
           "target_witness": {
             "exchange_counts": {
               "biosphere": 7,
@@ -330410,53 +330541,6 @@
           ]
         }
       ],
-      "native_alternative": [
-        {
-          "evidence": [
-            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR rows 13, 15 and 17)",
-            "https://clic.psi.ch/datasets/refining-of-steel-3/versions/1.0.0/ (exact archived Turkish steel inventory)",
-            "https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true#page=67 (FOEN uses the native plant-gate graphite reference for the material)",
-            "Read-only exact source and native supplier checks and an EF 3.1 screen at the reviewed dose."
-          ],
-          "exchange_match": {
-            "amount": 0.000818,
-            "comment": null
-          },
-          "foregrounds": [
-            {
-              "code": "rawclic-reviewed-0286",
-              "identity": [
-                "refining of steel",
-                "steel",
-                "TR",
-                "kilogram"
-              ]
-            }
-          ],
-          "reason": "The Turkish steel workbook records a separate purchase of ungraded graphite by kilogram in addition to the anode and granular carbon. Keep its published mined-and-milled graphite proxy and the exact 0.000818 kg per kg steel. The exact source market buys milled mined graphite and carries freight. The native European plant models mined and milled graphite with its own supply and operating assumptions and omits final market delivery. It does not add electrode manufacture or assume that the steel mill uses an electrode at this row. Keep the separate anode, the granular carbon and the foreground freight unchanged. The granular carbon is not covered by this approval.",
-          "target_witness": {
-            "exchange_counts": {
-              "biosphere": 9,
-              "production": 1,
-              "technosphere": 9
-            },
-            "identity": [
-              "Graphite, at plant",
-              "Graphite, at plant",
-              "RER",
-              "kilogram"
-            ],
-            "inventory_sha256": "b7dcdf6e53447ca7698a139ce9875b4051faae15d70f8b6e029535ecd9f433c3",
-            "metadata_sha256": "d3ca92d9854842f0f5aaec0d9b94b94c16db7887d98a7abe60e1260d3b130005",
-            "reference_outputs": [
-              [
-                1.0,
-                true
-              ]
-            ]
-          }
-        }
-      ],
       "reason": "The CLIC ferroboron inventory specifies native graphite as a bulk carbon proxy for the combined reductant and electrode demand. Use the native European model for milled graphite, preserving the positive mass. Its mining and milling assumptions differ from the global market, and it excludes finished graphite delivery. Read-only screening found that this freight contributes materially at supplier level and has a small effect on the ferroboron inventory's background. The model uses a generic graphite supply and does not describe grade-specific electrode fabrication. The neodymium and praseodymium electrolysis inventories similarly combine the consumed carbon and their graphite pot allowance. Use the same milled graphite proxy for that bulk input. Neither inventory gives a separate fabrication workload or specifies a graphite delivery route. The Norwegian RAWCLIC use restores the original European plant-gate graphite proxy for graphite electrodes. Keep the graphite mass and the separate furnace reductants. The Chinese metallurgical-silicon inventory buys generic graphite by mass and separately specifies a manufactured anode. Use native milled graphite for the generic material. Keep its mass, the separate anode and the other solid carbon charges. Native mining and milling and the omission of generic delivery differ from the archived supplier. The Inconel-type and Crofer-type recipes book graphite as the trace elemental carbon charge per kilogram of alloy. The shared lanthanum electrolysis inventory uses it as a consumed carbon reagent and records the reaction carbon dioxide separately. These engineering recipes buy generic carbon material and do not purchase machined graphite hardware. Use the same native milled graphite proxy by positive kilogram, with native mining and milling and no separately modelled final delivery. Keep the archived quantities, modelled metal retention, forming operations and direct releases. The six Rönnskär allocations use the primary study's natural-graphite mass proxy for electrodes. The native milled graphite preserves this stated proxy and keeps the separate electrode-paste demand. Apply the native mining and milling assumptions at the plant gate. The three RAWCLIC ferrochromium variants explicitly buy generic graphite as a mass proxy for the NETL electrode paste. Reuse native milled graphite to preserve that material proxy and its positive mass. The foreground retains the separate furnace reductants. The native graphite uses its own mining and milling and does not include paste binder or electrode fabrication. The Yang et al. and TianGong electrolysis inventory specifies a separate graphite powder purchase. Use the existing milled graphite reference by kilogram, with the native production assumptions and plant-gate delivery boundary. The separately modelled anodes remain distinct. The BAT4EVER low nickel matte variant and RAWCLIC global nickel matte buy the same unspecified graphite material by kilogram. The GENESIS 2040 and 2050 fuel-cell layer recipes buy graphite as layer material and explicitly use a separate graphite row as a mass proxy for the microporous layer, with PTFE reinforcement accounted for separately. Native milled graphite preserves these material purchases and their existing mass basis. It uses European at-plant production in place of global market supply. Finished layer production stays with the foreground's model. The titanium sponge and chloride-pigment consumers have exact finished-electrode alternatives. Do not use the native raw graphite approval for these two exchanges.",
       "recipe_alternative": [
         {
@@ -330515,6 +330599,35 @@
           ],
           "reason": "The Gao titanium-sponge inventory names a finished graphite electrode at 66.9 kg per tonne of sponge. This matches the archived high-titania slag exchange exactly. Represent the purchased graphite as finished synthetic furnace electrodes using the already-reviewed manufacturing recipe at the factory gate, not mined graphite powder or a battery anode. Its Indian utilities, binder proxy and manufacturing loss assumptions are not site-specific. Preserve the reported mass and leave separate coke, pitch, freight, furnace operation and use-phase releases as recorded. Do not add final delivery or electrodes used in the furnace as a second consumption.",
           "recipe_id": "clic-araxa-furnace-graphite-electrode"
+        },
+        {
+          "evidence": [
+            "https://www.bilecikdemircelik.com.tr/wp-content/uploads/2021/02/Lifecycle-Assessment-of-Steel-Rebar-Production-with-Induction-Mleting-Furnace-Case-study-in-Turkey..pdf#page=3 (Özdemir et al., Table 2, induction-melted steel billet; https://doi.org/10.1061/(ASCE)HZ.2153-5515.0000385)",
+            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, rows 10–21)",
+            "https://zenodo.org/records/24278693 (CLIC 4610, publication 6811)",
+            "https://graphiteindia.com/esg_backoffice/documents/synthetic%20graphite%20electrode%20lca%20april%202024-2654d1a3172507938864847314011053639.pdf (industrial electrode manufacturing, forming, baking and graphitisation)"
+          ],
+          "exchange_match": {
+            "amount": 0.000818,
+            "comment": null
+          },
+          "fingerprint": "4d80e0e07dcb1cbc5decdf31ffad79af5fec08c3008d3ac001dcb488c8421dd5",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0286",
+              "identity": [
+                "refining of steel",
+                "steel",
+                "TR",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Özdemir et al. Table 2 names a finished graphite electrode, separate from carbon black and the aluminium electrode. The 0.818 g archived graphite charge equals the 0.8 g primary figure after applying the same 1.0225 scale factor as the neighbouring 0.818 kWh power and 8.18 g alloy charges. Use the already reviewed finished electrode recipe instead of milled graphite. Keep the archived quantity and separate freight. Its Indian manufacturing process is a proxy and does not establish the billet plant's graphite grade or producer.",
+          "recipe_id": "clic-araxa-furnace-graphite-electrode",
+          "runtime_foreground_codes": {
+            "clic-c07b377be85c4542bb66e62658673106": "rawclic-reviewed-0286"
+          }
         }
       ],
       "witnesses": {
@@ -546597,7 +546710,10 @@
         "https://clic.psi.ch/datasets/electrolyzer-production-1mwe-pem-stack/versions/1.0.1/ (both published carbon black exchanges, 4.5 kg each)",
         "https://doi.org/10.1016/j.est.2021.102759 (PEM stack inventory)",
         "https://dechema.de/Themen/Studien%2Bund%2BPositionspapiere/2025%2B16%2BRessourcenverf%25C3%25BCgbarkeit%2Bund%2BRohstoffbedarf%2Bf%25C3%25BCr%2BNet%2BZero%2BAviation-p-20468560/_/Raw%20Material%20Demand%20and%20Availability%20for%20Net-Zero%20Aviation.pdf (Table 32, 9 kg carbon black in the Gerloff model)",
-        "https://mediatum.ub.tum.de/doc/1537972/1537972.pdf (Table 2, 9 kg labelled activated carbon in the earlier model)"
+        "https://mediatum.ub.tum.de/doc/1537972/1537972.pdf (Table 2, 9 kg labelled activated carbon in the earlier model)",
+        "https://www.bilecikdemircelik.com.tr/wp-content/uploads/2021/02/Lifecycle-Assessment-of-Steel-Rebar-Production-with-Induction-Mleting-Furnace-Case-study-in-Turkey..pdf#page=3 (Özdemir et al., Table 2, induction-melted steel billet; https://doi.org/10.1061/(ASCE)HZ.2153-5515.0000385)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, rows 10–21)",
+        "https://zenodo.org/records/24278693 (CLIC 4610, publication 6811)"
       ],
       "foregrounds": [
         {"code": "012b4b0b3d801d8ec9799253dbe62d14","identity": ["anode production, NMMT, with fossil based precursor, for SIB battery","anode, NMMT, with fossil based precursor","RER","kilogram"]
@@ -546703,9 +546819,11 @@
         {"code": "rawclic-reviewed-0699","identity": ["mining and concentration of zinc concentrate in jiangxi, china","zinc concentrate","CN-JX","kilogram"]
         },
         {"code": "ab894f17faa765ca6bb8fad00a9eee70","identity": ["electrolyzer production, 1MWe, PEM, stack","electrolyzer, 1MWe, PEM, Stack","RER","unit"]
-        }
+        },
+        {"code": "rawclic-reviewed-0286", "identity": ["refining of steel", "steel", "TR", "kilogram"]},
+        {"code": "clic-c07b377be85c4542bb66e62658673106", "identity": ["refining of steel", "steel", "TR", "kilogram"]}
       ],
-      "reason": "Mori et al. specify general-purpose furnace carbon black in the PEM stack. The related UVEK PEM stack names the native oil-derived carbon black plant for this bulk input. Keep the positive mass recorded in CLIC. The historic native inventory uses estimated production and emissions data, uses its own raw-material supply and leaves finished carbon-black delivery outside the plant gate. The six reviewed sodium-ion battery electrodes use a separately recorded dry conductive carbon black addition. Their archived additive-to-active-material ratios match the published workbook, including the two NVPF electrodes with different archived batch sizes. The publication identifies Super C65, which is documented as a commercial furnace black. The source market already uses a generic furnace-black proxy. UVEK's oil-furnace production preserves that modelling choice and the absolute recorded mass. Its older manufacturing and emissions estimates omit finished-product delivery and do not describe Super C65-specific purity, surface area or finishing. Keep active material, binder and electrode manufacture in their separate foreground exchanges. The reviewed tungsten carbide inventory uses bulk carbon black as the carbon-bearing reagent for carburisation and residual oxygen removal. Use the existing UVEK furnace-black plant for the generic reagent and preserve the archive's stoichiometric quantity. The archive specifies no carbon black grade or supplier route. Native manufacturing and emissions assumptions differ and the plant-gate proxy omits finished-product freight, which affects land use, eutrophication and cancer toxicity in the source screen. The US tungsten carbide powder process purchases bulk carbon black by mass from the same global market. The native furnace-black plant supplies generic industrial reagent and retains the published demand. The producer's technology, emissions and freight boundaries differ. The existing source market delivery screen flagged land use, eutrophication and cancer toxicity. The US merchant hydrogen requirement remains separately scoped. The additional CLIC material recipes buy generic carbon black by mass for battery and coating formulations, gasket filler, electronic encapsulation and ink, or metallurgical operations. The reviewed links use the existing oil-furnace carbon black production as the bulk material proxy. Preserve the archived charges and the separate manufacturing, formulation, fuel and waste exchanges. The native plant has historical, uncertain emissions estimates and excludes market delivery. The substitution preserves the modeled material basis and uses a generic furnace grade for the reviewed formulations. The published Gerloff-based PEM electrolyzer stack uses two separate 4.5 kg generic carbon black inputs alongside its individual metal catalysts. The earlier Bareiss inventory calls the same total mass activated carbon. This approval preserves the material chosen in the released CLIC model and uses the same UVEK bulk oil-furnace carbon black. Its inventory gives no catalyst-support grade specification and ends before finished-material delivery.",
+      "reason": "Mori et al. specify general-purpose furnace carbon black in the PEM stack. The related UVEK PEM stack names the native oil-derived carbon black plant for this bulk input. Keep the positive mass recorded in CLIC. The historic native inventory uses estimated production and emissions data, uses its own raw-material supply and leaves finished carbon-black delivery outside the plant gate. The six reviewed sodium-ion battery electrodes use a separately recorded dry conductive carbon black addition. Their archived additive-to-active-material ratios match the published workbook, including the two NVPF electrodes with different archived batch sizes. The publication identifies Super C65, which is documented as a commercial furnace black. The source market already uses a generic furnace-black proxy. UVEK's oil-furnace production preserves that modelling choice and the absolute recorded mass. Its older manufacturing and emissions estimates omit finished-product delivery and do not describe Super C65-specific purity, surface area or finishing. Keep active material, binder and electrode manufacture in their separate foreground exchanges. The reviewed tungsten carbide inventory uses bulk carbon black as the carbon-bearing reagent for carburisation and residual oxygen removal. Use the existing UVEK furnace-black plant for the generic reagent and preserve the archive's stoichiometric quantity. The archive specifies no carbon black grade or supplier route. Native manufacturing and emissions assumptions differ and the plant-gate proxy omits finished-product freight, which affects land use, eutrophication and cancer toxicity in the source screen. The US tungsten carbide powder process purchases bulk carbon black by mass from the same global market. The native furnace-black plant supplies generic industrial reagent and retains the published demand. The producer's technology, emissions and freight boundaries differ. The existing source market delivery screen flagged land use, eutrophication and cancer toxicity. The US merchant hydrogen requirement remains separately scoped. The additional CLIC material recipes buy generic carbon black by mass for battery and coating formulations, gasket filler, electronic encapsulation and ink, or metallurgical operations. The reviewed links use the existing oil-furnace carbon black production as the bulk material proxy. Preserve the archived charges and the separate manufacturing, formulation, fuel and waste exchanges. The native plant has historical, uncertain emissions estimates and excludes market delivery. The substitution preserves the modeled material basis and uses a generic furnace grade for the reviewed formulations. The published Gerloff-based PEM electrolyzer stack uses two separate 4.5 kg generic carbon black inputs alongside its individual metal catalysts. The earlier Bareiss inventory calls the same total mass activated carbon. This approval preserves the material chosen in the released CLIC model and uses the same UVEK bulk oil-furnace carbon black. Its inventory gives no catalyst-support grade specification and ends before finished-material delivery. The exact corrected Turkish billet purchase restores carbon black named in Özdemir et al. Table 2. Keep its original kilograms and separate freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for carbon black","carbon black","GLO","kilogram"],"inventory_sha256": "efe55cf5745bfb0dce0f3d738af565efc2150c12e00d7fbe98c38d3840d82405","metadata_sha256": "50f9045a494d81d52090e6810d4a8a9ee1928de5ee3987c669aaf3bfc3256825","reference_outputs": [[1.0,true]]
         },
@@ -615532,15 +615650,6 @@
           ]
         },
         {
-          "code": "e44813e536690c160df55a65826ad820",
-          "identity": [
-            "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-            "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-            "RER",
-            "unit"
-          ]
-        },
-        {
           "code": "rawclic-reviewed-0046",
           "identity": [
             "refining of liquid aluminium, electrolytic",
@@ -615920,6 +616029,54 @@
             ],
             "inventory_sha256": "12b10e56d3f26c30052e037e6fd97857d5383e0748b2e89ae518912e33b1e31e",
             "metadata_sha256": "e52ee82e48f0f313b636422f736f3a102b724872643f95e9bcef51f6fa6fcfe6",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+            "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+            "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+            "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+          ],
+          "exchange_match": {
+            "amount": 0.05532978351881823,
+            "comment": "Input to perfluorosulfonic acid ionomer manufacture."
+          },
+          "foregrounds": [
+            {
+              "code": "e44813e536690c160df55a65826ad820",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This preserves the dense soda ash input and its existing native supplier.",
+          "runtime_foreground_codes": {
+            "clic-d7cec933589d4b3cbe05b478e555eaa2": "e44813e536690c160df55a65826ad820"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 7,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Sodium carbonate from ammonium chloride production, at plant",
+              "Sodium carbonate from ammonium chloride production, at plant",
+              "GLO",
+              "kilogram"
+            ],
+            "inventory_sha256": "9ff79635b16065e9e3bc1c8509d19c92434ab76313c28c9f9bf4e0b350480d0d",
+            "metadata_sha256": "21e92d945df5bf32a3896d1cb06d45fcc0577bcd6a39675d6ead82ea12034e2c",
             "reference_outputs": [
               [
                 1.0,

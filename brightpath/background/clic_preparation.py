@@ -66,6 +66,15 @@ def _index_reviews(proof, keys=("background_supplier_corrections", "inactive_bac
     return indexed
 
 
+def _runtime_supplier_corrections(proof):
+    return (
+        link
+        for review in proof.get("foreground_supplier_corrections", ())
+        if review.get("premise_runtime") is True
+        for link in review["links"]
+    )
+
+
 def reviewed_clic_market_links():
     """Return exact archive links approved for runtime foreground resolution."""
     proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
@@ -74,23 +83,27 @@ def reviewed_clic_market_links():
         for review in proof.get("foreground_market_reviews", ())
         if review.get("premise_runtime") is True
         for link in review["links"]
-    )
+    ) + tuple({**link, "use_published_producer": True} for link in _runtime_supplier_corrections(proof))
 
 
 @lru_cache(maxsize=1)
-def _reviewed_producer_grade_pairs():
+def _reviewed_producer_pairs():
     proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
-    return frozenset(
+    grade_pairs = frozenset(
         (tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
         for review in proof.get("foreground_market_reviews", ())
         if review.get("use_published_producer") is True and review.get("verified_reference_grade") is True
         for link in review["links"]
     )
+    return grade_pairs.union(
+        (tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+        for link in _runtime_supplier_corrections(proof)
+    )
 
 
 def matches_reviewed_clic_producer(archived, target):
-    """Check the reference basis of a producer or explicitly reviewed market."""
-    if (archived, target) in _reviewed_producer_grade_pairs():
+    """Check the reference basis of a producer or explicitly reviewed correction."""
+    if (archived, target) in _reviewed_producer_pairs():
         return bool(target[2]) and archived[3] == target[3]
     return (
         archived[0].startswith("market for ")

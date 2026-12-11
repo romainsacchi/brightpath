@@ -3,6 +3,234 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for hexafluoroethane",
+        "hexafluoroethane",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1496.244561091383,
+      "corrected_amount": 1.6095937023656215,
+      "basis": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This is the same explicit hexafluoropropene proxy as in the 2040 GENESIS foreground. The native production is not a new hexafluoropropene inventory.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 19,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+          "supplier_identity": [
+            "market for hexafluoroethane",
+            "hexafluoroethane",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for soda ash, dense",
+        "soda ash, dense",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 51.4334067875163,
+      "corrected_amount": 0.05532978351881823,
+      "basis": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This preserves the dense soda ash input and its existing native supplier.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 43,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+          "supplier_identity": [
+            "market for soda ash, dense",
+            "soda ash, dense",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium hypochlorite, without water, in 15% solution state",
+        "sodium hypochlorite, without water, in 15% solution state",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1402.729276023172,
+      "corrected_amount": 1.5089940959677701,
+      "basis": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. Both GENESIS models inherit the same active sodium hypochlorite row from Weber. The existing UVEK 15% solution link represents the corrected active mass, applying the 1/0.15 conversion once.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 45,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+          "supplier_identity": [
+            "market for sodium hypochlorite, without water, in 15% solution state",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfur trioxide",
+        "sulfur trioxide",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 233.7882126705286,
+      "corrected_amount": 0.2514990159946283,
+      "basis": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This preserves the sulfur trioxide input and its existing native supplier.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 47,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+          "supplier_identity": [
+            "market for sulfur trioxide",
+            "sulfur trioxide",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for activated carbon, granular",
+        "activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Özdemir et al. Table 2 names carbon black at 1.3 kg per tonne of billet. The workbook copies that exact dose, the reported limestone and aluminium electrode quantities, and the ferrosilicon charge. Restore the carbon black purchase without changing its kilograms. Use the existing generic oil-furnace carbon black at the plant gate. The original Table 2 lists a 200 km supply route. The workbook retains separate aggregate road freight, so this conversion does not add a second carbon black freight leg or change the aggregate. The native process has its own feedstock and estimated emissions; do not infer a Turkish supplier or a specific carbon black grade.",
+      "evidence": [
+        "https://www.bilecikdemircelik.com.tr/wp-content/uploads/2021/02/Lifecycle-Assessment-of-Steel-Rebar-Production-with-Induction-Mleting-Furnace-Case-study-in-Turkey..pdf#page=3 (Özdemir et al., Table 2, induction-melted steel billet; https://doi.org/10.1061/(ASCE)HZ.2153-5515.0000385)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, rows 10–21)",
+        "https://zenodo.org/records/24278693 (CLIC 4610, publication 6811)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4610,
+          "consumer_publication": 6811,
+          "exchange_index": 6,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0286",
+            "identity": [
+              "refining of steel",
+              "steel",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "supplier_identity": [
+            "market for carbon black",
+            "carbon black",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_code_aliases": [
+            "clic-c07b377be85c4542bb66e62658673106"
+          ]
+        }
+      ],
+      "archived_amount": 0.0013
+    },
+    {
+      "archived_identity": [
         "market for scrap copper",
         "scrap copper",
         "RoW",
@@ -3568,6 +3796,43 @@
   ],
   "foreground_supplier_corrections": [
     {
+      "premise_runtime": true,
+      "basis": "Chen et al. Table 1 names sodium metabisulfite (disodium disulphite). The archived reagent mass is 0.18 kg per tonne of ore divided by the 0.00173 kg of refined gold reported per tonne. Reuse the same verified CLIC sodium metabisulfite supplier as the Tongxiang and BAT4EVER cases without changing the reagent mass. This does not resolve the separate sulfuric acid credit.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR1_Au_CN_Qinghai, row 13)",
+        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1, sodium metabisulfite, and section 4.4, measured gold yield)",
+        "https://echa.europa.eu/substance-information/-/substanceinfo/100.028.794 (CAS 7681-57-4)",
+        "https://clic.psi.ch/datasets/disodium-disulphite/versions/1.0.0/"
+      ],
+      "links": [
+        {
+          "consumer_id": 4521,
+          "consumer_publication": 6722,
+          "exchange_index": 4,
+          "archived_identity": [
+            "market for sodium sulfite",
+            "sodium sulfite",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_amount": 104.0462427745665,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "supplier_id": 1819,
+          "supplier_publication": 1819,
+          "supplier_key": [
+            "cobalt",
+            "5a0052767426e8f544277207c59a34a9"
+          ],
+          "supplier_identity": [
+            "disodium disulphite",
+            "disodium disulphite",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
       "basis": "The first Tongxiang generic chemical dose matches the historical P204 solvent extractant purchase relative to the separately recorded limestone. The existing CLIC Chinese production inventory supplies P204 by kilogram for solvent extraction. Preserve the published mass and the separate P507 and freight exchanges. The recorded study gives no specific P204 producer or grade.",
       "evidence": [
         "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 4 and section 2.3.1)",
@@ -4906,6 +5171,236 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for tetrafluoroethane, R134a",
+        "tetrafluoroethane, R134a",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 2.444872718278094,
+      "archived_amount_sign": 1,
+      "basis": "The five workbook leaves reproduce the combined archive quantity but not a single product. Weber specifies tetrafluoroethylene monomer for the three 1.30 kg PFSA precursor rows, not R134a. GENESIS Manufacturing Table 6.1 places the two 0.007 kg HFC-134a rows in PTFE manufacturing emissions, not in the purchased feedstock section. Restore separate monomer supply and elementary releases before conversion. Unchanged refrigerant supply would add the wrong background burden and omit the emissions.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (Medium-term PEM engineering workbook, Manufacturing Table 6.1 row 383)",
+        "https://zenodo.org/records/8155003 (Medium-term assembled PEMFC workbook, three PFSA and two PTFE leaves)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Supporting Information Table S2, TFE monomer)",
+        "https://zenodo.org/records/24278693 (CLIC 4283, publication 6484)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4283,
+          "consumer_publication": 6484,
+          "exchange_index": 49,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture and polytetrafluoroethylene manufacture.",
+          "runtime_owner": {
+            "code": "91c001abef324560dbcef691fcd40243",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-b7bff880ddb543d7b53f923f759da7c6"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for tetrafluoroethane, R134a",
+        "tetrafluoroethane, R134a",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 607.9641566853198,
+      "archived_amount_sign": 1,
+      "basis": "The five workbook leaves reproduce the combined archive quantity but not a single product. Weber specifies tetrafluoroethylene monomer for the three 1.30 kg PFSA precursor rows, not R134a. GENESIS Manufacturing Table 6.1 places the two 0.007 kg HFC-134a rows in PTFE manufacturing emissions, not in the purchased feedstock section. Restore separate monomer supply and elementary releases before conversion. Unchanged refrigerant supply would add the wrong background burden and omit the emissions. The 2050 membrane contributions also need grams-to-kilograms correction while catalyst and diffusion-layer contributions stay unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (Long-term PEM engineering workbook, Manufacturing Table 6.1 row 380)",
+        "https://zenodo.org/records/8250228 (Long-term assembled PEMFC workbook, three PFSA and two PTFE leaves)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Supporting Information Table S2, TFE monomer)",
+        "https://zenodo.org/records/24278693 (CLIC 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 49,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture and polytetrafluoroethylene manufacture.",
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -30.28878611283515,
+      "basis": "Andrae et al. Table S4 lists acid output separately from purchased acid and assigns the output zero economic allocation. The archived negative market amount reproduces the output on the same allocated basis as the iron input, but models an avoided-production credit. The cited table does not give a displaced supplier or justify combining its allocation with substitution. Keep the credit unresolved until the foreground accounting is reconciled. The existing separate positive reagent approval is unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR12_Au_AU, row 10)",
+        "https://doi.org/10.1021/es0709829.s001 (Table S4, separate acid input and zero-allocation output)",
+        "https://zenodo.org/records/24278693 (record 4543, publication 6744)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4543,
+          "consumer_publication": 6744,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR12_Au_AU / row 10.\nB11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR12_Au_AU / row 10.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0219",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-0b5ead224ad3439c983beeff78404f3d"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -377.2229772294493,
+      "basis": "Andrae et al. Table S5 lists acid output separately from purchased acid and assigns the output zero economic allocation. The archived negative market amount reproduces the output on the same allocated basis as the iron input, but models an avoided-production credit. The cited table does not give a displaced supplier or justify combining its allocation with substitution. Keep the credit unresolved until the foreground accounting is reconciled. The existing separate positive reagent approval is unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR13_Au_ZA, row 10)",
+        "https://doi.org/10.1021/es0709829.s001 (Table S5, separate acid input and zero-allocation output)",
+        "https://zenodo.org/records/24278693 (record 4545, publication 6746)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4545,
+          "consumer_publication": 6746,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR13_Au_ZA / row 10.\nB11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR13_Au_ZA / row 10.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0221",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "ZA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-60c4908c305b457e83f83c4a54c5b965"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.3930637102778176,
+      "basis": "Andrae et al. Table S4 lists acid output separately from purchased acid and assigns the output zero economic allocation. The archived negative market amount reproduces the output on the same allocated basis as the iron input, but models an avoided-production credit. The cited table does not give a displaced supplier or justify combining its allocation with substitution. Keep the credit unresolved until the foreground accounting is reconciled. The existing separate positive reagent approval is unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Ag_LCIs_BW_Final_v2.xlsx (PR2_Ag_AU, row 10)",
+        "https://doi.org/10.1021/es0709829.s001 (Table S4, separate acid input and zero-allocation output)",
+        "https://zenodo.org/records/24278693 (record 4942, publication 7143)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4942,
+          "consumer_publication": 7143,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ag_LCIs_BW_Final_v2.xlsx / PR2_Ag_AU / row 10.\nB11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Ag_LCIs_BW_Final_v2.xlsx / PR2_Ag_AU / row 10.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0618",
+            "identity": [
+              "mining, concentration, production and refining of silver",
+              "silver, refined",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-b913d685e8514c89b504274b3a5f7414"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -26531.79190751445,
+      "basis": "The RAWCLIC worksheet explicitly adds a co-produced sulfuric acid substitution credit. Chen et al. Table 1 does not identify that output, a displaced producer or the credit quantity. At the worksheet normalization this row implies 45.9 kg of acid per tonne of ore, but that arithmetic does not verify the output. Reconcile the acid yield, displaced supplier and reference basis of 1.73 grams of gold per tonne of ore before applying a credit.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR1_Au_CN_Qinghai, row 24)",
+        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.4, ore throughput and gold yield)",
+        "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4521,
+          "consumer_publication": 6722,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR1_Au_CN_Qinghai / row 24.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0197",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-68add5a4e72d499f94a86c1c2809416d"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for dimethyl carbonate",
         "dimethyl carbonate",
         "GLO",
@@ -5439,111 +5934,6 @@
         "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1, Table C.1, electrolytic manganese metal inventory)",
         "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN row 20)",
         "https://zenodo.org/records/24278693 (CLIC record 4682, publication 6883)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for sodium cyanide",
-        "sodium cyanide",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 260.1156069364162,
-      "links": [
-        {
-          "consumer_id": 4521,
-          "consumer_publication": 6722,
-          "exchange_index": 3,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0197",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "basis": "The worksheet quantity is reproduced by dividing the reported ore-throughput dose by 0.00173 kg, but Chen et al. report 1.73 grams of gold per tonne of ore, or 0.00000173 kg. Check the joint foreground normalization against one kilogram of refined gold before using this supplier. Preserve the published inventory amounts pending that review.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (Au_LCIs_BW_Final_v3.xlsx, PR1_Au_CN_Qinghai row 12)",
-        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.1, 1.73 g gold per tonne of ore)",
-        "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market group for electricity, medium voltage",
-        "electricity, medium voltage",
-        "CN",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 50942.1965317919,
-      "links": [
-        {
-          "consumer_id": 4521,
-          "consumer_publication": 6722,
-          "exchange_index": 6,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0197",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "basis": "The worksheet quantity is reproduced by dividing the reported ore-throughput dose by 0.00173 kg, but Chen et al. report 1.73 grams of gold per tonne of ore, or 0.00000173 kg. Check the joint foreground normalization against one kilogram of refined gold before using this supplier. Preserve the published inventory amounts pending that review.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (Au_LCIs_BW_Final_v3.xlsx, PR1_Au_CN_Qinghai row 15)",
-        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.1, 1.73 g gold per tonne of ore)",
-        "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "treatment of municipal solid waste, sanitary landfill",
-        "municipal solid waste",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "archived_amount": -44.62427745664741,
-      "links": [
-        {
-          "consumer_id": 4521,
-          "consumer_publication": 6722,
-          "exchange_index": 13,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0197",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "basis": "The worksheet quantity is reproduced by dividing the reported ore-throughput dose by 0.00173 kg, but Chen et al. report 1.73 grams of gold per tonne of ore, or 0.00000173 kg. Check the joint foreground normalization against one kilogram of refined gold before using this supplier. Preserve the published inventory amounts pending that review.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (Au_LCIs_BW_Final_v3.xlsx, PR1_Au_CN_Qinghai row 22)",
-        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.1, 1.73 g gold per tonne of ore)",
-        "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
       ]
     },
     {
@@ -9441,40 +9831,6 @@
     },
     {
       "archived_identity": [
-        "market for sodium hypochlorite, without water, in 15% solution state",
-        "sodium hypochlorite, without water, in 15% solution state",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount": 1402.729276023172,
-      "archived_amount_sign": 1,
-      "basis": "The GENESIS 2050 engineering workbook gives 0.25 g PFSA and 0.0125 g PTFE per membrane. The assembled workbook copies both numbers into PEMFC Q175 and Q176 as kilograms, unlike the 2040 formulas. The archived 2050 process retains the resulting excess. The PFSA demand reproduces the archived sodium hypochlorite, hexafluoroethane, sulfur trioxide and soda ash quantities exactly. Correct both source formula references and re-expand the affected membrane branches, retaining separate catalyst-layer PFSA and other PTFE uses. Do not divide the flattened totals by 1,000. Recover the sodium hypochlorite concentration basis separately.",
-      "links": [
-        {
-          "consumer_id": 4301,
-          "consumer_publication": 6502,
-          "exchange_index": 45,
-          "runtime_owner": {
-            "code": "e44813e536690c160df55a65826ad820",
-            "identity": [
-              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/8155003 (2050 PEM fuel cell engineering workbook, Manufacturing Table 6, G321:H322)",
-        "https://zenodo.org/records/8250228 (assembled 2050 PEMFC workbook, PEMFC rows 13, 25, 51, 77, 94, 134–140, 161 and 175–176; compare 2040 rows 178–179)",
-        "https://zenodo.org/records/24278693 (CLIC 4301, publication 6502; compare CLIC 4283)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for chlorodifluoromethane",
         "chlorodifluoromethane",
         "RoW",
@@ -9482,7 +9838,7 @@
       ],
       "archived_amount": 31.21401399832074,
       "archived_amount_sign": 1,
-      "basis": "The GENESIS 2050 engineering workbook gives 0.25 g PFSA and 0.0125 g PTFE per membrane. The assembled workbook copies both numbers into PEMFC Q175 and Q176 as kilograms, unlike the 2040 formulas. The archived 2050 process retains the resulting excess. The PFSA demand reproduces the archived sodium hypochlorite, hexafluoroethane, sulfur trioxide and soda ash quantities exactly. Correct both source formula references and re-expand the affected membrane branches, retaining separate catalyst-layer PFSA and other PTFE uses. Do not divide the flattened totals by 1,000. Recover the sodium hypochlorite concentration basis separately.",
+      "basis": "The GENESIS 2050 engineering workbook gives 0.0125 g PTFE per membrane. The assembled workbook treats this as kilograms. Its combined chlorodifluoromethane exchange also includes direct PTFE manufacturing emissions, including CFC-11 and CFC-12, folded into the precursor purchase. Re-expand the membrane branch and separate the purchased chlorodifluoromethane from the emissions before choosing a supplier. The diffusion-layer PTFE quantities are unaffected.",
       "links": [
         {
           "consumer_id": 4301,
@@ -9498,7 +9854,10 @@
             ],
             "source_version": "3.12"
           },
-          "archived_database": "ecoinvent-3.12-cutoff"
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ]
         }
       ],
       "evidence": [
@@ -11260,39 +11619,6 @@
           },
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": 51268.3650906928
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for activated carbon, granular",
-        "activated carbon, granular",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The workbook gives no use for the 1.3 g of granular activated carbon per kilogram of steel and records the anode and generic graphite in separate rows. The mass coincides with the lower end of a Turkish EAF survey's graphite electrode range, but the dose alone cannot identify the material. A separate survey identifies carbon injection at some plants without establishing its use here. Confirm the original material and use before applying the filtration mapping or changing the foreground purchase.",
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, rows 15)",
-        "https://webdosya.csb.gov.tr/db/ippceng/icerikbelge/icerikbelge866.pdf#page=85 (Table 3.1.b); https://webdosya.csb.gov.tr/db/pops/editordosya/SIA%20Report%20-%20Final%20EN.pdf#page=37 (Tables 9 and 10, abatement)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4610,
-          "consumer_publication": 6811,
-          "exchange_index": 6,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0286",
-            "identity": [
-              "refining of steel",
-              "steel",
-              "TR",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.0013
         }
       ]
     },

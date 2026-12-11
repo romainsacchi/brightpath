@@ -3861,16 +3861,11 @@ model uses Chinese production and delivery as a proxy for the unspecified
 supplier. The grid keeps the voltage and kilowatt-hours. UVEK uses its own
 generation and trade mix and accounts for losses through upstream voltage
 levels. The archived market connects some photovoltaic production directly
-at low voltage. The granular carbon line needs a foreground review.
-Its dose coincides with the low end of a Turkish survey's graphite
-electrode range. A separate survey identifies activated-carbon injection
-at some steel plants. The workbook gives no use for its carbon purchase.
-`RAWCLIC Turkish steel, PR11 rows 12 and 15–19 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+at low voltage.
+`RAWCLIC Turkish steel, PR11 rows 12 and 19 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Elkem, ferrosilicon use and grades <https://www.elkem.com/products/silicon/ferrosilicon/>`_,
 `Tural, Turkish FeSi75 supply specification <https://www.turalgrup.com/tural-hammadde>`_,
-`FOEN, UVEK 2025 electricity mix and grid losses <https://www.aramis.admin.ch/Texte/?ProjectID=60027&Sprache=en-US>`_,
-`Türkiye, steel plant input survey, Table 3.1.b <https://webdosya.csb.gov.tr/db/ippceng/icerikbelge/icerikbelge866.pdf#page=85>`_,
-`Türkiye, steel plant abatement survey, section 3.7.1 <https://webdosya.csb.gov.tr/db/pops/editordosya/SIA%20Report%20-%20Final%20EN.pdf#page=37>`_.
+`FOEN, UVEK 2025 electricity mix and grid losses <https://www.aramis.admin.ch/Texte/?ProjectID=60027&Sprache=en-US>`_.
 
 The same Turkish inventory buys 8.18 g of high-carbon ferromanganese
 per kilogram of steel. The workbook selects the nominal 74.5% manganese
@@ -3901,15 +3896,19 @@ EF 3.1 categories for its background inputs. The ferromanganese
 and manganese oxide exchanges are unchanged.
 `RAWCLIC Shandong steel, PR3 row 68 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
-The same steel workbook lists 0.818 g of generic graphite per kilogram
-of steel, separately from the anode and activated carbon. The source
-market buys mined and milled graphite. The native European plant
-represents the same material stage and omits finished-market delivery.
-This keeps the workbook's material proxy without adding electrode
-manufacture or identifying the grade used by the mill. The separate
-granular activated carbon is still not mapped.
+The original Turkish billet study distinguishes carbon black from a
+finished graphite electrode. Its 1.3 kg of carbon black per tonne matches
+the workbook's 1.3 g per kilogram filed under activated carbon. For that
+exact exchange, reuse the native UVEK oil-furnace carbon black plant.
+The reported 0.8 kg of graphite electrode per tonne becomes 0.818 g per
+kilogram with the same scaling seen in the workbook's electricity and
+alloy rows. Reuse the existing formed, baked and graphitised electrode
+recipe, whose Indian process is a proxy for the unspecified producer.
+Keep the two archived quantities and aggregate road freight unchanged.
+Neither approval extends to the separate aluminium electrode or to
+activated carbon purchases in other CLIC records.
 `RAWCLIC Turkish steel, PR11 rows 13, 15 and 17 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
-`FOEN materials inventory, p. 67 <https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true#page=67>`_.
+`Özdemir et al., Table 2 <https://doi.org/10.1061/(ASCE)HZ.2153-5515.0000385>`_.
 
 The bimetallic and copper busbars and the lithium–sulfur battery's
 high-voltage system all buy sorted copper scrap alongside cathode copper
@@ -19088,16 +19087,11 @@ their volumes and treatment basis are confirmed.
 The native sodium cyanide producer is approved for three further positive purchases:
 the Qinghai gold inventory (4521), the Canadian tungsten concentrate
 inventory (4986), and BAT4EVER sulfide ore beneficiation (3861).
-The Qinghai approval identifies the reagent, but its amount and the
-rest of the foreground need a joint quantity review. The archived
-cyanide, electricity and municipal waste values are reproduced by
-dividing Chen et al.'s per-tonne-of-ore values by 0.00173. The paper
-reports 1.73 grams of gold per tonne, or 0.00000173 kilograms, a factor
-of 1,000 smaller. For example, the landfill row is 44.62 kg per
-archived kg of gold rather than about 44,624 kg if that yield applies.
-This is not just an issue with the landfill supplier. Keep these
-foreground amounts unchanged and do not extend the landfill approval
-to this record. The tungsten workbook
+The Qinghai cyanide, electricity and municipal waste amounts reproduce
+the study's doses per tonne of ore divided by 0.00173 kg of refined
+gold, which is exactly 1.73 g. The previous unit-conversion concern
+was unfounded. These quantities stay unchanged. The landfill supplier
+still needs its own treatment-boundary review. The tungsten workbook
 preserves the separate flotation input on its concentrate basis.
 The BAT4EVER inventory keeps its separate cyanide release to surface
 water. The approved supplier representation ends at the factory gate.
@@ -19269,6 +19263,7 @@ from the positive purchases in rows 15, 16 and 15, respectively, and
 their absolute masses are at least 45 times the respective purchases.
 The purchase approvals therefore cannot be reused by netting each pair
 or by treating the credit as a negative purchase from the same plant.
+The audit now reports the accounting conflict against each exact credit.
 The Australian baseline flowsheet places acid production on the
 refractory-ore roasting branch. This supports treating the acid as
 a recovered output, not a reversal of a foreground acid purchase.
@@ -22264,6 +22259,18 @@ in producing titanium-rich feedstock.
 `Dai et al., Chinese titanium dioxide production routes <https://doi.org/10.1016/j.eiar.2023.107412>`_,
 `RAWCLIC titanium workbook, sulfate and chloride routes, row 11 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
 
+The Qinghai gold workbook also adds a credit for co-produced sulfuric
+acid. Its worksheet arithmetic implies 45.9 kg of acid per tonne of
+ore, but Chen et al. do not report that output in Table 1 or identify
+which production the acid replaces. That credit stays blocked. The
+same table specifies sodium metabisulfite, not the sodium sulfite
+selected by the workbook. Its dose agrees with the study after
+normalizing to one kilogram of gold. The archive audit and Premise
+therefore use the existing CLIC disodium disulphite inventory without
+changing the mass.
+`RAWCLIC Qinghai gold, PR1_Au_CN_Qinghai rows 6, 13 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
+`Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_.
+
 The Chinese titanium sponge and tungsten carbide inventories also use
 the native steam-coal supply. The titanium study specifies coal energy
 for ore dressing, slag smelting, and chlorination and refining. Keep
@@ -23690,7 +23697,8 @@ identifies the two sodium salts. Both archived quantities are retained.
 The South African production and delivery are a proxy, not the Fankou
 shipment or proof of the commercial assay. In the 16-indicator matched
 positive-input screen, the ethyl substitution changes every score by
-less than 0.018%. The separate larger butyl purchase remains blocked.
+less than 0.018%. The separate larger butyl purchase uses the powder
+model below.
 `Tao et al., Fankou ore inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2019.117833>`_,
 `Fankou mine operator, two different sodium collectors <https://patents.google.com/patent/CN101823023A/zh>`_.
 
@@ -23720,15 +23728,21 @@ Its sodium-product row is labelled as using potassium hydroxide, while
 the reported alkali mass matches the sodium hydroxide balance. Do not
 copy that line as written or treat its result as a measured plant balance.
 
-The native UVEK catalogue has both alcohols, carbon disulfide and
-caustic soda. A materials-only screen gives 1.59 kg CO₂-equivalent per
-kilogram of Ji'an commercial powder and 1.75 per kilogram on the
-Chihong theoretical dry basis. These are different reference products.
-Illustrative electricity and road delivery raise the two partial
-scores to 1.81 and 1.98 respectively. No recipe is approved. The powder
-route still needs attributable production electricity and the fate of
-the reported off-gas. Do not assign a granular-product dryer or bag
-and transport assumptions from another formulation to this route.
+One medium-confidence helper now covers the four exact butyl purchases.
+It adapts the Ji'an powder line with normal butanol and the existing dry
+caustic-flake model, so it supplies the named butyl collector rather than
+the isobutyl analogue. Use approximately 0.28 kWh per kilogram for
+mixing and shared exhaust equipment, estimated from the two mixer sizes,
+nameplate ratings and reported workshop output. The helper includes a
+200 km domestic road scenario. It retains the reported raw off-gas as a
+conservative carbon disulfide release, without a capture credit. The
+actual exhaust composition, treatment consumables, cooling, packaging
+and supplier are not confirmed. No additional powder drying is assumed.
+The screened electricity, delivery and raw off-gas alternatives
+change all 16 matched positive-input EF 3.1 scores by less than 0.12%
+at the archived doses. This is not a match for direct toxicity or the
+full inventory. The recorded kilograms of both collectors stay
+unchanged.
 `Fankou purchasing notice, C440200FC9CEP6KVB9 <https://www.bidcenter.com.cn/news-323200627-1.html>`_,
 `Chinese industry standard YS/T 269-2008 <https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F18F9BBB19E05397BE0A0AB44A>`_,
 `Ji'an Tianzhuo assessment, section 2.6.1.1.2 and Table 2.6.1.1-2 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=34>`_,
@@ -26348,19 +26362,24 @@ cooling-water makeup are not quantified.
 `Alcas standalone thermoforming and trim preparation <https://www.agroengineering.org/jae/article/download/2148/1515#page=8>`_.
 
 The refrigerant link in those two inventories remains blocked. The
-workbook combines five demands under one name, but the Nafion process
-underlying three of them calls for tetrafluoroethylene monomer, not
-tetrafluoroethane refrigerant. The two PTFE branches need their own
-identity check, and the 2050 membrane quantity error still applies.
+assembled workbook combines five rows under one purchase. The Nafion
+process underlying three of them calls for tetrafluoroethylene monomer,
+not tetrafluoroethane refrigerant. The engineering workbook puts the
+other two rows under PTFE manufacturing emissions. These require an
+elementary release rather than a refrigerant supply. The 2050
+membrane rows also require the grams-to-kilograms correction.
 `Weber et al., Nafion synthesis, supporting information Table S2 <https://doi.org/10.1021/acs.est.8b02073>`_.
+`GENESIS PEMFC engineering workbooks, Manufacturing Table 6.1 <https://zenodo.org/records/8155003>`_.
 
-The same membrane error affects the 2050 hexafluoroethane input.
-The archived 1,496.245 kg includes 1,496.131 kg from the membrane
-branch alone. Correcting only that branch would give about 1.610 kg
-including the two correctly scaled catalyst-layer branches. BrightPath
-leaves that exchange blocked and does not change its amount. The
-2040 workbook uses the correct membrane units and its recorded
-5.984 kg links to the existing UVEK plant-gate fluorochemical supplier.
+For four verified 2050 ionomer reagents, BrightPath corrects the
+membrane contribution from grams to kilograms and keeps both
+catalyst-layer contributions unchanged. Hexafluoroethane goes from
+1,496.245 kg to 1.610 kg and reuses the 2040 plant-gate supplier as
+the original study's proxy for hexafluoropropene. The correction also
+restores the doses of dense soda ash, active sodium hypochlorite and
+sulfur trioxide. UVEK supplies the corrected hypochlorite dose as a
+15% solution. These corrections do not change the unresolved
+chlorodifluoromethane and combined refrigerant inputs.
 Both aircraft cases reuse the native rigid polyurethane foam for
 stack enclosure insulation. The 2040 case also reuses the native
 4 kW screw air compressor already approved for the 2050 air system.

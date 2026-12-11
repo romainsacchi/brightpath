@@ -195,8 +195,8 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "77 g ethyl xanthate per tonne of ore. Both quantities scale like the reported electricity and "
         "match RAWCLIC rows 20 and 22, respectively. The Fankou operating description corroborates the "
         "separate reagents, and the operator's CN101823023A names both sodium salts in its sulphur circuit. "
-        "The reviewed ethyl exchange alone reuses the South African active-equivalent supplier. The "
-        "separate larger dose is butyl xanthate and remains blocked. Do not assign the ethyl supplier "
+        "The reviewed ethyl exchange reuses the South African active-equivalent supplier. The separate larger "
+        "dose uses the exact-review Chinese commercial butyl powder scenario. Do not assign the ethyl supplier "
         "to that dose or treat either recorded mass as a measured commercial solution grade.",
     ),
     ("bp-6046387e041ea5c2", 4535): (
@@ -588,10 +588,12 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ),
     **dict.fromkeys(
         (("bp-6e0cbc978287095d", rid) for rid in (4283, 4301)),
-        "The GENESIS workbook groups five exchanges under one refrigerant label. The Nafion model underlying "
+        "The assembled GENESIS workbook groups five exchanges under one refrigerant label. The Nafion model underlying "
         "the three PFSA branches calls for tetrafluoroethylene monomer, not tetrafluoroethane refrigerant. "
-        "Resolve the two PTFE branches separately and correct the 2050 membrane basis before mapping the "
-        "combined exchange. Evidence: https://doi.org/10.1021/acs.est.8b02073 (supporting information, Table S2).",
+        "Manufacturing Table 6.1 places the two PTFE branches under direct HFC-134a emissions. Separate them "
+        "from the monomer purchase and correct the 2050 membrane basis. Evidence: "
+        "https://doi.org/10.1021/acs.est.8b02073 (supporting information, Table S2); "
+        "https://zenodo.org/records/8155003 (engineering workbooks, Manufacturing Table 6.1).",
     ),
     ("bp-0d8a6f1f99941aa5", 4590): (
         "RAWCLIC iron workbook PR4_CrudeSteel_CN, row 103, confirms the coal purchase. "
