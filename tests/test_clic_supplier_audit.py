@@ -4072,6 +4072,31 @@ def test_carma_syngas_landfill_preserves_waste_mass_without_combining_ash():
         assert raw[0]["exchanges"][1:] == waste
 
 
+@pytest.mark.parametrize(
+    ("code", "amount"), [("rawclic-reviewed-0258", -0.14 / 760), ("rawclic-reviewed-0259", -0.12 / 610)]
+)
+def test_shandong_domestic_waste_keeps_its_mass_at_sanitary_landfill(code, amount):
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-64d27d9b41870b7d"]
+    (match,) = [r for r in decision["native_alternative"] if r["foregrounds"][0]["code"] == code]
+    owner = match["foregrounds"][0]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    waste = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        "type": "technosphere",
+        "amount": match["exchange_match"]["amount"],
+    }
+    assert waste["amount"] == pytest.approx(amount)
+    raw = [{**identity, "code": code, "exchanges": [{**identity, "amount": 1, "type": "production"}, waste]}]
+    source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    result = audit.execute_background_migration(
+        audit.document(raw, source), audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    (converted,) = [e for e in result.value.data[0]["exchanges"] if e["type"] == "technosphere"]
+    assert tuple(converted[field] for field in audit.FIELDS) == tuple(match["target_witness"]["identity"])
+    assert converted["amount"] == -waste["amount"]
+
+
 def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_approved():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
     from brightpath.core.policies import MigrationPolicy

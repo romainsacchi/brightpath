@@ -24585,6 +24585,20 @@ and whether the dust balls are an internal return remain unresolved.
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 65 and 69–77 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
 `CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
 
+Ma et al. distinguish domestic garbage from industrial and hazardous
+residues in both Shandong inventories (4582 and 4583). Their reported
+0.14 kg per 760 kg of iron and 0.12 kg per 610 kg of steel reproduce
+the two archived waste masses. Provincial data show that sanitary
+landfill was the main municipal treatment in 2014. Reuse the native
+Swiss sanitary landfill on those exact wet masses, with the sign
+converted once. The Swiss plant-gate model does not establish the
+local collection route, receiver, moisture or release assumptions.
+Industrial wastes and other municipal-market users stay outside
+this approval.
+`Ma et al., supplementary Tables S1 and S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 46 and 90 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`China NDRC, Shandong municipal-waste treatment capacity in 2014 <https://www.ndrc.gov.cn/xxgk/zcfb/tz/201609/W020190905517260185475.pdf#page=18>`_.
+
 For the exact magnesia exchange, a two-input helper represents a dry
 plant-gate supply. It presses one kilogram of native magnesium oxide
 into one kilogram of pellets, assuming clean undersize is recirculated.
@@ -30135,11 +30149,15 @@ identifies Zhang et al. (2016) as the source for this recycling route. The
 RAWCLIC workbook, ``PR10_Al_CN_Recycling`` row 24, records 0.21 kg of mixed-waste
 output per kg of ingot but does not specify the composition or treatment route.
 The original article's public summary identifies solid-waste disposal as
-important to secondary aluminium. A filling-station landfill approval does
-not establish a treatment for this remelting residue.
+important to secondary aluminium. A TianGong reconstruction based on Ding
+et al. matches the scrap and electricity amounts, but leaves the 0.18 kg
+scrap-to-ingot mass gap unassigned. It does not identify the 0.21 kg waste
+or its destination. Neither the filling-station nor the Shandong domestic
+garbage approval establishes a treatment for this remelting residue.
 `Lai et al., supplementary workbook, LCI_Review&Analysis_Details row 70 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
 `RAWCLIC aluminium workbook <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
-`Zhang et al., Environmental footprint of aluminum production in China <https://www.sciencedirect.com/science/article/abs/pii/S0959652616304255>`_.
+`Zhang et al., Environmental footprint of aluminum production in China <https://www.sciencedirect.com/science/article/abs/pii/S0959652616304255>`_,
+`TianGong secondary aluminium inventory, underlying source and exchanges <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=8f37eec7-2a0c-4743-ad99-589055c5f7e3&version=00.01.005>`_.
 
 Reviewed European and rest-of-world refinery links preserve the
 kilograms of conventional diesel, kerosene, heating oil, naphtha, refinery
