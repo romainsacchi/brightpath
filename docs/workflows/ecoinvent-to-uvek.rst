@@ -22356,6 +22356,18 @@ changing the mass.
 `RAWCLIC Qinghai gold, PR1_Au_CN_Qinghai rows 6, 13 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_.
 
+The same Qinghai gold inventory (4521) buys copper sulfate. The study
+reports 0.26 kg per tonne of ore and 1.73 g of refined gold from that ore,
+which reproduces the archived 150.289 kg per kilogram of gold. A separate
+Qinghai mineral-processing tender specifies at least 98% copper sulfate
+pentahydrate. Reuse the existing delivered pentahydrate helper for this
+exact purchase without changing the amount. The tender supports the grade
+as a regional analogue, not as proof of the mine's historical supplier.
+The helper's copper feed and delivery remain representative scenarios.
+The separate sulfuric acid credit is unaffected.
+`Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_,
+`Qinghai Haxiyatu mineral-processing tender <https://www.yfbzb.com/inviteBid/detail/20261125_650906985.html>`_.
+
 The Chinese titanium sponge and tungsten carbide inventories also use
 the native steam-coal supply. The titanium study specifies coal energy
 for ore dressing, slag smelting, and chlorination and refining. Keep

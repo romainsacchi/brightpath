@@ -26800,6 +26800,24 @@ def _reviewed_guangdong_copper_sulfate():
     )
     return {
         **dict.fromkeys((("bp-2fe923231e331f54", cid) for cid in (4425, 4563, 4627, 5026)), definition),
+        ("bp-2fe923231e331f54", 4521): {
+            **definition,
+            "reason": (
+                "Chen et al. report 0.26 kg of copper sulfate and 1.73 g of refined gold per tonne of Qinghai ore. "
+                "Dividing by 0.00173 kg of gold reproduces the archived purchase. A Qinghai mineral-processing "
+                "tender specifies at least 98% copper sulfate pentahydrate for flotation, supporting the archived "
+                "grade as a regional analogue, not proving the historical mine's assay or supplier. Keep the "
+                "positive purchase unchanged and reuse the existing delivered pentahydrate supply scenario. "
+                "Its refined copper feed and distribution are not observed at the gold plant."
+            ),
+            "evidence": [
+                "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.4, ore dose and gold yield)",
+                "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR1_Au_CN_Qinghai row 11)",
+                "https://www.yfbzb.com/inviteBid/detail/20261125_650906985.html "
+                "(Qinghai Haxiyatu tender, at least 98% copper sulfate pentahydrate for mineral processing)",
+                *evidence[1:],
+            ],
+        },
         ("bp-2fe923231e331f54", 1567): {
             **definition,
             "reason": (
