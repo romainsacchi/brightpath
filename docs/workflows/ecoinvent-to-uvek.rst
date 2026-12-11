@@ -20657,10 +20657,15 @@ design. Its unspecified inductor is an equal-weight mix of two chip
 types and the same ring-core choke, not a surface-mount production mix.
 Row 596 is one metal-bodied quartz oscillator of about 1 g, not an
 unspecified passive component. The exact UVEK catalog has no oscillator
-reference. Both exchanges remain open, with the separate soldering and
-assembly electricity unchanged.
+reference. A public parts declaration for a different 0.82 g metal-lid
+oscillator includes both the quartz resonator and an active silicon die,
+as well as an alumina housing and a metal lid. It is a screening candidate
+for the material composition, not a verified match or an inventory of
+component manufacture. Both exchanges remain open, with the separate
+soldering and assembly electricity unchanged.
 `A100 workbook, coil and quartz rows 582–597 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
-`FOEN, ring-core and unspecified inductor inventories, Tables 8.4-53 and 8.4-55 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=237>`_.
+`FOEN, ring-core and unspecified inductor inventories, Tables 8.4-53 and 8.4-55 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=237>`_,
+`Micro Crystal, MCSO material declaration, option 2 <https://www.microcrystal.com/fileadmin/Media/Products/MHzClockOSC/App.Manual/MCSO_App-Manual.pdf#page=14>`_.
 
 The A100 main circuit board uses the native bare lead-free surface-mount
 board at the original area of 105 cm². This covers board fabrication,
