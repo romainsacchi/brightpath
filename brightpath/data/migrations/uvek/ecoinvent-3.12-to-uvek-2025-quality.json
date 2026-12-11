@@ -75528,7 +75528,8 @@
               ]
             ]
           }
-        }
+        },
+        {"evidence":["https://zenodo.org/records/24278693 (CLIC 2251, publication 4991)","https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/","Exact Swiss pressurized-water reactor inputs in ecoinvent 3.12 cut-off and UVEK 2025; exact linked UVEK and ecoinvent supplier inventories."],"exchange_match":{"amount":1.0485600000000002e-06,"comment":null},"foregrounds":[{"code":"c89e7f8a766d1fec87a635bd8cdcd7af","identity":["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},{"code":"clic-367ec7625ad940059c0d9952fee9b14c","identity":["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}],"reason":"The archived pitch amount is the same inherited refinery bitumen quantity recorded by both Swiss pressurized-water reactor inventories, scaled by 1.36. Restore the native Swiss refinery product on the archived kilogram basis. It does not add the finished pitch distribution or trace waste-polyethylene pitch in the source market. This is not paper pitch dispersant or coal-tar pitch.","target_witness":{"exchange_counts":{"biosphere":71,"production":1,"technosphere":28},"identity":["Bitumen, at refinery","Bitumen, at refinery","CH","kilogram"],"inventory_sha256":"24121644e49e6c22307f215cf1a360209b8475c2860306391295b63e1c21f8e8","metadata_sha256":"5e318e8c209b2331890ac9fbad7d997289ac5ab038d0b6b0599a5caa30d20b30","reference_outputs":[[1.0,true]]}}
       ],
       "reason": "The source supplies petroleum pitch. The native candidate supplies a dispersant for pitch in paper production, a different material and industrial use. This exact ink purchase is reviewed separately. The source references supply generic refinery pitch as modelled, not paper dispersant or specified anode-grade coal-tar pitch.",
       "witnesses": {
@@ -371483,7 +371484,7 @@
       ],
       "disposition": "keep",
       "family": "cement composition and market origin",
-      "fingerprint": "44773ceab835c867bc485ab432d19e6f4374d6540a2e083ea1c945e9672e6068",
+      "fingerprint": "1b79db8efc783abf7db753e47aa4e986034da22299f46ebdcb6a6227b6084051",
       "foreground_scope_evidence": [
         "https://zenodo.org/records/24278693 (record 63, archived version 1.0.2, SimaPro exchange metadata)",
         "https://clic.psi.ch/datasets/rape-methyl-ester-at-plant/versions/1.0.1/ (version 1.0.1, matching supplier labels)"
@@ -371491,6 +371492,9 @@
       "foregrounds": [
         {"code": "2b67229a7285f910ccf7d95cfc396d51","identity": ["rape methyl ester, at plant","Rape Methyl Ester, at plant","RER","megajoule"]
         }
+      ],
+      "native_alternative": [
+        {"evidence":["https://zenodo.org/records/24278693 (CLIC 2251, publication 4991)","https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/","Exact Swiss pressurized-water reactor inputs in ecoinvent 3.12 cut-off and UVEK 2025; exact linked UVEK and ecoinvent supplier inventories."],"exchange_match":{"amount":1.224e-06,"comment":null},"foregrounds":[{"code":"c89e7f8a766d1fec87a635bd8cdcd7af","identity":["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]},{"code":"clic-367ec7625ad940059c0d9952fee9b14c","identity":["electricity production, nuclear, small modular reactor (SMR)","electricity, high voltage","CH","kilowatt hour"]}],"reason":"The SMR has a separate Swiss unspecified cement allowance, matching the original Swiss reactor quantity after applying the archived 1.36 scaling. Supply that material with the native Swiss generic cement mix at the plant gate and retain its own kilogram amount. The native mix does not reproduce imports or finished cement distribution. Keep it separate from the Portland-labelled waste-conditioning allowance.","target_witness":{"exchange_counts":{"production":1,"technosphere":5},"identity":["Cement, unspecified, at plant","Cement, unspecified, at plant","CH","kilogram"],"inventory_sha256":"c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177","metadata_sha256":"f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294","reference_outputs":[[1.0,true]]}}
       ],
       "reason": "The original inventory specifies the Swiss unspecified-cement reference at the plant. Restore that reference for the published cement allowance. The reviewed plant mix covers domestic production and leaves out the import routes modelled by the intervening Swiss market.",
       "witnesses": {
@@ -530730,13 +530734,109 @@
       }
     },
     "bp-c26dc8d2b74cfc97": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "industrial ash is not the proposed fuel or different ash",
       "fingerprint": "e4f3a2909a49c191df2521b0967df6fbf72fae61e1b499fd4788f2b72fd4ad30",
-      "reason": "Although the Swiss source market is named fly ash and scrubber sludge, both of its treatment suppliers explicitly model wet separator sludge in hazardous-waste incineration. The market also adds rail and road freight. The proposed target models paper-sludge ash at a residual landfill, a different waste and treatment. The label alone does not establish the correct waste for CLIC record 2251. An alternative requires confirmation of the waste actually intended by that foreground. Evidence: exact local ecoinvent 3.12 cut-off and UVEK 2025 inventories and source treatment suppliers.",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 2251, publication 4991)",
+            "https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/",
+            "Exact Swiss pressurized-water reactor inputs in ecoinvent 3.12 cut-off and UVEK 2025; exact linked UVEK and ecoinvent supplier inventories."
+          ],
+          "exchange_match": {
+            "amount": -2.9784000000000006e-06,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "c89e7f8a766d1fec87a635bd8cdcd7af",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            },
+            {
+              "code": "clic-367ec7625ad940059c0d9952fee9b14c",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "The archived waste quantity matches the Swiss pressurized-water reactor by the same 1.36 factor as its other inputs. The exact source treatment routes explicitly represent wet separator sludge, and the native reactor sends the same unscaled wet mass to the native separator sludge incinerator. Use that gate treatment with no extra collection, not dry fly ash or paper sludge landfill. Convert the treatment demand to the positive native sign exactly once.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 94,
+              "production": 1,
+              "technosphere": 21
+            },
+            "identity": [
+              "Disposal, separator sludge, 90% water, to hazardous waste incineration",
+              "Disposal, separator sludge, 90% water, to hazardous waste incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "30d064f1e83e335e40084718ec0c407a119dc685a17bda82d639184b68500e82",
+            "metadata_sha256": "4d62786b4d28941892c6f2e0d6454b908a476eff809004098dd85f81d0174f3d",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The paper-sludge ash landfill default is not the correct waste or treatment and is never used. The reactor’s exact inherited negative exchange may use the reviewed wet separator sludge incineration alternative.",
       "witnesses": {
-        "source": {"identity":["market for fly ash and scrubber sludge","fly ash and scrubber sludge","CH","kilogram"],"inventory_sha256":"bd86f5e1917ce2be86fd14fc993cec1b4a4e360505a0fa5ee7dbec8b3b42cd11","metadata_sha256":"2d61b08af083df3bdff47dd2946dd5384ba650eca5f90ec999e53c8448598ae3","exchange_counts":{"production":1,"technosphere":4},"reference_outputs":[[-1.0,true]]},
-        "target": {"identity":["Disposal, ash from paper prod. sludge, 0% water, to residual material landfill","Disposal, ash from paper prod. sludge, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256":"e1ac0e009748b635bfea1880b3a0c4f9645698a146dcad99e167526feec10f75","metadata_sha256":"6ea0389e723c34caed87d7213be8c6c422e74e1c312959d91c53a27f0fd470e4","exchange_counts":{"biosphere":55,"production":1,"technosphere":2},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for fly ash and scrubber sludge",
+            "fly ash and scrubber sludge",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "bd86f5e1917ce2be86fd14fc993cec1b4a4e360505a0fa5ee7dbec8b3b42cd11",
+          "metadata_sha256": "2d61b08af083df3bdff47dd2946dd5384ba650eca5f90ec999e53c8448598ae3",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 55,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Disposal, ash from paper prod. sludge, 0% water, to residual material landfill",
+            "Disposal, ash from paper prod. sludge, 0% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "e1ac0e009748b635bfea1880b3a0c4f9645698a146dcad99e167526feec10f75",
+          "metadata_sha256": "6ea0389e723c34caed87d7213be8c6c422e74e1c312959d91c53a27f0fd470e4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-c26f58768436854f": {

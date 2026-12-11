@@ -10081,9 +10081,19 @@ native Swiss reactor buys exactly the same unscaled mass from its
 unspecified cement plant. For this one exchange, restore the native
 supplier at the archived 1.36-scaled quantity per kilowatt-hour.
 This is a generic Swiss cement supply, not an approval for a
-specified Portland grade. The adjacent unspecified-cement entry
-remains a separate purchase with its original amount.
-`Published CLIC archive, record 2251, cement exchanges <https://zenodo.org/records/24278693>`__.
+specified Portland grade. The adjacent unspecified-cement entry is a
+separate inherited purchase. It also uses native Swiss generic cement,
+with its own unchanged amount and without the original market's imported
+cement or delivery.
+
+The archived pitch and waste labelled fly ash and scrubber sludge
+both match the Swiss reference reactor after the same 1.36 scaling.
+Restore the native Swiss refinery bitumen, not an additive for paper.
+The archived waste treatment market actually treats wet separator sludge,
+the same type handled by the native Swiss reactor. Use native incineration
+for separator sludge with 90% water. Keep its wet mass as a positive
+treatment demand and do not add market collection.
+`Published CLIC archive, record 2251, exchanges 14–16 and 31 <https://zenodo.org/records/24278693>`__.
 
 The same Swiss reactor proxy uses the native Swiss final repository for
 its packaged low-level waste. The original and native Swiss reference
@@ -31546,8 +31556,8 @@ or treated. They include finished boxes linked to base paper, sludge linked
 to wood or mineral products, and discarded refrigerators linked to new gas-
 to-liquid plant construction. The Swiss market labelled fly ash and
 scrubber sludge actually sends wet separator sludge to hazardous-waste
-incineration. Paper-sludge ash landfill is not that service. That diagnosis
-does not establish which waste CLIC record 2251 was meant to use.
+incineration. Paper-sludge ash landfill is not that service. The specific
+Swiss reactor use is covered by the separate wet separator sludge review.
 
 Twenty-two alpine reservoir links retain the same generation service. The
 ecoinvent inventories already use Swiss dam data, and the underlying gravel,
