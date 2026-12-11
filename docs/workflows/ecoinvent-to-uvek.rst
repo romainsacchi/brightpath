@@ -11775,8 +11775,8 @@ The apparent mismatch with one kilogram of bulk ore is therefore not
 evidence that BAT4EVER copied the tailings masses incorrectly. The
 Australian leaching and Chilean beneficiation tables each list the same
 mass as a treatment demand and as a residue bookkeeping flow. Do not
-count it twice. The four findings remain open for the physical basis of
-the intermediate, the receiving facility and the treatment model.
+count it twice. These conversions do not change the physical basis or
+normalization of the intermediate outputs.
 
 The native global UVEK treatment is a sulfidic tailings impoundment, not
 a generic residual-waste landfill. It and the regional copper-tailings
@@ -11787,12 +11787,19 @@ the waste mass. The same substitution increases modeled long-term
 groundwater arsenic while decreasing modeled copper, so there is no
 single correction for both. An independent site-level study also finds
 substantial within-country variation for sulfide concentration tailings.
-This evidence makes the UVEK impoundment a candidate for confirmed
-sulfidic beneficiation tailings, but not for unspecified oxide-leach
-residue. Verify the intended receiving route for the individual rows.
+Kuipers explicitly selected the historical global off-site sulfidic
+tailings treatment for the two sulfide stages, at 61.1 and 35.1 kg.
+The BAT4EVER workbook retained those masses but selected the Chilean
+market. BrightPath restores the original study's global treatment
+scenario with the native UVEK impoundment for these two rows only.
+It flips each sign once to express a positive treatment demand.
+This represents the original global scenario, not a claim that its
+leachate model describes a specific Chilean facility. Other uses of the
+Chilean market remain blocked, as do the two Australian oxide cases.
 `BAT4EVER foreground workbook, 0.Cu rows 6–25, 43–50, 77–78, 102–103, 133–134, 144–162, 178–179, 197–199 and 215–216 <https://zenodo.org/records/12724733>`_,
 `Published CLIC archive, records 3860–3868 <https://zenodo.org/records/24278693>`_,
 `Kuipers et al., original inventory, Supplement S2, sections S2.1, S2.2, S2.7 and S2.9 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`Kuipers et al., global-average scope, section 2.1 <https://doi.org/10.1016/j.gloenvcha.2018.02.008>`_,
 `Doka, legacy impoundment model, sections 2 and 3.1 <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`_,
 `Turner et al., regional tailings models, sections 2.1 and 2.3–2.5 <https://www.doka.ch/SulfidicTailingsLCITurner2019.pdf>`_,
 `Adrianto et al., site-level ecotoxicity estimates, supplementary Table S2.5 <https://acs.figshare.com/articles/dataset/Regionalized_Life_Cycle_Inventories_of_Global_Sulfidic_Copper_Tailings/19372351>`_,
