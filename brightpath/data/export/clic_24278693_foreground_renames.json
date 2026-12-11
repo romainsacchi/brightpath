@@ -8705,57 +8705,6 @@
     },
     {
       "archived_identity": [
-        "market for glucose",
-        "glucose",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The two archived glucose rows combine sorbitol and corn steep liquor. The Premise workbook sums 0.5 and 13.9 on the same dry-feedstock basis. Normalizing the two A300 input rates in Humbird et al. Table 30 reproduces these values. The report lists purchased glucose for enzyme production separately in A400. Do not map the combined amount to pure glucose or to a cellulase recipe. Reconstruct the two purchased materials on their reported product mass bases and keep the separate enzyme demand.",
-      "links": [
-        {
-          "consumer_id": 1607,
-          "consumer_publication": 4662,
-          "exchange_index": 8,
-          "runtime_owner": {
-            "code": "02766a437e0d592d4ae19f81633fc989",
-            "identity": [
-              "ethanol production, via fermentation, from forest residues, energy allocation",
-              "ethanol, from forest residues",
-              "RER",
-              "kilogram"
-            ],
-            "source_version": "3.8"
-          },
-          "archived_database": null,
-          "archived_amount": 0.05617759096282674
-        },
-        {
-          "consumer_id": 1608,
-          "consumer_publication": 4663,
-          "exchange_index": 8,
-          "runtime_owner": {
-            "code": "a5df78c5c1e2b064e271237264c504f1",
-            "identity": [
-              "ethanol production, via fermentation, from forest product (non-residual), energy allocation",
-              "ethanol, from forest residues",
-              "RER",
-              "kilogram"
-            ],
-            "source_version": "3.8"
-          },
-          "archived_database": null,
-          "archived_amount": 0.05617759096282674
-        }
-      ],
-      "evidence": [
-        "https://github.com/polca/premise/blob/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (Cavalett & Cherubini 2022, B23 and B59)",
-        "https://www.energy.gov/sites/prod/files/2014/03/f14/47764.pdf (Humbird et al., Table 30, A300 and A400)",
-        "https://zenodo.org/records/24278693 (CLIC records 1607 and 1608)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for nickel smelter slag",
         "nickel smelter slag",
         "RoW",
@@ -14323,7 +14272,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The RAWCLIC vegetable-oil purchase has the same dose as pine oil in Engels et al. Table 5. That study identifies pine oil as a flotation reagent and records diesel separately as the collector. Confirm the intended frother or a documented equivalent and keep the two reagent functions separate.",
+      "basis": "The RAWCLIC vegetable-oil purchase has the same dose as pine oil in Engels et al. Table 5. That study identifies pine oil as a flotation reagent and records diesel separately as the collector. Confirm the intended frother or a documented equivalent and keep the two reagent functions separate. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. Do not transfer the refined product amounts to this unknown flotation grade without a separate material and energy basis.",
       "links": [
         {
           "consumer_id": 4554,
@@ -14345,7 +14294,9 @@
       ],
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 5)",
-        "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR1_NaturalGraphite_CN, rows 33–34)"
+        "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR1_NaturalGraphite_CN, rows 33–34)",
+        "https://www.yunfu.gov.cn/pub/yfhjbhj/xxgk/zdlyxxgkzl/jsxmhjyxpj/slgg/201906/P020190703674865594355.pdf (Yunfu Linxing environmental assessment, Tables 3.5-1, 3.8-5 and 3.9-1; refined terpineol grade, process water and vented hydrocarbons)",
+        "https://oa.upm.es/85891/1/sustainible.pdf (Bolonio et al., section 2.1.1 and Tables 4–5; upstream gum distillation comparator, excluding forest cultivation)"
       ]
     },
     {
@@ -15675,7 +15626,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.0004570114942528732,
-      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation, not the much larger oleic acid entry. The latter already has a separate fatty acid exchange. Keep those two roles separate. Confirm the pine oil supplier or a suitable flotation-grade pine oil model before relinking.",
+      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation, not the much larger oleic acid entry. The latter already has a separate fatty acid exchange. Keep those two roles separate. Confirm the pine oil supplier or a suitable flotation-grade pine oil model before relinking. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. Do not transfer the refined product amounts to this unknown flotation grade without a separate material and energy basis.",
       "links": [
         {
           "consumer_id": 4986,
@@ -15696,7 +15647,9 @@
       ],
       "evidence": [
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 15)",
-        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)"
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)",
+        "https://www.yunfu.gov.cn/pub/yfhjbhj/xxgk/zdlyxxgkzl/jsxmhjyxpj/slgg/201906/P020190703674865594355.pdf (Yunfu Linxing environmental assessment, Tables 3.5-1, 3.8-5 and 3.9-1; refined terpineol grade, process water and vented hydrocarbons)",
+        "https://oa.upm.es/85891/1/sustainible.pdf (Bolonio et al., section 2.1.1 and Tables 4–5; upstream gum distillation comparator, excluding forest cultivation)"
       ]
     },
     {

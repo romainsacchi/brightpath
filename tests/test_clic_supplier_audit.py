@@ -3108,7 +3108,7 @@ def test_eucalyptus_cellulase_uses_only_upstream_materials_for_the_corrected_wet
         ("Ammonia, liquid, at regional storehouse", "technosphere"),
         ("Sulphur dioxide, liquid, at plant", "technosphere"),
     }
-    scopes = audit.reviewed_recipe_alternatives(decision)
+    scopes = [row for row in audit.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id]
     assert len(scopes) == 2
     for entry in scopes:
         assert entry["recipe_id"] == recipe_id
@@ -3130,6 +3130,98 @@ def test_eucalyptus_cellulase_uses_only_upstream_materials_for_the_corrected_wet
         ):
             assert audit.screen_uvek_supplier(
                 resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
+            ) == ("outside_foreground_scope", rule_id)
+
+
+def test_forest_ethanol_cellulase_retains_its_protein_dose_and_excludes_shared_plant_utilities():
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    rule_id = "bp-f6d6c184410ec22b"
+    decision = decisions[rule_id]
+    source = ("market for enzymes", "enzymes", "GLO", "kilogram")
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    recipe_id = "clic-forest-ethanol-cellulase-protein"
+    recipe = resource["recipes"][recipe_id]
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert decision["alternatives_only"] and decision["confidence"] == "medium"
+    assert recipe["reference product"] == "cellulase protein in broth"
+    inputs = {row["name"]: row["amount"] for row in recipe["inputs"] if row.get("type") == "technosphere"}
+    assert inputs["Grain maize IP, at farm"] == pytest.approx(2418 / 490 / 0.47)
+    assert inputs["Tap water, at user"] == pytest.approx(2418 / 490 * 0.3 * 3.785411784)
+    assert inputs["Electricity, low voltage, production ENTSO-E, at grid"] == pytest.approx(2418 / 490 * 0.3 / 3.6)
+    (liquor,) = [row for row in recipe["inputs"] if "recipe" in row]
+    assert liquor == {"recipe": "clic-fermentation-corn-steep-liquor-50pc", "amount": pytest.approx(164 / 490)}
+    (vent,) = [row for row in recipe["inputs"] if row.get("type") == "biosphere"]
+    assert vent["name"] == "Carbon dioxide, non-fossil" and vent["categories"] == ["air"]
+    assert vent["amount"] == pytest.approx(2287 / 490)
+    scopes = [row for row in audit.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id]
+    assert len(scopes) == 2
+    for entry in scopes:
+        (approved,) = entry["foregrounds"]
+        (runtime_code,) = entry["runtime_foreground_codes"]
+        demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
+        assert demand["amount"] == 0.02691842900302115
+        owner = {
+            **dict(zip(audit.FIELDS, approved["identity"], strict=True)),
+            "code": runtime_code,
+            "exchanges": [demand],
+        }
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=owner, exchange=demand
+        ) == ("keep", rule_id)
+        for changed_owner, exchange in (
+            ({**owner, "code": "other"}, demand),
+            (owner, {**demand, "amount": 0.3741}),
+        ):
+            assert audit.screen_uvek_supplier(
+                resource, candidates, decisions, set(), foreground=changed_owner, exchange=exchange
+            ) == ("outside_foreground_scope", rule_id)
+
+
+def test_forest_ethanol_nutrients_replace_only_the_two_archived_mixed_glucose_demands():
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    rule_id = "bp-fd7eb386de127da0"
+    decision = decisions[rule_id]
+    source = ("market for glucose", "glucose", "GLO", "kilogram")
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    recipe_id = "clic-forest-ethanol-a300-sorbitol-steep-liquor"
+    liquor_id = "clic-fermentation-corn-steep-liquor-50pc"
+    recipes = resource["recipes"]
+    provenance = audit.reviewed_helper_provenance(resource)
+    assert provenance[recipe_id] == provenance[liquor_id] == "uvek_or_public"
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    assert decision["witnesses"]["target"]["identity"][0] == "Anode"
+    (liquor,) = [row for row in recipes[recipe_id]["inputs"] if "recipe" in row]
+    assert liquor == {"recipe": liquor_id, "amount": pytest.approx(13.9 / 14.4)}
+    quantities = {row["name"]: row["amount"] for row in recipes[recipe_id]["inputs"] if "name" in row}
+    assert quantities["Hydrogen, cracking, APME, at plant"] == pytest.approx(0.0106324161 * 0.5 / 14.4)
+    assert quantities["Tap water, at user"] < 0.4  # Net make-up and process water, not gross circulation.
+    assert 0 < quantities["Treatment, sewage, to wastewater treatment, class 2"] < 0.001
+    assert all(row.get("type") == "technosphere" for row in recipes[liquor_id]["inputs"])
+    scopes = audit.reviewed_recipe_alternatives(decision)
+    assert len(scopes) == 2
+    for entry in scopes:
+        assert entry["recipe_id"] == recipe_id
+        (approved,) = entry["foregrounds"]
+        (runtime_code,) = entry["runtime_foreground_codes"]
+        demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
+        assert demand["amount"] == 0.05617759096282674
+        owner = {
+            **dict(zip(audit.FIELDS, approved["identity"], strict=True)),
+            "code": runtime_code,
+            "exchanges": [demand],
+        }
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=owner, exchange=demand
+        ) == ("keep", rule_id)
+        for changed_owner, exchange in (
+            ({**owner, "code": "other"}, demand),
+            (owner, {**demand, "comment": "different use"}),
+            (owner, {**demand, "amount": 0.06}),
+        ):
+            assert audit.screen_uvek_supplier(
+                resource, candidates, decisions, set(), foreground=changed_owner, exchange=exchange
             ) == ("outside_foreground_scope", rule_id)
 
 
@@ -4041,8 +4133,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4373, 6574, [2, 3], ["anode binder", "supply of recovered material"]),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
         (4556, 6757, [12], ["calcium sludge from graphite acid purification"]),
-        (1607, 4662, [8], ["combine sorbitol and corn steep liquor"]),
-        (1608, 4663, [8], ["combine sorbitol and corn steep liquor"]),
         (
             4575,
             6776,
