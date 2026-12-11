@@ -4338,12 +4338,16 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4447,
             6648,
-            [7, 20, 21, 22, 30],
+            [7, 13, 14, 20, 21, 22, 26, 28, 30],
             [
                 "28% solution",
+                "Equal amounts do not distinguish the two rows",
+                "Equal amounts do not distinguish the two rows",
                 "land transformation",
                 "butyl xanthate",
                 "butylamine aerofloat",
+                "N902 formulation",
+                "verified P507 supply",
                 "municipal solid waste deposition",
             ],
         ),
