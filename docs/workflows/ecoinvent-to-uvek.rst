@@ -19241,8 +19241,17 @@ inventory (4986), and BAT4EVER sulfide ore beneficiation (3861).
 The Qinghai cyanide, electricity and municipal waste amounts reproduce
 the study's doses per tonne of ore divided by 0.00173 kg of refined
 gold, which is exactly 1.73 g. The previous unit-conversion concern
-was unfounded. These quantities stay unchanged. The landfill supplier
-still needs its own treatment-boundary review. The tungsten workbook
+was unfounded. These quantities stay unchanged. Chen et al. explicitly
+report 0.0772 kg of municipal solid waste sent to landfill per tonne of
+ore, separately from hazardous incineration and wastewater treatment.
+At the reported gold yield, that is about 44.62 kg per kilogram of gold.
+The ecoinvent version steps split the archived waste exchange across
+28 regional references. Reuse the existing Swiss sanitary-landfill
+supplier for this exact exchange, keeping the total wet mass and
+changing the sign once to express a positive treatment demand. The
+Swiss waste composition, gas capture and leachate treatment are proxy
+assumptions, not a description of the Qinghai facility. The other waste
+exchanges are unaffected. The tungsten workbook
 preserves the separate flotation input on its concentrate basis.
 The BAT4EVER inventory keeps its separate cyanide release to surface
 water. The approved supplier representation ends at the factory gate.

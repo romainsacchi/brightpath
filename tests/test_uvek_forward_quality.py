@@ -25408,8 +25408,9 @@ def test_rawclic_municipal_landfill_preserves_waste_mass_after_regional_split():
     rule_id = "bp-fe8d8ec75d2210a8"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium" and decision["alternatives_only"]
-    owners = [scope["foregrounds"][0] for scope in uvek_quality.reviewed_native_alternatives(decision)]
-    amounts = (-0.20998, -0.028)
+    alternatives = uvek_quality.reviewed_native_alternatives(decision)
+    owners = [scope["foregrounds"][0] for scope in alternatives]
+    amounts = (-0.20998, -0.028, -44.62427745664741)
     fields = ("name", "reference product", "location", "unit")
     datasets = []
     for owner, amount in zip(owners, amounts, strict=True):
@@ -25424,11 +25425,13 @@ def test_rawclic_municipal_landfill_preserves_waste_mass_after_regional_split():
         )
     source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
     context = InventoryContext(FormatProfile("brightway_excel"), source)
+    (runtime_code,) = alternatives[-1]["runtime_foreground_codes"]
+    datasets.append({**deepcopy(datasets[-1]), "code": runtime_code})
     document = InventoryDocument(data=deepcopy(datasets), context=context)
     provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
     result = execute_background_migration(document, TARGET, provider, policy)
     assert result.succeeded, result.report.to_json()
-    for owner, amount in zip(result.value.data, amounts, strict=True):
+    for owner, amount in zip(result.value.data, (*amounts, amounts[-1]), strict=True):
         exchanges = owner["exchanges"][1:]
         assert len(exchanges) == 28
         assert all(
@@ -25440,7 +25443,7 @@ def test_rawclic_municipal_landfill_preserves_waste_mass_after_regional_split():
         assert sum(ex["amount"] for ex in exchanges) == pytest.approx(-amount)
     assert document.data == datasets
 
-    unreviewed = document.replace(data=[{**datasets[0], "code": "other-mine"}])
+    unreviewed = document.replace(data=[{**datasets[-1], "code": "other-mine"}])
     rejected = execute_background_migration(unreviewed, TARGET, provider, policy)
     assert not rejected.succeeded and rejected.value is unreviewed
 
