@@ -23697,7 +23697,8 @@ identifies the two sodium salts. Both archived quantities are retained.
 The South African production and delivery are a proxy, not the Fankou
 shipment or proof of the commercial assay. In the 16-indicator matched
 positive-input screen, the ethyl substitution changes every score by
-less than 0.018%. The separate larger butyl purchase remains blocked.
+less than 0.018%. The separate larger butyl purchase uses the powder
+model below.
 `Tao et al., Fankou ore inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2019.117833>`_,
 `Fankou mine operator, two different sodium collectors <https://patents.google.com/patent/CN101823023A/zh>`_.
 
@@ -23727,15 +23728,21 @@ Its sodium-product row is labelled as using potassium hydroxide, while
 the reported alkali mass matches the sodium hydroxide balance. Do not
 copy that line as written or treat its result as a measured plant balance.
 
-The native UVEK catalogue has both alcohols, carbon disulfide and
-caustic soda. A materials-only screen gives 1.59 kg CO₂-equivalent per
-kilogram of Ji'an commercial powder and 1.75 per kilogram on the
-Chihong theoretical dry basis. These are different reference products.
-Illustrative electricity and road delivery raise the two partial
-scores to 1.81 and 1.98 respectively. No recipe is approved. The powder
-route still needs attributable production electricity and the fate of
-the reported off-gas. Do not assign a granular-product dryer or bag
-and transport assumptions from another formulation to this route.
+One medium-confidence helper now covers the four exact butyl purchases.
+It adapts the Ji'an powder line with normal butanol and the existing dry
+caustic-flake model, so it supplies the named butyl collector rather than
+the isobutyl analogue. Use approximately 0.28 kWh per kilogram for
+mixing and shared exhaust equipment, estimated from the two mixer sizes,
+nameplate ratings and reported workshop output. The helper includes a
+200 km domestic road scenario. It retains the reported raw off-gas as a
+conservative carbon disulfide release, without a capture credit. The
+actual exhaust composition, treatment consumables, cooling, packaging
+and supplier are not confirmed. No additional powder drying is assumed.
+The screened electricity, delivery and raw off-gas alternatives
+change all 16 matched positive-input EF 3.1 scores by less than 0.12%
+at the archived doses. This is not a match for direct toxicity or the
+full inventory. The recorded kilograms of both collectors stay
+unchanged.
 `Fankou purchasing notice, C440200FC9CEP6KVB9 <https://www.bidcenter.com.cn/news-323200627-1.html>`_,
 `Chinese industry standard YS/T 269-2008 <https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F18F9BBB19E05397BE0A0AB44A>`_,
 `Ji'an Tianzhuo assessment, section 2.6.1.1.2 and Table 2.6.1.1-2 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=34>`_,

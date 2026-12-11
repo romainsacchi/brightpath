@@ -195,8 +195,8 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "77 g ethyl xanthate per tonne of ore. Both quantities scale like the reported electricity and "
         "match RAWCLIC rows 20 and 22, respectively. The Fankou operating description corroborates the "
         "separate reagents, and the operator's CN101823023A names both sodium salts in its sulphur circuit. "
-        "The reviewed ethyl exchange alone reuses the South African active-equivalent supplier. The "
-        "separate larger dose is butyl xanthate and remains blocked. Do not assign the ethyl supplier "
+        "The reviewed ethyl exchange reuses the South African active-equivalent supplier. The separate larger "
+        "dose uses the exact-review Chinese commercial butyl powder scenario. Do not assign the ethyl supplier "
         "to that dose or treat either recorded mass as a measured commercial solution grade.",
     ),
     ("bp-6046387e041ea5c2", 4535): (

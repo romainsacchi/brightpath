@@ -4801,7 +4801,7 @@ def test_tesla_nca_recipe_matches_only_the_reviewed_finished_cell_purchase():
         assert not blocked.succeeded and blocked.value is outside
 
 
-def test_fankou_flotation_reuses_the_ethyl_supplier_but_not_for_butyl():
+def test_fankou_flotation_keeps_ethyl_and_butyl_suppliers_separate():
     rule_id = "bp-6046387e041ea5c2"
     decisions = audit.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
@@ -4812,26 +4812,42 @@ def test_fankou_flotation_reuses_the_ethyl_supplier_but_not_for_butyl():
     scopes = [
         entry for entry in audit.reviewed_recipe_alternatives(decision) if entry["foregrounds"][0]["code"] in codes
     ]
-    assert len(scopes) == len(codes)
-    for scope in scopes:
-        (reviewed_owner,) = scope["foregrounds"]
-        assert scope["recipe_id"] == "clic-liquid-sodium-ethyl-xanthate-za"
-        ethyl = {**dict(zip(audit.FIELDS, source, strict=True)), **scope["exchange_match"], "type": "technosphere"}
+    ethyl_recipe = "clic-liquid-sodium-ethyl-xanthate-za"
+    butyl_recipe = "clic-fankou-delivered-sodium-butyl-xanthate-powder"
+    assert len(scopes) == 2 * len(codes)
+    assert audit.reviewed_helper_provenance(resource)[butyl_recipe] == "uvek_or_public"
+    for code in sorted(codes):
+        by_recipe = {s["recipe_id"]: s for s in scopes if s["foregrounds"][0]["code"] == code}
+        (reviewed_owner,) = by_recipe[ethyl_recipe]["foregrounds"]
+        exchanges = {
+            recipe: {**dict(zip(audit.FIELDS, source, strict=True)), **scope["exchange_match"], "type": "technosphere"}
+            for recipe, scope in by_recipe.items()
+        }
+        ethyl, butyl = exchanges[ethyl_recipe], exchanges[butyl_recipe]
         assert "row 22." in ethyl["comment"]
-        butyl = {**ethyl, "amount": ethyl["amount"] * 643 / 77, "comment": ethyl["comment"].replace("22.", "20.")}
+        assert "row 20." in butyl["comment"]
+        assert butyl["amount"] == pytest.approx(ethyl["amount"] * 643 / 77)
         owner = {
             **dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True)),
             "code": reviewed_owner["code"],
             "exchanges": [butyl, ethyl],
         }
-        assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=ethyl) == (
-            "keep",
-            rule_id,
-        )
-        assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=butyl) == (
-            "outside_foreground_scope",
-            rule_id,
-        )
+        (alias,) = by_recipe[butyl_recipe]["runtime_foreground_codes"]
+        assert by_recipe[ethyl_recipe]["runtime_foreground_codes"] == {alias: code}
+        for valid_code in (code, alias):
+            valid_owner = {**owner, "code": valid_code}
+            for recipe, exchange in exchanges.items():
+                assert audit.screen_uvek_supplier(
+                    resource, candidates, decisions, set(), foreground=valid_owner, exchange=exchange
+                ) == ("keep", rule_id)
+                alternative = audit.recipe_alternative_for_owner(
+                    decision, audit._reviewed_owner(valid_owner), exchange=exchange, exchanges=owner["exchanges"]
+                )
+                assert alternative["recipe_id"] == recipe
+        wrong_demand = {**butyl, "amount": butyl["amount"] * 2}
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=owner, exchange=wrong_demand
+        ) == ("outside_foreground_scope", rule_id)
 
 
 def test_jiangxi_lead_retains_the_xanthate_proxy_without_approving_the_zinc_row():
