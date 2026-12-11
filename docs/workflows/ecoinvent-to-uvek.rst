@@ -23668,8 +23668,15 @@ lining. An Indian smelter study reports 45–50% carbon at its own site.
 The helper uses both native Swiss stabilization and landfill services
 and an assumed 50 km road haul. These represent treatment of the two
 modelled mixed waste streams, not a measured regional waste mix, route
-or haul. Some facilities landfill onsite. The approval is limited to
-the two exact landfill exchanges.
+or haul. Some facilities landfill onsite.
+
+The same helper also applies to the exact landfill exchange in each
+of the six other regional electrolysis inventories (4331, 4342, 4347,
+4352, 4356 and 4360). In each case the original survey reports the
+full mass as spent pot lining for landfill, without splitting it into
+fractions. The 55/45 split and haul are the same modelling assumptions,
+not measurements for any of the regions. Rows for recycling, other
+waste carbon and refractory that is not pot lining remain separate.
 
 The public-input sensitivity for a 45–60% carbon fraction and 0–100 km
 road haul gives 0.30–0.32 kg CO₂ equivalent per kilogram treated,

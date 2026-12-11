@@ -1951,16 +1951,27 @@ def test_iai_cathode_boundary_finding_only_covers_the_eight_fresh_carbon_purchas
 
 
 @pytest.mark.parametrize(
-    "scope, landfill_amount, recycled_amount",
-    [(0, -0.09296148135214113, -0.007478439928593084), (1, -0.0950749211180346, -0.0053726866771696)],
+    "location, workbook_row, landfill_amount, other_amount",
+    [
+        ("RoW", "PR1_Al_SAM / row 109", -0.03520506834596027, -0.01355013921764877),
+        ("RoW", "PR2_Al_OCA / row 109", -0.09296148135214113, -0.007478439928593084),
+        ("RoW", "PR3_Al_NAM / row 89", -0.01034867708595653, -0.0001947715725216876),
+        ("RER", "PR4_Al_EUR / row 96", -0.01198556127475394, -0.001041537496009271),
+        ("RER", "PR5_Al_ROE / row 69", -0.01192046125188538, -0.0002484014743001706),
+        ("RoW", "PR6_Al_GCC / row 48", -0.006652447456435539, -0.005263591356755629),
+        ("RoW", "PR7_Al_AFR / row 47", -0.00798269271304231, -0.00002945543350445037),
+        ("RoW", "PR8_Al_OAS / row 79", -0.0950749211180346, -0.0053726866771696),
+    ],
 )
-def test_mixed_pot_lining_landfill_preserves_the_whole_waste_mass(scope, landfill_amount, recycled_amount):
-    rid = "bp-cd0d149812e04170"
+def test_mixed_pot_lining_landfill_preserves_the_whole_waste_mass(
+    location, workbook_row, landfill_amount, other_amount
+):
+    rid = {"RoW": "bp-cd0d149812e04170", "RER": "bp-6a25c2f421b746dc"}[location]
     recipe_id = "clic-mixed-spent-pot-lining-landfill"
     resource = audit.load_uvek_technosphere_resource()
     d = audit.load_uvek_quality_review()["decisions"][rid]
-    assert len(d["recipe_alternative"]) == 2
-    alternative = d["recipe_alternative"][scope]
+    assert d["alternatives_only"] and len(d["recipe_alternative"]) == (6 if location == "RoW" else 2)
+    (alternative,) = [x for x in d["recipe_alternative"] if workbook_row in x["exchange_match"]["comment"]]
     (owner,) = alternative["foregrounds"]
     assert alternative["recipe_id"] == recipe_id
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
@@ -1988,8 +1999,8 @@ def test_mixed_pot_lining_landfill_preserves_the_whole_waste_mass(scope, landfil
         ("Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill", "kilogram", 0.45),
         ("Transport, freight, lorry, fleet average", "ton kilometer", 0.05),
     }
-    recycled_refractory = {**waste, "amount": recycled_amount}
-    changed = {**ds, "exchanges": [ds["exchanges"][0], recycled_refractory]}
+    other_waste = {**waste, "amount": other_amount}
+    changed = {**ds, "exchanges": [ds["exchanges"][0], other_waste]}
     assert not audit.execute_background_migration(
         audit.document([changed], context), audit.TARGET, provider, audit.POLICY
     ).succeeded

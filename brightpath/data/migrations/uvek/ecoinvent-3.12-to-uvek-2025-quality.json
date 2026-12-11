@@ -296897,22 +296897,195 @@
       }
     },
     "bp-6a25c2f421b746dc": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9",
+          "metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 42,"production": 1,"technosphere": 23},"identity": ["treatment of refractory spent pot liner from Al electrolysis, residual material landfill","refractory spent pot liner from Al electrolysis","RER","kilogram"],"inventory_sha256": "3b362ad13f231bfe928a83ae10eede2030106cee4967822ebd23f3e50f785f13","metadata_sha256": "3a62a0c873806c56c7b1e35adb5ec5790ca6b28ee8c9c945e1cb7a9165ef5f16","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 42,
+            "production": 1,
+            "technosphere": 23
+          },
+          "identity": [
+            "treatment of refractory spent pot liner from Al electrolysis, residual material landfill",
+            "refractory spent pot liner from Al electrolysis",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "3b362ad13f231bfe928a83ae10eede2030106cee4967822ebd23f3e50f785f13",
+          "metadata_sha256": "3a62a0c873806c56c7b1e35adb5ec5790ca6b28ee8c9c945e1cb7a9165ef5f16",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 25,"production": 1,"technosphere": 6},"identity": ["Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill","Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256": "e6a79e25efc16f7ebeb3e322bc672789b349707d5b79af82656722c955440e93","metadata_sha256": "56514681369551eece522cb7e91cdd4bae3cb633f18bbed9ffe99c7a83d8695d","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "biosphere": 25,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill",
+            "Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "e6a79e25efc16f7ebeb3e322bc672789b349707d5b79af82656722c955440e93",
+          "metadata_sha256": "56514681369551eece522cb7e91cdd4bae3cb633f18bbed9ffe99c7a83d8695d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, fleet average",
+            "Transport, freight, lorry, fleet average",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c",
+          "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "market shares or freight require an independent source",
-      "fingerprint": "0cff6e1ce0e4d6ff5d4b7120bdddf8bf4c33e0f4cef0151d246c4b75ee0d08de",
-      "reason": "The archived multi-input helper uses the licensed source market's exact supplier mix, freight amounts or other operating coefficients. Changing the supplier names to UVEK names does not provide an independent basis for those amounts. A plant-gate link or equal-weight mix would not preserve the market boundary and is not approved. Earlier physical review: The helper preserves treatment of refractory spent pot lining in a residual-material landfill and retains the separate source collection. The native freight entries explicitly carry the cement used to solidify the waste.",
+      "fingerprint": "36d5f518b8a03dec422202b3095a17e7179c62cf162138c010e4645dbfa775a1",
+      "reason": "The legacy regional market helper is rejected because it reused source-inventory coefficients. The standalone refractory landfill would also omit collection and is not an approved market. An independent mixed-lining landfill model is approved only for exact RAWCLIC exchanges verified against the unsplit landfill line.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, electrolysis column I row 89; separate external recycling at rows 77–79)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR row 96, CLIC record 4347, publication 6548)",
+            "https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=11 (55/45 general mixed lining benchmark)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (native treatment model)"
+          ],
+          "exchange_match": {
+            "amount": -0.01198556127475394,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 96."
+          },
+          "fingerprint": "cb7b0d59c8a2d48c33bd416ecfbf532076fc0d2c9f1663bf30131fed1c17ce53",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0023",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Europe survey reports this exact mass as unsplit spent pot lining for landfill, not the separate refractory or carbon cuts sent to recycling. Reuse the independent IAI 55/45 split, native dry stabilisation and residual landfill for each cut, and one 50 km road collection scenario. Neither regional composition nor haul is measured. Preserve waste mass and apply only to this reported landfill exchange.",
+          "recipe_id": "clic-mixed-spent-pot-lining-landfill"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Russia and Other Euro product sheet, electrolysis column I row 89; separate external recycling at rows 77–79)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 69, CLIC record 4352, publication 6553)",
+            "https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=11 (55/45 general mixed lining benchmark)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (native treatment model)"
+          ],
+          "exchange_match": {
+            "amount": -0.01192046125188538,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR5_Al_ROE / row 69."
+          },
+          "fingerprint": "cb7b0d59c8a2d48c33bd416ecfbf532076fc0d2c9f1663bf30131fed1c17ce53",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0028",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, Russia & RER w/o EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Russia and Other Euro survey reports this exact mass as unsplit spent pot lining for landfill, not the separate refractory or carbon cuts sent to recycling. Reuse the independent IAI 55/45 split, native dry stabilisation and residual landfill for each cut, and one 50 km road collection scenario. Neither regional composition nor haul is measured. Preserve waste mass and apply only to this reported landfill exchange.",
+          "recipe_id": "clic-mixed-spent-pot-lining-landfill"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for refractory spent pot liner from Al electrolysis","refractory spent pot liner from Al electrolysis","RER","kilogram"],"inventory_sha256": "1385da33660317b86c96c310c59083dba1c051e6836f1074b990a8b5d4a9c340","metadata_sha256": "53f46de0d3020b85dc9028aac08415b9be819343fac23f6d7eefa2c44746dae6","reference_outputs": [[-1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for refractory spent pot liner from Al electrolysis",
+            "refractory spent pot liner from Al electrolysis",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "1385da33660317b86c96c310c59083dba1c051e6836f1074b990a8b5d4a9c340",
+          "metadata_sha256": "53f46de0d3020b85dc9028aac08415b9be819343fac23f6d7eefa2c44746dae6",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 25,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill",
+            "Disposal, refractory SPL, Al elec.lysis, 0% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "e6a79e25efc16f7ebeb3e322bc672789b349707d5b79af82656722c955440e93",
+          "metadata_sha256": "56514681369551eece522cb7e91cdd4bae3cb633f18bbed9ffe99c7a83d8695d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -555678,7 +555851,7 @@
       "disposition": "keep",
       "family": "spent refractory lining collection omitted",
       "fingerprint": "0c5ae702afb72890959feec9a449738dafa017d88b636ba4a859cdb4a1216166",
-      "reason": "The source market carries the refractory waste to the treatment facility. The native freight brings in cement used to stabilise the waste. It supplies the correct treatment but does not retain the collection leg. A separately sourced whole-lining landfill and collection scenario is permitted for only the two exact recorded mixed wastes, not the generic market.",
+      "reason": "The source market carries the refractory waste to the treatment facility. The native freight brings in cement used to stabilise the waste. It supplies the correct treatment but does not retain the collection leg. A separately sourced whole-lining landfill and collection scenario is permitted only for the exact recorded mixed wastes verified against the survey landfill line, not the generic market.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -555733,6 +555906,110 @@
             }
           ],
           "reason": "The Other Asia survey reports this 95.07 kg per tonne under unsplit spent pot lining sent for landfill, not the separate refractory material sent for recycling. Reuse the 55/45 IAI mixed-lining landfill scenario with dry Swiss stabilization, one assumed road haul and the recorded mass. The Indian regulatory example includes treated disposal in a secure landfill and distinguishes recycling. NALCO describes 45–50% carbon at one site, showing that the global split is approximate, not an Indian or regional measurement. Do not apply this mapping to the separately reported external-recycling quantities or infer a current regional landfill mix.",
+          "recipe_id": "clic-mixed-spent-pot-lining-landfill"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (South America product sheet, electrolysis column I row 89; separate external recycling at rows 77–79)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM row 109, CLIC record 4331, publication 6532)",
+            "https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=11 (55/45 general mixed lining benchmark)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (native treatment model)"
+          ],
+          "exchange_match": {
+            "amount": -0.03520506834596027,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR1_Al_SAM / row 109."
+          },
+          "fingerprint": "68447cf7bd53d000b646e6681be4b6ace8f56c7e0176194168147f467f1b054a",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0007",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, South America",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The South America survey reports this exact mass as unsplit spent pot lining for landfill, not the separate refractory or carbon cuts sent to recycling. Reuse the independent IAI 55/45 split, native dry stabilisation and residual landfill for each cut, and one 50 km road collection scenario. Neither regional composition nor haul is measured. Preserve waste mass and apply only to this reported landfill exchange.",
+          "recipe_id": "clic-mixed-spent-pot-lining-landfill"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (NAM product sheet, electrolysis column I row 89; separate external recycling at rows 77–79)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR3_Al_NAM row 89, CLIC record 4342, publication 6543)",
+            "https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=11 (55/45 general mixed lining benchmark)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (native treatment model)"
+          ],
+          "exchange_match": {
+            "amount": -0.01034867708595653,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 89."
+          },
+          "fingerprint": "68447cf7bd53d000b646e6681be4b6ace8f56c7e0176194168147f467f1b054a",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0018",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, North America",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The NAM survey reports this exact mass as unsplit spent pot lining for landfill, not the separate refractory or carbon cuts sent to recycling. Reuse the independent IAI 55/45 split, native dry stabilisation and residual landfill for each cut, and one 50 km road collection scenario. Neither regional composition nor haul is measured. Preserve waste mass and apply only to this reported landfill exchange.",
+          "recipe_id": "clic-mixed-spent-pot-lining-landfill"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (GCC product sheet, electrolysis column I row 89; separate external recycling at rows 77–79)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 48, CLIC record 4356, publication 6557)",
+            "https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=11 (55/45 general mixed lining benchmark)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (native treatment model)"
+          ],
+          "exchange_match": {
+            "amount": -0.006652447456435539,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR6_Al_GCC / row 48."
+          },
+          "fingerprint": "68447cf7bd53d000b646e6681be4b6ace8f56c7e0176194168147f467f1b054a",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0032",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The GCC survey reports this exact mass as unsplit spent pot lining for landfill, not the separate refractory or carbon cuts sent to recycling. Reuse the independent IAI 55/45 split, native dry stabilisation and residual landfill for each cut, and one 50 km road collection scenario. Neither regional composition nor haul is measured. Preserve waste mass and apply only to this reported landfill exchange.",
+          "recipe_id": "clic-mixed-spent-pot-lining-landfill"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Africa product sheet, electrolysis column I row 89; separate external recycling at rows 77–79)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR row 47, CLIC record 4360, publication 6561)",
+            "https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=11 (55/45 general mixed lining benchmark)",
+            "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (native treatment model)"
+          ],
+          "exchange_match": {
+            "amount": -0.00798269271304231,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR7_Al_AFR / row 47."
+          },
+          "fingerprint": "68447cf7bd53d000b646e6681be4b6ace8f56c7e0176194168147f467f1b054a",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0036",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Africa survey reports this exact mass as unsplit spent pot lining for landfill, not the separate refractory or carbon cuts sent to recycling. Reuse the independent IAI 55/45 split, native dry stabilisation and residual landfill for each cut, and one 50 km road collection scenario. Neither regional composition nor haul is measured. Preserve waste mass and apply only to this reported landfill exchange.",
           "recipe_id": "clic-mixed-spent-pot-lining-landfill"
         }
       ],

@@ -1560,7 +1560,7 @@ def test_carbon_spent_pot_lining_maps_to_cement_stabilisation_not_dross():
     assert doc.data == original
 
 
-@pytest.mark.parametrize("rule_id", ["bp-67f8423a34757c5d", "bp-cd0d149812e04170"])
+@pytest.mark.parametrize("rule_id", ["bp-67f8423a34757c5d", "bp-cd0d149812e04170", "bp-6a25c2f421b746dc"])
 def test_spent_pot_lining_market_does_not_inherit_gate_treatment_approval(rule_id):
     doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": -2})
     original = deepcopy(doc.data)
