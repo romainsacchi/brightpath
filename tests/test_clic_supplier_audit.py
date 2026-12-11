@@ -5708,6 +5708,41 @@ def test_eucalyptus_fertiliser_nutrient_supplies_share_compound_operations_once(
     assert spanish_finishing_power == pytest.approx(0.034 * residual_compound_tonnes)
 
 
+def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
+    rule_id = "bp-2fe923231e331f54"
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    assert decision["confidence"] == "medium"
+    source = ("market for copper sulfate", "copper sulfate", "GLO", "kilogram")
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    (entry,) = [
+        row for row in audit.reviewed_recipe_alternatives(decision)
+        if row["foregrounds"][0]["identity"][0] == "farming and supply of eucalyptus"
+    ]
+    assert entry["recipe_id"] == "clic-guangdong-copper-sulfate-pentahydrate"
+    assert entry["exchange_match"]["amount"] == 1.38393120849261e-05
+    (approved,) = entry["foregrounds"]
+    (runtime_code,) = entry["runtime_foreground_codes"]
+    demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
+    owner = {
+        **dict(zip(audit.FIELDS, approved["identity"], strict=True)),
+        "code": runtime_code,
+        "exchanges": [demand],
+    }
+    assert audit.screen_uvek_supplier(
+        resource, candidates, decisions, set(), foreground=owner, exchange=demand
+    ) == ("keep", rule_id)
+    for foreground, exchange in (
+        (owner, {**demand, "comment": "anhydrous reagent"}),
+        (owner, {**demand, "amount": demand["amount"] * 1.56}),
+        ({**owner, "code": "other"}, demand),
+    ):
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
+        ) == ("outside_foreground_scope", rule_id)
+
+
 def test_supplier_screen_respects_a_direct_approval_for_a_lossy_market():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]

@@ -33678,6 +33678,20 @@ measurements of the Spanish plantation.
 `Huelva fertiliser plant permit, p. 11 <https://www.mesadelaria.es/documentos/20130104-resolucion-AAIsustancial-fertiberia.pdf#page=11>`_,
 `EU fertiliser production data, Tables 7.2–7.5 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf#page=318>`_.
 
+The eucalyptus inventory also carries a separate copper fertiliser
+input from its forestry reference. It keeps the recorded 0.00001384 kg
+of copper sulfate per kilogram of wood and reuses the existing delivered
+pentahydrate helper. Agricultural specifications in Brazil and Spain
+support the solid grade containing about 25% copper. The helper is a
+production and distribution proxy, not evidence of a Chinese supplier
+or a measurement of the original product's assay. Checks of hydration,
+recovered copper and a long sea leg changed each of the 16 EF 3.1
+indicators by less than 3.5% in the matched direct-background screen.
+The scoped mapping does not change any copper releases in the field
+or approve other users of this market.
+`Embrapa copper fertiliser guidance <https://www.embrapa.br/web/agencia-de-informacao-tecnologica/cultivos/uva-de-mesa/producao/fertirrigacao/manejo-da-fertirrigacao>`_,
+`Spanish solid copper sulfate fertiliser <https://iqvagro.com/es-es/producto-es/cuprosulf-valles-n500/>`_.
+
 The Shandong sinter inventory (4581) explicitly treats its gypsum
 coproduct as a substitute for mined mineral gypsum. BrightPath keeps the
 archived credit of 0.00491 kg of displaced gypsum per kilogram of sinter.

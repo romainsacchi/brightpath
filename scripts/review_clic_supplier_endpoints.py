@@ -26800,6 +26800,32 @@ def _reviewed_guangdong_copper_sulfate():
     )
     return {
         **dict.fromkeys((("bp-2fe923231e331f54", cid) for cid in (4425, 4563, 4627, 5026)), definition),
+        ("bp-2fe923231e331f54", 1567): {
+            **definition,
+            "reason": (
+                "The referenced forestry inventory identifies this input as a copper fertiliser. Use the existing "
+                "delivered copper sulfate pentahydrate as a supply proxy for the recorded commercial salt mass. "
+                "Brazilian fertiliser guidance and a Spanish solid agricultural product support the approximate "
+                "25% copper grade. These do not establish the Galicia product's assay or justify an anhydrous or "
+                "elemental-copper adjustment. The Tongling process represents metal-to-salt manufacture and generic "
+                "distribution. It is not evidence of Chinese supply to Galicia or of primary rather than recovered "
+                "copper at the actual source. Leave the archived dose and all field flows unchanged."
+            ),
+            "evidence": [
+                "https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.1/ "
+                "(record 1567, commercial copper sulfate input and borrowing note)",
+                "Exact source forestry exchange review identifying use as a copper fertiliser, not a formulated pesticide.",
+                "https://www.scielo.br/j/floram/a/hWpVKSk7cYp56FLp45yyJBn/?lang=en "
+                "(Table 1, copper sulfate used as fertiliser in Minas Gerais eucalyptus stands)",
+                "https://www.embrapa.br/web/agencia-de-informacao-tecnologica/cultivos/uva-de-mesa/producao/fertirrigacao/manejo-da-fertirrigacao "
+                "(Brazilian fertiliser guide, pentahydrate and 25% copper)",
+                "https://iqvagro.com/es-es/producto-es/cuprosulf-valles-n500/ "
+                "(Spanish solid copper sulfate fertiliser, 25% copper)",
+                "https://www.manica.com/en/eco-sustainability/regenerated-copper/ "
+                "(European example of copper salt manufacturing from recovered copper)",
+                *evidence[1:],
+            ],
+        },
         **{
             ("bp-2fe923231e331f54", cid): {
                 **definition,
