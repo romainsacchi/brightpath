@@ -5046,37 +5046,61 @@ def test_perovskite_and_yanacocha_separate_purchases_survive_the_hub_route(rule_
     assert not blocked.succeeded and blocked.value is outside
 
 
-def test_yanacocha_acid_water_lime_restores_source_mass_and_bulk_supply():
-    from brightpath.background.clic_preparation import reviewed_exchange_edits
+def test_yanacocha_lime_restores_distinct_water_treatment_and_reclamation_purchases():
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers, reviewed_exchange_edits
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    (review,) = [
-        item for item in proof["background_supplier_corrections"] if item.get("archived_amount") == 830.0642089990904
-    ]
-    (link,) = review["links"]
-    assert (link["consumer_id"], link["exchange_index"]) == (4539, 2)
-    identity = dict(zip(audit.FIELDS, link["runtime_owner"]["identity"], strict=True))
-    purchase = {
-        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
-        "type": "technosphere",
-        "database": link["archived_database"],
-        "amount": review["archived_amount"],
-        "comment": link["archived_comment"],
-    }
+    archived_amounts = {2: 830.0642089990904, 52: 1.042794232410917e-08}
+    purchases = {}
+    for review in proof["background_supplier_corrections"]:
+        if review.get("archived_amount") not in archived_amounts.values():
+            continue
+        (link,) = review["links"]
+        position = link["exchange_index"]
+        assert link["consumer_id"] == 4539 and review["archived_amount"] == archived_amounts[position]
+        identity = dict(zip(audit.FIELDS, link["runtime_owner"]["identity"], strict=True))
+        purchases[position] = {
+            **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "database": link["archived_database"],
+            "amount": review["archived_amount"],
+            "comment": link["archived_comment"],
+        }
+    assert purchases.keys() == archived_amounts.keys()
     production = {**identity, "type": "production", "amount": 1}
-    owner = {**identity, "code": link["runtime_owner"]["code"], "exchanges": [production, purchase]}
+    owner = {**identity, "code": "rawclic-reviewed-0215", "exchanges": [production, purchases[2], purchases[52]]}
     context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
     provider = audit.PackageCatalogProvider()
     document = audit.document([owner], context)
     result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
     assert result.succeeded and document.data == [owner]
-    (linked,) = [e for d in result.value.data for e in d["exchanges"] if e["type"] == "technosphere"]
-    assert audit._identity(linked) == ("Quicklime, milled, loose, at plant",) * 2 + ("CH", "kilogram")
-    assert linked["amount"] == pytest.approx(83.00642089990904)
-    reclamation = {**purchase, "amount": 1.042794232410917e-08, "comment": "separate reclamation row"}
-    mixed = {**owner, "exchanges": [production, purchase, reclamation]}
+    linked = [e for d in result.value.data for e in d["exchanges"] if e["type"] == "technosphere"]
+    assert len(linked) == 2
+    by_name = {e["name"]: e["amount"] for e in linked}
+    assert all(audit._identity(e) == (e["name"],) * 2 + ("CH", "kilogram") for e in linked)
+    assert by_name == pytest.approx(
+        {"Quicklime, milled, loose, at plant": 83.00642089990904, "Lime, hydrated, loose, at plant": 684.9385356744626}
+    )
+    assert set(reviewed_exchange_edits(owner, context.technosphere)) == {1, 2}
+    assert not reviewed_exchange_edits({**owner, "code": "unreviewed"}, context.technosphere)
+    mixed = {**owner, "exchanges": [*owner["exchanges"], dict(purchases[52])]}
     assert set(reviewed_exchange_edits(mixed, context.technosphere)) == {1}
-    assert not reviewed_exchange_edits({**mixed, "code": "unreviewed"}, context.technosphere)
+    equipment = {}
+    for review in proof["open_supplier_intent_reviews"]:
+        for link in review["links"]:
+            position = link["exchange_index"]
+            if link["consumer_id"] == 4539 and position in (53, 54, 55):
+                equipment[position] = {
+                    **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+                    "type": "technosphere",
+                    "amount": review["archived_amount"],
+                    "comment": link["archived_comment"],
+                    "database": link["archived_database"],
+                }
+    assert set(equipment) == {53, 54, 55}
+    full = {**owner, "exchanges": [*owner["exchanges"], *equipment.values()]}
+    assert set(reviewed_exchange_edits(full, context.technosphere)) == {1, 2}
+    assert len(reviewed_clic_exchange_blockers([full], context.technosphere)) == 3
 
 
 def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():

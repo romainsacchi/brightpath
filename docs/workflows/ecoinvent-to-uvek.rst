@@ -19451,14 +19451,9 @@ The original kilograms and separate process exchanges are preserved.
 `European C12–C14 fatty alcohol sulfate production <https://doi.org/10.1007/s11367-017-1384-x>`_.
 
 The Peruvian gold workbook (4539) assigns the same packed-lime market
-to the loose lime used in acid-water treatment and the much smaller
-loose lime entry in the reclamation subinventory. The audit flags the
-reclamation exchange separately. Its quantity is consistent with
-dividing the source lime entry by gold output and applying allocation,
-but the source tables give reclamation its own reference flow. Verify
-the reclamation activity per kilogram of gold and the lime grade
-before choosing a supplier. The larger acid-water treatment entry now
-uses loose milled quicklime from the native Swiss plant. Ingwersen reports
+to two separate uses. BrightPath restores each from the original study.
+The acid-water treatment entry uses loose milled quicklime from the
+native Swiss plant. Ingwersen reports
 7,960 tonnes of loose lime for that branch in the 2005 inventory. The later
 compilation gives 79,600 tonnes but retains the same water output and
 neighboring treatment figures. The mine operator reported 66,000 tons of
@@ -19469,11 +19464,23 @@ the existing normalization and allocation to the original figure, changing
 only the exact reviewed treatment exchange from 830.06 to 83.01 kg per kg
 of gold during conversion. The site assessment identifies milled quicklime
 before on-site slaking. The native supplier covers production and milling,
-not delivery or slaking. The separate leaching and reclamation rows are
-unchanged.
+not delivery or slaking. The separate leaching lime remains unchanged.
+
+For reclamation, the original model applies one gram of hydroxide per
+kilogram of backfill. Its default scenario returns all the waste rock and
+includes another 83 million kg of fill. The workbook used the one-gram
+dose without scaling it to the modeled backfill quantity. BrightPath
+restores the missing multiplier while keeping the workbook's gold output
+and allocation. The result is 684.94 kg of loose hydrated lime per kg of
+gold in the published closure scenario, not a measured use or proof that
+the mine actually backfilled all of the material. The native Swiss supply
+covers plant-gate hydrated lime and not transport or backfilling. The
+two neighboring machinery rows and the oil row show the same missing
+multiplier. The supplier and fuel boundaries for those rows need
+separate review, so their quantities are not silently changed.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit rows 11 and 61 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `González-Campo et al., Tables 1 and 2 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_,
-`Ingwersen, Appendix B, Table B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`Ingwersen, Appendix B, Tables B-1, B-12, B-13 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
 `Buenaventura, 2005 Form 20-F, China Linda <https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm>`_,
 `Yanacocha mine assessment, China Linda lime <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139>`_.
 

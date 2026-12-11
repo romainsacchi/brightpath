@@ -4005,6 +4005,49 @@
           "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 11."
         }
       ]
+    },
+    {
+      "archived_identity": [
+        "market for lime, packed",
+        "lime, packed",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.042794232410917e-08,
+      "corrected_amount": 684.9385356744626,
+      "basis": "Ingwersen Table B-13 gives one gram of loose lime per kilogram of overburden returned; the reclamation text describes the modeled dose as the hydroxide. Table B-1 gives the modeled reclamation service as 65.6 billion kilograms times the backfill fraction plus 83 million kilograms. Table B-24 sets that fraction to one in the published baseline. Restore that service multiplier before applying the same gold-output normalization and allocation. This is the original hypothetical closure scenario and not a measured annual purchase; the grade, actual backfill fraction and delivery are unverified. The separate acid-water and leaching inputs are independent. The neighboring vehicle and oil demands show the same missing multiplier and are not changed here.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740)",
+        "https://zenodo.org/records/15075067 (Au_LCIs_BW_Final_v3.xlsx, PR10_Au_PE_OpenPit, rows 11 and 61)",
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen Appendix B, Tables B-1, B-13 and B-24, service amount, hydroxide dose and baseline fraction)",
+        "https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf (Tables 1 and 2, reclamation and acid-water treatment)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 52,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "supplier_identity": [
+            "market for lime, packed",
+            "lime, packed",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 61."
+        }
+      ]
     }
   ],
   "foreground_supplier_corrections": [
@@ -12126,40 +12169,6 @@
       ]
     },
     {
-      "archived_amount": 1.042794232410917e-08,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for lime, packed",
-        "lime, packed",
-        "RoW",
-        "kilogram"
-      ],
-      "links": [
-        {
-          "consumer_id": 4539,
-          "consumer_publication": 6740,
-          "exchange_index": 52,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0215",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "PE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "basis": "The RAWCLIC workbook records two packed lime purchases. This smaller entry is consistent with normalizing the one-gram loose lime entry from the reclamation subinventory directly by gold output and applying allocation. The source reports reclamation with a separate kilogram reference. Verify how much reclamation is included per kilogram of refined gold and which lime grade is intended before mapping this exchange. The larger lime entry belongs to acid-water treatment.",
-      "evidence": [
-        "https://zenodo.org/records/24278693 (record 4539, publication 6740)",
-        "https://zenodo.org/records/15075067 (Au_LCIs_BW_Final_v3.xlsx, PR10_Au_PE_OpenPit, rows 11 and 61)",
-        "https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf (Tables 1 and 2, reclamation and acid-water treatment)"
-      ]
-    },
-    {
       "archived_amount": 0.00136,
       "archived_amount_sign": 1,
       "archived_identity": [
@@ -15937,6 +15946,111 @@
             "source_version": "3.10"
           }
         }
+      ]
+    },
+    {
+      "archived_amount": 1.376488386782412e-11,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+        "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+        "GLO",
+        "hour"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "exchange_index": 53,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 62."
+        }
+      ],
+      "basis": "Ingwersen Table B-13 gives rear dump truck per kilogram of returned overburden. The archived amount applies gold output and allocation without multiplying by the model's backfill service from Tables B-1 and B-24. The open-pit backfill transport must not be replaced by an underground mining machine-operation dataset. Check the truck service versus the separately recorded oil before binding the supplier. This review does not change the archived amount.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen Appendix B, Tables B-1, B-13 and B-24, service amount, hydroxide dose and baseline fraction)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 62)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740)"
+      ]
+    },
+    {
+      "archived_amount": 2.429710561517439e-12,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+        "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+        "GLO",
+        "hour"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "exchange_index": 54,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 63."
+        }
+      ],
+      "basis": "Ingwersen Table B-13 gives mining shovel per kilogram of returned overburden. The archived amount applies gold output and allocation without multiplying by the model's backfill service from Tables B-1 and B-24. The source describes an open-pit loading shovel, not underground mining. Check operating hours versus equipment or fuel already represented elsewhere before binding the supplier. This review does not change the archived amount.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen Appendix B, Tables B-1, B-13 and B-24, service amount, hydroxide dose and baseline fraction)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 63)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740)"
+      ]
+    },
+    {
+      "archived_amount": 1.020895553530288e-07,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "market for diesel, burned in building machine",
+        "diesel, burned in building machine",
+        "GLO",
+        "megajoule"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "exchange_index": 55,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 64."
+        }
+      ],
+      "basis": "Ingwersen Table B-13 gives refined oil per kilogram of returned overburden. The archived amount applies gold output and allocation without multiplying by the model's backfill service from Tables B-1 and B-24. Determine whether the native operations already cover combustion energy before binding this separate fuel. Treating the same fuel twice would duplicate its burden. This review does not change the archived amount.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen Appendix B, Tables B-1, B-13 and B-24, service amount, hydroxide dose and baseline fraction)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 64)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740)"
       ]
     }
   ],
