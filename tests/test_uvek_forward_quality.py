@@ -15120,6 +15120,42 @@ def test_swiss_smr_reuses_native_reactor_operating_links_on_original_mass_basis(
     assert any(issue.code == "migration.uvek_supplier_quality_blocked" for issue in unreviewed.report.issues)
 
 
+def test_swiss_smr_restores_the_inherited_cement_only_for_the_recorded_dose():
+    source = rule("bp-1fb80e50b9bf1b78")["source"]
+    amount = 1.36 * 9.19e-7
+    identity = {
+        "name": "electricity production, nuclear, small modular reactor (SMR)",
+        "reference product": "electricity, high voltage",
+        "location": "CH",
+        "unit": "kilowatt hour",
+    }
+    provider = PackageCatalogProvider()
+
+    def migrate(code, dose):
+        original = InventoryDocument(
+            data=[
+                {
+                    **identity,
+                    "code": code,
+                    "exchanges": [
+                        {**identity, "type": "production", "amount": 1},
+                        {**source, "type": "technosphere", "amount": dose},
+                    ],
+                }
+            ],
+            context=InventoryContext(FormatProfile("brightway_excel"), SOURCE),
+        )
+        return execute_background_migration(original, TARGET, provider, MigrationPolicy.permissive())
+
+    for code in ("c89e7f8a766d1fec87a635bd8cdcd7af", "clic-367ec7625ad940059c0d9952fee9b14c"):
+        result = migrate(code, amount)
+        assert result.succeeded, result.report.to_json()
+        cement = result.value.data[0]["exchanges"][1]
+        assert cement["name"] == "Cement, unspecified, at plant" and cement["amount"] == amount
+        assert not migrate(code, amount * 2).succeeded
+    assert not migrate("different-reactor", amount).succeeded
+
+
 def test_sodium_hypochlorite_preserves_each_foreground_mass_basis():
     rule_id = "bp-c7c88174c5f11ce8"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

@@ -96664,15 +96664,69 @@
         {"code": "812259463f140a95cacd70a290b10eec569fdaab3bb4f6b2fc54322069958912","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RER","meter"]
         }
       ],
-      "native_alternative": {
-        "evidence": ["https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf","Jungbluth et al. (2012), section 15.9.6.7","Original Swiss NF3 wastewater model in UVEK 2025 and corresponding CLIC archive 24278693 inventory","https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (original SimaPro supplier and reference mass in the exchange metadata)","https://zenodo.org/records/24278693 (French and European EPR records 2157 and 2158)","https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (French and European EPR original supplier labels)","https://zenodo.org/records/24278693 (records 2156–2158, same study and exchanged materials)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, Evolutionary Power Reactor)","https://zenodo.org/records/24278693 (records 2202 and 2203, original exchange labels and volume signs)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, reactor fuel-cycle inventory)","https://zenodo.org/records/24278693 (records 2203, 2244 and 2245, matching input use notes, signs and quantities)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, original fuel fabrication inventory)"
-        ],
-        "foregrounds": [{"code": "010752a43ce697360766ced9fb5b7239","identity": ["treatment, effluent from NF3 production, to wastewater treatment, class 3","treatment, effluent from NF3 production, to wastewater treatment, class 3","CH","cubic meter"]},{"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]},{"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]},{"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]},{"code": "31970db430f7f70d00d903f187f7573c","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},{"code": "cbb0e86d8c2b2f86caa9418afb7ec17e","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]},{"code": "8f1919112f67175f6ecdde4c45eb5691","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},{"code": "6e224b531a474eb08cd9b3d221068fca","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]}
-        ],
-        "reason": "The original NF3 wastewater model calls generic Swiss plant-gate cement for the sludge-incineration burden. Restore the original cement proxy and its kilogram basis. The native model represents the Swiss cement blend. The French and European EPR inventories record Cement, unspecified, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The archived Portland market label replaced the original unspecified cement. The EPR study's three variants use the same Cement, unspecified, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. Both MOX fuel inventories name the same unspecified Swiss plant-gate cement. Reuse the recorded cement grade and kilograms. The native plant mix uses its own sourcing and includes domestic production. The two parallel fabrication inventories repeat the reviewed European fuel fabrication model's positive Swiss cement purchase, including its recorded amount and original use note. Reuse the original unspecified Swiss plant-gate cement proxy. The native supply uses its own Swiss blend and production mix.",
-        "target_witness": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cement, unspecified, at plant","Cement, unspecified, at plant","CH","kilogram"],"inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177","metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294","reference_outputs": [[1.0,true]]
+      "native_alternative": [
+        {
+          "evidence": ["https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf","Jungbluth et al. (2012), section 15.9.6.7","Original Swiss NF3 wastewater model in UVEK 2025 and corresponding CLIC archive 24278693 inventory","https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (original SimaPro supplier and reference mass in the exchange metadata)","https://zenodo.org/records/24278693 (French and European EPR records 2157 and 2158)","https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (French and European EPR original supplier labels)","https://zenodo.org/records/24278693 (records 2156–2158, same study and exchanged materials)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, Evolutionary Power Reactor)","https://zenodo.org/records/24278693 (records 2202 and 2203, original exchange labels and volume signs)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, reactor fuel-cycle inventory)","https://zenodo.org/records/24278693 (records 2203, 2244 and 2245, matching input use notes, signs and quantities)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, original fuel fabrication inventory)"
+          ],
+          "foregrounds": [{"code": "010752a43ce697360766ced9fb5b7239","identity": ["treatment, effluent from NF3 production, to wastewater treatment, class 3","treatment, effluent from NF3 production, to wastewater treatment, class 3","CH","cubic meter"]},{"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]},{"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]},{"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]},{"code": "31970db430f7f70d00d903f187f7573c","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},{"code": "cbb0e86d8c2b2f86caa9418afb7ec17e","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]},{"code": "8f1919112f67175f6ecdde4c45eb5691","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},{"code": "6e224b531a474eb08cd9b3d221068fca","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]}
+          ],
+          "reason": "The original NF3 wastewater model calls generic Swiss plant-gate cement for the sludge-incineration burden. Restore the original cement proxy and its kilogram basis. The native model represents the Swiss cement blend. The French and European EPR inventories record Cement, unspecified, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The archived Portland market label replaced the original unspecified cement. The EPR study's three variants use the same Cement, unspecified, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. Both MOX fuel inventories name the same unspecified Swiss plant-gate cement. Reuse the recorded cement grade and kilograms. The native plant mix uses its own sourcing and includes domestic production. The two parallel fabrication inventories repeat the reviewed European fuel fabrication model's positive Swiss cement purchase, including its recorded amount and original use note. Reuse the original unspecified Swiss plant-gate cement proxy. The native supply uses its own Swiss blend and production mix.",
+          "target_witness": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cement, unspecified, at plant","Cement, unspecified, at plant","CH","kilogram"],"inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177","metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294","reference_outputs": [[1.0,true]]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 2251, publication 4991, cement exchange 14)",
+            "https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/",
+            "Exact Swiss pressurized-water reactor inputs in ecoinvent 3.12 cut-off and UVEK 2025, and archive and Premise preparation identities."
+          ],
+          "exchange_match": {
+            "amount": 1.2498400000000001e-06,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "c89e7f8a766d1fec87a635bd8cdcd7af",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            },
+            {
+              "code": "clic-367ec7625ad940059c0d9952fee9b14c",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "The archived Swiss small modular reactor scales an inherited cement mass from the Swiss pressurized-water reactor by 1.36. The unscaled exchange labelled Portland cement and the native Swiss reactor’s unspecified Swiss cement purchase have the same 9.19e-7 kg/kWh dose. Restore the native plant-gate cement mix for this exact inherited purchase and retain the archived quantity. This is not an approval for a specified Portland grade. Do not combine or replace the separate unspecified-cement input in the archived foreground.",
+          "target_witness": {
+            "exchange_counts": {
+              "production": 1,
+              "technosphere": 5
+            },
+            "identity": [
+              "Cement, unspecified, at plant",
+              "Cement, unspecified, at plant",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177",
+            "metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
-      },
+      ],
       "reason": "The borehole inventory specifies Swiss 52.5 Portland cement. Tables 6.2 and 6.3 name the native supplier and record bulk drilling freight separately. Restore the study's original material supply and retain its quantities and freight. The native inventories use their own production mixes, utilities and modelling assumptions. The retained well workbook purchases Swiss Portland cement by kilogram alongside separate bentonite and construction services. Reuse the approved Swiss Portland cement and retain its recorded volume of work and material mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for cement, Portland","cement, Portland","CH","kilogram"],"inventory_sha256": "19317ebb5e3914794ca9a3f22076edeb9046164bd2d909bfb43c7999b02eded2","metadata_sha256": "548c381a30bd4f005aa6baa06aced08bb1530976d34e5d76066276563479775b","reference_outputs": [[1.0,true]]
@@ -164101,6 +164155,53 @@
         {"code": "dbf1f329f280e0a55f87a5df77fecf94","identity": ["methanol synthesis, hydrogen from coal gasification, with CCS","methanol, unpurified","RER","kilogram"]
         },
         {"code": "99133e7c444f742b8eab940d5f90350b","identity": ["catalyst production for ammonia synthesis from steam methane reforming","catalysts for ammonia from steam methane reforming","GLO","kilogram"]
+        }
+      ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP: Manufacturing of Display, original exchange 9, mg)",
+            "https://www.sciencedirect.com/science/article/pii/S2213343720309520 (Gupta et al., elemental composition)",
+            "https://zenodo.org/records/24278693 (CLIC 4051, publication 6252, exchange 24)",
+            "Exact ecoinvent 3.12 and UVEK 2025 positive bulk copper oxide supplies, reference-flow checks"
+          ],
+          "exchange_match": {
+            "amount": 0.001288,
+            "comment": "Mapping disposition: proxy. Source provider: market for copper oxide | copper oxide | GLO; target ecoinvent 3.12: market for copper oxide | copper oxide | GLO. Unit factor 1e-06."
+          },
+          "foregrounds": [
+            {
+              "code": "22d01758aa685882a25bb6f6d3b27062",
+              "identity": [
+                "display production",
+                "display, counted component",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m display inventory explicitly uses the generic copper oxide market for 1,288 mg of material. The cited study measures elemental composition, not the copper oxidation state or actual supplier. Reuse the native European bulk copper(II) oxide model as the published material proxy, preserving the converted 0.001288 kg. The native supply has its own production inputs and ends at the factory gate. It does not supply display fabrication or represent an identified Chinese producer. This approval does not change any other display exchange.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 7,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Copper oxide, at plant",
+              "Copper oxide, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "900c6d1a2953f05c47a80097f0ec455e21fdd8f1360bfd05fd235f2ab7a2af57",
+            "metadata_sha256": "285ea0c47d4c6cb230d8cbd0d90f980c335fb5bb3d1e8e868c6af51fe72ed146",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The reviewed methanol and reverse water-gas shift inventories use copper(II) oxide as a separate catalyst constituent. The European UVEK plant provides CuO by kilogram. Preserve the recorded oxide mass. The European production inventory uses its own raw material and energy inputs and ends at the plant gate. The source market also covers finished-product delivery. The eight reviewed reformer scenarios use the same copper oxide and dose as the native reformers, supporting the same kilogram of factory-gate copper(II) oxide. The copper oxide purchase comes from the low-temperature shift catalyst. The public recipe specifies copper oxide by mass and no special assay. The same European CuO plant used for other shift catalyst constituents supplies the recorded mass and ends at the plant gate. The catalyst preparation stays separate.",
@@ -363232,7 +363333,52 @@
         },
         {"foregrounds":[{"code":"rawclic-reviewed-0397","identity":["nickel production, in gansu, china, through gfem","nickel, class 1","CN-GS","kilogram"]}],"target_witness":{"exchange_counts":{"biosphere":4,"production":1,"technosphere":13},"identity":["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256":"7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256":"ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs":[[1.0,true]]},"exchange_match":{"amount":0.0002083454795454978,"comment":"Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / activity row 1; previous merged Inventory row 9667. Contribution per 1 kg nickel, class 1: original amount 9.1e-05 x existing route multiplier 2.289510764236239 = 0.00020834547954549776. Source pedigree retained."},"reason":"The original Gansu nickel worksheet uses the generic technical synthetic rubber purchase for ore mining and concentration. Its material amount and class-1 scaling reproduce the archive. Reuse the previously reviewed European technical EPDM plant as a proxy for the original generic rubber allowance, not as proof of the purchased compound or finished component. Preserve the recorded kilograms and other process supplies. Native production and feedstocks differ and omit final rubber delivery. The matched positive-input EF 3.1 screens change by less than 0.023 percent in each case.","evidence":["https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6_Ni_CN_GFEM, row 14)","https://zenodo.org/records/24278693 (record 4721, exact scaled rubber purchase)"]},
         {"foregrounds":[{"code":"rawclic-reviewed-0398","identity":["nickel production, in gansu, china, through lem","nickel, class 1","CN-GS","kilogram"]}],"target_witness":{"exchange_counts":{"biosphere":4,"production":1,"technosphere":13},"identity":["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256":"7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256":"ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs":[[1.0,true]]},"exchange_match":{"amount":0.0001588424412431931,"comment":"Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / activity row 1; previous merged Inventory row 9832. Contribution per 1 kg nickel, class 1: original amount 9.1e-05 x existing route multiplier 1.745521332342781 = 0.00015884244124319307. Source pedigree retained."},"reason":"The original Gansu nickel worksheet uses the generic technical synthetic rubber purchase for ore mining and concentration. Its material amount and class-1 scaling reproduce the archive. Reuse the previously reviewed European technical EPDM plant as a proxy for the original generic rubber allowance, not as proof of the purchased compound or finished component. Preserve the recorded kilograms and other process supplies. Native production and feedstocks differ and omit final rubber delivery. The matched positive-input EF 3.1 screens change by less than 0.023 percent in each case.","evidence":["https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR7_Ni_CN_LEM, row 14)","https://zenodo.org/records/24278693 (record 4722, exact scaled rubber purchase)"]},
-        {"foregrounds":[{"code":"4025a681860a53f783e39c21eba9f525","identity":["printed matter supply","printed matter","GLO","kilogram"]}],"target_witness":{"exchange_counts":{"biosphere":4,"production":1,"technosphere":13},"identity":["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256":"7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256":"ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs":[[1.0,true]]},"exchange_match":{"amount":0.000179,"comment":"Mapping disposition: exact. Source provider: market for synthetic rubber | synthetic rubber | GLO; target ecoinvent 3.12: market for synthetic rubber | synthetic rubber | GLO."},"reason":"The original SHIFT6m offset-printing model separates the rubber and textile components of printing blankets and buys generic synthetic rubber for the rubber portion. Reuse the native European technical EPDM plant as the same modeled generic rubber material proxy, not a finished blanket or a confirmed blanket compound. Preserve the material kilograms and separate textiles and other inputs. The native plant omits final distribution and uses its own feedstocks. The largest change across the matched positive-input EF 3.1 screen is below 0.3 percent.","evidence":["https://doi.org/10.17632/w3gyzc4x5s.1 (LP:Printed matter, original exchange internal ID 2)","https://zenodo.org/records/24278693 (CLIC 4128)"]}
+        {"foregrounds":[{"code":"4025a681860a53f783e39c21eba9f525","identity":["printed matter supply","printed matter","GLO","kilogram"]}],"target_witness":{"exchange_counts":{"biosphere":4,"production":1,"technosphere":13},"identity":["Synthetic rubber, at plant","Synthetic rubber, at plant","RER","kilogram"],"inventory_sha256":"7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558","metadata_sha256":"ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c","reference_outputs":[[1.0,true]]},"exchange_match":{"amount":0.000179,"comment":"Mapping disposition: exact. Source provider: market for synthetic rubber | synthetic rubber | GLO; target ecoinvent 3.12: market for synthetic rubber | synthetic rubber | GLO."},"reason":"The original SHIFT6m offset-printing model separates the rubber and textile components of printing blankets and buys generic synthetic rubber for the rubber portion. Reuse the native European technical EPDM plant as the same modeled generic rubber material proxy, not a finished blanket or a confirmed blanket compound. Preserve the material kilograms and separate textiles and other inputs. The native plant omits final distribution and uses its own feedstocks. The largest change across the matched positive-input EF 3.1 screen is below 0.3 percent.","evidence":["https://doi.org/10.17632/w3gyzc4x5s.1 (LP:Printed matter, original exchange internal ID 2)","https://zenodo.org/records/24278693 (CLIC 4128)"]},
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (LCI per kWh rows 17 and 48; ecoinvent datasets row 95)",
+            "https://zenodo.org/records/24278693 (CLIC record 3984 and publication 6185)",
+            "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-98D1C789-338E-4328-AB9B-385367A93FC2.html (service access-cover sealant; not a manufacturer specification for the teardown row)",
+            "Exact ecoinvent 3.12 and UVEK 2025 reference-flow and technical rubber boundary comparison"
+          ],
+          "exchange_match": {
+            "amount": 0.00439,
+            "comment": "Source row 48 (Sealer); 0.00439 kg published material per kWh × 1 provider share = 0.00439 kg. Published mapping: Synthetic rubber {GLO}| market for synthetic rubber | Cut-off, U. Exact name, reference-product and location match from the published ecoinvent 3.11 mapping."
+          },
+          "foregrounds": [
+            {
+              "code": "2ada7a34283c5e81a8f0ce36d825cbd7",
+              "identity": [
+                "battery pack component production, excluding cells, Tesla Model S 2021, NCA chemistry",
+                "battery pack components, excluding cells, Tesla Model S 2021, NCA chemistry, per kWh specified capacity",
+                "GLO",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Glans et al. record 0.00439 kg of pack sealer per kWh and explicitly model it as generic synthetic rubber. Keep that material proxy with the matching UVEK European technical EPDM supply, separately from the recorded elastomer. The native model supplies rubber at the plant gate and omits finished-market delivery. This approval preserves the published generic material model, not the exact Tesla sealant formulation, application or curing. The service manual describes access-cover sealing and a service product change but does not identify the aggregate teardown sealer.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 4,
+              "production": 1,
+              "technosphere": 13
+            },
+            "identity": [
+              "Synthetic rubber, at plant",
+              "Synthetic rubber, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "7cc5dc217ac350deed326b3f952ee9a0a09958381af102230e7b1abc869c0558",
+            "metadata_sha256": "ae76eea69161ad83cc929028de959480fa937d27c3e39fee973af14e19c1ef0c",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
       ],
       "reason": "Both source producers and the native inventory supply vulcanised technical EPDM by kilogram. The battery cabinet uses a rubber seal and carries separate cabinet freight. The original European truck study uses the same EPDM for the transmission and suspension. The native factory-gate rubber represents those inputs. The source market includes finished rubber freight. Native material and delivery assumptions differ. Preserve the CLIC suspension quantity. The Pelamis cubicle explicitly uses EPDM and Table S1.7 supplies its mass. The native technical EPDM retains that input with updated production assumptions and factory-gate coverage. The reviewed GENESIS pneumatic and hydraulic lines use the original generic synthetic-rubber model by kilogram. Both source producers and the native plant describe technical EPDM rubber, with different production and delivery assumptions. The original worksheet does not specify another compound. Preserve the published rubber mass and separate line manufacture, energy and disposal. The additional CLIC scopes use this technical rubber for three battery high-voltage systems, seven vehicle pack bills of materials, a PEM electrolyzer stack gasket and the bus pantograph material proxy. The pack records that specify both general elastomer and EPDM use the same ecoinvent EPDM-based supplier for both and retain each purchase separately. The stack gasket retains the archived EPDM-based material proxy. UVEK supplies the solid rubber by kilogram at the European factory gate. The source market includes finished rubber delivery, which represented at most 10% of each screened EF 3.1 midpoint. Production results differ most in ionising radiation and water use. This approval covers these mass purchases and leaves compound-specific uses and rubber waste treatment subject to their own reviews. The historical gearbox and cooling assemblies and the dry combustion equipment retain their generic technical rubber purchases. The flow-battery pump transfers the generic rubber from its scaled pump model. The two fuel-cell plant inventories buy the same mass-based rubber proxy for piping and hoses. Their supplier and the UVEK producer both model technical EPDM. The industrial power-conversion system scales the rubber gasket in the original IEA PVPS transformer by 0.44, retaining the report's original UVEK rubber input. Use the same factory-gate mass basis for these reviewed purchases. Preserve the recorded masses and separate manufacture, disposal and other components. The native plant replaces finished-rubber market distribution and uses its own feedstocks and energy. The physical compound at each site and the hose, seal and gasket ratings remain unspecified. The battery-free bicycle maintenance counterpart uses this same synthetic-rubber proxy by mass for replacement materials, with waste rubber treated separately. The approval retains the historical material modelling choice and the archived quantity. The exact pipeline-compressor assembly uses the same technical-rubber material allowance by kilogram and keeps separate metalworking operations. The matching native bicycle production model uses the same factory-gate synthetic-rubber proxy by mass as the already reviewed bicycle maintenance. Keep the archived material mass and use the native EPDM production model with its own feedstocks and plant-gate boundary. The 15 kW drive uses the generic synthetic-rubber link for the SEBS fraction named in the R3 declaration. Keep the published material proxy and its recorded mass using the native technical EPDM plant. The target represents generic elastomer production rather than SEBS polymerisation or a verified SEBS grade. Its European feedstocks and plant-gate boundary apply. The published SHIFT6m antenna and final assembly (side buttons) specify synthetic rubber by mass without a particular compound grade. Reuse the technical-rubber material proxy per kilogram and preserve the separate foreground processing. The native supply uses European feedstock and energy assumptions and ends at the plant gate. Four RAWCLIC zinc and lead concentrate workbooks use the same generic mass purchase of synthetic rubber. The ecoinvent version migrations retain the same supplier identity. Reuse the established technical rubber for the material proxy and keep the separately listed polymer processing and mining inputs. The workbooks give no specific grade. The European plant-gate supplier has its own energy and feedstocks and ends before the original market's delivery. The RAWCLIC silica sand drying, magnetic separation and flotation sheets use the same generic bulk synthetic rubber purchase as the reviewed mineral concentration cases. Reuse the native technical rubber on the unchanged positive mass basis. The sheets specify no separate compound grade or rubber delivery. Keep the distinct mining and separation supplies. The European material supply ends at the plant gate. Three GENESIS powerplant workbooks record a generic synthetic-rubber mass as one material in the assembled fuel lines, alongside separately listed aluminium and stainless steel. Preserve the existing technical rubber material proxy and the positive purchased mass with native plant-gate EPDM. The workbook gives no grade or fuel-contact specification. This approval supplies the modeled rubber portion and leaves fuel-line manufacture and treatment of rubber waste in their existing exchanges. The retained Notter equipment inventories use technical synthetic rubber for functional components and model their manufacture and retirement separately. Use native technical rubber per kilogram as a material proxy. The exact compound mix remains unspecified.",
       "witnesses": {
@@ -564914,22 +565060,147 @@
       }
     },
     "bp-d047e80fee36b0c8": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["battery cell production, Li-ion, NCA","battery cell, Li-ion, NCA","CN","kilogram"],"inventory_sha256": "fbe4efe65e1505333a5234ec992ca35d9f647387d5f8bfc9edff6d6c8b4db6f7","metadata_sha256": "1a44ae17675bfaef9ff9852e519cebcf2d1663be54718f1d4f6c1228bb06a30f","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "battery cell production, Li-ion, NCA",
+            "battery cell, Li-ion, NCA",
+            "CN",
+            "kilogram"
+          ],
+          "inventory_sha256": "fbe4efe65e1505333a5234ec992ca35d9f647387d5f8bfc9edff6d6c8b4db6f7",
+          "metadata_sha256": "1a44ae17675bfaef9ff9852e519cebcf2d1663be54718f1d4f6c1228bb06a30f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 65},"identity": ["battery cell production, Li-ion, NCA","battery cell, Li-ion, NCA","RoW","kilogram"],"inventory_sha256": "5f02662c22e9bc4ecdbc31b596ce5e0d3a4a031af1a8dc35f615a6f286275718","metadata_sha256": "2f97ceb1e010d4e16ed63c82abfdbaba66edae089eb8a51338c0f0b2c8bd3973","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 65
+          },
+          "identity": [
+            "battery cell production, Li-ion, NCA",
+            "battery cell, Li-ion, NCA",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "5f02662c22e9bc4ecdbc31b596ce5e0d3a4a031af1a8dc35f615a6f286275718",
+          "metadata_sha256": "2f97ceb1e010d4e16ed63c82abfdbaba66edae089eb8a51338c0f0b2c8bd3973",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["Cathode, lithium-ion battery, NMC111","Cathode, lithium-ion battery, NMC111","GLO","kilogram"],"inventory_sha256": "6c1901d8e653e2e917a945930077ba4078c243db1fd882ee6616b1702e5228e9","metadata_sha256": "a96846ca76e8af51d88e405597f4a22945bd1a79ec4803dfcc339f53aa556012","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Cathode, lithium-ion battery, NMC111",
+            "Cathode, lithium-ion battery, NMC111",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "6c1901d8e653e2e917a945930077ba4078c243db1fd882ee6616b1702e5228e9",
+          "metadata_sha256": "a96846ca76e8af51d88e405597f4a22945bd1a79ec4803dfcc339f53aa556012",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "different battery chemistry",
-      "fingerprint": "bcc4ba450c3882b0315c4fd223ccabe18584571fb651f7efe86ce85923e3c629",
-      "reason": "The inspected ecoinvent reference is battery cell, Li-ion, NCA. The UVEK reference is Battery cell, Li-ion, NMC111. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "fingerprint": "2e1dee51cdaa24dcad94e3ab168a4b57a96b380c36cb10314c31834f712d373f",
+      "reason": "The inspected ecoinvent reference is battery cell, Li-ion, NCA. The UVEK reference is Battery cell, Li-ion, NMC111. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification. The native NMC111 candidate remains blocked. The finished NCA cell recipe applies only to the documented Tesla Model S exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (Glans et al., LCI per kWh rows 11 and 64, Tesla Model S 2021)",
+            "https://zenodo.org/records/24278693 (CLIC record 3985 and publication 6186)",
+            "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)",
+            "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public cell teardown, Table 1)",
+            "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"
+          ],
+          "exchange_match": {
+            "amount": 3.6828,
+            "comment": "Published NCA cell mass: 3.6828 kg per kWh specified pack capacity (source LCI per kWh cell row). Exact name, reference-product and location match from the published ecoinvent 3.11 mapping."
+          },
+          "fingerprint": "b841c97940224ee380af8b49caf752b5aa44bfed0f269e2e6c22d0b2f7a259cf",
+          "foregrounds": [
+            {
+              "code": "bfb7f0593b215d77a18a7e10817dea1a",
+              "identity": [
+                "battery pack production, Tesla Model S 2021, NCA chemistry",
+                "battery pack, Tesla Model S 2021, NCA chemistry, per kWh specified capacity",
+                "GLO",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Glans et al. report cylindrical NCA cells at 257 Wh/kg, with 3.6828 kg of cells per kWh of specified Model S pack capacity. Reuse the existing 256 Wh/kg NCA-80 engineering model at the finished-cell boundary, normalized to one kilogram of cells. Keep the original cell mass and separate pack hardware. The proxy uses public Panasonic cell measurements and the same native UVEK materials and cell assembly as the reviewed NCA capacity pack. It does not identify the actual cell supplier, electrolyte formulation or electrode grade. The proxy ends at the factory gate, before finished-cell delivery. Factory-specific scrap and wastewater remain unquantified.",
+          "recipe_id": "clic-tesla-model-s-nca-cell-at-factory"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery cell, Li-ion, NCA","battery cell, Li-ion, NCA","GLO","kilogram"],"inventory_sha256": "eec7595917384798613e1621a4f86f1173e9e34ddc9df66ee83496180bfce61b","metadata_sha256": "e82e8742775fb476a2ec60eeff8d7a6cceeaaa252db6e4a62c896a5d7d4dda39","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for battery cell, Li-ion, NCA",
+            "battery cell, Li-ion, NCA",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "eec7595917384798613e1621a4f86f1173e9e34ddc9df66ee83496180bfce61b",
+          "metadata_sha256": "e82e8742775fb476a2ec60eeff8d7a6cceeaaa252db6e4a62c896a5d7d4dda39",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 20},"identity": ["Battery cell, Li-ion, NMC111","Battery cell, Li-ion, NMC111","GLO","kilogram"],"inventory_sha256": "16c7642bb65fcb7c2b905a1b6a364ad7f710e75a6d1759f0272e481c8d04bf8b","metadata_sha256": "dd7c7dcd5d136355a8cad6646f57099673a14f3523477a0b2f4f29cecfcdc753","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Battery cell, Li-ion, NMC111",
+            "Battery cell, Li-ion, NMC111",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "16c7642bb65fcb7c2b905a1b6a364ad7f710e75a6d1759f0272e481c8d04bf8b",
+          "metadata_sha256": "dd7c7dcd5d136355a8cad6646f57099673a14f3523477a0b2f4f29cecfcdc753",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

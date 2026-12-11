@@ -4645,6 +4645,41 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for carbon dioxide, liquid",
+        "carbon dioxide, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original SHIFT6m display file records 3.5 kg of purchased liquid carbon dioxide and names Ercan et al. (2016). The cited result is approximately 3.5 kg CO2-equivalent for the display’s production, not a liquid carbon dioxide purchase. That is an impact result, not an inventory flow. Do not transfer it to a liquid gas supplier or convert it into a direct CO2 emission. Confirm the intended manufacturing input and check for overlap with the separately modelled display stages before changing the archived amount.",
+      "links": [
+        {
+          "consumer_id": 4051,
+          "consumer_publication": 6252,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 3.5,
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "22d01758aa685882a25bb6f6d3b27062",
+            "identity": [
+              "display production",
+              "display, counted component",
+              "GLO",
+              "unit"
+            ]
+          },
+          "archived_comment": "Mapping disposition: exact. Source provider: market for carbon dioxide, liquid | carbon dioxide, liquid | RoW; target ecoinvent 3.12: market for carbon dioxide, liquid | carbon dioxide, liquid | RoW."
+        }
+      ],
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (original LP: Manufacturing of Display, exchange 21)",
+        "https://www.ericsson.com/4ac666/assets/local/reports-papers/research-papers/life-cycle-assessment-of-a-smartphone.pdf#page=5 (Ercan et al., section V.B and Figure 3, display production GWP)",
+        "https://zenodo.org/records/24278693 (CLIC 4051, publication 6252, exchange 12)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for ferrite",
         "ferrite",
         "GLO",
@@ -5587,11 +5622,13 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.0201,
-      "basis": "The latest CLIC revision corrects only the treatment sign. The documented potassium hydroxide dose and ultrapure water are consistent with a spent ion-exchange bath, not ordinary cooling or wash water. No residual alkalinity, discharged pH, neutralisation step or receiving service is specified. Keep the 20.1 L demand and its sign. Do not assume the municipal recipe neutralises the stream, or dose neutralising acid against all supplied KOH without accounting for its use in the membrane exchange.",
+      "basis": "The latest CLIC revision corrects only the treatment sign. The documented potassium hydroxide dose and ultrapure water are consistent with a spent ion-exchange bath, not ordinary cooling or wash water. No residual alkalinity, discharged pH, neutralisation step or receiving service is specified. Keep the 20.1 L demand and its sign. Do not assume the municipal recipe neutralises the stream, or dose neutralising acid against all supplied KOH without accounting for its use in the membrane exchange. The 20.1 litre demand closes the archived mass balance as a combined alkalization stream. On the active KOH basis and assuming dry chloride-to-hydroxide exchange at the recorded membrane masses, about 0.89 kg of KOH would remain before any unreported recovery or neutralisation. This is a mass-balance scenario, not an effluent measurement.",
       "evidence": [
         "https://clic.psi.ch/datasets/alkalization-of-qaps-for-rfb/versions/1.0.1/ (foreground reference and exchanges)",
         "https://doi.org/10.1039/D4EB00027G (source study)",
-        "https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng (BAT 11 and 12, chemistry-dependent pretreatment and final treatment)"
+        "https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng (BAT 11 and 12, chemistry-dependent pretreatment and final treatment)",
+        "https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf#page=10 (section S2.1, literature-based membrane model)",
+        "https://www.rsc.org/suppdata/ee/c3/c3ee43275k/c3ee43275k.pdf#page=20 (laboratory comparator distinguishes alkaline bath from final rinse)"
       ],
       "links": [
         {

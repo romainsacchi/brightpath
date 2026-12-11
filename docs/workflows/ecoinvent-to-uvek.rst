@@ -2344,6 +2344,34 @@ so that the correction does not double count them.
 `International Aluminium Institute 2019 survey, natural gas row 46, and LCI report sections 3.1 and 4.2.6–4.2.7 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `Standard natural-gas CO2 factor on a net-energy basis, Annex VI <https://www.legislation.gov.uk/eur/2018/2066/adopted>`_.
 
+Published comparisons use different conventions for the IAI gas
+figures. The North American example in the Resources for the Future
+analysis reproduces the IAI worksheet's 4.102 MJ/kg of alumina. It
+applies about 0.0504 kg CO₂/MJ, consistent with a gross-energy
+combustion factor. This shows how that analysis interpreted the
+worksheet, not how the IAI reporters measured the fuel. The 2019
+Australian refinery compilation reports 6.99 MJ/kg of gas for the
+national sector. A 90% gross-to-net conversion gives 6.29 MJ/kg,
+close to the IAI Oceania worksheet's 6.44 MJ/kg. However, the
+Australian compilation and IAI worksheet report different production
+totals and substantially different purchased electricity and other
+fuel intensities. The comparison cannot distinguish a heating-value
+conversion from a change in reporting scope.
+`Resources for the Future, alumina example, section 3 <https://www.rff.org/documents/3531/WP_22-16_M7.pdf#page=10>`__,
+`US EPA, stationary combustion factors on a gross basis, Table 1 <https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf>`__,
+`ARENA and Alcoa, Australian refinery tables 1 and 3 <https://arena.gov.au/assets/2022/11/mvr-retrofit-commercialisation-study.pdf#page=13>`__.
+
+The survey's published impact model uses regional thermal generation,
+not simply delivered gas. A public Sphera thermal-gas dataset also
+expresses its reference in net megajoules. This supports testing a
+net-energy convention, but the IAI report does not identify the exact
+regional gas datasets or any conversion applied to the survey values.
+Do not use Swiss useful heat as a drop-in replacement for measured
+regional fuel input. A future model should retain the regional gas
+supplies, separate the combustion step, and check which air releases
+are already included elsewhere in the foreground.
+`Sphera, thermal energy from natural gas, public reference flow <https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?lang=en&uuid=2561c686-875a-44e5-8abe-47ec392d16ff&version=20.26.070>`__.
+
 The landfill quantities reconcile for four aircraft retirement inventories.
 The workbook labels the furnishing and equipment aluminium treatment input
 as production. Following it as a treatment demand and including the four
@@ -6879,6 +6907,20 @@ receiving service and pretreatment, rather than a generic municipal model.
 `Zhang et al., prospective assessment of organic redox flow batteries <https://doi.org/10.1039/D4EB00027G>`_,
 `European Commission, chemical-sector wastewater treatment, BAT 11 and 12 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng>`_.
 
+The alkalization inventory's 20.1 litres closely match the entire
+input mass left after subtracting the finished membrane (20.1061 kg).
+The dry chloride-to-hydroxide mass change would account for roughly
+0.177 kg of the 1.065 kg active KOH charge. If the rest goes to the
+recorded wastewater without recovery or neutralization, it represents
+about 44 g/L of excess KOH before treatment. This is a conditional
+balance, not a measured concentration. A laboratory comparator
+separates immersion in alkali from rinsing the membrane to neutral
+pH. A neutral final rinse does not establish a neutral combined
+effluent. BrightPath blocks this exact exchange until the destination
+of the alkaline bath and any reuse or neutralization are documented.
+`CLIC alkalization inventory, version 1.0.1 and exchange quantities <https://clic.psi.ch/datasets/alkalization-of-qaps-for-rfb/versions/1.0.1/>`__,
+`Published QAPS laboratory comparator, supplementary p. 20 <https://www.rsc.org/suppdata/ee/c3/c3ee43275k/c3ee43275k.pdf#page=20>`__.
+
 Three purchases of tap water for laboratory washing in records
 4008, 4009 and 4013 and a separate reflux-chiller refill in record 4009
 use the European delivered tap-water model. The
@@ -8012,6 +8054,21 @@ cell, terminal alloys and pack construction are representative assumptions.
 `Zülke et al., Table 1 and materials analysis <https://doi.org/10.1002/batt.202100046>`_,
 `Fraunhofer, Panasonic cell teardown, Table 1 <https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content#page=9>`_,
 `IEA HEV Task 40, Table 1 and Figures 5–6 <https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf#page=21>`_.
+
+The 2021 Tesla Model S cell inventory (CLIC 3985) specifies 3.6828 kg
+of cylindrical NCA cells per kWh of rated pack capacity. Glans et al.
+report 257 Wh/kg at cell level, close to the 256 Wh/kg design above.
+The medium-confidence mapping reuses just the cell materials and
+assembly inputs, normalized to one kilogram of finished cells. It
+keeps the original mass and leaves pack hardware to its separate CLIC
+inventory (3984). The cell supplier, factory scrap and wastewater are
+not known. The helper stops at the factory gate. Separately modelled
+finished-cell freight in the source market contributed at most 0.86%
+across the 16 EF 3.1 indicators screened and 0.48% for climate change.
+The native NMC111 cell remains blocked as a substitute for NCA and
+the helper applies only to the reviewed Model S exchange.
+`Glans et al., Supplement 2, LCI per kWh rows 11 and 64 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`__,
+`CLIC archive, records 3984 and 3985 <https://zenodo.org/records/24278693>`__.
 
 Crenna's original parameter sheet gives 224 Wh/kg for its NCA cell and
 159 Wh/kg for its pack. The CLIC static mix assumes 280 Wh/kg at cell
@@ -9812,6 +9869,16 @@ matched positive-input scores by at most 3.7% for the speaker and
 less than 0.002% for the reactor. These are not full inventory scores.
 `Published CLIC archive, records 2251 and 4196 <https://zenodo.org/records/24278693>`_,
 `SHIFT6m speaker, original inventory package <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+
+The published reactor also inherits the Portland-labelled cement
+quantity from the original Swiss pressurised-water reactor. The
+native Swiss reactor buys exactly the same unscaled mass from its
+unspecified cement plant. For this one exchange, restore the native
+supplier at the archived 1.36-scaled quantity per kilowatt-hour.
+This is a generic Swiss cement supply, not an approval for a
+specified Portland grade. The adjacent unspecified-cement entry
+remains a separate purchase with its original amount.
+`Published CLIC archive, record 2251, cement exchanges <https://zenodo.org/records/24278693>`__.
 
 The same Swiss reactor proxy uses the native Swiss final repository for
 its packaged low-level waste. The original and native Swiss reference
@@ -16172,9 +16239,20 @@ elastomer and EPDM on different lines. It keeps the gasket and pantograph
 material proxies from the source inventories. The UVEK supply ends at the
 factory gate. Finished-rubber delivery represented at most 10% in each
 screened EF 3.1 category. The supplier models showed larger differences for
-ionising radiation and water use. Fuel-line compounds and the unspecified
-pack sealer still require their own reviews.
+ionising radiation and water use. The approval does not establish the
+actual compounds used in fuel lines or pack seals.
 `Published CLIC archive, technical rubber purchases <https://zenodo.org/records/24278693>`_.
+
+The Tesla Model S 2021 pack hardware (CLIC 3984) keeps the study's
+existing synthetic-rubber proxy for its 0.00439 kg of sealer per kWh
+of pack capacity. The native UVEK technical rubber supplies the same
+generic material at the plant gate. BrightPath preserves the sealer and
+the 0.00024 kg elastomer as separate purchases, even though both use the
+same supplier. The Tesla service documentation does not establish the
+formulation of the teardown sealer. The approval covers only the exact
+published exchange, not any other sealant or the application process.
+`Glans et al., LCI rows 17 and 48 and supplier row 95 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`__,
+`Tesla service manual, rear battery access cover <https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-98D1C789-338E-4328-AB9B-385367A93FC2.html>`__.
 
 The same native technical rubber covers six additional inventories. The
 historical electric and combustion powertrains keep the rubber purchases
@@ -17996,6 +18074,27 @@ disposal. This preserves the glass proxy the OLED inventory already
 uses. It does not claim a measured recipe for modern OLED glass.
 All four exchanges keep their recorded kilograms and the foregrounds
 keep their separately modeled materials, deposition and freight.
+
+The same display fabrication inventory (4051) explicitly uses a bulk
+copper oxide proxy for a 1,288 mg input. Reuse the European UVEK
+copper(II) oxide plant and keep the 0.001288 kg already recorded
+by CLIC. The cited composition study measured elements, not the
+oxidation state or the commercial supplier. This is a match for
+the archived modelling choice, not proof of the display's material
+formulation. Native production ends at the plant gate, and the
+display's other supplier gaps are unchanged.
+`SHIFT6m original fabrication inventory, exchange 9 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
+`Gupta et al., analysis of elemental composition <https://www.sciencedirect.com/science/article/pii/S2213343720309520>`__.
+
+The original display file also lists 3.5 kg of liquid carbon dioxide
+and cites Ercan et al. The cited 3.5 kg is a climate impact in
+CO₂-equivalent for making a Sony display, not a purchased material
+or a measured direct emission. The conversion blocks this specific
+exchange rather than treating it as liquid gas or adding it to the
+separate fabrication model as a direct emission. The other display
+processes and quantities are unchanged.
+`SHIFT6m original fabrication inventory, exchange 21 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
+`Ercan et al., section V.B and Figure 3 <https://www.ericsson.com/4ac666/assets/local/reports-papers/research-papers/life-cycle-assessment-of-a-smartphone.pdf#page=5>`__.
 
 The finished-glass freight omitted by the plant-gate substitution
 accounts for less than 3.6% of the source supplier scores in all 16
@@ -23635,13 +23734,39 @@ mineral resource use when compared with the recorded electricity demand.
 `RAWCLIC aluminium workbook, PR1–PR9 electrolysis rows <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Althaus et al., aluminium fluoride and cryolite, chapter 10 <https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals>`_.
 
-The Zhejiang Xinhuan assessment gives a material balance for a
-commercial-grade magnesium fluoride line, including the saleable mass,
-water, wastewater and residual emissions. The line buys magnesium
-hydroxide, which also lacks a native UVEK 2025 supplier. A helper still
-needs that feedstock and the electricity and drying energy attributable
-to this line within the multi-product plant.
-`Zhejiang Xinhuan assessment, Tables 4.1-2 and 5.3-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf>`_.
+Two Chinese plant designs agree closely on the reactant masses per
+kilogram of saleable magnesium fluoride. Zhejiang Xinhuan reports
+0.644 kg of active hydrogen fluoride fed as a 40% solution and
+0.939 kg of magnesium hydroxide as charged. Pingquan reports 0.645 kg
+of anhydrous hydrogen fluoride and 0.941 kg of magnesium hydroxide.
+The water streams are not interchangeable. The more dilute Zhejiang
+process sends 1.44 kg of centrifuge liquid per kilogram of product
+to site pretreatment. Pingquan sends 0.402 kg of condensate to water
+treatment and reports evaporation separately. Neither pretreatment
+stream is a direct discharge. Use the reported finished product mass
+in the balances, not the theoretical output, and keep each plant's
+water and treatment boundary intact.
+`Zhejiang Xinhuan assessment, Table 5.3-4 and section 8.1.1 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=75>`__,
+`Pingquan assessment, Figure 3-26 and Table 3-57 <https://www.pingquan.gov.cn/main/file/uploads/file/20150703/1435894144326_%E5%B9%B3%E6%B3%89%E9%95%BF%E5%9F%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B43.3%E4%B8%87%E5%90%A8%E9%AB%98%E7%BA%AF%E6%B0%9F%E7%9B%90%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=108>`__.
+
+Qinghai Western Magnesium provides a possible upstream supply of
+high-purity magnesium hydroxide, which lacks a native UVEK 2025
+supplier. Its brine process recycles ammonia, recovers calcium
+chloride and also makes magnesium oxide. This is not the same
+boundary as the CLIC neutralisation-grade hydroxide inventory.
+The 2020 Qinghai carbon audit verifies 77,419 MWh from company
+electricity bills. The main calculation uses 0.6671 tonnes of CO₂
+per MWh, reproducing its reported 51,646 tonnes of CO₂. The workshop
+annex repeats the entire company electricity volume but lists
+12,968 tonnes of CO₂, which is not consistent with its own factor
+of 0.6101 tonnes per MWh. The audit does not establish separate
+utilities by powder grade. Use the group total as a site-level
+comparison, not as high-purity product electricity or emissions.
+The aluminium exchange remains blocked pending a grade-matched
+hydroxide supply model and attributable fluoride finishing and
+waste-treatment inputs.
+`China environmental technology centre, Qinghai process and coproducts <https://www.ceett.org.cn/nowastecity/jscg/589802647334981.shtml>`__,
+`Qinghai Western Magnesium 2020 carbon audit, Tables 2-26, 2-41 and 2-63 <https://www.westmininggroup.com/tzgg/xxgk/202106/P020231108798391121096.pdf#page=27>`__.
 
 A Chinese patent describes commercial oxide- and carbonate-based
 magnesium fluoride routes as sources of aluminium-electrolysis additive.
