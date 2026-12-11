@@ -6117,6 +6117,45 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "dimethyldichlorosilane production",
+        "dimethyldichlorosilane",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 2.0229,
+      "archived_amount_sign": 1,
+      "basis": "The membrane experiment used trimethylchlorosilane. The workbook charge gives about 10 moles per polysulfone repeat on that basis, with about 10 moles of formaldehyde units and 2 moles of tin tetrachloride, matching the published experiment. The same silane charge gives only 8.42 moles per repeat on the archived dimethyldichlorosilane basis. The workbook also records a separate trimethylchlorosilane release. The archived supplier may have been a proxy. Keep the input mass and release unchanged pending a reviewed supply for the intended reagent.",
+      "evidence": [
+        "https://doi.org/10.1016/j.memsci.2019.117591 (Liu and Wang, chloromethylated polysulfone at degree 1.95)",
+        "https://patents.google.com/patent/CN110508167B/en (Example 1, chloromethylation molar ratios)",
+        "https://doi.org/10.1039/D4EB00027G (Zhang et al., flow-battery life-cycle inventory)",
+        "https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx (rows 857, 860–862 and 866)",
+        "https://zenodo.org/records/24278693 (CLIC record and publication 1375, exchange 4)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1375,
+          "consumer_publication": 1375,
+          "exchange_index": 4,
+          "archived_database": "cutoff39",
+          "runtime_owner": {
+            "code": "baba0e98f3b6ea0b4691b71cf60f9ec1",
+            "identity": [
+              "chloromethylated PS (DF = 1.95) production, for RFB",
+              "chloromethylated PS (DF = 1.95)",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "runtime_code_aliases": [
+            "clic-cb5506fb78f94933b09cc0eabf96914e"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for tetrafluoroethane, R134a",
         "tetrafluoroethane, R134a",
         "GLO",

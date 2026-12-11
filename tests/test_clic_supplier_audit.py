@@ -4406,6 +4406,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),
+        (1375, 1375, [4, 15], ["The membrane experiment used trimethylchlorosilane", "6.41666 L stream"]),
         (4521, 6722, [15], ["does not identify that output"]),
         (4543, 6744, [1, 2], ["zero economic allocation", "only as iron"]),
         (4545, 6746, [1, 2], ["zero economic allocation", "only as iron"]),

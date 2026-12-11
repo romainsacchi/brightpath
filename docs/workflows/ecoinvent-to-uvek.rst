@@ -7057,6 +7057,23 @@ receiving service and pretreatment, rather than a generic municipal model.
 `Zhang et al., prospective assessment of organic redox flow batteries <https://doi.org/10.1039/D4EB00027G>`_,
 `European Commission, chemical-sector wastewater treatment, BAT 11 and 12 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng>`_.
 
+The chloromethylated polysulfone inventory (1375) lists a 2.0229 kg
+purchase of dimethyldichlorosilane and a separate trimethylchlorosilane
+release. The published experiment at degree 1.95 uses
+trimethylchlorosilane. The workbook charges correspond to about 10
+moles of trimethylchlorosilane, 10 moles of formaldehyde units and 2
+moles of tin tetrachloride per mole of polysulfone repeat units. The
+archived supplier name would give only 8.42 moles of silane per repeat.
+It may represent a deliberate supply proxy. BrightPath flags this
+exact purchase pending a reviewed supplier and preserves the recorded
+purchase mass and release. The separate CLIC lithium-sulfur battery
+reagent inventory is based on a reallocation of an ecoinvent inventory
+and cannot serve as an independently sourced helper.
+`Liu and Wang, published membrane experiment <https://doi.org/10.1016/j.memsci.2019.117591>`_,
+`Membrane patent, Example 1 <https://patents.google.com/patent/CN110508167B/en>`_,
+`Premise workbook, rows 857 and 860–866 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`__,
+`CLIC lithium-sulfur battery reagent inventory provenance <https://clic.psi.ch/datasets/trimethylchlorosilane-production-for-lis-battery/>`_.
+
 The alkalization inventory's 20.1 litres closely match the entire
 input mass left after subtracting the finished membrane (20.1061 kg).
 The dry chloride-to-hydroxide mass change would account for roughly
