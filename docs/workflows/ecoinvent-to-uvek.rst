@@ -7126,6 +7126,44 @@ vapours again in the experiment inventories.
 `Quzhou commissioning report, Table 3.3-5 <https://www.zjshjkj.com/uploadfile/upfiles/202412061527376752a769e586e.pdf#page=43>`_,
 `Ningbo reactivation assessment, sections 1.1, 3.1.7 and 3.4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3462/site/attach/0/ba18ce11352542d4bec038d7c2e92f79.pdf#page=117>`_.
 
+An operating granular-carbon line in Wenzhou provides a closer
+reference for the equipment's reactivation service. Its 2022 figures
+give 0.072 m³ of natural gas, 0.120 kWh of electricity and 0.711 L
+of freshwater per kilogram of spent carbon received. The reactor
+uses steam from its own waste-heat boiler. The report's greenhouse-gas
+chapter counts 3,600 tonnes of steam as purchased heat. Use the
+process description to account for the steam and verify any external
+purchase before assigning that additional burden. The line sent about
+0.014 L of pretreated production wastewater per kilogram to a shared
+treatment plant. The report gives stack test results and names the
+residue treatment routes. Its upgrade balance groups CO₂ with
+nitrogen and other gases. The reported combined mass is smaller
+than the CO₂ calculated from natural gas alone in the same report.
+Its greenhouse-gas inventory also excludes CO₂ from the carbon
+medium and its adsorbed compounds. These gaps prevent a complete
+reactivation inventory from the published tables.
+
+In a read-only EF 3.1 screen, the three reported utility inputs
+with native UVEK suppliers and calculated direct gas combustion
+give 0.29 kg CO₂-equivalent per kilogram received. If 0.05–0.10 kg
+of fossil carbon in the medium also oxidises, that limited result
+rises to 0.47–0.65 kg CO₂-equivalent. These are sensitivity cases
+for carbon loss. They exclude treatment chemicals, residues and
+releases from adsorbed compounds.
+
+The six lab stages already allocate a share of the filter's 54.398 kg
+of lifetime media to each experiment. For copper recovery, that
+allocation represents 1.36 g of filter medium, alongside a separate
+2.97 g of captured material, mainly water from washing. The captured
+mass is more than twice the allocated medium. A treatment measured
+per kilogram of industrial spent carbon cannot represent that second
+stream. Resolve the captured substances as distinct loads on the
+filter treatment, without applying a second media-reactivation
+burden to them.
+`Wenzhou upgrade assessment, Table 3.1-3, sections 3.2 and 3.5 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=72>`_,
+`Wenzhou upgrade assessment, Table 4.5-1 and section 6.4.3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=134>`_,
+`Francini et al., equipment Table A8 and leaching and recovery Table A24 <https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx>`_.
+
 The same eight stages and the lab coat use the European 7.5-tonne
 Euro VI diesel lorry for the study's 100 km deliveries. This extends the
 existing lorry approval for the gloves and goggles. The native regional
