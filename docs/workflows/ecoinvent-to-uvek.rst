@@ -4009,6 +4009,28 @@ products unspecified, so both of those exchanges remain open.
 `CLIC shaft furnace inventory <https://clic.psi.ch/datasets/copper-production-and-refining-cathode-pyrometallurgical-shaft-furnace/versions/1.0.0/>`_,
 `CLIC flash furnace inventory <https://clic.psi.ch/datasets/copper-production-and-refining-cathode-pyrometallurgical-flash-furnace/versions/1.0.0/>`_.
 
+The historical Legnica flowsheet shows a separate 52–56% copper matte
+from briquetted concentrate, coke and recycled converter slag. Its
+typical concentrate contains 18% copper and 12% sulfur. If that concentrate
+supplies all new copper, the theoretical minimum is 3.11 kg of dry
+concentrate per kilogram of 56% matte before losses. The plant used the
+matte in its own converters. This does not identify the supplier or
+handling of the small matte purchase in the Głogów flash inventory.
+
+A Canadian oxygen-flash design reports a similar matte grade (55.2%) but
+starts with 30% copper and 30% sulfur concentrate. Per kg of matte, the
+design uses 1.78 kg of concentrate and about 0.34 kg of pure oxygen. It
+allows about 0.051 kWh for handling, drying and gas cleaning, excluding
+oxygen production, and 0.97 MJ of dryer fuel. Those figures cannot be
+transferred to the Polish shaft route. The reported dust and sulfur-rich
+off-gas are process streams before final treatment, not direct releases.
+UVEK 2025 has concentrate and blister copper but no separate copper matte
+supplier. Keep the exchange blocked pending a matching smelting and
+gas-treatment balance. Do not use either adjacent copper product at the
+archived gross mass.
+`Micon/KGHM technical report, Table 17.3 and Figure 17.5 <https://kghm.com/sites/default/files/document-attachments/kghm_technical_report_micon.pdf#page=126>`_,
+`British Columbia Geological Survey, INCO flash-smelting design, Tables 7 and 8 <https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/Paper/BCGS_P1981-05.pdf#page=40>`_.
+
 The aluminium-tab inventories buy primary ingot through a wrought-alloy
 market link and record casting infrastructure and sheet rolling separately.
 The source market link supplies generic primary ingot. The native European
