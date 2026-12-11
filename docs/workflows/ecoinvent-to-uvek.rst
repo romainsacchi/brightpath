@@ -7883,22 +7883,30 @@ distance of 50 km for consumables, not an observed supplier trip.
 This approval does not extend to other vinyl acetate uses.
 `González-García et al., Table 3 and consumables transport in Section 3 <https://doi.org/10.1016/j.scitotenv.2012.07.044>`_.
 
-The enzyme is still the only observed supplier blocker for the two
-eucalyptus variants. Aden's design expresses the dose in activity
-per gram of cellulose and provides the corresponding activity per
-millilitre of liquid preparation. Applying both to the eucalyptus
-study's recorded feed mass, moisture and cellulose content gives
-about 0.41 litres per kilogram of ethanol before allowing for
-pretreatment losses. That supports the order of magnitude of the
-0.3741 kg wet-preparation reading of Table 3, rather than the archived
-0.0003741 kg. It does not verify the exact correction. The NREL stream
-contains 8.3% modelled insoluble solids, not a measured active-protein
-fraction. The newer wet-preparation helper represents a different
-production model and cannot establish the activity of the older
-preparation or separate its energy from the eucalyptus model's own
-energy balance. Do not change the amount or link it to that helper
-without evidence for both.
+Table 3 of the eucalyptus study reports 374.1 grams of enzyme per
+kilogram of ethanol. The two archived eucalyptus ethanol records
+store 0.0003741 kilograms. BrightPath now corrects those exact
+exchanges to 0.3741 kilograms before background migration. The fix
+changes no other input, direct emission or carbon-capture exchange.
+
+The two variants use a scoped helper for the upstream materials in
+liquid cellulase made on site. It provides a carbohydrate feed
+represented by native maize starch, plus ammonia and sulfur dioxide.
+The eucalyptus study uses electricity from process residues for both
+enzyme and ethanol production. The helper adds no separate grid
+electricity, plant water or direct biogenic CO2. It leaves the
+foreground's aggregate flows and the CCS variant's separately recorded
+electricity, capture and storage unchanged.
+
+The material amounts come from a public wet cellulase manufacturing
+analogue. The starch is an external-feed proxy, not evidence of the
+actual plant's feed or an updated carbon balance. Aden's design
+supports the order of magnitude of a liquid dose, not a measured
+protein concentration. These approvals do not cover separately
+purchased enzyme or the forest-residue records' protein-based demand.
+`González-García et al., Table 3 and section 2.4 <https://doi.org/10.1016/j.scitotenv.2012.07.044>`_,
 `Aden et al., Section II.3.2 and Appendix D stream 312 <https://doi.org/10.2172/15001119>`_,
+`Morales et al., supplementary Table S.6 <https://zenodo.org/records/4491825>`_,
 `CLIC eucalyptus ethanol inventory and compiler notes <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-eucalyptus/>`_.
 
 The two forest-ethanol inventories still need a cellulase supplier and a
@@ -33631,6 +33639,66 @@ when varying road delivery from 150 to 600 km.
 `CLIC eucalyptus inventory <https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/>`__,
 `Spanish natural gypsum, product declaration <https://www.environdec.com/library/epd9685>`_,
 `Portuguese agricultural gypsum product sheet <https://www.biocal.pt/wp-content/uploads/2024/11/Biocal-Gypsum_v2024-en.pdf>`_.
+
+For eucalyptus forestry (1567), the archived skidder input uses the
+native European skidding service. UVEK 2025 labels its unit as a year,
+but the underlying inventory and the native diesel, machine transport
+and exhaust quantities describe one productive hour. BrightPath keeps
+the recorded 0.0000403 hours per kilogram of wood without annualizing it.
+The UVEK 2026 bridge already corrects the unit label to hours. This is
+an approval for the exact archived exchange, not a change to the
+forestry operations reported by the study.
+`Werner forestry inventory, pp. 234–235 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=234>`_.
+
+The same eucalyptus inventory keeps its 0.005907 planting-ready
+seedlings per kilogram of wood. Its helper uses a native European
+forest nursery as the production proxy, a Spanish tap-water input
+as a proxy for nursery watering, and a regional delivery scenario.
+The nursery name mentions 1,000 units, but its inputs are normalized
+per seedling. A same-species study supplies the watering estimate.
+Neither that estimate nor the 50 km delivery is an observation from
+the Galicia nursery. The helper leaves planting and field inputs
+unchanged. Alternative heating, watering and freight assumptions
+changed each of the 16 EF 3.1 indicators by less than 4.9% in the
+matched direct-background screen, not a score for the full inventory.
+`Werner nursery inventory, pp. 243–244 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=243>`_,
+`Aldentun data, Table A.J-1 <https://pub.epsilon.slu.se/1038/2/Hagstrom_thesis_Vol_II_Epsilon.pdf#page=93>`_,
+`Morales et al., Table 2 <https://www.sciencedirect.com/science/article/abs/pii/S0959652615002127>`_.
+
+The three mineral fertiliser links in the eucalyptus inventory (1567)
+preserve the archived amounts of nitrogen, phosphate and potash, measured
+as N, P2O5 and K2O. Their helpers use one model of Spanish supply in 2007.
+National sales show that compound fertilisers provided about 27% of the
+nitrogen, 84% of the phosphate and 65% of the potash. The model assigns
+each raw material to the nutrient it supplies and divides shared
+granulation energy and releases across the three nutrients once. The
+historical sales do not identify the grade or supplier used at the
+eucalyptus plantation. The helpers leave field operations and emissions
+unchanged.
+
+The regional supply scenarios gave lower water-use scores than the
+ecoinvent links in a screen of matched background inputs. The largest
+source contributions came from ammonia and urea production. UVEK also
+reports higher freshwater ecotoxicity for the potassium supply, driven
+mainly by its potash tailings treatment. These differences are not
+measurements of the Spanish plantation.
+`INE historical sales, Tables 12.2.4–12.2.6 <https://www.ine.es/prodyser/pubweb/anuario09/anu09_12agric.pdf#page=23>`_,
+`Huelva fertiliser plant permit, p. 11 <https://www.mesadelaria.es/documentos/20130104-resolucion-AAIsustancial-fertiberia.pdf#page=11>`_,
+`EU fertiliser production data, Tables 7.2–7.5 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf#page=318>`_.
+
+The eucalyptus inventory also carries a separate copper fertiliser
+input from its forestry reference. It keeps the recorded 0.00001384 kg
+of copper sulfate per kilogram of wood and reuses the existing delivered
+pentahydrate helper. Agricultural specifications in Brazil and Spain
+support the solid grade containing about 25% copper. The helper is a
+production and distribution proxy, not evidence of a Chinese supplier
+or a measurement of the original product's assay. Checks of hydration,
+recovered copper and a long sea leg changed each of the 16 EF 3.1
+indicators by less than 3.5% in the matched direct-background screen.
+The scoped mapping does not change any copper releases in the field
+or approve other users of this market.
+`Embrapa copper fertiliser guidance <https://www.embrapa.br/web/agencia-de-informacao-tecnologica/cultivos/uva-de-mesa/producao/fertirrigacao/manejo-da-fertirrigacao>`_,
+`Spanish solid copper sulfate fertiliser <https://iqvagro.com/es-es/producto-es/cuprosulf-valles-n500/>`_.
 
 The Shandong sinter inventory (4581) explicitly treats its gypsum
 coproduct as a substitute for mined mineral gypsum. BrightPath keeps the
