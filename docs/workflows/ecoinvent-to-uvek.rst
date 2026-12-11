@@ -18893,25 +18893,31 @@ and whether it includes water or recirculated liquor.
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
 
-A separate coconut-shell carbon candidate can meet the gold-adsorption
-function, but the mine study does not identify coconut as the actual
-feedstock. The screening model uses publicly documented steam-activation
-inputs and emissions, UVEK coconut cultivation and utilities, and an
-illustrative Philippine-to-Colombia delivery leg. In EF v3.1, land use is
-about 754 points per kilogram of carbon with price-based allocation and
-1,335 with mass allocation, versus 6.47 for the original supplier. With
-no cultivation burden assigned to the shells, it drops to 4.53 points.
-The difference comes primarily from assigning permanent-crop land to
-a saleable shell, and does not indicate an error in the conversion. This
-candidate is not approved. Neither the mine's feedstock nor the basis for
-assigning shell burdens is sufficiently established, and dropping the
-burden merely to match the original score would not resolve that gap.
-An independently sourced coal-based route remains a candidate for
-review. Bituminous FILTRASORB 400 has documented abrasion resistance and
-was tested for gold uptake from a mine's dilute solution, but this does
-not establish performance at the size and attrition conditions of the
-Colombian slurry. The Mississippi permit for Calgon's new virgin carbon
-line lists greenhouse-gas limits for coal baking and activation. These
+For this exact carbon-in-pulp purchase, BrightPath uses one helper for
+delivered steam-activated coconut-shell granules. Philippine producers
+sell this type of carbon specifically for carbon-in-pulp duty. The helper
+uses a public manufacturing balance and UVEK coconut harvest,
+electricity, water, ash treatment and freight. It retains the recorded
+138.13 kg per kilogram of gold and leaves the mine's separate elution,
+regeneration and effluent exchanges unchanged. The Philippine-to-Colombia
+delivery is a proxy, and the mine's actual supplier, feedstock and measured
+loading are not known. This approval does not extend to the two steel
+inventories.
+
+Coconut cultivation is allocated to the saleable shells and the other
+outputs by mass. There is no separate credit for shells used as fuel.
+The largest difference in the supplier screen is land use, about
+1,335 EF 3.1 points per kilogram of carbon, versus 6.47 for the
+ecoinvent supplier. A price-based sensitivity gives about 754 points,
+and treating shells as burden-free gives about 4.53. This is a difference
+driven by the feedstock and allocation, not a reason to remove land
+occupation from the model. These are supplier-only results.
+
+Bituminous FILTRASORB 400 has documented abrasion resistance and was
+tested for gold uptake from a mine's dilute solution. That test does
+not establish performance in the Colombian slurry. The Mississippi
+permit for Calgon's new virgin carbon line lists greenhouse-gas limits
+for coal baking and activation. These
 are limits rather than measured specific emissions. The separate US EPA
 report for Catlettsburg gives annual combustion emissions, without the
 corresponding output by grade or a separate activation carbon balance.
@@ -18931,6 +18937,7 @@ Do not treat the mixed output or the reported stack totals as a gold-grade
 production inventory. This assessment does not qualify either product for
 steel production or lead and zinc concentration.
 `Arena et al., steam-activated coconut carbon, Tables 1, 3 and 4 <https://doi.org/10.1016/j.jclepro.2016.03.073>`_,
+`Philippine coconut-shell carbon for carbon-in-pulp <https://cococarb.com.ph/applications/gold-recovery/>`_,
 `Donau Carbon, gold-recovery grades <https://donau-carbon.com/products/gold-recovery>`_,
 `Philippine Coconut Authority, November 2020 farmgate prices <https://www.pca.gov.ph/images/pdf/commodity/2020-11.pdf>`_,
 `Calgon FILTRASORB 400 product specification <https://www.calgoncarbon.com/app/uploads/DS_FILTRASORB_400_FINAL_02212025.pdf>`_,
@@ -21606,12 +21613,22 @@ The separate hazardous waste, emulsion-paint proxy and sludge are
 not part of this approval.
 `Original SHIFT6m board process files, garbage output comments <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
 
-The SHIFT6m glass process (4101) uses the same five regional garbage
-shares, but each mass is about 43.61% of its counterpart in the board
-model. Its source comments retain a Swiss location annotation without
-stating incineration. This confirms shared bookkeeping, not a common
-treatment decision. The glass rows stay outside the board approval.
-`Original SHIFT6m process files, LP:Glass and the three board processes <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+The SHIFT6m LCD glass process (4101) has five ordinary garbage rows
+that use the same regional shares as the board model. The glass
+comments do not specify incineration. The native UVEK LCD glass
+inventory draws on the same EPA model and sends the identical
+6.1883 g of garbage per kilogram of glass to sanitary landfill.
+The eight glass scrap rows total 5.8551 g and go to construction
+waste landfill. The two rows labelled lead in car shredder residue
+total 0.30324 g and go to municipal incineration for that residue.
+BrightPath uses the three native Swiss treatments for the 15 exact
+exchanges and preserves each mass as a positive treatment demand.
+This follows the native glass model's treatment assumptions, not
+verified waste destinations. It does not change the board's
+incineration approval, the positive cullet feed or other waste fractions.
+No helper is needed.
+`Original SHIFT6m process files, LP:Glass and the three board processes <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`UVEK ICT report, Table 8.5-23 waste to treatment <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=299>`_.
 
 The back/front-camera and flexible printed circuit supply inventories
 (4122 and 4123) use the same ribbon-cable manufacturing proxy. The
@@ -22139,16 +22156,27 @@ and the dependent advanced high-strength steel inventory.
 `He et al., Table A1 and Figure A2 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx>`_,
 `CLIC steel production and refining <https://clic.psi.ch/datasets/steel-production-and-refining-2/>`_.
 
-CLIC record 4584 is a separate Shandong coke-production inventory. Its
-published RAWCLIC row 98 records 1.333 kg of generic hard coal per kilogram
-of coke, without a coking grade or preparation basis. The existing Chinese
-hard-coal approval covers thermal uses and the UVEK supply represents steam
-coal. UVEK's generic coke model shows that its database also uses an
-unspecified hard-coal mix for coke, but that model uses a different regional
-supply and does not establish the grade of this Shandong purchase. Keep this
-link blocked until its coking-coal grade and supply basis are documented. A
-helper would need those inputs and would otherwise invent a product mix.
-`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, activity row 98 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+CLIC record 4584 is a separate Shandong coke-production inventory.
+Ma et al. report 480 kg of blended coal for 360 kg of coke, which
+reproduces the RAWCLIC hard-coal purchase. The study does not identify
+the blend's grades or preparation. The existing UVEK Chinese steam-coal
+approval is for fuel, not this coke feedstock. UVEK's own coke model uses
+an unspecified hard-coal mix from a different region.
+
+Three other workbook purchases reproduce separate rows of Ma et al.'s
+inventory, but their supplier names do not follow from the source.
+The compressed-air volume assumes 9.5 kg/m³ for air that has no
+specified pressure or compressed share. The steam mass assumes liquid
+water density, but the paper does not say the reported cubic metres
+are liquid-water equivalent. The 0.3703 kg LPG purchase reproduces
+the reported output of 166.65 m³ of crude oil gas using an implied
+density of 0.8 kg/m³. The study lists that gas under products and
+lists blast-furnace gas and coke-oven gas separately as inputs.
+BrightPath blocks the three exact purchases without changing their
+published amounts. Confirm the air and steam units and the gas
+coproduct identity and allocation before choosing replacements.
+`Ma et al., supplementary Table S1, coking column <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 ``UVEK 2025 Hard coal coke, at plant (GLO)``.
 
 Five Chinese graphite and borate inventories use hard coal for heat. The
@@ -23219,7 +23247,11 @@ purchases, restore the named barium carbonate with the existing helper
 and use native dry soda ash without a hydration correction. Both keep
 their recorded kilograms. The shifts were below 5.5% and 5.9%,
 respectively, in the matched positive-input screen. No new helper is
-needed. The strontium carbonate link still needs its own supplier.
+needed. The 58.753 g strontium carbonate dose follows the same scaling;
+the mass is carbonate, not strontium oxide or contained strontium. The
+published RAWCLIC carbonate supplier still depends on an unresolved
+sodium sulfide substitution credit. BrightPath therefore leaves this
+exchange blocked rather than supply copper carbonate or omit the credit.
 
 The two oxide purchases also reuse existing native suppliers without
 changing their amounts. The old chromium oxide flakes market supplies
@@ -23250,17 +23282,26 @@ incineration. The native process uses its own transport and heat-recovery
 assumptions. It treats the same total kilograms as three separate demands.
 The Swiss inert waste output goes to native inert landfill, while the
 rest-of-world inert row keeps its separate reviewed disposal model.
-Do not infer Swiss waste handling from the old descriptions alone.
-The original provider locations for waste glass and mixed municipal waste
-are regional, and their treatment destinations still need separate review.
+The original provider locations for waste glass and mixed municipal
+waste are regional. The scoped conversion instead uses the native
+glass model's treatment assumptions described above.
 
-The 10.611 MJ heat row remains blocked. The author used a natural-gas heat
-value but names a non-gas market, and the historical EPA LCD glass
-model uses mostly LPG. This does not establish the SHIFT6m fuel or
-combustion boundary. Replacing the archived link with gas-fired useful
-heat would lower the screened positive-input particulate matter score
-by about 60% and raise ozone depletion by about 45%.
+The two original heat demands are 10.611 MJ of non-gas heat and 10 MJ
+of gas heat per kilogram of glass. The native UVEK LCD glass model uses
+8.223 MJ of oil-fired heat and 7.75 MJ of gas heat. Reversing its documented
+22.5% efficiency update recovers both original amounts to within 0.001 MJ.
+BrightPath uses the native European oil-fired furnace as the non-gas
+industrial heat proxy for this exact row. It preserves 10.611 MJ and
+leaves the separate gas and electricity inputs unchanged. This is the
+native model's choice, not evidence that the actual glass plant burned
+light fuel oil. The historical EPA study reports mainly LPG. The UVEK
+furnace does not represent the original market's mix or delivery.
+In the read-only screen of positive background inputs, this substitution
+changes climate by about −1.4%, particulate matter formation by −59%
+and ozone depletion by +40%. The screen excludes foreground emissions,
+waste treatment and upstream CLIC records. No helper is needed.
 `SHIFT6m original inventory, LP:Glass <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`UVEK ICT report, section 8.5.12 and Table 8.5-23 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=297>`_,
 `U.S. EPA desktop display inventories, Tables 2-56 and 2-58 <https://www.epa.gov/sites/default/files/2014-01/documents/computer_display_lca.pdf#page=185>`_.
 
 Ten further inventories reuse recovered elemental sulfur for 12 purchases,
@@ -23380,9 +23421,21 @@ no basis for assigning the inventoried slag to one of those plants.
 Jinlong's published patent describes a recovery route for a lead- and
 bismuth-bearing slag, illustrating why a generic copper-slag landfill or
 lead-smelter landfill is a weak proxy for this residue.
+The group's 2019 Jinlong operating account identifies a separate
+gold recovery project for crude lead made from Kaldo smelting slag.
+Jinguan's expansion notice reports reuse of slag-beneficiation tailings,
+not disposal of raw Kaldo slag. Operating data from another Kaldo
+line distinguish first-stage reduction slag, converter slag, refining
+slag and the tail slag that remains after metal recovery. Treatment
+described for one stream does not establish the fate of another.
+The four archived masses still need an exact stream and a receiving
+operation before BrightPath can link a treatment.
 `Tongling Nonferrous 2021 annual report, cathode copper production <https://static.cninfo.com.cn/finalpage/2022-04-20/1212973590.PDF>`_,
 `Tongling industry bureau, national ranking <https://gxj.tl.gov.cn/tlsjjhxxhj/bmxx11/pc/content/content_1718903075789471744.html>`_,
 `Jinlong operating report, slag return <https://www.cnmn.com.cn/ShowNews1.aspx?id=387864>`_,
+`Tongling company newspaper, Jinlong 2019 improvement project <https://yq.cnmn.com.cn/bao/qiyebao/tongling/4725/4.pdf#page=1>`_,
+`Tongling public notice, Jinguan anode slime line expansion <https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/pc/content/content_1926072148369924096.html>`_,
+`Zong et al., Figure 1 and section 2.1, Kaldo slag stages <https://enfijournals.enfi.com.cn/zgysyj/article/pdf/20230205#page=2>`_,
 `Chinese Ministry of Ecology and Environment, Jinguang project 32 <https://www.mee.gov.cn/home/ztbd/2020/wfcsjssdgz/sdjz/ldms/202110/P020211012371618615643.pdf>`_,
 `Jinlong Kaldo slag recovery patent CN111549233B <https://patents.google.com/patent/CN111549233B/zh>`_.
 
@@ -29564,18 +29617,27 @@ crude market only for its trace rest-of-world purchase. Both models cover
 crude extraction and long-distance delivery. The origins and distances
 differ, but the substitution changes the positive-input screening scores by
 less than 0.001 percent in all 16 EF 3.1 indicators. The amount and the separate
-China and Japan links are unchanged, and the exception does not cover the
-larger purchases in the titanium inventory. The amount in the source workbook
-has not been independently confirmed.
+China and Japan links are unchanged. The amount in the source workbook has
+not been independently confirmed.
 
 For Chinese titanium sponge (CLIC 4974), Gao et al. report crude oil and
-petroleum coke separately. The same global crude proxy changes the screened
-climate score by less than 0.5 percent, but shifts freshwater ecotoxicity by
-about 9 percent and water use by about 8 percent. The native Chinese market
-shifts freshwater ecotoxicity by about 29 percent. These are comparisons for
-the 13 matched positive direct background inputs, not full life-cycle scores.
-Neither proxy establishes the missing rest-of-world supply for this inventory.
-`Gao et al., titanium sponge inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_.
+petroleum coke separately. Three archived crude purchases match their
+table, at 0.0162, 0.569 and 0.851 kg per kilogram of sponge. BrightPath
+uses the existing global delivered-crude model for the rest-of-world
+portion of each purchase after the normal version migration. It
+preserves the combined purchased masses and the other regional branches.
+The model includes crude extraction and long-distance freight, not
+refined diesel, petroleum coke, or a combustion service. Argonne's
+later summary puts the energy in a diesel row. That does not establish
+what fuel the plants actually bought. The global mix uses its own
+producing regions and delivery distances. It changes the screened
+climate score by about −0.4%, freshwater ecotoxicity by +9% and water
+use by +8%. The Chinese UVEK
+mix shifts freshwater ecotoxicity by about +29%. These screens cover
+13 positive direct background inputs, not full life-cycle scores.
+No helper is needed for the crude supply.
+`Gao et al., titanium sponge inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Argonne National Laboratory, titanium production, Table 19 <https://publications.anl.gov/anlpubs/2022/12/178670.pdf#page=47>`_.
 
 The aluminium waste link remains blocked. Lai et al.'s source-selection table
 identifies Zhang et al. (2016) as the source for this recycling route. The

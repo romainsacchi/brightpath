@@ -256,7 +256,7 @@ def _valid_native_alternative(decision):
         return False
     match_kinds = {"exchange_match" in entry for entry in alternatives}
     return _alternative_scopes_are_disjoint(alternatives, decision.get("foregrounds", ())) and (
-        bool(decision.get("foregrounds")) or len(match_kinds) == 1
+        bool(decision.get("foregrounds")) or decision.get("alternatives_only") is True or len(match_kinds) == 1
     )
 
 
@@ -512,8 +512,13 @@ def supplier_review(
     operation, rule = candidates[0]
     rule_id = rule["id"]
     decision = decisions.get(rule_id)
+    owner = _reviewed_owner(foreground)
+    exchanges = foreground.get("exchanges", ()) if foreground else ()
+    alternative = native_alternative_for_owner(decision or {}, owner, exchange=exchange, exchanges=exchanges)
     sign_review = rule.get("reference_flow_sign_review", {})
-    if sign_review.get("status") == "unresolved":
+    # An exact exchange's native substitute uses its own target reference
+    # witness. It does not certify the default target or any other exchange.
+    if sign_review.get("status") == "unresolved" and not (alternative and "exchange_match" in alternative):
         # An exact rejection does not require deciding how to convert its sign.
         # Recipe rejections bind the recipe graph through the fingerprint, not a native target identity.
         if (
@@ -568,9 +573,7 @@ def supplier_review(
         not scope and scoped_alternatives and all("exchange_match" in entry for entry in scoped_alternatives)
     )
     if scope or scoped_alternatives:
-        owner = _reviewed_owner(foreground)
-        exchanges = foreground.get("exchanges", ()) if foreground else ()
-        if alternative := native_alternative_for_owner(decision, owner, exchange=exchange, exchanges=exchanges):
+        if alternative:
             outputs = witnesses["source"].get("reference_outputs")
             source_reference = next((amount for amount in (-1, 1) if outputs == [[amount, True]]), None)
             if operation != "replace" or native_alternative_factor(alternative, rule, source_reference) is None:
