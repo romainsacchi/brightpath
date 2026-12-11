@@ -1689,6 +1689,16 @@ refinery outlet, not a grid market. The two original electricity demands
 stay separate. The Swiss refinery has its own fuel mix and allocation
 between refinery products.
 
+The chloromethylated polymer inventory (1375) reuses the same native
+refinery outlet. Its workbook separately lists 0.45766176 kWh from
+refinery generation and 0.33 kWh from the European low-voltage grid.
+The conversion preserves both quantities. The refinery proxy supplies
+electricity at the plant and uses Swiss fuel and refinery allocation
+assumptions. The separately recorded waste heat is unchanged by
+this supplier decision.
+`Premise workbook, chloromethylated polymer rows 856 and 867–869 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`_,
+`CLIC chloromethylated polymer inventory <https://clic.psi.ch/datasets/chloromethylated-ps-df-195-production-for-rfb/>`_.
+
 The upstream triacetonamine process (1348) buys ammonium nitrate as a
 catalyst and uses sodium hydroxide during work-up. The source patent
 identifies both compounds. The native ammonium nitrate supply includes
