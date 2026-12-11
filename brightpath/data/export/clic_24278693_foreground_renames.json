@@ -5587,11 +5587,13 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.0201,
-      "basis": "The latest CLIC revision corrects only the treatment sign. The documented potassium hydroxide dose and ultrapure water are consistent with a spent ion-exchange bath, not ordinary cooling or wash water. No residual alkalinity, discharged pH, neutralisation step or receiving service is specified. Keep the 20.1 L demand and its sign. Do not assume the municipal recipe neutralises the stream, or dose neutralising acid against all supplied KOH without accounting for its use in the membrane exchange.",
+      "basis": "The latest CLIC revision corrects only the treatment sign. The documented potassium hydroxide dose and ultrapure water are consistent with a spent ion-exchange bath, not ordinary cooling or wash water. No residual alkalinity, discharged pH, neutralisation step or receiving service is specified. Keep the 20.1 L demand and its sign. Do not assume the municipal recipe neutralises the stream, or dose neutralising acid against all supplied KOH without accounting for its use in the membrane exchange. The 20.1 litre demand closes the archived mass balance as a combined alkalization stream. On the active KOH basis and assuming dry chloride-to-hydroxide exchange at the recorded membrane masses, about 0.89 kg of KOH would remain before any unreported recovery or neutralisation. This is a mass-balance scenario, not an effluent measurement.",
       "evidence": [
         "https://clic.psi.ch/datasets/alkalization-of-qaps-for-rfb/versions/1.0.1/ (foreground reference and exchanges)",
         "https://doi.org/10.1039/D4EB00027G (source study)",
-        "https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng (BAT 11 and 12, chemistry-dependent pretreatment and final treatment)"
+        "https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng (BAT 11 and 12, chemistry-dependent pretreatment and final treatment)",
+        "https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf#page=10 (section S2.1, literature-based membrane model)",
+        "https://www.rsc.org/suppdata/ee/c3/c3ee43275k/c3ee43275k.pdf#page=20 (laboratory comparator distinguishes alkaline bath from final rinse)"
       ],
       "links": [
         {

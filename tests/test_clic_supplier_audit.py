@@ -3015,6 +3015,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
 @pytest.mark.parametrize(
     "consumer_id, publication, exchange_indices, reasons",
     [
+        (1373, 4465, [8], ["combined alkalization stream"]),
         (3649, 5762, [4], ["clean unfilled PTFE forming and cutting rejects"]),
         (3997, 6198, [6], ["end-of-life reactivation"]),
         (3854, 6055, [9], ["saline mother liquor"]),

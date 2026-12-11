@@ -6879,6 +6879,20 @@ receiving service and pretreatment, rather than a generic municipal model.
 `Zhang et al., prospective assessment of organic redox flow batteries <https://doi.org/10.1039/D4EB00027G>`_,
 `European Commission, chemical-sector wastewater treatment, BAT 11 and 12 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng>`_.
 
+The alkalization inventory's 20.1 litres closely match the entire
+input mass left after subtracting the finished membrane (20.1061 kg).
+The dry chloride-to-hydroxide mass change would account for roughly
+0.177 kg of the 1.065 kg active KOH charge. If the rest goes to the
+recorded wastewater without recovery or neutralization, it represents
+about 44 g/L of excess KOH before treatment. This is a conditional
+balance, not a measured concentration. A laboratory comparator
+separates immersion in alkali from rinsing the membrane to neutral
+pH. A neutral final rinse does not establish a neutral combined
+effluent. BrightPath blocks this exact exchange until the destination
+of the alkaline bath and any reuse or neutralization are documented.
+`CLIC alkalization inventory, version 1.0.1 and exchange quantities <https://clic.psi.ch/datasets/alkalization-of-qaps-for-rfb/versions/1.0.1/>`__,
+`Published QAPS laboratory comparator, supplementary p. 20 <https://www.rsc.org/suppdata/ee/c3/c3ee43275k/c3ee43275k.pdf#page=20>`__.
+
 Three purchases of tap water for laboratory washing in records
 4008, 4009 and 4013 and a separate reflux-chiller refill in record 4009
 use the European delivered tap-water model. The
