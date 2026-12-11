@@ -3,6 +3,100 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -8.562770258243535,
+      "corrected_amount": -0.008562770258243535,
+      "basis": "Bai et al. Table S1 reports 3.74 tonnes of wastewater per tonne of high nickel matte. At the workbook's water-density convention this is 0.00374 cubic metres per kilogram of matte. Both workbook sheets enter 3.74 cubic metres per kilogram, although the mine wastewater and the matte water withdrawal are converted correctly. Divide only this exact matte treatment quantity by 1,000 and retain its negative treatment sign, identity and existing route multiplier. The Gansu facility segregates general production, acidic and metal-bearing streams for treatment and reuse. No treatment supplier is approved here. This does not change mine or refining wastewater.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx (Bai et al., Table S1, pyrometallurgical stage)",
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6 and PR7, rows 29, 72 and 75)",
+        "https://zenodo.org/records/24278693 (CLIC publications 6922 and 6923)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=76 (Jinchuan water routing by process)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4721,
+          "consumer_publication": 6922,
+          "exchange_index": 35,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0397",
+            "identity": [
+              "nickel production, in gansu, china, through gfem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -8.562770258243535,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / activity row 50; previous merged Inventory row 9728. Contribution per 1 kg nickel, class 1: original amount -3.74 x existing route multiplier 2.289510764236239 = -8.562770258243535. Source pedigree retained.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 29; Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 72; Ni_LCIs_BW_Final_v2.xlsx / PR6_Ni_CN_GFEM / row 119. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.",
+          "runtime_code_aliases": [
+            "clic-6552d3ca2e71484eb32f6ba40fa67bb0"
+          ],
+          "supplier_identity": [
+            "market for wastewater, average",
+            "wastewater, average",
+            "RoW",
+            "cubic meter"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -6.528249782962001,
+      "corrected_amount": -0.006528249782962001,
+      "basis": "Bai et al. Table S1 reports 3.74 tonnes of wastewater per tonne of high nickel matte. At the workbook's water-density convention this is 0.00374 cubic metres per kilogram of matte. Both workbook sheets enter 3.74 cubic metres per kilogram, although the mine wastewater and the matte water withdrawal are converted correctly. Divide only this exact matte treatment quantity by 1,000 and retain its negative treatment sign, identity and existing route multiplier. The Gansu facility segregates general production, acidic and metal-bearing streams for treatment and reuse. No treatment supplier is approved here. This does not change mine or refining wastewater.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx (Bai et al., Table S1, pyrometallurgical stage)",
+        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6 and PR7, rows 29, 72 and 75)",
+        "https://zenodo.org/records/24278693 (CLIC publications 6922 and 6923)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=76 (Jinchuan water routing by process)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4722,
+          "consumer_publication": 6923,
+          "exchange_index": 35,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0398",
+            "identity": [
+              "nickel production, in gansu, china, through lem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -6.528249782962001,
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / activity row 50; previous merged Inventory row 9893. Contribution per 1 kg nickel, class 1: original amount -3.74 x existing route multiplier 1.745521332342781 = -6.528249782962001. Source pedigree retained.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 29; Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 72; Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / row 116. Amounts were rescaled under earlier approved transformations; these are identity-only source matches.",
+          "runtime_code_aliases": [
+            "clic-991238aee608402aacbbf38bd8146ef5"
+          ],
+          "supplier_identity": [
+            "market for wastewater, average",
+            "wastewater, average",
+            "RoW",
+            "cubic meter"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for hexafluoroethane",
         "hexafluoroethane",
         "GLO",
@@ -8003,57 +8097,6 @@
           },
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": -0.007281396547648239
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for wastewater, average",
-        "wastewater, average",
-        "RoW",
-        "cubic meter"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The Gansu nickel matte wastewater amount has a thousandfold unit error. Bai et al. Table S1 reports 3.74 tonnes of wastewater per tonne of high nickel matte, about 0.00374 cubic metres per kilogram at water density. The workbook uses 3.74 cubic metres per kilogram in both routes, although matte water withdrawal and the separate mine wastewater are converted correctly. The archive scales this error into both nickel inventories. Retain the archived amount for review. Correct the source unit conversion and identify the actual industrial treatment at plant before selecting a supplier. This finding does not apply to mine or refining wastewater.",
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx (Bai et al., Table S1, pyrometallurgical stage)",
-        "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR6 and PR7, rows 29, 72 and 75)",
-        "https://zenodo.org/records/24278693 (CLIC publications 6922 and 6923)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4721,
-          "consumer_publication": 6922,
-          "exchange_index": 35,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0397",
-            "identity": [
-              "nickel production, in gansu, china, through gfem",
-              "nickel, class 1",
-              "CN-GS",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -8.562770258243535
-        },
-        {
-          "consumer_id": 4722,
-          "consumer_publication": 6923,
-          "exchange_index": 35,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0398",
-            "identity": [
-              "nickel production, in gansu, china, through lem",
-              "nickel, class 1",
-              "CN-GS",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -6.528249782962001
         }
       ]
     },

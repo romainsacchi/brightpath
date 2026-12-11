@@ -2241,33 +2241,41 @@ def test_foreground_supplier_intent_review_requires_the_archived_exchange_sign(s
 
 
 def test_gansu_matte_wastewater_unit_error_is_scoped_to_two_exact_exchanges():
-    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    (review,) = [row for row in proof["open_supplier_intent_reviews"] if "thousandfold unit error" in row["basis"]]
-    links = review["links"]
-    assert [(link["consumer_id"], link["exchange_index"]) for link in links] == [(4721, 35), (4722, 35)]
-    for link, corrected_amount in zip(links, [-0.008562770258243535, -0.006528249782962001], strict=True):
+    reviews = [row for row in proof["background_supplier_corrections"] if "3.74 tonnes of wastewater" in row["basis"]]
+    assert len(reviews) == 2
+    for review, case in zip(reviews, [(4721, -0.008562770258243535), (4722, -0.006528249782962001)], strict=True):
+        record_id, corrected_amount = case
+        (link,) = review["links"]
+        assert (link["consumer_id"], link["exchange_index"]) == (record_id, 35)
         owner = link["runtime_owner"]
         demand = {
             **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
             "type": "technosphere",
             "database": link["archived_database"],
-            "amount": link["archived_amount"],
+            "comment": link["archived_comment"],
+            "amount": review["archived_amount"],
         }
-        corrected = {**demand, "amount": corrected_amount}
-        assert corrected["amount"] == pytest.approx(demand["amount"] / 1000)
-        data = {
-            **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
-            "code": owner["code"],
-            "exchanges": [corrected, demand],
-        }
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        unrelated = {**demand, "amount": -0.25, "comment": "mine water"}
+        other_context = {**demand, "comment": "unreviewed industrial use"}
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
-        (finding,) = reviewed_clic_exchange_blockers([data], source)
-        assert finding.details["consumer_publication"] == link["consumer_publication"]
-        assert finding.path == "datasets[0].exchanges[1]"
-        assert data["exchanges"][1]["amount"] == link["archived_amount"]
-        assert not reviewed_clic_exchange_blockers([{**data, "code": "unreviewed-owner"}], source)
+        for code in [owner["code"], *link["runtime_code_aliases"]]:
+            data = {**identity, "code": code, "exchanges": [unrelated, demand, other_context]}
+            assert not reviewed_clic_exchange_blockers([data], source)
+            (change,) = prepare_clic_foregrounds([data], source)
+            assert change.path == "datasets[0].exchanges[1]"
+            assert change.details["consumer_publication"] == link["consumer_publication"]
+            first, corrected, last = data["exchanges"]
+            assert (first, last) == (unrelated, other_context)
+            assert audit._identity(corrected) == audit._identity(demand)
+            assert corrected["amount"] == corrected_amount
+            assert corrected["comment"] == demand["comment"]
+            assert demand["amount"] == review["archived_amount"]
+            assert not prepare_clic_foregrounds([data], source)
+        assert not prepare_clic_foregrounds([{**identity, "code": "unreviewed", "exchanges": [demand]}], source)
 
 
 @pytest.mark.parametrize(
@@ -3525,6 +3533,8 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4682,
         4684,
         4687,
+        4721,
+        4722,
         4923,
         4944,
         4959,
@@ -3534,7 +3544,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 135
+    assert len(reviews) == 137
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")

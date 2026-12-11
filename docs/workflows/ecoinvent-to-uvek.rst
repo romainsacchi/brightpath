@@ -12641,12 +12641,25 @@ uses 3.74 cubic metres per kilogram in both routes. The archive scales
 that thousandfold error to 8.563 and 6.528 cubic metres per kilogram of
 refined nickel instead of about 0.00856 and 0.00653. In contrast, both
 workbooks convert the matte water withdrawal and mine wastewater from
-the same table correctly. The audit and conversion flag the two exact
-matte exchanges without changing the archived amounts. The mine and
-refining wastewater exchanges remain separate supplier questions.
-Correcting the volume will not establish the treatment route.
+the same table correctly. The audit and Premise conversion now divide
+only the two matte volumes by 1,000. The negative waste signs and the
+separate mine and refining exchanges are unchanged.
+
+Jinchuan's plant report distinguishes flash-furnace water neutralised
+for slag quenching, general production wastewater treated centrally for
+reuse, and acid-plant purification water sent to heavy-metal treatment.
+The study's single wastewater volume does not split those streams.
+The corrected quantities therefore remain outside generic municipal
+treatment approval until their treatment boundary can be established.
+The site's central reuse plant uses coagulation, flotation and filtration.
+The smelter acceptance report also records that some hazardous treatment
+sludge returns to the smelter charge. Neither source assigns the central
+plant's inputs or sludge quantities to the matte wastewater in Table S1.
 `Bai et al., supporting Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
-`RAWCLIC nickel workbook, PR6 and PR7, rows 29, 72 and 75 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC nickel workbook, PR6 and PR7, rows 29, 72 and 75 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Jinchuan nickel refining assessment, existing water routes <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=76>`_,
+`Jinchuan central reuse treatment, section 9.2.2.3 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=346>`_,
+`Chinese environment ministry, smelter acceptance report <https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201405/t20140515_275076.htm>`_.
 
 The Chinese Pidgeon and Brazilian Bolzano magnesium inventories (4675
 and 4678) both use calcium fluoride to prepare their reduction charge.
