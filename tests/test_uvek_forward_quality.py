@@ -1266,6 +1266,41 @@ def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase(key, expec
         assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_spiro_ometad_sodium_reuses_one_helper_for_two_exact_purchases():
+    key = "bp-13ebb9a329ffeae6"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    first, second = uvek_quality.reviewed_recipe_alternatives(decision)
+    (scope,) = first["foregrounds"]
+    assert second["foregrounds"] == [scope]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    production = {**identity, "amount": 1, "type": "production"}
+    purchases = [
+        {**rule(key)["source"], **entry["exchange_match"], "type": "technosphere"} for entry in (first, second)
+    ]
+    owner = {**identity, "code": scope["code"], "exchanges": [production, *purchases]}
+    doc = foreground().replace(data=[owner])
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-technical-grade-sodium-downs"
+    assert helper["reference product"] == "sodium"
+    assert [e["amount"] for e in converted["exchanges"][1:]] == [0.00013592888952369304, 6.531647938151477e-05]
+    assert all(e["input"][1] == helper["code"] for e in converted["exchanges"][1:])
+
+    for changed in (
+        {**owner, "code": "unreviewed"},
+        {**owner, "exchanges": [production, *purchases, {**purchases[0], "amount": 0.001}]},
+        {**owner, "exchanges": [production, *purchases, purchases[0].copy()]},
+    ):
+        other = doc.replace(data=[changed])
+        blocked = execute_background_migration(other, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is other and not blocked.report.changes
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 @pytest.mark.parametrize(
     "key,name,location",
     [

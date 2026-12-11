@@ -33163,6 +33163,17 @@ storehouse uses European production and distribution as a proxy.
 `Premise perovskite workbook, PV-perovskite rows 260, 299 and 312 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
 `CLIC Spiro-OMeTAD deposition, version 1.0.0 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`__.
 
+The two sodium purchases in the same record each have a corresponding
+1-butanol input. Both pairs use the same mass ratio. The conversion
+keeps both sodium quantities and uses the existing technical-grade
+elemental sodium helper for molten-salt electrolysis. It uses European
+plant-gate production as a proxy for the global market. Final freight
+makes up at most 2.9% of each of the 16 EF 3.1 scores for the source
+market. The approval is medium confidence and covers these two
+purchases only. Sodium arsenide remains unsuitable for this link.
+`Premise perovskite workbook, PV-perovskite rows 290–291 and 306–307 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`Published CLIC archive, record 342 <https://zenodo.org/records/24278693>`_.
+
 Keep the Chinese chloride-route titanium dioxide record (4970)
 outside that approval. The titanium workbook combines water discharge
 from mining, concentration and pigment production without identifying
