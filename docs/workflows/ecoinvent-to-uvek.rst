@@ -19618,6 +19618,21 @@ this exact exchange and leaves conventional water treatment separate.
 `Yanacocha site assessment, La Quinua service-road cross-section <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=164>`_,
 `RAWCLIC gold workbook, PR10 rows 16 and 32–34 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
+The conventional treatment plant and reverse-osmosis system also stay
+open. Normalizing the original tables using the same factor as the
+neighboring reagent rows gives 0.05 of a conventional plant in the
+study and 0.001 in the workbook, a factor of 50. The background
+candidate models lagoon construction. The source describes chemical
+treatment of mine process water. The reverse-osmosis row implies
+0.8 square metres of membrane per installed system. Historical reports
+describe complete systems rated at 250 and 1,000 cubic metres per hour
+and give no basis for that membrane area. Both models need the scope
+and quantities of their capital equipment confirmed. The separately
+recorded electricity and reagents do not enter this review.
+`Ingwersen, Appendix B, Tables B-9 to B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`__,
+`RAWCLIC gold workbook, PR10 rows 12, 17, 23, 24 and 27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__,
+`Universidad de Piura, Yanacocha reverse-osmosis installations, section 1.3 <https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13>`__.
+
 The same Peruvian gold inventory (4539) buys sodium hydrosulfide for
 conventional process-water treatment. Ingwersen's Table B-10 specifies
 100% NaHS and its mass reconciles with the archived purchase on the

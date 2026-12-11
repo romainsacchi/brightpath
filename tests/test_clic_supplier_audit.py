@@ -4343,7 +4343,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
-        (4539, 6740, [7], ["fractions of a complete plant"]),
+        (
+            4539,
+            6740,
+            [7, 14, 18],
+            ["fractions of a complete plant", "a factor of 50 lower", "0.8 square metres per system"],
+        ),
         (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
         (3863, 6064, [13], ["sulfur dioxide gas from smelting and conversion"]),
         (3879, 6080, [1], ["normal butane entering isomerization"]),

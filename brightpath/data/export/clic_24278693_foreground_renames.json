@@ -6208,6 +6208,76 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for wastewater treatment facility, capacity 1E9l/year",
+        "wastewater treatment facility, capacity 1E9l/year",
+        "GLO",
+        "unit"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.042794232410917e-08,
+      "basis": "Ingwersen Table B-10 models 0.05 of the conventional process-water treatment plant. At the normalization independently reproduced by the chlorine and ferric chloride rows, the archived plant demand represents 0.001 of a plant, a factor of 50 lower. The archive selects a 1 billion litre per year wastewater facility market for lagoon infrastructure. The study describes chemical treatment of mine process water and gives no equivalence to a lagoon by plant count or capacity. Verify the facility boundary and source normalization before altering this demand. Keep the separate acid-water and reverse-osmosis capital inputs separate.",
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B, Tables B-9 to B-10)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 12, 17, 24 and 23)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 14)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for seawater reverse osmosis module",
+        "seawater reverse osmosis module",
+        "GLO",
+        "square meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.426542509938136e-05,
+      "basis": "Ingwersen Table B-11 models 1.71 reverse-osmosis systems. At the normalization reproduced by the chlorine rows, the archived seawater membrane purchase implies 1.368 square metres across those 1.71 systems, or 0.8 square metres per system. The original and the published mine reports document complete mine-water systems and do not establish that membrane area per system. A membrane module covers only part of the installed system. Verify the historical membrane area, replacement rate and full infrastructure boundary before relinking this exchange. Keep the separate power and reagent demands.",
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 18,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B, Tables B-9 to B-11)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 12, 17, 24 and 27)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 18)",
+        "https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13 (Yanacocha 2004 pilot and 2005 expansion, nominal treatment capacities)",
+        "https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm (operator disclosure on conventional and reverse-osmosis plants)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for building, multi-storey",
         "building, multi-storey",
         "GLO",
