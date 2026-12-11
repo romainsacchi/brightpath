@@ -3203,6 +3203,18 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
         (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
+        (4581, 6782, [1, 6], ["two separate 0.22 t ferrous inputs", "unburned anthracite"]),
+        (
+            4583,
+            6784,
+            [4, 10, 13, 16],
+            [
+                "precipitator dust ball",
+                "silicomanganese",
+                "steelmaking electrode",
+                "protective slag",
+            ],
+        ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),
         (4521, 6722, [3, 6, 13], ["1.73 grams of gold per tonne of ore"] * 3),
     ],
@@ -3726,8 +3738,15 @@ def test_shift_display_migrates_only_the_reviewed_glass_or_fabrication_exchange(
         assert not blocked.succeeded and blocked.value is outside
 
 
-def test_kuipers_chilean_tailings_keep_the_published_impoundment_and_amounts():
-    rule_id = "bp-27ddfb3d3ee28197"
+@pytest.mark.parametrize(
+    ("rule_id", "amounts"),
+    [
+        ("bp-27ddfb3d3ee28197", [-61.1, -35.1]),
+        ("bp-19f2373b8d80cce4", [-554, -276]),
+    ],
+    ids=["chile-sulfide", "australia-oxide"],
+)
+def test_kuipers_tailings_keep_the_published_impoundment_and_amounts(rule_id, amounts):
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["alternatives_only"] and decision["confidence"] == "medium"
     source = tuple(decision["witnesses"]["source"]["identity"])
@@ -3735,7 +3754,7 @@ def test_kuipers_chilean_tailings_keep_the_published_impoundment_and_amounts():
     context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
     provider = audit.PackageCatalogProvider()
     approvals = audit.reviewed_native_alternatives(decision)
-    assert [item["exchange_match"]["amount"] for item in approvals] == [-61.1, -35.1]
+    assert [item["exchange_match"]["amount"] for item in approvals] == amounts
     for item in approvals:
         (reviewed_owner,) = item["foregrounds"]
         identity = dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True))
@@ -3761,6 +3780,118 @@ def test_kuipers_chilean_tailings_keep_the_published_impoundment_and_amounts():
         outside = audit.document([changed], context)
         blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
         assert not blocked.succeeded and blocked.value is outside
+
+
+@pytest.mark.parametrize(
+    ("rule_id", "owner_code", "amounts", "target"),
+    [
+        (
+            "bp-0aaf462b149fd2fc",
+            "0a3c3472a30bea10f3a4f697d16f0e3e",
+            [0.0008191912163310002, 0.0007778440256013604],
+            "Magnesium sulphate, at plant",
+        ),
+        (
+            "bp-dfa75efead55c5e9",
+            "rawclic-reviewed-0215",
+            [122.0069251920774, 217.9439945738818],
+            "Chlorine, liquid, at plant, European 2016 capacity mix",
+        ),
+    ],
+    ids=["perovskite-sulfate", "yanacocha-chlorine"],
+)
+def test_perovskite_and_yanacocha_separate_purchases_survive_the_hub_route(rule_id, owner_code, amounts, target):
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    options = (*audit.reviewed_native_alternatives(decision), *audit.reviewed_recipe_alternatives(decision))
+    reviewed = [item for item in options if item["foregrounds"][0]["code"] == owner_code]
+    assert len(reviewed) == 2 and decision["confidence"] == "medium"
+    owner = reviewed[0]["foregrounds"][0]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    purchases = [
+        {
+            **dict(zip(audit.FIELDS, source, strict=True)),
+            "type": "technosphere",
+            "amount": amount,
+            "database": "ecoinvent-3.10-cutoff",
+            **({"comment": item["exchange_match"]["comment"]} if item["exchange_match"]["comment"] else {}),
+        }
+        for item, amount in zip(reviewed, amounts, strict=True)
+    ]
+    sample = {
+        **identity,
+        "code": owner_code,
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
+    }
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document([sample], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and doc.data == [sample]
+    (converted,) = [dataset for dataset in result.value.data if dataset["name"] == identity["name"]]
+    linked = converted["exchanges"][1:]
+    assert all(
+        exchange["name"] == target or exchange["name"].startswith(f"{target} [BrightPath UVEK conversion ")
+        for exchange in linked
+    )
+    if purchases[0].get("comment"):
+        assert len(linked) == 4
+        for purchase in purchases:
+            branches = [exchange for exchange in linked if purchase["comment"] in exchange["comment"].splitlines()]
+            assert len(branches) == 2
+            assert sum(row["amount"] for row in branches) == pytest.approx(purchase["amount"])
+    else:
+        assert [exchange["amount"] for exchange in linked] == amounts
+    outside = audit.document([{**sample, "code": "unreviewed-supplier-use"}], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
+def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
+    rule_id = "bp-2c31977a8dd582df"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    resource = audit.load_uvek_technosphere_resource()
+    (scope,) = [
+        entry
+        for entry in audit.reviewed_recipe_alternatives(decision)
+        if entry["recipe_id"] == "clic-shandong-light-burned-magnesia-balls"
+    ]
+    (owner,) = scope["foregrounds"]
+    recipe_id = scope["recipe_id"]
+    recipe = resource["recipes"][recipe_id]
+    assert decision["confidence"] == "medium"
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert recipe["reference product"] == "light-burned magnesia balls"
+    assert [(e["name"], e["amount"]) for e in recipe["inputs"]] == [
+        ("Magnesium oxide, at plant", 1.0),
+        ("Electricity, medium voltage, at grid", 70 / 3000),
+    ]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    purchase = {
+        **dict(zip(audit.FIELDS, source, strict=True)),
+        "type": "technosphere",
+        "amount": scope["exchange_match"]["amount"],
+        "database": "ecoinvent-3.10-cutoff",
+    }
+    assert purchase["amount"] == pytest.approx(2.5 / 610)
+    data = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    original = audit.document([data], context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and original.data == [data]
+    (refining,) = [ds for ds in result.value.data if ds["name"] == identity["name"]]
+    assert refining["exchanges"][1]["reference product"] == recipe["reference product"]
+    assert refining["exchanges"][1]["amount"] == purchase["amount"]
+    changed = {**data, "exchanges": [data["exchanges"][0], {**purchase, "amount": purchase["amount"] * 2}]}
+    outside = audit.document([changed], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
 
 
 def test_fankou_flotation_reuses_the_ethyl_supplier_but_not_for_butyl():

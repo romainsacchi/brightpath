@@ -4645,6 +4645,213 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for ferrite",
+        "ferrite",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S1 has two separate 0.22 t ferrous inputs, Iron powder and Other ferrous materials, per 1.30 t sinter. The archived ferrite row matches either mass. It does not establish a manganese-zinc ferrite input or distinguish the two possible feedstocks. The 0.80 t rich ore powder is a separate line. Confirm the source row, origin and grade before supplying the iron-bearing material.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S1)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 10)",
+        "https://zenodo.org/records/24278693 (CLIC 4581, publication 6782, exchange 1)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4581,
+          "consumer_publication": 6782,
+          "exchange_index": 1,
+          "archived_amount": 0.1692307692307692,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0257",
+            "identity": [
+              "iron sinter production, in shandong, china",
+              "iron sinter",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for charcoal",
+        "charcoal",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S1 lists 0.04 t of anthracite followed by 0.04 t of coke per 1.30 t of sinter. The workbook keeps the coke as a separate foreground exchange but uses charcoal for the first equal-mass row. The intended purchase is unburned anthracite, not woody charcoal or a heat service. Preserve both masses, and require an anthracite supply by kilogram.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S1)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 15)",
+        "https://zenodo.org/records/24278693 (CLIC 4581, publication 6782, exchange 6)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4581,
+          "consumer_publication": 6782,
+          "exchange_index": 6,
+          "archived_amount": 0.03076923076923077,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0257",
+            "identity": [
+              "iron sinter production, in shandong, china",
+              "iron sinter",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for industrial machine, heavy, unspecified",
+        "industrial machine, heavy, unspecified",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The 5.21 kg entry is precipitator dust ball in Ma et al. Table S2, not heavy equipment. The source does not establish whether the dust is an internal return or purchased, its composition or the pressing supply. Do not add new machinery or assume an avoided-waste credit.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 65)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 4)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 4,
+          "archived_amount": 0.008540983606557377,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for manganese(III) oxide",
+        "manganese(III) oxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S2 gives 4.21 kg of silicomanganese per 0.61 t billet. The two preceding ferromanganese masses also match independently. The archived manganese(III) oxide row is on the same mass basis but represents a different material. The published Gabon inventory supplies furnace and sinter ranges but not all air emissions or an independently reusable mining inventory. The Yongzhou expansion identifies a Chinese ore-fed furnace and its separate sinter stage, but project-wide balance and specific consumption cover different process boundaries. Neither supplies a complete UVEK route for unbaked electrode paste and furnace residues. Keep the archived mass and both ferromanganese inputs unchanged. Do not substitute an oxide or combine the two plants into an apparent measured supply.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 71)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 10)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344926000820-mmc1.pdf (Gabon 2022, Supplementary Tables 2 and 3, Text 3)",
+        "https://www.yzcity.gov.cn/hbj/031002/202308/b5b42d7eda1e4892ae2a32781e22b7d5/files/a4638f2cf13b41e4b7a2c00ef9e4efe7.pdf#page=80 (Yongzhou, Table 4.2-4 and section 4.4.2)",
+        "https://link.springer.com/article/10.1007/s11663-018-1358-9 (Figure 3, industrial furnace and separate slag, metal and dust streams)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 10,
+          "archived_amount": 0.006901639344262295,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for anode, for metal electrolysis",
+        "anode, for metal electrolysis",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S2 gives 0.14 kg of electrode per 0.61 t billet but does not identify its material or type. An anode for metal electrolysis is not verified as the steelmaking electrode. Keep the mass and confirm grade and use before relinking.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 74)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 13)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 13,
+          "archived_amount": 0.0002295081967213115,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for blast furnace slag",
+        "blast furnace slag",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S2 gives 0.22 kg of protective slag as a steelmaking input per 0.61 t billet. The study treats blast-furnace slag separately upstream. Confirm the grade and origin of the protective slag before treating it as the blast-furnace coproduct.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 77)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 16)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 16,
+          "archived_amount": 0.000360655737704918,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for sulfur dioxide, liquid",
         "sulfur dioxide, liquid",
         "RoW",
@@ -11910,74 +12117,6 @@
     },
     {
       "archived_identity": [
-        "market for sulfidic tailings, from copper mine operation",
-        "sulfidic tailings, from copper mine operation",
-        "AU",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "archived_amount": -554,
-      "basis": "Kuipers et al. S2 row 122 gives the same off-site sulfidic tailings mass for this stage and reports 555 kg of in-ground ore for one nominal kilogram of mined output. BAT4EVER retained the waste amount but labels the reference as one kilogram of mined ore and records 100 times the copper implied by its stated ore grade on a bulk-ore basis. The original study evaluates refined copper, not a stand-alone kilogram of bulk ore. Confirm the mass basis of the intermediate and the actual receiving facility before approving treatment. Do not rescale the waste from the intermediate label alone.",
-      "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 158 and associated ore reference)",
-        "https://zenodo.org/records/24278693 (record 3865, ore reference and tailings exchange)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., S2 rows 122, 123, and 127)"
-      ],
-      "links": [
-        {
-          "consumer_id": 3865,
-          "consumer_publication": 6066,
-          "exchange_index": 7,
-          "runtime_owner": {
-            "code": "02dfe7543f6252bcba2766b75cdc2d8c",
-            "identity": [
-              "oxide ore mining",
-              "mined oxide ore",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for sulfidic tailings, from copper mine operation",
-        "sulfidic tailings, from copper mine operation",
-        "AU",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "archived_amount": -276,
-      "basis": "Kuipers et al. S2 rows 149 and 153 report the same mass as off-site sulfidic tailings treatment and as residue bookkeeping for this stage. BAT4EVER retains the treatment mass. Kuipers models a refined-copper chain with nominal one-kilogram intermediate links, so the ratio to that intermediate does not establish a bulk-ore mass error. Confirm the physical intermediate basis, residue moisture and actual treatment before approving the link. Keep the published amount and do not add a second residue disposal.",
-      "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 199 and associated ore reference)",
-        "https://zenodo.org/records/24278693 (record 3867, ore reference and tailings exchange)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., S2 rows 149, 151, and 153)"
-      ],
-      "links": [
-        {
-          "consumer_id": 3867,
-          "consumer_publication": 6068,
-          "exchange_index": 6,
-          "runtime_owner": {
-            "code": "6f94e238bb405c05b05dc5d8e47f9fb1",
-            "identity": [
-              "oxide ore leaching",
-              "leached copper concentrate from oxide copper ore (hydrometallurgy)",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for aluminium oxide, metallurgical",
         "aluminium oxide, metallurgical",
         "RoW",
@@ -14997,6 +15136,119 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for magnesium",
+        "magnesium",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original inventory charges 2.50 kg of light-burned magnesia balls per 0.61 t billet. The archived magnesium-metal label retains this whole-ball mass but identifies a different material. Use a documented dry, binder-free forming scenario for caustic magnesia at the same purchased mass. Native European generic MgO proxies powder production, with recirculation of clean undersize and a 1:1 net powder balance. Forming uses 0.023333 kWh per kg from 15 plus 55 kW at three tonnes per hour, using native Chinese grid power. The manufacturer table is a nameplate proxy, not the actual production rate. This is a dry plant-gate scenario, with no pellet firing, drying or wet binder. The original plant grade, binder route, forming dust, building loads and final delivery are not established. Do not rescale this dose to contained MgO or apply the recipe to metallic magnesium.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2, whole-pellet purchase)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 73)",
+        "https://patents.google.com/patent/CN1035017C/en (light-burned MgO steelmaking pellet application, example uses water)",
+        "https://www.qmag.com.au/about-qmag/what-we-do/modal-windows/briquetting.html (binder-free caustic magnesia pressure forming before any kiln)",
+        "https://en.jsfuyi.cn/product_1/c-_detailId=1091765635076739072.html (caustic magnesia as a feedstock for binder-free roller pressing)",
+        "https://www.briquette-machine.com/Mineral-Powder-Briquetting-Press-Machine.html (ZZG-522 nameplate motor powers and nominal capacity)",
+        "https://m.mysteel.com/a/24052810/78D7354AD6C9DA9E_abc.html (steelmaking procurement, example commercial pellet specification)",
+        "Exact UVEK 2025 magnesium oxide and Chinese grid references, one positive unit each."
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 12,
+          "archived_amount": 0.004098360655737705,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from copper mine operation",
+        "sulfidic tailings, from copper mine operation",
+        "AU",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -554,
+      "basis": "Kuipers explicitly sends this exact mass of oxide-route residue to the legacy global off-site sulfidic tailings service. BAT4EVER keeps the mass but selects the Australian successor. Reuse the native global impoundment as the published treatment scenario, with one sign reversal. There is no separately modelled freight or pumping input to carry over from the Australian supplier. This does not verify a particular facility, leachate profile, or a bulk-ore normalization. Keep the reported ore quantities and grade unchanged. The published study uses nominal intermediate links in a refined-copper chain, so the intermediate label does not justify rescaling the treatment mass.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook 0.Cu row 158)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., S2 row 122, explicit global waste service)",
+        "https://zenodo.org/records/24278693 (CLIC 3865, publication 6066, exchange 7)",
+        "https://doi.org/10.1016/j.gloenvcha.2018.02.008 (Kuipers et al., section 2.1, global-average LCA and ecoinvent 2.2 background)",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (historical global sulfidic tailings impoundment model)",
+        "https://www.doka.ch/SulfidicTailingsLCITurner2019.pdf (separate updated, regionalized models)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3865,
+          "consumer_publication": 6066,
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "02dfe7543f6252bcba2766b75cdc2d8c",
+            "identity": [
+              "oxide ore mining",
+              "mined oxide ore",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from copper mine operation",
+        "sulfidic tailings, from copper mine operation",
+        "AU",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -276,
+      "basis": "Kuipers explicitly sends this exact mass of oxide-route residue to the legacy global off-site sulfidic tailings service. BAT4EVER keeps the mass but selects the Australian successor. Reuse the native global impoundment as the published treatment scenario, with one sign reversal. There is no separately modelled freight or pumping input to carry over from the Australian supplier. This does not verify a particular facility, leachate profile, or a bulk-ore normalization. Do not treat the separately identified residue bookkeeping flow as a second treatment.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook 0.Cu row 199)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., S2 row 149, explicit global waste service)",
+        "https://zenodo.org/records/24278693 (CLIC 3867, publication 6068, exchange 6)",
+        "https://doi.org/10.1016/j.gloenvcha.2018.02.008 (Kuipers et al., section 2.1, global-average LCA and ecoinvent 2.2 background)",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (historical global sulfidic tailings impoundment model)",
+        "https://www.doka.ch/SulfidicTailingsLCITurner2019.pdf (separate updated, regionalized models)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3867,
+          "consumer_publication": 6068,
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "6f94e238bb405c05b05dc5d8e47f9fb1",
+            "identity": [
+              "oxide ore leaching",
+              "leached copper concentrate from oxide copper ore (hydrometallurgy)",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for sulfidic tailings, from copper mine operation",

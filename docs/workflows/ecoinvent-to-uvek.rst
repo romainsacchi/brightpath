@@ -18599,7 +18599,21 @@ equipment. It reuses the European UVEK plant on the same unit basis,
 at the recorded fraction of a plant. The native model represents
 generic facilities and retirement, not the actual Australian leach
 circuit. This does not change the operating inputs, the ore supplier
-or the unresolved treatment of leach residue.
+or the tailings quantities.
+
+The Australian oxide mining and leaching records (3865 and 3867)
+restore the global off-site impoundment used in the original Kuipers
+model. BAT4EVER retained the 554 and 276 kg treatment exchanges but
+pointed them at an Australian supplier with a different leachate
+profile. Reuse the native global service for these two exact rows,
+converting the waste sign once. The nominal intermediate quantities
+belong to a refined-copper chain and do not justify rescaling the
+waste. Do not add a second treatment for the bookkeeping residue.
+This reproduces the study's treatment scenario. It does not establish
+the actual residue chemistry or the receiving Australian facility.
+`BAT4EVER workbook, 0.Cu rows 158 and 199 <https://zenodo.org/records/12724733>`_,
+`Kuipers et al., Supplement S2, rows 122, 149 and 153 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`Doka, legacy global impoundment model <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`__.
 `BAT4EVER workbook, 0.Cu row 194 <https://zenodo.org/records/12724733>`_,
 `Kuipers et al., Supplement S2, row 144 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_.
 
@@ -18736,6 +18750,18 @@ matched positive foreground inputs in all 16 EF 3.1 categories screened.
 The screen excludes direct emissions and unmatched links.
 `González-Campo et al., Table 1, water-treatment rows <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3>`_,
 `RAWCLIC gold workbook, PR10 rows 12 and 18 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
+
+The two Yanacocha chlorine purchases reuse the existing liquid chlorine
+helper. Ingwersen's Tables B-10 and B-11 report separate chlorine doses
+for conventional treatment and reverse osmosis pretreatment, in the
+same ratio as the archived 122.01 and 217.94 kg per kg of gold. Keep
+both rows and preserve each total when the ecoinvent version migration
+splits the regional suppliers. The European capacity mix includes
+chlorine production and liquefaction. It does not identify the mine's
+supplier, represent delivery to Peru or imply that the actual site
+buys chlorine today rather than a different disinfectant.
+`Ingwersen, Appendix B, Tables B-10 and B-11 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`__,
+`RAWCLIC gold workbook, PR10 rows 17 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__.
 
 The same Peruvian gold inventory keeps two separate polyacrylamide
 demands, one for acid-water treatment and one for conventional
@@ -20516,6 +20542,16 @@ production and allocation assumptions apply for these purchases.
 `Published CLIC archive, reagent purchases <https://zenodo.org/records/24278693>`_,
 `RAWCLIC source workbooks <https://doi.org/10.5281/zenodo.15075067>`__,
 `BAT4EVER source workbook <https://doi.org/10.5281/zenodo.12724732>`_.
+
+The Spiro-OMeTAD deposition inventory (342) also uses the existing
+native magnesium sulfate supply for its two separately listed
+purchases. The workbook gives 0.819 and 0.778 g per declared cell
+without specifying a hydrate or solution. Keep the reported compound
+masses and amounts separate. The supplier represents commercial
+MgSO₄ at the plant gate, not a particular laboratory grade. This
+approval does not cover the aluminium inventory's magnesium fluoride
+row mislabeled as magnesium sulfate.
+`Premise perovskite workbook, rows 281 and 304 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 
 The Indonesian nickel oxide workbook (4710) labels a converter input
 activated silica. The original study identifies this charge as silica flux
@@ -22686,9 +22722,21 @@ consistent plant case.
 `Alves, plant balance and emissions, pp. 71–74 and 78–84 <https://iepapp.unimep.br/biblioteca_digital/pdfs/docs/25062015_150318_adilsonrangelalves_ok.pdf>`_,
 `Dufresne and Goyette, Niobec converter section <https://niobium.tech/-/media/NiobiumTech/Attachments-Biblioteca-Tecnica/NT_The-production-of-ferroniobium-at-the-niobec-mine.pdf>`_.
 
-Three Chinese iron sinter inventories (4581, 4587 and 4593) also buy
-charcoal separately from coke. They use the same charcoal supply at
-the plant gate. The two sinter inventories with an external coke market
+Two Chinese iron sinter inventories (4587 and 4593) use the same native
+charcoal supply at the plant gate. Ma et al.'s original Shandong table
+lists anthracite for the corresponding input in record 4581, so the
+charcoal approval no longer covers it. The study lists equal masses of
+anthracite and coke separately. Native anthracite heat is a combustion
+service, not the unburned fuel. The Shandong ferrite row is also blocked.
+Its quantity matches two different ferrous feeds in the original
+table, iron powder and other ferrous materials. Neither is identified
+as magnetic ferrite. The separately reported rich ore powder is not
+represented by the ferrite row. Establish the feed identity, grade
+and full sinter charge before selecting a supplier.
+`Ma et al., supplementary Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
+`RAWCLIC iron workbook, PR3 rows 10–16 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__.
+
+The two sinter inventories with an external coke market
 (4587 and 4593) use the existing European coke supply for the same
 megajoules of unburned coke. The Shandong inventory retains its own
 foreground coke supplier. The two other inventories use the same volume
@@ -23819,10 +23867,9 @@ per megajoule of finished synthetic natural gas. That is a different
 reference from the CARMA syngas. Both entries now stop conversion of
 these three exact foregrounds until their dose and supplier are established.
 This does not change approvals for genuine magnesium or scrap purchases.
-The Shandong steel workbook also
-buys generic magnesium. The underlying study identifies magnesium oxide
-in its supply chain. The steel exchange still needs confirmation of its
-material and mass basis.
+The Shandong steel workbook also buys generic magnesium. The underlying
+table specifies light-burned magnesia balls on a whole-pellet basis,
+not magnesium metal.
 `Published CLIC archive, records 69–71 and 4583 <https://zenodo.org/records/24278693>`_,
 `Jungbluth et al., Bioenergy, section 18.4.8 <https://pubdb.bfe.admin.ch/en/publication/download/2616>`_,
 `Kirnbauer and Hofbauer, Güssing bed material, particle size <https://doi.org/10.1016/j.powtec.2013.04.022>`_,
@@ -23830,21 +23877,67 @@ material and mass basis.
 `ETH wood-to-SNG inventory, Table C-28 <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82>`_,
 `Ma et al., Shandong steel study <https://doi.org/10.1016/j.jenvman.2018.07.027>`_.
 
-The same Shandong inventory (4583) records a separate manganese(III)
-oxide purchase alongside two ferromanganese inputs. BrightPath keeps
-the recorded oxide mass and links it to native UVEK Mn2O3. Both producers
-in the ecoinvent 3.12 global market already match the native roasting
-process at the plant gate. The native model does not supply global
-market freight or reproduce the same regional energy and inputs. A
-16-category screen found that the omitted freight contributes less than
-0.36% to each of the partial steel scores. The supplier change itself
-moves climate change by about -1%, water use by -9% and ionising radiation
-by +30%. These figures compare only matched positive background inputs,
-not full steel footprints. The approval applies only to this recorded
-purchase. It does not confirm the plant's exact commercial grade or
-approve the whole global market. The separate magnesium issue remains.
-`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 69–71 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+Ma et al.'s original Table S2 identifies several other Shandong steel
+inputs (4583). Per 0.61 tonnes of billet, the published masses of
+4.21 kg silicomanganese and 5.21 kg precipitator dust balls match the
+workbook rows labeled manganese oxide and heavy machinery. The earlier
+approvals for those two exact rows no longer apply. Keep the two
+separately specified ferromanganese inputs. The 2.50 kg of light-burned
+magnesia balls, 0.14 kg of electrode and 0.22 kg of protective slag also
+match archived amounts, but the workbook labels them magnesium metal,
+metal-electrolysis anode and blast-furnace slag. Do not use those labels
+to select a supplier. The electrode grade, protective-slag formulation
+and whether the dust balls are an internal return remain unresolved.
+`Ma et al., supplementary Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 65 and 69–77 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
 `CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
+
+For the exact magnesia exchange, a two-input helper represents a dry
+plant-gate supply. It presses one kilogram of native magnesium oxide
+into one kilogram of pellets, assuming clean undersize is recirculated.
+It adds 0.0233 kWh of Chinese grid power per kilogram based on the press
+and feeder nameplate ratings at nominal throughput. It keeps the
+published dose of 4.098 g per kilogram of billet and does not infer a
+measured Shandong grade. Industrial sources document binder-free pressing
+of caustic magnesia. A separate steelmaking example uses water and drying.
+The helper represents the dry route only. The European MgO supply is a
+generic proxy and delivery, dust and building loads are unquantified.
+In a UVEK-only sensitivity check, changing pressing electricity from
+0.0132 to 0.052 kWh/kg changes the climate score by 2.7% of the base
+result, and land use by 19.4%. That check varies only electricity, not
+powder composition or origin.
+`QMAG, binder-free caustic magnesia briquetting <https://www.qmag.com.au/about-qmag/what-we-do/modal-windows/briquetting.html>`__,
+`ZZG-522 mineral press specifications <https://www.briquette-machine.com/Mineral-Powder-Briquetting-Press-Machine.html>`__,
+`Steelmaking pellet trial, CN1035017C <https://patents.google.com/patent/CN1035017C/en>`__.
+
+The Shandong silicomanganese purchase still needs an alloy supplier.
+The Yongzhou expansion identifies grade 6818 and lists 4 kWh of
+electricity and 0.04 kg of electrode paste per kilogram of alloy.
+The expansion's purchase table lists 2.25 kg of ore in place of
+the existing ore and manganese-rich slag mix. The combined furnace
+balance for the expanded site lists 1.46 kg of ore and 1.00 kg of
+sinter per kilogram of alloy, and the report describes using furnace
+gas for sintering. These tables cover different boundaries. Do not
+add the full ore purchase to the furnace's sinter input or count the
+recovered gas as purchased fuel.
+
+The 2022 Gabon plant study separates sintering and smelting. Its
+midpoints imply around 4.46 kWh of plant electricity and 2.31 kg of
+reported direct fossil CO₂ per kilogram of alloy, including sintering.
+The partial screen uses the published charge quantities and native
+UVEK concentrate, silica, dolomite, coke and diesel. It charges the
+ore fines with native concentrate, without reusing the original
+study's ecoinvent mining data or its convention of burden-free fines.
+The climate score goes from about 3.03 to 6.02 kg CO₂-equivalent per
+kilogram when the Brazilian reservoir power proxy is replaced with
+Chinese grid power. This varies the power supply only and is neither
+a full Gabon assessment nor a Chinese furnace inventory. Paste supply,
+slag and sludge handling, freight, process water and direct pollutants
+other than CO₂ are outside the screen. The two plants are useful
+separate cases. For a Chinese helper, reconcile the sinter and gas
+balance and verify paste manufacture and residue handling first.
+`Gabon plant study, supplementary Tables 2 and 3 and Text 3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344926000820-mmc1.pdf>`__,
+`Yongzhou plant assessment, Table 4.2-4 and sections 4.3 and 4.4 <https://www.yzcity.gov.cn/hbj/031002/202308/b5b42d7eda1e4892ae2a32781e22b7d5/files/a4638f2cf13b41e4b7a2c00ef9e4efe7.pdf#page=80>`__.
 
 The Crofer-type interconnect alloy reuses commodity metallurgical silicon
 for a minor alloying addition. The Francini electric motor reuses
@@ -31418,15 +31511,16 @@ waste treatment. The native plant-gate supplies still differ in
 production assumptions and do not include final delivery.
 `Premise perovskite workbook, PV-perovskite rows 251–314, 339 and 354 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_.
 
-Keep the copper smelter (3863) and Chinese chloride-route titanium
-dioxide (4970) outside that approval. The smelter workbook assigns
-the full river intake to this waste reference without identifying the
-discharge composition or treatment. The titanium workbook gives a
-combined water discharge for mining, concentration and pigment
-production without identifying individual streams. Neither supports
-the same Swiss treatment scope. The score screen does not determine
-whether the water is suitable for that service.
-`BAT4EVER workbook, 0.Cu rows 101 and 109 <https://zenodo.org/records/12724733>`_,
+Keep the Chinese chloride-route titanium dioxide record (4970)
+outside that approval. The titanium workbook combines water discharge
+from mining, concentration and pigment production without identifying
+individual streams. Dai et al.'s chemical inventory does not identify
+the wastewater or its treatment stage. The score screen cannot show
+whether the water is suitable for Swiss unpolluted sewage treatment.
+The separate approval for the copper smelter (3863) relies on
+Kuipers's explicit choice of that treatment, not on the shared
+exchange name.
+`Dai et al., supporting Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0195925523003785-mmc1.docx>`__,
 `RAWCLIC titanium workbook, PR2_TiO2_CN_ChlorideRoute row 36 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
 
 The exact European and Québec corrugated-box producers now use the
