@@ -11910,74 +11910,6 @@
     },
     {
       "archived_identity": [
-        "market for sulfidic tailings, from copper mine operation",
-        "sulfidic tailings, from copper mine operation",
-        "AU",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "archived_amount": -554,
-      "basis": "Kuipers et al. S2 row 122 gives the same off-site sulfidic tailings mass for this stage and reports 555 kg of in-ground ore for one nominal kilogram of mined output. BAT4EVER retained the waste amount but labels the reference as one kilogram of mined ore and records 100 times the copper implied by its stated ore grade on a bulk-ore basis. The original study evaluates refined copper, not a stand-alone kilogram of bulk ore. Confirm the mass basis of the intermediate and the actual receiving facility before approving treatment. Do not rescale the waste from the intermediate label alone.",
-      "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 158 and associated ore reference)",
-        "https://zenodo.org/records/24278693 (record 3865, ore reference and tailings exchange)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., S2 rows 122, 123, and 127)"
-      ],
-      "links": [
-        {
-          "consumer_id": 3865,
-          "consumer_publication": 6066,
-          "exchange_index": 7,
-          "runtime_owner": {
-            "code": "02dfe7543f6252bcba2766b75cdc2d8c",
-            "identity": [
-              "oxide ore mining",
-              "mined oxide ore",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for sulfidic tailings, from copper mine operation",
-        "sulfidic tailings, from copper mine operation",
-        "AU",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "archived_amount": -276,
-      "basis": "Kuipers et al. S2 rows 149 and 153 report the same mass as off-site sulfidic tailings treatment and as residue bookkeeping for this stage. BAT4EVER retains the treatment mass. Kuipers models a refined-copper chain with nominal one-kilogram intermediate links, so the ratio to that intermediate does not establish a bulk-ore mass error. Confirm the physical intermediate basis, residue moisture and actual treatment before approving the link. Keep the published amount and do not add a second residue disposal.",
-      "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Cu row 199 and associated ore reference)",
-        "https://zenodo.org/records/24278693 (record 3867, ore reference and tailings exchange)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., S2 rows 149, 151, and 153)"
-      ],
-      "links": [
-        {
-          "consumer_id": 3867,
-          "consumer_publication": 6068,
-          "exchange_index": 6,
-          "runtime_owner": {
-            "code": "6f94e238bb405c05b05dc5d8e47f9fb1",
-            "identity": [
-              "oxide ore leaching",
-              "leached copper concentrate from oxide copper ore (hydrometallurgy)",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for aluminium oxide, metallurgical",
         "aluminium oxide, metallurgical",
         "RoW",
@@ -14997,6 +14929,80 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from copper mine operation",
+        "sulfidic tailings, from copper mine operation",
+        "AU",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -554,
+      "basis": "Kuipers explicitly sends this exact mass of oxide-route residue to the legacy global off-site sulfidic tailings service. BAT4EVER keeps the mass but selects the Australian successor. Reuse the native global impoundment as the published treatment scenario, with one sign reversal. There is no separately modelled freight or pumping input to carry over from the Australian supplier. This does not verify a particular facility, leachate profile, or a bulk-ore normalization. Keep the reported ore quantities and grade unchanged. The published study uses nominal intermediate links in a refined-copper chain, so the intermediate label does not justify rescaling the treatment mass.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook 0.Cu row 158)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., S2 row 122, explicit global waste service)",
+        "https://zenodo.org/records/24278693 (CLIC 3865, publication 6066, exchange 7)",
+        "https://doi.org/10.1016/j.gloenvcha.2018.02.008 (Kuipers et al., section 2.1, global-average LCA and ecoinvent 2.2 background)",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (historical global sulfidic tailings impoundment model)",
+        "https://www.doka.ch/SulfidicTailingsLCITurner2019.pdf (separate updated, regionalized models)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3865,
+          "consumer_publication": 6066,
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "02dfe7543f6252bcba2766b75cdc2d8c",
+            "identity": [
+              "oxide ore mining",
+              "mined oxide ore",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from copper mine operation",
+        "sulfidic tailings, from copper mine operation",
+        "AU",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -276,
+      "basis": "Kuipers explicitly sends this exact mass of oxide-route residue to the legacy global off-site sulfidic tailings service. BAT4EVER keeps the mass but selects the Australian successor. Reuse the native global impoundment as the published treatment scenario, with one sign reversal. There is no separately modelled freight or pumping input to carry over from the Australian supplier. This does not verify a particular facility, leachate profile, or a bulk-ore normalization. Do not treat the separately identified residue bookkeeping flow as a second treatment.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook 0.Cu row 199)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., S2 row 149, explicit global waste service)",
+        "https://zenodo.org/records/24278693 (CLIC 3867, publication 6068, exchange 6)",
+        "https://doi.org/10.1016/j.gloenvcha.2018.02.008 (Kuipers et al., section 2.1, global-average LCA and ecoinvent 2.2 background)",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (historical global sulfidic tailings impoundment model)",
+        "https://www.doka.ch/SulfidicTailingsLCITurner2019.pdf (separate updated, regionalized models)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3867,
+          "consumer_publication": 6068,
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "6f94e238bb405c05b05dc5d8e47f9fb1",
+            "identity": [
+              "oxide ore leaching",
+              "leached copper concentrate from oxide copper ore (hydrometallurgy)",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for sulfidic tailings, from copper mine operation",

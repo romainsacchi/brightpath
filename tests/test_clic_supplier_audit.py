@@ -3724,8 +3724,15 @@ def test_shift_display_migrates_only_the_reviewed_glass_or_fabrication_exchange(
         assert not blocked.succeeded and blocked.value is outside
 
 
-def test_kuipers_chilean_tailings_keep_the_published_impoundment_and_amounts():
-    rule_id = "bp-27ddfb3d3ee28197"
+@pytest.mark.parametrize(
+    ("rule_id", "amounts"),
+    [
+        ("bp-27ddfb3d3ee28197", [-61.1, -35.1]),
+        ("bp-19f2373b8d80cce4", [-554, -276]),
+    ],
+    ids=["chile-sulfide", "australia-oxide"],
+)
+def test_kuipers_tailings_keep_the_published_impoundment_and_amounts(rule_id, amounts):
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["alternatives_only"] and decision["confidence"] == "medium"
     source = tuple(decision["witnesses"]["source"]["identity"])
@@ -3733,7 +3740,7 @@ def test_kuipers_chilean_tailings_keep_the_published_impoundment_and_amounts():
     context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
     provider = audit.PackageCatalogProvider()
     approvals = audit.reviewed_native_alternatives(decision)
-    assert [item["exchange_match"]["amount"] for item in approvals] == [-61.1, -35.1]
+    assert [item["exchange_match"]["amount"] for item in approvals] == amounts
     for item in approvals:
         (reviewed_owner,) = item["foregrounds"]
         identity = dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True))

@@ -18599,7 +18599,21 @@ equipment. It reuses the European UVEK plant on the same unit basis,
 at the recorded fraction of a plant. The native model represents
 generic facilities and retirement, not the actual Australian leach
 circuit. This does not change the operating inputs, the ore supplier
-or the unresolved treatment of leach residue.
+or the tailings quantities.
+
+The Australian oxide mining and leaching records (3865 and 3867)
+restore the global off-site impoundment used in the original Kuipers
+model. BAT4EVER retained the 554 and 276 kg treatment exchanges but
+pointed them at an Australian supplier with a different leachate
+profile. Reuse the native global service for these two exact rows,
+converting the waste sign once. The nominal intermediate quantities
+belong to a refined-copper chain and do not justify rescaling the
+waste. Do not add a second treatment for the bookkeeping residue.
+This reproduces the study's treatment scenario. It does not establish
+the actual residue chemistry or the receiving Australian facility.
+`BAT4EVER workbook, 0.Cu rows 158 and 199 <https://zenodo.org/records/12724733>`_,
+`Kuipers et al., Supplement S2, rows 122, 149 and 153 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`Doka, legacy global impoundment model <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`__.
 `BAT4EVER workbook, 0.Cu row 194 <https://zenodo.org/records/12724733>`_,
 `Kuipers et al., Supplement S2, row 144 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_.
 
@@ -31418,15 +31432,16 @@ waste treatment. The native plant-gate supplies still differ in
 production assumptions and do not include final delivery.
 `Premise perovskite workbook, PV-perovskite rows 251–314, 339 and 354 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_.
 
-Keep the copper smelter (3863) and Chinese chloride-route titanium
-dioxide (4970) outside that approval. The smelter workbook assigns
-the full river intake to this waste reference without identifying the
-discharge composition or treatment. The titanium workbook gives a
-combined water discharge for mining, concentration and pigment
-production without identifying individual streams. Neither supports
-the same Swiss treatment scope. The score screen does not determine
-whether the water is suitable for that service.
-`BAT4EVER workbook, 0.Cu rows 101 and 109 <https://zenodo.org/records/12724733>`_,
+Keep the Chinese chloride-route titanium dioxide record (4970)
+outside that approval. The titanium workbook combines water discharge
+from mining, concentration and pigment production without identifying
+individual streams. Dai et al.'s chemical inventory does not identify
+the wastewater or its treatment stage. The score screen cannot show
+whether the water is suitable for Swiss unpolluted sewage treatment.
+The separate approval for the copper smelter (3863) relies on
+Kuipers's explicit choice of that treatment, not on the shared
+exchange name.
+`Dai et al., supporting Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0195925523003785-mmc1.docx>`__,
 `RAWCLIC titanium workbook, PR2_TiO2_CN_ChlorideRoute row 36 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
 
 The exact European and Québec corrugated-box producers now use the
