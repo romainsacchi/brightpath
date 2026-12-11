@@ -1266,6 +1266,39 @@ def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase(key, expec
         assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_a100_surface_mount_coil_keeps_the_exact_purchased_mass():
+    key = "bp-caa0d550d47e54ec"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (alternative,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (scope,) = alternative["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    production = {**identity, "amount": 1, "type": "production"}
+    purchase = {**rule(key)["source"], **alternative["exchange_match"], "type": "technosphere"}
+    owner = {**identity, "code": scope["code"], "exchanges": [production, purchase]}
+    doc = foreground().replace(data=[owner])
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (helper,) = [dataset for dataset in result.value.data if dataset["code"] != scope["code"]]
+    (converted,) = [dataset for dataset in result.value.data if dataset["code"] == scope["code"]]
+    assert converted["exchanges"][1]["name"] == helper["name"]
+    assert converted["exchanges"][1]["amount"] == 0.00714
+    inputs = {
+        exchange["name"]: exchange["amount"] for exchange in helper["exchanges"] if exchange["type"] == "technosphere"
+    }
+    assert inputs.pop("Production efforts, inductors") == 1
+    assert inputs["Ferrite, at plant"] == pytest.approx(0.91 / 1.4552)
+    assert sum(inputs.values()) == pytest.approx(1)
+
+    changed = {**owner, "exchanges": [production, {**purchase, "amount": 0.008}]}
+    blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
+    assert not blocked.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_a100_potassium_proxy_preserves_the_elemental_basis():
     key = "bp-51fc380f01708bab"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]

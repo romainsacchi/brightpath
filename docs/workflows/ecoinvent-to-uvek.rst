@@ -22088,23 +22088,29 @@ The native basket is not specific to surface-mount or RoHS components.
 `A100 source workbook, UPR rows 637–644 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
 `FOEN electronics inventory, Tables 8.4-19 and 8.4-61 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
 
-Two other A100 components do not inherit those approvals. UPR row 583
-specifies four RoHS surface-mount coils at 1.785 g each, which confirms
-the archived 7.14 g. The separate background-equivalent quantity in
-the workbook is not the physical component count. The UVEK ring-core
-inventory includes lead and does not verify the surface-mount coil
-design. Its unspecified inductor is an equal-weight mix of two chip
-types and the same ring-core choke, not a surface-mount production mix.
-Row 596 is one metal-bodied quartz oscillator of about 1 g, not an
-unspecified passive component. The exact UVEK catalog has no oscillator
-reference. A public parts declaration for a different 0.82 g metal-lid
-oscillator includes both the quartz resonator and an active silicon die,
-as well as an alumina housing and a metal lid. It is a screening candidate
-for the material composition, not a verified match or an inventory of
-component manufacture. Both exchanges remain open, with the separate
-soldering and assembly electricity unchanged.
-`A100 workbook, coil and quartz rows 582–597 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
-`FOEN, ring-core and unspecified inductor inventories, Tables 8.4-53 and 8.4-55 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=237>`_,
+UPR row 583 specifies four RoHS surface-mount coils at 1.785 g each.
+A medium-confidence helper keeps that 7.14 g purchase and uses a public
+bill of materials for a comparable shielded power inductor. It combines
+UVEK manganese–zinc ferrite, drawn copper, terminal copper, polyester,
+glass fibre and epoxy with UVEK's inductor fabrication process. The
+wire drawing process already supplies its copper. The glass fraction
+comes from the specified E4008 grade, and PET represents the polyester
+resin and winding enamel. The fabrication process uses global assumptions
+for the original Singapore plant. The separate board solder and electricity
+stay as recorded in UPR rows 584 and 585. Existing ring-core approvals
+continue to apply to their reviewed uses.
+`A100 workbook, UPR rows 582–585 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`Bourns SRP1045 material declaration <https://ng.ariat-tech.com/datasheet/f8/SRP1045-1R4M.pdf#page=1>`_,
+`Sumitomo E4008 grade <https://www.sumitomo-chem.co.jp/sep/english/products_search/grade_search/detail/e4008.html>`_,
+`FOEN electronics inventory, Table 8.4-5 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
+
+UPR row 596 is one metal-bodied quartz oscillator of about 1 g. The
+exact UVEK catalog has no oscillator reference. A public parts declaration
+for a different 0.82 g metal-lid oscillator lists the quartz resonator,
+an active silicon die, an alumina housing and a metal lid. The
+declaration supports a material screen. The purchase remains open
+pending evidence for component manufacture.
+`A100 workbook, UPR row 596 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
 `Micro Crystal, MCSO material declaration, option 2 <https://www.microcrystal.com/fileadmin/Media/Products/MHzClockOSC/App.Manual/MCSO_App-Manual.pdf#page=14>`_.
 
 The A100 main circuit board uses the native bare lead-free surface-mount
