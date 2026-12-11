@@ -3948,13 +3948,35 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
 
 
 def test_speaker_elemental_gadolinium_is_not_linked_to_the_foreground_oxide_market():
-    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
     assert {
         (link["consumer_id"], link["exchange_index"])
-        for review in proof["foreground_market_reviews"]
-        for link in review["links"]
+        for link in reviewed_clic_market_links()
         if link["supplier_id"] == 4760
     } == {(4063, 27), (4064, 34)}
+
+
+def test_rare_earth_oxide_runtime_uses_the_reviewed_compound_mass_markets():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    supplier_ids = {4752, 4754, 4758, 4760, 4762, 4766, 4770, 4772, 4776, 4778}
+    reviewed = [
+        link
+        for review in proof["foreground_market_reviews"]
+        for link in review["links"]
+        if link["supplier_id"] in supplier_ids
+    ]
+    runtime = [link for link in reviewed_clic_market_links() if link["supplier_id"] in supplier_ids]
+    assert len(reviewed) == 25 and runtime == reviewed
+    assert {link["supplier_id"] for link in runtime} == supplier_ids
+    for link in runtime:
+        source, target = link["archived_identity"], link["supplier_identity"]
+        assert source[1:] == target[1:] == [source[1], "GLO", "kilogram"]
+        assert source[1].endswith(" oxide")
+        assert target[0] == f"market for {source[1]}, 2023 supply mix"
+        assert link["archived_amount"] > 0
 
 
 def test_sodium_acetate_replaces_the_false_credit_with_its_process_release():

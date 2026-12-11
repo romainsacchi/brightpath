@@ -5573,6 +5573,7 @@
     },
     {
       "basis": "The exact published global market supplies CeO2 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 56–61)",
         "https://zenodo.org/records/24278693 (supplier 4752 and consumers 2068, 4101)"
@@ -5630,6 +5631,7 @@
     },
     {
       "basis": "The exact published global market supplies Dy2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 86–89)",
         "https://zenodo.org/records/24278693 (supplier 4754 and consumers 3696, 4063, 4064)"
@@ -5711,6 +5713,7 @@
     },
     {
       "basis": "The exact published global market supplies Eu2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 138–143)",
         "https://zenodo.org/records/24278693 (supplier 4758 and consumers 4063, 4064)"
@@ -5768,6 +5771,7 @@
     },
     {
       "basis": "The exact published global market supplies Gd2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 168–173)",
         "https://zenodo.org/records/24278693 (supplier 4760 and consumers 4063, 4064)"
@@ -5825,6 +5829,7 @@
     },
     {
       "basis": "The exact published global market supplies Lu2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 252–254)",
         "https://zenodo.org/records/24278693 (supplier 4766 and consumers 4063, 4064)"
@@ -5882,6 +5887,7 @@
     },
     {
       "basis": "The exact published global market supplies Sm2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 306–311)",
         "https://zenodo.org/records/24278693 (supplier 4770 and consumers 4063, 4064)"
@@ -5939,6 +5945,7 @@
     },
     {
       "basis": "The exact published global market supplies Tb4O7 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 336–339)",
         "https://zenodo.org/records/24278693 (supplier 4772 and consumers 4063, 4064)"
@@ -5996,6 +6003,7 @@
     },
     {
       "basis": "The exact published global market supplies Yb2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 386–388)",
         "https://zenodo.org/records/24278693 (supplier 4776 and consumers 4063, 4064)"
@@ -6053,6 +6061,7 @@
     },
     {
       "basis": "The exact published global market supplies Y2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 410–414)",
         "https://zenodo.org/records/24278693 (supplier 4778 and consumers 2068, 3698, 4063, 4064, 4314)"

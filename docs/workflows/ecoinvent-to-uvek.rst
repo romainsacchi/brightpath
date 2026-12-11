@@ -5197,21 +5197,19 @@ inventory (4865). The remaining Fujian blocker is industrial sludge
 recorded as dried sewage sludge. All nine tested consumers of the
 reviewed oxide markets depend on that link. Six also depend on the
 Sichuan separation inventory (4781), whose calcium fluoride credit and
-P507 purchase remain open. Adding direct oxide-to-UVEK mappings would
-bypass the reviewed CLIC supply chains. Premise's
-current archive preparation still treats the two oxide purchases as
-background links. To use the reviewed published markets in Premise,
-the archive resolver needs to load those suppliers and their verified
-dependencies before the background conversion.
+P507 purchase remain open. Premise uses the same reviewed CLIC market
+links as the audit. It loads their production dependencies before
+converting the remaining background exchanges to UVEK.
 `Published CLIC archive, records 3694, 3695, 4762 and 4772 <https://zenodo.org/records/24278693>`_,
 `RAWCLIC rare-earth workbook, RE_Market_GLO and AllocationDetails <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
 
-The same workbook provides nine more oxide markets for the reviewed
-ceramics, electronics and dysprosium reduction purchases. The conversion
-follows the published 2023 global production mix for each chemical and
-preserves kilograms of oxide. These markets have separate contained-metal
-references. The native Chinese neodymium and praseodymium oxide links
-also cover five additional component and screen-printing purchases.
+The reviewed ceramics, electronics and dysprosium reduction purchases
+use the same route. Premise resolves 25 exchanges in nine CLIC consumers
+to ten published oxide markets, preserving every oxide mass. Each uses
+the published 2023 production mix. Those markets have separate
+contained-metal references. The native Chinese neodymium and praseodymium
+oxide links also cover five additional component and screen-printing
+purchases.
 Those two supplies use the native bastnasite route and end at the
 factory gate. The other oxide inventories still have open production
 and waste-treatment dependencies.
