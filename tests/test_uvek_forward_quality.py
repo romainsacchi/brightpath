@@ -1182,7 +1182,7 @@ def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     for key in keys:
         decision = decisions[key]
-        assert decision["disposition"] == "reject"
+        assert decision["disposition"] == "reject" or decision.get("alternatives_only")
         assert any(w["identity"] == resin and w["role"] == "target" for w in decision["dependency_witnesses"])
     demands = {key: {**rule(key)["source"], "type": "technosphere", "amount": 1} for key in keys}
     doc = foreground(*demands.values())
@@ -1203,13 +1203,19 @@ def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
     before = deepcopy(doc.data)
     result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is doc and not result.report.changes and doc.data == before
-    assert {
-        issue.details["rule_id"] for issue in result.report.issues if issue.details.get("disposition") == "reject"
-    } == set(keys)
+    dispositions = {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.details.get("disposition") in {"reject", "outside_foreground_scope"}
+    }
+    assert dispositions == dict.fromkeys(keys, "reject") | {"bp-24b7150da059f09b": "outside_foreground_scope"}
 
 
-def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase():
-    key = "bp-5b8870937f5c5812"
+@pytest.mark.parametrize(
+    "key,expected_amount,delivered",
+    [("bp-5b8870937f5c5812", 94_000, True), ("bp-24b7150da059f09b", 8.482461342320547e-05, False)],
+)
+def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase(key, expected_amount, delivered):
     alternative = uvek_quality.load_uvek_quality_review()["decisions"][key]["recipe_alternative"]
     (scope,) = alternative["foregrounds"]
     fields = ("name", "reference product", "location", "unit")
@@ -1225,14 +1231,19 @@ def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase():
     assert result.succeeded, result.report.to_json()
     assert doc.data == before
     converted, *generated = result.value.data
-    assert len(generated) == 3
+    assert len(generated) == (3 if delivered else 2)
     helpers = {dataset["brightpath_conversion"]["recipe_id"]: dataset for dataset in generated}
-    market = helpers[alternative["recipe_id"]]
+    supplier = helpers[alternative["recipe_id"]]
     board = helpers["uvek-eps-foam-water-air-units"]
     resin = helpers["uvek-eps-resin-water-air-units"]
-    assert converted["exchanges"][1]["input"][1] == market["code"]
-    assert converted["exchanges"][1]["amount"] == purchase["amount"] == 94_000
-    for parent, child, amount in ((market, board, 1.016), (board, resin, 1.04)):
+    assert converted["exchanges"][1]["input"][1] == supplier["code"]
+    assert converted["exchanges"][1]["amount"] == purchase["amount"] == expected_amount
+    links = [(board, resin, 1.04)]
+    if delivered:
+        links.append((supplier, board, 1.016))
+    else:
+        assert supplier is board
+    for parent, child, amount in links:
         (linked,) = [
             e
             for e in parent["exchanges"]
@@ -1246,7 +1257,7 @@ def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase():
     ] == [1.3141]
     for changed in (
         {**owner, "code": "unreviewed"},
-        {**owner, "exchanges": [production, {**purchase, "amount": 93_999}]},
+        {**owner, "exchanges": [production, {**purchase, "amount": expected_amount * 0.99}]},
         {**owner, "exchanges": [production, purchase, purchase.copy()]},
     ):
         other = doc.replace(data=[changed])

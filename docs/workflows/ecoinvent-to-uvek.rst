@@ -18474,11 +18474,25 @@ tonne-kilometres.
 `Roffeis et al., Figure 4 and sections 2.2.1 and 3.2 <https://doi.org/10.1039/D2SE00096B>`_.
 
 The wafer-cleaning inventory (338) uses existing UVEK ethylene-derived
-ethanol and finished LDPE film. The expanded polystyrene purchase remains
-blocked because the native resin supplier reports an unexplained water
-release. The separately recorded foam waste still goes to native Swiss
-municipal incineration on the same as-discarded mass basis. UVEK uses its
-own moisture and residue treatment assumptions.
+ethanol and finished LDPE film. Its 0.084825 g finished foam purchase per
+square metre of wafer reuses the existing European expanded polystyrene
+board and resin helpers. The workbook lists a separate high-impact
+polystyrene purchase at the earlier wafer-packaging step. The approval
+covers only the wafer-cleaning exchange by weight. It
+uses the plant-gate supply and keeps the separate Swiss municipal
+incineration treatment on the original as-discarded mass basis.
+
+The corrected foam supply includes bead production and expansion. It
+keeps both resin water emissions at the quantities confirmed by the
+original industry profile and the UVEK 2026 inventory. It retains the
+UVEK 2025 water intake assumptions. In the read-only EF 3.1 comparison
+per kilogram of foam, the corrected supplier has about 23% lower climate
+impact, 72% lower land-use impact and 19% higher water-use impact than
+the ecoinvent market. The omitted delivery accounts for at most 6.2%
+of any of the 16 source supplier scores. These figures describe the foam
+supply alone.
+`Premise perovskite workbook, PV-perovskite rows 61 and 107–109 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`Modified UVEK EPS recipe attribution and correction <https://github.com/romainsacchi/brightpath/blob/9315b201f1e43e0773d540aa76899350cf26f1f8/brightpath/data/migrations/uvek/eps-water-correction.md>`_.
 
 The hydrofluoric acid link also remains blocked. Table 2 gives 108.8 mL
 of 49% solution per tandem module. Following the archived module
