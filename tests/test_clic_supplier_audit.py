@@ -557,6 +557,65 @@ def test_gold_cip_carbon_uses_public_coconut_shell_helper_for_exact_purchase():
     assert not run("unreviewed", purchase).succeeded
 
 
+def test_turkish_billet_restores_carbon_black_and_finished_electrode_for_exact_purchases():
+    from brightpath.background.clic_preparation import reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_text())
+    (review,) = [
+        review
+        for review in proof["background_supplier_corrections"]
+        if any(link["consumer_id"] == 4610 and link["exchange_index"] == 6 for link in review["links"])
+    ]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    (alias,) = link["runtime_code_aliases"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    carbon = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": 0.0013,
+        "database": link["archived_database"],
+    }
+    graphite = {
+        "name": "market for graphite",
+        "reference product": "graphite",
+        "location": "GLO",
+        "unit": "kilogram",
+        "type": "technosphere",
+        "amount": 0.000818,
+        "database": link["archived_database"],
+    }
+    source = audit.BackgroundContext(
+        audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff"), audit.OUTPUT_BIOSPHERE
+    )
+    provider = audit.PackageCatalogProvider()
+
+    def run(code, carbon_input=carbon, graphite_input=graphite):
+        data = {**identity, "code": code, "exchanges": [production, carbon_input, graphite_input]}
+        return audit.execute_background_migration(audit.document([data], source), audit.TARGET, provider, audit.POLICY)
+
+    for code in (owner["code"], alias):
+        original = {**identity, "code": code, "exchanges": [production, carbon, graphite]}
+        edits = reviewed_exchange_edits(original, source.technosphere)
+        assert set(edits) == {1}
+        assert edits[1][0]["name"] == "market for carbon black"
+        assert edits[1][0]["amount"] == carbon["amount"]
+        converted = run(code)
+        assert converted.succeeded, converted.report.to_json()
+        billet, *helpers = converted.value.data
+        (electrode,) = [
+            ds for ds in helpers if ds["brightpath_conversion"]["recipe_id"] == "clic-araxa-furnace-graphite-electrode"
+        ]
+        assert [(e["name"], e["amount"]) for e in billet["exchanges"][1:]] == [
+            ("Carbon black, at plant", carbon["amount"]),
+            (electrode["name"], graphite["amount"]),
+        ]
+    assert not run(alias, carbon_input={**carbon, "amount": 0.002}).succeeded
+    assert not run(alias, graphite_input={**graphite, "amount": 0.002}).succeeded
+    assert not run("unreviewed").succeeded
+
+
 def test_titanium_sponge_crude_reuses_the_native_supply_for_exact_row_amounts():
     from math import fsum
 
@@ -3343,6 +3402,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4455,
         4505,
         4579,
+        4610,
         4627,
         4632,
         4682,
@@ -3357,7 +3417,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 130
+    assert len(reviews) == 131
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")

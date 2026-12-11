@@ -3,6 +3,50 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for activated carbon, granular",
+        "activated carbon, granular",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Özdemir et al. Table 2 names carbon black at 1.3 kg per tonne of billet. The workbook copies that exact dose, the reported limestone and aluminium electrode quantities, and the ferrosilicon charge. Restore the carbon black purchase without changing its kilograms. Use the existing generic oil-furnace carbon black at the plant gate. The original Table 2 lists a 200 km supply route. The workbook retains separate aggregate road freight, so this conversion does not add a second carbon black freight leg or change the aggregate. The native process has its own feedstock and estimated emissions; do not infer a Turkish supplier or a specific carbon black grade.",
+      "evidence": [
+        "https://www.bilecikdemircelik.com.tr/wp-content/uploads/2021/02/Lifecycle-Assessment-of-Steel-Rebar-Production-with-Induction-Mleting-Furnace-Case-study-in-Turkey..pdf#page=3 (Özdemir et al., Table 2, induction-melted steel billet; https://doi.org/10.1061/(ASCE)HZ.2153-5515.0000385)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, rows 10–21)",
+        "https://zenodo.org/records/24278693 (CLIC 4610, publication 6811)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4610,
+          "consumer_publication": 6811,
+          "exchange_index": 6,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0286",
+            "identity": [
+              "refining of steel",
+              "steel",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "supplier_identity": [
+            "market for carbon black",
+            "carbon black",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_code_aliases": [
+            "clic-c07b377be85c4542bb66e62658673106"
+          ]
+        }
+      ],
+      "archived_amount": 0.0013
+    },
+    {
+      "archived_identity": [
         "market for scrap copper",
         "scrap copper",
         "RoW",
@@ -11260,39 +11304,6 @@
           },
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": 51268.3650906928
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for activated carbon, granular",
-        "activated carbon, granular",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The workbook gives no use for the 1.3 g of granular activated carbon per kilogram of steel and records the anode and generic graphite in separate rows. The mass coincides with the lower end of a Turkish EAF survey's graphite electrode range, but the dose alone cannot identify the material. A separate survey identifies carbon injection at some plants without establishing its use here. Confirm the original material and use before applying the filtration mapping or changing the foreground purchase.",
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, rows 15)",
-        "https://webdosya.csb.gov.tr/db/ippceng/icerikbelge/icerikbelge866.pdf#page=85 (Table 3.1.b); https://webdosya.csb.gov.tr/db/pops/editordosya/SIA%20Report%20-%20Final%20EN.pdf#page=37 (Tables 9 and 10, abatement)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4610,
-          "consumer_publication": 6811,
-          "exchange_index": 6,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0286",
-            "identity": [
-              "refining of steel",
-              "steel",
-              "TR",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.0013
         }
       ]
     },

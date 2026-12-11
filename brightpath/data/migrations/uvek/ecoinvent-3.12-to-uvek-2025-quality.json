@@ -330410,53 +330410,6 @@
           ]
         }
       ],
-      "native_alternative": [
-        {
-          "evidence": [
-            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR rows 13, 15 and 17)",
-            "https://clic.psi.ch/datasets/refining-of-steel-3/versions/1.0.0/ (exact archived Turkish steel inventory)",
-            "https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true#page=67 (FOEN uses the native plant-gate graphite reference for the material)",
-            "Read-only exact source and native supplier checks and an EF 3.1 screen at the reviewed dose."
-          ],
-          "exchange_match": {
-            "amount": 0.000818,
-            "comment": null
-          },
-          "foregrounds": [
-            {
-              "code": "rawclic-reviewed-0286",
-              "identity": [
-                "refining of steel",
-                "steel",
-                "TR",
-                "kilogram"
-              ]
-            }
-          ],
-          "reason": "The Turkish steel workbook records a separate purchase of ungraded graphite by kilogram in addition to the anode and granular carbon. Keep its published mined-and-milled graphite proxy and the exact 0.000818 kg per kg steel. The exact source market buys milled mined graphite and carries freight. The native European plant models mined and milled graphite with its own supply and operating assumptions and omits final market delivery. It does not add electrode manufacture or assume that the steel mill uses an electrode at this row. Keep the separate anode, the granular carbon and the foreground freight unchanged. The granular carbon is not covered by this approval.",
-          "target_witness": {
-            "exchange_counts": {
-              "biosphere": 9,
-              "production": 1,
-              "technosphere": 9
-            },
-            "identity": [
-              "Graphite, at plant",
-              "Graphite, at plant",
-              "RER",
-              "kilogram"
-            ],
-            "inventory_sha256": "b7dcdf6e53447ca7698a139ce9875b4051faae15d70f8b6e029535ecd9f433c3",
-            "metadata_sha256": "d3ca92d9854842f0f5aaec0d9b94b94c16db7887d98a7abe60e1260d3b130005",
-            "reference_outputs": [
-              [
-                1.0,
-                true
-              ]
-            ]
-          }
-        }
-      ],
       "reason": "The CLIC ferroboron inventory specifies native graphite as a bulk carbon proxy for the combined reductant and electrode demand. Use the native European model for milled graphite, preserving the positive mass. Its mining and milling assumptions differ from the global market, and it excludes finished graphite delivery. Read-only screening found that this freight contributes materially at supplier level and has a small effect on the ferroboron inventory's background. The model uses a generic graphite supply and does not describe grade-specific electrode fabrication. The neodymium and praseodymium electrolysis inventories similarly combine the consumed carbon and their graphite pot allowance. Use the same milled graphite proxy for that bulk input. Neither inventory gives a separate fabrication workload or specifies a graphite delivery route. The Norwegian RAWCLIC use restores the original European plant-gate graphite proxy for graphite electrodes. Keep the graphite mass and the separate furnace reductants. The Chinese metallurgical-silicon inventory buys generic graphite by mass and separately specifies a manufactured anode. Use native milled graphite for the generic material. Keep its mass, the separate anode and the other solid carbon charges. Native mining and milling and the omission of generic delivery differ from the archived supplier. The Inconel-type and Crofer-type recipes book graphite as the trace elemental carbon charge per kilogram of alloy. The shared lanthanum electrolysis inventory uses it as a consumed carbon reagent and records the reaction carbon dioxide separately. These engineering recipes buy generic carbon material and do not purchase machined graphite hardware. Use the same native milled graphite proxy by positive kilogram, with native mining and milling and no separately modelled final delivery. Keep the archived quantities, modelled metal retention, forming operations and direct releases. The six Rönnskär allocations use the primary study's natural-graphite mass proxy for electrodes. The native milled graphite preserves this stated proxy and keeps the separate electrode-paste demand. Apply the native mining and milling assumptions at the plant gate. The three RAWCLIC ferrochromium variants explicitly buy generic graphite as a mass proxy for the NETL electrode paste. Reuse native milled graphite to preserve that material proxy and its positive mass. The foreground retains the separate furnace reductants. The native graphite uses its own mining and milling and does not include paste binder or electrode fabrication. The Yang et al. and TianGong electrolysis inventory specifies a separate graphite powder purchase. Use the existing milled graphite reference by kilogram, with the native production assumptions and plant-gate delivery boundary. The separately modelled anodes remain distinct. The BAT4EVER low nickel matte variant and RAWCLIC global nickel matte buy the same unspecified graphite material by kilogram. The GENESIS 2040 and 2050 fuel-cell layer recipes buy graphite as layer material and explicitly use a separate graphite row as a mass proxy for the microporous layer, with PTFE reinforcement accounted for separately. Native milled graphite preserves these material purchases and their existing mass basis. It uses European at-plant production in place of global market supply. Finished layer production stays with the foreground's model. The titanium sponge and chloride-pigment consumers have exact finished-electrode alternatives. Do not use the native raw graphite approval for these two exchanges.",
       "recipe_alternative": [
         {
@@ -330515,6 +330468,35 @@
           ],
           "reason": "The Gao titanium-sponge inventory names a finished graphite electrode at 66.9 kg per tonne of sponge. This matches the archived high-titania slag exchange exactly. Represent the purchased graphite as finished synthetic furnace electrodes using the already-reviewed manufacturing recipe at the factory gate, not mined graphite powder or a battery anode. Its Indian utilities, binder proxy and manufacturing loss assumptions are not site-specific. Preserve the reported mass and leave separate coke, pitch, freight, furnace operation and use-phase releases as recorded. Do not add final delivery or electrodes used in the furnace as a second consumption.",
           "recipe_id": "clic-araxa-furnace-graphite-electrode"
+        },
+        {
+          "evidence": [
+            "https://www.bilecikdemircelik.com.tr/wp-content/uploads/2021/02/Lifecycle-Assessment-of-Steel-Rebar-Production-with-Induction-Mleting-Furnace-Case-study-in-Turkey..pdf#page=3 (Özdemir et al., Table 2, induction-melted steel billet; https://doi.org/10.1061/(ASCE)HZ.2153-5515.0000385)",
+            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, rows 10–21)",
+            "https://zenodo.org/records/24278693 (CLIC 4610, publication 6811)",
+            "https://graphiteindia.com/esg_backoffice/documents/synthetic%20graphite%20electrode%20lca%20april%202024-2654d1a3172507938864847314011053639.pdf (industrial electrode manufacturing, forming, baking and graphitisation)"
+          ],
+          "exchange_match": {
+            "amount": 0.000818,
+            "comment": null
+          },
+          "fingerprint": "4d80e0e07dcb1cbc5decdf31ffad79af5fec08c3008d3ac001dcb488c8421dd5",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0286",
+              "identity": [
+                "refining of steel",
+                "steel",
+                "TR",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Özdemir et al. Table 2 names a finished graphite electrode, separate from carbon black and the aluminium electrode. The 0.818 g archived graphite charge equals the 0.8 g primary figure after applying the same 1.0225 scale factor as the neighbouring 0.818 kWh power and 8.18 g alloy charges. Use the already reviewed finished electrode recipe instead of milled graphite. Keep the archived quantity and separate freight. Its Indian manufacturing process is a proxy and does not establish the billet plant's graphite grade or producer.",
+          "recipe_id": "clic-araxa-furnace-graphite-electrode",
+          "runtime_foreground_codes": {
+            "clic-c07b377be85c4542bb66e62658673106": "rawclic-reviewed-0286"
+          }
         }
       ],
       "witnesses": {
@@ -546597,7 +546579,10 @@
         "https://clic.psi.ch/datasets/electrolyzer-production-1mwe-pem-stack/versions/1.0.1/ (both published carbon black exchanges, 4.5 kg each)",
         "https://doi.org/10.1016/j.est.2021.102759 (PEM stack inventory)",
         "https://dechema.de/Themen/Studien%2Bund%2BPositionspapiere/2025%2B16%2BRessourcenverf%25C3%25BCgbarkeit%2Bund%2BRohstoffbedarf%2Bf%25C3%25BCr%2BNet%2BZero%2BAviation-p-20468560/_/Raw%20Material%20Demand%20and%20Availability%20for%20Net-Zero%20Aviation.pdf (Table 32, 9 kg carbon black in the Gerloff model)",
-        "https://mediatum.ub.tum.de/doc/1537972/1537972.pdf (Table 2, 9 kg labelled activated carbon in the earlier model)"
+        "https://mediatum.ub.tum.de/doc/1537972/1537972.pdf (Table 2, 9 kg labelled activated carbon in the earlier model)",
+        "https://www.bilecikdemircelik.com.tr/wp-content/uploads/2021/02/Lifecycle-Assessment-of-Steel-Rebar-Production-with-Induction-Mleting-Furnace-Case-study-in-Turkey..pdf#page=3 (Özdemir et al., Table 2, induction-melted steel billet; https://doi.org/10.1061/(ASCE)HZ.2153-5515.0000385)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR11_CrudeSteel_TR, rows 10–21)",
+        "https://zenodo.org/records/24278693 (CLIC 4610, publication 6811)"
       ],
       "foregrounds": [
         {"code": "012b4b0b3d801d8ec9799253dbe62d14","identity": ["anode production, NMMT, with fossil based precursor, for SIB battery","anode, NMMT, with fossil based precursor","RER","kilogram"]
@@ -546703,9 +546688,11 @@
         {"code": "rawclic-reviewed-0699","identity": ["mining and concentration of zinc concentrate in jiangxi, china","zinc concentrate","CN-JX","kilogram"]
         },
         {"code": "ab894f17faa765ca6bb8fad00a9eee70","identity": ["electrolyzer production, 1MWe, PEM, stack","electrolyzer, 1MWe, PEM, Stack","RER","unit"]
-        }
+        },
+        {"code": "rawclic-reviewed-0286", "identity": ["refining of steel", "steel", "TR", "kilogram"]},
+        {"code": "clic-c07b377be85c4542bb66e62658673106", "identity": ["refining of steel", "steel", "TR", "kilogram"]}
       ],
-      "reason": "Mori et al. specify general-purpose furnace carbon black in the PEM stack. The related UVEK PEM stack names the native oil-derived carbon black plant for this bulk input. Keep the positive mass recorded in CLIC. The historic native inventory uses estimated production and emissions data, uses its own raw-material supply and leaves finished carbon-black delivery outside the plant gate. The six reviewed sodium-ion battery electrodes use a separately recorded dry conductive carbon black addition. Their archived additive-to-active-material ratios match the published workbook, including the two NVPF electrodes with different archived batch sizes. The publication identifies Super C65, which is documented as a commercial furnace black. The source market already uses a generic furnace-black proxy. UVEK's oil-furnace production preserves that modelling choice and the absolute recorded mass. Its older manufacturing and emissions estimates omit finished-product delivery and do not describe Super C65-specific purity, surface area or finishing. Keep active material, binder and electrode manufacture in their separate foreground exchanges. The reviewed tungsten carbide inventory uses bulk carbon black as the carbon-bearing reagent for carburisation and residual oxygen removal. Use the existing UVEK furnace-black plant for the generic reagent and preserve the archive's stoichiometric quantity. The archive specifies no carbon black grade or supplier route. Native manufacturing and emissions assumptions differ and the plant-gate proxy omits finished-product freight, which affects land use, eutrophication and cancer toxicity in the source screen. The US tungsten carbide powder process purchases bulk carbon black by mass from the same global market. The native furnace-black plant supplies generic industrial reagent and retains the published demand. The producer's technology, emissions and freight boundaries differ. The existing source market delivery screen flagged land use, eutrophication and cancer toxicity. The US merchant hydrogen requirement remains separately scoped. The additional CLIC material recipes buy generic carbon black by mass for battery and coating formulations, gasket filler, electronic encapsulation and ink, or metallurgical operations. The reviewed links use the existing oil-furnace carbon black production as the bulk material proxy. Preserve the archived charges and the separate manufacturing, formulation, fuel and waste exchanges. The native plant has historical, uncertain emissions estimates and excludes market delivery. The substitution preserves the modeled material basis and uses a generic furnace grade for the reviewed formulations. The published Gerloff-based PEM electrolyzer stack uses two separate 4.5 kg generic carbon black inputs alongside its individual metal catalysts. The earlier Bareiss inventory calls the same total mass activated carbon. This approval preserves the material chosen in the released CLIC model and uses the same UVEK bulk oil-furnace carbon black. Its inventory gives no catalyst-support grade specification and ends before finished-material delivery.",
+      "reason": "Mori et al. specify general-purpose furnace carbon black in the PEM stack. The related UVEK PEM stack names the native oil-derived carbon black plant for this bulk input. Keep the positive mass recorded in CLIC. The historic native inventory uses estimated production and emissions data, uses its own raw-material supply and leaves finished carbon-black delivery outside the plant gate. The six reviewed sodium-ion battery electrodes use a separately recorded dry conductive carbon black addition. Their archived additive-to-active-material ratios match the published workbook, including the two NVPF electrodes with different archived batch sizes. The publication identifies Super C65, which is documented as a commercial furnace black. The source market already uses a generic furnace-black proxy. UVEK's oil-furnace production preserves that modelling choice and the absolute recorded mass. Its older manufacturing and emissions estimates omit finished-product delivery and do not describe Super C65-specific purity, surface area or finishing. Keep active material, binder and electrode manufacture in their separate foreground exchanges. The reviewed tungsten carbide inventory uses bulk carbon black as the carbon-bearing reagent for carburisation and residual oxygen removal. Use the existing UVEK furnace-black plant for the generic reagent and preserve the archive's stoichiometric quantity. The archive specifies no carbon black grade or supplier route. Native manufacturing and emissions assumptions differ and the plant-gate proxy omits finished-product freight, which affects land use, eutrophication and cancer toxicity in the source screen. The US tungsten carbide powder process purchases bulk carbon black by mass from the same global market. The native furnace-black plant supplies generic industrial reagent and retains the published demand. The producer's technology, emissions and freight boundaries differ. The existing source market delivery screen flagged land use, eutrophication and cancer toxicity. The US merchant hydrogen requirement remains separately scoped. The additional CLIC material recipes buy generic carbon black by mass for battery and coating formulations, gasket filler, electronic encapsulation and ink, or metallurgical operations. The reviewed links use the existing oil-furnace carbon black production as the bulk material proxy. Preserve the archived charges and the separate manufacturing, formulation, fuel and waste exchanges. The native plant has historical, uncertain emissions estimates and excludes market delivery. The substitution preserves the modeled material basis and uses a generic furnace grade for the reviewed formulations. The published Gerloff-based PEM electrolyzer stack uses two separate 4.5 kg generic carbon black inputs alongside its individual metal catalysts. The earlier Bareiss inventory calls the same total mass activated carbon. This approval preserves the material chosen in the released CLIC model and uses the same UVEK bulk oil-furnace carbon black. Its inventory gives no catalyst-support grade specification and ends before finished-material delivery. The exact corrected Turkish billet purchase restores carbon black named in Özdemir et al. Table 2. Keep its original kilograms and separate freight.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for carbon black","carbon black","GLO","kilogram"],"inventory_sha256": "efe55cf5745bfb0dce0f3d738af565efc2150c12e00d7fbe98c38d3840d82405","metadata_sha256": "50f9045a494d81d52090e6810d4a8a9ee1928de5ee3987c669aaf3bfc3256825","reference_outputs": [[1.0,true]]
         },

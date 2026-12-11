@@ -3861,16 +3861,11 @@ model uses Chinese production and delivery as a proxy for the unspecified
 supplier. The grid keeps the voltage and kilowatt-hours. UVEK uses its own
 generation and trade mix and accounts for losses through upstream voltage
 levels. The archived market connects some photovoltaic production directly
-at low voltage. The granular carbon line needs a foreground review.
-Its dose coincides with the low end of a Turkish survey's graphite
-electrode range. A separate survey identifies activated-carbon injection
-at some steel plants. The workbook gives no use for its carbon purchase.
-`RAWCLIC Turkish steel, PR11 rows 12 and 15–19 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+at low voltage.
+`RAWCLIC Turkish steel, PR11 rows 12 and 19 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Elkem, ferrosilicon use and grades <https://www.elkem.com/products/silicon/ferrosilicon/>`_,
 `Tural, Turkish FeSi75 supply specification <https://www.turalgrup.com/tural-hammadde>`_,
-`FOEN, UVEK 2025 electricity mix and grid losses <https://www.aramis.admin.ch/Texte/?ProjectID=60027&Sprache=en-US>`_,
-`Türkiye, steel plant input survey, Table 3.1.b <https://webdosya.csb.gov.tr/db/ippceng/icerikbelge/icerikbelge866.pdf#page=85>`_,
-`Türkiye, steel plant abatement survey, section 3.7.1 <https://webdosya.csb.gov.tr/db/pops/editordosya/SIA%20Report%20-%20Final%20EN.pdf#page=37>`_.
+`FOEN, UVEK 2025 electricity mix and grid losses <https://www.aramis.admin.ch/Texte/?ProjectID=60027&Sprache=en-US>`_.
 
 The same Turkish inventory buys 8.18 g of high-carbon ferromanganese
 per kilogram of steel. The workbook selects the nominal 74.5% manganese
@@ -3901,15 +3896,19 @@ EF 3.1 categories for its background inputs. The ferromanganese
 and manganese oxide exchanges are unchanged.
 `RAWCLIC Shandong steel, PR3 row 68 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
-The same steel workbook lists 0.818 g of generic graphite per kilogram
-of steel, separately from the anode and activated carbon. The source
-market buys mined and milled graphite. The native European plant
-represents the same material stage and omits finished-market delivery.
-This keeps the workbook's material proxy without adding electrode
-manufacture or identifying the grade used by the mill. The separate
-granular activated carbon is still not mapped.
+The original Turkish billet study distinguishes carbon black from a
+finished graphite electrode. Its 1.3 kg of carbon black per tonne matches
+the workbook's 1.3 g per kilogram filed under activated carbon. For that
+exact exchange, reuse the native UVEK oil-furnace carbon black plant.
+The reported 0.8 kg of graphite electrode per tonne becomes 0.818 g per
+kilogram with the same scaling seen in the workbook's electricity and
+alloy rows. Reuse the existing formed, baked and graphitised electrode
+recipe, whose Indian process is a proxy for the unspecified producer.
+Keep the two archived quantities and aggregate road freight unchanged.
+Neither approval extends to the separate aluminium electrode or to
+activated carbon purchases in other CLIC records.
 `RAWCLIC Turkish steel, PR11 rows 13, 15 and 17 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
-`FOEN materials inventory, p. 67 <https://www.aramis.admin.ch/Default?DocumentID=73552&Load=true#page=67>`_.
+`Özdemir et al., Table 2 <https://doi.org/10.1061/(ASCE)HZ.2153-5515.0000385>`_.
 
 The bimetallic and copper busbars and the lithium–sulfur battery's
 high-voltage system all buy sorted copper scrap alongside cathode copper
