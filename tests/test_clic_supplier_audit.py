@@ -2556,6 +2556,42 @@ def test_beryllium_ore_haul_counts_the_full_payload_in_runtime():
     assert not prepare_clic_foregrounds([dataset], source)
 
 
+def test_shift_flash_lens_retains_only_the_recorded_pmma_feedstock_proxy():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-aa27b1bff5ad6733"]
+    assert decision["confidence"] == "medium"
+    assert decision["alternatives_only"] is True
+    (review,) = audit.reviewed_native_alternatives(decision)
+    (owner,) = review["foregrounds"]
+    assert owner["code"] == "52a24d7bff44529885997561e9cedc5f"
+    match = review["exchange_match"]
+    assert match["amount"] == 4e-05
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **match,
+        "type": "technosphere",
+    }
+    foreground = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+
+    def convert(dataset):
+        return audit.execute_background_migration(
+            audit.document([dataset], context), audit.TARGET, provider, audit.POLICY
+        )
+
+    result = convert(foreground)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert converted["exchanges"][1]["name"] == "Polymethyl methacrylate, beads, at plant"
+    assert converted["exchanges"][1]["amount"] == 4e-05
+    assert not convert({**foreground, "code": "other-owner"}).succeeded
+    assert not convert(
+        {**foreground, "exchanges": [production, {**purchase, "comment": "Different PMMA purchase"}]}
+    ).succeeded
+
+
 def test_route_b_corrects_only_the_pentachloride_and_leaves_the_waste_blocked():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
 

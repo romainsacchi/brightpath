@@ -17835,6 +17835,16 @@ component uses.
 `Swiss energy office, German borosilicate glass tubing <https://www.aramis.admin.ch/Default?DocumentID=63911&Load=true>`_,
 `European PMMA beads inventory <https://data.europa.eu/data/datasets/jrc-eplca-67116372-6605-4c48-a973-e0445b81dd29>`_.
 
+The SHIFT6m assembly (4090) records a 40 mg flash lens cover. The
+original file does not name the polymer or supplier. The CLIC release
+explicitly uses bulk PMMA as its material proxy. BrightPath preserves
+that proxy and mass with native European PMMA beads at the factory gate.
+This is a scoped match for the published resin input, not a claim about
+the handset's actual lens or a model of lens moulding and delivery.
+The general rest-of-world market is not approved for PMMA sheet.
+`SHIFT6m final assembly, original exchange 39 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`Mobile flash optics, PMMA as an example resin <https://patents.google.com/patent/US20160091777A1/en>`_.
+
 The separate SHIFT6m display assembly (4051) records one kilogram of
 bulk aluminium oxide per display. The original openLCA file also gives
 one kilogram each for sputtering powder, electronic-grade silicon and
