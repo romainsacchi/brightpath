@@ -1184,6 +1184,50 @@ finishing inventory and paired replacement have not been verified.
 `Li et al., Tables S9 and S10 <https://doi.org/10.1021/es4037786.s002>`_,
 `Jungbluth et al., silicon purification, sections 5.2–5.4 <https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=43>`_.
 
+The Kaihua powder-plant design separates 200–325-mesh commercial powder
+at 99% purity from a high-purity jet-milled stream at 1–10 micrometres.
+It therefore does not certify the grade and size together. The high-purity
+line buys silicon blocks at 99.9–99.999% purity and mills them under
+nitrogen. On the nominal annual basis, 508 tonnes of purchased silicon
+and 500 tonnes of product give about 1.016 kg of silicon feed per kg of
+powder. Captured fines that enter the product are not a second waste
+stream. The design tables estimate about 5.2 g of combined stack and
+fugitive dust per kilogram of high-purity powder. They do not give a
+particle-size split for the emitted dust, or a separate electricity and
+nitrogen balance for making the coarser 99.99% powder.
+
+The exact BAT4EVER electricity row combines 350.2 kWh for powder making
+with 20.833 kWh for nanowire synthesis. A replacement must reduce that
+single row to the synthesis demand and replace the 6.25 kg silica proxy
+with a five-kilogram powder demand together. The historical study names
+Aldrich but gives no catalogue or batch number. Aldrich's period catalogue
+listed a 325-mesh silicon powder at 99% trace-metals purity. Other suppliers
+offer 325-mesh silicon at 99.999%. These offers do not establish the
+material actually used. Keep the study's stated purity for the review.
+`Kaihua permit, sections 2.2 and 2.3 and Table 4-3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=29>`_,
+`Aldrich materials catalogue, silicon powder <https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/marketing/global/documents/322/482/material-matters-v8-n4.pdf#page=14>`_,
+`Fisher high-purity silicon powder catalogue <https://www.fishersci.com/us/en/browse/90347103/silicon-si>`_.
+
+In a UVEK-only screen, the US fluidised-bed and modified-Siemens
+candidates give about 155–158 and 143–146 kg CO₂ equivalent,
+respectively, for the five kilograms of powder including the analogue
+material yield. The ranges vary milling electricity only, from zero to
+1.4 kWh/kg. They exclude milling dust, nitrogen and the downstream
+nanowire process. The larger differences between regional suppliers
+are not explained by milling electricity.
+
+Both US candidates also inherit the Brazilian reservoir evaporation
+unit discrepancy through the native US grid. The Brazilian generation
+dataset records 25 cubic metres per kWh where the technical report says
+25 kilograms. A diagnostic that changes only this contribution reduces
+the US fluidised-bed water-use score from about 1,349 to 4.59 m³ world
+equivalent per kilogram of purified silicon and the modified-Siemens
+score from about 1,513 to 5.26. These are scarcity-weighted scores, not
+site water volumes. The diagnostic does not change the background or
+establish the laboratory powder's actual upstream route. Neither
+candidate is approved for this foreground.
+`Flury and Frischknecht, hydropower inventories, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`_.
+
 The nanowire inventory reuses the European UVEK hydrogen peroxide
 supply. The study gives the peroxide dose on a 100% active-mass basis
 and the BAT4EVER workbook carries the same mass into its supplier for
