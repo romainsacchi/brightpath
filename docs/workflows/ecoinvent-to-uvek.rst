@@ -11081,6 +11081,25 @@ or the lower patent scenarios as a measurement of the Huainan plant.
 `China standard GB/T 2589-2020, standard-coal conversion <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
 `Haike disclosure, per-product energy section <https://pdf.dfcfw.com/pdf/H2_AN202203281555540548_1.pdf#page=156>`_.
 
+The Dongying Herui design gives a separate, integrated candidate for
+battery-grade ethyl methyl carbonate. It makes its own dimethyl
+carbonate through propylene carbonate and dehydrates 95% ethanol on
+site. Do not add the existing industrial dimethyl carbonate helper to
+this design. That would repeat a production step already inside the
+plant. Its electricity, steam and fresh water cover the whole site.
+Dividing the reported totals by all saleable output, including
+propylene glycol, gives 0.342 kWh, 2.31 kg of steam and 1.51 litres of
+fresh water per kilogram of mixed products. These are figures for a
+mass-allocation sensitivity, not metered ethyl methyl carbonate values
+or net water consumption. Excluding propylene glycol from the divisor
+would raise all three values by 61%, without separating the processes.
+The design also recovers organic vapours and sends non-condensable gas
+to the neighbouring plant's fuel-gas system. It does not establish a
+fuel substitution credit or justify treating those vapours as direct
+emissions. The integrated plant is a benchmark for the Huainan model,
+not a source of missing Huainan utilities.
+`Dongying Herui assessment, section 2.4 and Table 2.7-6 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%9C%E8%90%A5%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B47%E6%9C%8820%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E5%85%AC%E7%A4%BA-%E4%B8%9C%E8%90%A5%E5%B8%82%E5%92%8C%E7%91%9E%E5%8C%96%E5%AD%A6%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B88%E4%B8%87%E5%90%A8%E7%94%B5%E6%B1%A0%E6%96%B0%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6--%E5%85%AC%E7%A4%BA%E7%89%88.pdf#page=59>`_.
+
 Six electrolyte inventories use the same global dimethyl carbonate
 market (1220, 1257, 1333, 3927, 3929 and 3931). Three BAT4EVER records
 use it twice, giving nine exchanges in the family. UVEK 2025 has Chinese
@@ -11107,6 +11126,24 @@ for the ethylene carbonate route.
 `Zong et al., downstream stream flows and integrated utility duties <https://hgjz.cip.com.cn/EN/10.16085/j.issn.1000-6613.2023-1527>`_,
 `Chinese Academy of Sciences, Jiangsu demonstration <https://ilct.ipe.ac.cn/sysdt/201812/t20181226_10078.html>`_,
 `Tai'an plant assessment, sections 2.3.8 and 2.3.11 <https://sthjj.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=5f9d23084efb40a084196c71e027c68a.pdf>`_.
+
+The Jiangsu Sipai design confirms a commercial ethylene
+carbonate route alongside a distinct propylene carbonate line. Its
+finished electronic-grade dimethyl carbonate specification is at least
+99.99% purity and at most 30 ppm water. The ethylene carbonate line
+makes its intermediate from ethylene oxide and carbon dioxide. Its
+methanol balance includes methanol carried in the sodium methoxide
+solution. Use that balance to check an industrial model, but do not add
+those methanol and catalyst entries to the separate Zong simulation.
+The Jiangsu design distinguishes spent catalyst and distillation
+residues from the shared off-gas controls. No process wastewater from
+the reaction does not imply zero cooling or scrubbing water. The
+published Chinese route comparison also shows that ethylene carbonate
+is one of several commercial routes, not a proxy for the entire global
+market. These checks do not change the existing scoped dimethyl
+carbonate approval or clear the ethyl methyl carbonate purchases.
+`Jiangsu Sipai assessment, Tables 3.1.2-7 and 3.2.3-3 and section 3.2.2.3 <https://www.xwxq.gov.cn/xxxq/upload/ueditor/1559094401883.pdf>`_,
+`Comparison of Chinese dimethyl carbonate routes, Table 2 <https://hgxb.cip.com.cn/CN/10.11949/0438-1157.20251332>`_.
 
 For dichlorosulfonimide synthesis route B (CLIC 3829), the workbook gives
 phosphorus pentachloride a molar mass of 208.22 g/mol but uses the separate
