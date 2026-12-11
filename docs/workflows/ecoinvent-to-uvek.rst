@@ -1352,6 +1352,33 @@ three generic chemical links on this basis.
 `RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 36 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
 `CLIC Chinese P204 production, version 1.0.0 <https://clic.psi.ch/datasets/p204-extractant-production/versions/1.0.0/>`_.
 
+The same Xinjiang reconstruction lists two other flotation collectors at
+2.57 kg per tonne of cobalt sulfate each. They are Z-200 and potassium
+ethyl xanthate. RAWCLIC assigns their equal doses to separate generic
+organic and inorganic rows. The public evidence identifies the pair.
+It leaves the assignment of the two equal-mass rows to be confirmed.
+The existing sodium ethyl xanthate helper represents a sodium salt in
+solution. A Liaoning design covers a granular potassium ethyl xanthate
+product, but its table reports about 212 tonnes of input versus 221
+tonnes of output, including water, for the stated annual run. The
+discrepancy and finishing utilities need to be resolved before using
+that balance. The same design makes Z-200 with a separate sodium
+thioglycolate coproduct. Its shared production and waste burdens need
+to be accounted for together.
+
+The 1.01 g generic purchase per kilogram of cobalt sulfate matches the
+N902 copper extractant named by Zhang et al. The supplier catalogue
+has no equivalent N902 production inventory. An industrial reference
+identifies the main active compound as a nonylsalicylaldoxime and treats
+kerosene as a separate carrier. The nearby 1.2 g generic purchase matches
+the baseline P507 dose and needs its own supply. The previously approved
+P204 producer covers the separate 0.6 g purchase only.
+`TianGong, Xinjiang baseline, input table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
+`PubChem, potassium ethyl xanthate identity <https://pubchem.ncbi.nlm.nih.gov/compound/2735045>`__,
+`Zhang et al., Table S4 and sections 3.2–3.3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc>`__,
+`Liaoning Chihong design, section 2.4 and Table 2.4-5 <https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24>`__,
+`N902 in nickel, cobalt and copper separation, CN102234722A <https://patents.google.com/patent/CN102234722A/zh>`_.
+
 The Xinjiang inventory's 0.0103 kg generic organic chemical purchase
 matches TianGong's carboxymethyl cellulose powder dose. The conversion
 reuses the European UVEK powder at the plant gate and keeps the mass.

@@ -6217,6 +6217,149 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00257,
+      "archived_amount_sign": 1,
+      "basis": "The Xinjiang baseline lists Z-200 and potassium ethyl xanthate at equal doses of 2.57 kg per tonne of cobalt sulfate. The two archived generic chemical rows reproduce that pair. Equal amounts do not distinguish the two rows. The Liaoning design documents granular potassium ethyl xanthate and a separate Z-200 line with a sodium thioglycolate coproduct. The reported potassium line mass balance does not close. Establish the row assignment and commercial product supplies before converting the pair.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 22)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
+        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium ethyl xanthate and separate Z-200 process)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 22.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 22."
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00257,
+      "archived_amount_sign": 1,
+      "basis": "The Xinjiang baseline lists Z-200 and potassium ethyl xanthate at equal doses of 2.57 kg per tonne of cobalt sulfate. The two archived generic chemical rows reproduce that pair. Equal amounts do not distinguish the two rows. The Liaoning design documents granular potassium ethyl xanthate and a separate Z-200 line with a sodium thioglycolate coproduct. The reported potassium line mass balance does not close. Establish the row assignment and commercial product supplies before converting the pair.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 23)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
+        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium ethyl xanthate and separate Z-200 process)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 14,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 23.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 23."
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00101,
+      "archived_amount_sign": 1,
+      "basis": "The dose matches the Xinjiang baseline copper extractant and the rounded N902 quantity in Zhang et al., Table S4. The active compound is a nonylsalicylaldoxime. N902, its separately reported carrier and the adjacent P204 and P507 extractants have different roles. Confirm the supplied N902 formulation and its manufacturing inventory.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 35)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
+        "https://patents.google.com/patent/CN102234722A/zh (N902 active compound and separate carrier)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 26,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 35.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 35."
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0012,
+      "archived_amount_sign": 1,
+      "basis": "The dose matches the Xinjiang baseline P507 extractant. The primary supplement separates P507 from P204, and the adjacent P204 quantity matches its own independent approval. Use a verified P507 supply before converting this purchase.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 37)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 28,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 37.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 37."
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market group for natural gas, high pressure",
         "natural gas, high pressure",
         "GLO",
