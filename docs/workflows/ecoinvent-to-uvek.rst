@@ -7883,21 +7883,26 @@ distance of 50 km for consumables, not an observed supplier trip.
 This approval does not extend to other vinyl acetate uses.
 `González-García et al., Table 3 and consumables transport in Section 3 <https://doi.org/10.1016/j.scitotenv.2012.07.044>`_.
 
-The enzyme is still the only observed supplier blocker for the two
-eucalyptus variants. Aden's design expresses the dose in activity
-per gram of cellulose and provides the corresponding activity per
-millilitre of liquid preparation. Applying both to the eucalyptus
-study's recorded feed mass, moisture and cellulose content gives
-about 0.41 litres per kilogram of ethanol before allowing for
-pretreatment losses. That supports the order of magnitude of the
-0.3741 kg wet-preparation reading of Table 3, rather than the archived
-0.0003741 kg. It does not verify the exact correction. The NREL stream
-contains 8.3% modelled insoluble solids, not a measured active-protein
-fraction. The newer wet-preparation helper represents a different
-production model and cannot establish the activity of the older
-preparation or separate its energy from the eucalyptus model's own
-energy balance. Do not change the amount or link it to that helper
-without evidence for both.
+Table 3 of the eucalyptus study reports 374.1 grams of enzyme per
+kilogram of ethanol. The two archived eucalyptus ethanol records
+store 0.0003741 kilograms. BrightPath now corrects those exact
+exchanges to 0.3741 kilograms before background migration. The fix
+changes no other input, direct emission or carbon-capture exchange.
+
+The enzyme supplier is still blocked. Aden's activity and
+concentration assumptions support the scale of a liquid preparation
+but do not establish its protein content or exact activity. The
+eucalyptus study assigns internal electricity to both enzyme and
+ethanol production. The archive instead links a generic purchased
+enzyme and does not disaggregate the study's 4.2 kg of combined
+biogenic CO2. A replacement supplier must distinguish its energy
+and emissions from the burdens already counted at the plant.
+At the corrected dose, treating the existing helper as a separate
+purchase would add about 0.101 kWh and 0.0617 kg of biogenic CO2 per
+kilogram of ethanol. That CO2 amount is about 59% of the archived
+CCS variant's residual direct release. This comparison does not
+establish whether the streams overlap.
+`González-García et al., Table 3 and section 2.4 <https://doi.org/10.1016/j.scitotenv.2012.07.044>`_,
 `Aden et al., Section II.3.2 and Appendix D stream 312 <https://doi.org/10.2172/15001119>`_,
 `CLIC eucalyptus ethanol inventory and compiler notes <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-eucalyptus/>`_.
 

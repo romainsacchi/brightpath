@@ -3,6 +3,80 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for enzymes",
+        "enzymes",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.00037410000000000004,
+      "corrected_amount": 0.3741,
+      "basis": "González-García et al. Table 3 reports 374.1 grams of enzyme per kilogram of ethanol, or 0.3741 kilogram. Both exact archived eucalyptus exchanges store 0.0003741 kilogram. Correct the transcription without changing the enzyme supplier identity, the CCS electricity, the direct emissions or any other exchange. The quantity alone does not resolve enzyme activity, formulation or the division of on-site and externally supplied utilities. Do not extend this correction to the forest-residue ethanol records or other enzyme users.",
+      "evidence": [
+        "https://doi.org/10.1016/j.scitotenv.2012.07.044 (Table 3, enzyme listed in grams, and section 2.4, on-site utility boundary)",
+        "https://www.scribd.com/document/1033775580/Environmental-Aspects-of-Eucalyptus-Based-Ethano-2012-Science-of-the-Total-E (viewable Table 3)",
+        "https://doi.org/10.2172/15001119 (section II.3.2, liquid enzyme activity basis, contextual check only)",
+        "https://zenodo.org/records/24278693 (exact archived publications 4624 and 4625)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1568,
+          "consumer_publication": 4624,
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "5d693f084e081b2a9e4e76c553bf8cbb",
+            "identity": [
+              "ethanol production, via fermentation, from eucalyptus",
+              "ethanol, from eucalyptus",
+              "ES",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": 0.00037410000000000004,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-d248f9481de2475788b1a395c246d50b"
+          ],
+          "supplier_identity": [
+            "market for enzymes",
+            "enzymes",
+            "GLO",
+            "kilogram"
+          ]
+        },
+        {
+          "consumer_id": 1569,
+          "consumer_publication": 4625,
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "a6ad5db329ec772eb9e5e34b06317528",
+            "identity": [
+              "ethanol production, via fermentation, from eucalyptus, with carbon capture and storage",
+              "ethanol, from eucalyptus",
+              "ES",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "archived_database": null,
+          "archived_amount": 0.00037410000000000004,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-72660e48790a409bbaa49cec063ea468"
+          ],
+          "supplier_identity": [
+            "market for enzymes",
+            "enzymes",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",

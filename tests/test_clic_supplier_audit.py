@@ -3052,6 +3052,51 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
         audit.apply_reviewed_background_suppliers({rid: row}, proof, provider)
 
 
+def test_eucalyptus_enzyme_dose_correction_does_not_approve_a_supplier():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        item for item in proof["background_supplier_corrections"]
+        if {link["consumer_id"] for link in item["links"]} == {1568, 1569}
+        and item["archived_identity"][0] == "market for enzymes"
+    ]
+    assert review["corrected_amount"] == 0.3741
+    identity = tuple(review["archived_identity"])
+    profile = audit.TechnosphereProfile("ecoinvent", "3.8", "cutoff")
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[identity])[identity]
+    for link in review["links"]:
+        assert tuple(link["supplier_identity"]) == identity
+        demand = {
+            **dict(zip(audit.FIELDS, identity, strict=True)),
+            "type": "technosphere",
+            "amount": 0.00037410000000000004,
+        }
+        assert link["archived_amount"] == demand["amount"]
+        (runtime_code,) = link["runtime_code_aliases"]
+        dataset = {
+            **dict(zip(audit.FIELDS, link["runtime_owner"]["identity"], strict=True)),
+            "code": runtime_code,
+            "exchanges": [{"unrelated": True}] * 6 + [demand],
+        }
+        changes = prepare_clic_foregrounds([dataset], profile)
+        (change,) = changes
+        assert change.details["corrected_amount"] == 0.3741
+        assert dataset["exchanges"][:6] == [{"unrelated": True}] * 6
+        corrected = dataset["exchanges"][6]
+        assert audit._identity(corrected) == identity
+        assert corrected["amount"] == 0.3741 and demand["amount"] == 0.00037410000000000004
+        assert not reviewed_exchange_edits(dataset, profile)
+        assert not reviewed_exchange_edits(
+            {**dataset, "exchanges": [demand], "code": "different-clic-record"}, profile
+        )
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=dataset, exchange=corrected
+        ) == ("reject", "bp-f6d6c184410ec22b")
+
+
 def test_genesis_chlorine_split_uses_the_same_plant_gate_suppliers_in_audit_and_runtime():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
 
@@ -3496,6 +3541,8 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         1411,
         1412,
         1414,
+        1568,
+        1569,
         1695,
         2060,
         3822,
@@ -3544,7 +3591,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 137
+    assert len(reviews) == 139
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
