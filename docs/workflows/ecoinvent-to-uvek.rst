@@ -16187,9 +16187,20 @@ elastomer and EPDM on different lines. It keeps the gasket and pantograph
 material proxies from the source inventories. The UVEK supply ends at the
 factory gate. Finished-rubber delivery represented at most 10% in each
 screened EF 3.1 category. The supplier models showed larger differences for
-ionising radiation and water use. Fuel-line compounds and the unspecified
-pack sealer still require their own reviews.
+ionising radiation and water use. The approval does not establish the
+actual compounds used in fuel lines or pack seals.
 `Published CLIC archive, technical rubber purchases <https://zenodo.org/records/24278693>`_.
+
+The Tesla Model S 2021 pack hardware (CLIC 3984) keeps the study's
+existing synthetic-rubber proxy for its 0.00439 kg of sealer per kWh
+of pack capacity. The native UVEK technical rubber supplies the same
+generic material at the plant gate. BrightPath preserves the sealer and
+the 0.00024 kg elastomer as separate purchases, even though both use the
+same supplier. The Tesla service documentation does not establish the
+formulation of the teardown sealer. The approval covers only the exact
+published exchange, not any other sealant or the application process.
+`Glans et al., LCI rows 17 and 48 and supplier row 95 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`__,
+`Tesla service manual, rear battery access cover <https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-98D1C789-338E-4328-AB9B-385367A93FC2.html>`__.
 
 The same native technical rubber covers six additional inventories. The
 historical electric and combustion powertrains keep the rubber purchases

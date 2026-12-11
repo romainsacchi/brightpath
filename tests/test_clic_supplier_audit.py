@@ -3892,6 +3892,45 @@ def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_tesla_pack_preserves_the_sealer_and_elastomer_as_separate_rubber_purchases():
+    rule_id = "bp-82cb48b8f46820d5"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    owner_code = "2ada7a34283c5e81a8f0ce36d825cbd7"
+    reviews = [
+        item for item in audit.reviewed_native_alternatives(decision) if item["foregrounds"][0]["code"] == owner_code
+    ]
+    assert len(reviews) == 2 and decision["confidence"] == "medium"
+    scope = {item["exchange_match"]["amount"]: item for item in reviews}
+    owner = scope[0.00439]["foregrounds"][0]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    elastomer, sealer = [
+        {**source, **scope[amount]["exchange_match"], "type": "technosphere", "database": "ecoinvent-3.12-cutoff"}
+        for amount in (0.00024, 0.00439)
+    ]
+    assert "Elastomer" in elastomer["comment"] and "Sealer" in sealer["comment"]
+    production = {**identity, "type": "production", "amount": 1}
+    original = {**identity, "code": owner_code, "exchanges": [production, elastomer, sealer]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document([original], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and doc.data == [original]
+    (converted,) = result.value.data
+    assert [(e["name"], e["amount"]) for e in converted["exchanges"][1:]] == [
+        ("Synthetic rubber, at plant", 0.00024),
+        ("Synthetic rubber, at plant", 0.00439),
+    ]
+    for changed in (
+        {**original, "code": "different-owner"},
+        {**original, "exchanges": [production, elastomer, {**sealer, "amount": 0.01}]},
+        {**original, "exchanges": [production, elastomer, {**sealer, "comment": "different sealant"}]},
+    ):
+        outside = audit.document([changed], context)
+        blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+        assert not blocked.succeeded and blocked.value is outside
+
+
 def test_tesla_nca_recipe_matches_only_the_reviewed_finished_cell_purchase():
     rule_id = "bp-d047e80fee36b0c8"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
