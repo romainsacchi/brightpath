@@ -9870,6 +9870,16 @@ less than 0.002% for the reactor. These are not full inventory scores.
 `Published CLIC archive, records 2251 and 4196 <https://zenodo.org/records/24278693>`_,
 `SHIFT6m speaker, original inventory package <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
 
+The published reactor also inherits the Portland-labelled cement
+quantity from the original Swiss pressurised-water reactor. The
+native Swiss reactor buys exactly the same unscaled mass from its
+unspecified cement plant. For this one exchange, restore the native
+supplier at the archived 1.36-scaled quantity per kilowatt-hour.
+This is a generic Swiss cement supply, not an approval for a
+specified Portland grade. The adjacent unspecified-cement entry
+remains a separate purchase with its original amount.
+`Published CLIC archive, record 2251, cement exchanges <https://zenodo.org/records/24278693>`__.
+
 The same Swiss reactor proxy uses the native Swiss final repository for
 its packaged low-level waste. The original and native Swiss reference
 reactors use the same unscaled volume per kWh. BrightPath retains the
@@ -18075,6 +18085,16 @@ formulation. Native production ends at the plant gate, and the
 display's other supplier gaps are unchanged.
 `SHIFT6m original fabrication inventory, exchange 9 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
 `Gupta et al., analysis of elemental composition <https://www.sciencedirect.com/science/article/pii/S2213343720309520>`__.
+
+The original display file also lists 3.5 kg of liquid carbon dioxide
+and cites Ercan et al. The cited 3.5 kg is a climate impact in
+CO₂-equivalent for making a Sony display, not a purchased material
+or a measured direct emission. The conversion blocks this specific
+exchange rather than treating it as liquid gas or adding it to the
+separate fabrication model as a direct emission. The other display
+processes and quantities are unchanged.
+`SHIFT6m original fabrication inventory, exchange 21 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
+`Ercan et al., section V.B and Figure 3 <https://www.ericsson.com/4ac666/assets/local/reports-papers/research-papers/life-cycle-assessment-of-a-smartphone.pdf#page=5>`__.
 
 The finished-glass freight omitted by the plant-gate substitution
 accounts for less than 3.6% of the source supplier scores in all 16

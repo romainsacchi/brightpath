@@ -4645,6 +4645,41 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for carbon dioxide, liquid",
+        "carbon dioxide, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original SHIFT6m display file records 3.5 kg of purchased liquid carbon dioxide and names Ercan et al. (2016). The cited result is approximately 3.5 kg CO2-equivalent for the display’s production, not a liquid carbon dioxide purchase. That is an impact result, not an inventory flow. Do not transfer it to a liquid gas supplier or convert it into a direct CO2 emission. Confirm the intended manufacturing input and check for overlap with the separately modelled display stages before changing the archived amount.",
+      "links": [
+        {
+          "consumer_id": 4051,
+          "consumer_publication": 6252,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 3.5,
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "22d01758aa685882a25bb6f6d3b27062",
+            "identity": [
+              "display production",
+              "display, counted component",
+              "GLO",
+              "unit"
+            ]
+          },
+          "archived_comment": "Mapping disposition: exact. Source provider: market for carbon dioxide, liquid | carbon dioxide, liquid | RoW; target ecoinvent 3.12: market for carbon dioxide, liquid | carbon dioxide, liquid | RoW."
+        }
+      ],
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (original LP: Manufacturing of Display, exchange 21)",
+        "https://www.ericsson.com/4ac666/assets/local/reports-papers/research-papers/life-cycle-assessment-of-a-smartphone.pdf#page=5 (Ercan et al., section V.B and Figure 3, display production GWP)",
+        "https://zenodo.org/records/24278693 (CLIC 4051, publication 6252, exchange 12)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for ferrite",
         "ferrite",
         "GLO",

@@ -96664,15 +96664,69 @@
         {"code": "812259463f140a95cacd70a290b10eec569fdaab3bb4f6b2fc54322069958912","identity": ["deep well drilling, for deep geothermal heat","deep well, drilled, for geothermal heat","RER","meter"]
         }
       ],
-      "native_alternative": {
-        "evidence": ["https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf","Jungbluth et al. (2012), section 15.9.6.7","Original Swiss NF3 wastewater model in UVEK 2025 and corresponding CLIC archive 24278693 inventory","https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (original SimaPro supplier and reference mass in the exchange metadata)","https://zenodo.org/records/24278693 (French and European EPR records 2157 and 2158)","https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (French and European EPR original supplier labels)","https://zenodo.org/records/24278693 (records 2156–2158, same study and exchanged materials)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, Evolutionary Power Reactor)","https://zenodo.org/records/24278693 (records 2202 and 2203, original exchange labels and volume signs)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, reactor fuel-cycle inventory)","https://zenodo.org/records/24278693 (records 2203, 2244 and 2245, matching input use notes, signs and quantities)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, original fuel fabrication inventory)"
-        ],
-        "foregrounds": [{"code": "010752a43ce697360766ced9fb5b7239","identity": ["treatment, effluent from NF3 production, to wastewater treatment, class 3","treatment, effluent from NF3 production, to wastewater treatment, class 3","CH","cubic meter"]},{"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]},{"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]},{"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]},{"code": "31970db430f7f70d00d903f187f7573c","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},{"code": "cbb0e86d8c2b2f86caa9418afb7ec17e","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]},{"code": "8f1919112f67175f6ecdde4c45eb5691","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},{"code": "6e224b531a474eb08cd9b3d221068fca","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]}
-        ],
-        "reason": "The original NF3 wastewater model calls generic Swiss plant-gate cement for the sludge-incineration burden. Restore the original cement proxy and its kilogram basis. The native model represents the Swiss cement blend. The French and European EPR inventories record Cement, unspecified, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The archived Portland market label replaced the original unspecified cement. The EPR study's three variants use the same Cement, unspecified, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. Both MOX fuel inventories name the same unspecified Swiss plant-gate cement. Reuse the recorded cement grade and kilograms. The native plant mix uses its own sourcing and includes domestic production. The two parallel fabrication inventories repeat the reviewed European fuel fabrication model's positive Swiss cement purchase, including its recorded amount and original use note. Reuse the original unspecified Swiss plant-gate cement proxy. The native supply uses its own Swiss blend and production mix.",
-        "target_witness": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cement, unspecified, at plant","Cement, unspecified, at plant","CH","kilogram"],"inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177","metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294","reference_outputs": [[1.0,true]]
+      "native_alternative": [
+        {
+          "evidence": ["https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf","Jungbluth et al. (2012), section 15.9.6.7","Original Swiss NF3 wastewater model in UVEK 2025 and corresponding CLIC archive 24278693 inventory","https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (original SimaPro supplier and reference mass in the exchange metadata)","https://zenodo.org/records/24278693 (French and European EPR records 2157 and 2158)","https://clic.psi.ch/datasets/electricity-production-nuclear-evolutionary-power-reactor-epr-3/ (French and European EPR original supplier labels)","https://zenodo.org/records/24278693 (records 2156–2158, same study and exchanged materials)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, Evolutionary Power Reactor)","https://zenodo.org/records/24278693 (records 2202 and 2203, original exchange labels and volume signs)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, reactor fuel-cycle inventory)","https://zenodo.org/records/24278693 (records 2203, 2244 and 2245, matching input use notes, signs and quantities)","https://doi.org/10.1177/0957650912440549 (Simons and Bauer, original fuel fabrication inventory)"
+          ],
+          "foregrounds": [{"code": "010752a43ce697360766ced9fb5b7239","identity": ["treatment, effluent from NF3 production, to wastewater treatment, class 3","treatment, effluent from NF3 production, to wastewater treatment, class 3","CH","cubic meter"]},{"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]},{"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]},{"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]},{"code": "31970db430f7f70d00d903f187f7573c","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},{"code": "cbb0e86d8c2b2f86caa9418afb7ec17e","identity": ["MOX fuel element for LWR, at nuclear fuel fabrication plant","MOX fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]},{"code": "8f1919112f67175f6ecdde4c45eb5691","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","FR","kilogram"]},{"code": "6e224b531a474eb08cd9b3d221068fca","identity": ["U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","U enriched 4.8%, in fuel element for LWR, at nuclear fuel fabrication plant","RER","kilogram"]}
+          ],
+          "reason": "The original NF3 wastewater model calls generic Swiss plant-gate cement for the sludge-incineration burden. Restore the original cement proxy and its kilogram basis. The native model represents the Swiss cement blend. The French and European EPR inventories record Cement, unspecified, at plant as the original supplier. Keep the archived positive mass and uncertainty on the original material basis. The archived Portland market label replaced the original unspecified cement. The EPR study's three variants use the same Cement, unspecified, at plant reference mass basis. The French and European inventories retain the original supplier label. The Swiss quantity follows the same common scaling as the other matched material inputs. Reuse the existing native supply and preserve each recorded mass and uncertainty. Both MOX fuel inventories name the same unspecified Swiss plant-gate cement. Reuse the recorded cement grade and kilograms. The native plant mix uses its own sourcing and includes domestic production. The two parallel fabrication inventories repeat the reviewed European fuel fabrication model's positive Swiss cement purchase, including its recorded amount and original use note. Reuse the original unspecified Swiss plant-gate cement proxy. The native supply uses its own Swiss blend and production mix.",
+          "target_witness": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Cement, unspecified, at plant","Cement, unspecified, at plant","CH","kilogram"],"inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177","metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294","reference_outputs": [[1.0,true]]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 2251, publication 4991, cement exchange 14)",
+            "https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/",
+            "Exact Swiss pressurized-water reactor inputs in ecoinvent 3.12 cut-off and UVEK 2025, and archive and Premise preparation identities."
+          ],
+          "exchange_match": {
+            "amount": 1.2498400000000001e-06,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "c89e7f8a766d1fec87a635bd8cdcd7af",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            },
+            {
+              "code": "clic-367ec7625ad940059c0d9952fee9b14c",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "The archived Swiss small modular reactor scales an inherited cement mass from the Swiss pressurized-water reactor by 1.36. The unscaled exchange labelled Portland cement and the native Swiss reactor’s unspecified Swiss cement purchase have the same 9.19e-7 kg/kWh dose. Restore the native plant-gate cement mix for this exact inherited purchase and retain the archived quantity. This is not an approval for a specified Portland grade. Do not combine or replace the separate unspecified-cement input in the archived foreground.",
+          "target_witness": {
+            "exchange_counts": {
+              "production": 1,
+              "technosphere": 5
+            },
+            "identity": [
+              "Cement, unspecified, at plant",
+              "Cement, unspecified, at plant",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177",
+            "metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
-      },
+      ],
       "reason": "The borehole inventory specifies Swiss 52.5 Portland cement. Tables 6.2 and 6.3 name the native supplier and record bulk drilling freight separately. Restore the study's original material supply and retain its quantities and freight. The native inventories use their own production mixes, utilities and modelling assumptions. The retained well workbook purchases Swiss Portland cement by kilogram alongside separate bentonite and construction services. Reuse the approved Swiss Portland cement and retain its recorded volume of work and material mass.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for cement, Portland","cement, Portland","CH","kilogram"],"inventory_sha256": "19317ebb5e3914794ca9a3f22076edeb9046164bd2d909bfb43c7999b02eded2","metadata_sha256": "548c381a30bd4f005aa6baa06aced08bb1530976d34e5d76066276563479775b","reference_outputs": [[1.0,true]]
