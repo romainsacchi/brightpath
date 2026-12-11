@@ -19580,6 +19580,20 @@ remain open pending an alloy-additive supply on that mass basis.
 `International Aluminium Institute 2019 survey, cell K30 of the eight regional product sheets <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1–PR8 casting stages <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The Emirates Global Aluminium study confirms that these casting inputs
+can include purchased metals and master alloys, not general-purpose
+inorganic chemicals. Silicon and magnesium make up about 90% by mass
+in that company's later UAE inventory. This does not give the split
+between them or the composition of the eight 2019 regional purchases.
+In a UVEK 2025 plant-gate sensitivity, the global inorganic basket
+scores 1.65 kg CO₂e per kg. Metallurgical silicon scores 5.33 in Norway
+and 12.62 in China, while primary magnesium scores 78.73 in Europe.
+The three metal examples also have higher water-use and land-use scores
+than the basket. These are individual ingredients, not a reconstructed
+blend or the actual casthouse scores. Do not reuse the generic basket or
+infer a silicon–magnesium recipe from the reported combined share.
+`Emirates Global Aluminium, primary ingot LCA, sections 2.2.7 and 3.1 <https://www.ega.ae/media/brpdkqkj/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production.pdf#page=18>`_.
+
 The original Aitik copper study identifies lump quicklime and lists
 salt solution separately from solid road salt. Both amounts match the
 RAWCLIC workbook on the concentrate reference mass. The CLIC mapping
@@ -20632,6 +20646,19 @@ separately. Keep the scrap row unchanged and blocked until its recovery
 or disposal route and allocation are confirmed.
 `RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 11 and 36 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `Zhang et al., supporting Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_.
+
+The same sub-molten-salt inventory (5006) has a separate positive
+20.53 kg generic inorganic chemical purchase per kilogram of vanadium
+pentoxide. The inputs before and after it align with Table S4's
+ammonium sulfate, water and steam. Between ammonium sulfate and water,
+Table S4 instead lists 0.03 kg of an unnamed desalting agent per
+kilogram of product. The two quantities differ by roughly a factor of
+684. Neither the row order nor the generic label explains that gap or
+identifies the reagent. Do not map the archived mass to the generic
+basket or replace it with the smaller dose until the inventory author
+confirms the material and amount basis.
+`RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 19–22 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
+`Zhang et al., economic inventory, supplementary Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf#page=12>`_.
 
 The Canadian low-case beneficiation (3882) and nickel matte (3881)
 inventories still need a treatment supplier for their separate sulfidic
