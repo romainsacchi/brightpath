@@ -36021,6 +36021,15 @@ Neither the separate hard coal nor the avoided industrial heat is
 changed.
 `Zhang et al., inventory_chemical rows 153–169 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
 
+The three legacy score-gap entries for solid coke in the US and RoW
+and the US blast-furnace slag market come from those same exchanges.
+Without preparation, each gas demand splits into US and RoW solid coke,
+and half of the slag handoff lands in the US market. With preparation,
+neither gas demand uses a solid-coke mapping and the complete slag
+amount goes to the cut-off stock. Count these three priority entries
+as resolved by exact foreground corrections, not as new general
+approvals. The RoW slag market still has other unresolved uses.
+
 The packed fireclay refractory remains open. UVEK makes the named
 material with packaging, but omits delivery to the customer. In the
 source-market screen, that delivery accounted for up to 41% of a
