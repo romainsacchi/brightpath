@@ -17044,6 +17044,9 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-b53187b24a160299", "3.12", 0, id="genesis-sofc-deionised-water"),
         pytest.param("bp-9dc568a9b04d1fe2", "3.12", 0, id="genesis-sofc-urea-nitrogen"),
         pytest.param("bp-186e80c1e8418a44", "3.12", 0, id="shift6m-ink-swiss-refinery-pitch"),
+        pytest.param("bp-8612b088a00d9a30", "3.8", 0, id="smr-separate-unspecified-cement"),
+        pytest.param("bp-186e80c1e8418a44", "3.8", 1, id="smr-swiss-refinery-pitch"),
+        pytest.param("bp-c26dc8d2b74cfc97", "3.8", 0, id="smr-wet-separator-sludge-treatment"),
         pytest.param("bp-d700fe3d29d48083", "3.12", 0, id="shift6m-ink-european-refinery-pitch"),
         pytest.param("bp-735e189847cfb1be", "3.12", 1, id="shift6m-paper-sorting-plastic"),
         pytest.param("bp-082917bdac5ca75e", "3.12", 0, id="shift6m-paper-sorting-textile"),
@@ -20385,7 +20388,11 @@ def test_rawclic_reuses_delivered_scrap_for_exact_purchase(code, location, amoun
 def test_rawclic_matte_gravel_uses_delivered_supply_without_approving_a_credit():
     rule_id = "bp-eaf600389047028d"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (approval,) = [
+        alt
+        for alt in uvek_quality.reviewed_native_alternatives(decision)
+        if alt["target_witness"]["identity"][0] == "Gravel, crushed, market mix, at regional storage"
+    ]
     (owner,) = approval["foregrounds"]
     assert owner["code"] == "rawclic-reviewed-0411"
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
@@ -24141,6 +24148,149 @@ def test_ketone_market_and_acetoacetic_acid_cannot_use_incomplete_old_routes():
     assert issues.keys() == cases.keys()
     for key, fragment in cases.items():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
+
+
+def test_chlorosulfonic_acid_keeps_five_distinct_doses_on_one_recipe():
+    rid = "bp-1644f1af1931f7ea"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    options = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert len(options) == 5 and decision["confidence"] == "medium"
+    fields = ("name", "reference product", "location", "unit")
+    owners = []
+    for alt in options:
+        scope = alt["foregrounds"][0]
+        identity = dict(zip(fields, scope["identity"], strict=True))
+        owners.append(
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rid)["source"], "type": "technosphere", **alt["exchange_match"]},
+                ],
+            }
+        )
+    doc = InventoryDocument(data=owners, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == owners
+    *linked, helper = result.value.data
+    assert len(linked) == 5
+    for row, source in zip(linked, owners, strict=True):
+        edge = row["exchanges"][1]
+        assert edge["amount"] == source["exchanges"][1]["amount"] and edge["input"][1] == helper["code"]
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs["Sulphuric acid, liquid, at plant"] == pytest.approx(0.70 * 4 * 0.78)
+    assert inputs["Disposal, hazardous waste, 0% water, to underground deposit"] > 0
+    assert all(e["categories"][0] == "air" for e in helper["exchanges"] if e["type"] == "biosphere")
+    outside = doc.replace(data=[{**owners[0], "code": "outside-approved-reagent-use"}])
+    assert not execute_background_migration(outside, TARGET, provider, policy).succeeded
+
+
+def test_sulfamic_acid_reuses_one_delivered_helper_for_the_two_reviewed_purchases():
+    rid = "bp-2e509c3d15ba13ec"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    options = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert len(options) == 2 and decision["confidence"] == "medium"
+    fields = ("name", "reference product", "location", "unit")
+    owners = []
+    for option in options:
+        scope = option["foregrounds"][0]
+        identity = dict(zip(fields, scope["identity"], strict=True))
+        owners.append(
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rid)["source"], "type": "technosphere", **option["exchange_match"]},
+                ],
+            }
+        )
+    doc = InventoryDocument(data=owners, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == owners
+    route_b, route_c, helper = result.value.data
+    for owner in (route_b, route_c):
+        link = owner["exchanges"][1]
+        assert link["input"][1] == helper["code"] and link["amount"] == 0.4678818556701031
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    allocated = 2800 / (2800 + 170 * 104999.146 / 30000)
+    assert inputs["Sulphuric acid, liquid, at plant"] == pytest.approx(allocated * 88606 * 0.8 / 30000)
+    assert inputs["Heat, from natural gas"] == pytest.approx(23200 * 2.05 / 30000)
+    assert all(amount > 0 for amount in inputs.values())
+    outside = doc.replace(data=[{**owners[0], "code": "not-reviewed"}])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside
+
+
+def test_smr_keeps_operational_decommissioning_and_spent_fuel_waste_separate():
+    ids = ("bp-167c2e29f5d5b94d", "bp-a0ab98820bad5589", "bp-58b2415faa43c985")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    (fuel,) = uvek_quality.reviewed_native_alternatives(decisions[ids[0]])
+    (operational,) = uvek_quality.reviewed_recipe_alternatives(decisions[ids[1]])
+    (spent,) = uvek_quality.reviewed_recipe_alternatives(decisions[ids[2]])
+    fields = ("name", "reference product", "location", "unit")
+    scope = fuel["foregrounds"][0]
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    purchases = [
+        {**rule(rid)["source"], "type": "technosphere", **option["exchange_match"]}
+        for rid, option in zip(ids, (fuel, operational, spent), strict=True)
+    ]
+    direct_repository = {
+        "name": "market for low level radioactive waste for final repository",
+        "reference product": "low level radioactive waste for final repository",
+        "location": "GLO",
+        "unit": "cubic meter",
+        "type": "technosphere",
+        "amount": -6.196363636363635e-08,
+    }
+    owner = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases, direct_repository],
+    }
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.8"))
+    document = InventoryDocument(data=[owner], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    migration = execute_background_migration(document, TARGET, provider, policy)
+    assert migration.succeeded and document.data == [owner]
+    converted, *helpers = migration.value.data
+    _, fresh, low, used, direct = converted["exchanges"]
+    assert fresh["name"].startswith("xx Fuel elements PWR")
+    assert direct["name"] == "Radioactive waste, in final repository for nuclear waste LLW"
+    assert [exchange["amount"] for exchange in (fresh, low, used, direct)] == [
+        abs(exchange["amount"]) for exchange in (*purchases, direct_repository)
+    ]
+    for link, recipe, inputs in (
+        (
+            low,
+            operational["recipe_id"],
+            (
+                "Radioactive waste, in interim storage, for final repository LLW",
+                "Radioactive waste, in interim storage conditioning",
+            ),
+        ),
+        (
+            used,
+            spent["recipe_id"],
+            ("Nuclear spent fuel, in conditioning, at plant", "Nuclear spent fuel, in reprocessing, at plant"),
+        ),
+    ):
+        (helper,) = [h for h in helpers if h["brightpath_conversion"]["recipe_id"] == recipe]
+        assert helper["code"] == link["input"][1]
+        services = [e for e in helper["exchanges"] if e["type"] == "technosphere"]
+        assert tuple(e["name"] for e in services) == inputs
+        assert sum(e["amount"] for e in services) == pytest.approx(1)
+    for candidate in (
+        {**owner, "code": "different-reactor"},
+        {**owner, "exchanges": [*owner["exchanges"], {**purchases[1], "amount": purchases[1]["amount"] / 2}]},
+    ):
+        changed = document.replace(data=[candidate])
+        blocked = execute_background_migration(changed, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is changed
 
 
 def test_indian_hard_coal_market_uses_delivered_mix_not_domestic_storage():

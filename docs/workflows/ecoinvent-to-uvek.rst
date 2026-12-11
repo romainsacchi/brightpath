@@ -2140,16 +2140,11 @@ the climate and water-use scores by about 0.2% each and no screened
 indicator by more than 1.2%. No helper is needed.
 `RAWCLIC nickel workbook, PR11 row 110 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
-Two other crushed-gravel links stay open. The cathode residue (3890)
-credits avoided gravel. Its cited source does not establish the
-recovered aggregate or what it displaces. The Yanacocha gold inventory
-(4539) uses crushed and washed gravel for leach pads. The original
-study accounts for its 12 km haul in the pad fuel. The archived gravel
-amount matches the study mass divided by 50 before allocation to gold,
-whereas the neighboring fuel entry matches without that division.
-Confirm the normalization and haul together before choosing a supplier.
-Neither the negative credit nor the Peru-specific haul is covered by
-the Swiss delivery approval.
+The cathode residue (3890) instead credits avoided gravel. Its
+cited source does not establish the recovered aggregate or what it
+displaces, so the credit stays blocked. The positive purchase in
+Yanacocha (4539) has a separate quarry-gate approval. It does not
+use the Swiss delivery mix because the mine models the haul separately.
 `CLIC cathode residues, exchange A146 <https://clic.psi.ch/datasets/precursor-and-active-material-residues-production-recyclable/versions/1.0.0/>`_,
 `Chordia et al., supporting Tables S5-22 and S7-23 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf>`_,
 `Ingwersen, Appendix B, Table B-6 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
@@ -10060,10 +10055,8 @@ treatment demand. The hydrogen link restores the archived liquid supplier
 after version migration relabels it as merchant gas. The native hydrogen
 inventory uses its own production mix and does not show liquefaction as a
 separate step. All four links are limited to this archived reactor record.
-The separate interim radioactive waste exchange remains open. The native
-interim service already includes a final repository, which the CLIC record
-also requests separately. Reusing both services would count some final
-disposal twice.
+The operating radioactive waste and direct repository demands are
+reviewed separately below.
 
 The same reactor inventory also retains the Swiss pressure water
 reactor's cast iron dose, scaled by 1.36. The exact ecoinvent and UVEK
@@ -10086,19 +10079,55 @@ native Swiss reactor buys exactly the same unscaled mass from its
 unspecified cement plant. For this one exchange, restore the native
 supplier at the archived 1.36-scaled quantity per kilowatt-hour.
 This is a generic Swiss cement supply, not an approval for a
-specified Portland grade. The adjacent unspecified-cement entry
-remains a separate purchase with its original amount.
-`Published CLIC archive, record 2251, cement exchanges <https://zenodo.org/records/24278693>`__.
+specified Portland grade. The adjacent unspecified-cement entry is a
+separate inherited purchase. It also uses native Swiss generic cement,
+with its own unchanged amount and without the original market's imported
+cement or delivery.
+
+The archived pitch and waste labelled fly ash and scrubber sludge
+both match the Swiss reference reactor after the same 1.36 scaling.
+Restore the native Swiss refinery bitumen, not an additive for paper.
+The archived waste treatment market actually treats wet separator sludge,
+the same type handled by the native Swiss reactor. Use native incineration
+for separator sludge with 90% water. Keep its wet mass as a positive
+treatment demand and do not add market collection.
+`Published CLIC archive, record 2251, exchanges 14–16 and 31 <https://zenodo.org/records/24278693>`__.
 
 The same Swiss reactor proxy uses the native Swiss final repository for
 its packaged low-level waste. The original and native Swiss reference
 reactors use the same unscaled volume per kWh. BrightPath retains the
 published scaled volume and changes the sign to a positive treatment
-demand. The native service includes transport to the repository. The
-foreground has no separate freight exchange for this waste, and
-interim waste handling and spent fuel remain separate.
+demand. The native service includes transport to the repository.
+
+The older reference report distinguishes this direct decommissioning
+allowance from two operating waste streams. One goes through interim
+storage and the other requires plasma conditioning. A scoped helper uses
+the native Swiss reactor's two operating routes, about 97.6% and 2.4%
+by volume. Each already includes final disposal for that operating waste.
+The helper does not include the separate direct decommissioning volume.
+
+A second helper keeps both spent fuel treatment routes used in the
+historical native Swiss reactor, about 60% direct conditioning and
+disposal and 40% reprocessing by mass. The global source market has a
+lower reprocessing share. The historical UVEK mix is a proxy for
+this Swiss reactor adaptation, not current Swiss practice. The
+conversion preserves the published spent fuel mass and does not infer
+it from the fresh fuel purchase.
+
+The fresh fuel uses the native Swiss factory-gate PWR mix. It has the
+same uranium-oxide and mixed-oxide proportions as the original
+market. Final delivery is omitted. It contributed less than 0.01%
+in each of 16 screened EF 3.1 indicators. Differences in upstream
+fuel supply remain. The conversion does not claim to validate the
+archived proxy as a specific SMR design. In the supplier-only EF 3.1
+screen, ionising radiation was about 73% lower for the operating
+waste service and roughly twice as high for the spent fuel service
+compared with the original markets. These are background treatment
+comparisons, not changes to reactor releases or full reactor scores.
 `CLIC small modular reactor proxy <https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/>`_,
-`Swiss Federal Office of Energy, conditioned and packaged waste volumes <https://www.bfe.admin.ch/en/waste-disposal-principles>`_.
+`Dones et al., figure 7.1, tables 7.13 and 7.15, and section 7.2.8 <https://www.scribd.com/document/1070780286/2007-LCI-Energy-Systems-Dones>`_,
+`Swiss Federal Office of Energy, interim storage and conditioning <https://www.bfe.admin.ch/en/interim-storage>`_,
+`ENSI, historical reprocessing and current restrictions <https://ensi.admin.ch/en/wp-content/uploads/sites/5/2025/09/10th_national_report_CNS_Switzerland.pdf#page=112>`_.
 
 The pre-reduced magnetite inventory (1415) sends its recorded Swiss
 waste oil share to that same treatment. The Swiss market routes it
@@ -11465,10 +11494,10 @@ being recalculated as the difference. Chlorosulfonic acid is unchanged.
 `BAT4EVER workbook, 0.Precursors rows 232–237 <https://zenodo.org/records/12724733>`_,
 `Chen et al., Table 3, sulfamic-acid route <https://jxhg.ijournals.cn/jxhg/article/html/202409290747>`_.
 
-Sulfamic acid is a separate unresolved purchase in CLIC 3829 and 3830.
-Both workbook rows record 0.46788 kg per kilogram of product. No exact
-UVEK supplier exists, but the Hengyang expansion assessment gives a
-plant balance for sulfamic acid. Per kg of product it reports about
+CLIC 3829 and 3830 use one scoped sulfamic acid helper. Both
+workbook rows retain 0.46788 kg per kilogram of product. No exact
+UVEK supplier exists, so the helper starts from the Hengyang
+expansion assessment's sulfamic acid plant balance. Per kg of product it reports about
 0.361 kg of urea, 2.954 kg of 20% oleum and 1.542 kg of fresh process
 water, excluding recirculating mother liquor. The urea purchase is
 equivalent to 0.166 kg of nitrogen on the UVEK urea reference basis.
@@ -11488,24 +11517,37 @@ The assessment estimates 63 mg of stack acid mist, 36 mg of fugitive
 line acid mist and 20 mg of stack dust per kg of sulfamic acid at design
 output. Older operating data from the same company report 0.227 to
 0.384 kWh/kg of electricity. This is a useful range, not a meter reading
-for the new line. The Laizhou project reports 23,200 tonnes of steam
-for its combined sulfamic acid and magnesium sulfate site. Giving the
-sulfamic acid line all that steam would be an upper scenario at design
-output, not a product estimate.
+for the new line.
 
-The main remaining choices for a helper are how to assign the burden
-of the dilute acid coproduct and how to represent heat and its supply.
-Do not charge the entire oleum input to sulfamic acid while omitting the
-dilute acid, or credit the entire dilute stream as market-grade acid.
-In a materials-only UVEK screen, crediting even just the active acid
-as if it replaced fresh acid reduces the gross score by 26% for climate
-change, 52% for acidification and 34% for freshwater ecotoxicity. The
-screen excludes heat, electricity and direct releases. It shows why the
-coproduct assumption matters, not that the full credit is warranted.
-The plant balance is not yet approved as a supplier inventory.
+The Laizhou assessment assigns 23,200 tonnes/year of steam
+to dissolution and drying on the 30,000 tonne/year sulfamic acid
+line. That is about 1.59 MJ of useful heat per kilogram using the
+latent heat of saturated steam at an assumed 0.8 MPa. Model the
+documented gas backup rather than the unquantified burden of the normal
+acid-plant waste steam. The electricity input is the midpoint of
+the older operating range.
+
+The Hengyang design recovers dilute sulfuric acid for magnesium
+sulfate and for sale. Assign 82.5% of shared synthesis inputs and
+releases to sulfamic acid using the historical same-producer price
+midpoint and a published valuation for a comparable dilute acid.
+These prices are scenario assumptions, not Hengyang transfer prices.
+Keep all product steam and the selected electricity and dust
+on the sulfamic acid output. There is no avoided-acid or CO₂
+credit. The helper recirculates the reported mother liquor and
+scrubber solution and uses estimated emissions and a 100 km road
+delivery scenario. Shared wastewater, packaging and residue balances
+do not resolve to this line and are not modelled. This approval
+does not extend to other suppliers or to the adjacent chlorosulfonic
+acid and waste exchanges. Varying the sulfamic acid price and the
+line electricity within their published ranges gives about 1.36–1.56
+kg CO₂-equivalent per kilogram in the UVEK scenario, with gas heat
+held fixed. This is a model sensitivity, not a measured supplier score.
 `Hengyang assessment, Tables 4.1-2d, 4.1-3 and 4.2-2, and section 4.3.1.5 <https://www.hengyang.gov.cn/DFS/network/gsgg/i3102766/169509113066115rt8g.pdf#page=90>`_,
 `Hunan Hengguang stock exchange response, product electricity use <https://pdf.dfcfw.com/pdf/H2_AN202011241432354578_1.pdf#page=106>`_,
-`Yantai Laizhou project approval and linked assessment, Table 2.2-11 <https://www.yantai.gov.cn/art/2024/8/26/art_43294_3209496.html>`_.
+`Yantai Laizhou assessment, steam section <https://www.yantai.gov.cn/module/download/downfile.jsp?classid=0&filename=da581b6c0d1e4f939e27cddc92e429d0.pdf#page=126>`_,
+`Hengguang selling price history <https://stock.tianyancha.com/Announcement/eastmoney/830b49708ae4673b5acea2a538ccc992.pdf#page=219>`_,
+`Published dilute-acid recovery valuation <https://static.cninfo.com.cn/finalpage/2022-06-23/1213806093.PDF#page=56>`_.
 
 The N-vinylpyrrolidone inventory uses native acetylene at regional storage.
 The polyvinylpyrrolidone and peroxydisulfuric acid inventories retain their
@@ -11514,8 +11556,8 @@ These links use existing UVEK datasets. The workbook rows and approved
 foreground identities are recorded in the supplier quality review.
 `Published CLIC archive, record 24278693 <https://zenodo.org/records/24278693>`_.
 
-Chlorosulfonic acid is the last supplier gap in the BAT4EVER
-peroxydisulfuric acid inventory (3912) and is also used in four
+Chlorosulfonic acid was the last supplier gap in the BAT4EVER
+peroxydisulfuric acid inventory (3912), and is also used in four
 dichlorosulfonimide routes (3828–3831). Their acid doses use the molar
 mass of chlorosulfonic acid. The same 0.97 divisor also appears in
 other reactant and coproduct rows, so it does not establish the acid's
@@ -11626,6 +11668,31 @@ score. No helper is approved on this partial screen.
 `Sree Rayalaseema, 2009–10 annual report, p. 11 <https://www.srhhl.com/wp-content/uploads/2024/07/srhhl-ar-2009-10.pdf#page=11>`_,
 `East Flanders, Ghent Duplo permit, pp. 16–17 <https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=947db14a-3562-4cda-84ef-18721e9784ea#page=17>`_,
 `Daqing Haoqing expansion assessment, Table 3.2-1 <https://13188632.s21i.faiusr.com/61/2/ABUIABA9GAAg1LGLoQYog4zB7gI.pdf>`_.
+
+The five BAT4EVER purchases now use one shared helper based on the
+historical Nagda plant rather than the partial Kutch screen. The
+2022–23 site statement reports the acid line's reactant doses, scrubber
+water and stack releases, and confirms no routine site liquid discharge.
+The plant assessment reports sale of the 78% drying acid. The helper
+assigns 70% of shared burdens to chlorosulfonic acid in a declared
+economic allocation scenario. This is not a reported selling price or
+a credit against fresh acid.
+
+The recipe includes native supplies, an estimate for the shared water
+recycling electricity, steam and salt disposal, and a 100 km road
+delivery scenario. It uses line water demand to apportion the shared
+treatment. Stack rates are converted per kilogram assuming rated
+annual output. Actual utilisation, line-specific residue shares and
+the imported supplier are not known. The closed historical Indian
+line illustrates the technology and does not represent a current
+European producer. The approval keeps each archived dose without
+a purity correction and leaves the four routes' other gaps separate.
+Varying the allocated share from 60% to 85% gives 0.59–0.83 kg
+CO₂-equivalent and 3.66–5.16 CTUe per kilogram in the UVEK screen.
+This is a supplier scenario, not a measured environmental score.
+`Grasim FY 2022–23 environmental statement, parts A–D <https://www.grasim.com/Upload/PDF/nagda-environmental-statement-formV-fy-2022-23.pdf#page=3>`_,
+`Nagda environmental assessment, section 2.7.6, tables 2.7–2.9 and section 2.8 <https://www.scribd.com/document/484933290/Aditya-birla-Nagda-EIA-pdf>`_,
+`Grasim compliance report, line closure <https://www.grasim.com/Upload/PDF/nagda-six-monthly-ec-compliance-report-apr25-sept25.pdf#page=59>`_.
 
 The BAT4EVER polyvinyl acetate inventory uses European factory-gate vinyl
 acetate and Swiss regional methanol storage. It retains the recorded methyl
@@ -19274,15 +19341,53 @@ and reverse-osmosis equipment remain separate.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit, rows 27, 29, 37, 44 and 48 <https://zenodo.org/records/15075067>`_,
 `Ingwersen, groundwater assumption and mine infrastructure, Tables A-1, B-1–B-5 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_.
 
-The Yanacocha source distinguishes two on-site mine roads from the
-provincial highway. The two mine roads have their own gravel and
-subbase designs. Only the provincial highway uses a Swiss road proxy.
-The workbook gives all three the same road supplier. Its two mine
-road quantities use an extra factor of 1/50, but its highway quantity
-does not. The original study uses 25 years to annualize mine
-infrastructure. The review flags the exact highway exchange and
-keeps all three recorded quantities until their service periods
-and the workbook normalization are reconciled.
+The Yanacocha source distinguishes two unpaved mine roads from the
+provincial highway. Only the highway uses a Swiss road proxy in the
+original study. The workbook gives all three the same road supplier.
+BrightPath restores the study's 25-year allocation of the infrastructure
+package. The workbook had used 50 years for the two mine roads and no
+allocation of that package for the highway. The corrected demands keep
+the workbook's gold output and coproduct allocation.
+
+The provincial highway uses native Swiss road construction and renewal
+on the study's metre-year basis, with no separate operation or disposal.
+Two focused helpers cover construction of the unpaved haul road and
+service road. Both use native gravel and loam, a central compacted
+density of 2,000 kg/m³, and a separate diesel estimate for the 2.5 km
+material haul including the empty return. The estimate uses the study's
+mine-truck fuel rate with an assumed 90 tonne payload and 25 km/h
+round-trip speed. There is no separate use-phase road service, renewal
+or disposal in these two helpers.
+
+The haul-road layers use the cross-sections in the original table.
+For the service road the table's cross-sections imply a width of 25 m,
+but the text says about 10 m. The helper uses the stated 10 m width
+and the two specified 0.1 m layer thicknesses. A later site drawing
+shows an 8 m service road, consistent with the narrower design. This
+is a construction scenario, not a survey of the historic road widths,
+material densities or actual haul conditions.
+
+The leach pad is sized by annual ore throughput, not by the
+25-year mine infrastructure lifetime. The original study allocates
+669,000 m² out of the 2.1 million m² reference pad. The workbook used
+one-fiftieth of the reference quantities for the two liners, clay and
+gravel, and the full reference quantities for the scraper and fuel.
+BrightPath applies the same 31.86% share to all six archived exchanges
+and retains the workbook's gold normalization and coproduct allocation.
+The correction does not add a pipe omitted from the workbook or change
+the separate leach-pool exchanges.
+
+The pad's drainage aggregate is crushed and washed. The Swiss
+quarry-gate supply preserves those operations without adding finished
+gravel delivery on top of the study's separately modelled 12 km haul.
+It does not reproduce China Linda's limestone co-production, local
+electricity or quarry allocation. This is a medium-confidence proxy
+for the positive purchase. It does not approve the separate BAT4EVER
+credit for avoided gravel, which remains blocked.
+`Ingwersen, Appendix B, Tables B-5, B-6 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`RAWCLIC workbook, PR10 rows 49–54 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
+`Kellenberger et al., crushed gravel production, section 6.3 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=23>`_,
+`Buenaventura annual report, China Linda co-production <https://www.sec.gov/Archives/edgar/data/1013131/000101313105000010/bvnar04.htm>`_.
 
 The same inventory records acid-water treatment infrastructure as
 kilograms of generic chemical equipment. The original gives an
@@ -19292,6 +19397,8 @@ reagent normalization. The source does not establish that equipment
 mass or show that it covers the original facility. The review flags
 this exact exchange and leaves conventional water treatment separate.
 `Ingwersen dissertation, Appendix B, Tables B-1, B-3, B-12 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`FHWA, compacted road-soil density range <https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/07d.cfm>`_,
+`Yanacocha site assessment, La Quinua service-road cross-section <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=164>`_,
 `RAWCLIC gold workbook, PR10 rows 16 and 32–34 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
 The same Peruvian gold inventory (4539) buys sodium hydrosulfide for
@@ -31511,8 +31618,8 @@ or treated. They include finished boxes linked to base paper, sludge linked
 to wood or mineral products, and discarded refrigerators linked to new gas-
 to-liquid plant construction. The Swiss market labelled fly ash and
 scrubber sludge actually sends wet separator sludge to hazardous-waste
-incineration. Paper-sludge ash landfill is not that service. That diagnosis
-does not establish which waste CLIC record 2251 was meant to use.
+incineration. Paper-sludge ash landfill is not that service. The specific
+Swiss reactor use is covered by the separate wet separator sludge review.
 
 Twenty-two alpine reservoir links retain the same generation service. The
 ecoinvent inventories already use Swiss dam data, and the underlying gravel,
