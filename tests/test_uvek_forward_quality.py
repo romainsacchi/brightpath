@@ -9936,6 +9936,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_south_sudan_rail_grid,
         reviewed_sudan_rail_grid,
         reviewed_syria_rail_grid,
+        reviewed_turkmenistan_rail_grid,
         reviewed_yemen_rail_grid,
         reviewed_sri_lanka_rail_grid,
     )
@@ -9945,6 +9946,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_cyprus_rail_grid(),
         **reviewed_kenya_rail_grid(),
         **reviewed_myanmar_rail_grid(),
+        **reviewed_turkmenistan_rail_grid(),
         **reviewed_brunei_rail_grid(),
         **reviewed_cambodia_rail_grid(),
         **reviewed_cameroon_rail_grid(),
@@ -10045,6 +10047,19 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             assert water["Water, salt, ocean", ("natural resource", "in water")] == water["Water", ("water", "ocean")]
             assert water["Water, lake", ("natural resource", "in water")] > 0.05
             assert water["Water, well, in ground", ("natural resource", "in water")] > 0
+        elif recipe["location"] == "TM":
+            (gas,) = [x for x in recipe["inputs"] if x.get("name") == "Natural gas, high pressure, at consumer"]
+            assert gas["location"] == "TM" and 15 < gas["amount"] < 18
+            assert not any(x.get("name", "").startswith("Natural gas, burned") for x in recipe["inputs"])
+            water = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere" and x["name"].startswith("Water")
+            }
+            river = water["Water, river", ("natural resource", "in water")]
+            assert 0.01 < river < 0.05
+            assert river == pytest.approx(water["Water", ("water", "surface water")] + water["Water", ("air",)])
+            assert water["Water, salt, ocean", ("natural resource", "in water")] == water["Water", ("water", "ocean")]
         elif recipe["location"] == "MM":
             inputs = {x["name"]: x for x in recipe["inputs"]}
             gas = inputs["Natural gas, at production offshore"]

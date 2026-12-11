@@ -19008,6 +19008,8 @@ def reviewed_clic_endpoints():
         ("bp-f40025fb554339ca", "medium", "CH"),
         ("bp-71ea53455d3d2040", "high", "CH"),
         ("bp-4ad69c2f62e90f0c", "medium", "GLO"),
+        ("bp-bea7d91e22bf0a9f", "high", "CH"),
+        ("bp-26c82ca4b6476fbf", "medium", "GLO"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23464,6 +23466,126 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_turkmenistan_rail_grid():
+    """Use Turkmen gas, distinct plant groups, and a domestic rather than export power balance."""
+    gross, hydro, station_use, exports, losses = 32_600, 6, 2_464, 9_000, 3_144  # UN 2022, GWh
+    mary, combined = 13_790, 9_000  # the published CCGT figure is rounded down
+    old_mary_steam = (mary - combined) * 0.9
+    coastal_steam = 0.50 * 420 * 8.760  # approximate capacity factors, not plant dispatch
+    inland_tower = 0.45 * 160 * 8.760
+    dry = gross - hydro - combined - old_mary_steam - coastal_steam - inland_tower
+    # Use the older export ratio for the whole Mary site. Between proportional Mary
+    # exports and giving its CCGT priority, use their midpoint for the CCGT share.
+    net = (gross - hydro - station_use) / (gross - hydro)
+    mary_export = mary * 18 / 38
+    combined_export = (mary_export * combined / mary + mary_export) / 2
+    older_mary_keep = 1 - (mary_export - combined_export) / (net * (mary - combined))
+    other_keep = 1 - (exports - mary_export) / (net * (gross - mary - hydro))
+    combined_keep = 1 - combined_export / (net * combined)
+    older_mary_dry = mary - combined - old_mary_steam
+    domestic_dry = (older_mary_dry * older_mary_keep + (dry - older_mary_dry) * other_keep) * net
+    # Calibrate to the reported total without assigning the lower Mary-3 heat rate to exports from every plant.
+    combined_fuel = 3.6 / 0.54
+    remaining_fuel = (441_411 - combined * combined_fuel) / (gross - hydro - combined)
+    domestic_fuel = (
+        combined * combined_keep * combined_fuel
+        + ((mary - combined) * older_mary_keep + (gross - hydro - mary) * other_keep) * remaining_fuel
+    )
+    domestic_net = gross - station_use - exports
+    # Bound delivery by applying the reported losses before vs. after exports. Use
+    # the midpoint for the physical scenario, with native voltage-stage proportions.
+    loss_share = (losses / (gross - station_use) + losses / domestic_net) / 2
+    stages = tuple(map(log, (1.04321655875448, 1.01519091598406, 1.08913377604687)))
+    high, medium = ((1 / (1 - loss_share)) ** (stage / fsum(stages)) for stage in stages[:2])
+    scale = high / domestic_net
+    combined_kwh, old_steam_kwh, coast_kwh, tower_kwh = (
+        output * net * scale
+        for output in (
+            combined * combined_keep,
+            old_mary_steam * older_mary_keep,
+            coastal_steam * other_keep,
+            inland_tower * other_keep,
+        )
+    )
+    gas = scale * domestic_fuel
+    # Mary-3 canal intake is documented. The split between once-through and
+    # recirculating scenarios is not a measurement. Old Mary uses the local
+    # steam withdrawal benchmark and returns water to the canal.
+    cc_open, cc_tower = combined_kwh * 0.5, combined_kwh * 0.5
+    canal_open = old_steam_kwh * 37 * 0.0036 + cc_open * 11_380 * 3.785411784e-6
+    canal_evap = (old_steam_kwh * 240 + cc_open * 100) * 3.785411784e-6
+    freshwater = canal_open + (cc_tower * 255 + tower_kwh * 1_203) * 3.785411784e-6
+    freshwater_evap = canal_evap + (cc_tower * 205 + tower_kwh * 826) * 3.785411784e-6
+    seawater = coast_kwh * 35_000 * 3.785411784e-6
+    fresh_heat, salt_heat = ((canal_open - canal_evap) * 4.18 * 6, seawater * 4 * 6)
+    generation = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Natural gas, high pressure, at consumer", "TM", "megajoule", gas),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", combined_kwh / (400_000 * 150_000)),
+            ("Gas turbine, 10MWe, at production plant", "RER", "unit", scale * domestic_dry / (10_000 * 150_000)),
+            ("Oil power plant 500MW", "RER", "unit", (old_steam_kwh + coast_kwh + tower_kwh) / (500_000 * 150_000)),
+            (
+                "Electricity, hydropower, at run-of-river power plant without reservoir",
+                "RER",
+                "kilowatt hour",
+                scale * hydro,
+            ),
+        )
+    ]
+    generation += _rail_gas_stack(gas)
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, river", ["natural resource", "in water"], "cubic meter", freshwater),
+            ("Water", ["water", "surface water"], "cubic meter", freshwater - freshwater_evap),
+            ("Water", ["air"], "cubic meter", freshwater_evap),
+            ("Water, salt, ocean", ["natural resource", "in water"], "cubic meter", seawater),
+            ("Water", ["water", "ocean"], "cubic meter", seawater),
+            ("Heat, waste", ["water", "surface water"], "megajoule", fresh_heat),
+            ("Heat, waste", ["water", "ocean"], "megajoule", salt_heat),
+            (
+                "Heat, waste",
+                ["air", "non-urban air or from high stacks"],
+                "megajoule",
+                gas - 3.6 * scale * (domestic_net - hydro) - fresh_heat - salt_heat,
+            ),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "TM",
+        "Turkmenistan",
+        ("bp-bea7d91e22bf0a9f", "bp-26c82ca4b6476fbf"),
+        generation,
+        high,
+        medium,
+        "Use the 2022 national gas and power balance, retaining Turkmenistan gas from UVEK at high pressure. "
+        "Separate Mary-3, older Mary and other generators using published production, station use and a nearby-year "
+        "Mary export-share estimate. The split of Mary exports between technologies is an explicit scenario. "
+        "Calibrate other generators' fuel to the UN electricity fuel total after using a design-informed Mary-3 "
+        "heat rate. No separately reported heat is deducted without plant-level allocation data. Replace only "
+        "the regional technology proxies, not local fuel use. Distinguish documented Mary canal cooling and coastal "
+        "seawater from freshwater towers and dry turbines. Mary-3 has confirmed canal intake but no metered cooling "
+        "split, so use a midpoint between once-through and wet-tower benchmarks. Steam capital uses a generic "
+        "plant construction proxy, not oil combustion. Use a distribution loss scenario within the reported "
+        "national aggregate and exclude the export paths from the delivered electricity.",
+        [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2023/prt.pdf#page=43 (UN 2022 power and fuel balance)",
+            "https://www.trend.az/casia/turkmenistan/3696045.html (Mary generation in 2022)",
+            "https://invest.gov.tm/news/view?id=384 (Mary export share in 2020)",
+            "https://www.trend.az/casia/turkmenistan/2856954.html (Mary-3 cycle efficiency benchmark)",
+            "https://turkmenistan.gov.tm/en/post/9907/first-in-the-country-combined-cycle-gas-turbine-power-station-to-be-put-into-operation-this-year (Mary-3 canal intake)",
+            "https://rise.esmap.org/sites/default/files/library/turkmenistan/Renewable%20Energy/"
+            "Turkmenistan_%20Investment%20and%20Financial%20Flows%20Assessment%20Report.pdf#page=12 (legacy plant cooling)",
+            "https://turkicstates.org/u/d/publications/water-raport-2024-15012025-1.pdf#page=381 (steam water benchmark)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (Macknick et al. water factors by cooling type)",
+            "https://aenert.com/fileadmin/default/templates/images/Turkmenistan/2024_map__upd/"
+            "aenert_map_Turkmen_el_ren24-.pdf#page=1 (coastal plant capacity)",
+            "https://ru.trend.az/casia/turkmenistan/3677431.html (Seidi plant capacity)",
+        ],
+    )
+
+
 def reviewed_myanmar_rail_grid():
     """Use Myanmar power statistics, removing dedicated hydro exports from the domestic rail grid."""
     # Union yearbook 2022/23, which supplies the UN's 2022 generation totals. All output is GWh.
@@ -27156,6 +27278,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_syria_rail_grid(),
         **reviewed_kenya_rail_grid(),
         **reviewed_myanmar_rail_grid(),
+        **reviewed_turkmenistan_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

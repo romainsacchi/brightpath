@@ -115306,13 +115306,91 @@
       "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":2},"identity":["market for sodium chloride, brine solution","sodium chloride, brine solution","GLO","kilogram"],"inventory_sha256":"921944c8ed9bc9821e7afa3c13efc6b15fc5b58811b1452cad64669e6a4fb93d","metadata_sha256":"48939d5e0a15b4a803c30972665e8e52b690dd127be802337f5fedf6592cd725","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":3,"production":1,"technosphere":4},"identity":["Sodium chloride, brine solution, at plant","Sodium chloride, brine solution, at plant","RER","kilogram"],"inventory_sha256":"981b1adc083d444f0d52cda18e8db997885d7b59e1f2fb52cd575a61c859512d","metadata_sha256":"8e1aeb32c50b42d24ce9b54d39f62e22a55b36494598cd93e41e1df31baea31b","reference_outputs":[[1.0,true]]}}
     },
     "bp-26c82ca4b6476fbf": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "de7326ad9ebedb3718de13fe356a97fd911d91e259246b020ecbb53117864146",
-      "reason": "The source supplies the TM medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "a5625d9eac6463cf241b8739bed54200e87f69f1fb659dc297b397cf4ea5a77d",
+      "reason": "The source supplies the TM medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2023/prt.pdf#page=43 (UN 2022 power and fuel balance)",
+            "https://www.trend.az/casia/turkmenistan/3696045.html (Mary generation in 2022)",
+            "https://invest.gov.tm/news/view?id=384 (Mary export share in 2020)",
+            "https://www.trend.az/casia/turkmenistan/2856954.html (Mary-3 cycle efficiency benchmark)",
+            "https://turkmenistan.gov.tm/en/post/9907/first-in-the-country-combined-cycle-gas-turbine-power-station-to-be-put-into-operation-this-year (Mary-3 canal intake)",
+            "https://rise.esmap.org/sites/default/files/library/turkmenistan/Renewable%20Energy/Turkmenistan_%20Investment%20and%20Financial%20Flows%20Assessment%20Report.pdf#page=12 (legacy plant cooling)",
+            "https://turkicstates.org/u/d/publications/water-raport-2024-15012025-1.pdf#page=381 (steam water benchmark)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (Macknick et al. water factors by cooling type)",
+            "https://aenert.com/fileadmin/default/templates/images/Turkmenistan/2024_map__upd/aenert_map_Turkmen_el_ren24-.pdf#page=1 (coastal plant capacity)",
+            "https://ru.trend.az/casia/turkmenistan/3677431.html (Seidi plant capacity)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.51270916944655e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "e9d22e2569f8d2606f68234b8897809272fdac8c53ffb89f2063491be621e568",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the 2022 national gas and power balance, retaining Turkmenistan gas from UVEK at high pressure. Separate Mary-3, older Mary and other generators using published production, station use and a nearby-year Mary export-share estimate. The split of Mary exports between technologies is an explicit scenario. Calibrate other generators' fuel to the UN electricity fuel total after using a design-informed Mary-3 heat rate. No separately reported heat is deducted without plant-level allocation data. Replace only the regional technology proxies, not local fuel use. Distinguish documented Mary canal cooling and coastal seawater from freshwater towers and dry turbines. Mary-3 has confirmed canal intake but no metered cooling split, so use a midpoint between once-through and wet-tower benchmarks. Steam capital uses a generic plant construction proxy, not oil combustion. Use a distribution loss scenario within the reported national aggregate and exclude the export paths from the delivered electricity. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-tm-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","TM","kilowatt hour"],"inventory_sha256":"9f482f8ff57be9e36d62b7528856669c47d9c67acb0a99e67d4b7587ec04d4fd","metadata_sha256":"f3d099ea841858f43b52bf923e9113d0911f7d29046a6bc916c4d8d3a3ddbc80","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "TM",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "9f482f8ff57be9e36d62b7528856669c47d9c67acb0a99e67d4b7587ec04d4fd",
+          "metadata_sha256": "f3d099ea841858f43b52bf923e9113d0911f7d29046a6bc916c4d8d3a3ddbc80",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-26c9619208b7e5f4": {
@@ -518212,14 +518290,90 @@
       }
     },
     "bp-bea7d91e22bf0a9f": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "e05192515e4c70a35ce717b785cb937363091fa999b316a5d801c749ed633392",
-      "reason": "The source supplies the TM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "712cbdb8fee0d76621e7205ba84162c32e008a7a1b72327f7c919d02faca06f2",
+      "reason": "The source supplies the TM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2023/prt.pdf#page=43 (UN 2022 power and fuel balance)",
+            "https://www.trend.az/casia/turkmenistan/3696045.html (Mary generation in 2022)",
+            "https://invest.gov.tm/news/view?id=384 (Mary export share in 2020)",
+            "https://www.trend.az/casia/turkmenistan/2856954.html (Mary-3 cycle efficiency benchmark)",
+            "https://turkmenistan.gov.tm/en/post/9907/first-in-the-country-combined-cycle-gas-turbine-power-station-to-be-put-into-operation-this-year (Mary-3 canal intake)",
+            "https://rise.esmap.org/sites/default/files/library/turkmenistan/Renewable%20Energy/Turkmenistan_%20Investment%20and%20Financial%20Flows%20Assessment%20Report.pdf#page=12 (legacy plant cooling)",
+            "https://turkicstates.org/u/d/publications/water-raport-2024-15012025-1.pdf#page=381 (steam water benchmark)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (Macknick et al. water factors by cooling type)",
+            "https://aenert.com/fileadmin/default/templates/images/Turkmenistan/2024_map__upd/aenert_map_Turkmen_el_ren24-.pdf#page=1 (coastal plant capacity)",
+            "https://ru.trend.az/casia/turkmenistan/3677431.html (Seidi plant capacity)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 9.893246203166261e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "887b86417bffbb87616964510185dbd2dc2fb72011f7e402695823c94242542e",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the 2022 national gas and power balance, retaining Turkmenistan gas from UVEK at high pressure. Separate Mary-3, older Mary and other generators using published production, station use and a nearby-year Mary export-share estimate. The split of Mary exports between technologies is an explicit scenario. Calibrate other generators' fuel to the UN electricity fuel total after using a design-informed Mary-3 heat rate. No separately reported heat is deducted without plant-level allocation data. Replace only the regional technology proxies, not local fuel use. Distinguish documented Mary canal cooling and coastal seawater from freshwater towers and dry turbines. Mary-3 has confirmed canal intake but no metered cooling split, so use a midpoint between once-through and wet-tower benchmarks. Steam capital uses a generic plant construction proxy, not oil combustion. Use a distribution loss scenario within the reported national aggregate and exclude the export paths from the delivered electricity. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-tm-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["market for electricity, high voltage","electricity, high voltage","TM","kilowatt hour"],"inventory_sha256": "9a9ddcb7956c5ba982f29739f37cc4bc87c38da5a6082494313cb4997960306f","metadata_sha256": "4a311b0077efe5bad0029d9094e284e243c60bc41571d963c2eec448f7df0763","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "TM",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "9a9ddcb7956c5ba982f29739f37cc4bc87c38da5a6082494313cb4997960306f",
+          "metadata_sha256": "4a311b0077efe5bad0029d9094e284e243c60bc41571d963c2eec448f7df0763",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

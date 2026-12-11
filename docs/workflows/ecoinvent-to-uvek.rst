@@ -29765,6 +29765,13 @@ archived rail purchases are approved, at medium confidence.
 `World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
 `World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
 
+The two Turkmenistan rail exchanges use domestic gas from UVEK and the
+2022 power balance. The share of exports supplied by the newer Mary-3
+plant is estimated from plant records. Canal water, coastal seawater and
+cooling tower water are treated separately. The cooling details and the
+division of grid losses by voltage are estimates. Both approvals apply
+only to the archived purchases and preserve their kilowatt-hours.
+
 The two Myanmar rail exchanges use the 2022/23 generation mix, excluding
 power produced for export and imports into separate border systems.
 The helper uses local gas fuel statistics, the Tigyit lignite plant and
