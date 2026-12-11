@@ -2163,10 +2163,26 @@ plant-gate boundary.
 `RAWCLIC steel and nickel workbooks <https://zenodo.org/records/15075067>`_.
 
 The Brazilian crude-steel record (4576) still has several unresolved
-supplies. Its clay, basalt and ilmenite markets include customer freight.
-That freight accounts for roughly 27%, 49% and 57% of their respective
-source supplier climate scores. The native mine or plant datasets omit
-it, and the ilmenite candidate also uses a different mining route.
+supplies. Its basalt purchase uses a scoped medium-confidence helper
+with the native basalt quarry and 65 km of road delivery. The distance
+is a published São Paulo quarry-to-farm scenario used here to represent
+regional basalt delivery. The quarry and truck inventories are European
+proxies. The steelworks' actual delivery route is unspecified. The
+helper preserves the archived amount. In a supplier-only EF 3.1 check,
+the delivered helper scores about 12% higher for climate change and
+87% lower for land use. Road delivery contributes about two-thirds
+of the helper's climate score.
+The raw clay purchase uses a second scoped helper. It combines the
+native Swiss clay pit with 20 km of road delivery, the mean distance
+reported by Brazilian dry-process ceramic tile producers for their
+raw clay. This represents regional delivery and keeps the recorded
+mass. The steelworks' actual route is unspecified. At 20 km the
+helper's climate score is about 36% lower than the source market's.
+At 60 km the same helper would score about 31% higher. The
+ilmenite link remains open because the native candidate would omit
+delivery and use a different mining route. The manganese workbook
+row gives a mass without identifying the purchased grade. It stays
+outside the existing metallic manganese approval.
 The older sand helper is rejected for 3.12. It substitutes a Swiss
 joint sand-and-gravel mine for both Brazilian hydraulic extraction routes.
 The riverbed model includes dredging, vessel movement to a loading port,
@@ -2181,6 +2197,8 @@ does not establish what it represents in this process. The conversion
 blocks that exact exchange without deleting it or turning it into an
 electricity purchase.
 `RAWCLIC iron workbook, PR1_CrudeSteel_BR, rows 54–69 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Lefebvre et al., São Paulo basalt road distance, sections 2.3 and 2.4 <https://doi.org/10.1016/j.jclepro.2019.06.099>`_,
+`ANFACER, Brazilian ceramic tile inventory, p. 26 <https://assets-global.website-files.com/60c391baead50a6c731a3193/63725f14c22b2539faace93c_ACV%20EN.pdf#page=26>`_,
 `Brazilian construction materials inventories, Sand chapter <https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20>`_,
 `Lai et al., supporting information, ProductionRoutes_Details, row 55 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
 
@@ -18434,15 +18452,19 @@ Swiss production and contains the water for the commercial solution.
 The ferric chloride and aluminium sulfate links end at the plant gate,
 while the source markets include final distribution.
 
-The sodium-ion NaPBA inventory (1328) still needs a foreground mass-basis
-check. If both archived iron chloride entries are read as pure salts,
-they supply about 0.270 kg of iron per kilogram of cathode material.
-The anhydrous formula in the source supplement would require about
-0.356 kg of iron. The supplement cites an earlier inventory but does
-not identify the two chloride masses. This comparison identifies a
-gap, not a correction. Confirm the precursor basis and product
-hydration before accepting a ferric chloride supplier for this use.
+The earlier inventory cited by Zhang et al. identifies the NaPBA
+ferric chloride purchase as active FeCl₃ supplied in solution. The
+archived purchase is about 9.1% smaller than the earlier value. The
+approval keeps the archived amount and uses the existing delivered
+European ferric chloride helper. It supplies 40% solution from the
+native Swiss plant and carries the full solution mass by road and
+rail. The medium-confidence approval covers that exact purchase.
+The overall iron balance remains open. Reading both archived iron
+chloride quantities as pure salts gives about 0.270 kg of iron per
+kilogram of cathode material, compared with about 0.356 kg for the
+anhydrous formula in the study supplement.
 `Zhang et al., supplementary materials 1 and 2 <https://doi.org/10.1016/j.resconrec.2023.107362>`_,
+`Peters et al., published NaPBA active material inventory <https://zenodo.org/records/4742246>`_,
 `CLIC NaPBA inventory, record 1328 <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`_.
 
 The Chinese wafer-packaging inventory (336) maps both migrated
@@ -20707,6 +20729,15 @@ each step while retaining the separate hydrated lime and limestone.
 `Renzulli et al., Taranto primary inventory, Figures 3–5 <https://doi.org/10.3390/su8080719>`_,
 `RAWCLIC iron workbook, PR6_Steel_IT rows 10–12, 43 and 74 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
+In the Taranto sinter inventory (4597), the prepared iron scrap dose
+matches the 17,758 tonnes of iron residues divided by the sinter
+output in Figure 3. The figure lists blast-furnace sludge separately.
+The source gives no origin or preparation step for the iron residues.
+The European scrap-yard approval therefore stays out of scope for
+this exchange.
+`Renzulli et al., sinter balance, Figure 3 <https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g003-1024.png>`_,
+`RAWCLIC iron workbook, PR6_Steel_IT row 13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
 In the Taranto blast-furnace inventory (4598), the row labelled
 unsaturated polyester resin has the exact mass of fossil pulverised
 coal injection in Figure 4, divided by the reported pig-iron output.
@@ -22115,10 +22146,24 @@ freight saving. It is not a comparison of complete GPUs. The separate
 negative 0.747 g silver row uses the identical primary-silver workbook
 module under the printed wiring board correction. It now uses the same
 helper without changing its sign or combining it with the positive rows.
-The Zamak rows and the four rows described as potassium oxide do not
-inherit these elemental-metal approvals.
+The Zamak rows have separate material and casting approvals.
 `A100 source workbook, UPR rows 433, 646–664, 677–696, 709–727 and 742–762 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`__,
 `Empa, primary silver refinery inventories <https://www.empa.ch/documents/56122/458579/LCA-Mobilitaetsvergleich_Bericht.pdf/824aec56-3393-439e-8bc9-d1a365041e4d#page=162>`_.
+
+The four A100 potassium rows use elemental mass. In each component
+group, the workbook amounts for potassium, lithium and arsenic
+reproduce the laboratory concentrations on the same component mass.
+The potassium oxide module label therefore describes the model entry
+while the quantities count elemental potassium. BrightPath keeps the
+5% loss already applied in the workbook and retains the CLIC potassium
+hydroxide proxy. The existing UVEK regional supply receives 1.435 kg
+of active KOH per kilogram of recorded potassium. This medium-confidence
+approval covers only the four analytical corrections. The chemical forms
+actually used in component manufacturing are unspecified.
+`A100 source workbook, UPR rows 655, 686, 718 and 751 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`A100 laboratory elemental reports <https://github.com/sophia-falk/more-than-carbon/tree/37b2cc9c5f959004c693d042150107b099e5d8d5/data/TnD_Results>`_,
+`NIST potassium <https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440097>`_,
+`NIST potassium hydroxide <https://webbook.nist.gov/cgi/cbook.cgi?ID=C1310583>`_.
 
 The positive Zamak purchase has its own primary ZL3 ingot helper. The
 103 g purchase already includes the workbook's casing manufacturing
@@ -26595,9 +26640,9 @@ hydroxide supply. Their recorded kilograms count active reagent for uses
 including wafer cleaning, used-oil transesterification, alkaline
 electrolysis and electronics manufacture. UVEK models a European
 production and delivery mix. Keep the archived doses and separate water.
-The graphics-card exchange remains open because its note records a mass
-of potassium oxide. The Chinese titanium dioxide supply remains open
-pending evidence for the reagent source.
+The A100 analytical corrections use the same regional supply on their
+separately reviewed elemental potassium basis. The Chinese titanium
+dioxide supply remains open pending evidence for the reagent source.
 
 Nine further redox flow battery and Swedish metals inventories use the
 existing European sodium chloride powder process. Keep the recorded
@@ -33162,6 +33207,29 @@ recorded ammonia masses and separate water inputs. The regional
 storehouse uses European production and distribution as a proxy.
 `Premise perovskite workbook, PV-perovskite rows 260, 299 and 312 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
 `CLIC Spiro-OMeTAD deposition, version 1.0.0 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`__.
+
+The two sodium purchases in the same record each have a corresponding
+1-butanol input. Both pairs use the same mass ratio. The conversion
+keeps both sodium quantities and uses the existing technical-grade
+elemental sodium helper for molten-salt electrolysis. It uses European
+plant-gate production as a proxy for the global market. Final freight
+makes up at most 2.9% of each of the 16 EF 3.1 scores for the source
+market. The approval is medium confidence and covers these two
+purchases only. Sodium arsenide remains unsuitable for this link.
+`Premise perovskite workbook, PV-perovskite rows 290–291 and 306–307 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`Published CLIC archive, record 342 <https://zenodo.org/records/24278693>`_.
+
+The same workbook records 24.4 mg of 40%-active polycarboxylate
+solution per cell. One medium-confidence helper supplies the same
+solution from the native European plant and adds the European
+Commission's default road, rail and barge delivery scenario. Freight
+uses the full solution mass. The approval covers the single recorded
+purchase. The shipment route is unknown. In the EF 3.1 supplier
+comparison, the delivered UVEK model scores about 5% lower for climate
+change and 94% lower for water use per kilogram of solution.
+`Premise perovskite workbook, PV-perovskite row 257 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`EMPA detergent ingredient inventory, section 4.7 <https://euzepa.eu/images/5.LCIProdDet.pdf>`_,
+`EU Product Environmental Footprint method, section 4.4.3.4 <https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46>`_.
 
 Keep the Chinese chloride-route titanium dioxide record (4970)
 outside that approval. The titanium workbook combines water discharge
