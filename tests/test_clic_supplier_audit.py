@@ -5663,6 +5663,51 @@ def test_eucalyptus_seedling_uses_one_nursery_plant_and_keeps_field_operations_s
         ) == ("outside_foreground_scope", rule_id)
 
 
+def test_eucalyptus_fertiliser_nutrient_supplies_share_compound_operations_once():
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    nutrient_scopes = (
+        ("nitrogen", "N", "bp-5c171acf5ced0f7f", 0.00106, 985857),
+        ("phosphorus", "P2O5", "bp-6030fe65ea0adbf4", 0.0017900000000000001, 554382),
+        ("potassium", "K2O", "bp-b346144775ff87f2", 0.0014199999999999998, 444853),
+    )
+    spanish_finishing_power = 0
+    for element, nutrient, rule_id, dose, national_tonnes in nutrient_scopes:
+        decision = decisions[rule_id]
+        (entry,) = audit.reviewed_recipe_alternatives(decision)
+        assert entry["recipe_id"] == f"clic-spain-2007-delivered-mineral-{element}"
+        assert decision["confidence"] == "medium"
+        assert audit.reviewed_helper_provenance(resource)[entry["recipe_id"]] == "uvek_or_public"
+        recipe = resource["recipes"][entry["recipe_id"]]
+        assert recipe["reference product"] == f"inorganic {element} fertiliser, as {nutrient}"
+        assert recipe["location"] == "ES" and recipe["unit"] == "kilogram"
+        (power,) = [
+            row["amount"]
+            for row in recipe["inputs"]
+            if row["name"] == "Electricity, medium voltage, at grid" and row["location"] == "ES"
+        ]
+        spanish_finishing_power += power * national_tonnes
+        source = tuple(decision["witnesses"]["source"]["identity"])
+        candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+        (approved,) = entry["foregrounds"]
+        (runtime_code,) = entry["runtime_foreground_codes"]
+        demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
+        assert demand["amount"] == dose
+        owner = {
+            **dict(zip(audit.FIELDS, approved["identity"], strict=True)),
+            "code": runtime_code,
+            "exchanges": [demand],
+        }
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=owner, exchange=demand
+        ) == ("keep", rule_id)
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground={**owner, "code": "other"}, exchange=demand
+        ) == ("outside_foreground_scope", rule_id)
+    residual_compound_tonnes = 2284478 - 76840 - 304634 - 0.75 * (99518 - 4615) / 0.44
+    assert spanish_finishing_power == pytest.approx(0.034 * residual_compound_tonnes)
+
+
 def test_supplier_screen_respects_a_direct_approval_for_a_lossy_market():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]

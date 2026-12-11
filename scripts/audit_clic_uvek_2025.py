@@ -92,6 +92,9 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-spain-2007-delivered-mineral-nitrogen": "3eaed994574209f0c176a17b7888c57330b16ccb83c64b0f936d8287f8cae189",
+    "clic-spain-2007-delivered-mineral-phosphorus": "8af679b6071c546631ab8f983e3adc7eab40f794021479c0ddb4070aa8f66ca2",
+    "clic-spain-2007-delivered-mineral-potassium": "3b3366d6dbc7c1ed0f5e36ca6008cbdf1aad9fb0285594c88612d4765fd7dab6",
     "clic-galicia-eucalyptus-nursery-delivered": "66759b7e44af3594db21f7c487f9a6653eff86ead14b82c5010a99e25bd33a5c",
     "clic-fankou-delivered-sodium-butyl-xanthate-powder": "2eaa5b038c4678041f590833bbc513d7e18de826c0de7be52507878a1fc33d06",
     "clic-gold-cip-steam-activated-coconut-shell-carbon": "bf2d0ee74f84a80c94974279d8c12959d68b311374d28a32be2e133cc5e433fe",

@@ -33657,6 +33657,27 @@ matched direct-background screen, not a score for the full inventory.
 `Aldentun data, Table A.J-1 <https://pub.epsilon.slu.se/1038/2/Hagstrom_thesis_Vol_II_Epsilon.pdf#page=93>`_,
 `Morales et al., Table 2 <https://www.sciencedirect.com/science/article/abs/pii/S0959652615002127>`_.
 
+The three mineral fertiliser links in the eucalyptus inventory (1567)
+preserve the archived amounts of nitrogen, phosphate and potash, measured
+as N, P2O5 and K2O. Their helpers use one model of Spanish supply in 2007.
+National sales show that compound fertilisers provided about 27% of the
+nitrogen, 84% of the phosphate and 65% of the potash. The model assigns
+each raw material to the nutrient it supplies and divides shared
+granulation energy and releases across the three nutrients once. The
+historical sales do not identify the grade or supplier used at the
+eucalyptus plantation. The helpers leave field operations and emissions
+unchanged.
+
+The regional supply scenarios gave lower water-use scores than the
+ecoinvent links in a screen of matched background inputs. The largest
+source contributions came from ammonia and urea production. UVEK also
+reports higher freshwater ecotoxicity for the potassium supply, driven
+mainly by its potash tailings treatment. These differences are not
+measurements of the Spanish plantation.
+`INE historical sales, Tables 12.2.4–12.2.6 <https://www.ine.es/prodyser/pubweb/anuario09/anu09_12agric.pdf#page=23>`_,
+`Huelva fertiliser plant permit, p. 11 <https://www.mesadelaria.es/documentos/20130104-resolucion-AAIsustancial-fertiberia.pdf#page=11>`_,
+`EU fertiliser production data, Tables 7.2–7.5 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf#page=318>`_.
+
 The Shandong sinter inventory (4581) explicitly treats its gypsum
 coproduct as a substitute for mined mineral gypsum. BrightPath keeps the
 archived credit of 0.00491 kg of displaced gypsum per kilogram of sinter.
