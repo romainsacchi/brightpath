@@ -24161,10 +24161,7 @@ def test_ketone_market_and_acetoacetic_acid_cannot_use_incomplete_old_routes():
         (
             "bp-d816b4cff5595437",
             "RAF",
-            {
-                ("Electricity, hydropower, at reservoir power plant", "BR"): 0.51,
-                ("Electricity, hard coal, at power plant", "IT"): 0.49,
-            },
+            {("Electricity, hard coal, at power plant", "IT"): 0.49},
         ),
     ],
 )
@@ -24198,6 +24195,17 @@ def test_iai_regional_aluminium_power_keeps_the_regional_mix_at_medium_voltage(r
         if exchange["type"] == "technosphere" and exchange["unit"] == "kilowatt hour":
             power[exchange["name"], exchange["location"]] = exchange["amount"]
     assert power == pytest.approx({key: share * 1.04 * 1.0123 for key, share in generation.items()})
+    if location == "RAF":
+        hydro = 0.51 * 1.04 * 1.0123
+        flows = {(e["name"], tuple(e["categories"])): e for e in helper["exchanges"] if e["type"] == "biosphere"}
+        evaporation = flows["Water", ("air",)]
+        assert evaporation["unit"] == "cubic meter" and evaporation["amount"] == pytest.approx(hydro * 0.296)
+        assert flows["Energy, potential (in hydropower reservoir), converted", ("natural resource", "in water")][
+            "amount"
+        ] == pytest.approx(hydro * 3.79)
+        assert flows["Water, turbine use, unspecified natural origin", ("natural resource", "in water")][
+            "amount"
+        ] == pytest.approx(flows["Water", ("water",)]["amount"])
     network = {e["name"] for e in helper["exchanges"] if e["type"] == "technosphere" and e["unit"] == "kilometer"}
     assert network == {
         "Transmission network, electricity, high voltage",

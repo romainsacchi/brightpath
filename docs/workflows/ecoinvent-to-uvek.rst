@@ -19807,9 +19807,22 @@ and ingot casting. The archived kilowatt-hours stay unchanged. The
 2019 aluminium industry survey reports Gulf power as 100% natural gas
 and African power as 51% hydropower and 49% coal at the published
 percentage precision. The Gulf helper uses native Middle Eastern gas
-power. The African helper uses the Brazilian reservoir hydropower
-and Italian hard-coal generation proxies used for those technologies
-in UVEK's South African production mix. Both helpers use the native
+power. The African helper retains the Italian hard-coal generator
+used by UVEK's South African production mix. For hydropower it reuses
+the Cahora Bassa generation model reviewed for Mozambican rail, with
+native tropical reservoir infrastructure and a published estimate of
+296 litres evaporated per generated kilowatt-hour. South32 documents
+Cahora Bassa as the main power source for Mozal in 2019. It is a
+proxy for the regional hydro share, not the only African generator.
+The evaporation estimate is not split among reservoir uses. The
+model balances the turbine withdrawal and return separately.
+That replaces the earlier Brazilian generation proxy, whose native
+water flow records 25 cubic metres per kilowatt-hour instead of the
+approximately 25 litres in its source. Per delivered kilowatt-hour,
+the hydro share now contributes about 0.159 m³ of evaporation instead
+of 13.423 m³. This is a physical inventory comparison, not a
+water-scarcity score or a measurement at the aluminium plant.
+Both helpers use the native
 aluminium industry's high- and medium-voltage network and losses.
 These represent the industry mix and delivered voltage, not actual
 power contracts, plant efficiency or reservoir emissions. Neither
@@ -19818,7 +19831,9 @@ blocked for the two regional source markets.
 `International Aluminium Institute, 2019 inventory, Tables 2 and 8 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`__,
 `RAWCLIC aluminium workbook, PR6 and PR7 electricity purchases <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `EGA 2019 sustainability report, energy consumption <https://www.ega.ae/media/aeofxlvk/ega-2019-sustainability-report.pdf#page=31>`_,
-`South32 2019 annual report, Hillside and Mozal supply <https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34>`_.
+`South32 2019 annual report, Hillside and Mozal supply <https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34>`_,
+`CRIDF, Cahora Bassa physical evaporation per kilowatt-hour <https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137>`__,
+`Flury and Frischknecht, Brazilian hydropower inventory, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`__.
 
 Eight RAWCLIC regional ingot casting inventories label the International
 Aluminium Institute's alloy-additives input as a generic inorganic

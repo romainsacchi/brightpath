@@ -591158,28 +591158,6 @@
       "dependency_witnesses": [
         {
           "exchange_counts": {
-            "biosphere": 15,
-            "production": 1,
-            "technosphere": 3
-          },
-          "identity": [
-            "Electricity, hydropower, at reservoir power plant",
-            "Electricity, hydropower, at reservoir power plant",
-            "BR",
-            "kilowatt hour"
-          ],
-          "inventory_sha256": "a1dbaa319041ed395b26efd045fc09de5ce3d34ffc8b6c4a691caae9818cd52e",
-          "metadata_sha256": "d69987230a416012ac74c678e42145c661b2e2ac166a73db39fde3321b4d66e2",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "target"
-        },
-        {
-          "exchange_counts": {
             "production": 1,
             "technosphere": 1
           },
@@ -591264,6 +591242,50 @@
             ]
           ],
           "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Reservoir hydropower plant",
+            "Reservoir hydropower plant",
+            "BR",
+            "unit"
+          ],
+          "inventory_sha256": "f29835056305059c054270a8bec630675adeed3d436bd99b4b847b01c7299ddb",
+          "metadata_sha256": "bc24e631bc083921ea9dcc2ed26d55a80d2935a8aa6ad46bf736739f92f0c9e6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Lubricating oil, at plant",
+            "Lubricating oil, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "49e823023b853869a62a51f208de06c9cdd37d85beb4bef8f67581e3f125691e",
+          "metadata_sha256": "b1fd71416711837fae8c0ad732676b93751477da1e0b45f373ea668869f9beb6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
       "disposition": "keep",
@@ -591277,13 +591299,14 @@
             "https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34 (Hillside power and Mozal hydro supply via Eskom)",
             "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, exact medium voltage demands)",
             "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
-            "https://zenodo.org/records/24278693 (CLIC 4359, publication 6560, supplier row 15)"
+            "https://zenodo.org/records/24278693 (CLIC 4359, publication 6560, supplier row 15)",
+            "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 (Cahora Bassa physical evaporation, not an impact score)"
           ],
           "exchange_match": {
             "amount": 0.1719134899269631,
             "comment": null
           },
-          "fingerprint": "42bb0c3035e26cdaa35e4ecbada3fdbed72c0bc2b8edf7375f2614c146f81afe",
+          "fingerprint": "4539858caa008a1bb5e4d4b6d22569f49dc41e4bd39d2ad757afbe63cbe70da7",
           "foregrounds": [
             {
               "code": "rawclic-reviewed-0035",
@@ -591304,7 +591327,7 @@
               ]
             }
           ],
-          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Use the same Brazilian non-pumped reservoir hydropower and Italian hard-coal generation proxies that the native 2025 South African electricity production mix uses for those technology classes. These represent delivered power from the same generation classes. They do not establish the reservoir methane, water consumption, coal origin, efficiency, or emission controls of the actual African plants. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Retain the Italian hard-coal generator used as the technology proxy in the native South African production mix. Represent the hydro share with the Cahora Bassa reservoir proxy already reviewed for Mozambican rail generation. South32 identifies Cahora Bassa as the main power source for Mozal in 2019. The proxy does not describe every African hydropower supplier. Use native tropical reservoir infrastructure and non-water operating flows, with 0.296 cubic metres of consumptive evaporation per generated kilowatt-hour from the CRIDF assessment, without splitting that estimate among reservoir uses. Retain the separately balanced turbine withdrawal and return. Do not inherit the native Brazilian generation dataset’s 25 cubic metres per kilowatt-hour evaporation unit error. The proxy does not establish measured reservoir emissions, local scarcity or the actual coal supply. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
           "recipe_id": "clic-iai-africa-aluminium-medium-voltage"
         },
         {
@@ -591313,13 +591336,14 @@
             "https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34 (Hillside power and Mozal hydro supply via Eskom)",
             "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, exact medium voltage demands)",
             "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
-            "https://zenodo.org/records/24278693 (CLIC 4360, publication 6561, supplier row 45)"
+            "https://zenodo.org/records/24278693 (CLIC 4360, publication 6561, supplier row 45)",
+            "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 (Cahora Bassa physical evaporation, not an impact score)"
           ],
           "exchange_match": {
             "amount": 14.52679258737031,
             "comment": null
           },
-          "fingerprint": "42bb0c3035e26cdaa35e4ecbada3fdbed72c0bc2b8edf7375f2614c146f81afe",
+          "fingerprint": "4539858caa008a1bb5e4d4b6d22569f49dc41e4bd39d2ad757afbe63cbe70da7",
           "foregrounds": [
             {
               "code": "rawclic-reviewed-0036",
@@ -591340,7 +591364,7 @@
               ]
             }
           ],
-          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Use the same Brazilian non-pumped reservoir hydropower and Italian hard-coal generation proxies that the native 2025 South African electricity production mix uses for those technology classes. These represent delivered power from the same generation classes. They do not establish the reservoir methane, water consumption, coal origin, efficiency, or emission controls of the actual African plants. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Retain the Italian hard-coal generator used as the technology proxy in the native South African production mix. Represent the hydro share with the Cahora Bassa reservoir proxy already reviewed for Mozambican rail generation. South32 identifies Cahora Bassa as the main power source for Mozal in 2019. The proxy does not describe every African hydropower supplier. Use native tropical reservoir infrastructure and non-water operating flows, with 0.296 cubic metres of consumptive evaporation per generated kilowatt-hour from the CRIDF assessment, without splitting that estimate among reservoir uses. Retain the separately balanced turbine withdrawal and return. Do not inherit the native Brazilian generation dataset’s 25 cubic metres per kilowatt-hour evaporation unit error. The proxy does not establish measured reservoir emissions, local scarcity or the actual coal supply. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
           "recipe_id": "clic-iai-africa-aluminium-medium-voltage"
         },
         {
@@ -591349,13 +591373,14 @@
             "https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34 (Hillside power and Mozal hydro supply via Eskom)",
             "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, exact medium voltage demands)",
             "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
-            "https://zenodo.org/records/24278693 (CLIC 4361, publication 6562, supplier row 73)"
+            "https://zenodo.org/records/24278693 (CLIC 4361, publication 6562, supplier row 73)",
+            "https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137 (Cahora Bassa physical evaporation, not an impact score)"
           ],
           "exchange_match": {
             "amount": 0.05655985989881367,
             "comment": null
           },
-          "fingerprint": "42bb0c3035e26cdaa35e4ecbada3fdbed72c0bc2b8edf7375f2614c146f81afe",
+          "fingerprint": "4539858caa008a1bb5e4d4b6d22569f49dc41e4bd39d2ad757afbe63cbe70da7",
           "foregrounds": [
             {
               "code": "rawclic-reviewed-0037",
@@ -591376,7 +591401,7 @@
               ]
             }
           ],
-          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Use the same Brazilian non-pumped reservoir hydropower and Italian hard-coal generation proxies that the native 2025 South African electricity production mix uses for those technology classes. These represent delivered power from the same generation classes. They do not establish the reservoir methane, water consumption, coal origin, efficiency, or emission controls of the actual African plants. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Retain the Italian hard-coal generator used as the technology proxy in the native South African production mix. Represent the hydro share with the Cahora Bassa reservoir proxy already reviewed for Mozambican rail generation. South32 identifies Cahora Bassa as the main power source for Mozal in 2019. The proxy does not describe every African hydropower supplier. Use native tropical reservoir infrastructure and non-water operating flows, with 0.296 cubic metres of consumptive evaporation per generated kilowatt-hour from the CRIDF assessment, without splitting that estimate among reservoir uses. Retain the separately balanced turbine withdrawal and return. Do not inherit the native Brazilian generation dataset’s 25 cubic metres per kilowatt-hour evaporation unit error. The proxy does not establish measured reservoir emissions, local scarcity or the actual coal supply. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
           "recipe_id": "clic-iai-africa-aluminium-medium-voltage"
         }
       ],
