@@ -5424,8 +5424,38 @@ def test_bof_landfill_inconsistent_chromium_blocks_direct_and_market_links():
     assert original.data == before
     blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
     assert {issue.details["rule_id"] for issue in blocked} == set(ids)
-    assert {issue.details["disposition"] for issue in blocked} == {"reject"}
+    expected = dict.fromkeys(ids, "reject")
+    expected["bp-f06cc703900ba298"] = "outside_foreground_scope"
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == expected
     assert all("additional 240 mg per kg to surface water" in issue.message for issue in blocked)
+
+
+def test_mapochs_bof_helper_preserves_waste_mass_and_uses_documented_chromium_balance():
+    rid = "bp-f06cc703900ba298"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (option,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    scope = option["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    waste = {**rule(rid)["source"], "type": "technosphere", **option["exchange_match"]}
+    owner = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, waste],
+    }
+    doc = InventoryDocument(data=[owner], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == [owner]
+    converted, helper = result.value.data
+    link = converted["exchanges"][1]
+    assert link["input"][1] == helper["code"] and link["amount"] == -waste["amount"]
+    assert helper["brightpath_conversion"]["recipe_id"] == option["recipe_id"]
+    chromium = sorted((tuple(e["categories"]), e["amount"]) for e in helper["exchanges"] if e["name"] == "Chromium VI")
+    assert chromium == [(("water", "ground-"), 5e-7), (("water", "surface water"), 5e-7)]
+    (cement,) = [e for e in helper["exchanges"] if e["name"] == "Cement, unspecified, at plant"]
+    assert cement["amount"] == 0.4 and cement["uncertainty type"] == 2
+    different = doc.replace(data=[{**owner, "exchanges": [owner["exchanges"][0], {**waste, "amount": -1}]}])
+    assert not execute_background_migration(different, TARGET, provider, policy).succeeded
 
 
 def test_controlled_wood_cogeneration_selects_allocated_plant_gate_heat():
@@ -9560,7 +9590,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-434f170fb4106a3a", "reject", id="eaf-dust-landfill-chromium-balance"),
         pytest.param("bp-121a07b9bf0b887a", "outside_foreground_scope", id="canadian-rolling-sludge-helper-scope"),
         pytest.param("bp-0c8337f4e655b1fc", "outside_foreground_scope", id="row-rolling-sludge-helper-scope"),
-        pytest.param("bp-f06cc703900ba298", "reject", id="mapochs-bof-landfill-chromium-balance"),
+        pytest.param("bp-f06cc703900ba298", "outside_foreground_scope", id="mapochs-bof-landfill-chromium-balance"),
         pytest.param("bp-7ec4c65942aab8ac", "reject", id="coffee-beans-to-green-beans"),
         pytest.param("bp-873a146cd1f1cff2", "reject", id="geothermal-well-design"),
         pytest.param("bp-4628371ce4d1d61f", "reject", id="steel-market-drops-recovery-routing"),

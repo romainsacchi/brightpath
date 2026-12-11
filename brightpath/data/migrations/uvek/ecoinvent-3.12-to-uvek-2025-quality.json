@@ -657602,92 +657602,9 @@
       }
     },
     "bp-f06cc703900ba298": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 5
-          },
-          "identity": [
-            "market for transport, freight, lorry, unspecified",
-            "transport, freight, lorry, diesel, unspecified",
-            "BR",
-            "ton kilometer"
-          ],
-          "inventory_sha256": "8056264d6ea26f51517f7d6b14a3c970c69c0ce3906f34ed181d84c64ae3b188",
-          "metadata_sha256": "ffc4314eff8168b3f5ef8638b4bd4a03e9ee581ad777bdb78da64c77154b5b3b",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
-        },
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 4
-          },
-          "identity": [
-            "market for transport, freight, lorry, unspecified",
-            "transport, freight, lorry, diesel, unspecified",
-            "RoW",
-            "ton kilometer"
-          ],
-          "inventory_sha256": "d48fa2e7e95bedb6e60b97ae5aad85d4693a6bb8988c1e8e6b9c301afa9448c9",
-          "metadata_sha256": "53a3534b1aa45869af0e7bbab604130045179db04b0e88f40f913471f43ea0ba",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
-        },
-        {
-          "exchange_counts": {
-            "production": 1,
-            "technosphere": 3
-          },
-          "identity": [
-            "market for transport, freight, lorry, unspecified",
-            "transport, freight, lorry, diesel, unspecified",
-            "ZA",
-            "ton kilometer"
-          ],
-          "inventory_sha256": "ea3cc15162837ec40acc34428321a7fa1e4f9dbeeaf608bd65fa98076759dfb1",
-          "metadata_sha256": "1f758cdfd66935c19df2e47d648cbd9897c48bf896be9509f9839caffb1ab8d7",
-          "reference_outputs": [
-            [
-              1.0,
-              true
-            ]
-          ],
-          "role": "source"
-        },
-        {
-          "exchange_counts": {
-            "biosphere": 34,
-            "production": 1,
-            "technosphere": 92
-          },
-          "identity": [
-            "treatment of basic oxygen furnace waste, residual material landfill",
-            "basic oxygen furnace waste",
-            "RoW",
-            "kilogram"
-          ],
-          "inventory_sha256": "7cac19c602552cb2cd81dd622fe87b42985ba96bf1043b445cb6e61159736b4e",
-          "metadata_sha256": "a83d82accc3d2573120e23274152e33b91ffb1105d73f1c3113e93f98fa47733",
-          "reference_outputs": [
-            [
-              -1.0,
-              true
-            ]
-          ],
-          "role": "source"
-        },
         {
           "exchange_counts": {
             "biosphere": 19,
@@ -657713,16 +657630,146 @@
         {
           "exchange_counts": {
             "production": 1,
-            "technosphere": 4
+            "technosphere": 5
           },
           "identity": [
-            "Transport, freight, lorry, fleet average",
-            "Transport, freight, lorry, fleet average",
+            "Cement, unspecified, at plant",
+            "Cement, unspecified, at plant",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "c0647dcb983f8d5edba12609518a80123554c409780db82bee4a2743bae36177",
+          "metadata_sha256": "f8d501a8260c0a778ace69beaa8c8b084449473b17d0186f84297609f37f0294",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 41,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Disposal, cement, hydrated, 0% water, to residual material landfill",
+            "Disposal, cement, hydrated, 0% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "006f46a2a712fc9300a21cc7baedc5b5825789de963e043dfb090d623a8e3c8b",
+          "metadata_sha256": "6adac033006c64e181bb000564a5f41bda8ea58debbec11bcfe221e356a87d8b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 10,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Process-specific burdens, residual material landfill",
+            "Process-specific burdens, residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "2e69d01c38e918dd4a7624aa060fdb52e19a850ef0dc8c93d57425d5f69819bd",
+          "metadata_sha256": "9f2c5091541b497306dd696e9b72d5c8f016c80137d3c2eafe5a84558c70cae9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Residual material landfill facility",
+            "Residual material landfill facility",
+            "CH",
+            "unit"
+          ],
+          "inventory_sha256": "0eb34e8637b4f8b59f2c430963975c245d900eb435fbde65dbac8f81b56a8837",
+          "metadata_sha256": "279efa2271021711aaf65bf37bc2cb747c7293a2719acf0f762155f2a3118bd9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 33
+          },
+          "identity": [
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+            "Transport, freight, lorry, 16t-32t gross weight, fleet average",
+            "CH",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "201111ff1fc4928f32b3f6f7650411a1d85e73e3956bf65069bd6e5f031aafe1",
+          "metadata_sha256": "55e49024c0cce9bba5b56477d81edb2142c9824bdf9431faf3fafd968e677222",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 56,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Transport, freight, rail",
+            "Transport, freight, rail",
             "RER",
             "ton kilometer"
           ],
-          "inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c",
-          "metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6",
+          "inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400",
+          "metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "34105c72a064039ced790d8267f66e052750c46ffb87dd1b79c1d21a2168a84e",
+          "metadata_sha256": "06214e449f7c85d9e42924f3deb6db6e48c1b5f440ac40792693a295ec10303d",
           "reference_outputs": [
             [
               1.0,
@@ -657732,10 +657779,43 @@
           "role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "regional landfill market helper information loss",
-      "fingerprint": "c991ab23d806a245385b9706d5ce67f4e0dae7e91be59c0d34ce3b43a35d696f",
-      "reason": "The Swiss residual-material landfill and the source treatment match the dry basic oxygen furnace waste and cement solidification service. But the native model has an internally inconsistent chromium VI balance. The two documented release rows total 1 mg per kg of waste. Table 40 and the exact UVEK inventory also include an unexplained additional 240 mg per kg to surface water. The additional row alone accounts for over 98 percent of the landfill’s EF 3.1 carcinogenic toxicity in the local check. This is not simply a different geographic model. Reject this native candidate for direct or market BOF disposal until the publisher reconciles the extra flow or a replacement is verified. Preserve the candidate and its prior evidence, without altering the native inventory or cancelling the flow. The Mapochs oxygen-furnace waste still needs this disposal function. Collection uncertainty is independent of the chemical balance and cannot clear this blocker. The published balance treats this as a separate residue, not useful vanadium slag, inert waste, or EAF dust. Evidence: https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=75 (section 6 and Table 39, nominal one mg chromium VI per kg and equal water split) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=76 (Table 40, intended two rows and an additional river row) | Exact local UVEK 2025 exchange and characterization checks. No background inventory was changed. | https://zenodo.org/records/24278693 (5017, publication 7218, exchange 11) | https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR4_V2O5_ZA_Mapochs row 126) | https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13328/MediaObjects/44498_2022_2605015_MOESM2_ESM.xlsx (Table S2-3 row 34) | https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=76 (Table 40, dry BOF waste treatment)",
+      "fingerprint": "8fb4295aadfda65e2868e8fd7e985e55f494a2f12e49f2a384d08116736fb1a0",
+      "reason": "The uncorrected native landfill and the old market helper carry an additional 240 mg per kg to surface water. Only the documented chromium balance in the scoped Mapochs treatment recipe is approved.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=74 (Swiss UVEK report section 6 and Tables 39–40, 1 mg/kg chromium VI and equal water split, plus cement-stabilized residual landfill inventory)",
+            "https://www.stahleisen.de/wp-content/uploads/2020/03/Chromium-stability-in-steel-slags_stahl-und-eisen-2017.pdf#page=1 (Cheremisina and Schenk, BOF slag speciation model underlying the Swiss inventory)",
+            "https://static-content.springer.com/esm/art%3A10.1111%2Fjiec.13328/MediaObjects/44498_2022_2605015_MOESM2_ESM.xlsx (Blume et al., independent soft-blowing streams in Table S2-3)",
+            "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (RAWCLIC, PR4_V2O5_ZA_Mapochs row 126)",
+            "https://www.dffe.gov.za/sites/default/files/reports/necer2016.pdf#page=65 (Highveld BOF slag facility context, haul distance and cement treatment unverified)",
+            "Read-only UVEK 2025 review of the native landfill and retained entries. Historical lineage was checked without using a historical inventory coefficient."
+          ],
+          "exchange_match": {
+            "amount": -0.007000793929588803,
+            "comment": null
+          },
+          "fingerprint": "f78fbf00dcc384420599b28c0b1b722fe3c18404393b86e220b7804668e5d18b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0693",
+              "identity": [
+                "refining of vanadium slag",
+                "vanadium slag",
+                "ZA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Treat the exact Mapochs BOF waste as dry material going to cement-stabilized residual landfill. Use the Swiss report's explicitly documented chromium VI balance of 1 mg per kilogram of waste, split equally between surface water and long-term groundwater. The extra unannotated legacy river row belongs to the preceding disposal model and is excluded. Preserve the two documented release quantities and native UVEK 2025 cement, landfill operation, infrastructure, other leachate and freight, with their uncertainty. Add an illustrative 5 km road leg for local collection, in addition to the disposal inventory's freight. The modeled Swiss containment and water emissions represent the study's treatment boundary. The South African site does not have a documented matching waste assay, lining, cement treatment or haul distance. This is a treatment proxy for the recorded waste mass and excludes the separate EAF dust and vanadium slag.",
+          "recipe_id": "clic-mapochs-bof-residual-landfill",
+          "runtime_foreground_codes": {
+            "clic-80be06a8634940c28c9cca2183216ca4": "rawclic-reviewed-0693"
+          }
+        }
+      ],
       "witnesses": {
         "source": {
           "exchange_counts": {

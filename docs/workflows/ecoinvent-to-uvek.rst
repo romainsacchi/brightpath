@@ -31471,11 +31471,10 @@ UVEK 2025 inventory both contain the two documented releases, plus an
 unexplained additional river release of about 240 mg per kilogram of
 waste. That extra row accounts for over 98% of the landfill's screened
 EF 3.1 carcinogenic toxicity. It cannot be explained by the documented
-split between river and groundwater. Withdraw the two former European
-approvals and reject the four open Indian and rest-of-world links to
-that disposal model. This is a background inventory inconsistency,
-not a conversion or import error. BrightPath does not remove, reclassify,
-or offset the release.
+split between river and groundwater. The original native disposal
+model remains blocked for the two former European approvals and
+the four Indian and rest-of-world links. This inconsistency comes
+from the published background inventory.
 `Life Cycle Inventories of Steel and Iron Processes, sections 6.1 and 6.4 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-steel-and-iron-processes.pdf.download.pdf/Life_Cycle_Inventories_of_Steel_and_Iron_Processes_2021.pdf>`__
 
 The hot-rolling helper still retains the actual native rolling process
@@ -31512,17 +31511,24 @@ the dust link blocked until a compatible treatment can be supported.
 `Wulf et al., supplementary Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx>`__,
 `DECHEMA, independent transcription of the same coating inventory, Table 4 <https://dechema.de/Forschung/Studien%2Bund%2BPositionspapiere/2025%2B16%2BRessourcenverf%C3%BCgbarkeit%2Bf%C3%BCr%2BTHG_neutrales%2BFliegen/_/Raw%20Material%20Demand%20and%20Availability%20for%20Net-Zero%20Aviation.pdf#page=45>`_.
 
-The Mapochs vanadium slag inventory (5017) uses the same approach for
-the dry oxygen-furnace waste in the original soft-blowing balance.
-The workbook treats that residue separately from useful vanadium slag,
-inert waste and electric arc furnace dust. The candidate retains the scaled mass.
-The Swiss landfill is a treatment proxy, not evidence of the site's
-actual waste composition or disposal route.
-
-The Mapochs market remains blocked in the CLIC audit and Premise.
-Retaining lognormal uncertainty on the lorry exchanges would address
-one information-loss finding, but would not resolve the landfill's
-unexplained chromium release. No helper or UVEK exchange is changed.
+The Mapochs vanadium slag inventory (5017) uses a scoped helper for
+the dry oxygen-furnace waste in the soft-blowing balance. It preserves
+the recorded 0.00700079 kg of waste and supplies cement solidification,
+landfill operation and their associated releases. The additional river
+release matches the old disposal model. The helper follows the Swiss
+report's updated assumption of 1 mg of chromium VI per kilogram of
+waste, split equally between surface water and long-term groundwater.
+It retains the other native landfill exchanges and adds a 5 km local
+collection scenario. South African inspection records identify a BOF
+slag disposal site. Its haul, waste composition and containment are
+unspecified for this CLIC exchange. The Swiss helper represents the
+treatment modeled by the study. In a treatment-only EF 3.1 screen,
+the helper's carcinogenic toxicity score is about 98% lower than
+the uncorrected native landfill's score. Climate change shifts by
+less than 1%.
+`Swiss steel inventory, section 6.1 and Tables 39–40 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=74>`_,
+`South African inspection report, Highveld BOF site <https://www.dffe.gov.za/sites/default/files/reports/necer2016.pdf#page=65>`_,
+`Blume et al., supplementary Table S2-3 <https://doi.org/10.1111/jiec.13328>`_.
 
 For Mapochs, the direct Swiss landfill candidates were also screened against
 the exact ecoinvent markets. In the matched technosphere demands, substituting
@@ -31533,8 +31539,8 @@ water. For the BOF waste, the candidate raised the screened cancer toxicity
 score to about seven times the source result and raised freshwater ecotoxicity
 by about 50%, driven by chromium to surface water and aluminium to groundwater.
 The separate collection freight accounted for less than 0.6% of each screened
-foreground indicator. These comparisons omit direct foreground emissions and
-are not full impact results. The BOF disposal proxy is rejected. The EAF
+foreground indicator. These comparisons used the native landfill before
+the helper correction and omit direct foreground emissions. The EAF
 dust treatment remains a separate blocker.
 
 The zinc-coating study records 1 kg of light soda ash per kilogram of
