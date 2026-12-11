@@ -10395,9 +10395,10 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 5.673684210526315e-06,
-      "basis": "The original A100 UPR row names strontium oxide powder. Its input grams and five-percent loss reproduce the archived kilograms of SrO, but the archive links strontium carbonate at that mass. The global carbonate supply reviewed for ceramic feed is not a match. Confirm the actual oxide powder supply or a documented route and mass basis. Keep the archived amount and do not substitute carbonate.",
+      "basis": "A100 UPR row 759 uses a strontium oxide powder module. Its 5.39 mg before loss reproduces the measured elemental strontium concentration of 4 g per tonne on the same component mass as potassium, lithium and arsenic. The archived 5.674 mg includes the workbook's five-percent loss and is on an elemental strontium basis. The analysis does not identify the chemical form. Confirm which strontium compound the component supply represents and its production route before translating the recorded elemental mass into a compound purchase.",
       "evidence": [
-        "https://doi.org/10.1016/j.eiar.2026.108525 (original A100 LCA workbook, UPR table and diagram, row 759)",
+        "https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm (UPR rows 751–752, 759 and 763)",
+        "https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/TnD_Results/TnD_Aloo1.pdf (elemental concentrations in grams per tonne)",
         "https://zenodo.org/records/24278693 (CLIC 4242, publication 6443, exchange 209)"
       ],
       "links": [

@@ -5576,13 +5576,22 @@ the kilograms of compound, not kilograms of contained strontium. It
 uses the published celestite and soda-ash route without separate final
 delivery. It is not enabled for routine Premise conversion because the
 market's production chain still has an unresolved sodium sulfide credit.
-The A100 purchase (4242) is excluded. The original workbook specifies
-strontium oxide powder, and its mass was retained under the carbonate
-label. BrightPath flags that specific supplier mismatch.
+The A100 exchange (4242) stays open. Its workbook selects a strontium
+oxide powder module, then the archive uses a strontium carbonate proxy.
+The laboratory result reports 4 g of elemental strontium per tonne.
+On the component mass implied by the same sample's potassium, lithium
+and arsenic results, this reproduces the workbook's 5.39 mg before
+losses. The archived 5.674 mg includes the modelled five-percent loss
+and is still on an elemental strontium basis. The sample does not
+identify the chemical form. Published carbonate calcination confirms
+one possible oxide production route, but still requires a verified
+carbonate supply and a kiln inventory.
 `CLIC contact ceramic, synthesis and materials <https://clic.psi.ch/datasets/contact-ceramic-production-lanthanum-strontium-manganite-la08sr02mno3/versions/1.0.0/>`_,
 `GENESIS assembled workbook, SOFC rows 79, 93 and 123 <https://zenodo.org/records/8250228>`_,
 `RAWCLIC strontium workbook, Sr_Market_GLO rows 3–12 <https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx>`_,
-`A100 inventory workbook, UPR row 759 <https://doi.org/10.1016/j.eiar.2026.108525>`_.
+`A100 inventory workbook, UPR rows 751–752, 759 and 763 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`A100 Aloo1 laboratory results <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/TnD_Results/TnD_Aloo1.pdf>`_,
+`Sezer et al., strontium carbonate calcination <https://doi.org/10.1007/978-3-030-05955-2_56>`_.
 
 The workbook identifies the negative sodium sulfide demand as a credit for
 substituting the co-product. Its magnitude is close to the theoretical
