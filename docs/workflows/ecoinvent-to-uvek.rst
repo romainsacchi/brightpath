@@ -32883,6 +32883,21 @@ wastewater or cooling water, or to other users of the same market.
 `Roffeis et al., section 2.2.1 <https://doi.org/10.1039/D2SE00096B>`_,
 `CLIC perovskite record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`_.
 
+The wafer-cleaning inventory (338) remains blocked on the hydrogen
+fluoride dose. Following the published CLIC chain to the installed
+panel (351) gives 73.14 cleaning units and 53.3 mg of active HF per
+panel. The paper reports 73.3 wafers and 108.8 mL of 49% solution per
+module. Using water density for comparison gives 53.3 g of active
+HF, almost exactly 1,000 times the archived quantity. Using published
+densities for commercial 49% solution gives 61.3–62.4 g. This points
+to a mass-unit conversion problem. The wafer count is already close
+to the published one. BrightPath keeps the exchange blocked until
+its original dose conversion can be checked.
+`Roffeis et al., Table 2 and Figure 10 <https://doi.org/10.1039/D2SE00096B>`__,
+`CLIC archive, wafer-cleaning and installed-panel inventories <https://zenodo.org/records/24278693>`__,
+`Commercial 49% solution density, section 9 <https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/hydrofluoric-acid/pmt-am-49-aqueous.pdf#page=13>`__,
+`Second commercial density comparator <https://www.rcilabscan.com/wp-content/uploads/2020/10/AR-A-HF049_1337-Hydrofluoric-Acid-49-201020.pdf#page=1>`_.
+
 The same workbook identifies the Spiro-OMeTAD deposition purchases
 of acetic acid, benzene, benzaldehyde, diethyl ether, 1-butanol and
 deionised water. They reuse the existing UVEK supplies at their

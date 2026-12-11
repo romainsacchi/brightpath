@@ -15689,7 +15689,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The perovskite wafer-cleaning publication reports hydrochloric and hydrofluoric acid solutions by volume. The archived hydrofluoric acid exchange uses an active hydrogen fluoride supplier by mass. Rolling up the archived wafer-cleaning demand to a module gives a dose below the order of magnitude in the publication on either mass basis. Confirm the wafer-to-module normalization and whether the dose counts active HF or commercial solution.",
+      "basis": "The archived foreground chain gives 73.1423 cleaning units per panel and 53.3 mg of active HF in its sole HF purchase. Roffeis et al. report 108.8 mL of a 49% solution per module. This corresponds to 53.3 g active HF if water density is used, about 1,000 times the archived amount. Published product densities instead give 61.3–62.4 g. The wafer count is close to the study and does not account for the gap. The calculation points to a mass-unit conversion problem. Confirm the original B.01 dose conversion before applying an exact correction.",
       "links": [
         {
           "consumer_id": 338,
@@ -15711,7 +15711,9 @@
       ],
       "evidence": [
         "https://zenodo.org/records/24278693 (CLIC wafer cleaning 338 and module inventory 351)",
-        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1 (Roffeis et al., Table 2 and Figure 4)"
+        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1 (Roffeis et al., Table 2 and Figure 4)",
+        "https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/hydrofluoric-acid/pmt-am-49-aqueous.pdf#page=13 (49% solution density; public commercial comparator)",
+        "https://www.rcilabscan.com/wp-content/uploads/2020/10/AR-A-HF049_1337-Hydrofluoric-Acid-49-201020.pdf#page=1 (second commercial 49% solution density comparator)"
       ]
     },
     {
