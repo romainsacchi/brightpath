@@ -3826,6 +3826,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         71,
         72,
         74,
+        338,
         1136,
         1139,
         1204,
@@ -3891,7 +3892,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 161
+    assert len(reviews) == 162
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4924,7 +4925,14 @@ def test_copper_refining_named_reagents_cannot_use_the_generic_organic_approval(
         ("bp-90d9ae3ee389f465", ["99273e6494d6536686efba3c7d57c734", "c89e7f8a766d1fec87a635bd8cdcd7af"]),
         ("bp-23f293b98c9d5570", ["73c62441ee23553fa50a2123d5d4e455", "rawclic-reviewed-0360", "rawclic-reviewed-0363"]),
         ("bp-ed9567d915d3e1af", ["rawclic-reviewed-0411"]),
-        ("bp-0bbfeb07da304c0c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "a47790168efb56f28fb08efbbb7e65ec"]),
+        (
+            "bp-0bbfeb07da304c0c",
+            [
+                "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+                "55de5042e33c01694ad578b0abaa1ea0",
+                "a47790168efb56f28fb08efbbb7e65ec",
+            ],
+        ),
         ("bp-6266394c5017e628", ["1e2bfd8ca8755fa8abdeb44100d2b3ad"]),
         ("bp-48df3f130afafd5c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "rawclic-reviewed-0411", "rawclic-reviewed-0412"]),
         (

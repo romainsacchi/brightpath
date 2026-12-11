@@ -4779,8 +4779,8 @@ of HF and the reaction yield. Each link preserves the recorded kilograms
 of HF and the separate foreground exchanges. UVEK uses primary European
 fluorspar production and ends at the plant gate. Its utilities, waste
 treatment and finished-product delivery boundary differ from the market.
-The wafer-cleaning inventory still needs its original acid dose and
-normalization confirmed.
+The wafer-cleaning inventory reuses the same plant after the scoped
+workbook correction described below.
 `Zhang et al., inventory workbook, inventory_chemical rows 34–44 and 98–113 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `Li et al., supporting information Table S13 <https://doi.org/10.1021/es4037786>`_,
 `BAT4EVER inventory workbook, 0.Precursors rows 339–343 <https://zenodo.org/records/12724732>`_.
@@ -18493,16 +18493,6 @@ of any of the 16 source supplier scores. These figures describe the foam
 supply alone.
 `Premise perovskite workbook, PV-perovskite rows 61 and 107–109 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
 `Modified UVEK EPS recipe attribution and correction <https://github.com/romainsacchi/brightpath/blob/9315b201f1e43e0773d540aa76899350cf26f1f8/brightpath/data/migrations/uvek/eps-water-correction.md>`_.
-
-The hydrofluoric acid link also remains blocked. Table 2 gives 108.8 mL
-of 49% solution per tandem module. Following the archived module
-assembly and cell production back to wafer cleaning gives only about
-0.027 g of active HF per module on the published supplier basis. The
-Premise workbook reproduces the archived dose, so a different supplier
-alone cannot reconcile it. Confirm the dose normalization before
-approving a supplier or changing the foreground amount.
-`Published CLIC archive, record 338 <https://zenodo.org/records/24278693>`_,
-`Roffeis et al., Table 2 <https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1>`_.
 
 The module installation inventory (351) uses a native corrugated box
 and a European flat pallet. The conversion keeps the archived box mass
@@ -33084,20 +33074,32 @@ wastewater or cooling water, or to other users of the same market.
 `Roffeis et al., section 2.2.1 <https://doi.org/10.1039/D2SE00096B>`_,
 `CLIC perovskite record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`_.
 
-The wafer-cleaning inventory (338) remains blocked on the hydrogen
-fluoride dose. Following the published CLIC chain to the installed
-panel (351) gives 73.14 cleaning units and 53.3 mg of active HF per
-panel. The paper reports 73.3 wafers and 108.8 mL of 49% solution per
-module. Using water density for comparison gives 53.3 g of active
-HF, almost exactly 1,000 times the archived quantity. Using published
-densities for commercial 49% solution gives 61.3–62.4 g. This points
-to a mass-unit conversion problem. The wafer count is already close
-to the published one. BrightPath keeps the exchange blocked until
-its original dose conversion can be checked.
-`Roffeis et al., Table 2 and Figure 10 <https://doi.org/10.1039/D2SE00096B>`__,
+The wafer-cleaning workbook divides the hydrogen fluoride and its
+paired ultrapure water by the same throughput. Its acid numerator is
+25.77204 and its water numerator is 26823.96. Multiplying the acid
+numerator by 1,000 restores the 49:51 mass split and gives 53.3 g of
+active acid per installed panel (351). The combined solution mass is
+108.8 g under the workbook's implied 1 kg/L convention for the volume
+reported in the paper. Commercial density values would imply a larger
+solution mass. This correction restores the workbook's intended split
+and keeps its paired water amount. It uses the existing throughput and
+does not revise the foreground's square-metre label.
+
+The corrected input is 0.000728701110 kg of active hydrogen fluoride
+per archived wafer-cleaning reference (338). BrightPath applies the
+factor only to the exact original exchange and reuses the native
+hydrogen fluoride plant at the corrected amount. The model represents
+production of the active compound at the plant gate. Finished delivery
+contributes at most 1.4% of the original supplier's EF 3.1 scores.
+At the corrected dose, changing the acid supplier raises the matched
+positive background-input climate score by about 1.8% and human cancer
+toxicity by about 11.3%. This comparison covers the supplier change at
+the same corrected amount and excludes direct emissions, waste and
+unmatched inputs.
+`Premise perovskite workbook, formulas in rows 93–94 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
+`Roffeis et al., Table 2 <https://d-nb.info/1265567972/34#page=8>`__,
 `CLIC archive, wafer-cleaning and installed-panel inventories <https://zenodo.org/records/24278693>`__,
-`Commercial 49% solution density, section 9 <https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/hydrofluoric-acid/pmt-am-49-aqueous.pdf#page=13>`__,
-`Second commercial density comparator <https://www.rcilabscan.com/wp-content/uploads/2020/10/AR-A-HF049_1337-Hydrofluoric-Acid-49-201020.pdf#page=1>`_.
+`Native HF production, section 15.1 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=180>`_.
 
 The same workbook identifies the Spiro-OMeTAD deposition purchases
 of acetic acid, benzene, benzaldehyde, diethyl ether, 1-butanol and
