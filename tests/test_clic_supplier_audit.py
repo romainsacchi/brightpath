@@ -522,6 +522,41 @@ def test_shift_polymer_production_restores_the_native_waste_services_without_hel
     assert not blocked.succeeded and blocked.value is outsider
 
 
+def test_gold_cip_carbon_uses_public_coconut_shell_helper_for_exact_purchase():
+    rid, helper = "bp-dd3e07b2dd28af80", "clic-gold-cip-steam-activated-coconut-shell-carbon"
+    resource = audit.load_uvek_technosphere_resource()
+    review = audit.load_uvek_quality_review()["decisions"][rid]
+    (scope,) = [s for s in audit.reviewed_recipe_alternatives(review) if s["recipe_id"] == helper]
+    (entry,) = scope["foregrounds"]
+    (alias,) = scope["runtime_foreground_codes"]
+    fg = dict(zip(audit.FIELDS, entry["identity"], strict=True))
+    supplier = dict(zip(audit.FIELDS, review["witnesses"]["source"]["identity"], strict=True))
+    purchase = {**supplier, **scope["exchange_match"], "type": "technosphere"}
+    assert review["confidence"] == "medium"
+    assert purchase["amount"] == pytest.approx(138.1297021111501)
+    assert audit.reviewed_helper_provenance(resource)[helper] == "uvek_or_public"
+
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+
+    def run(code, demand):
+        owner = {**fg, "code": code, "exchanges": [{**fg, "type": "production", "amount": 1}, demand]}
+        doc = audit.document([owner], context)
+        return audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+
+    for code in (entry["code"], alias):
+        converted = run(code, purchase)
+        assert converted.succeeded, converted.report.to_json()
+        foreground, generated = converted.value.data
+        assert generated["brightpath_conversion"]["recipe_id"] == helper
+        demand = foreground["exchanges"][1]
+        assert (demand["name"], demand["amount"]) == (generated["name"], purchase["amount"])
+        (nuts,) = [e for e in generated["exchanges"] if e["name"] == "Husked nuts harvesting, at farm"]
+        assert nuts["amount"] == 6.7
+    assert not run(entry["code"], {**purchase, "amount": 1}).succeeded
+    assert not run("unreviewed", purchase).succeeded
+
+
 def test_titanium_sponge_crude_reuses_the_native_supply_for_exact_row_amounts():
     from math import fsum
 

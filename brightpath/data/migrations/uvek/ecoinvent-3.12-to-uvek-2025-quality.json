@@ -602156,7 +602156,12 @@
             ]
           ],
           "role": "target"
-        }
+        },
+        {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 29},"identity": ["Disposal, wood ash mixture, pure, 0% water, to sanitary landfill","Disposal, wood ash mixture, pure, 0% water, to sanitary landfill","CH","kilogram"],"inventory_sha256": "442b82b5c6e6a070289bafab8c6cd15dc727611761446a49d6eeccf02c157453","metadata_sha256": "433b27f923ebb04b99b6e02bcdfa93b26c880bd76107df2a79df665b60efa5a3","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","PH","kilowatt hour"],"inventory_sha256": "dcbf13f29559d09b79ab82c65a572febb593e120eab788e4f4201852140e57c6","metadata_sha256": "1c2a7236e989ec3506eb4b8f596207ebf014fe852d5078a3e91ff40fb17d68e8","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 1},"identity": ["Husked nuts harvesting, at farm","Husked nuts harvesting, at farm","PH","kilogram"],"inventory_sha256": "38928ff4bf89ee00d8e2f9a1eb064cb6ca1266cc72623416f10969a572a44865","metadata_sha256": "358f716b76e463ae1e5814089d5946d453224fa8ac9455d05f06be6d86f21e91","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, diesel, 26t gross weight, fleet average, regional delivery","Transport, freight, lorry, diesel, 26t gross weight, fleet average, regional delivery","RER","ton kilometer"],"inventory_sha256": "5e1448886e846acb1f735f30147bdda62785879ef61f5fab1be31398ea836afb","metadata_sha256": "610a9111ed5a7ebe688a0007be134fab6d7f613d462b8da29de3a17789b6623c","reference_outputs": [[1.0,true]],"role": "target"},
+        {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic freight ship","Transport, transoceanic freight ship","OCE","ton kilometer"],"inventory_sha256": "6475cc133be191701b945110383c936c9085720fcaffbea3fd240fa5e2c6689c","metadata_sha256": "55cce11708a2bd60c45954324ebdc68b573da7a2ba0a40e3657d33f6c603debd","reference_outputs": [[1.0,true]],"role": "target"}
       ],
       "disposition": "keep",
       "family": "reviewed powdered sorbent for incinerator flue gas",
@@ -602995,6 +603000,38 @@
           ],
           "reason": "The Jiangxi study lists purchased active carbon for the mining and concentration stage. Its reported mass per tonne matches the RAWCLIC worksheet, which specifies granular activated carbon. An independent sulfide-flotation study demonstrates granular carbon use for removal of residual flotation reagent from process water. Reuse the existing virgin hard-coal granule supply, including its generic European road delivery. This represents the recorded purchase, not a claim about the Jiangxi site’s actual grade, feedstock, adsorption capacity, treatment stage or haul. The historical market also includes reactivated stock. Keep the original amount and all separate water and waste treatment exchanges.",
           "recipe_id": "clic-virgin-granular-hard-coal-activated-carbon"
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.1007/s11367-023-02141-5 (Cano-Londoño et al., section 2.2.1 and Table 1: purchased carbon for carbon-in-pulp, with separate elution and regeneration)",
+            "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit, row 22, unchanged allocated positive kilograms)",
+            "https://zenodo.org/records/24278693 (CLIC 4535, publication 6736, exchange 13)",
+            "https://cococarb.com.ph/applications/gold-recovery/ (commercial Philippine 6x12 coconut shell activated carbon for carbon-in-pulp)",
+            "https://bfi.com.ph/activated-carbon.html (Philippine commercial coconut shell carbon production and granular carbon-in-pulp product application)",
+            "https://openresearch.surrey.ac.uk/esploro/outputs/99511763502346 (Arena et al., Tables 1, 3 and 4 and Figure 2, published process balances from producer and literature data)",
+            "https://www.fao.org/4/y3612e/y3612e03.htm (coconut shell processing and commercial co-product uses)"
+          ],
+          "exchange_match": {
+            "amount": 138.1297021111501,
+            "comment": null
+          },
+          "fingerprint": "ab4bd176ed3b1da91224722d15d5766a844646b8774ac8c1e13519f1856004a1",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0211",
+              "identity": [
+                "mining, concentration, production and refining of gold",
+                "gold, refined",
+                "CO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Colombian gold inventory identifies carbon-in-pulp adsorption, with separate carbon elution and regeneration. Use a representative commercial coconut-shell granular carbon capable of this application, not powdered lignite or the earlier generic liquid filtration grades. This is a delivered procurement scenario, not a claim about the mine supplier, qualified mesh, measured attrition or loading. Use the public steam-activation process balance from Arena et al. at a Philippine plant proxy, including shell crushing, carbonization and fuel gas combustion with internal steam recovery, activation and granule finishing. Allocate coconut growing and harvest by mass to the saleable shell and other separated material, using 6.7 kg of husked-nut equivalent per kilogram of finished carbon. This equal burden per kg assumes combined outputs equal the husked nut mass. It neither treats shells as burden-free nor credits their possible use as fuel. Shell handling is represented within the manufacturing model; the scenario has 100 km of shell supply freight, ocean delivery of 9,266 nautical miles and 300 km of finished road freight, not a documented shipment. Use the published direct gases and tar with all reported dust represented as fine particulate as a conservative size assumption. The ash treatment is estimated by balancing reported feed and product ash, net of stack dust. No separate packaging, off-spec yield, gain from displacing other carbon, soil carbon storage credit or actual freight distance is established. Only the freshwater makeup is assigned to air as water. Water formed during combustion and feed moisture are not a return of withdrawn freshwater. Keep the archived positive carbon dose, separate mine regeneration and liquid treatment. Do not use this recipe for generic steel or filtration purchases.",
+          "recipe_id": "clic-gold-cip-steam-activated-coconut-shell-carbon",
+          "runtime_foreground_codes": {
+            "clic-46fdb4c1893e4f2ca38dcadd33f591e5": "rawclic-reviewed-0211"
+          }
         }
       ],
       "witnesses": {

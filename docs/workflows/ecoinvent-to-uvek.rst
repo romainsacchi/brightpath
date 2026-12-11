@@ -18893,25 +18893,31 @@ and whether it includes water or recirculated liquor.
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
 
-A separate coconut-shell carbon candidate can meet the gold-adsorption
-function, but the mine study does not identify coconut as the actual
-feedstock. The screening model uses publicly documented steam-activation
-inputs and emissions, UVEK coconut cultivation and utilities, and an
-illustrative Philippine-to-Colombia delivery leg. In EF v3.1, land use is
-about 754 points per kilogram of carbon with price-based allocation and
-1,335 with mass allocation, versus 6.47 for the original supplier. With
-no cultivation burden assigned to the shells, it drops to 4.53 points.
-The difference comes primarily from assigning permanent-crop land to
-a saleable shell, and does not indicate an error in the conversion. This
-candidate is not approved. Neither the mine's feedstock nor the basis for
-assigning shell burdens is sufficiently established, and dropping the
-burden merely to match the original score would not resolve that gap.
-An independently sourced coal-based route remains a candidate for
-review. Bituminous FILTRASORB 400 has documented abrasion resistance and
-was tested for gold uptake from a mine's dilute solution, but this does
-not establish performance at the size and attrition conditions of the
-Colombian slurry. The Mississippi permit for Calgon's new virgin carbon
-line lists greenhouse-gas limits for coal baking and activation. These
+For this exact carbon-in-pulp purchase, BrightPath uses one helper for
+delivered steam-activated coconut-shell granules. Philippine producers
+sell this type of carbon specifically for carbon-in-pulp duty. The helper
+uses a public manufacturing balance and UVEK coconut harvest,
+electricity, water, ash treatment and freight. It retains the recorded
+138.13 kg per kilogram of gold and leaves the mine's separate elution,
+regeneration and effluent exchanges unchanged. The Philippine-to-Colombia
+delivery is a proxy, and the mine's actual supplier, feedstock and measured
+loading are not known. This approval does not extend to the two steel
+inventories.
+
+Coconut cultivation is allocated to the saleable shells and the other
+outputs by mass. There is no separate credit for shells used as fuel.
+The largest difference in the supplier screen is land use, about
+1,335 EF 3.1 points per kilogram of carbon, versus 6.47 for the
+ecoinvent supplier. A price-based sensitivity gives about 754 points,
+and treating shells as burden-free gives about 4.53. This is a difference
+driven by the feedstock and allocation, not a reason to remove land
+occupation from the model. These are supplier-only results.
+
+Bituminous FILTRASORB 400 has documented abrasion resistance and was
+tested for gold uptake from a mine's dilute solution. That test does
+not establish performance in the Colombian slurry. The Mississippi
+permit for Calgon's new virgin carbon line lists greenhouse-gas limits
+for coal baking and activation. These
 are limits rather than measured specific emissions. The separate US EPA
 report for Catlettsburg gives annual combustion emissions, without the
 corresponding output by grade or a separate activation carbon balance.
@@ -18931,6 +18937,7 @@ Do not treat the mixed output or the reported stack totals as a gold-grade
 production inventory. This assessment does not qualify either product for
 steel production or lead and zinc concentration.
 `Arena et al., steam-activated coconut carbon, Tables 1, 3 and 4 <https://doi.org/10.1016/j.jclepro.2016.03.073>`_,
+`Philippine coconut-shell carbon for carbon-in-pulp <https://cococarb.com.ph/applications/gold-recovery/>`_,
 `Donau Carbon, gold-recovery grades <https://donau-carbon.com/products/gold-recovery>`_,
 `Philippine Coconut Authority, November 2020 farmgate prices <https://www.pca.gov.ph/images/pdf/commodity/2020-11.pdf>`_,
 `Calgon FILTRASORB 400 product specification <https://www.calgoncarbon.com/app/uploads/DS_FILTRASORB_400_FINAL_02212025.pdf>`_,
