@@ -3093,7 +3093,8 @@ def test_eucalyptus_enzyme_dose_correction_requires_the_exact_archived_exchange(
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [
-        item for item in proof["background_supplier_corrections"]
+        item
+        for item in proof["background_supplier_corrections"]
         if {link["consumer_id"] for link in item["links"]} == {1568, 1569}
         and item["archived_identity"][0] == "market for enzymes"
     ]
@@ -3122,9 +3123,7 @@ def test_eucalyptus_enzyme_dose_correction_requires_the_exact_archived_exchange(
         assert audit._identity(corrected) == identity
         assert corrected["amount"] == 0.3741 and demand["amount"] == 0.00037410000000000004
         assert not reviewed_exchange_edits(dataset, profile)
-        assert not reviewed_exchange_edits(
-            {**dataset, "exchanges": [demand], "code": "different-clic-record"}, profile
-        )
+        assert not reviewed_exchange_edits({**dataset, "exchanges": [demand], "code": "different-clic-record"}, profile)
 
 
 def test_eucalyptus_cellulase_uses_only_upstream_materials_for_the_corrected_wet_doses():
@@ -3506,7 +3505,12 @@ def test_carma_zinc_concentrate_is_corrected_only_for_reviewed_gas_cleaning():
     assert {change.details["consumer_id"]: change.details["amount"] for change in changes} == expected
     for consumer_id, dataset in reviewed.items():
         (exchange,) = dataset["exchanges"]
-        assert tuple(exchange[field] for field in audit.FIELDS) == ("market for zinc oxide", "zinc oxide", "GLO", "kilogram")
+        assert tuple(exchange[field] for field in audit.FIELDS) == (
+            "market for zinc oxide",
+            "zinc oxide",
+            "GLO",
+            "kilogram",
+        )
         assert exchange["amount"] == expected[consumer_id]
     assert tuple(unrelated["exchanges"][0][field] for field in audit.FIELDS) == archived
 
@@ -6077,7 +6081,8 @@ def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
     source = ("market for copper sulfate", "copper sulfate", "GLO", "kilogram")
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
     (entry,) = [
-        row for row in audit.reviewed_recipe_alternatives(decision)
+        row
+        for row in audit.reviewed_recipe_alternatives(decision)
         if row["foregrounds"][0]["identity"][0] == "farming and supply of eucalyptus"
     ]
     assert entry["recipe_id"] == "clic-guangdong-copper-sulfate-pentahydrate"
@@ -6090,9 +6095,10 @@ def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
         "code": runtime_code,
         "exchanges": [demand],
     }
-    assert audit.screen_uvek_supplier(
-        resource, candidates, decisions, set(), foreground=owner, exchange=demand
-    ) == ("keep", rule_id)
+    assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=demand) == (
+        "keep",
+        rule_id,
+    )
     for foreground, exchange in (
         (owner, {**demand, "comment": "anhydrous reagent"}),
         (owner, {**demand, "amount": demand["amount"] * 1.56}),
