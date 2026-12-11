@@ -28483,6 +28483,11 @@ three exchanges only. The supply models generic powder at the plant
 gate, not a particular sorbent grade, pellet manufacture, final
 delivery, or spent-media treatment. Other zinc concentrate uses are
 not covered by this correction.
+Premise's normal conversion resolves all four corrected exchanges to
+the European zinc oxide plant without changing the archived masses.
+This closes the old zinc concentrate link for these four inventories,
+not a general zinc concentrate mapping. The wood-to-gas inventory
+still has unrelated unresolved supplier links.
 For the three CARMA syngas records (69, 70 and 71), the equal magnesium
 and pressed iron scrap rows both represent the olivine bed. A companion
 inventory reports the same pair per megajoule of syngas. The ratios of

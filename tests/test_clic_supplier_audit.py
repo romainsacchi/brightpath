@@ -3440,6 +3440,41 @@ def test_reviewed_coke_and_slag_exchanges_bypass_the_old_hub_suppliers(consumer_
     check_hub(corrected_hub)
 
 
+def test_carma_zinc_concentrate_is_corrected_only_for_reviewed_gas_cleaning():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    source = audit.TechnosphereProfile("ecoinvent", "3.6", "cutoff")
+    archived = ("zinc mine operation", "zinc concentrate", "GLO", "kilogram")
+    expected = {69: 6.716e-6, 70: 6.716e-6, 71: 6.716e-6, 72: 6.28e-6}
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    reviewed = {}
+    for review in proof["background_supplier_corrections"]:
+        if tuple(review["archived_identity"]) != archived:
+            continue
+        (link,) = review["links"]
+        owner = link["runtime_owner"]
+        reviewed[link["consumer_id"]] = {
+            **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+            "code": owner["code"],
+            "exchanges": [
+                {
+                    **dict(zip(audit.FIELDS, archived, strict=True)),
+                    "type": "technosphere",
+                    "amount": review["archived_amount"],
+                }
+            ],
+        }
+    assert reviewed.keys() == expected.keys()
+    unrelated = {**reviewed[69], "code": "other", "exchanges": [dict(reviewed[69]["exchanges"][0])]}
+    changes = prepare_clic_foregrounds([*reviewed.values(), unrelated], source)
+    assert {change.details["consumer_id"]: change.details["amount"] for change in changes} == expected
+    for consumer_id, dataset in reviewed.items():
+        (exchange,) = dataset["exchanges"]
+        assert tuple(exchange[field] for field in audit.FIELDS) == ("market for zinc oxide", "zinc oxide", "GLO", "kilogram")
+        assert exchange["amount"] == expected[consumer_id]
+    assert tuple(unrelated["exchanges"][0][field] for field in audit.FIELDS) == archived
+
+
 def test_beryllium_ore_haul_counts_the_full_payload_in_runtime():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
