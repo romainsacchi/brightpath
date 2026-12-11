@@ -3,6 +3,92 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for hydrogen, gaseous, low pressure",
+        "hydrogen, gaseous, low pressure",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": 0.010540941429458568,
+      "archived_amount_sign": 1,
+      "corrected_amount": 1.3385417005930154e-05,
+      "basis": "The annual volume in PECVD row 180 gives 10.877 litres per installed tandem panel in the archived foreground chain. This rounds to the study's 10.9 litres of molecular hydrogen gas. The workbook instead multiplies those litres by liquid hydrogen density. Use the gas density entered on the separate row 178, 0.08988 kg/m³, with litres converted to cubic metres. Keep the original gas volume and output denominator and correct only the row marked 0.07078 kg/liter. Leave the other gas, carrier and liquid-labelled rows separate.",
+      "evidence": [
+        "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite formulas and density notes, rows 178 and 180)",
+        "https://d-nb.info/1265567972/34#page=8 (Roffeis et al., Table 2, 10.9 litres of molecular hydrogen per tandem module, separate carrier-gas entries)",
+        "https://zenodo.org/records/24278693 (CLIC records 339 and 351, exact exchange and panel dependency chain)"
+      ],
+      "links": [
+        {
+          "consumer_id": 339,
+          "consumer_publication": 4288,
+          "exchange_index": 52,
+          "archived_database": null,
+          "archived_comment": "0.07078 kg/liter",
+          "supplier_identity": [
+            "market for hydrogen, gaseous, low pressure",
+            "hydrogen, gaseous, low pressure",
+            "RER",
+            "kilogram"
+          ],
+          "runtime_owner": {
+            "code": "0aca51ed1c95d8cfd50ff983bf96f000",
+            "identity": [
+              "PECVD of thin film layer, for perovskite",
+              "cell, perovskite, to sputter",
+              "DE",
+              "unit"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hydrogen fluoride",
+        "hydrogen fluoride",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": 7.287011100424628e-07,
+      "archived_amount_sign": 1,
+      "corrected_amount": 0.0007287011100424629,
+      "basis": "The pinned wafer-cleaning workbook divides the HF and first ultrapure-water inputs by the same throughput. Its acid numerator is 25.77204 and its paired water numerator is 26823.96. Multiplying only the acid numerator by 1,000 gives complementary 49% and 51% shares and restores 53.3 g active HF and 108.8 g of modeled solution per archived panel. This reproduces the published 108.8 mL at the workbook's implied 1 kg/L conversion. Preserve this convention and the paired water exchange. No measured solution density is adopted. Apply the factor only to the exact archived HF purchase in this foreground.",
+      "evidence": [
+        "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite, formulas in rows 93 and 94)",
+        "https://d-nb.info/1265567972/34#page=8 (Roffeis et al., Table 2, solution volume and 49% grade)",
+        "https://zenodo.org/records/24278693 (CLIC records 338 and 351, exact cleaning exchange and installed-panel chain)",
+        "https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=180 (section 15.1 and Table 15.1, native active HF supply)"
+      ],
+      "links": [
+        {
+          "consumer_id": 338,
+          "consumer_publication": 338,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "55de5042e33c01694ad578b0abaa1ea0",
+            "identity": [
+              "perovskite wafer cleaning",
+              "perovskite wafer, cleaned",
+              "DE",
+              "square meter"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": null,
+          "archived_amount": 7.287011100424628e-07,
+          "archived_comment": null,
+          "supplier_identity": [
+            "market for hydrogen fluoride",
+            "hydrogen fluoride",
+            "RER",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for diesel, burned in diesel-electric generating set, 18.5kW",
         "diesel, burned in diesel-electric generating set, 18.5kW",
         "GLO",
@@ -16233,41 +16319,6 @@
       "evidence": [
         "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m original transport of microphone process, lorry exchange)",
         "https://zenodo.org/records/24278693 (CLIC transport of microphone, publication 6432)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for hydrogen fluoride",
-        "hydrogen fluoride",
-        "RER",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The archived foreground chain gives 73.1423 cleaning units per panel and 53.3 mg of active HF in its sole HF purchase. Roffeis et al. report 108.8 mL of a 49% solution per module. This corresponds to 53.3 g active HF if water density is used, about 1,000 times the archived amount. Published product densities instead give 61.3–62.4 g. The wafer count is close to the study and does not account for the gap. The calculation points to a mass-unit conversion problem. Confirm the original B.01 dose conversion before applying an exact correction.",
-      "links": [
-        {
-          "consumer_id": 338,
-          "consumer_publication": 338,
-          "exchange_index": 2,
-          "runtime_owner": {
-            "code": "55de5042e33c01694ad578b0abaa1ea0",
-            "identity": [
-              "perovskite wafer cleaning",
-              "perovskite wafer, cleaned",
-              "DE",
-              "square meter"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": null,
-          "archived_amount": 7.287011100424628e-07
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693 (CLIC wafer cleaning 338 and module inventory 351)",
-        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1 (Roffeis et al., Table 2 and Figure 4)",
-        "https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/hydrofluoric-acid/pmt-am-49-aqueous.pdf#page=13 (49% solution density; public commercial comparator)",
-        "https://www.rcilabscan.com/wp-content/uploads/2020/10/AR-A-HF049_1337-Hydrofluoric-Acid-49-201020.pdf#page=1 (second commercial 49% solution density comparator)"
       ]
     },
     {

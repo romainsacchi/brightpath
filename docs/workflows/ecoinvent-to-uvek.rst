@@ -4779,8 +4779,8 @@ of HF and the reaction yield. Each link preserves the recorded kilograms
 of HF and the separate foreground exchanges. UVEK uses primary European
 fluorspar production and ends at the plant gate. Its utilities, waste
 treatment and finished-product delivery boundary differ from the market.
-The wafer-cleaning inventory still needs its original acid dose and
-normalization confirmed.
+The wafer-cleaning inventory reuses the same plant after the scoped
+workbook correction described below.
 `Zhang et al., inventory workbook, inventory_chemical rows 34–44 and 98–113 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `Li et al., supporting information Table S13 <https://doi.org/10.1021/es4037786>`_,
 `BAT4EVER inventory workbook, 0.Precursors rows 339–343 <https://zenodo.org/records/12724732>`_.
@@ -13735,6 +13735,34 @@ is approved from these data alone.
 `Sánchez et al., Brazilian cassava mill balances, Figures 5–7 and Tables 2–4 <https://doi.org/10.1016/j.rser.2017.02.007>`_,
 `Brazilian Cerrado cassava farm survey, Table 2 <https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1171069/1/AP-CPAC-37966.pdf>`_.
 
+A separate industrial flour study reports the Paraná farm and root
+transport separately from the mill. Its farm data, combined with the
+starch mill's requirement of four kilograms of roots per kilogram of
+starch, give 0.36 MJ of field diesel and 0.30 tonne-kilometres of root
+haul per kilogram of starch before allocation. These are estimates for
+a Brazilian sourcing scenario. The flour study's limestone freight
+would imply a haul of about 57,000 km if read literally. Check that unit
+before adding it to the farm model. Keep the flour-processing inputs
+outside the starch helper.
+
+The covered-lagoon model uses 19 normal cubic metres of methane from
+6.1 cubic metres of effluent per tonne of roots. That yield requires
+at least 8.9 g/L of influent chemical oxygen demand even at the
+theoretical maximum conversion to methane. A separately sampled
+starch factory in western Paraná reports 6.0 g/L, which would give
+at most 12.8 normal cubic metres at the same flow. These sources
+cannot be combined as a measured mill balance. A survey of 18 Paraná
+mills found biodigesters throughout the sample and effluent volumes
+from 1.2 to 11.5 cubic metres per tonne of roots. The mill model's
+flow is plausible, but a covered-lagoon scenario needs compatible
+inlet and outlet measurements, methane capture and losses, and the
+fate of nitrogen, phosphorus and cyanide in treated irrigation water.
+The cassava share stays open.
+`Paraná industrial cassava flour inventory, Table 1 <https://www.revistaespacios.com/a17v38n59/17385919.html>`_,
+`Sánchez et al., lagoon flow and methane balance, section 6 and Table 3 <https://pei.ufba.br/sites/pei.ufba.br/files/tese_sanchez_doutorado.pdf#page=127>`_,
+`Western Paraná starch wastewater measurements, Table 3 <https://www.scielo.br/j/eagri/a/tSx78N44396NXjVxJHgvJdd/?lang=en>`_,
+`Survey of 18 starch mills, sections 3.4 and 4 <https://periodicos.unicesumar.edu.br/index.php/rama/article/download/11908/7764#page=8>`_.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately
@@ -18446,21 +18474,25 @@ tonne-kilometres.
 `Roffeis et al., Figure 4 and sections 2.2.1 and 3.2 <https://doi.org/10.1039/D2SE00096B>`_.
 
 The wafer-cleaning inventory (338) uses existing UVEK ethylene-derived
-ethanol and finished LDPE film. The expanded polystyrene purchase remains
-blocked because the native resin supplier reports an unexplained water
-release. The separately recorded foam waste still goes to native Swiss
-municipal incineration on the same as-discarded mass basis. UVEK uses its
-own moisture and residue treatment assumptions.
+ethanol and finished LDPE film. Its 0.084825 g finished foam purchase per
+square metre of wafer reuses the existing European expanded polystyrene
+board and resin helpers. The workbook lists a separate high-impact
+polystyrene purchase at the earlier wafer-packaging step. The approval
+covers only the wafer-cleaning exchange by weight. It
+uses the plant-gate supply and keeps the separate Swiss municipal
+incineration treatment on the original as-discarded mass basis.
 
-The hydrofluoric acid link also remains blocked. Table 2 gives 108.8 mL
-of 49% solution per tandem module. Following the archived module
-assembly and cell production back to wafer cleaning gives only about
-0.027 g of active HF per module on the published supplier basis. The
-Premise workbook reproduces the archived dose, so a different supplier
-alone cannot reconcile it. Confirm the dose normalization before
-approving a supplier or changing the foreground amount.
-`Published CLIC archive, record 338 <https://zenodo.org/records/24278693>`_,
-`Roffeis et al., Table 2 <https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1>`_.
+The corrected foam supply includes bead production and expansion. It
+keeps both resin water emissions at the quantities confirmed by the
+original industry profile and the UVEK 2026 inventory. It retains the
+UVEK 2025 water intake assumptions. In the read-only EF 3.1 comparison
+per kilogram of foam, the corrected supplier has about 23% lower climate
+impact, 72% lower land-use impact and 19% higher water-use impact than
+the ecoinvent market. The omitted delivery accounts for at most 6.2%
+of any of the 16 source supplier scores. These figures describe the foam
+supply alone.
+`Premise perovskite workbook, PV-perovskite rows 61 and 107–109 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`Modified UVEK EPS recipe attribution and correction <https://github.com/romainsacchi/brightpath/blob/9315b201f1e43e0773d540aa76899350cf26f1f8/brightpath/data/migrations/uvek/eps-water-correction.md>`_.
 
 The module installation inventory (351) uses a native corrugated box
 and a European flat pallet. The conversion keeps the archived box mass
@@ -18475,19 +18507,28 @@ archived kilograms. The native plants omit final market delivery and
 use their own production and allocation assumptions. Swiss wafer-effluent
 treatment preserves the recorded cubic metres and includes a sewer grid.
 The foreground records no separate sewer input and keeps its exhaust
-services. The hydrogen row recorded at 0.08988 kg/m³ uses the native
-European cracking hydrogen at plant, without changing the archived
-mass. The source low-pressure market has no delivery, but its
-production mix differs from the native single-route proxy. The
-approval does not cover the two rows with liquid-related notes,
-even though CLIC links all three to the same gas supplier. One note
-could refer to the name of a legacy supplier rather than the physical
-state. The other explicitly uses a liquid density. Its recorded mass
-alone is equivalent to about 117 litres of gas per cell, while the
-study reports 10.9 litres of hydrogen per whole tandem module.
-Confirm the original amounts and volume basis before approving
-either row. The diborane carrier-gas volume leaves the active quantity
-uncertain, so that link also remains blocked.
+services. The hydrogen row recorded at 0.08988 kg/m³ keeps its mass
+and uses native European cracking hydrogen at plant. The worksheet's
+largest hydrogen row gives 10.88 litres per installed module, which
+rounds to the study's 10.9 litres of hydrogen gas. The worksheet
+multiplies those litres by liquid hydrogen density. BrightPath uses the
+adjacent gas row's density after converting litres to cubic metres.
+The corrected purchase is 13.39 mg of hydrogen per archived cell
+instead of 10.54 g. It reuses the native European cracking hydrogen at
+plant. Its single production route replaces the original supply mix.
+Both references omit final delivery. Switching suppliers for the two
+reviewed gas rows lowers the matched positive-input climate score by
+about 0.4%, with the largest change across the 16 EF 3.1 indicators
+about 1.4% for ozone depletion. The comparison uses the corrected
+dose on both sides and excludes the other hydrogen rows, direct releases
+and waste treatment.
+
+The smaller hydrogen row in the same inventory and the separate
+perovskite deposition row (343) still need their supply basis verified.
+The liquid-related notes alone do not establish what the plant buys
+or whether the inputs represent a carrier gas. The diborane mixture
+also needs its own active-mass basis review.
+`Premise perovskite workbook, PV-perovskite rows 135, 178–180 and 337 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 
 The three indium tin oxide sputtering stages (340, 341 and 346) use
 the European nanoscale powder for sputtering targets. The zinc oxide
@@ -33042,20 +33083,32 @@ wastewater or cooling water, or to other users of the same market.
 `Roffeis et al., section 2.2.1 <https://doi.org/10.1039/D2SE00096B>`_,
 `CLIC perovskite record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`_.
 
-The wafer-cleaning inventory (338) remains blocked on the hydrogen
-fluoride dose. Following the published CLIC chain to the installed
-panel (351) gives 73.14 cleaning units and 53.3 mg of active HF per
-panel. The paper reports 73.3 wafers and 108.8 mL of 49% solution per
-module. Using water density for comparison gives 53.3 g of active
-HF, almost exactly 1,000 times the archived quantity. Using published
-densities for commercial 49% solution gives 61.3–62.4 g. This points
-to a mass-unit conversion problem. The wafer count is already close
-to the published one. BrightPath keeps the exchange blocked until
-its original dose conversion can be checked.
-`Roffeis et al., Table 2 and Figure 10 <https://doi.org/10.1039/D2SE00096B>`__,
+The wafer-cleaning workbook divides the hydrogen fluoride and its
+paired ultrapure water by the same throughput. Its acid numerator is
+25.77204 and its water numerator is 26823.96. Multiplying the acid
+numerator by 1,000 restores the 49:51 mass split and gives 53.3 g of
+active acid per installed panel (351). The combined solution mass is
+108.8 g under the workbook's implied 1 kg/L convention for the volume
+reported in the paper. Commercial density values would imply a larger
+solution mass. This correction restores the workbook's intended split
+and keeps its paired water amount. It uses the existing throughput and
+does not revise the foreground's square-metre label.
+
+The corrected input is 0.000728701110 kg of active hydrogen fluoride
+per archived wafer-cleaning reference (338). BrightPath applies the
+factor only to the exact original exchange and reuses the native
+hydrogen fluoride plant at the corrected amount. The model represents
+production of the active compound at the plant gate. Finished delivery
+contributes at most 1.4% of the original supplier's EF 3.1 scores.
+At the corrected dose, changing the acid supplier raises the matched
+positive background-input climate score by about 1.8% and human cancer
+toxicity by about 11.3%. This comparison covers the supplier change at
+the same corrected amount and excludes direct emissions, waste and
+unmatched inputs.
+`Premise perovskite workbook, formulas in rows 93–94 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
+`Roffeis et al., Table 2 <https://d-nb.info/1265567972/34#page=8>`__,
 `CLIC archive, wafer-cleaning and installed-panel inventories <https://zenodo.org/records/24278693>`__,
-`Commercial 49% solution density, section 9 <https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/hydrofluoric-acid/pmt-am-49-aqueous.pdf#page=13>`__,
-`Second commercial density comparator <https://www.rcilabscan.com/wp-content/uploads/2020/10/AR-A-HF049_1337-Hydrofluoric-Acid-49-201020.pdf#page=1>`_.
+`Native HF production, section 15.1 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=180>`_.
 
 The same workbook identifies the Spiro-OMeTAD deposition purchases
 of acetic acid, benzene, benzaldehyde, diethyl ether, 1-butanol and

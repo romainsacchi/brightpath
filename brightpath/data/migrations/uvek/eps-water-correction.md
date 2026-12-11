@@ -1,4 +1,4 @@
-# Modified UVEK 2025 insulation supply for CLIC record 1785
+# Modified UVEK 2025 foam supply for two CLIC purchases
 
 Original source: “Life Cycle Inventory database of the Swiss Federal
 Administration, BAFU:2025”. The three linked recipes ending in
@@ -28,8 +28,13 @@ the output identities change. The original foaming, inputs, packaging,
 transport and uncertainty remain. No source-background inventory amounts were
 used to build the modified recipes.
 
-BrightPath uses this supply only for the existing 94,000 kg insulation purchase
-in [the CLIC sorbent capture plant](https://clic.psi.ch/datasets/direct-air-capture-system-sorbent-based-100ktco2/).
-It is a regional proxy for the global market, not an equivalence claim about
-installed area, thermal resistance, or distribution. The native UVEK database
-is not edited, and other foam suppliers are not approved by this correction.
+The 94,000 kg insulation purchase in the CLIC sorbent capture plant (record
+1785) uses the delivered board recipe. The 0.084825 g finished foam purchase in
+perovskite wafer cleaning (record 338) uses the European plant-gate board
+recipe directly. Both are regional proxies on the original mass basis. Their
+scope is limited to the two reviewed exchanges. The 2026 release independently
+corrects both emissions and records an additional lake-water input. The
+modified 2025 inventory retains the 2025 withdrawal inventory.
+
+[CLIC sorbent capture plant](https://clic.psi.ch/datasets/direct-air-capture-system-sorbent-based-100ktco2/) ·
+[CLIC perovskite wafer cleaning](https://clic.psi.ch/datasets/perovskite-wafer-cleaning/versions/1.0.0/)

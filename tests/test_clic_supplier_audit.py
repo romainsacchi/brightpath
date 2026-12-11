@@ -3830,6 +3830,8 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         71,
         72,
         74,
+        338,
+        339,
         1136,
         1139,
         1204,
@@ -3895,7 +3897,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 161
+    assert len(reviews) == 163
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4935,7 +4937,14 @@ def test_copper_refining_named_reagents_cannot_use_the_generic_organic_approval(
         ("bp-90d9ae3ee389f465", ["99273e6494d6536686efba3c7d57c734", "c89e7f8a766d1fec87a635bd8cdcd7af"]),
         ("bp-23f293b98c9d5570", ["73c62441ee23553fa50a2123d5d4e455", "rawclic-reviewed-0360", "rawclic-reviewed-0363"]),
         ("bp-ed9567d915d3e1af", ["rawclic-reviewed-0411"]),
-        ("bp-0bbfeb07da304c0c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "a47790168efb56f28fb08efbbb7e65ec"]),
+        (
+            "bp-0bbfeb07da304c0c",
+            [
+                "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+                "55de5042e33c01694ad578b0abaa1ea0",
+                "a47790168efb56f28fb08efbbb7e65ec",
+            ],
+        ),
         ("bp-6266394c5017e628", ["1e2bfd8ca8755fa8abdeb44100d2b3ad"]),
         (
             "bp-48df3f130afafd5c",
@@ -5809,6 +5818,8 @@ def test_shandong_softened_water_reuses_the_exact_water_service_only_for_reviewe
 
 
 def test_perovskite_pecvd_hydrogen_approval_distinguishes_gas_and_liquid_rows():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
     rule_id = "bp-cf83bb724223e5b7"
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
@@ -5819,6 +5830,7 @@ def test_perovskite_pecvd_hydrogen_approval_distinguishes_gas_and_liquid_rows():
         entry
         for entry in audit.reviewed_native_alternatives(decision)
         if entry["foregrounds"][0]["code"] == "0aca51ed1c95d8cfd50ff983bf96f000"
+        and entry["exchange_match"]["comment"] == "0.08988 kg/m3"
     ]
     (reviewed_owner,) = scope["foregrounds"]
     gas = {**dict(zip(audit.FIELDS, source, strict=True)), **scope["exchange_match"], "type": "technosphere"}
@@ -5840,6 +5852,16 @@ def test_perovskite_pecvd_hydrogen_approval_distinguishes_gas_and_liquid_rows():
             "outside_foreground_scope",
             rule_id,
         )
+    (change,) = prepare_clic_foregrounds([owner], audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"))
+    assert change.details["consumer_publication"] == 4288
+    original_gas, unresolved, corrected = owner["exchanges"]
+    assert original_gas == gas and unresolved == liquid_rows[0]
+    assert corrected["amount"] == pytest.approx(1.3385417005930153e-05)
+    assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=corrected) == ("keep", rule_id)
+    assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=unresolved) == (
+        "outside_foreground_scope",
+        rule_id,
+    )
 
 
 def test_display_glass_restores_barium_and_dry_sodium_carbonate():

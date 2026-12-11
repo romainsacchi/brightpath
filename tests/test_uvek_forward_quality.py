@@ -1182,7 +1182,7 @@ def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     for key in keys:
         decision = decisions[key]
-        assert decision["disposition"] == "reject"
+        assert decision["disposition"] == "reject" or decision.get("alternatives_only")
         assert any(w["identity"] == resin and w["role"] == "target" for w in decision["dependency_witnesses"])
     demands = {key: {**rule(key)["source"], "type": "technosphere", "amount": 1} for key in keys}
     doc = foreground(*demands.values())
@@ -1203,13 +1203,19 @@ def test_foam_replacements_cannot_use_the_unbalanced_native_resin():
     before = deepcopy(doc.data)
     result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
     assert not result.succeeded and result.value is doc and not result.report.changes and doc.data == before
-    assert {
-        issue.details["rule_id"] for issue in result.report.issues if issue.details.get("disposition") == "reject"
-    } == set(keys)
+    dispositions = {
+        issue.details["rule_id"]: issue.details["disposition"]
+        for issue in result.report.issues
+        if issue.details.get("disposition") in {"reject", "outside_foreground_scope"}
+    }
+    assert dispositions == dict.fromkeys(keys, "reject") | {"bp-24b7150da059f09b": "outside_foreground_scope"}
 
 
-def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase():
-    key = "bp-5b8870937f5c5812"
+@pytest.mark.parametrize(
+    "key,expected_amount,delivered",
+    [("bp-5b8870937f5c5812", 94_000, True), ("bp-24b7150da059f09b", 8.482461342320547e-05, False)],
+)
+def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase(key, expected_amount, delivered):
     alternative = uvek_quality.load_uvek_quality_review()["decisions"][key]["recipe_alternative"]
     (scope,) = alternative["foregrounds"]
     fields = ("name", "reference product", "location", "unit")
@@ -1225,14 +1231,19 @@ def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase():
     assert result.succeeded, result.report.to_json()
     assert doc.data == before
     converted, *generated = result.value.data
-    assert len(generated) == 3
+    assert len(generated) == (3 if delivered else 2)
     helpers = {dataset["brightpath_conversion"]["recipe_id"]: dataset for dataset in generated}
-    market = helpers[alternative["recipe_id"]]
+    supplier = helpers[alternative["recipe_id"]]
     board = helpers["uvek-eps-foam-water-air-units"]
     resin = helpers["uvek-eps-resin-water-air-units"]
-    assert converted["exchanges"][1]["input"][1] == market["code"]
-    assert converted["exchanges"][1]["amount"] == purchase["amount"] == 94_000
-    for parent, child, amount in ((market, board, 1.016), (board, resin, 1.04)):
+    assert converted["exchanges"][1]["input"][1] == supplier["code"]
+    assert converted["exchanges"][1]["amount"] == purchase["amount"] == expected_amount
+    links = [(board, resin, 1.04)]
+    if delivered:
+        links.append((supplier, board, 1.016))
+    else:
+        assert supplier is board
+    for parent, child, amount in links:
         (linked,) = [
             e
             for e in parent["exchanges"]
@@ -1246,7 +1257,7 @@ def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase():
     ] == [1.3141]
     for changed in (
         {**owner, "code": "unreviewed"},
-        {**owner, "exchanges": [production, {**purchase, "amount": 93_999}]},
+        {**owner, "exchanges": [production, {**purchase, "amount": expected_amount * 0.99}]},
         {**owner, "exchanges": [production, purchase, purchase.copy()]},
     ):
         other = doc.replace(data=[changed])
@@ -7588,31 +7599,38 @@ def test_hydrogen_migration_selects_each_reviewed_native_supplier():
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     alternatives = uvek_quality.reviewed_native_alternatives(decision)
     assert alternatives
-    scopes = [decision["foregrounds"][0], *(entry["foregrounds"][0] for entry in alternatives)]
-    expected = [
-        decision["witnesses"]["target"]["identity"],
-        *(entry["target_witness"]["identity"] for entry in alternatives),
+    suppliers = [
+        (decision["foregrounds"][0], {}, decision["witnesses"]["target"]["identity"]),
+        *(
+            (entry["foregrounds"][0], entry.get("exchange_match", {}), entry["target_witness"]["identity"])
+            for entry in alternatives
+        ),
     ]
-    assert len({tuple(identity) for identity in expected}) >= 5
+    assert len({tuple(target) for _, _, target in suppliers}) >= 5
     fields = ("name", "reference product", "location", "unit")
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.5}
-    datasets = []
-    for scope in scopes:
+    datasets = {}
+    expected = {}
+    for scope, match, target in suppliers:
         identity = dict(zip(fields, scope["identity"], strict=True))
-        datasets.append(
-            {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+        code = scope["code"]
+        owner = datasets.setdefault(
+            code, {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}]}
         )
-    original = foreground(demand).replace(data=datasets)
+        purchase = {**demand, **match}
+        owner["exchanges"].append(purchase)
+        expected.setdefault(code, []).append((target, purchase["amount"]))
+    original = foreground(demand).replace(data=list(datasets.values()))
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
     assert result.succeeded, result.report.to_json()
     assert len(result.value.data) == len(datasets)
-    for dataset, identity in zip(result.value.data, expected, strict=True):
-        exchange = dataset["exchanges"][1]
-        assert [exchange[field] for field in fields] == identity
-        assert exchange["amount"] == 0.5
+    for dataset in result.value.data:
+        assert [
+            ([exchange[field] for field in fields], exchange["amount"]) for exchange in dataset["exchanges"][1:]
+        ] == expected[dataset["code"]]
 
-    blocked = original.replace(data=[{**datasets[-1], "code": "unreviewed-hydrogen-user"}])
+    blocked = original.replace(data=[{**datasets[suppliers[-1][0]["code"]], "code": "unreviewed-hydrogen-user"}])
     denied = execute_background_migration(blocked, TARGET, PackageCatalogProvider(), policy)
     assert not denied.succeeded
     assert any(i.details.get("disposition") == uvek_quality.OUTSIDE_FOREGROUND_SCOPE for i in denied.report.issues)
