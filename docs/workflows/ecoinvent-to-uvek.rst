@@ -14583,28 +14583,29 @@ modelled by the global market. The approval is specific to these pipes.
 `Weber et al., section 1.4.7 and Table S23 <https://doi.org/10.1021/acs.est.8b02073>`_,
 `CLIC vanadium flow-battery pipes <https://clic.psi.ch/datasets/pipes-assembly-for-vrfb-system/versions/1.0.1/>`_.
 
-The Wickerts lithium-sulfur study ends cell-metal sorting at the point
-where recyclable scrap leaves the system. The latest CLIC cell inventory
-(1204, v1.0.1) uses the corrected study's scenario shares for separated
-aluminium and copper and retains the signed copper treatment exchange.
-The latest module inventory (1205, v1.0.1) likewise retains its treatment
-suppliers and excludes recovery credits. In both cases the ecoinvent
-migration preserves the sign and kilogram basis and renames the supplier
-from scrap copper to waste copper. The source route sends recovered copper
-to sorted scrap. A read-only check of the original 3.9 market and the 3.12
-successor found that both use municipal incineration with a recovered-copper
-handoff. The native UVEK copper disposal inventory covers incineration and
-ash handling. This supports a comparison of the disposal models if the
-archived incineration demand is intentional. The published sorting boundary
-ends at recyclable scrap, so the cell and module records still need
-confirmation of the intended treatment service. This is the only observed
-blocker for the cell inventory.
-`Wickerts et al., section S3.13 and Table S34 <https://doi.org/10.1021/acssuschemeng.3c00141>`_,
-`Wickerts et al., correction, Table S36 <https://doi.org/10.1021/acssuschemeng.4c01782>`_,
+The Wickerts lithium-sulfur study ends metal sorting at the point
+where recyclable scrap leaves the system. Corrected Table S36 labels the
+cell's copper as a cut-off output. Tables S32 and S33 do the same for
+the module's copper and steel and the installation's steel and
+electronics scrap. Table S34 already accounts for the sorting energy.
+The archived copper and steel waste markets instead add final disposal,
+and the archived electronic-scrap market would credit delivery freight
+when linked as a negative exchange. BrightPath now changes only the
+five exact exchanges in CLIC records 1204–1206, reusing the existing
+production-only copper, generic ferrous and electronic stocks to record
+the outgoing kilograms. The stocks do not add processing, disposal,
+delivery or an avoided virgin material credit. Their labels do not certify
+the grade or preparation of the scrap. The published masses, sorting
+utilities, existing aluminium handoff and the module's separate
+plastic waste remain unchanged. The complete cell and installation
+sorting inventories pass the UVEK 2025 replay and Premise's route to
+UVEK 2026. The module still needs a match for its plastic waste.
+`Wickerts et al., revised supplement, Section S3.13 and Tables S32–S36 <https://acs.figshare.com/articles/journal_contribution/_/25551629>`_,
 `CLIC lithium-sulfur cell sorting <https://clic.psi.ch/datasets/shredding-and-sorting-cell-for-lis-battery/>`_,
 `CLIC lithium-sulfur module sorting <https://clic.psi.ch/datasets/shredding-and-sorting-module-for-lis-battery/>`_.
 
-The same supplier appears in RAWCLIC's Chinese zinc-bearing residue treatment
+The archived copper waste market also appears in RAWCLIC's Chinese
+zinc-bearing residue treatment
 (4428, v1.0.0). The inventory records an outgoing copper treatment demand
 and documents substitution for co-produced sulfuric acid. The primary
 study distinguishes the copper system's solid waste and product. The
