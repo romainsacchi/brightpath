@@ -32871,8 +32871,8 @@ are unchanged.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
 `TianGong cobalt sulfate inventory, output table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_.
 
-The exact rest-of-world inert-waste market has no crosswalk rule. The
-local ecoinvent inventory combines sanitary landfill for cement-like inert
+The exact rest-of-world inert-waste market is rejected for conversion.
+The local ecoinvent inventory combines sanitary landfill for cement-like inert
 material with regional collection freight. The native Swiss sanitary
 landfill is the closest treatment candidate for that composition, but
 it does not establish the same collection model or receiving-site
@@ -32889,12 +32889,20 @@ kilograms for landfill and hazardous incineration even though both
 the workbook's original and the archive's current ecoinvent markets
 use negative treatment references. The shared foreground review
 records the correct sign for all six exchanges and preserves the
-masses and separate scenario fractions. The treatment links still
-block conversion. The workbook does not establish that the battery
-fraction sent to landfill is mineral inert waste or that the native
-generic incinerator represents the assumed battery waste.
-`BAT4EVER workbook, 11.EoL rows 42–43, 58–59 and 74–75 <https://zenodo.org/records/12724732>`_,
-`Lavigne Philippot et al., European battery end-of-life scenarios <https://doi.org/10.1016/j.jclepro.2024.144645>`_.
+masses and separate scenario fractions. BAT4EVER derived its baseline
+shares from European phone waste statistics, then applied them to
+the spent cell. The workbook routes 0.52 kg to hydrometallurgical
+recycling, 0.09 kg to landfill and 0.07 kg to incineration per
+kilogram of cells. The sensitivity cases move mass between the
+three routes but still cover only 0.68 kg. The project excludes
+uncollected phones. Do not rescale the modeled routes to one
+kilogram or add a new treatment for the excluded share. The two
+disposal routes use the mass of spent cells, not a separated inert
+residue or combustible fraction. They remain blocked. UVEK's
+battery recycling routes cannot stand in for them, and the generic
+incinerator does not establish the fate of the cell's residues.
+`BAT4EVER workbook, 11.EoL rows 40–43, 56–59 and 72–75 <https://zenodo.org/records/12724732>`_,
+`BAT4EVER D6.2, Table 2-2 and section 11.1 <https://cordis.europa.eu/project/id/957225/results>`_.
 
 The BAT4EVER spodumene routes to lithium hydroxide and lithium carbonate
 (CLIC 3871 and 3875) use a shared high-purity ground limestone helper.

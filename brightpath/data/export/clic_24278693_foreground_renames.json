@@ -9645,10 +9645,11 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.09,
-      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to landfill. This is a modelled routing fraction, not a separated mineral construction residue. Verify the waste material, whether any pretreatment precedes landfill, and what landfill class and collection the original model represents before approving a UVEK supplier.",
+      "basis": "BAT4EVER D6.2 derives the landfill share from phone collection and treatment statistics. The original workbook applies it to kilograms of the spent cell, not a separated mineral residue. It already models hydrometallurgical recycling on a separate share. Keep the archived landfill mass unresolved until a model can represent disposal of the cell or documented pretreatment and disposal of its residues. Do not substitute inert mineral landfill or another recycling route.",
       "evidence": [
         "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 42)",
         "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://cordis.europa.eu/project/id/957225/results (BAT4EVER D6.2, Table 2-2 and section 11.1)",
         "https://zenodo.org/records/24278693 (CLIC 3971, publication 6172, exchange 2)",
         "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
       ],
@@ -9680,10 +9681,11 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.07,
-      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to hazardous-waste incineration. It does not identify a separated combustible fraction or the treatment and residue parameters for this battery stream. Verify the intended feed to the incinerator and handling of the noncombustible battery fraction before approving generic incineration as a UVEK supplier.",
+      "basis": "BAT4EVER D6.2 derives the incineration share from phone treatment statistics. The original workbook applies it to kilograms of the spent cell, not an isolated combustible fraction. It already models hydrometallurgical recycling on a separate share. Keep the archived incineration mass unresolved until a model can cover the cell's thermal destruction and the handling of its noncombustible and hazardous residues. Do not substitute a metal recovery route.",
       "evidence": [
         "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 43)",
         "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://cordis.europa.eu/project/id/957225/results (BAT4EVER D6.2, Table 2-2 and section 11.1)",
         "https://zenodo.org/records/24278693 (CLIC 3971, publication 6172, exchange 3)",
         "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
       ],
@@ -9715,10 +9717,11 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.116,
-      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to landfill. This is a modelled routing fraction, not a separated mineral construction residue. Verify the waste material, whether any pretreatment precedes landfill, and what landfill class and collection the original model represents before approving a UVEK supplier.",
+      "basis": "BAT4EVER D6.2 derives the landfill share from phone collection and treatment statistics. The original workbook applies it to kilograms of the spent cell, not a separated mineral residue. It already models hydrometallurgical recycling on a separate share. Keep the archived landfill mass unresolved until a model can represent disposal of the cell or documented pretreatment and disposal of its residues. Do not substitute inert mineral landfill or another recycling route.",
       "evidence": [
         "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 58)",
         "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://cordis.europa.eu/project/id/957225/results (BAT4EVER D6.2, Table 2-2 and section 11.1)",
         "https://zenodo.org/records/24278693 (CLIC 3972, publication 6173, exchange 2)",
         "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
       ],
@@ -9750,10 +9753,11 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.096,
-      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to hazardous-waste incineration. It does not identify a separated combustible fraction or the treatment and residue parameters for this battery stream. Verify the intended feed to the incinerator and handling of the noncombustible battery fraction before approving generic incineration as a UVEK supplier.",
+      "basis": "BAT4EVER D6.2 derives the incineration share from phone treatment statistics. The original workbook applies it to kilograms of the spent cell, not an isolated combustible fraction. It already models hydrometallurgical recycling on a separate share. Keep the archived incineration mass unresolved until a model can cover the cell's thermal destruction and the handling of its noncombustible and hazardous residues. Do not substitute a metal recovery route.",
       "evidence": [
         "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 59)",
         "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://cordis.europa.eu/project/id/957225/results (BAT4EVER D6.2, Table 2-2 and section 11.1)",
         "https://zenodo.org/records/24278693 (CLIC 3972, publication 6173, exchange 3)",
         "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
       ],
@@ -9785,10 +9789,11 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.064,
-      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to landfill. This is a modelled routing fraction, not a separated mineral construction residue. Verify the waste material, whether any pretreatment precedes landfill, and what landfill class and collection the original model represents before approving a UVEK supplier.",
+      "basis": "BAT4EVER D6.2 derives the landfill share from phone collection and treatment statistics. The original workbook applies it to kilograms of the spent cell, not a separated mineral residue. It already models hydrometallurgical recycling on a separate share. Keep the archived landfill mass unresolved until a model can represent disposal of the cell or documented pretreatment and disposal of its residues. Do not substitute inert mineral landfill or another recycling route.",
       "evidence": [
         "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 74)",
         "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://cordis.europa.eu/project/id/957225/results (BAT4EVER D6.2, Table 2-2 and section 11.1)",
         "https://zenodo.org/records/24278693 (CLIC 3973, publication 6174, exchange 2)",
         "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
       ],
@@ -9820,10 +9825,11 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.044,
-      "basis": "The BAT4EVER workbook assigns a battery end-of-life share to hazardous-waste incineration. It does not identify a separated combustible fraction or the treatment and residue parameters for this battery stream. Verify the intended feed to the incinerator and handling of the noncombustible battery fraction before approving generic incineration as a UVEK supplier.",
+      "basis": "BAT4EVER D6.2 derives the incineration share from phone treatment statistics. The original workbook applies it to kilograms of the spent cell, not an isolated combustible fraction. It already models hydrometallurgical recycling on a separate share. Keep the archived incineration mass unresolved until a model can cover the cell's thermal destruction and the handling of its noncombustible and hazardous residues. Do not substitute a metal recovery route.",
       "evidence": [
         "https://zenodo.org/records/12724732 (BAT4EVER workbook, 11.EoL row 75)",
         "https://doi.org/10.1016/j.jclepro.2024.144645 (European treatment shares and end-of-life boundary)",
+        "https://cordis.europa.eu/project/id/957225/results (BAT4EVER D6.2, Table 2-2 and section 11.1)",
         "https://zenodo.org/records/24278693 (CLIC 3973, publication 6174, exchange 3)",
         "Read-only original ecoinvent 3.9.1 and archived ecoinvent 3.12 cut-off market references are both negative for treatment."
       ],
