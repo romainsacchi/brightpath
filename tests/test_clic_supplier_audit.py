@@ -2833,6 +2833,47 @@ def test_genesis_membrane_quantity_findings_are_pinned_to_the_2050_fuel_cell():
         audit.verified_foreground_supplier_intent_findings(latest, scope)
 
 
+def test_bat4ever_nanowires_keep_the_reported_hydrogen_fluoride_purchase():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-0bbfeb07da304c0c"]
+    assert decision["confidence"] == "medium"
+    (scope,) = [item for item in decision["native_alternative"] if item["exchange_match"]["amount"] == 142]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    assert identity["name"] == "silicon nanowire production"
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **scope["exchange_match"],
+        "type": "technosphere",
+    }
+    ctx = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    for code in [owner["code"], *scope["runtime_foreground_codes"]]:
+        data = {**identity, "code": code, "exchanges": [production, purchase]}
+        doc = audit.document([data], ctx)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded, result.report.to_json()
+        (foreground,) = result.value.data
+        linked = foreground["exchanges"][1]
+        assert audit._identity(linked) == (
+            "Hydrogen fluoride, at plant",
+            "Hydrogen fluoride, at plant",
+            "GLO",
+            "kilogram",
+        )
+        assert linked["amount"] == 142
+        assert doc.data == [data]
+
+    for changed in (
+        {**data, "code": "unreviewed"},
+        {**data, "exchanges": [production, {**purchase, "amount": 141}]},
+        {**data, "exchanges": [production, {**purchase, "comment": "unreviewed solution"}]},
+    ):
+        doc = audit.document([changed], ctx)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert not result.succeeded and result.value is doc
+
+
 def test_genesis_2050_pfsa_reagents_correct_only_the_membrane_share():
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     reviews = [
@@ -4432,7 +4473,7 @@ def test_copper_refining_named_reagents_cannot_use_the_generic_organic_approval(
         ("bp-90d9ae3ee389f465", ["99273e6494d6536686efba3c7d57c734", "c89e7f8a766d1fec87a635bd8cdcd7af"]),
         ("bp-23f293b98c9d5570", ["73c62441ee23553fa50a2123d5d4e455", "rawclic-reviewed-0360", "rawclic-reviewed-0363"]),
         ("bp-ed9567d915d3e1af", ["rawclic-reviewed-0411"]),
-        ("bp-0bbfeb07da304c0c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad"]),
+        ("bp-0bbfeb07da304c0c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "a47790168efb56f28fb08efbbb7e65ec"]),
         ("bp-6266394c5017e628", ["1e2bfd8ca8755fa8abdeb44100d2b3ad"]),
         ("bp-48df3f130afafd5c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "rawclic-reviewed-0411", "rawclic-reviewed-0412"]),
         (

@@ -26462,6 +26462,18 @@ the separate silver entry is not changed.
 `Published CLIC archive, records 342, 1362, 2246, 2247, 2977 and 3914 <https://zenodo.org/records/24278693>`_.
 `BAT4EVER workbook, 3.Anode materials rows 221–223 <https://zenodo.org/records/12724733>`_.
 
+The nanowire inventory (3914) also reuses the native hydrogen fluoride
+plant for its separate etching reagent. The original study records
+142 kg of hydrogen fluoride per kilogram of nanowire, and the BAT4EVER
+workbook carries that amount to the European reagent market. The
+conversion keeps the reported compound mass. The study describes a
+water-based bath but does not state the HF concentration for that row.
+This approval does not validate the laboratory dose or estimate dilution
+water. The UVEK reference ends at the plant gate and omits final delivery.
+It does not change the silver nitrate proxy or waste treatment.
+`Li et al., silicon nanowire preparation and Table S10 <https://doi.org/10.1021/es4037786.s002>`_,
+`BAT4EVER workbook, 3.Anode materials row 220 <https://zenodo.org/records/12724732>`_.
+
 The formulas in rows 222 and 223 describe one 1.2275 kg silver nitrate
 purchase, not two additional reagents. A Guangdong design assessment
 reports a separate balance for saleable silver nitrate, including silver,
