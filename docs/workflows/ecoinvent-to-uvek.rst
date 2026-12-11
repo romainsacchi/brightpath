@@ -14596,23 +14596,38 @@ production-only copper, generic ferrous and electronic stocks to record
 the outgoing kilograms. The stocks do not add processing, disposal,
 delivery or an avoided virgin material credit. Their labels do not certify
 the grade or preparation of the scrap. The published masses, sorting
-utilities, existing aluminium handoff and the module's separate
-plastic waste remain unchanged. The complete cell and installation
-sorting inventories pass the UVEK 2025 replay and Premise's route to
-UVEK 2026. The module still needs a match for its plastic waste.
+utilities and existing aluminium handoff are preserved. The cell, module
+and installation inventories pass the UVEK 2025 replay and Premise's
+route to UVEK 2026.
 `Wickerts et al., revised supplement, Section S3.13 and Tables S32–S36 <https://acs.figshare.com/articles/journal_contribution/_/25551629>`_,
 `CLIC lithium-sulfur cell sorting <https://clic.psi.ch/datasets/shredding-and-sorting-cell-for-lis-battery/>`_,
 `CLIC lithium-sulfur module sorting <https://clic.psi.ch/datasets/shredding-and-sorting-module-for-lis-battery/>`_.
 
+The module's separated plastic (1205, exchange 6) is waste, not a
+recyclable output. Municipal incineration accounts for effectively all
+the original waste market's treatment. The scoped, medium-confidence
+helper buys one kilogram of UVEK consumer-electronics plastic treatment
+plus 0.05 tonne-kilometres of European lorry freight. This represents 50 km
+from sorting to the incinerator, a published scenario rather than a
+measured route. It adds neither transport of intact modules nor transport
+of residues after incineration. The waste mass is unchanged and the new
+link books a positive treatment service. The approval applies only to
+this exact exchange.
+`Doka, waste incineration boundary <https://www.doka.ch/13_II_WasteIncineration.pdf#page=15>`_,
+`WRAP, mixed plastics treatment scenarios, Table 3.6.4 <https://www.eco-conception.fr/data/sources/users/8/lca-of-management-options-for-mixed-waste-plastics.pdf#page=21>`_.
+
 The archived copper waste market also appears in RAWCLIC's Chinese
 zinc-bearing residue treatment
-(4428, v1.0.0). The inventory records an outgoing copper treatment demand
-and documents substitution for co-produced sulfuric acid. The primary
-study distinguishes the copper system's solid waste and product. The
-treatment demand matches its solid waste quantity. The composition and
-receiving route still need confirmation.
+(4428, v1.0.0). Its outgoing exchange matches the 235.32 tonnes of solid
+waste from the copper system in Table S3, not the copper product or the
+separately listed slag returned to the kiln. Figure 1(b) shows a zinc
+residue loop but does not identify this quantity as part of that loop.
+Both the audit and Premise leave the exchange unresolved until the
+receiving treatment is known. The separate sulfuric acid credit is not
+part of this review.
 `RAWCLIC zinc and copper waste treatment <https://clic.psi.ch/datasets/treatment-of-zinc-and-copper-waste/versions/1.0.0/>`_,
-`Liu et al., supplementary Table S3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx>`_.
+`Liu et al., supplementary Table S3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx>`_,
+`Liu et al., Figure 1(b) <https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png>`_.
 
 The EPR pressure-vessel and switchgear inventories name the native nickel
 stock in their published SimaPro exchange metadata. The linked UVEK inventory

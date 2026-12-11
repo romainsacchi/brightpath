@@ -522190,24 +522190,174 @@
       }
     },
     "bp-bf98a46d0c5003d1": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 39},"identity": ["treatment of waste plastic, consumer electronics, municipal incineration","waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "a340fb4792420373bf0eabc94e842e7e2b2baedfd21d5bd41bf21629481ea89c","metadata_sha256": "36fc48e5fba0faafdf4503d316c51a1956290f1d162234eaf24a5b4c7670c79d","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 86,
+            "production": 1,
+            "technosphere": 39
+          },
+          "identity": [
+            "treatment of waste plastic, consumer electronics, municipal incineration",
+            "waste plastic, consumer electronics",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "a340fb4792420373bf0eabc94e842e7e2b2baedfd21d5bd41bf21629481ea89c",
+          "metadata_sha256": "36fc48e5fba0faafdf4503d316c51a1956290f1d162234eaf24a5b4c7670c79d",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 89,"production": 1},"identity": ["treatment of waste plastic, consumer electronics, open burning","waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "725804ea033ef7c498ff064f510a474fc8e09e7aa66fb837342dec512d5f4aaf","metadata_sha256": "57860a6dd2c77bb7f65a5c99b6cf993c15789bfad1ca1196cc5a56cdd6283707","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 89,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste plastic, consumer electronics, open burning",
+            "waste plastic, consumer electronics",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "725804ea033ef7c498ff064f510a474fc8e09e7aa66fb837342dec512d5f4aaf",
+          "metadata_sha256": "57860a6dd2c77bb7f65a5c99b6cf993c15789bfad1ca1196cc5a56cdd6283707",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 93,"production": 1,"technosphere": 46},"identity": ["treatment of waste plastic, consumer electronics, sanitary landfill, wet infiltration class (500mm)","waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "923e24dcf5751906af4dac84c0d7887e90f515f64c86a448324c57bb2b67c76d","metadata_sha256": "374b2389278c0f55647f77396af5875c66be1ef81e9ff04591c875d497e8d83a","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 93,
+            "production": 1,
+            "technosphere": 46
+          },
+          "identity": [
+            "treatment of waste plastic, consumer electronics, sanitary landfill, wet infiltration class (500mm)",
+            "waste plastic, consumer electronics",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "923e24dcf5751906af4dac84c0d7887e90f515f64c86a448324c57bb2b67c76d",
+          "metadata_sha256": "374b2389278c0f55647f77396af5875c66be1ef81e9ff04591c875d497e8d83a",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 2},"identity": ["treatment of waste plastic, consumer electronics, unsanitary landfill, wet infiltration class (500mm)","waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "02749a9e8ef978073aa343a0e27e13dc11bd63e0e24c3f01a3722ae63b916795","metadata_sha256": "175f315280a28b3bb6f5a9c1d7a7c24a85348915b0c1842dd6d1a01e163805fa","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 121,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste plastic, consumer electronics, unsanitary landfill, wet infiltration class (500mm)",
+            "waste plastic, consumer electronics",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "02749a9e8ef978073aa343a0e27e13dc11bd63e0e24c3f01a3722ae63b916795",
+          "metadata_sha256": "175f315280a28b3bb6f5a9c1d7a7c24a85348915b0c1842dd6d1a01e163805fa",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "waste treatment mix versus single method",
       "fingerprint": "7e67efd4dcfeed7d8c3f8a1cb2ffd0c83c2743652a095541269f96e7617db3aa",
-      "reason": "The ecoinvent market has nonzero exchanges for multiple waste-treatment methods. The UVEK candidate supplies one treatment method at a facility. The substitution would redirect the fractions assigned to other methods into that facility.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for waste plastic, consumer electronics","waste plastic, consumer electronics","RoW","kilogram"],"inventory_sha256": "e0ec042198994315634511768a28c7d668f7c595a9ed40a81f8e458d92c25f8b","metadata_sha256": "653059c45a2588acaf572244ffdb8f2e7bea5724f7eaaaa17ec752888cdcc6eb","reference_outputs": [[-1.0,true]]
+      "reason": "The module use has a verified municipal route and a separate, independently modelled delivery. No other foreground is approved. Do not assume the same route and waste intent for all uses of this market.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://acs.figshare.com/articles/journal_contribution/_/25551629 (Wickerts et al., Table S33, separate consumer-electronics plastic waste; other materials leave as scrap)",
+          "https://zenodo.org/records/24278693 (CLIC 1205, publication 4349, exchange 6)",
+          "Read-only inspection of exact 3.9 and 3.12 RoW market: municipal incineration is effectively the entire service, and all other routes are numerical residuals; both markets include inbound transport.",
+          "https://www.doka.ch/13_II_WasteIncineration.pdf#page=15 (incinerator gate, separate incoming transport)",
+          "https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=35 (municipal treatment of plastics separated from consumer electronics)",
+          "https://www.eco-conception.fr/data/sources/users/8/lca-of-management-options-for-mixed-waste-plastics.pdf#page=21 (WRAP Table 3.6.4, 50 km from sorting to incineration scenario)",
+          "https://www.epd-global.com/getfile.php/13217085-1741736358/EPDer/Byggevarer/NEPD-6365-5620_SAVE-VTR-150-K.pdf#page=6 (Nordic electronic equipment EPD, 50 km in a 16–32 t vehicle for waste transport as a cross-check)"
+        ],
+        "exchange_match": {
+          "amount": -0.4641056306738866,
+          "comment": null
         },
-        "target": {"exchange_counts": {"biosphere": 120,"production": 1,"technosphere": 20},"identity": ["Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration","Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "ae472d4c28fe66bafcdb81386fd35cb67ac0fe16d0da458acff74a333b56401c","metadata_sha256": "4a0a2ef7ab6e07b25caf8faf3396205f5a7967e768af0a273f4b806a69a4648c","reference_outputs": [[1.0,true]]
+        "fingerprint": "e0429de77fe19583f905dab8b8efbddf9a7c08b5b8ff450868d7af41537504c4",
+        "foregrounds": [
+          {
+            "code": "12d0888cfb9fbf87db4271a7e34cbee7",
+            "identity": [
+              "shredding and sorting, module, for LiS battery",
+              "shredded and sorted module components",
+              "GLO",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "Table S33 treats the separated module plastic as waste, distinct from the recyclable metal outputs. Both the exact 3.9 and 3.12 markets send effectively all of the waste to municipal incineration; the other paths have a combined share below one millionth. Use the UVEK consumer-electronics-plastic incinerator with its own plant and residue inventory. Add 50 km by a European 16–32 tonne lorry from sorting to the receiving plant as a public representative scenario, not the actual route. Keep the outgoing waste mass and book a positive treatment service. Do not add transport of intact modules to recycling, extra sorting, recovery credits, or repeat the native post-incineration residue transport. This does not authorize other uses of the market or establish the composition of the actual polymer mix.",
+        "recipe_id": "clic-wickerts-module-plastic-delivered-incineration",
+        "runtime_foreground_codes": {
+          "clic-a81fa8c12afc4903bc765afec28b0ac5": "12d0888cfb9fbf87db4271a7e34cbee7"
+        }
+      },
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for waste plastic, consumer electronics",
+            "waste plastic, consumer electronics",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "e0ec042198994315634511768a28c7d668f7c595a9ed40a81f8e458d92c25f8b",
+          "metadata_sha256": "653059c45a2588acaf572244ffdb8f2e7bea5724f7eaaaa17ec752888cdcc6eb",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 120,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration",
+            "Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "ae472d4c28fe66bafcdb81386fd35cb67ac0fe16d0da458acff74a333b56401c",
+          "metadata_sha256": "4a0a2ef7ab6e07b25caf8faf3396205f5a7967e768af0a273f4b806a69a4648c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
