@@ -12574,10 +12574,24 @@ Table S6. The anode plate and two Gansu nickel inventories reuse the
 existing links for the selected basic refractory and Euro VI heavy lorry
 proxies. Their separate stage quantities are verified from the published
 workbook. The anode plate study gives coke by mass and the workbook
-expresses it at an implied 18.6 MJ per kilogram. The coke energy basis,
-lime grade and three receiving waste treatments remain open.
+expresses it at an implied 18.6 MJ per kilogram. The existing coke
+approval preserves the published energy quantity, not a confirmed
+heating value for the actual coke.
+
+For the same nickel scrap route, Table S6 gives 55.33 kg of lime and
+16.27 kg of municipal waste per tonne of anode plate. A comparable
+Chinese nickel-scrap plant documents high-calcium quicklime for slag
+formation and desulfurization. Reuse native packed quicklime at the
+recorded product mass instead of the milled limestone introduced by
+the ecoinvent version migration. The grade and packaging are proxies.
+The study separates ordinary municipal waste from industrial hazardous
+waste and wastewater, and includes domestic-waste landfill in its
+model. Reuse the native Swiss sanitary landfill for that exact mixed
+waste mass, with no claim about the recycling plant's location or its
+actual receiver. The wastewater and hazardous waste remain unresolved.
 `Bai et al., primary nickel inventories, including Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
-`RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Zhejiang nickel-scrap plant assessment, Tables 4.3-1 and 4.3-6 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3024/site/attach/0/b8cf8aa5b40f476bb8cb4d7c98fc7184.pdf>`_.
 
 The Gansu GFEM and LEM nickel inventories (4721 and 4722) each
 carry two distinct packed-lime purchases. Bai et al. report one in

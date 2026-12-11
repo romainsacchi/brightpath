@@ -4097,6 +4097,40 @@ def test_shandong_domestic_waste_keeps_its_mass_at_sanitary_landfill(code, amoun
     assert converted["amount"] == -waste["amount"]
 
 
+def test_nickel_scrap_anode_keeps_lime_and_municipal_waste_separate():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    expected = {}
+    purchases = []
+    for key, name, product, amount in (
+        ("bp-aaad45c466e08242", "market for lime, packed", "lime, packed", 0.05533),
+        ("bp-64d27d9b41870b7d", "market for municipal solid waste", "municipal solid waste", -0.01627),
+    ):
+        (match,) = [
+            r for r in decisions[key]["native_alternative"] if r["foregrounds"][0]["code"] == "rawclic-reviewed-0407"
+        ]
+        owner = match["foregrounds"][0]
+        assert match["exchange_match"]["amount"] == amount
+        source_identity = (name, product, "RoW", "kilogram")
+        purchases.append(
+            {**dict(zip(audit.FIELDS, source_identity, strict=True)), "type": "technosphere", "amount": amount}
+        )
+        expected[tuple(match["target_witness"]["identity"])] = abs(amount)
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    raw = [
+        {**identity, "code": owner["code"], "exchanges": [{**identity, "amount": 1, "type": "production"}, *purchases]}
+    ]
+    source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    result = audit.execute_background_migration(
+        audit.document(raw, source), audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    assert {
+        tuple(e[field] for field in audit.FIELDS): e["amount"]
+        for e in result.value.data[0]["exchanges"]
+        if e["type"] == "technosphere"
+    } == expected
+
+
 def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_approved():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
     from brightpath.core.policies import MigrationPolicy
