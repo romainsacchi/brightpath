@@ -2961,6 +2961,21 @@ def reviewed_clic_endpoints():
     )
     calcination_heat_recipe = "clic-blast-furnace-gas-useful-heat"
     reviews = {
+        **{
+            rid: {
+                "target": _native(plant, "RER", "kilogram"),
+                "factor": 1,
+                "reason": (
+                    "Both reference outputs are positive kilograms. Only the scoped delivered alternative "
+                    "is approved for the original SHIFT6m purchase."
+                ),
+                "evidence": ["Exact ecoinvent 3.12 cutoff and UVEK 2025 reference output witnesses."],
+            }
+            for rid, plant in (
+                ("bp-cc4fa621316f7390", "Methylene diphenyl diisocyanate, at plant"),
+                ("bp-903a26e68845f1ff", "Polyols, at plant"),
+            )
+        },
         "bp-da9c91253514c468": {
             "target": _native("Pentane, at plant", "RER", "kilogram"),
             "factor": 1,
@@ -27158,6 +27173,70 @@ def reviewed_vanadium_oxygen():
     }
 
 
+def reviewed_shift_foam_precursors():
+    """Supply the two original European polymer-precursor purchases with delivery."""
+    freight = (
+        ("Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul", 130),
+        ("Transport, freight, rail", 240),
+        ("Transport, barge", 270),
+    )
+    common_evidence = [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (loopPHONE LP:Polyurethane production)",
+        "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 "
+        "(Annex I, European non-packaging supplier-to-factory freight)",
+        "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328)",
+    ]
+    cases = (
+        (
+            "bp-cc4fa621316f7390",
+            "clic-delivered-european-mdi",
+            "Methylene diphenyl diisocyanate, at plant",
+            "Methylene diphenyl diisocyanate",
+            "The original European rigid-foam proxy buys MDI by kilogram. Use the native European "
+            "MDI producer and add the default European supplier-to-factory freight scenario. "
+            "The European profiles use different production years and do not establish the archived "
+            "MDI's polymeric fraction. Keep the separate base resin inputs, pentane and waste.",
+            "https://www.isopa.org/documentation/ (European MDI eco-profiles)",
+        ),
+        (
+            "bp-903a26e68845f1ff",
+            "clic-delivered-european-polyol-unspecified",
+            "Polyols, at plant",
+            "Polyether polyol, chain length unspecified",
+            "The original SHIFT6m foam proxy buys generic European polyol. Its 3.8 provider uses "
+            "the same historic PlasticsEurope alkoxylation profile as the native polyol. The current "
+            "long-chain market label is not found in the published original. Restore the original "
+            "generic precursor choice and add default European delivery. This is not a supplier for "
+            "a specified long-chain or short-chain grade. Preserve the recorded positive input.",
+            "https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf "
+            "(Sections 2.1 and 2.2 distinguish the two grades)",
+        ),
+    )
+    return {
+        (rid, 4127): {
+            "recipe_id": recipe_id,
+            "reason": reason,
+            "evidence": [*common_evidence, reference],
+            "recipe": {
+                "name": f"{product}, delivered, European supplier proxy",
+                "reference product": product,
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native(plant, "RER", "kilogram"), "type": "technosphere", "amount": 1},
+                    *(
+                        {**_native(name, "RER", "ton kilometer"), "type": "technosphere", "amount": distance / 1000}
+                        for name, distance in freight
+                    ),
+                ],
+                "rationale": reason,
+                "evidence": [*common_evidence, reference],
+            },
+        }
+        for rid, recipe_id, plant, product, reason, reference in cases
+    }
+
+
 def reviewed_shift_pentane():
     """Keep the SHIFT6m foam proxy's exact n-pentane purchase and delivery boundary."""
     reason = (
@@ -27196,6 +27275,53 @@ def reviewed_shift_pentane():
                         {**_native(name, "RER", "ton kilometer"), "type": "technosphere", "amount": distance / 1000}
                         for name, distance in freight
                     ),
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    }
+
+
+def reviewed_canadian_matte_hydrogen_sulfide():
+    """Use the reviewed gas production model with a Canadian delivery proxy."""
+    reason = (
+        "The Canadian matte inventory explicitly purchases hydrogen sulfide by kilogram. Reuse the same "
+        "European plant-gate proxy as the other reviewed nickel routes and add road delivery on a "
+        "427 km Canadian domestic chemical freight scenario. The UVEK truck represents average heavy "
+        "road freight, not a measured carrier, gas origin, cylinder, return trip or packaging inventory. "
+        "Keep the exact purchased mass and the separate matte-processing inputs. No ecoinvent coefficients "
+        "are used in the helper."
+    )
+    evidence = [
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 244: 0.0053/3.2 kg purchased)",
+        "https://zenodo.org/records/24278693 (CLIC 3881, publication 6082, exchange 24)",
+        "https://www.canada.ca/en/environment-climate-change/services/managing-pollution/"
+        "fuel-life-cycle-assessment-model/methodology.html (Transport of chemicals to the end user; "
+        "427 km domestic truck scenario)",
+        "Reviewed UVEK-based hydrogen sulphide factory-gate recipe and exact UVEK heavy lorry inventory.",
+    ]
+    return {
+        ("bp-42413d0c0ab90f1f", 3881): {
+            "recipe_id": "clic-canadian-delivered-hydrogen-sulphide",
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Hydrogen sulphide, delivered to Canadian matte production, proxy",
+                "reference product": "hydrogen sulfide",
+                "location": "CA",
+                "unit": "kilogram",
+                "inputs": [
+                    {"recipe": "clic-hydrogen-sulphide-with-refinery-sulphur", "amount": 1},
+                    {
+                        **_native(
+                            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                            "RER",
+                            "ton kilometer",
+                        ),
+                        "type": "technosphere",
+                        "amount": 0.427,
+                    },
                 ],
                 "rationale": reason,
                 "evidence": evidence,
@@ -27588,6 +27714,8 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_tomago_lining_recycling(),
         **reviewed_vanadium_oxygen(),
         **reviewed_shift_pentane(),
+        **reviewed_shift_foam_precursors(),
+        **reviewed_canadian_matte_hydrogen_sulfide(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

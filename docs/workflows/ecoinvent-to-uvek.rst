@@ -10385,21 +10385,20 @@ for at most 0.06% of the matched background-demand scores across 16
 EF 3.1 indicators. Substituting the full supplier changes those
 scores by at most 1.4%. The screen excludes unmatched inputs and
 does not establish that the complete foreground scores are equivalent.
-Record 3881 still needs a delivery review. The workbook records a
-positive 1.656 g hydrogen sulfide input per kilogram of matte, but
-does not identify its supplier or route. Source-market freight alone
-reaches 2.5% of the matched land-use score, and replacing the whole
-supplier shifts the matched particulate matter score by about 5.3%.
-The Nickel Institute reference is a global summary of several routes
-and does not publish this Canadian matte-stage balance. Vale's
-operating report lists hydrogen sulfide as a consumable at the
-Long Harbour hydrometallurgical refinery, which is not evidence of
-reagent delivery to the workbook's matte smelting stage. Do not borrow
-that plant's logistics or assume on-site supply for record 3881.
+For record 3881, the workbook records 1.65625 g of purchased hydrogen
+sulfide per kilogram of matte. The factory-gate helper alone would omit
+freight that reaches 2.5% of the matched land-use score. This exchange
+instead uses the same production model with 427 km of road delivery,
+the Canadian Fuel LCA Model's domestic chemical freight scenario.
+The calculation adds 0.427 tonne-kilometres per kilogram of gas using
+native UVEK heavy freight. It preserves the purchased mass and represents
+delivery, not the actual plant, vehicle, cylinder, or return journey.
+The production inputs still represent the reviewed European proxy.
+No coefficients from ecoinvent enter the helper.
 `BAT4EVER workbook, sheet 0.Ni, rows 153, 244 and 388 <https://zenodo.org/records/12724733>`_,
 `RAWCLIC workbook, sheet PR11_NiSO4_World, rows 113 and 191 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Nickel Institute nickel sulphate life-cycle summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_,
-`Vale Base Metals, Voisey's Bay technical report, section 14.3.4 <https://valebasemetals.com/wp-content/uploads/2026/03/Voiseys-TRS-2026-V12-website.pdf>`_.
+`Canadian Fuel LCA Model, chemical transport to end users <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_.
 
 The sodium salt also uses native European dichloromethane for its
 extraction solvent. Four other inventories use the same plant for
@@ -15648,6 +15647,23 @@ polyurethane manufacturing and other inputs stay as published.
 `Original SHIFT6m inventory, LP:Polyurethane production <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `EU Product Environmental Footprint, Annex I, default freight <https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46>`_.
 
+The same SHIFT6m rigid-foam proxy buys 0.616 kg of MDI and 0.386 kg of
+generic European polyol. The current long-chain polyol label differs
+from the original supplier. BrightPath restores the legacy generic
+polyether polyol model and uses the native European MDI producer.
+Both helpers add the same European default delivery legs as pentane.
+They preserve the original masses and do not claim a particular grade
+or the actual factory's supply chain. The 0.020 kg of production scrap
+remains blocked. Both the original and current waste markets include
+incineration, landfill and uncontrolled disposal. The UVEK building-disposal
+bundle adds demolition, which is outside this foreground's boundary. The
+German block-foam declaration describes recycling for clean production scrap
+and models incineration as a worst case. It does not establish the treatment
+mix for the SHIFT6m proxy.
+`Original SHIFT6m inventory, LP:Polyurethane production <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`ISOPA polyether polyol eco-profile, Sections 2.1 and 2.2 <https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf>`_,
+`IVPU block-foam environmental product declaration, Section 3.3 <https://uegpu.de/fileadmin/downloads/content_nachhaltiges_bauen/EPD_2022_09_21_PU-Daemmplatten_aus_Blockschaumstoff_englisch.pdf#page=5>`_.
+
 The SHIFT6m OLED precursor inventory (4059) uses 0.9921 kg of
 aluminium sulfate under an active-salt market label. A published
 Alq3 recipe reports 25 g of aluminium sulfate hexadecahydrate,
@@ -20631,6 +20647,25 @@ The native basket is not specific to surface-mount or RoHS components.
 `A100 source workbook, UPR rows 637–644 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
 `FOEN electronics inventory, Tables 8.4-19 and 8.4-61 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
 
+Two other A100 components do not inherit those approvals. UPR row 583
+specifies four RoHS surface-mount coils at 1.785 g each, which confirms
+the archived 7.14 g. The separate background-equivalent quantity in
+the workbook is not the physical component count. The UVEK ring-core
+inventory includes lead and does not verify the surface-mount coil
+design. Its unspecified inductor is an equal-weight mix of two chip
+types and the same ring-core choke, not a surface-mount production mix.
+Row 596 is one metal-bodied quartz oscillator of about 1 g, not an
+unspecified passive component. The exact UVEK catalog has no oscillator
+reference. A public parts declaration for a different 0.82 g metal-lid
+oscillator includes both the quartz resonator and an active silicon die,
+as well as an alumina housing and a metal lid. It is a screening candidate
+for the material composition, not a verified match or an inventory of
+component manufacture. Both exchanges remain open, with the separate
+soldering and assembly electricity unchanged.
+`A100 workbook, coil and quartz rows 582–597 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`FOEN, ring-core and unspecified inductor inventories, Tables 8.4-53 and 8.4-55 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=237>`_,
+`Micro Crystal, MCSO material declaration, option 2 <https://www.microcrystal.com/fileadmin/Media/Products/MHzClockOSC/App.Manual/MCSO_App-Manual.pdf#page=14>`_.
+
 The A100 main circuit board uses the native bare lead-free surface-mount
 board at the original area of 105 cm². This covers board fabrication,
 not the separately modelled components and soldering. The UVEK board
@@ -22036,6 +22071,30 @@ does not establish an acceptable replacement. Keep both links open.
 `Pangang industrial injection trials <https://www.gtft.cn/article/id/1e30ddc3-e474-4843-a0f2-a6f97e6de370>`_,
 `Pangang injection trial examples and grades <https://patentimages.storage.googleapis.com/93/ce/e5/082a774a3f68b1/CA2849151C.pdf#page=7>`_,
 `FOEN solid-fuel inventory, Chinese coal supply <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=59>`_.
+
+Three other records use the same Chinese hard-coal label, but the steam-coal
+approval does not carry over. The Chinese vanadium-bearing magnetite record
+(1414) actually represents blast-furnace hot metal. Its coal row cites the
+European iron and steel reference, which lists coal in the tuyère-injection
+section, separately from coke and stove fuels. This identifies the likely
+role of the modelled purchase, not its grade or a measured Chinese blend.
+
+The ferronickel workbook (4723) has one 1.2 kg coal purchase and a separate
+coke input. Industrial descriptions identify anthracite as a reductant
+in ferronickel production. The workbook does not distinguish reductant
+coal from any coal used as fuel. The metallurgical silicon workbook (4929) records
+2.14286 kg of coal alongside other carbon materials in an electrically
+heated reduction furnace. Published silicon studies distinguish reductant
+coal from fuel coal by ash and reactivity. Neither workbook confirms the
+grade and supply needed for a replacement. Keep the original masses and
+separate coke inputs. Using a fuel combustion inventory would add a process
+that these exchanges do not request.
+`CLIC Chinese blast-furnace inventory and modelling notes <https://clic.psi.ch/datasets/vanadium-bearing-magnetite-production/versions/1.0.0/>`_,
+`European iron and steel reference, Table 6.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf>`_,
+`RAWCLIC ferronickel workbook, PR8 row 11 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Nickel Institute, laterite smelting and reduction <https://nickelinstitute.org/en/blog/2024/august/nickel-industry-part-2-processing-nickel-laterites-and-smelting>`_,
+`RAWCLIC silicon workbook, PR1 rows 31–40 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
+`Technical comparison of power coal and silicon reductant <https://www.sciencedirect.com/science/article/abs/pii/S001623612401891X>`_.
 
 The same test does not support applying the supplier across other
 unreviewed coal uses. In the Chinese coal-production inventory (4590),
@@ -34796,13 +34855,17 @@ for the separate coal purchase in the sintering charge, 0.01310 kg per
 kilogram of slag. The study describes blending coal and coke into the
 sinter feed, and the workbook lists coke separately. The second coal
 purchase follows the iron-ore charge later in the workbook and is
-not approved by this decision. Both recorded doses and all foreground
+not approved by this decision. The published summary combines coal
+across the chain per kilogram of vanadium pentoxide. It cannot verify
+the grade or use of the second exchange per kilogram of vanadium slag.
+Both recorded doses and all foreground
 emissions stay unchanged. For the matched positive background inputs,
 the single substitution changes the climate score by 0.72%, water use
 by 9.2%, and particulate matter formation by 20.5%. This is not a
 comparison of complete slag inventories.
 `RAWCLIC vanadium workbook, PR3_V2O5_CN_PanSteel rows 30–43 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
-`Chen et al., sintering and blast-furnace stages <https://doi.org/10.1016/j.jclepro.2015.03.076>`_.
+`Chen et al., sintering and blast-furnace stages <https://doi.org/10.1016/j.jclepro.2015.03.076>`_,
+`California Energy Commission, aggregated Pangang inventory, Table B-1 <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=110>`_.
 
 The sinter and pellet inventories (1412 and 1411) share a purchase
 of vanadium-bearing iron concentrate from a joint mining and

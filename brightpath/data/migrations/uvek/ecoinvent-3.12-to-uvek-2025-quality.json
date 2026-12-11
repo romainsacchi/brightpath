@@ -188015,6 +188015,34 @@
         }
       ],
       "reason": "Four reviewed nickel inventories buy generic gaseous hydrogen sulfide by mass. Reuse the existing European plant proxy with recovered refinery sulfur and preserve the full purchased quantity. The proxy differs in sulfur allocation, hydrogen supply, and geography, and does not include delivery of the finished gas. At the four recorded doses, the omitted source-market freight is at most 0.06% of matched background-demand scores across 16 EF 3.1 indicators, and the net supplier substitution changes those scores by at most 1.4%. This is a partial screen, not a full foreground comparison. Do not use this proxy for CLIC 3881, where final delivery alone reaches 2.5% for land use and the workbook does not establish a delivery or on-site basis.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 244: 0.0053/3.2 kg purchased)",
+            "https://zenodo.org/records/24278693 (CLIC 3881, publication 6082, exchange 24)",
+            "https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html (Transport of chemicals to the end user; 427 km domestic truck scenario)",
+            "Reviewed UVEK-based hydrogen sulphide factory-gate recipe and exact UVEK heavy lorry inventory."
+          ],
+          "exchange_match": {
+            "amount": 0.00165625,
+            "comment": "Source 0.Ni!A244; published amount 0.00165625 kilogram. Published formula: =0.0053/3.2. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "b4a8e8dcf11cf485648fb4c80a8e3940c558cbd72b0103207a734fde69006d18",
+          "foregrounds": [
+            {
+              "code": "d53c17875f585cbbaf007a2f2557775c",
+              "identity": [
+                "nickel matte production, nickel-cobalt sulphide and nickel sub materials, supply sensitivity, low case",
+                "nickel matte",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Canadian matte inventory explicitly purchases hydrogen sulfide by kilogram. Reuse the same European plant-gate proxy as the other reviewed nickel routes and add road delivery on a 427 km Canadian domestic chemical freight scenario. The UVEK truck represents average heavy road freight, not a measured carrier, gas origin, cylinder, return trip or packaging inventory. Keep the exact purchased mass and the separate matte-processing inputs. No ecoinvent coefficients are used in the helper.",
+          "recipe_id": "clic-canadian-delivered-hydrogen-sulphide"
+        }
+      ],
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -396635,14 +396663,81 @@
       }
     },
     "bp-903a26e68845f1ff": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "missing market delivery",
-      "fingerprint": "11d79f31d3242c786f16414cfdb4b4a3ff21a11b5c6f316779e44f9e486bf8b4",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "fingerprint": "a3a7d623e31adb9b753d4a4daa539555f9aff2baeb1571faf8037f17da6d8fa1",
+      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage. The base substitution remains blocked. Only the exact SHIFT6m purchase uses a delivered alternative.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (loopPHONE LP:Polyurethane production)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 (Annex I, European non-packaging supplier-to-factory freight)",
+            "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328)",
+            "https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf (Sections 2.1 and 2.2 distinguish the two grades)"
+          ],
+          "exchange_match": {
+            "amount": 0.386,
+            "comment": "Mapping disposition: proxy. Source provider: market for polyol | polyol | RER; target ecoinvent 3.12: market for polyether polyols, long chain | polyether polyols, long chain | RER."
+          },
+          "fingerprint": "205cb7f94aff5c62f01c5acc7ba1f9da4b1dadab7cba0ce0322009ead0c926f8",
+          "foregrounds": [
+            {
+              "code": "6f7e0d2f2700552590b875fc2e2d2cc7",
+              "identity": [
+                "polyurethane production",
+                "polyurethane",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m foam proxy buys generic European polyol. Its 3.8 provider uses the same historic PlasticsEurope alkoxylation profile as the native polyol. The current long-chain market label is not found in the published original. Restore the original generic precursor choice and add default European delivery. This is not a supplier for a specified long-chain or short-chain grade. Preserve the recorded positive input.",
+          "recipe_id": "clic-delivered-european-polyol-unspecified"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for polyether polyols, long chain","polyether polyols, long chain","RER","kilogram"],"inventory_sha256": "bca8a9881c3d541e7e2c14f7922bd425e7b21f4a3a314562c91cca55a29d6f77","metadata_sha256": "01e4d5c51c14017654194fdb2133152a6342abb787cd5e2fa637b9f763e581fe","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for polyether polyols, long chain",
+            "polyether polyols, long chain",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "bca8a9881c3d541e7e2c14f7922bd425e7b21f4a3a314562c91cca55a29d6f77",
+          "metadata_sha256": "01e4d5c51c14017654194fdb2133152a6342abb787cd5e2fa637b9f763e581fe",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 138,"production": 1,"technosphere": 8},"identity": ["Polyols, at plant","Polyols, at plant","RER","kilogram"],"inventory_sha256": "cb409ca8e9e5222164fefef05d14d4d44407d2bbf2c1b1dc99eff947026f4d34","metadata_sha256": "fd53ff5024b91cae60eecb2234ad8296fc134a4a33f9ab816dafd30fe840dabc","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 138,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Polyols, at plant",
+            "Polyols, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "cb409ca8e9e5222164fefef05d14d4d44407d2bbf2c1b1dc99eff947026f4d34",
+          "metadata_sha256": "fd53ff5024b91cae60eecb2234ad8296fc134a4a33f9ab816dafd30fe840dabc",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -553924,14 +554019,81 @@
       }
     },
     "bp-cc4fa621316f7390": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "missing market delivery",
-      "fingerprint": "2af36563d10d3cf9ac892376a7c05e0efa00b61817f826c8304a3f97c383a839",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "fingerprint": "6355d6771db19132d1cd93b7339f5788390de5aeb602387571399c67489e96f9",
+      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage. The base substitution remains blocked. Only the exact SHIFT6m purchase uses a delivered alternative.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (loopPHONE LP:Polyurethane production)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 (Annex I, European non-packaging supplier-to-factory freight)",
+            "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328)",
+            "https://www.isopa.org/documentation/ (European MDI eco-profiles)"
+          ],
+          "exchange_match": {
+            "amount": 0.616,
+            "comment": "Mapping disposition: exact. Source provider: market for methylene diphenyl diisocyanate | methylene diphenyl diisocyanate | RER; target ecoinvent 3.12: market for methylene diphenyl diisocyanate | methylene diphenyl diisocyanate | RER."
+          },
+          "fingerprint": "4fdd4b84a135f591e816c6a4b8d6cec721102830c27c66ca7777b4869c9ee3d2",
+          "foregrounds": [
+            {
+              "code": "6f7e0d2f2700552590b875fc2e2d2cc7",
+              "identity": [
+                "polyurethane production",
+                "polyurethane",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original European rigid-foam proxy buys MDI by kilogram. Use the native European MDI producer and add the default European supplier-to-factory freight scenario. The European profiles use different production years and do not establish the archived MDI's polymeric fraction. Keep the separate base resin inputs, pentane and waste.",
+          "recipe_id": "clic-delivered-european-mdi"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for methylene diphenyl diisocyanate","methylene diphenyl diisocyanate","RER","kilogram"],"inventory_sha256": "6a12c1efa24c17f6029487d4d9dd046238f25fb78b43293c52d0cb77a5573d69","metadata_sha256": "e55362958206502f41ebfeba535431356c9221f2acfba28c1d88b227150d17bb","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for methylene diphenyl diisocyanate",
+            "methylene diphenyl diisocyanate",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "6a12c1efa24c17f6029487d4d9dd046238f25fb78b43293c52d0cb77a5573d69",
+          "metadata_sha256": "e55362958206502f41ebfeba535431356c9221f2acfba28c1d88b227150d17bb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Methylene diphenyl diisocyanate, at plant","Methylene diphenyl diisocyanate, at plant","RER","kilogram"],"inventory_sha256": "13dab75178eb71ef48da7a0c567884e71b45e13f8a4d51905d8b268791c2febe","metadata_sha256": "5c0fc3110bc50f98f98a7ef22c2154410889be7972cd7f1efa4105548c8c991e","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 137,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Methylene diphenyl diisocyanate, at plant",
+            "Methylene diphenyl diisocyanate, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "13dab75178eb71ef48da7a0c567884e71b45e13f8a4d51905d8b268791c2febe",
+          "metadata_sha256": "5c0fc3110bc50f98f98a7ef22c2154410889be7972cd7f1efa4105548c8c991e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
