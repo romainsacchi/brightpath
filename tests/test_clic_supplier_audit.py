@@ -2583,6 +2583,46 @@ def test_genesis_chlorine_split_uses_the_same_plant_gate_suppliers_in_audit_and_
             ("Chlorine, liquid, production mix, at plant", 87.84303200572909),
             ("Hydrochloric acid, 30% in H2O, at plant", 1781.460645),
         ]
+        changed = {
+            **data,
+            "exchanges": [production, {**demand, "amount": 1781.5}],
+        }
+        outside = audit.document([changed], source)
+        blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+        assert not blocked.succeeded and blocked.value is outside
+
+
+@pytest.mark.parametrize(
+    "suffix",
+    ["", ", post, pipeline 200km, storage 1000m"],
+)
+def test_genesis_acid_exception_keeps_the_original_delivered_supply_for_gas_power(suffix):
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-91b9cff76b3562bb"]
+    identity = {
+        "name": f"electricity production, at natural gas-fired combined cycle power plant{suffix}",
+        "reference product": "electricity, high voltage",
+        "location": "RER",
+        "unit": "kilowatt hour",
+    }
+    demand = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        "amount": 1.4525e-5,
+        "type": "technosphere",
+    }
+    foreground = {
+        **identity,
+        "code": "gas-power",
+        "exchanges": [{**identity, "type": "production", "amount": 1}, demand],
+    }
+    source = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    result = audit.execute_background_migration(
+        audit.document([foreground], source), audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert converted["exchanges"][1]["name"] == helper["name"]
+    assert converted["exchanges"][1]["amount"] == demand["amount"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-delivered-european-hydrochloric-acid"
 
 
 def test_magnetite_runtime_restores_gas_and_slag_stock_without_touching_coke_or_heat():

@@ -401124,6 +401124,7 @@
           ]
         }
       },
+      "preserve_base_for_other_foregrounds": true,
       "reason": "Both references supply hydrochloric acid by kilogram of active HCl in a 30% aqueous solution. The native European production mix uses Mannheim and direct synthesis, with different treatment of industrial by-production. Use the European Product Environmental Footprint road, rail and barge scenario to deliver the full solution mass. This keeps the active chemical amount and includes the water once in transport. Exact grades, routes and shares vary.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for hydrochloric acid, without water, in 30% solution state","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "d100bd29bf6e33ed64dfca521037df5758afc09fcffea6774d85101eb108720b","metadata_sha256": "d1d45b77e27817dc9239ebbc147fc6a1cf843ba82c51b8e2d12d16129ab8d635","reference_outputs": [[1.0,true]]

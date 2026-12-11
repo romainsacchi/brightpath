@@ -16590,7 +16590,10 @@ of active acid and 87.84 kg of liquid chlorine per modelled pack, retaining
 the recorded total. Both use existing European plant-gate UVEK supplies.
 No finished-product freight is added. The chlorine link preserves the
 published germanium proxy and does not validate the underlying refining
-model or infer the route from acid stoichiometry.
+model or infer the route from acid stoichiometry. The plant-gate acid
+exception does not revoke the existing delivered-acid approval for
+other foregrounds. Both European combined-cycle inventories (52 and 53)
+still use the delivered supply at their recorded 0.000014525 kg per kWh.
 `GENESIS workbooks, Battery Li-S rows 28–31 and 59–74 <https://zenodo.org/records/8250228>`_,
 `Deng et al., supplementary graphene-sulfur and thiosulfate inventories, Tables S7 and S9 <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
 `USITC, sodium thiosulfate manufacturing process <https://www.usitc.gov/publications/701_731/pub2358.pdf#page=38>`_,
