@@ -3383,6 +3383,63 @@ def test_magnetite_runtime_restores_gas_and_slag_stock_without_touching_coke_or_
     assert {e["name"]: e["amount"] for e in foreground["exchanges"] if e["name"] in expected} == expected
 
 
+@pytest.mark.parametrize(
+    ("consumer_id", "original_hub", "corrected_hub"),
+    [
+        (
+            1412,
+            {("coke production", "coke", loc, "megajoule") for loc in ("RoW", "US")},
+            {("coke production", "coal gas", loc, "megajoule") for loc in ("RoW", "US")},
+        ),
+        (
+            1414,
+            {("coke production", "coke", loc, "megajoule") for loc in ("RoW", "US")},
+            {("coke production", "coal gas", loc, "megajoule") for loc in ("RoW", "US")},
+        ),
+        (
+            1414,
+            {("market for blast furnace slag", "blast furnace slag", loc, "kilogram") for loc in ("RoW", "US")},
+            {("blast furnace slag, Recycled Content cut-off", "blast furnace slag", "GLO", "kilogram")},
+        ),
+    ],
+)
+def test_reviewed_coke_and_slag_exchanges_bypass_the_old_hub_suppliers(consumer_id, original_hub, corrected_hub):
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    archived_product = next(iter(original_hub))[1]
+    (review,) = [
+        entry
+        for entry in proof["background_supplier_corrections"]
+        if entry["links"][0]["consumer_id"] == consumer_id and entry["archived_identity"][1] == archived_product
+    ]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    amount = review["archived_amount"]
+    exchange = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": amount,
+    }
+    dataset = {
+        **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+        "code": owner["code"],
+        "exchanges": [exchange],
+    }
+    source = audit.TechnosphereProfile("ecoinvent", "3.9", "cutoff")
+    profile = audit.BackgroundContext(source, audit.BiosphereProfile("ecoinvent", "3.9"))
+    provider = audit.PackageCatalogProvider()
+
+    def check_hub(expected):
+        _, lifted = audit.lift_scoped_exchanges(profile, dataset, provider)
+        assert {identity for _, identity in lifted} == expected
+        assert sum(ex["amount"] for exchanges in lifted.values() for ex in exchanges) == pytest.approx(amount)
+
+    check_hub(original_hub)
+    assert len(prepare_clic_foregrounds([dataset], source)) == 1
+    check_hub(corrected_hub)
+
+
 def test_beryllium_ore_haul_counts_the_full_payload_in_runtime():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 

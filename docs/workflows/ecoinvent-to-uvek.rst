@@ -7926,6 +7926,38 @@ link open for a suitable chemical-grade supply.
 `Canadian Fuel LCA model, paired nutrient accounting <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_,
 `Zhang et al., inventory_chemical row 64 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
 
+A Chinese crystallization process demonstrates that purified wet-process
+acid and ammonia can yield diammonium hydrogen phosphate with a reported
+assay of 99.6–100.2%. The one-mole balance needs 0.742 kg of active
+phosphoric acid and 0.258 kg of anhydrous ammonia per kilogram of salt
+before losses. UVEK's closest phosphoric acid record counts active acid,
+so do not divide its input by 0.85 again.
+
+The Dazhou plant design distinguishes higher-grade acid from industrial
+acid. At 50,000 tonnes of annual diammonium output over 330 days, the
+line's 31.589 tonnes per day of returned steam condensate equate to
+0.208 kg per kilogram of product. This measures the modeled condensate
+return, not the full steam demand. The 8.244 cubic metres per day of
+scrubber water equate to 0.0544 L per kilogram. The plant plans to reuse
+it in phosphate fertiliser when that line runs and otherwise treat it.
+The separate cooling-water circuit recirculates and is not a freshwater
+withdrawal. Project electricity is reported jointly across three
+products. Recovered heat from sulphuric acid production normally supplies
+the steam, with gas equipment used as backup.
+
+A UVEK-only sensitivity screen gave 1.60 kg CO₂-eq per kilogram for the
+two reactants alone and 1.68–1.83 with the design condensate return
+used to estimate heat supplied by a fossil proxy and shared electricity either
+allocated by product mass or assigned entirely to this line. These are
+screening cases, not a complete inventory or a bound on actual
+production. Keep record 1410 unresolved until the higher-grade acid
+burden, recovered-steam allocation and phosphate-bearing discharges
+are represented. Neither the fertiliser helper nor the reactants-only
+estimate substitutes for the finished reagent.
+`Hubei Xingfa process and assay, Table 4 <https://patentimages.storage.googleapis.com/47/73/d7/f7441d36e3a870/CN111498821A.pdf#page=9>`_,
+`Dazhou environmental report, Sections 3.5 and 4.2 and Table 4.2.4-6 <https://sthjj.dazhou.gov.cn/uploadfile/13/Attachment/2968acbb67.pdf>`_,
+`Weidun plant account of low-pressure steam recovery <https://m.fx361.com/news/2022/0401/14936403.html>`_.
+
 The two eucalyptus ethanol variants also use the native loose
 hydrated lime at the archived 0.0677 kg per kilogram of ethanol.
 The publication lists the dose and refers to the 2002 NREL
@@ -10923,6 +10955,27 @@ runtime route until those dependencies and the product grade are resolved.
 `Zhuhai assessment, carbonate precipitation and sulfate recovery <https://ssthjj.zhuhai.gov.cn/attachment/0/438/438396/3924186.pdf#page=101>`_,
 `Jinchuan assessment, Table 2.1-11 and section 2.1.10.6 <https://sthj.gansu.gov.cn/sthj/c105990/202408/173973026/files/6c960e8268b64200b969088fa6d5e013.pdf#page=82>`_,
 `BAT4EVER workbook, 0.Co rows 208–230 and 266–288 and 0.Precursors rows 189, 523 and 573 <https://zenodo.org/records/12724732>`_.
+
+The Kokkola operating permit gives a European route that precipitates
+carbonate from an on-site cobalt solution and packages the products.
+The extraction line makes both sulfate and chloride solutions. The
+permit does not identify which feeds the carbonate line or report that
+line's output and utilities. The battery-materials department recovers
+ammonia from process wastewater. The limit of 6,000 kg per year covers
+cobalt plus nickel from the site at the inlet to the neighbouring
+Boliden treatment ponds. It is neither a carbonate-line load nor a
+direct discharge to water.
+
+Quzhou independently confirms gas-fired drying of cobalt carbonate
+before the separate electric calcination to cobalt oxide. Its 2018
+output table reports zero marketable carbonate against a 1,000-tonne
+permit figure expressed as contained cobalt. Neither the permit
+capacity nor the oxide output can serve as measured carbonate output
+for allocating the dryer or shared treatment inputs. Use these
+filings to distinguish the industrial processes, not to fill missing
+exchange amounts.
+`Kokkola environmental permit 278/2021, p. 12 and condition 2 <https://ylupa.avi.fi/api/v1/documents/attachment/11189361#page=12>`_,
+`Quzhou assessment, 2018 output and carbonate finishing <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3060/site/attach/0/48bd1776d29d4d41bef6307a2735fe9d.pdf#page=54>`_.
 
 The Guizhou refinery design gives a second route from cobalt sulfate,
 using ammonium bicarbonate. UVEK has both named reagents. The design's
@@ -24584,12 +24637,19 @@ Do not turn the input into a landfill demand. The diagram does not
 identify the dust composition or collection point, and industry guidance
 distinguishes electrolysis gas-cleaning dust from recycled anode carbon.
 The same diagram records an asphalt input for the anode binder. It
-does not establish its grade. Neither the archived paving mix nor
-refinery bitumen is a verified replacement for this use. Both exact
+does not specify the binder grade, but China's pre-baked anode
+energy-standard annex identifies coal-tar pitch at this same forming
+stage. A contemporaneous Chinese plant study also describes melted
+coal-tar pitch mixed with calcined coke. The recorded 0.15 kg per
+kilogram of green pressing is consistent with that binder use, not
+with a paving mix. Neither mastic asphalt nor refinery bitumen is
+a verified replacement. Both exact
 exchanges stay blocked, as does the electrolysis exchange that labels
 magnesium fluoride as magnesium sulfate.
 `RAWCLIC aluminium workbook, PR9_Al_CN rows 113–126 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Yang et al., Figure 1 and section 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`__,
+`Chinese pre-baked anode energy-standard draft, Annex A.1 <https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6>`_,
+`Zhengzhou plant study, anode forming description <https://www.sciencedirect.com/science/article/abs/pii/S1309104219304623>`_,
 `Environment and Climate Change Canada, anode manufacture and aluminium reduction <https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html>`_.
 
 The same eight anode-paste inventories also buy pitch at the rates in
@@ -24624,6 +24684,76 @@ The water diagram uses recycled process water for pitch cooling. The
 steam balance and the separation of pitch-specific and joint burdens
 still need reconciliation.
 `Xinhe coal-tar distillation assessment, Tables 4.1-1 and 4.3-1 to 4.3-3, Figures 4-3-2 and 4-3-3 and section 4.4.1.1 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf>`_.
+
+The separate Zhanjiang design documents the finishing stage. It takes
+1.535 kg of soft coal-tar pitch per kilogram of finished pitch and
+also outputs 0.4605 kg of anthracene oil and 0.0745 kg of flash oil.
+The three outputs reconcile with the soft pitch charge. At full design
+capacity the stage uses 0.0972 normal cubic metres of coke-oven gas,
+0.068 kWh of electricity and 0.448 kg of steam per kilogram of pitch
+before allocating burdens. Use the annual steam mass in Table 3.13-1,
+not the conflicting volume label in Table 3.6-1. These are stage totals,
+not a finished-pitch inventory. A later public filing confirms that the
+stage has operated since 2019 and is fed by the onsite tar distillation
+plant. Connecting the two stages requires the upstream soft-pitch
+balance and its share of joint burdens. Raw coal tar cannot replace
+soft pitch by mass, and the Xinhe integrated fuel inventory cannot be
+added to this finishing stage.
+`Zhanjiang modified-pitch assessment, Tables 3.6-1 and 3.13-1 <https://gdee.gd.gov.cn/protect/P0201803/P020180301/P020180301344824052570.pdf#page=60>`_,
+`Zhanjiang subsequent site filing, project background <https://www.zhanjiang.gov.cn/attachment/0/86/86700/1578423.pdf#page=6>`_.
+
+The 2025 operating figures connect those stages. The tar plant
+processed 251,275 tonnes of coal tar and reported 199,146 tonnes of
+heavy oil, of which the finishing stage used 171,448 tonnes. It
+produced 118,892 tonnes of finished pitch and 54,978 tonnes of
+anthracene oil. The published product totals fall about 2.3% short of
+tar charged upstream, and the reported finishing outputs exceed its
+heavy oil input by 1.4%. These annual records provide a feedstock and
+coproduct check. They are not closed process balances. The same filing
+reports mixed blast-furnace and coke-oven gas and several steam
+pressures for the site, which also makes phthalic anhydride. Do not
+assign those combined utilities to the pitch line or combine them
+with its earlier coke-oven-gas-only design without reconciling the
+boundaries.
+`Zhanjiang 2026 assessment, Tables 2.4-2 to 2.4-5 <https://www.zhanjiang.gov.cn/attachment/0/288/288683/2226926.pdf#page=94>`_.
+
+The integrated Henan Haixing design covers both tar distillation and
+pitch finishing in one plant. Its process balance reconciles 306,428
+tonnes of feed and auxiliaries to 300,258 tonnes of product streams
+and 6,170 tonnes of residues and process gas. This is not a sales
+balance. The process balance lists 153,450 tonnes of modified pitch,
+but the product plan lists 76,725 tonnes and a separate fuel-oil
+product. The pitch softening point is 108–114 °C. As a screening
+scenario, allocating shared inputs by process product mass gives
+0.999 kg of coal tar and 1.402 MJ of coke-oven gas per kilogram of
+pitch. The sales plan's total is 300,000 tonnes, so using it as the
+mass denominator changes those shared inputs by less than 0.1%.
+That does not resolve which finishing burdens belong to pitch sold
+as a binder rather than pitch diverted to fuel blending. The gas
+total includes onsite steam generation. The steam is not an additional
+purchase. The plant treats and reuses phenol- and cyanide-bearing
+wastewater rather than discharging the untreated stream.
+
+The report gives two different electricity bases, equivalent to
+about 0.013–0.047 kWh per kilogram with this allocation. A screen with
+UVEK tar, gas and electricity plus IPCC combustion CO₂ gives
+1.13–1.15 kg CO₂-eq/kg across those two estimates. This covers the
+major material and energy inputs but is not a finished inventory.
+The plant sends 48,672 m³ per year to its own treatment plant. That
+is 0.162 L per kilogram of process products under the same screening
+allocation. The throughput includes cooling blowdown and is not a
+river discharge or a freshwater withdrawal. The treatment train
+extracts phenol, strips ammonia, treats the remaining water biologically
+and physically, and uses reverse osmosis before cooling-water reuse.
+The report routes the reverse-osmosis concentrate back to treatment
+and about 110 tonnes of sludge per year into the neighbouring coke
+oven's coal charge. Neither should be modeled as generic landfill or
+as an untreated release. The report does not establish how salts and
+metals leave the reuse loop or isolate the treatment utilities and
+reagents. Keep the supplier unapproved until the saleable pitch
+boundary and those burdens are resolved.
+`Henan Haixing assessment, Tables 3.2.2-1/8/13/14, 3.2.6-7, 3.2.7-1, 3.2.8-6, 3.4-2, 5.2.1-1 and Section 7.1.2 <https://www.baofeng.gov.cn/upload/files/2022/6/27105554699.pdf>`_,
+`IPCC, stationary combustion, coke-oven gas factor <https://www.ipcc-nggip.iges.or.jp/public/2006gl//pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18>`_.
 
 Eight regional RAWCLIC ingot-casting inventories send dross to a landfill
 market. Their published masses match the International Aluminium
@@ -35890,6 +36020,15 @@ market. BrightPath restores that handoff and preserves the signed
 Neither the separate hard coal nor the avoided industrial heat is
 changed.
 `Zhang et al., inventory_chemical rows 153–169 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
+
+The three legacy score-gap entries for solid coke in the US and RoW
+and the US blast-furnace slag market come from those same exchanges.
+Without preparation, each gas demand splits into US and RoW solid coke,
+and half of the slag handoff lands in the US market. With preparation,
+neither gas demand uses a solid-coke mapping and the complete slag
+amount goes to the cut-off stock. Count these three priority entries
+as resolved by exact foreground corrections, not as new general
+approvals. The RoW slag market still has other unresolved uses.
 
 The packed fireclay refractory remains open. UVEK makes the named
 material with packaging, but omits delivery to the customer. In the
