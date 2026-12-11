@@ -566227,6 +566227,50 @@
               ]
             ]
           }
+        },
+        {
+          "evidence": [
+            "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite formulas and density notes, rows 178 and 180)",
+            "https://d-nb.info/1265567972/34#page=8 (Roffeis et al., Table 2, 10.9 litres of molecular hydrogen per tandem module, separate carrier-gas entries)",
+            "https://zenodo.org/records/24278693 (CLIC records 339 and 351, exact exchange and panel dependency chain)"
+          ],
+          "exchange_match": {
+            "amount": 1.3385417005930154e-05,
+            "comment": "0.07078 kg/liter"
+          },
+          "foregrounds": [
+            {
+              "code": "0aca51ed1c95d8cfd50ff983bf96f000",
+              "identity": [
+                "PECVD of thin film layer, for perovskite",
+                "cell, perovskite, to sputter",
+                "DE",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The reviewed density correction establishes a gaseous hydrogen purchase. Reuse the European cracking hydrogen plant as a low-pressure supply proxy at the corrected amount. The original low-pressure market includes no delivery. The proxy uses one production route rather than the original mix and supplies no liquefaction or high-pressure service.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 137,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Hydrogen, cracking, APME, at plant",
+              "Hydrogen, cracking, APME, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "de5eaac322a41f0f511816f62f935a1e00164434d47b79bdc96e84dde17d3db4",
+            "metadata_sha256": "5540dda61c4eba2bea5d35e339b2adbf55670391ce8a4c24f08b6c0406a6671b",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The original 7N arsenic and synthetic diamond foreground inventories in Pallas et al., supplement S6, explicitly use European cracking-derived hydrogen per kilogram. CLIC copies link the hydrogen mass to the generic European market for low-pressure gas and carry older comments referring to liquid hydrogen. The native APME cracking hydrogen restores the study-specific supplier choice. The UVEK data vintage and waste modelling differ from the ecoinvent market, which combines several routes. Supplement S4 specifies the same cracking supplier for the hydrogen carrier in the MOVPE stage. Keep the separate gas demand.",

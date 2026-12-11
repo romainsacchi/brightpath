@@ -3827,6 +3827,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         72,
         74,
         338,
+        339,
         1136,
         1139,
         1204,
@@ -3892,7 +3893,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 162
+    assert len(reviews) == 163
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -5795,6 +5796,8 @@ def test_shandong_softened_water_reuses_the_exact_water_service_only_for_reviewe
 
 
 def test_perovskite_pecvd_hydrogen_approval_distinguishes_gas_and_liquid_rows():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
     rule_id = "bp-cf83bb724223e5b7"
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
@@ -5805,6 +5808,7 @@ def test_perovskite_pecvd_hydrogen_approval_distinguishes_gas_and_liquid_rows():
         entry
         for entry in audit.reviewed_native_alternatives(decision)
         if entry["foregrounds"][0]["code"] == "0aca51ed1c95d8cfd50ff983bf96f000"
+        and entry["exchange_match"]["comment"] == "0.08988 kg/m3"
     ]
     (reviewed_owner,) = scope["foregrounds"]
     gas = {**dict(zip(audit.FIELDS, source, strict=True)), **scope["exchange_match"], "type": "technosphere"}
@@ -5826,6 +5830,16 @@ def test_perovskite_pecvd_hydrogen_approval_distinguishes_gas_and_liquid_rows():
             "outside_foreground_scope",
             rule_id,
         )
+    (change,) = prepare_clic_foregrounds([owner], audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"))
+    assert change.details["consumer_publication"] == 4288
+    original_gas, unresolved, corrected = owner["exchanges"]
+    assert original_gas == gas and unresolved == liquid_rows[0]
+    assert corrected["amount"] == pytest.approx(1.3385417005930153e-05)
+    assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=corrected) == ("keep", rule_id)
+    assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=unresolved) == (
+        "outside_foreground_scope",
+        rule_id,
+    )
 
 
 def test_display_glass_restores_barium_and_dry_sodium_carbonate():

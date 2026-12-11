@@ -7599,31 +7599,38 @@ def test_hydrogen_migration_selects_each_reviewed_native_supplier():
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     alternatives = uvek_quality.reviewed_native_alternatives(decision)
     assert alternatives
-    scopes = [decision["foregrounds"][0], *(entry["foregrounds"][0] for entry in alternatives)]
-    expected = [
-        decision["witnesses"]["target"]["identity"],
-        *(entry["target_witness"]["identity"] for entry in alternatives),
+    suppliers = [
+        (decision["foregrounds"][0], {}, decision["witnesses"]["target"]["identity"]),
+        *(
+            (entry["foregrounds"][0], entry.get("exchange_match", {}), entry["target_witness"]["identity"])
+            for entry in alternatives
+        ),
     ]
-    assert len({tuple(identity) for identity in expected}) >= 5
+    assert len({tuple(target) for _, _, target in suppliers}) >= 5
     fields = ("name", "reference product", "location", "unit")
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.5}
-    datasets = []
-    for scope in scopes:
+    datasets = {}
+    expected = {}
+    for scope, match, target in suppliers:
         identity = dict(zip(fields, scope["identity"], strict=True))
-        datasets.append(
-            {**identity, "code": scope["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, demand]}
+        code = scope["code"]
+        owner = datasets.setdefault(
+            code, {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}]}
         )
-    original = foreground(demand).replace(data=datasets)
+        purchase = {**demand, **match}
+        owner["exchanges"].append(purchase)
+        expected.setdefault(code, []).append((target, purchase["amount"]))
+    original = foreground(demand).replace(data=list(datasets.values()))
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), policy)
     assert result.succeeded, result.report.to_json()
     assert len(result.value.data) == len(datasets)
-    for dataset, identity in zip(result.value.data, expected, strict=True):
-        exchange = dataset["exchanges"][1]
-        assert [exchange[field] for field in fields] == identity
-        assert exchange["amount"] == 0.5
+    for dataset in result.value.data:
+        assert [
+            ([exchange[field] for field in fields], exchange["amount"]) for exchange in dataset["exchanges"][1:]
+        ] == expected[dataset["code"]]
 
-    blocked = original.replace(data=[{**datasets[-1], "code": "unreviewed-hydrogen-user"}])
+    blocked = original.replace(data=[{**datasets[suppliers[-1][0]["code"]], "code": "unreviewed-hydrogen-user"}])
     denied = execute_background_migration(blocked, TARGET, PackageCatalogProvider(), policy)
     assert not denied.succeeded
     assert any(i.details.get("disposition") == uvek_quality.OUTSIDE_FOREGROUND_SCOPE for i in denied.report.issues)

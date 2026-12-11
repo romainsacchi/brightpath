@@ -18507,19 +18507,28 @@ archived kilograms. The native plants omit final market delivery and
 use their own production and allocation assumptions. Swiss wafer-effluent
 treatment preserves the recorded cubic metres and includes a sewer grid.
 The foreground records no separate sewer input and keeps its exhaust
-services. The hydrogen row recorded at 0.08988 kg/m³ uses the native
-European cracking hydrogen at plant, without changing the archived
-mass. The source low-pressure market has no delivery, but its
-production mix differs from the native single-route proxy. The
-approval does not cover the two rows with liquid-related notes,
-even though CLIC links all three to the same gas supplier. One note
-could refer to the name of a legacy supplier rather than the physical
-state. The other explicitly uses a liquid density. Its recorded mass
-alone is equivalent to about 117 litres of gas per cell, while the
-study reports 10.9 litres of hydrogen per whole tandem module.
-Confirm the original amounts and volume basis before approving
-either row. The diborane carrier-gas volume leaves the active quantity
-uncertain, so that link also remains blocked.
+services. The hydrogen row recorded at 0.08988 kg/m³ keeps its mass
+and uses native European cracking hydrogen at plant. The worksheet's
+largest hydrogen row gives 10.88 litres per installed module, which
+rounds to the study's 10.9 litres of hydrogen gas. The worksheet
+multiplies those litres by liquid hydrogen density. BrightPath uses the
+adjacent gas row's density after converting litres to cubic metres.
+The corrected purchase is 13.39 mg of hydrogen per archived cell
+instead of 10.54 g. It reuses the native European cracking hydrogen at
+plant. Its single production route replaces the original supply mix.
+Both references omit final delivery. Switching suppliers for the two
+reviewed gas rows lowers the matched positive-input climate score by
+about 0.4%, with the largest change across the 16 EF 3.1 indicators
+about 1.4% for ozone depletion. The comparison uses the corrected
+dose on both sides and excludes the other hydrogen rows, direct releases
+and waste treatment.
+
+The smaller hydrogen row in the same inventory and the separate
+perovskite deposition row (343) still need their supply basis verified.
+The liquid-related notes alone do not establish what the plant buys
+or whether the inputs represent a carrier gas. The diborane mixture
+also needs its own active-mass basis review.
+`Premise perovskite workbook, PV-perovskite rows 135, 178–180 and 337 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 
 The three indium tin oxide sputtering stages (340, 341 and 346) use
 the European nanoscale powder for sputtering targets. The zinc oxide

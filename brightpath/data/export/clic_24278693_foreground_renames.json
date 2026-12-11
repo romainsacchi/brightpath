@@ -3,6 +3,48 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for hydrogen, gaseous, low pressure",
+        "hydrogen, gaseous, low pressure",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount": 0.010540941429458568,
+      "archived_amount_sign": 1,
+      "corrected_amount": 1.3385417005930154e-05,
+      "basis": "The annual volume in PECVD row 180 gives 10.877 litres per installed tandem panel in the archived foreground chain. This rounds to the study's 10.9 litres of molecular hydrogen gas. The workbook instead multiplies those litres by liquid hydrogen density. Use the gas density entered on the separate row 178, 0.08988 kg/m³, with litres converted to cubic metres. Keep the original gas volume and output denominator and correct only the row marked 0.07078 kg/liter. Leave the other gas, carrier and liquid-labelled rows separate.",
+      "evidence": [
+        "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite formulas and density notes, rows 178 and 180)",
+        "https://d-nb.info/1265567972/34#page=8 (Roffeis et al., Table 2, 10.9 litres of molecular hydrogen per tandem module, separate carrier-gas entries)",
+        "https://zenodo.org/records/24278693 (CLIC records 339 and 351, exact exchange and panel dependency chain)"
+      ],
+      "links": [
+        {
+          "consumer_id": 339,
+          "consumer_publication": 4288,
+          "exchange_index": 52,
+          "archived_database": null,
+          "archived_comment": "0.07078 kg/liter",
+          "supplier_identity": [
+            "market for hydrogen, gaseous, low pressure",
+            "hydrogen, gaseous, low pressure",
+            "RER",
+            "kilogram"
+          ],
+          "runtime_owner": {
+            "code": "0aca51ed1c95d8cfd50ff983bf96f000",
+            "identity": [
+              "PECVD of thin film layer, for perovskite",
+              "cell, perovskite, to sputter",
+              "DE",
+              "unit"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for hydrogen fluoride",
         "hydrogen fluoride",
         "RER",
