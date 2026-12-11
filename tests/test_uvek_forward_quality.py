@@ -23068,8 +23068,12 @@ def test_colombian_tap_water_uses_native_delivery_with_only_the_grid_exchanged()
 
 
 def test_regional_water_candidates_do_not_fall_back_to_generic_european_supply():
-    rejected = ("bp-0b74355701cc3d04", "bp-db195c1b804e5a53", "bp-f367e882041a6d50")
-    document = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in rejected))
+    blocked = {
+        "bp-0b74355701cc3d04": "reject",
+        "bp-db195c1b804e5a53": "outside_foreground_scope",
+        "bp-f367e882041a6d50": "reject",
+    }
+    document = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in blocked))
     before = deepcopy(document.data)
     result = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
 
@@ -23078,7 +23082,7 @@ def test_regional_water_candidates_do_not_fall_back_to_generic_european_supply()
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(rejected, "reject")
+    } == blocked
 
 
 def test_whole_wastewater_markets_without_a_reviewed_water_return_block_conversion():

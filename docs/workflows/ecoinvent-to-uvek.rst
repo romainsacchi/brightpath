@@ -3730,15 +3730,29 @@ kilograms to a positive disposal demand and preserve the allocated
 mass. The model assumes dry waste. Actual conditioning, moisture,
 local acceptance and collection are unspecified.
 
-The municipal waste rows come from two stages, mining and smelting.
-The same market label does not establish a single treatment facility.
-The ecoinvent market mixes incineration, burning and several disposal
-routes. A direct link to the Swiss sanitary landfill would select one
-treatment without evidence for either stream. Both municipal waste
-rows remain open.
+The two inventories share a municipal waste row in mining and
+concentration, split between lead and zinc by the existing coproduct
+allocation. Each also has a separate municipal waste row in smelting
+and refining. In the source workbooks these are rows 19 and 84. The
+workbooks identify the waste only by its market label. Jia et al.'s
+supplement distinguishes the two stages and reports air and water
+emissions, but does not provide municipal solid waste composition,
+collection or disposal routes for either stage. Do not use the
+separate hazardous waste row to infer treatment for these four exchanges.
+
+A direct link to the Swiss sanitary landfill would replace the mixed
+ecoinvent treatment market with a single route. Even a generic China
+proxy needs a year or a period assumption. Sanitary landfill fell from
+about 82% to 52% of formally treated urban municipal waste from 2008 to
+2018, the period covered by Jia et al. Incineration rose from about 15%
+to 45%. These national figures are not treatment records for the mines
+or smelters. Leave the four exchanges open rather than assume a single
+route or reuse a landfill approval from another study.
 `RAWCLIC lead workbook, PR5 rows 11 and 13 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC lead workbook, PR5 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
-`Jia et al., lead–zinc life cycle inventory <https://doi.org/10.1016/j.jclepro.2022.135218>`_.
+`RAWCLIC zinc workbook, PR3 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
+`Jia et al., supporting information, section S.2 and Tables S2–S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622047928-mmc1.docx>`_,
+`Chinese Ministry of Commerce, urban municipal waste statistics <https://picpolicy.mofcom.gov.cn/file/20220314/7031647225343930.pdf#page=5>`_.
 
 Both lead and zinc inventories request positive tonne-kilometres of
 conveyor transport, alongside separate lorry freight and mining
@@ -19235,17 +19249,30 @@ therefore does not cover either treatment exchange.
 `Wong et al., polyacrylamide tests for paper-mill effluent <https://doi.org/10.1016/j.jhazmat.2005.11.076>`_,
 `RAWCLIC gold workbook, PR10 rows 13 and 20 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
-The Peruvian gold inventory (4539) also buys tap water in three
-separate workbook rows. The UVEK catalog has no Peruvian tap-water
-reference. Its Colombian entry draws on Peruvian electricity, but the
-location on the supply itself is Colombia and the water withdrawal and
-loss exchanges do not identify a country in the imported inventory.
-The electricity link alone does not establish a Peruvian water service.
-The three purchases stay blocked. Keep the separate water network and
-reverse-osmosis components unchanged. Do not extend the older
-European tap-water proxy to this 3.12 route.
+The Peruvian gold workbook (4539) labels three process-water inputs
+as tap water. The original study instead models their water as
+groundwater and reports separate quantities for exploration,
+extraction and leaching. All three archived masses match the study
+after gold allocation. BrightPath uses one helper for the modeled
+withdrawal, at one litre per kilogram of water. It keeps the three
+demands and adds no pumping energy, chlorination, distribution,
+evaporation or guessed water return. The result tracks the study's
+assumed abstraction, not a measured withdrawal or net consumption.
+The mine's network, pump, recycled leach solution and wastewater
+treatment remain separate. The European tap-water proxy and native
+Colombian water inventory are not approved for general Peruvian use.
+
+For the water network construction, the original study uses a Swiss
+network proxy at 44 km and allocates construction over a 25-year mine
+life. The workbook applies 50 years. BrightPath restores the original
+25-year assumption for this exact network exchange while keeping the
+gold allocation, and uses the native Swiss network per constructed
+kilometre. This does not establish what pipe materials the mine used.
+The modern source market includes a different distribution design
+and is not mapped generally to the Swiss target. The pump station
+and reverse-osmosis equipment remain separate.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit, rows 27, 29, 37, 44 and 48 <https://zenodo.org/records/15075067>`_,
-`IEA PVPS, regionalised water inventories and accounting, Appendix A <https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf>`_.
+`Ingwersen, groundwater assumption and mine infrastructure, Tables A-1, B-1–B-5 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_.
 
 The Yanacocha source distinguishes two on-site mine roads from the
 provincial highway. The two mine roads have their own gravel and
@@ -19437,23 +19464,89 @@ The original kilograms and separate process exchanges are preserved.
 `European C12–C14 fatty alcohol sulfate production <https://doi.org/10.1007/s11367-017-1384-x>`_.
 
 The Peruvian gold workbook (4539) assigns the same packed-lime market
-to the loose lime used in acid-water treatment and the much smaller
-loose lime entry in the reclamation subinventory. The audit flags the
-reclamation exchange separately. Its quantity is consistent with
-dividing the source lime entry by gold output and applying allocation,
-but the source tables give reclamation its own reference flow. Verify
-the reclamation activity per kilogram of gold and the lime grade
-before choosing a supplier. The larger acid-water treatment entry is also
-blocked. The published mine assessment identifies milled quicklime before
-on-site slaking. Ingwersen's original inventory lists one tenth of the lime
-reported in the later compilation. The archived workbook reproduces the
-larger figure after normalization, while adjacent acid-water treatment
-inputs use the same normalization and have unchanged source figures.
-Confirm the intended quantity before substituting for the recorded lime.
-Neither the quantity nor the separate leaching or reclamation lime is changed.
+to two separate uses. BrightPath restores each from the original study.
+The acid-water treatment entry uses loose milled quicklime from the
+native Swiss plant. Ingwersen reports
+7,960 tonnes of loose lime for that branch in the 2005 inventory. The later
+compilation gives 79,600 tonnes but retains the same water output and
+neighboring treatment figures. The mine operator reported 66,000 tons of
+capacity per year at the China Linda lime plant for both leaching and
+water treatment. This supports returning to the original figure rather
+than using the larger number copied into the workbook. BrightPath applies
+the existing normalization and allocation to the original figure, changing
+only the exact reviewed treatment exchange from 830.06 to 83.01 kg per kg
+of gold during conversion. The site assessment identifies milled quicklime
+before on-site slaking. The native supplier covers production and milling,
+not delivery or slaking. The separate leaching lime remains unchanged.
+
+For reclamation, the original model applies one gram of hydroxide per
+kilogram of backfill. Its default scenario returns all the waste rock and
+includes another 83 million kg of fill. The workbook used the one-gram
+dose without scaling it to the modeled backfill quantity. BrightPath
+restores the missing multiplier while keeping the workbook's gold output
+and allocation. The result is 684.94 kg of loose hydrated lime per kg of
+gold in the published closure scenario, not a measured use or proof that
+the mine actually backfilled all of the material. The native Swiss supply
+covers plant-gate hydrated lime and not transport or backfilling.
+
+The same backfill multiplier restores 0.904 haul-truck hours, 0.160
+loading-shovel hours and 6,706 MJ of diesel per kilogram of gold. In
+the original study, vehicle hours allocate equipment manufacture and
+the diesel is modeled separately. The workbook instead links the two
+hours to operation of a small underground mining machine. BrightPath
+uses native 40-tonne lorry and hydraulic excavator manufacture, scaled
+by the source model's empty masses and service lives. These are factory-gate
+proxies for a large open-pit truck and shovel, with different materials
+and no final shipment to the mine. The fuel uses the separate native
+off-road combustion process, which includes its fuel supply, exhaust
+and lubricants but no vehicle manufacture. This keeps diesel combustion
+in one place and leaves the unrelated underground equipment link blocked.
+
+The same split applies to six further equipment exchanges. Ingwersen's
+equipment table identifies a scraper in extraction and pad construction,
+an extraction drill rig, shovel and truck, and a leaching stacker. Their
+recorded hours already reproduce the original study. Use the native lorry
+or excavator manufacture as a mass-scaled proxy, with the reported
+machine life. The separately recorded exploration, extraction and pad
+diesel use the same combustion-only proxy without changing their energy
+amounts. The exploration diamond drill itself is still open. The study
+gives its hours and records bits and fuel separately, but does not identify
+it as the extraction drill or give its mass and service life. Do not
+reuse the extraction drill factor for that exchange.
+
+The original leaching model also confirms a separate purchase of loose
+calcium hydroxide. This uses native loose hydrated lime by kilogram. The
+conversion retains 479.69 kg per kg of gold from leaching, distinct from
+the acid-water quicklime and from hydrated lime for backfill. The Swiss
+plant-gate proxy uses its own production model and excludes finished
+lime delivery.
+
+The pad and pool record two separate layers of linear low-density
+polyethylene (LLDPE). Both archived quantities reproduce the sheet areas
+and thicknesses at a resin density of 925 kg/m³, after applying the
+workbook's common division by 50 and gold allocation. Keep the recorded
+kilograms, use the native European LLDPE resin and do not substitute
+conventional LDPE. This supplies granulate at the plant gate, not finished
+geomembrane production, installation or delivery to Peru. The factor of
+50 is reproducible from the workbook but its physical basis is still open.
+The separate pad fill uses the same scaling. The original study names clay
+from borrow pits separately from washed gravel. Use native clay extraction
+for the exact fill purchase and leave the separate gravel, haul fuel and
+pad machinery untouched. The native Swiss clay is a raw-material proxy,
+not a compacted liner or a site-specific quarry.
+
+Three LLDPE production references also use the native European resin.
+The European source and UVEK share the PlasticsEurope survey. The US and
+rest-of-world source inventories extrapolate from that survey already.
+The native model uses its own upstream and methane assumptions and does
+not represent independently measured US or rest-of-world production.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit rows 11 and 61 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `González-Campo et al., Tables 1 and 2 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_,
-`Ingwersen, Appendix B, Table B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`Ingwersen, Appendix B, Mine Vehicle Model and Tables B-1–B-6, B-12, B-13, B-20 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`Swiss road and non-road inventories, excavator manufacture and operation <https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89>`_,
+`Swiss plastics inventory, Table 2.1, separate LDPE and LLDPE supplies <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf#page=8>`_,
+`PlasticsEurope LLDPE production and reference product <https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?lang=en&uuid=b8c432bd-e016-4226-94db-91074f2cef9f&version=00.00.001>`_,
+`Buenaventura, 2005 Form 20-F, China Linda <https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm>`_,
 `Yanacocha mine assessment, China Linda lime <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139>`_.
 
 The Australian gold and silver inventories (4543 and 4942) and the

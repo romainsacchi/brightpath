@@ -3833,6 +3833,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4434,
         4455,
         4505,
+        4539,
         4579,
         4610,
         4627,
@@ -3851,7 +3852,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 139
+    assert len(reviews) == 148
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4301,13 +4302,11 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4539,
             6740,
-            [2, 7, 25, 44, 52],
+            [7, 25, 44],
             [
-                "tenfold-different lime quantities",
                 "fractions of a complete plant",
                 "Reconcile the highway service period",
                 "Confirm the pad service basis",
-                "reclamation is included per kilogram",
             ],
         ),
         (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
@@ -4492,7 +4491,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         other_amount = {**exchanges[0], "amount": exchanges[0]["amount"] / 10}
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
         for on_site_road_amount in (0.009176589245216074, 0.02294147311304019):
-            other_road = {**exchanges[2], "amount": on_site_road_amount}
+            other_road = {**exchanges[1], "amount": on_site_road_amount}
             assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_road]}], source)
 
 
@@ -5048,6 +5047,241 @@ def test_perovskite_and_yanacocha_separate_purchases_survive_the_hub_route(rule_
     outside = audit.document([{**sample, "code": "unreviewed-supplier-use"}], context)
     blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
     assert not blocked.succeeded and blocked.value is outside
+
+
+def test_yanacocha_lime_restores_distinct_water_treatment_and_reclamation_purchases():
+    from brightpath.background.clic_preparation import reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    archived_amounts = {2: 830.0642089990904, 52: 1.042794232410917e-08}
+    purchases = {}
+    for review in proof["background_supplier_corrections"]:
+        if review.get("archived_amount") not in archived_amounts.values():
+            continue
+        (link,) = review["links"]
+        position = link["exchange_index"]
+        assert link["consumer_id"] == 4539 and review["archived_amount"] == archived_amounts[position]
+        identity = dict(zip(audit.FIELDS, link["runtime_owner"]["identity"], strict=True))
+        purchases[position] = {
+            **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "database": link["archived_database"],
+            "amount": review["archived_amount"],
+            "comment": link["archived_comment"],
+        }
+    assert purchases.keys() == archived_amounts.keys()
+    production = {**identity, "type": "production", "amount": 1}
+    owner = {**identity, "code": "rawclic-reviewed-0215", "exchanges": [production, purchases[2], purchases[52]]}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([owner], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and document.data == [owner]
+    linked = [e for d in result.value.data for e in d["exchanges"] if e["type"] == "technosphere"]
+    assert len(linked) == 2
+    by_name = {e["name"]: e["amount"] for e in linked}
+    assert all(audit._identity(e) == (e["name"],) * 2 + ("CH", "kilogram") for e in linked)
+    assert by_name == pytest.approx(
+        {"Quicklime, milled, loose, at plant": 83.00642089990904, "Lime, hydrated, loose, at plant": 684.9385356744626}
+    )
+    assert set(reviewed_exchange_edits(owner, context.technosphere)) == {1, 2}
+    assert not reviewed_exchange_edits({**owner, "code": "unreviewed"}, context.technosphere)
+    mixed = {**owner, "exchanges": [*owner["exchanges"], dict(purchases[52])]}
+    assert set(reviewed_exchange_edits(mixed, context.technosphere)) == {1}
+
+
+def test_yanacocha_reclamation_separates_equipment_manufacture_from_diesel():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    purchases = {}
+    for review in proof["background_supplier_corrections"]:
+        for link in review["links"]:
+            position = link["exchange_index"]
+            if link["consumer_id"] == 4539 and position in (53, 54, 55):
+                identity = dict(zip(audit.FIELDS, link["runtime_owner"]["identity"], strict=True))
+                purchases[position] = {
+                    **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+                    "type": "technosphere",
+                    "amount": review["archived_amount"],
+                    "comment": link["archived_comment"],
+                    "database": link["archived_database"],
+                }
+    assert set(purchases) == {53, 54, 55}
+    owner = {
+        **identity,
+        "code": "rawclic-reviewed-0215",
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *(purchases[i] for i in (53, 54, 55))],
+    }
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([owner], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and document.data == [owner]
+    linked = [{k: e[k] for k in ("name", "unit", "amount")} for e in result.value.data[0]["exchanges"][1:]]
+    assert [(e["name"], e["unit"]) for e in linked] == [
+        ("Lorry 40t", "unit"),
+        ("Hydraulic digger", "unit"),
+        ("Fuel in building machine, hydraulic digger, average", "megajoule"),
+    ]
+    assert [e["amount"] for e in linked] == pytest.approx([0.000314305622658, 0.000061235534537, 6705.54826425299])
+    unrelated = audit.document([{**owner, "code": "another-mine"}], context)
+    assert not audit.execute_background_migration(unrelated, audit.TARGET, provider, audit.POLICY).succeeded
+
+
+def test_yanacocha_extraction_reuses_equipment_supply_without_changing_fuel_energy():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (fuel_review,) = [
+        r for r in proof["background_supplier_corrections"] if r.get("archived_amount") == 29511.07677722897
+    ]
+    (fuel_link,) = fuel_review["links"]
+    assert (fuel_link["consumer_id"], fuel_link["exchange_index"]) == (4539, 34)
+    identity = dict(zip(audit.FIELDS, fuel_link["runtime_owner"]["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    review = audit.load_uvek_quality_review()["decisions"]["bp-7437485a83a2389d"]
+    (truck,) = [
+        alt
+        for alt in audit.reviewed_native_alternatives(review)
+        if alt["exchange_match"]["amount"] == 2.189867888062927
+    ]
+    machine_exchange = {
+        **dict(zip(audit.FIELDS, review["witnesses"]["source"]["identity"], strict=True)),
+        **truck["exchange_match"],
+        "type": "technosphere",
+        "database": "ecoinvent-3.10-cutoff",
+    }
+    fuel_exchange = {
+        **dict(zip(audit.FIELDS, fuel_review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": fuel_review["archived_amount"],
+        "comment": fuel_link["archived_comment"],
+        "database": fuel_link["archived_database"],
+    }
+    owner = {**identity, "code": "rawclic-reviewed-0215", "exchanges": [production, machine_exchange, fuel_exchange]}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([owner], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and document.data == [owner]
+    _, equipment, fuel = result.value.data[0]["exchanges"]
+    assert (equipment["name"], equipment["unit"]) == ("Lorry 40t", "unit")
+    assert equipment["amount"] == pytest.approx(2.189867888062927 * 166866 / 30000 / 16000)
+    assert (fuel["name"], fuel["amount"]) == (
+        "Fuel in building machine, hydraulic digger, average",
+        fuel_exchange["amount"],
+    )
+    unreviewed = {**machine_exchange, "amount": 0.5283316978509914, "comment": "exploration drill"}
+    extra = audit.document([{**owner, "exchanges": [*owner["exchanges"], unreviewed]}], context)
+    assert not audit.execute_background_migration(extra, audit.TARGET, provider, audit.POLICY).succeeded
+
+
+def test_yanacocha_liner_resin_and_borrow_clay_keep_separate_masses():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    filler_rule = decisions["bp-c0d29ea64f27b6d8"]
+    (alternative,) = audit.reviewed_native_alternatives(filler_rule)
+    (reviewed_owner,) = alternative["foregrounds"]
+    identity = dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True))
+    filler = dict(zip(audit.FIELDS, filler_rule["witnesses"]["source"]["identity"], strict=True))
+    resin = dict(zip(audit.FIELDS, decisions["bp-f012209793741f3e"]["witnesses"]["source"]["identity"], strict=True))
+    dataset = {
+        **identity,
+        "code": reviewed_owner["code"],
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {**resin, "type": "technosphere", "amount": 0.810251118583283},
+            {**filler, "type": "technosphere", **alternative["exchange_match"]},
+            {**resin, "type": "technosphere", "amount": 0.01987044409859003},
+        ],
+    }
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document([dataset], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and doc.data == [dataset]
+    assert [(e["name"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Polyethylene, LLDPE, granulate, at plant", 0.810251118583283),
+        ("Clay, at mine", 166.8470771857468),
+        ("Polyethylene, LLDPE, granulate, at plant", 0.01987044409859003),
+    ]
+    outside = audit.document([{**dataset, "code": "another-filler-use"}], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
+def test_lldpe_production_references_do_not_fall_back_to_conventional_ldpe():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    identities = [
+        dict(zip(audit.FIELDS, decisions[rule_id]["witnesses"]["source"]["identity"], strict=True))
+        for rule_id in ("bp-325a629b394956d9", "bp-164bcaa9029fe5af", "bp-c919019013298815")
+    ]
+    assert {identity["location"] for identity in identities} == {"RER", "RoW", "US"}
+    dataset = {
+        **audit.FOREGROUND,
+        "exchanges": [
+            {**audit.FOREGROUND, "type": "production", "amount": 1},
+            *[{**identity, "type": "technosphere", "amount": n} for n, identity in enumerate(identities, 1)],
+        ],
+    }
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    doc = audit.document([dataset], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert result.succeeded and doc.data == [dataset]
+    linked = result.value.data[0]["exchanges"][1:]
+    assert [e["amount"] for e in linked] == [1, 2, 3]
+    assert {audit._identity(e) for e in linked} == {
+        ("Polyethylene, LLDPE, granulate, at plant",) * 2 + ("RER", "kilogram")
+    }
+
+
+def test_yanacocha_process_groundwater_is_not_municipal_water_or_infrastructure():
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    reviewed = decisions["bp-db195c1b804e5a53"]
+    source = dict(zip(audit.FIELDS, reviewed["witnesses"]["source"]["identity"], strict=True))
+    options = audit.reviewed_recipe_alternatives(reviewed)
+    (scope,) = options[0]["foregrounds"]
+    assert len(options) == 3 and reviewed["confidence"] == "medium"
+    recipe_id = "clic-yanacocha-process-groundwater-abstraction"
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert {option["recipe_id"] for option in options} == {recipe_id}
+    identity = dict(zip(audit.FIELDS, scope["identity"], strict=True))
+    water = [{**source, "type": "technosphere", **option["exchange_match"]} for option in options]
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        r
+        for r in proof["background_supplier_corrections"]
+        if any(link["consumer_id"] == 4539 and link["exchange_index"] == 28 for link in r["links"])
+    ]
+    (review_link,) = review["links"]
+    network = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "amount": review["archived_amount"],
+        "type": "technosphere",
+        "database": review_link["archived_database"],
+    }
+    sample = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *water, network],
+    }
+    source_context = audit.BackgroundContext(
+        audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE
+    )
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([sample], source_context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and document.data == [sample]
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert [edge["type"] for edge in helper["exchanges"]] == ["production", "biosphere"]
+    withdrawal = helper["exchanges"][1]
+    assert withdrawal["name"] == "Water, well, in ground" and withdrawal["amount"] == 0.001
+    links = converted["exchanges"][1:4]
+    assert [edge["amount"] for edge in links] == [edge["amount"] for edge in water]
+    assert all(edge["input"][1] == helper["code"] for edge in links)
+    pipeline = converted["exchanges"][4]
+    assert pipeline["name"] == "Water supply network" and pipeline["amount"] == 2 * network["amount"]
+    other = audit.document([{**sample, "code": "another-tap-water-user"}], source_context)
+    blocked = audit.execute_background_migration(other, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is other
 
 
 def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
