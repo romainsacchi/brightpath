@@ -1333,6 +1333,20 @@ until the chemical form and mass basis are confirmed.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
 `TianGong transcription, input table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_.
 
+One of the four generic inorganic purchases in the Xinjiang inventory
+(4447) is P204, a solvent extractant. The TianGong reconstruction of
+the same study lists 0.6 kg of P204 per tonne of cobalt sulfate,
+matching exactly row 36 at 0.0006 kg per kilogram. The source
+describes P204 separately from P507 and from the kerosene carrier.
+BrightPath and Premise reuse the existing Chinese CLIC P204 producer
+for this one purchase at the same mass. The local grade, supplier
+and haul are unknown. Do not add dilution or approve the other
+three generic chemical links on this basis.
+`Zhang et al., supplementary sections 3.2–3.3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc>`_,
+`TianGong, Xinjiang cobalt sulfate material inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 36 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
+`CLIC Chinese P204 production, version 1.0.0 <https://clic.psi.ch/datasets/p204-extractant-production/versions/1.0.0/>`_.
+
 The original Weber inventory does not contain the two FKM gasket waste
 entries. The later published CLIC engineering version (1388, 1.0.2)
 assigns both manufacturing losses to generic hazardous incineration
@@ -12560,10 +12574,24 @@ Table S6. The anode plate and two Gansu nickel inventories reuse the
 existing links for the selected basic refractory and Euro VI heavy lorry
 proxies. Their separate stage quantities are verified from the published
 workbook. The anode plate study gives coke by mass and the workbook
-expresses it at an implied 18.6 MJ per kilogram. The coke energy basis,
-lime grade and three receiving waste treatments remain open.
+expresses it at an implied 18.6 MJ per kilogram. The existing coke
+approval preserves the published energy quantity, not a confirmed
+heating value for the actual coke.
+
+For the same nickel scrap route, Table S6 gives 55.33 kg of lime and
+16.27 kg of municipal waste per tonne of anode plate. A comparable
+Chinese nickel-scrap plant documents high-calcium quicklime for slag
+formation and desulfurization. Reuse native packed quicklime at the
+recorded product mass instead of the milled limestone introduced by
+the ecoinvent version migration. The grade and packaging are proxies.
+The study separates ordinary municipal waste from industrial hazardous
+waste and wastewater, and includes domestic-waste landfill in its
+model. Reuse the native Swiss sanitary landfill for that exact mixed
+waste mass, with no claim about the recycling plant's location or its
+actual receiver. The wastewater and hazardous waste remain unresolved.
 `Bai et al., primary nickel inventories, including Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
-`RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Zhejiang nickel-scrap plant assessment, Tables 4.3-1 and 4.3-6 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3024/site/attach/0/b8cf8aa5b40f476bb8cb4d7c98fc7184.pdf>`_.
 
 The Gansu GFEM and LEM nickel inventories (4721 and 4722) each
 carry two distinct packed-lime purchases. Bai et al. report one in
@@ -18813,8 +18841,10 @@ purchase mass and uses the CLIC supplier's global production model.
 The first generic chemical row matches the P204 solvent-extractant
 purchase. Reuse the verified Chinese P204 production inventory for the
 same mass. It models production of the same reagent without a plant- or
-grade-specific match to Tongxiang. The separate P507 extractant still
-needs a supplier.
+grade-specific match to Tongxiang. Premise uses the same two reviewed
+links, with no change to either purchase amount. The separate P507
+extractant still needs a supplier, so the full Tongxiang inventory and
+its dependent chains do not yet pass.
 `Dai et al., Table 4 and section 2.3.1 <https://greet.anl.gov/files/update_cobalt>`_,
 `Tongxiang plant assessment, Table 4.2-6 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf>`_,
 `RAWCLIC cobalt workbook, PR2_CoSO4_CD-CN_Tongxiang, rows 52–54 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
@@ -19579,6 +19609,20 @@ combines the alloy additions and gives no composition. These links
 remain open pending an alloy-additive supply on that mass basis.
 `International Aluminium Institute 2019 survey, cell K30 of the eight regional product sheets <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1–PR8 casting stages <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
+The Emirates Global Aluminium study confirms that these casting inputs
+can include purchased metals and master alloys, not general-purpose
+inorganic chemicals. Silicon and magnesium make up about 90% by mass
+in that company's later UAE inventory. This does not give the split
+between them or the composition of the eight 2019 regional purchases.
+In a UVEK 2025 plant-gate sensitivity, the global inorganic basket
+scores 1.65 kg CO₂e per kg. Metallurgical silicon scores 5.33 in Norway
+and 12.62 in China, while primary magnesium scores 78.73 in Europe.
+The three metal examples also have higher water-use and land-use scores
+than the basket. These are individual ingredients, not a reconstructed
+blend or the actual casthouse scores. Do not reuse the generic basket or
+infer a silicon–magnesium recipe from the reported combined share.
+`Emirates Global Aluminium, primary ingot LCA, sections 2.2.7 and 3.1 <https://www.ega.ae/media/brpdkqkj/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production.pdf#page=18>`_.
 
 The original Aitik copper study identifies lump quicklime and lists
 salt solution separately from solid road salt. Both amounts match the
@@ -20632,6 +20676,19 @@ separately. Keep the scrap row unchanged and blocked until its recovery
 or disposal route and allocation are confirmed.
 `RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 11 and 36 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `Zhang et al., supporting Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_.
+
+The same sub-molten-salt inventory (5006) has a separate positive
+20.53 kg generic inorganic chemical purchase per kilogram of vanadium
+pentoxide. The inputs before and after it align with Table S4's
+ammonium sulfate, water and steam. Between ammonium sulfate and water,
+Table S4 instead lists 0.03 kg of an unnamed desalting agent per
+kilogram of product. The two quantities differ by roughly a factor of
+684. Neither the row order nor the generic label explains that gap or
+identifies the reagent. Do not map the archived mass to the generic
+basket or replace it with the smaller dose until the inventory author
+confirms the material and amount basis.
+`RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 19–22 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
+`Zhang et al., economic inventory, supplementary Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf#page=12>`_.
 
 The Canadian low-case beneficiation (3882) and nickel matte (3881)
 inventories still need a treatment supplier for their separate sulfidic
@@ -22341,6 +22398,41 @@ model-building work but do not yet justify a P507 supplier.
 `Patel et al., Appendix D <https://research-portal.uu.nl/ws/files/8426958/1_s2.0_S0920586114003010_main.pdf>`_,
 `Vahidi and Zhao, supplementary Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479717307685-mmc1.docx>`_,
 `Anqing Shuguang retrofit assessment, sections 2.1–2.2 <https://qxb-img-osscache.qixin.com/qianlima/%E3%80%90%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA%E3%80%91%E5%85%B3%E4%BA%8E%E3%80%8A%E5%AE%89%E5%BA%86%E7%82%BC%E5%8C%96%E6%9B%99%E5%85%89%E4%B8%81%E8%BE%9B%E9%86%87%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B825%E4%B8%87%E5%90%A8/%E5%B9%B4%E4%B8%81%E8%BE%9B%E9%86%87%E8%A3%85%E7%BD%AE%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E3%80%8B%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_256549846_161759516.pdf#page=42>`_.
+
+Shuguang's stock exchange disclosure separates the octanol feed from
+the butanol and aldehyde coproducts. From 2021 through 2024 it reports
+0.70–0.72 kg of propylene per kg of octanol, versus the theoretical
+minimum of about 0.646 kg. It also reports roughly 1.1–1.2 normal
+cubic metres per kilogram in the internal hydrogen and synthesis-gas
+table. The gases come from coal, and the table does not give their
+split for octanol. Do not count all of that volume as pure hydrogen.
+The EU industry reference reports 1.145 kg of butyraldehyde per kg of
+octanol and treats hydrogenation separately from upstream synthesis
+gas, which is a different boundary.
+
+The Luoyang design gives 9.15 kg of raw process wastewater per kg of
+saleable P507 across three streams. That is a gross treatment load,
+not freshwater consumption or a discharge to a river. The plant pools
+the streams with P204 and TOP wastewater before evaporation, reuses
+some condensate, and sends the remainder to further treatment. Its
+published electricity demand is for the full site. Allocating that
+electricity by main-product mass would assign about 0.99 kWh/kg to
+P507, but the permit does not give a line-level allocation.
+
+A partial UVEK screen using the reported propylene range's midpoint,
+selected plant-gate materials and the two steam operating bases
+gives about 3.70–4.51 kg CO₂e/kg of saleable P507 before adding
+P507-line electricity. The mass-allocation scenario raises that
+range to about 4.41–5.22. The screen assumes 2.5 MJ of useful heat per
+kg of steam and compares Chinese gas and coal heat proxies. It uses
+theoretical CO and hydrogen inputs and does not represent the actual
+coal-derived gas balance, direct releases, shared treatment or
+coproduct burdens. These are scenario scores, not a range for the
+full supplier. Keep Tongxiang's P507 link open pending that gas split
+and treatment allocation.
+`Anhui Shuguang stock exchange disclosure, oxo-alcohol inputs and internal gas supply, pp. 161–163 <https://static.sse.com.cn/stock/disclosure/announcement/c/202508/002047_20250808_VMVP.pdf#page=162>`_,
+`European Commission LVOC reference, section 2.1.2.1.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf#page=48>`_,
+`Luoyang design, Table 3-11 and Figure 3-1 and wastewater Tables 3-30 and 3-31 <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=204>`_.
 
 The Chinese steel production and refining inventory retains its three
 separate crushed, washed limestone purchases through the native Swiss quarry.
@@ -24506,6 +24598,20 @@ and whether the dust balls are an internal return remain unresolved.
 `Ma et al., supplementary Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 65 and 69–77 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
 `CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
+
+Ma et al. distinguish domestic garbage from industrial and hazardous
+residues in both Shandong inventories (4582 and 4583). Their reported
+0.14 kg per 760 kg of iron and 0.12 kg per 610 kg of steel reproduce
+the two archived waste masses. Provincial data show that sanitary
+landfill was the main municipal treatment in 2014. Reuse the native
+Swiss sanitary landfill on those exact wet masses, with the sign
+converted once. The Swiss plant-gate model does not establish the
+local collection route, receiver, moisture or release assumptions.
+Industrial wastes and other municipal-market users stay outside
+this approval.
+`Ma et al., supplementary Tables S1 and S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 46 and 90 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`China NDRC, Shandong municipal-waste treatment capacity in 2014 <https://www.ndrc.gov.cn/xxgk/zcfb/tz/201609/W020190905517260185475.pdf#page=18>`_.
 
 For the exact magnesia exchange, a two-input helper represents a dry
 plant-gate supply. It presses one kilogram of native magnesium oxide
@@ -28483,6 +28589,11 @@ three exchanges only. The supply models generic powder at the plant
 gate, not a particular sorbent grade, pellet manufacture, final
 delivery, or spent-media treatment. Other zinc concentrate uses are
 not covered by this correction.
+Premise's normal conversion resolves all four corrected exchanges to
+the European zinc oxide plant without changing the archived masses.
+This closes the old zinc concentrate link for these four inventories,
+not a general zinc concentrate mapping. The wood-to-gas inventory
+still has unrelated unresolved supplier links.
 For the three CARMA syngas records (69, 70 and 71), the equal magnesium
 and pressed iron scrap rows both represent the olivine bed. A companion
 inventory reports the same pair per megajoule of syngas. The ratios of
@@ -30052,11 +30163,15 @@ identifies Zhang et al. (2016) as the source for this recycling route. The
 RAWCLIC workbook, ``PR10_Al_CN_Recycling`` row 24, records 0.21 kg of mixed-waste
 output per kg of ingot but does not specify the composition or treatment route.
 The original article's public summary identifies solid-waste disposal as
-important to secondary aluminium. A filling-station landfill approval does
-not establish a treatment for this remelting residue.
+important to secondary aluminium. A TianGong reconstruction based on Ding
+et al. matches the scrap and electricity amounts, but leaves the 0.18 kg
+scrap-to-ingot mass gap unassigned. It does not identify the 0.21 kg waste
+or its destination. Neither the filling-station nor the Shandong domestic
+garbage approval establishes a treatment for this remelting residue.
 `Lai et al., supplementary workbook, LCI_Review&Analysis_Details row 70 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
 `RAWCLIC aluminium workbook <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
-`Zhang et al., Environmental footprint of aluminum production in China <https://www.sciencedirect.com/science/article/abs/pii/S0959652616304255>`_.
+`Zhang et al., Environmental footprint of aluminum production in China <https://www.sciencedirect.com/science/article/abs/pii/S0959652616304255>`_,
+`TianGong secondary aluminium inventory, underlying source and exchanges <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=8f37eec7-2a0c-4743-ad99-589055c5f7e3&version=00.01.005>`_.
 
 Reviewed European and rest-of-world refinery links preserve the
 kilograms of conventional diesel, kerosene, heating oil, naphtha, refinery

@@ -1127,7 +1127,43 @@ def test_qinghai_metabisulfite_reuses_clic_supplier_at_measured_gold_yield():
     (runtime,) = [entry for entry in reviewed_clic_market_links() if entry["consumer_id"] == 4521]
     assert runtime == {**link, "use_published_producer": True}
     assert audit.matches_reviewed_clic_producer(tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
-    assert not any(entry["consumer_id"] in {3849, 3852, 4452} for entry in reviewed_clic_market_links())
+    assert not any(entry["consumer_id"] in {3849, 3852} for entry in reviewed_clic_market_links())
+
+
+def test_xinjiang_p204_reuses_only_the_exact_published_producer_link():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    (link,) = [entry for entry in reviewed_clic_market_links() if entry["consumer_id"] == 4447]
+    assert (link["consumer_publication"], link["exchange_index"], link["supplier_publication"]) == (6648, 27, 7029)
+    assert link["archived_amount"] == 0.6 / 1000
+    assert link["supplier_identity"] == ["p204 extractant production", "extractant, P204", "CN", "kilogram"]
+    assert link["use_published_producer"] is True
+    assert audit.matches_reviewed_clic_producer(tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+
+
+def test_tongxiang_exports_two_reviewed_purchases_to_premise_and_keeps_p507_blocked():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    links = {entry["exchange_index"]: entry for entry in reviewed_clic_market_links() if entry["consumer_id"] == 4452}
+    assert {
+        index: (entry["consumer_publication"], entry["supplier_id"], entry["archived_amount"])
+        for index, entry in links.items()
+    } == {10: (6653, 4828, 0.001563044444444445), 12: (6653, 1819, 0.030416)}
+    for link in links.values():
+        assert link["use_published_producer"] is True
+        assert audit.matches_reviewed_clic_producer(tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+    (pending,) = [
+        entry
+        for review in proof["open_supplier_intent_reviews"]
+        for entry in review["links"]
+        if entry["consumer_id"] == 4452
+    ]
+    assert (pending["consumer_publication"], pending["exchange_index"], pending["archived_amount"]) == (
+        6653,
+        11,
+        0.001732022222222222,
+    )
 
 
 def test_clic_andrae_reuses_only_the_reviewed_reagent_purchases():
@@ -3440,6 +3476,41 @@ def test_reviewed_coke_and_slag_exchanges_bypass_the_old_hub_suppliers(consumer_
     check_hub(corrected_hub)
 
 
+def test_carma_zinc_concentrate_is_corrected_only_for_reviewed_gas_cleaning():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    source = audit.TechnosphereProfile("ecoinvent", "3.6", "cutoff")
+    archived = ("zinc mine operation", "zinc concentrate", "GLO", "kilogram")
+    expected = {69: 6.716e-6, 70: 6.716e-6, 71: 6.716e-6, 72: 6.28e-6}
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    reviewed = {}
+    for review in proof["background_supplier_corrections"]:
+        if tuple(review["archived_identity"]) != archived:
+            continue
+        (link,) = review["links"]
+        owner = link["runtime_owner"]
+        reviewed[link["consumer_id"]] = {
+            **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+            "code": owner["code"],
+            "exchanges": [
+                {
+                    **dict(zip(audit.FIELDS, archived, strict=True)),
+                    "type": "technosphere",
+                    "amount": review["archived_amount"],
+                }
+            ],
+        }
+    assert reviewed.keys() == expected.keys()
+    unrelated = {**reviewed[69], "code": "other", "exchanges": [dict(reviewed[69]["exchanges"][0])]}
+    changes = prepare_clic_foregrounds([*reviewed.values(), unrelated], source)
+    assert {change.details["consumer_id"]: change.details["amount"] for change in changes} == expected
+    for consumer_id, dataset in reviewed.items():
+        (exchange,) = dataset["exchanges"]
+        assert tuple(exchange[field] for field in audit.FIELDS) == ("market for zinc oxide", "zinc oxide", "GLO", "kilogram")
+        assert exchange["amount"] == expected[consumer_id]
+    assert tuple(unrelated["exchanges"][0][field] for field in audit.FIELDS) == archived
+
+
 def test_beryllium_ore_haul_counts_the_full_payload_in_runtime():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
@@ -3999,6 +4070,65 @@ def test_carma_syngas_landfill_preserves_waste_mass_without_combining_ash():
         assert inert["amount"] == -waste[0]["amount"]
         assert "ash" in ash["name"].lower() and ash["amount"] == -waste[1]["amount"]
         assert raw[0]["exchanges"][1:] == waste
+
+
+@pytest.mark.parametrize(
+    ("code", "amount"), [("rawclic-reviewed-0258", -0.14 / 760), ("rawclic-reviewed-0259", -0.12 / 610)]
+)
+def test_shandong_domestic_waste_keeps_its_mass_at_sanitary_landfill(code, amount):
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-64d27d9b41870b7d"]
+    (match,) = [r for r in decision["native_alternative"] if r["foregrounds"][0]["code"] == code]
+    owner = match["foregrounds"][0]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    waste = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        "type": "technosphere",
+        "amount": match["exchange_match"]["amount"],
+    }
+    assert waste["amount"] == pytest.approx(amount)
+    raw = [{**identity, "code": code, "exchanges": [{**identity, "amount": 1, "type": "production"}, waste]}]
+    source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    result = audit.execute_background_migration(
+        audit.document(raw, source), audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    (converted,) = [e for e in result.value.data[0]["exchanges"] if e["type"] == "technosphere"]
+    assert tuple(converted[field] for field in audit.FIELDS) == tuple(match["target_witness"]["identity"])
+    assert converted["amount"] == -waste["amount"]
+
+
+def test_nickel_scrap_anode_keeps_lime_and_municipal_waste_separate():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    expected = {}
+    purchases = []
+    for key, name, product, amount in (
+        ("bp-aaad45c466e08242", "market for lime, packed", "lime, packed", 0.05533),
+        ("bp-64d27d9b41870b7d", "market for municipal solid waste", "municipal solid waste", -0.01627),
+    ):
+        (match,) = [
+            r for r in decisions[key]["native_alternative"] if r["foregrounds"][0]["code"] == "rawclic-reviewed-0407"
+        ]
+        owner = match["foregrounds"][0]
+        assert match["exchange_match"]["amount"] == amount
+        source_identity = (name, product, "RoW", "kilogram")
+        purchases.append(
+            {**dict(zip(audit.FIELDS, source_identity, strict=True)), "type": "technosphere", "amount": amount}
+        )
+        expected[tuple(match["target_witness"]["identity"])] = abs(amount)
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    raw = [
+        {**identity, "code": owner["code"], "exchanges": [{**identity, "amount": 1, "type": "production"}, *purchases]}
+    ]
+    source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    result = audit.execute_background_migration(
+        audit.document(raw, source), audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    assert {
+        tuple(e[field] for field in audit.FIELDS): e["amount"]
+        for e in result.value.data[0]["exchanges"]
+        if e["type"] == "technosphere"
+    } == expected
 
 
 def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_approved():
