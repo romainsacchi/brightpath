@@ -7930,10 +7930,24 @@ evaporator to the liquor. The sorbitol branch represents a commercial
 powder using public glucose-syrup and hydrogenation inputs, not the
 original study's unreported grade. Cooling tower make-up is estimated
 from circulation and blowdown, rather than treated as fresh water demand.
-This approval covers only the two recorded doses and does not resolve the
-separate protein-basis cellulase exchange.
+This approval covers only the two recorded nutrient-blend doses.
 `SWEET model and companion files <https://doi.org/10.1016/j.jclepro.2025.144985>`_,
 `Wet Corn Milling Energy Guide, Table 5 <https://www.energystar.gov/sites/default/files/buildings/tools/LBNL-52307.pdf#page=22>`_.
+
+The same two forest-ethanol inventories also have a separate cellulase
+helper at medium confidence. It keeps 0.026918 kg of enzyme protein per
+kilogram of ethanol and uses the Humbird design normalized to its net
+protein supply. The helper uses dry dextrose, an upstream corn wet-milling
+inventory, the previously reviewed corn steep liquor and the other major
+nutrients. It does not add water, electricity or heat at the ethanol
+plant. The archived whole-plant water and cogeneration remain unchanged.
+The helper includes the modeled enzyme vent separately. The original
+biogenic CO2 exchange remains unchanged because it counts only wood
+carbon less the carbon in ethanol and does not include the enzyme feed.
+The protein helper is not interchangeable with the wet eucalyptus
+preparation or with a general enzyme market.
+`Humbird, Tables 18, 20, 30, 35 and 36 and Appendix D <https://www.energy.gov/sites/prod/files/2014/03/f14/47764.pdf>`_,
+`Do et al., industrial dextrose inventory, Table 1 <https://doi.org/10.1021/acssuschemeng.4c09569>`_.
 
 Nineteen additional CLIC inventories reuse the delivered European caustic
 soda supply. Fifteen use a historical global market whose regional
