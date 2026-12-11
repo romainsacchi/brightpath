@@ -2548,6 +2548,21 @@ supplies, separate the combustion step, and check which air releases
 are already included elsewhere in the foreground.
 `Sphera, thermal energy from natural gas, public reference flow <https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?lang=en&uuid=2561c686-875a-44e5-8abe-47ec392d16ff&version=20.26.070>`__.
 
+The 2019 survey rows also show where a gas-only correction would
+leave other combustion emissions missing. The global inventory buys
+6.414 MJ of coal and 0.842 MJ of heavy fuel oil per kg of alumina.
+Oceania buys 3.114 and 0.010 MJ respectively. The archived coal and
+oil exchanges and their native UVEK supply links stop before combustion.
+Applying the IAI's 2021 benchmark factors to the 2019 quantities gives
+about 0.69 kg CO₂ equivalent per kg of alumina for those two fuels
+globally and 0.30 kg in Oceania, separate from gas. Russia and Other
+Europe reports gas as its only thermal fuel. Its gas-only benchmark is
+0.76 kg CO₂ equivalent per kg of alumina. These are screening values.
+The 2021 factors do not establish the 2019 heating-value convention or
+specify how to model the reported air releases.
+`IAI 2019 LCI, product sheets, alumina rows 44, 46 and 47 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
+`IAI bauxite white paper, Table 3 <https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19>`_.
+
 The landfill quantities reconcile for four aircraft retirement inventories.
 The workbook labels the furnishing and equipment aluminium treatment input
 as production. Following it as a treatment demand and including the four
@@ -5576,13 +5591,22 @@ the kilograms of compound, not kilograms of contained strontium. It
 uses the published celestite and soda-ash route without separate final
 delivery. It is not enabled for routine Premise conversion because the
 market's production chain still has an unresolved sodium sulfide credit.
-The A100 purchase (4242) is excluded. The original workbook specifies
-strontium oxide powder, and its mass was retained under the carbonate
-label. BrightPath flags that specific supplier mismatch.
+The A100 exchange (4242) stays open. Its workbook selects a strontium
+oxide powder module, then the archive uses a strontium carbonate proxy.
+The laboratory result reports 4 g of elemental strontium per tonne.
+On the component mass implied by the same sample's potassium, lithium
+and arsenic results, this reproduces the workbook's 5.39 mg before
+losses. The archived 5.674 mg includes the modelled five-percent loss
+and is still on an elemental strontium basis. The sample does not
+identify the chemical form. Published carbonate calcination confirms
+one possible oxide production route, but still requires a verified
+carbonate supply and a kiln inventory.
 `CLIC contact ceramic, synthesis and materials <https://clic.psi.ch/datasets/contact-ceramic-production-lanthanum-strontium-manganite-la08sr02mno3/versions/1.0.0/>`_,
 `GENESIS assembled workbook, SOFC rows 79, 93 and 123 <https://zenodo.org/records/8250228>`_,
 `RAWCLIC strontium workbook, Sr_Market_GLO rows 3–12 <https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx>`_,
-`A100 inventory workbook, UPR row 759 <https://doi.org/10.1016/j.eiar.2026.108525>`_.
+`A100 inventory workbook, UPR rows 751–752, 759 and 763 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`A100 Aloo1 laboratory results <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/TnD_Results/TnD_Aloo1.pdf>`_,
+`Sezer et al., strontium carbonate calcination <https://doi.org/10.1007/978-3-030-05955-2_56>`_.
 
 The workbook identifies the negative sodium sulfide demand as a credit for
 substituting the co-product. Its magnitude is close to the theoretical
@@ -22088,23 +22112,29 @@ The native basket is not specific to surface-mount or RoHS components.
 `A100 source workbook, UPR rows 637–644 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
 `FOEN electronics inventory, Tables 8.4-19 and 8.4-61 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
 
-Two other A100 components do not inherit those approvals. UPR row 583
-specifies four RoHS surface-mount coils at 1.785 g each, which confirms
-the archived 7.14 g. The separate background-equivalent quantity in
-the workbook is not the physical component count. The UVEK ring-core
-inventory includes lead and does not verify the surface-mount coil
-design. Its unspecified inductor is an equal-weight mix of two chip
-types and the same ring-core choke, not a surface-mount production mix.
-Row 596 is one metal-bodied quartz oscillator of about 1 g, not an
-unspecified passive component. The exact UVEK catalog has no oscillator
-reference. A public parts declaration for a different 0.82 g metal-lid
-oscillator includes both the quartz resonator and an active silicon die,
-as well as an alumina housing and a metal lid. It is a screening candidate
-for the material composition, not a verified match or an inventory of
-component manufacture. Both exchanges remain open, with the separate
-soldering and assembly electricity unchanged.
-`A100 workbook, coil and quartz rows 582–597 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
-`FOEN, ring-core and unspecified inductor inventories, Tables 8.4-53 and 8.4-55 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=237>`_,
+UPR row 583 specifies four RoHS surface-mount coils at 1.785 g each.
+A medium-confidence helper keeps that 7.14 g purchase and uses a public
+bill of materials for a comparable shielded power inductor. It combines
+UVEK manganese–zinc ferrite, drawn copper, terminal copper, polyester,
+glass fibre and epoxy with UVEK's inductor fabrication process. The
+wire drawing process already supplies its copper. The glass fraction
+comes from the specified E4008 grade, and PET represents the polyester
+resin and winding enamel. The fabrication process uses global assumptions
+for the original Singapore plant. The separate board solder and electricity
+stay as recorded in UPR rows 584 and 585. Existing ring-core approvals
+continue to apply to their reviewed uses.
+`A100 workbook, UPR rows 582–585 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`Bourns SRP1045 material declaration <https://ng.ariat-tech.com/datasheet/f8/SRP1045-1R4M.pdf#page=1>`_,
+`Sumitomo E4008 grade <https://www.sumitomo-chem.co.jp/sep/english/products_search/grade_search/detail/e4008.html>`_,
+`FOEN electronics inventory, Table 8.4-5 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
+
+UPR row 596 is one metal-bodied quartz oscillator of about 1 g. The
+exact UVEK catalog has no oscillator reference. A public parts declaration
+for a different 0.82 g metal-lid oscillator lists the quartz resonator,
+an active silicon die, an alumina housing and a metal lid. The
+declaration supports a material screen. The purchase remains open
+pending evidence for component manufacture.
+`A100 workbook, UPR row 596 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
 `Micro Crystal, MCSO material declaration, option 2 <https://www.microcrystal.com/fileadmin/Media/Products/MHzClockOSC/App.Manual/MCSO_App-Manual.pdf#page=14>`_.
 
 The A100 main circuit board uses the native bare lead-free surface-mount
@@ -25082,6 +25112,28 @@ per kg or use the observed feed mass loss as a carbon loss.
 `Quintão et al., industrial calciner data, section 2.1 <https://doi.org/10.3389/fceng.2025.1695423>`_,
 `Norwegian regulator, Fiskaa inspection, observation 2 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=2011&companyID=6262&documentID=16441&documentType=K&epslanguage=no#page=3>`_.
 
+Elkem's Shizuishan plant report provides a separate commercial check on
+paste manufacture. Its specified mix contains 59.85% electrically
+calcined coal, 19.65% pitch, 9% petroleum coke and 11.5% anode scrap.
+It lists electricity and water jointly for the calciner and paste
+line. The calciner makes 30,000 tonnes per year, including 23,940
+tonnes used internally. Dividing the joint utilities by 40,000 tonnes
+of paste would charge the paste for calcined coal leaving the plant.
+The Shizuishan blend and the reported Bell Bay blend use different
+aggregates and binder shares. Shizuishan provides a check on the
+manufacturing boundary and emissions, separate from the Bell Bay recipe.
+
+For the paste mixing and forming stack, the annual summary uses a
+benzo[a]pyrene rate of 0.00019 kg per hour. This is the limit in
+the measurement table. The measured maximum is 0.00000230 kg per
+hour, about 83 times lower. At the report's assumed 7,200 operating
+hours the measured maximum would give 0.017 kg per year for this one
+stack, compared with 1.37 kg using the limit. Neither estimate covers
+the separate pitch tank or fugitive emissions. The CLIC audit and
+Premise now flag the two exact paste purchases with their documented
+material scope.
+`Elkem Shizuishan acceptance report, Tables 3-4, 3-5, 9-1 and 9-6 and section 9.2 <https://19562085.s21i.faiusr.com/61/ABUIABA9GAAg6NeAjgYo4bazzQc.pdf#page=19>`_.
+
 For the separate coal-tar binder stage, Danish reporting for the Nyborg
 tar refinery pairs air emissions with total saleable tar-product output.
 The 2022–2024 figures give a pooled screening intensity of 0.119 g of
@@ -27598,10 +27650,9 @@ keeps the recorded mass, process water, separate freight and emissions.
 The two EPR service packages retain the archived bookkeeping basis.
 The native ammonia-oxidation model has different energy and emissions
 assumptions. For silicon nanowires, the BAT4EVER workbook's row 221 buys
-nitric acid on the same active-mass basis. Only that exact purchase reuses
-the native plant. Row 223 instead uses the same database label as part of
-a silver nitrate proxy, based on molecular mass. It remains blocked, and
-the separate silver entry is not changed.
+nitric acid on the same active-mass basis. That exact purchase reuses the
+native plant. BrightPath combines the two proxy rows for silver nitrate
+into the single purchase described below.
 `Published CLIC archive, records 342, 1362, 2246, 2247, 2977 and 3914 <https://zenodo.org/records/24278693>`_.
 `BAT4EVER workbook, 3.Anode materials rows 221–223 <https://zenodo.org/records/12724733>`_.
 
@@ -27613,7 +27664,7 @@ conversion keeps the reported compound mass. The study describes a
 water-based bath but does not state the HF concentration for that row.
 This approval does not validate the laboratory dose or estimate dilution
 water. The UVEK reference ends at the plant gate and omits final delivery.
-It does not change the silver nitrate proxy or waste treatment.
+The etching reagent and silver nitrate purchase are treated separately.
 `Li et al., silicon nanowire preparation and Table S10 <https://doi.org/10.1021/es4037786.s002>`_,
 `BAT4EVER workbook, 3.Anode materials row 220 <https://zenodo.org/records/12724732>`_.
 
@@ -27649,10 +27700,46 @@ the Changde waste. Four UVEK treatment scenarios changed each screened
 EF 3.1 result by less than 0.6% relative to the matched production inputs.
 That screen did not account for silver released by this particular
 residue. It does not justify treating it as ordinary potash tailings,
-incinerating it, or assuming zero releases from a deep salt mine. The
-paired silver and nitric-acid proxy rows remain blocked.
+incinerating it, or assuming zero releases from a deep salt mine.
 `Changde assessment, Tables 3.4-8 and 3.4-10 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf#page=48>`_,
 `Guazhou rigid-landfill acceptance report, sections 3.2 and 4.1 and Table 9.1-1 <https://www.lzjhhp.com/Public/euploads/file/20220711/20220711110816_25107.pdf#page=102>`_.
+
+The Changde wastewater flows and silver concentrations imply at most
+4.08 mg of silver reaching the evaporation train per kg of product,
+before its silver-removal step. In a UVEK-only sensitivity check,
+assigning that entire load to freshwater would add about 0.08% to the
+matched production inputs' freshwater ecotoxicity score. This tests the
+importance of the evaporation stream alone. The reported silver feed
+and minimum product purity leave up to about 1.13 g per kg outside
+the product, including in solids. Treating that full gap as a
+freshwater release would add about 21%. The Jiyuan silver nitrate line
+independently locates most of its non-product silver in filter and
+precipitation solids rather than in dried residues.
+
+Heraeus's 2024 waste plan lists surface landfill for solid waste salt
+under the same waste code and incineration for liquid evaporator waste.
+The Jiyuan plant separately sends its silver-bearing filter and
+precipitation solids to the Yuguang smelter for metal recovery. The
+medium-confidence BrightPath helper uses native landfill operations and
+infrastructure for the salt-rich residue and minor sludge. It treats the
+silver-bearing filter solids as a handoff to recovery, with downstream
+processing assigned to the recovered material. No recovery credit is
+claimed. The model uses the Changde design inputs, treated nitrogen oxide
+emissions and a municipal wastewater treatment proxy. It represents a
+factory-gate supplier, with site-specific landfill leaching and waste
+haul distances unspecified. A separate sensitivity treating all reported
+process inlet nitrogen as released nitrate raises marine eutrophication
+by about 8% for the screened production inputs.
+
+The audit and Premise replace the exact pair together with 1.2275 kg
+of analytical-grade silver nitrate. The separate 3.7 kg active nitric
+acid purchase stays unchanged. A missing, changed or duplicated proxy
+cannot trigger the paired replacement. The unrelated silicon powder
+supply remains open.
+`Changde design, Tables 3.1-4 to 3.1-6 and 3.4-7 to 3.4-11 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf>`_,
+`Jiyuan silver balance, Table 3-26 <https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=68>`_,
+`Jiyuan filter solids and metal recovery, Table 3-59 <https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=107>`_,
+`Heraeus China, 2024 waste-management plan, rows 1 and 25 <https://www.heraeus-precious-metals.com/dam/jcr%3Ac9c03bb1-42bf-42c6-b779-df93f22f3cb8/%E8%B4%BA%E5%88%A9%E6%B0%8F%E8%B4%B5%E9%87%91%E5%B1%9E%E6%8A%80%E6%9C%AF%EF%BC%88%E4%B8%AD%E5%9B%BD%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%202024%E5%B9%B4%20%E5%8D%B1%E5%BA%9F%E4%BA%A7%E7%94%9F%E3%80%81%E5%A4%84%E7%90%86%E5%8F%8A%E5%82%A8%E5%AD%98%E8%AE%BE%E6%96%BD%E5%85%AC%E7%A4%BA%E4%BF%A1%E6%81%AF.pdf#page=13>`_.
 
 The same silicon nanowire inventory reuses native US corn ethanol
 for its recorded cleaning solvent. The lab study reports a 96% wash.

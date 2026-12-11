@@ -6434,7 +6434,128 @@
       ]
     }
   ],
+  "background_supplier_combinations": [
+    {
+      "archived_identity": [
+        "market for silver",
+        "silver",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.7794809265909225,
+      "archived_amount_sign": 1,
+      "corrected_amount": 1.2275,
+      "basis": "Combine the exact silver and nitric-acid proxy rows into the published 1.2275 kg silver nitrate purchase. Use the analytical-grade factory-gate helper with the Changde materials, utilities and nitrogen oxide releases. Represent disposal of evaporator salts and the external recovery handoff for silver-rich filter solids as documented industrial scenarios. Retain the independent 3.7 kg active nitric acid purchase and its own supplier.",
+      "evidence": [
+        "https://doi.org/10.1021/es4037786.s002 (Li et al., Table S10, silver nitrate dose).",
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 3.Anode materials rows 221–223).",
+        "https://zenodo.org/records/24278693 (CLIC 3914, publication 6115, exchanges 9–11).",
+        "https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf (Tables 3.1-4 to 3.1-7, 3.4-4, 3.4-5 and 3.4-8 to 3.4-11, analytical grade, annual utilities, treated air and separated residues).",
+        "https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=107 (Table 3-59, silver-bearing filtration and precipitation solids transferred to the Yuguang smelter for recovery).",
+        "https://www.heraeus-precious-metals.com/dam/jcr%3Ac9c03bb1-42bf-42c6-b779-df93f22f3cb8/%E8%B4%BA%E5%88%A9%E6%B0%8F%E8%B4%B5%E9%87%91%E5%B1%9E%E6%8A%80%E6%9C%AF%EF%BC%88%E4%B8%AD%E5%9B%BD%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%202024%E5%B9%B4%20%E5%8D%B1%E5%BA%9F%E4%BA%A7%E7%94%9F%E3%80%81%E5%A4%84%E7%90%86%E5%8F%8A%E5%82%A8%E5%AD%98%E8%AE%BE%E6%96%BD%E5%85%AC%E7%A4%BA%E4%BF%A1%E6%81%AF.pdf#page=13 (row 25, engineered landfill as an independent industrial waste salt route, same waste class).",
+        "Exact native UVEK residual landfill operating and construction references and facility use coefficient."
+      ],
+      "links": [
+        {
+          "archived_identity": [
+            "market for silver",
+            "silver",
+            "GLO",
+            "kilogram"
+          ],
+          "exchange_index": 10,
+          "archived_amount": 0.7794809265909225,
+          "archived_comment": "Source 3.Anode materials!A222; published amount 0.779480926591 kilogram. Published formula: =1.2275*107.87/169.87. Source comment: proxy for silver nitrate (M=169.87g/mol) M=107.87g/mol Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "consumer_id": 3914,
+          "consumer_publication": 6115,
+          "runtime_owner": {
+            "code": "a47790168efb56f28fb08efbbb7e65ec",
+            "identity": [
+              "silicon nanowire production",
+              "silicon nanowire",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "supplier_identity": [
+            "market for silver",
+            "silver",
+            "GLO",
+            "kilogram"
+          ],
+          "corrected_comment": "Reviewed combined purchase from BAT4EVER 3.Anode materials rows 222 and 223: analytical-grade silver nitrate.",
+          "companion": {
+            "archived_identity": [
+              "market for nitric acid, without water, in 50% solution state",
+              "nitric acid, without water, in 50% solution state",
+              "RER w/o RU",
+              "kilogram"
+            ],
+            "exchange_index": 11,
+            "archived_amount": 0.4553319008653676,
+            "archived_comment": "Source 3.Anode materials!A223; published amount 0.455331900865 kilogram. Published formula: =1.2275*63.012/169.87. Source comment: proxy for silver nitrate (M=169.87g/mol) M=107.87g/mol Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+            "archived_database": "ecoinvent-3.12-cutoff"
+          }
+        }
+      ]
+    }
+  ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market for pitch",
+        "pitch",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The published Bell Bay inventory counts whole unbaked electrode paste. Raw coal tar, finished binder alone and baked electrodes each have a different system boundary. Keep the archived purchase and use a supplier that covers calcined aggregate, finished binder and paste manufacture before baking in the alloy furnace.",
+      "evidence": [
+        "https://www.sciencedirect.com/science/article/pii/S0959652612004179 (Haque and Norgate, Tables 4 and 5, whole electrode-paste demand)",
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR2 row 23 and PR3 row 24)",
+        "https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf (Bell Bay electrode paste, Table 2)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4684,
+          "consumer_publication": 6885,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.01,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0360",
+            "identity": [
+              "mining, concentration, production and refining of ferromanganese",
+              "ferromanganese",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        },
+        {
+          "consumer_id": 4687,
+          "consumer_publication": 6888,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.034,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0363",
+            "identity": [
+              "mining, concentration, production and refining of silicomanganese",
+              "silicomanganese",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for chemical, organic",
@@ -6587,7 +6708,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.06103173626454002,
-      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground. The global inventory's coal and heavy fuel oil supplies also stop before combustion. The published IAI benchmark factors put their omitted fuel use at about 0.69 kg CO2-equivalent per kg of alumina. The benchmark does not establish the original energy convention.",
       "links": [
         {
           "consumer_id": 4326,
@@ -6610,7 +6731,8 @@
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (Al_Mining_GLO row 48)",
         "https://zenodo.org/records/24278693 (record 4326, publication 6527, exchange 8)",
-        "Read-only comparison to the UVEK 2025 gas-turbine inventory in GLO at the recorded reference fuel energy."
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in GLO at the recorded reference fuel energy.",
+        "https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19 (Table 3, 2021 benchmark factors for gas, oil and coal)."
       ]
     },
     {
@@ -6622,7 +6744,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.1586227603138299,
-      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground. The Oceania inventory's coal and heavy fuel oil supplies also stop before combustion. The published IAI benchmark factors put their omitted fuel use at about 0.30 kg CO2-equivalent per kg of alumina. The benchmark does not establish the original energy convention.",
       "links": [
         {
           "consumer_id": 4335,
@@ -6645,7 +6767,8 @@
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 44)",
         "https://zenodo.org/records/24278693 (record 4335, publication 6536, exchange 7)",
-        "Read-only comparison to the UVEK 2025 gas-turbine inventory in AU at the recorded reference fuel energy."
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in AU at the recorded reference fuel energy.",
+        "https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19 (Table 3, 2021 benchmark factors for gas, oil and coal)."
       ]
     },
     {
@@ -6657,7 +6780,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.3522664847129904,
-      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground. The Russia and Other Europe inventory reports gas as its only thermal fuel. Its IAI gas benchmark is about 0.76 kg CO2-equivalent per kg of alumina. The benchmark does not establish the original energy convention.",
       "links": [
         {
           "consumer_id": 4350,
@@ -6680,7 +6803,8 @@
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 14)",
         "https://zenodo.org/records/24278693 (record 4350, publication 6551, exchange 5)",
-        "Read-only comparison to the UVEK 2025 gas-turbine inventory in RoE at the recorded reference fuel energy."
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in RoE at the recorded reference fuel energy.",
+        "https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19 (Table 3, 2021 benchmark factors for gas, oil and coal)."
       ]
     },
     {
@@ -10395,9 +10519,10 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 5.673684210526315e-06,
-      "basis": "The original A100 UPR row names strontium oxide powder. Its input grams and five-percent loss reproduce the archived kilograms of SrO, but the archive links strontium carbonate at that mass. The global carbonate supply reviewed for ceramic feed is not a match. Confirm the actual oxide powder supply or a documented route and mass basis. Keep the archived amount and do not substitute carbonate.",
+      "basis": "A100 UPR row 759 uses a strontium oxide powder module. Its 5.39 mg before loss reproduces the measured elemental strontium concentration of 4 g per tonne on the same component mass as potassium, lithium and arsenic. The archived 5.674 mg includes the workbook's five-percent loss and is on an elemental strontium basis. The analysis does not identify the chemical form. Confirm which strontium compound the component supply represents and its production route before translating the recorded elemental mass into a compound purchase.",
       "evidence": [
-        "https://doi.org/10.1016/j.eiar.2026.108525 (original A100 LCA workbook, UPR table and diagram, row 759)",
+        "https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm (UPR rows 751–752, 759 and 763)",
+        "https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/TnD_Results/TnD_Aloo1.pdf (elemental concentrations in grams per tonne)",
         "https://zenodo.org/records/24278693 (CLIC 4242, publication 6443, exchange 209)"
       ],
       "links": [

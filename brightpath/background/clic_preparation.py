@@ -54,7 +54,14 @@ def _packaged_blockers():
     return _index_reviews(json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes()), ("open_supplier_intent_reviews",))
 
 
-def _index_reviews(proof, keys=("background_supplier_corrections", "inactive_background_supplier_reviews")):
+def _index_reviews(
+    proof,
+    keys=(
+        "background_supplier_corrections",
+        "inactive_background_supplier_reviews",
+        "background_supplier_combinations",
+    ),
+):
     indexed = defaultdict(list)
     for key in keys:
         for review in proof.get(key, ()):
@@ -243,6 +250,32 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         if len(matches) != 1:
             continue
         ((position, exchange),) = matches
+        if position in edits:
+            continue
+        if companion := link.get("companion"):
+            other = _matching_archived_exchanges(dataset, companion, companion)
+            if len(other) != 1:
+                continue
+            ((companion_position, companion_exchange),) = other
+            if (
+                target is None
+                or split is not None
+                or elementary is not None
+                or position == companion_position
+                or companion_position in edits
+                or exchange.get("formula")
+                or companion_exchange.get("formula")
+                or exchange.get("uncertainty type", 0) not in (0, 1)
+                or companion_exchange.get("uncertainty type", 0) not in (0, 1)
+                or exchange["amount"] <= 0
+                or companion_exchange["amount"] <= 0
+                or target[3] != exchange["unit"]
+                or companion_exchange["unit"] != exchange["unit"]
+                or "corrected_amount" not in review
+                or not isinstance(link.get("corrected_comment"), str)
+                or not link["corrected_comment"]
+            ):
+                continue
         if split is not None:
             if target is None and elementary is None and (replacements := _reviewed_supplier_split(exchange, split)):
                 edits[position] = (replacements, review, link)
@@ -287,6 +320,9 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
                 continue
             scale_exchange(replacement, corrected / archived)
             replacement["amount"] = corrected
+        if companion:
+            replacement["comment"] = link["corrected_comment"]
+            edits[companion_position] = (None, review, link)
         edits[position] = (replacement, review, link)
     return edits
 
@@ -333,7 +369,11 @@ def prepare_clic_foregrounds(data, source):
                             if isinstance(replacement, tuple)
                             else {}
                         ),
-                        **({"corrected_amount": replacement["amount"]} if "corrected_amount" in review else {}),
+                        **(
+                            {"corrected_amount": replacement["amount"]}
+                            if replacement is not None and "corrected_amount" in review
+                            else {}
+                        ),
                         "consumer_id": link["consumer_id"],
                         "consumer_publication": link["consumer_publication"],
                         "evidence": review["evidence"],
