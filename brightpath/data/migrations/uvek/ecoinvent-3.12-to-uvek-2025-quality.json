@@ -197390,10 +197390,15 @@
         {"exchange_counts": {"biosphere": 15,"production": 1,"technosphere": 8},"identity": ["trimethylamine production","trimethylamine","RER","kilogram"],"inventory_sha256": "37a620338ea003e51178a8b401d361024ea0cdfde8dfc86e871fa54076fafd3b","metadata_sha256": "ae9b2909f29ab252028bdf1bb942e3b7dc945ff854456edd4ee981667dcee24a","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "finished-product-delivery",
-      "fingerprint": "1c0e60ce176850fc1f20f047e1fb4bb309cde32a489ccdd47bc24a8baa814b4c",
-      "reason": "The ecoinvent market includes distribution of finished anhydrous trimethylamine. The selected UVEK inventory represents supply at the plant and does not include the source distribution stage.",
+      "fingerprint": "c76cf3b622d18bf5edc6f20055f0caec4c2e781766060a1de2513e2e222c7c0a",
+      "native_alternative": [
+        {"evidence": ["https://doi.org/10.1039/D4EB00027G (Zhang et al., organic redox-flow battery inventory)", "https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx (rows 827, 837, 839 and 843)", "https://www.eastman.com/en/products/product-detail/71104073/trimethylamine-anhydrous-tma-eu (European anhydrous and aqueous product forms)", "https://zenodo.org/records/24278693 (CLIC 1374, publication 1374, exchange 7)", "Exact source market and plant-gate references, native UVEK supplier and read-only EF 3.1 freight screen."], "exchange_match": {"amount": 0.5301, "comment": null}, "foregrounds": [{"code": "b2c30eb38a19685e407d7a9dedda5acd", "identity": ["quaternization of CMPS, for RFB", "quaternary ammonium polysulfone (QAPS), chloride form", "GLO", "kilogram"]}], "reason": "The membrane quaternization workbook buys 0.5301 kg of trimethylamine and records 0.3534 kg released separately. The difference matches the trimethylamine bound to the chloromethylated polymer at the reported substitution. Reuse the approved European anhydrous trimethylamine plant-gate supply with its different utility and wastewater assumptions. No delivery route is named. Omitting the direct market freight accounts for at most 8.26% of the source market score and 0.213% of the matched positive background-input subtotal across 16 EF 3.1 indicators. Changing the supplier changes that subtotal by at most 7.64%. Preserve the purchase and release separately.", "runtime_foreground_codes": {"clic-64be3428042b4bfcb9f07d00645efae1": "b2c30eb38a19685e407d7a9dedda5acd"}, "target_witness": {"exchange_counts": {"biosphere": 13, "production": 1, "technosphere": 5}, "identity": ["Trimethylamine, at plant", "Trimethylamine, at plant", "RER", "kilogram"], "inventory_sha256": "3efc1c81f253ea7110b12493d36d0dacb540d31bc238d81393194052f9c4106f", "metadata_sha256": "58b7eecb99ba961f8fea9af5dc59fd7d5e1eff1de69bb381726d970e9af46b38", "reference_outputs": [[1.0, true]]}}
+      ],
+      "reason": "The ecoinvent market includes distribution of finished anhydrous trimethylamine. The selected UVEK inventory represents supply at the plant and does not include the source distribution stage. The plant-gate candidate is approved only for the separately reviewed membrane purchase.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for trimethylamine","trimethylamine","RER","kilogram"],"inventory_sha256": "06d7bef0937f7a14cd00bd40c7ec1283c3c323e960edea75fe96d06a3aaa3c5b","metadata_sha256": "eae883636dc5494b6bd1c279b61abc856c3979306174b5ada72e732d62bf7248","reference_outputs": [[1.0,true]]
         },

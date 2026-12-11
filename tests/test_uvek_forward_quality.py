@@ -17031,6 +17031,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-ed48fb5bb01803ff", "3.12", 0, id="triacetonamine-neutraliser-rer"),
         pytest.param("bp-de322894b5c5b443", "3.12", 0, id="temptma-refinery-electricity"),
         pytest.param("bp-de322894b5c5b443", "3.12", 1, id="rfb-membrane-refinery-electricity"),
+        pytest.param("bp-44a4e6726ef7470d", "3.12", 0, id="rfb-membrane-trimethylamine"),
         pytest.param("bp-89b0ace02c127879", "3.12", 0, id="hybrid-flow-battery-electrolyte-water"),
         pytest.param("bp-89b0ace02c127879", "3.12", 1, id="organic-flow-battery-electrolyte-water"),
         pytest.param("bp-86d40fed1e499150", "3.12", 0, id="flow-battery-spent-catalyst"),

@@ -7057,6 +7057,31 @@ receiving service and pretreatment, rather than a generic municipal model.
 `Zhang et al., prospective assessment of organic redox flow batteries <https://doi.org/10.1039/D4EB00027G>`_,
 `European Commission, chemical-sector wastewater treatment, BAT 11 and 12 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng>`_.
 
+The quaternization inventory (1374) buys trimethylamine. Of the 0.5301 kg
+bought, 0.3534 kg is reported as a direct air release. The remainder
+matches the amount needed for the polymer's reported substitution.
+BrightPath uses native European anhydrous trimethylamine for that
+purchase and keeps the direct release separate. The UVEK supplier
+ends at the factory gate. Across 16 EF 3.1 indicators, freight
+accounts for up to 8.26% of the original market's score and 0.21%
+of the foreground's matched positive background inputs. Replacing
+the supplier changes that subtotal by at most 7.64%. The subtotal
+excludes direct releases, credits and unmatched exchanges.
+`Zhang et al., organic redox-flow battery inventory <https://doi.org/10.1039/D4EB00027G>`__,
+`Premise workbook, rows 827, 837, 839 and 843 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`_,
+`European supplier, anhydrous trimethylamine <https://www.eastman.com/en/products/product-detail/71104073/trimethylamine-anhydrous-tma-eu>`_.
+
+The same quaternization inventory's 8.2329 kg dimethylformamide
+purchase remains open. The candidate's marine eutrophication score
+is about 85 times the original market score per kilogram. Nearly
+all of the native result comes through its dimethylamine input.
+The dimethylamine inventory reports 0.397 kg of ammonium released to
+surface water per kilogram of product. The nitrogen in its recorded
+ammonia feed is about 0.091 kg. The product and that discharge alone
+contain about 0.619 kg of nitrogen. The supplier inventory therefore
+needs a checked nitrogen balance. Adding customer freight would not
+address this gap. No correction to that emission has been assumed.
+
 The chloromethylated polysulfone inventory (1375) lists a 2.0229 kg
 purchase of dimethyldichlorosilane and a separate trimethylchlorosilane
 release. The published experiment at degree 1.95 uses
