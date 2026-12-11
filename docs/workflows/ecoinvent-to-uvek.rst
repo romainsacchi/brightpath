@@ -13735,6 +13735,34 @@ is approved from these data alone.
 `Sánchez et al., Brazilian cassava mill balances, Figures 5–7 and Tables 2–4 <https://doi.org/10.1016/j.rser.2017.02.007>`_,
 `Brazilian Cerrado cassava farm survey, Table 2 <https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1171069/1/AP-CPAC-37966.pdf>`_.
 
+A separate industrial flour study reports the Paraná farm and root
+transport separately from the mill. Its farm data, combined with the
+starch mill's requirement of four kilograms of roots per kilogram of
+starch, give 0.36 MJ of field diesel and 0.30 tonne-kilometres of root
+haul per kilogram of starch before allocation. These are estimates for
+a Brazilian sourcing scenario. The flour study's limestone freight
+would imply a haul of about 57,000 km if read literally. Check that unit
+before adding it to the farm model. Keep the flour-processing inputs
+outside the starch helper.
+
+The covered-lagoon model uses 19 normal cubic metres of methane from
+6.1 cubic metres of effluent per tonne of roots. That yield requires
+at least 8.9 g/L of influent chemical oxygen demand even at the
+theoretical maximum conversion to methane. A separately sampled
+starch factory in western Paraná reports 6.0 g/L, which would give
+at most 12.8 normal cubic metres at the same flow. These sources
+cannot be combined as a measured mill balance. A survey of 18 Paraná
+mills found biodigesters throughout the sample and effluent volumes
+from 1.2 to 11.5 cubic metres per tonne of roots. The mill model's
+flow is plausible, but a covered-lagoon scenario needs compatible
+inlet and outlet measurements, methane capture and losses, and the
+fate of nitrogen, phosphorus and cyanide in treated irrigation water.
+The cassava share stays open.
+`Paraná industrial cassava flour inventory, Table 1 <https://www.revistaespacios.com/a17v38n59/17385919.html>`_,
+`Sánchez et al., lagoon flow and methane balance, section 6 and Table 3 <https://pei.ufba.br/sites/pei.ufba.br/files/tese_sanchez_doutorado.pdf#page=127>`_,
+`Western Paraná starch wastewater measurements, Table 3 <https://www.scielo.br/j/eagri/a/tSx78N44396NXjVxJHgvJdd/?lang=en>`_,
+`Survey of 18 starch mills, sections 3.4 and 4 <https://periodicos.unicesumar.edu.br/index.php/rama/article/download/11908/7764#page=8>`_.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately
