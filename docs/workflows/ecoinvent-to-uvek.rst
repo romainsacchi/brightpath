@@ -19087,16 +19087,11 @@ their volumes and treatment basis are confirmed.
 The native sodium cyanide producer is approved for three further positive purchases:
 the Qinghai gold inventory (4521), the Canadian tungsten concentrate
 inventory (4986), and BAT4EVER sulfide ore beneficiation (3861).
-The Qinghai approval identifies the reagent, but its amount and the
-rest of the foreground need a joint quantity review. The archived
-cyanide, electricity and municipal waste values are reproduced by
-dividing Chen et al.'s per-tonne-of-ore values by 0.00173. The paper
-reports 1.73 grams of gold per tonne, or 0.00000173 kilograms, a factor
-of 1,000 smaller. For example, the landfill row is 44.62 kg per
-archived kg of gold rather than about 44,624 kg if that yield applies.
-This is not just an issue with the landfill supplier. Keep these
-foreground amounts unchanged and do not extend the landfill approval
-to this record. The tungsten workbook
+The Qinghai cyanide, electricity and municipal waste amounts reproduce
+the study's doses per tonne of ore divided by 0.00173 kg of refined
+gold, which is exactly 1.73 g. The previous unit-conversion concern
+was unfounded. These quantities stay unchanged. The landfill supplier
+still needs its own treatment-boundary review. The tungsten workbook
 preserves the separate flotation input on its concentrate basis.
 The BAT4EVER inventory keeps its separate cyanide release to surface
 water. The approved supplier representation ends at the factory gate.
@@ -19268,6 +19263,7 @@ from the positive purchases in rows 15, 16 and 15, respectively, and
 their absolute masses are at least 45 times the respective purchases.
 The purchase approvals therefore cannot be reused by netting each pair
 or by treating the credit as a negative purchase from the same plant.
+The audit now reports the accounting conflict against each exact credit.
 The Australian baseline flowsheet places acid production on the
 refractory-ore roasting branch. This supports treating the acid as
 a recovered output, not a reversal of a foreground acid purchase.
@@ -22262,6 +22258,18 @@ in producing titanium-rich feedstock.
 `Chen et al., Qinghai gold inventory, Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_,
 `Dai et al., Chinese titanium dioxide production routes <https://doi.org/10.1016/j.eiar.2023.107412>`_,
 `RAWCLIC titanium workbook, sulfate and chloride routes, row 11 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
+
+The Qinghai gold workbook also adds a credit for co-produced sulfuric
+acid. Its worksheet arithmetic implies 45.9 kg of acid per tonne of
+ore, but Chen et al. do not report that output in Table 1 or identify
+which production the acid replaces. That credit stays blocked. The
+same table specifies sodium metabisulfite, not the sodium sulfite
+selected by the workbook. Its dose agrees with the study after
+normalizing to one kilogram of gold. The archive audit and Premise
+therefore use the existing CLIC disodium disulphite inventory without
+changing the mass.
+`RAWCLIC Qinghai gold, PR1_Au_CN_Qinghai rows 6, 13 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
+`Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_.
 
 The Chinese titanium sponge and tungsten carbide inventories also use
 the native steam-coal supply. The titanium study specifies coal energy

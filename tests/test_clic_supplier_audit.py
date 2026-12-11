@@ -1109,6 +1109,27 @@ def test_reviewed_biosphere_name_preserves_unqualified_emission_and_requires_pin
         audit.apply_reviewed_foreground_biosphere_names({1: publication}, proof, provider)
 
 
+def test_qinghai_metabisulfite_reuses_clic_supplier_at_measured_gold_yield():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (link,) = [
+        link
+        for review in proof["foreground_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 4521
+    ]
+    assert (link["consumer_publication"], link["exchange_index"], link["supplier_id"]) == (6722, 4, 1819)
+    assert link["archived_identity"][1] == "sodium sulfite"
+    assert link["supplier_identity"] == ["disodium disulphite", "disodium disulphite", "GLO", "kilogram"]
+    kilograms_gold_per_tonne_ore = 1.73 / 1000
+    assert link["archived_amount"] == pytest.approx(0.18 / kilograms_gold_per_tonne_ore)
+    (runtime,) = [entry for entry in reviewed_clic_market_links() if entry["consumer_id"] == 4521]
+    assert runtime == {**link, "use_published_producer": True}
+    assert audit.matches_reviewed_clic_producer(tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+    assert not any(entry["consumer_id"] in {3849, 3852, 4452} for entry in reviewed_clic_market_links())
+
+
 def test_clic_andrae_reuses_only_the_reviewed_reagent_purchases():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
@@ -3891,7 +3912,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),
-        (4521, 6722, [3, 6, 13], ["1.73 grams of gold per tonne of ore"] * 3),
+        (4521, 6722, [15], ["does not identify that output"]),
+        (4543, 6744, [1, 2], ["zero economic allocation", "only as iron"]),
+        (4545, 6746, [1, 2], ["zero economic allocation", "only as iron"]),
+        (4942, 7143, [1, 2], ["zero economic allocation", "does not identify the iron form"]),
         (4428, 6629, [5], ["235.32 tonnes"]),
     ],
 )

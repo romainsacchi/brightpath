@@ -3612,6 +3612,43 @@
   ],
   "foreground_supplier_corrections": [
     {
+      "premise_runtime": true,
+      "basis": "Chen et al. Table 1 names sodium metabisulfite (disodium disulphite). The archived reagent mass is 0.18 kg per tonne of ore divided by the 0.00173 kg of refined gold reported per tonne. Reuse the same verified CLIC sodium metabisulfite supplier as the Tongxiang and BAT4EVER cases without changing the reagent mass. This does not resolve the separate sulfuric acid credit.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR1_Au_CN_Qinghai, row 13)",
+        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1, sodium metabisulfite, and section 4.4, measured gold yield)",
+        "https://echa.europa.eu/substance-information/-/substanceinfo/100.028.794 (CAS 7681-57-4)",
+        "https://clic.psi.ch/datasets/disodium-disulphite/versions/1.0.0/"
+      ],
+      "links": [
+        {
+          "consumer_id": 4521,
+          "consumer_publication": 6722,
+          "exchange_index": 4,
+          "archived_identity": [
+            "market for sodium sulfite",
+            "sodium sulfite",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_amount": 104.0462427745665,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "supplier_id": 1819,
+          "supplier_publication": 1819,
+          "supplier_key": [
+            "cobalt",
+            "5a0052767426e8f544277207c59a34a9"
+          ],
+          "supplier_identity": [
+            "disodium disulphite",
+            "disodium disulphite",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
       "basis": "The first Tongxiang generic chemical dose matches the historical P204 solvent extractant purchase relative to the separately recorded limestone. The existing CLIC Chinese production inventory supplies P204 by kilogram for solvent extraction. Preserve the published mass and the separate P507 and freight exchanges. The recorded study gives no specific P204 producer or grade.",
       "evidence": [
         "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 4 and section 2.3.1)",
@@ -4950,6 +4987,158 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -30.28878611283515,
+      "basis": "Andrae et al. Table S4 lists acid output separately from purchased acid and assigns the output zero economic allocation. The archived negative market amount reproduces the output on the same allocated basis as the iron input, but models an avoided-production credit. The cited table does not give a displaced supplier or justify combining its allocation with substitution. Keep the credit unresolved until the foreground accounting is reconciled. The existing separate positive reagent approval is unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR12_Au_AU, row 10)",
+        "https://doi.org/10.1021/es0709829.s001 (Table S4, separate acid input and zero-allocation output)",
+        "https://zenodo.org/records/24278693 (record 4543, publication 6744)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4543,
+          "consumer_publication": 6744,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR12_Au_AU / row 10.\nB11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR12_Au_AU / row 10.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0219",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-0b5ead224ad3439c983beeff78404f3d"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -377.2229772294493,
+      "basis": "Andrae et al. Table S5 lists acid output separately from purchased acid and assigns the output zero economic allocation. The archived negative market amount reproduces the output on the same allocated basis as the iron input, but models an avoided-production credit. The cited table does not give a displaced supplier or justify combining its allocation with substitution. Keep the credit unresolved until the foreground accounting is reconciled. The existing separate positive reagent approval is unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR13_Au_ZA, row 10)",
+        "https://doi.org/10.1021/es0709829.s001 (Table S5, separate acid input and zero-allocation output)",
+        "https://zenodo.org/records/24278693 (record 4545, publication 6746)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4545,
+          "consumer_publication": 6746,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR13_Au_ZA / row 10.\nB11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR13_Au_ZA / row 10.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0221",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "ZA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-60c4908c305b457e83f83c4a54c5b965"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.3930637102778176,
+      "basis": "Andrae et al. Table S4 lists acid output separately from purchased acid and assigns the output zero economic allocation. The archived negative market amount reproduces the output on the same allocated basis as the iron input, but models an avoided-production credit. The cited table does not give a displaced supplier or justify combining its allocation with substitution. Keep the credit unresolved until the foreground accounting is reconciled. The existing separate positive reagent approval is unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Ag_LCIs_BW_Final_v2.xlsx (PR2_Ag_AU, row 10)",
+        "https://doi.org/10.1021/es0709829.s001 (Table S4, separate acid input and zero-allocation output)",
+        "https://zenodo.org/records/24278693 (record 4942, publication 7143)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4942,
+          "consumer_publication": 7143,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Ag_LCIs_BW_Final_v2.xlsx / PR2_Ag_AU / row 10.\nB11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Ag_LCIs_BW_Final_v2.xlsx / PR2_Ag_AU / row 10.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0618",
+            "identity": [
+              "mining, concentration, production and refining of silver",
+              "silver, refined",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-b913d685e8514c89b504274b3a5f7414"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfuric acid",
+        "sulfuric acid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -26531.79190751445,
+      "basis": "The RAWCLIC worksheet explicitly adds a co-produced sulfuric acid substitution credit. Chen et al. Table 1 does not identify that output, a displaced producer or the credit quantity. At the worksheet normalization this row implies 45.9 kg of acid per tonne of ore, but that arithmetic does not verify the output. Reconcile the acid yield, displaced supplier and reference basis of 1.73 grams of gold per tonne of ore before applying a credit.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR1_Au_CN_Qinghai, row 24)",
+        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.4, ore throughput and gold yield)",
+        "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4521,
+          "consumer_publication": 6722,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR1_Au_CN_Qinghai / row 24.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0197",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-68add5a4e72d499f94a86c1c2809416d"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for dimethyl carbonate",
         "dimethyl carbonate",
         "GLO",
@@ -5483,111 +5672,6 @@
         "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1, Table C.1, electrolytic manganese metal inventory)",
         "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN row 20)",
         "https://zenodo.org/records/24278693 (CLIC record 4682, publication 6883)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for sodium cyanide",
-        "sodium cyanide",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 260.1156069364162,
-      "links": [
-        {
-          "consumer_id": 4521,
-          "consumer_publication": 6722,
-          "exchange_index": 3,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0197",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "basis": "The worksheet quantity is reproduced by dividing the reported ore-throughput dose by 0.00173 kg, but Chen et al. report 1.73 grams of gold per tonne of ore, or 0.00000173 kg. Check the joint foreground normalization against one kilogram of refined gold before using this supplier. Preserve the published inventory amounts pending that review.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (Au_LCIs_BW_Final_v3.xlsx, PR1_Au_CN_Qinghai row 12)",
-        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.1, 1.73 g gold per tonne of ore)",
-        "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market group for electricity, medium voltage",
-        "electricity, medium voltage",
-        "CN",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 50942.1965317919,
-      "links": [
-        {
-          "consumer_id": 4521,
-          "consumer_publication": 6722,
-          "exchange_index": 6,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0197",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "basis": "The worksheet quantity is reproduced by dividing the reported ore-throughput dose by 0.00173 kg, but Chen et al. report 1.73 grams of gold per tonne of ore, or 0.00000173 kg. Check the joint foreground normalization against one kilogram of refined gold before using this supplier. Preserve the published inventory amounts pending that review.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (Au_LCIs_BW_Final_v3.xlsx, PR1_Au_CN_Qinghai row 15)",
-        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.1, 1.73 g gold per tonne of ore)",
-        "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "treatment of municipal solid waste, sanitary landfill",
-        "municipal solid waste",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "archived_amount": -44.62427745664741,
-      "links": [
-        {
-          "consumer_id": 4521,
-          "consumer_publication": 6722,
-          "exchange_index": 13,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0197",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "basis": "The worksheet quantity is reproduced by dividing the reported ore-throughput dose by 0.00173 kg, but Chen et al. report 1.73 grams of gold per tonne of ore, or 0.00000173 kg. Check the joint foreground normalization against one kilogram of refined gold before using this supplier. Preserve the published inventory amounts pending that review.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (Au_LCIs_BW_Final_v3.xlsx, PR1_Au_CN_Qinghai row 22)",
-        "https://doi.org/10.1016/j.ecolind.2020.107319 (Table 1 and section 4.1, 1.73 g gold per tonne of ore)",
-        "https://zenodo.org/records/24278693 (record 4521, publication 6722)"
       ]
     },
     {
