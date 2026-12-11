@@ -313581,10 +313581,61 @@
       }
     },
     "bp-6f3fb12a5ad579e0": {
-      "disposition": "reject",
-      "family": "refined metal versus ore concentrate",
-      "fingerprint": "2f000ad6b28c16733c1344ba813deaa29248aab8ff660b001051b1b4681bcf71",
-      "reason": "The source supplies refined zinc after production from concentrate. The target supplies zinc concentrate at beneficiation, before smelting and refining.",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "primary refined zinc for copper cementation",
+      "fingerprint": "147a75dc8166f5c0881aa456aa16ad8bd363ec84ed23f5a05344ad4276065915",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://iris.unimore.it/retrieve/9db12a18-dec0-41bc-a834-f40fd16107cb/1-s2.0-S095965262502373X-main.pdf#page=3 (Francini et al., section 2.1, 5 g of 20 mesh zinc powder)",
+            "https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx (Table A24, LCI_leaching_recovery rows 135 and 147, primary zinc proxy and separate chemical delivery)",
+            "https://zenodo.org/records/24278693 (CLIC record 4013, publication 6214, exchange 1)",
+            "https://link.springer.com/article/10.1007/s11367-016-1131-8 (global primary refined zinc inventory and smelting stages)",
+            "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/670_LCA_constructionMaterials_1.5C_v2.0.pdf#page=156 (Table A.7.3, European primary zinc and upstream transport)",
+            "Exact native UVEK 2025 zinc witness and existing European A100 bulk zinc approval; the regional supply does not include delivery to this lab."
+          ],
+          "exchange_match": {
+            "amount": 0.005,
+            "comment": "Mapping disposition: proxy. 5 g × 0.001 = 0.005 kilogram. System-model/version proxy: source ecoinvent 3.8 APOS provider 'primary production from concentrate', product 'Zinc', location 'RoW'; target ecoinvent 3.12 cut-off provider 'primary zinc production from concentrate', product 'zinc', location 'RoW'."
+          },
+          "foregrounds": [
+            {
+              "code": "4e737beeaa365cc4a62f01687c09da81",
+              "identity": [
+                "recovery of copper from leachate",
+                "recovered copper",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Table A24 models 5 g of cementation powder using bulk primary refined zinc from concentrate. Both background inventories model smelting and refining to metal, without powder manufacture. The native European supply replaces global smelters with its own concentrate mix, freight and allocation and ends at regional storage. Keep 5 g of zinc and the separately modelled chemical delivery to the lab. This approval preserves the published bulk-metal proxy and does not establish the zinc powder finishing process or actual supplier.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 23,
+              "production": 1,
+              "technosphere": 15
+            },
+            "identity": [
+              "Zinc, primary, at regional storage",
+              "Zinc, primary, at regional storage",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "9ea914615978fd294dc1d69095028cd79efbbfc3e480a6f1a8a959bc34096de4",
+            "metadata_sha256": "b384638dadbd7ec8680d0833d256c6831417d07402444d918ecc8f43d20f77c6",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "Keep the concentrate candidate blocked. Only the exact laboratory cementation purchase can reuse refined metallic zinc from the native European primary supply.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 92,"production": 1,"technosphere": 355},"identity": ["primary zinc production from concentrate","zinc","RoW","kilogram"],"inventory_sha256": "17952aa42a416827d86fcd09241850374ee21679fb4e38b4aa55fbef6a98079d","metadata_sha256": "2a566003f8994e05c7938be93d8385b4dc6b196c3c3a05ed6c66bd24a6b6f86d","reference_outputs": [[1.0,true]]
         },

@@ -17698,6 +17698,7 @@ def test_eucalyptus_vinyl_acetate_keeps_the_full_purchase_and_only_adds_delivery
     [
         ("bp-4a1b3d6cfc32b13a", 36.472449433843, "Kerosene, at regional storage"),
         ("bp-64a7cdce91ece1be", 0.0060571, "Propylene oxide, liquid, at plant"),
+        ("bp-6f3fb12a5ad579e0", 0.005, "Zinc, primary, at regional storage"),
     ],
 )
 def test_reviewed_native_material_purchases_preserve_the_exact_mass(rule_id, amount, target):
@@ -17706,6 +17707,8 @@ def test_reviewed_native_material_purchases_preserve_the_exact_mass(rule_id, amo
     (owner,) = scope["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    if comment := scope["exchange_match"]["comment"]:
+        purchase["comment"] = comment
     dataset = {
         **identity,
         "code": owner["code"],

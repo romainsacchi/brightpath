@@ -7072,6 +7072,17 @@ including the reported allocation, and does not cover
 plant-gate water purchases elsewhere.
 `Francini et al., LCI_leaching_recovery, rows 20, 43, 44 and 138 <https://zenodo.org/records/17348137>`_.
 
+The Francini copper-recovery inventory (4013) models 5 g of zinc powder
+with a primary refined zinc inventory. BrightPath keeps that bulk-metal
+proxy and reuses native European primary zinc at regional storage. Both
+supplies include smelting and refining and omit powder manufacture.
+The native model uses its own concentrate mix, transport and allocation.
+The conversion keeps the original zinc mass and separate lab delivery
+and applies only to that recorded cementation input.
+`Francini et al., section 2.1, zinc cementation <https://iris.unimore.it/retrieve/9db12a18-dec0-41bc-a834-f40fd16107cb/1-s2.0-S095965262502373X-main.pdf#page=3>`_,
+`Francini et al., LCI_leaching_recovery, Table A24, rows 135 and 147 <https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx>`_,
+`Swiss zinc inventory, Table A.7.3 <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/670_LCA_constructionMaterials_1.5C_v2.0.pdf#page=156>`_.
+
 The spent activated carbon identifier in the same study covers two
 different materials. The air-filter inventory (3997) sends 54.398 kg
 of spent granular carbon to reactivation over the filter lifetime,
