@@ -24697,12 +24697,18 @@ boundaries.
 `Zhanjiang 2026 assessment, Tables 2.4-2 to 2.4-5 <https://www.zhanjiang.gov.cn/attachment/0/288/288683/2226926.pdf#page=94>`_.
 
 The integrated Henan Haixing design covers both tar distillation and
-pitch finishing in one plant. Its balance reconciles 306,428 tonnes
-of feed and auxiliaries to 300,258 tonnes of saleable products and
-6,170 tonnes of waste streams and recovered process gas. It produces
-153,450 tonnes of modified pitch with a softening point of 108–114 °C.
-Allocating shared inputs by saleable product mass gives 0.999 kg of
-coal tar and 1.402 MJ of coke-oven gas per kilogram of pitch. The gas
+pitch finishing in one plant. Its process balance reconciles 306,428
+tonnes of feed and auxiliaries to 300,258 tonnes of product streams
+and 6,170 tonnes of residues and process gas. This is not a sales
+balance. The process balance lists 153,450 tonnes of modified pitch,
+but the product plan lists 76,725 tonnes and a separate fuel-oil
+product. The pitch softening point is 108–114 °C. As a screening
+scenario, allocating shared inputs by process product mass gives
+0.999 kg of coal tar and 1.402 MJ of coke-oven gas per kilogram of
+pitch. The sales plan's total is 300,000 tonnes, so using it as the
+mass denominator changes those shared inputs by less than 0.1%.
+That does not resolve which finishing burdens belong to pitch sold
+as a binder rather than pitch diverted to fuel blending. The gas
 total includes onsite steam generation. The steam is not an additional
 purchase. The plant treats and reuses phenol- and cyanide-bearing
 wastewater rather than discharging the untreated stream.
@@ -24712,10 +24718,20 @@ about 0.013–0.047 kWh per kilogram with this allocation. A screen with
 UVEK tar, gas and electricity plus IPCC combustion CO₂ gives
 1.13–1.15 kg CO₂-eq/kg across those two estimates. This covers the
 major material and energy inputs but is not a finished inventory.
-The plant publishes stack estimates, but wastewater treatment and
-residue-handling burdens still need to be separated from recirculating
-flows. No pitch supplier approval is added by this screen.
-`Henan Haixing assessment, Tables 3.2.2-8, 3.2.2-13/14, 3.2.7-1, 3.2.8-6 and 3.4-2 <https://www.baofeng.gov.cn/upload/files/2022/6/27105554699.pdf>`_,
+The plant sends 48,672 m³ per year to its own treatment plant. That
+is 0.162 L per kilogram of process products under the same screening
+allocation. The throughput includes cooling blowdown and is not a
+river discharge or a freshwater withdrawal. The treatment train
+extracts phenol, strips ammonia, treats the remaining water biologically
+and physically, and uses reverse osmosis before cooling-water reuse.
+The report routes the reverse-osmosis concentrate back to treatment
+and about 110 tonnes of sludge per year into the neighbouring coke
+oven's coal charge. Neither should be modeled as generic landfill or
+as an untreated release. The report does not establish how salts and
+metals leave the reuse loop or isolate the treatment utilities and
+reagents. Keep the supplier unapproved until the saleable pitch
+boundary and those burdens are resolved.
+`Henan Haixing assessment, Tables 3.2.2-1/8/13/14, 3.2.6-7, 3.2.7-1, 3.2.8-6, 3.4-2, 5.2.1-1 and Section 7.1.2 <https://www.baofeng.gov.cn/upload/files/2022/6/27105554699.pdf>`_,
 `IPCC, stationary combustion, coke-oven gas factor <https://www.ipcc-nggip.iges.or.jp/public/2006gl//pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18>`_.
 
 Eight regional RAWCLIC ingot-casting inventories send dross to a landfill
