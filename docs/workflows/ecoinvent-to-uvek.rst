@@ -11016,10 +11016,13 @@ The conversion reviews the two solvent rows separately despite their
 identical archived supplier names and masses. The exact dimethyl
 carbonate row in each variant can reuse the reviewed plant-gate
 dimethyl carbonate helper. The second row does not inherit that
-approval, and ethyl methyl carbonate remains open. A changed,
-unlabelled or duplicated row cannot use this exchange-specific
-approval. The inherited formulation balance is still a separate
-question.
+approval, and ethyl methyl carbonate remains open. The high scenario's
+source row 178 lacks the proxy comment, but it occupies the same slot
+as the explicitly labelled rows 69 and 128 in the other two scenarios.
+The product name and the four formulation quantities are the same.
+Do not count the unlabelled row as a second dimethyl carbonate purchase.
+The inherited formulation balance is still a separate question.
+`BAT4EVER electrolyte workbook, 6.Electrolyte rows 67–71, 126–130 and 176–180 <https://zenodo.org/records/12724733>`_,
 `Chordia et al., supplementary Tables S2-5 and S7-5 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf>`_.
 
 The Fushun plant assessment provides a candidate route for battery-grade
@@ -11060,6 +11063,23 @@ methyl carbonate links blocked pending a better feedstock and utility
 basis. Do not change their solvent masses.
 `Huainan Shineway assessment, Tables 3.2-6, 3.3-3 and 2.3-2 <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=104>`_,
 `Battery-grade ethyl methyl carbonate utility examples, Table 1 <https://patents.google.com/patent/EP4053100A1/en>`_.
+
+The Huainan combined-energy figure corresponds to 15.37 MJ per kg of
+electronic-grade EMC before coproduct allocation, if interpreted using
+the standard-coal heat equivalent. Phase one reports 73.17 GWh for the
+whole site, shared with separate ethylene carbonate and electrolyte
+lines. Even assigning all that electricity to the 50,000 t EMC line
+could account for only 5.27 MJ/kg, leaving about 10.10 MJ/kg to other
+energy carriers on that basis. The operator names a coal power plant as
+the site steam supplier. This check does not identify the EMC line's
+actual electricity or steam demand. A second producer reports 3.31–4.53
+kg of steam per kg of combined subsidiary output. Its electricity figures
+are group-wide and cannot be paired with that steam as a metered EMC
+inventory. Do not treat either disclosure as a measured utility split
+or the lower patent scenarios as a measurement of the Huainan plant.
+`Huainan assessment, sections 3.1.3 and 2.3.2 and site utility table <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`_,
+`China standard GB/T 2589-2020, standard-coal conversion <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
+`Haike disclosure, per-product energy section <https://pdf.dfcfw.com/pdf/H2_AN202203281555540548_1.pdf#page=156>`_.
 
 Six electrolyte inventories use the same global dimethyl carbonate
 market (1220, 1257, 1333, 3927, 3929 and 3931). Three BAT4EVER records

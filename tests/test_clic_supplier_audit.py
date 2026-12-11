@@ -142,42 +142,57 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
     rule_id = "bp-30a490e8e65d619a"
     resource = audit.load_uvek_technosphere_resource()
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
-    alternative = decision["recipe_alternative"][0]
-    (owner,) = alternative["foregrounds"]
-    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     mapping = next(rule for rule in resource["replace"] if rule["id"] == rule_id)
-    dimethyl = {**mapping["source"], **alternative["exchange_match"], "type": "technosphere"}
-    row = {
-        "id": 1,
-        "dataset_id": 1,
-        "name": identity["name"],
-        "status": "published",
-        "semantic_version": "1.0.0",
-        "background_family": "ecoinvent",
-        "background_version": "3.12",
-        "background_system_model": "cutoff",
-        "biosphere_family": "ecoinvent",
-        "biosphere_version": "3.10",
-        "inventory_snapshot": {
-            **identity,
-            "code": owner["code"],
-            "exchanges": [
-                {**identity, "type": "production", "amount": 1},
-                dimethyl,
-                {**dimethyl, "comment": "Proxy for ethyl methyl carbonate"},
-            ],
-        },
+    cases = {
+        3927: ("df91137111495bdba9ca1632887f8e85", 68, True),
+        3929: ("16e2247e39f454fdb00c0eef492b41d3", 127, True),
+        3931: ("d1d79e65ebd45b219235bc5cf48d92cf", 177, False),
     }
-    archive = ({1: {"slug": "electrolyte"}}, {1: row}, [row], set(), "test-archive")
+    records = {}
+    for record_id, (code, workbook_row, labelled) in cases.items():
+        (alternative,) = [a for a in decision["recipe_alternative"] if a["foregrounds"][0]["code"] == code]
+        (owner,) = alternative["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        dimethyl = {**mapping["source"], **alternative["exchange_match"], "type": "technosphere"}
+        assert dimethyl["amount"] == 0.375
+        assert dimethyl["comment"].startswith(f"Source 6.Electrolyte!A{workbook_row};")
+        other_comment = dimethyl["comment"].replace(f"A{workbook_row};", f"A{workbook_row + 1};", 1)
+        if labelled:
+            other_comment = other_comment.replace(
+                "Mapping disposition:", "Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition:", 1
+            )
+        records[record_id] = {
+            "id": record_id,
+            "dataset_id": record_id,
+            "name": identity["name"],
+            "status": "published",
+            "semantic_version": "1.0.0",
+            "background_family": "ecoinvent",
+            "background_version": "3.12",
+            "background_system_model": "cutoff",
+            "biosphere_family": "ecoinvent",
+            "biosphere_version": "3.10",
+            "inventory_snapshot": {
+                **identity,
+                "code": code,
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    dimethyl,
+                    {**dimethyl, "comment": other_comment},
+                ],
+            },
+        }
+    archive = ({rid: {"slug": f"electrolyte-{rid}"} for rid in records}, records, list(records.values()), set(), "test")
     monkeypatch.setattr(audit, "read_archive", lambda _: archive)
     output = tmp_path / "audit.json"
 
     audit.main(tmp_path, "3.12", True, output)
 
     result = json.loads(output.read_text())
-    record = result["datasets"]["1"]
-    assert record["direct_findings"] == {"keep": 1, audit.OUTSIDE_FOREGROUND_SCOPE: 1}
-    assert not record["dependency_coverage"]["passed"]
+    for record_id in records:
+        record = result["datasets"][str(record_id)]
+        assert record["direct_findings"] == {"keep": 1, audit.OUTSIDE_FOREGROUND_SCOPE: 1}
+        assert not record["dependency_coverage"]["passed"]
 
 
 def test_chinese_copper_pac_does_not_use_generic_inorganic_approval():
