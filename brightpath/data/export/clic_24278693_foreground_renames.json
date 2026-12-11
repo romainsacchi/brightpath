@@ -11594,15 +11594,21 @@
             ],
             "source_version": "3.12"
           },
-          "archived_database": "ecoinvent-3.12-cutoff"
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_code_aliases": [
+            "clic-72bd1a0a41b948b59455ca512779a11b"
+          ],
+          "archived_comment": "Input to graphene sulfur composite manufacture."
         }
       ],
-      "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input graphene oxide. The GENESIS workbook and the CLIC snapshot assign the same dose to synthetic graphite, battery grade. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
+      "basis": "The GENESIS workbook explicitly uses battery-grade graphite as a proxy for graphene oxide. Deng provides graphite oxidation separately and models 0.100 m³ of effluent per kilogram of graphene oxide with a photovoltaic wastewater proxy. That native UVEK process represents a fluoride-bearing municipal stream, not the strong acid and manganese-bearing oxidation liquor. An industrial assessment for the same oxidation family separates centrifuge liquor as hazardous waste and treats the later wash water separately. Confirm the acid and manganese partition or use a documented compatible production and waste route before approving a graphene oxide helper.",
       "evidence": [
         "https://zenodo.org/records/24278693 (record 4276)",
-        "https://zenodo.org/records/8250228 (Battery Li-S rows 28 and 59–74)",
-        "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
+        "https://zenodo.org/records/8250228 (Battery Li-S row 28)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., Tables S7–S8 and GO material inventory)",
+        "https://www.doka.ch/13_IV_WastewaterTreatment.pdf (Swiss class 3 treatment and photovoltaic-effluent boundary)",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2167/site/attach/0/a31ce7703b4047109357cd7b3c346841.pdf#page=39 (Changshan assessment, Figure 2-1 and Table 2-9, acid liquor and subsequent wash water)",
+        "Read-only check of the exact UVEK 2025 photovoltaic effluent inventory."
       ]
     },
     {
@@ -11629,15 +11635,20 @@
             ],
             "source_version": "3.12"
           },
-          "archived_database": "ecoinvent-3.12-cutoff"
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_code_aliases": [
+            "clic-72bd1a0a41b948b59455ca512779a11b"
+          ],
+          "archived_comment": "Input to graphene sulfur composite manufacture. Includes product distribution transport through the supplier market."
         }
       ],
-      "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input polyvinylpyrrolidone. The GENESIS workbook and the CLIC snapshot assign the same dose to polyvinyl chloride, emulsion polymerised. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
+      "basis": "The GENESIS workbook explicitly uses emulsion PVC as a proxy for polyvinylpyrrolidone. Deng labels the hydroxyethyl pyrrolidone intermediate as the monomer and models polymerisation immediately afterwards. The cited patent produces only that intermediate. A distinct dehydration stage makes the N-vinylpyrrolidone monomer and removes water. Establish its net yield, separation energy and waste before treating the published intermediate-stage inventory as finished polymer supply.",
       "evidence": [
         "https://zenodo.org/records/24278693 (record 4276)",
-        "https://zenodo.org/records/8250228 (Battery Li-S rows 30 and 59–74)",
-        "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
+        "https://zenodo.org/records/8250228 (Battery Li-S row 30)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., Table S10 and material inventory)",
+        "https://patents.google.com/patent/US3867405A/en (hydroxyethyl pyrrolidone intermediate)",
+        "https://patents.google.com/patent/US6982337B1/en (separate dehydration to vinylpyrrolidone monomer)"
       ]
     },
     {

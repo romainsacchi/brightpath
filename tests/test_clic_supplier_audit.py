@@ -3076,6 +3076,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
     [
         (4051, 6252, [1, 12], ["one kilogram of aluminium oxide", "impact result, not an inventory flow"]),
         (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
+        (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1373, 4465, [8], ["combined alkalization stream"]),
         (3649, 5762, [4], ["clean unfilled PTFE forming and cutting rejects"]),
         (3997, 6198, [6], ["end-of-life reactivation"]),
@@ -3324,11 +3325,15 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id == 4194:
-        runtime = {**data[0], "code": "clic-ed024c84532c4378aafa2c69a2f21f98"}
+    if consumer_id in {4194, 4276}:
+        alias = {
+            4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
+            4276: "clic-72bd1a0a41b948b59455ca512779a11b",
+        }[consumer_id]
+        runtime = {**data[0], "code": alias}
         assert len(reviewed_clic_exchange_blockers([runtime], source)) == 2
         for exchange in exchanges:
-            for changed in ({**exchange, "amount": exchange["amount"] / 543}, {**exchange, "comment": "Revised basis"}):
+            for changed in ({**exchange, "amount": exchange["amount"] / 2}, {**exchange, "comment": "Revised basis"}):
                 assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [changed]}], source)
     if consumer_id == 4591:
         for exchange in exchanges:

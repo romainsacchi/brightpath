@@ -16508,6 +16508,23 @@ The source coproduct inventory does not identify enough sulfur to verify its
 joint material balance from the published inputs. The European substitute
 does not represent a specific supplier, delivery, or measured releases.
 
+For graphene oxide, Deng provides a graphite oxidation inventory, but
+assigns all reported wastewater to a photovoltaic-cell effluent proxy.
+The native Swiss proxy represents fluoride-bearing wastewater in a
+municipal system. A public assessment of the same oxidation family
+separates the acid-rich centrifuge liquor as hazardous waste and sends
+the later wash water through a different treatment. The original study
+does not give this split or the fate of its manganese. The graphite
+link remains open until the waste boundary can be represented.
+`Changshan assessment, Figure 2-1 and Table 2-9 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2167/site/attach/0/a31ce7703b4047109357cd7b3c346841.pdf#page=39>`_.
+
+For polyvinylpyrrolidone, the donor describes preparation of a
+hydroxyethyl pyrrolidone intermediate and then polymerisation. The
+intermediate is not the vinyl monomer. Commercial routes add a distinct
+dehydration and purification step. Neither the emulsion PVC mapping nor
+the published intermediate inventory covers that missing stage.
+`Commercial vinylpyrrolidone route, US6982337B1 <https://patents.google.com/patent/US6982337B1/en>`_.
+
 The liquid-chlorine row pools
 two separate workbook entries. Deng et al. use active hydrochloric
 acid in 30% solution for the composite, while the GENESIS germanium
