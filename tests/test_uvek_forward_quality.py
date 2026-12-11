@@ -9931,6 +9931,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_oman_rail_grid,
         reviewed_rail_grid_pairs,
         reviewed_republic_of_the_congo_rail_grid,
+        reviewed_south_sudan_rail_grid,
         reviewed_sri_lanka_rail_grid,
     )
 
@@ -9947,6 +9948,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_eritrea_rail_grid(),
         **reviewed_lebanon_rail_grid(),
         **reviewed_mongolia_rail_grid(),
+        **reviewed_south_sudan_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -10018,6 +10020,16 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "SS":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"]}
+            assert "Diesel, at regional storage" not in inputs
+            assert inputs["Heavy fuel oil, at regional storage"] > 0.25
+            hydro = inputs["Electricity, hydropower, at run-of-river power plant without reservoir"]
+            stages = (1.04321655875448, 1.01519091598406, 1.08913377604687)
+            bulk_loss_factor = (1 / (1 - 0.058)) ** (log(stages[0]) / sum(map(log, stages)))
+            assert hydro == pytest.approx(bulk_loss_factor * 8.76 / (128 + 8.76))
+            assert inputs["Transmission network, electricity, medium voltage"] > 1e-8
+            assert inputs["Transmission network, electricity, high voltage"] < 1e-9
         elif recipe["location"] == "MN":
             imports = {
                 x["location"]: x["amount"]

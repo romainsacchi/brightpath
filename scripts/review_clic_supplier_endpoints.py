@@ -18996,6 +18996,8 @@ def reviewed_clic_endpoints():
         ("bp-536e79a61db3df53", "medium", "GLO"),
         ("bp-1b1de50aeb40af13", "high", "CH"),
         ("bp-02ead287df03be41", "medium", "GLO"),
+        ("bp-b3e23ebebfd0a834", "high", "CH"),
+        ("bp-e6810cfd3a5725a7", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23452,6 +23454,112 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_south_sudan_rail_grid():
+    """Model Juba's bulk supply and Renk's separate cross-border connection."""
+    juba, renk = 128, 2 * 8_760 * 0.5 / 1_000  # GWh; Renk uses a half-year equivalent at the reported load
+    stages = tuple(map(log, (1.04321655875448, 1.01519091598406, 1.08913377604687)))
+    high, medium = ((1 / (1 - 0.058)) ** (stage / fsum(stages)) for stage in stages[:2])
+    juba_share = juba / (juba + renk)
+    juba_kwh = high * juba_share
+    fuel = juba_kwh * 10.5 * 1.05505585  # World Bank MMBtu/MWh, expressed as MJ/kWh
+    hfo = fuel / 40.4
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Heavy fuel oil, at regional storage", "RER", "kilogram", hfo),
+            (
+                "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                "RER",
+                "ton kilometer",
+                hfo * 1.662,
+            ),
+            ("Diesel-electric generating set production 10MW", "RER", "unit", juba_kwh / (10_000 * 150_000)),
+            (
+                "Electricity, hydropower, at run-of-river power plant without reservoir",
+                "RER",
+                "kilowatt hour",
+                high * (1 - juba_share),
+            ),
+        )
+    ]
+    air = ["air", "non-urban air or from high stacks"]
+    lbs_per_mmbtu = 0.45359237 / 1_055.05585  # kg/MJ per lb/MMBtu
+    generation += [
+        {"name": name, "type": "biosphere", "categories": air, "unit": unit, "amount": amount}
+        for name, unit, amount in (
+            ("Heat, waste", "megajoule", fuel - 3.6 * juba_kwh),
+            *(
+                (name, "kilogram", amount)
+                for name, amount in (
+                    ("Carbon dioxide, fossil", fuel * 0.0774),
+                    ("Methane, fossil", fuel * 3e-6),
+                    ("Dinitrogen monoxide", fuel * 0.6e-6),
+                    ("Sulfur dioxide", hfo * 2 * 0.012),
+                    ("Nitrogen oxides", fuel * 3.2 * lbs_per_mmbtu),
+                    ("Carbon monoxide, fossil", fuel * 0.85 * lbs_per_mmbtu),
+                    ("Particulate Matter, < 2.5 um", fuel * 0.05 * lbs_per_mmbtu),
+                    ("Particulate Matter, > 2.5 um and < 10um", fuel * 0.0073 * lbs_per_mmbtu),
+                    ("Particulate Matter, > 10 um", fuel * 0.0124 * lbs_per_mmbtu),
+                )
+            ),
+        )
+    ]
+    rules = ("bp-b3e23ebebfd0a834", "bp-e6810cfd3a5725a7")
+    alternatives = _rail_grid_alternatives(
+        "SS",
+        "South Sudan",
+        rules,
+        generation,
+        high,
+        medium,
+        "Represent the 2022 public grid, excluding private and oilfield captive generation and proposed solar. "
+        "Use the World Bank Juba baseline and heat rate, but the plant operator and supplier identify the actual "
+        "fuel as residual fuel oil, not diesel fuel. Use native storage and a 1,662 km Mombasa road delivery; "
+        "the refinery and truck fleet are proxies. Use proxy stack factors and a 1.2% fuel sulfur scenario, "
+        "not measured emissions. No consumptive cooling water is modelled without a plant water balance. "
+        "Renk's separate Sudan supply represents about 6% under a half-year utilisation scenario at the local "
+        "operator's approximate 2 MW load, not a metered annual import total. Model its Sennar source as "
+        "retrofitted river hydro, assigning the pre-existing irrigation impoundment to irrigation. Juba's bulk "
+        "line operates at 33 kV even though designed for 132 kV. Use a medium-voltage line proxy for Juba and "
+        "retain a high-voltage proxy only for the Renk share of bulk delivery. Use JEDCO's 2021 technical "
+        "loss estimate of 5.8% as the 2022 physical-loss proxy, excluding nontechnical loss and splitting "
+        "physical losses using native South African grid proportions.",
+        [
+            "https://documents1.worldbank.org/curated/en/099040523172534919/pdf/"
+            "BOSIB-3c065209-7373-4a16-92d2-eff384787700.pdf#page=72 (2022 baseline and heat rate; pp. 19–20 grid context)",
+            "https://www.radiotamazuj.org/en/news/article/juba-s-electricity-woes-explained (operator's fuel and port)",
+            "https://waldenergy.com/project/southern-sudan-customer-base/ (Ezra HFO supplier)",
+            "https://top.ttcanc.org/uploads/attachments/cl1uujt8401yy0jqxeu68i498-report-of-the-northern-corridor-"
+            "consultative-mission-to-south-sudan-jul2021.pdf#page=15 (Mombasa–Juba road distance)",
+            "https://eyeradio.org/renk-assures-willing-investors-of-stable-power-supply/?noamp=mobile "
+            "(Renk load and source, local operator in 2022)",
+            "https://www.hydropower.org/sediment-management-case-studies/sudan-sennar (primary irrigation function)",
+            "https://rise.esmap.org/data/files/library/south-sudan/Electricity%20Access/"
+            "South%20Sudan_Electricity%20Sector%20Diagnostic_2021.pdf#page=27 (Table 4.8 JEDCO technical losses)",
+            "https://www.epa.gov/system/files/documents/2025-04/c03s04_april2025.pdf#page=7 "
+            "(large engine criteria pollutant benchmarks; PM size split approximated)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf "
+            "(residual fuel oil greenhouse gas factors)",
+        ],
+    )
+    bulk = alternatives[rules[0], 2681]["recipe"]["inputs"]
+    for exchange in bulk[len(generation) :]:
+        if exchange.get("name") in (
+            "Transmission network, electricity, high voltage",
+            "Dinitrogen monoxide",
+            "Ozone",
+        ):
+            exchange["amount"] *= 1 - juba_share
+    bulk.append(
+        {
+            **_native("Transmission network, electricity, medium voltage", "CH", "kilometer"),
+            "type": "technosphere",
+            "amount": 1.86e-8 * juba_share,
+        }
+    )
+    return alternatives
+
+
 def reviewed_mongolia_rail_grid():
     """Represent coal CHP, renewable generation and imports in the national traction mix."""
     # ERC gross generation and CHP own use. Use the central-grid auxiliary rate as
@@ -26457,6 +26565,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_eritrea_rail_grid(),
         **reviewed_lebanon_rail_grid(),
         **reviewed_mongolia_rail_grid(),
+        **reviewed_south_sudan_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

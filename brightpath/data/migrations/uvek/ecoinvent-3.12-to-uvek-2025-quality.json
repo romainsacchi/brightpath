@@ -486907,14 +486907,89 @@
       }
     },
     "bp-b3e23ebebfd0a834": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "353cf8b8ca4677d6dcb8dc7c2c8759995cab5c46fafd55f060a5518e01344049",
-      "reason": "The source supplies the SS consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "074823b7d5484919eef9661c65a0902aef90cfb722ae06ffafd3f4601c0c4e4b",
+      "reason": "The source supplies the SS consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://documents1.worldbank.org/curated/en/099040523172534919/pdf/BOSIB-3c065209-7373-4a16-92d2-eff384787700.pdf#page=72 (2022 baseline and heat rate; pp. 19–20 grid context)",
+            "https://www.radiotamazuj.org/en/news/article/juba-s-electricity-woes-explained (operator's fuel and port)",
+            "https://waldenergy.com/project/southern-sudan-customer-base/ (Ezra HFO supplier)",
+            "https://top.ttcanc.org/uploads/attachments/cl1uujt8401yy0jqxeu68i498-report-of-the-northern-corridor-consultative-mission-to-south-sudan-jul2021.pdf#page=15 (Mombasa–Juba road distance)",
+            "https://eyeradio.org/renk-assures-willing-investors-of-stable-power-supply/?noamp=mobile (Renk load and source, local operator in 2022)",
+            "https://www.hydropower.org/sediment-management-case-studies/sudan-sennar (primary irrigation function)",
+            "https://rise.esmap.org/data/files/library/south-sudan/Electricity%20Access/South%20Sudan_Electricity%20Sector%20Diagnostic_2021.pdf#page=27 (Table 4.8 JEDCO technical losses)",
+            "https://www.epa.gov/system/files/documents/2025-04/c03s04_april2025.pdf#page=7 (large engine criteria pollutant benchmarks; PM size split approximated)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (residual fuel oil greenhouse gas factors)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 2.965573637745984e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "fe59d9093c385132c58546be4088a32a17ef694620f2d782e73896435dd0e1e2",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Represent the 2022 public grid, excluding private and oilfield captive generation and proposed solar. Use the World Bank Juba baseline and heat rate, but the plant operator and supplier identify the actual fuel as residual fuel oil, not diesel fuel. Use native storage and a 1,662 km Mombasa road delivery; the refinery and truck fleet are proxies. Use proxy stack factors and a 1.2% fuel sulfur scenario, not measured emissions. No consumptive cooling water is modelled without a plant water balance. Renk's separate Sudan supply represents about 6% under a half-year utilisation scenario at the local operator's approximate 2 MW load, not a metered annual import total. Model its Sennar source as retrofitted river hydro, assigning the pre-existing irrigation impoundment to irrigation. Juba's bulk line operates at 33 kV even though designed for 132 kV. Use a medium-voltage line proxy for Juba and retain a high-voltage proxy only for the Renk share of bulk delivery. Use JEDCO's 2021 technical loss estimate of 5.8% as the 2022 physical-loss proxy, excluding nontechnical loss and splitting physical losses using native South African grid proportions. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ss-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 3},"identity": ["market for electricity, high voltage","electricity, high voltage","SS","kilowatt hour"],"inventory_sha256": "a07309660c3083a4004e4cc96e1ed151de299513d3b2a8bdfaeee83c9bce6992","metadata_sha256": "cbe38d8b97777d2cfc45d38f89be7523034c775c7d6fb65d7487106e722004f6","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "SS",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "a07309660c3083a4004e4cc96e1ed151de299513d3b2a8bdfaeee83c9bce6992",
+          "metadata_sha256": "cbe38d8b97777d2cfc45d38f89be7523034c775c7d6fb65d7487106e722004f6",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -624448,14 +624523,89 @@
       }
     },
     "bp-e6810cfd3a5725a7": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "fdb6e8e77af60406ab1f775f7a3d81d8e9b976988498992e7e853f91be2f41b3",
-      "reason": "The source supplies the SS consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "05cc1980aa7413c998fa56ca728d948e412f9146d418869e360c91ae22299cda",
+      "reason": "The source supplies the SS consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://documents1.worldbank.org/curated/en/099040523172534919/pdf/BOSIB-3c065209-7373-4a16-92d2-eff384787700.pdf#page=72 (2022 baseline and heat rate; pp. 19–20 grid context)",
+            "https://www.radiotamazuj.org/en/news/article/juba-s-electricity-woes-explained (operator's fuel and port)",
+            "https://waldenergy.com/project/southern-sudan-customer-base/ (Ezra HFO supplier)",
+            "https://top.ttcanc.org/uploads/attachments/cl1uujt8401yy0jqxeu68i498-report-of-the-northern-corridor-consultative-mission-to-south-sudan-jul2021.pdf#page=15 (Mombasa–Juba road distance)",
+            "https://eyeradio.org/renk-assures-willing-investors-of-stable-power-supply/?noamp=mobile (Renk load and source, local operator in 2022)",
+            "https://www.hydropower.org/sediment-management-case-studies/sudan-sennar (primary irrigation function)",
+            "https://rise.esmap.org/data/files/library/south-sudan/Electricity%20Access/South%20Sudan_Electricity%20Sector%20Diagnostic_2021.pdf#page=27 (Table 4.8 JEDCO technical losses)",
+            "https://www.epa.gov/system/files/documents/2025-04/c03s04_april2025.pdf#page=7 (large engine criteria pollutant benchmarks; PM size split approximated)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (residual fuel oil greenhouse gas factors)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 4.591808878744607e-07,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "8bcdc2530ff090985590b2b171384ca45c1f91629fb52b7772ad12e83a4bbda9",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Represent the 2022 public grid, excluding private and oilfield captive generation and proposed solar. Use the World Bank Juba baseline and heat rate, but the plant operator and supplier identify the actual fuel as residual fuel oil, not diesel fuel. Use native storage and a 1,662 km Mombasa road delivery; the refinery and truck fleet are proxies. Use proxy stack factors and a 1.2% fuel sulfur scenario, not measured emissions. No consumptive cooling water is modelled without a plant water balance. Renk's separate Sudan supply represents about 6% under a half-year utilisation scenario at the local operator's approximate 2 MW load, not a metered annual import total. Model its Sennar source as retrofitted river hydro, assigning the pre-existing irrigation impoundment to irrigation. Juba's bulk line operates at 33 kV even though designed for 132 kV. Use a medium-voltage line proxy for Juba and retain a high-voltage proxy only for the Renk share of bulk delivery. Use JEDCO's 2021 technical loss estimate of 5.8% as the 2022 physical-loss proxy, excluding nontechnical loss and splitting physical losses using native South African grid proportions. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ss-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","SS","kilowatt hour"],"inventory_sha256": "080da28941e437d6db74131c06b10c700b07b165cb481da2ccd15ed174aa0ec2","metadata_sha256": "f4ead149e81053f0d399febb12e3408af55e75bd9430864c7553e363557694ed","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "SS",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "080da28941e437d6db74131c06b10c700b07b165cb481da2ccd15ed174aa0ec2",
+          "metadata_sha256": "f4ead149e81053f0d399febb12e3408af55e75bd9430864c7553e363557694ed",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

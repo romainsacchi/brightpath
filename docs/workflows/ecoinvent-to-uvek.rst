@@ -29765,6 +29765,16 @@ archived rail purchases are approved, at medium confidence.
 `World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
 `World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
 
+The South Sudan rail exchanges use Juba's public supply and the separate
+Sudanese hydropower connection at Renk. The plant operator describes
+residual fuel oil brought in by road from Mombasa, even though the public
+statistics describe the engines as diesel. The Renk share is a scenario.
+The 2022 network uses Juba's reported 2021 technical losses as a proxy.
+Juba operates its bulk line at
+33 kV. The high-voltage helper represents the bulk purchase and does not
+assume that Juba operates the line at its 132 kV design voltage. Only the
+two archived rail purchases are approved, with their amounts unchanged.
+
 The Mongolia rail exchanges use the 2022 national average, including
 separate Chinese and Russian imports rather than treating the southern
 connection as part of the central grid. The domestic coal plants produce
