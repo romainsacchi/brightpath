@@ -3780,6 +3780,71 @@ def test_kuipers_tailings_keep_the_published_impoundment_and_amounts(rule_id, am
         assert not blocked.succeeded and blocked.value is outside
 
 
+@pytest.mark.parametrize(
+    ("rule_id", "owner_code", "amounts", "target"),
+    [
+        (
+            "bp-0aaf462b149fd2fc",
+            "0a3c3472a30bea10f3a4f697d16f0e3e",
+            [0.0008191912163310002, 0.0007778440256013604],
+            "Magnesium sulphate, at plant",
+        ),
+        (
+            "bp-dfa75efead55c5e9",
+            "rawclic-reviewed-0215",
+            [122.0069251920774, 217.9439945738818],
+            "Chlorine, liquid, at plant, European 2016 capacity mix",
+        ),
+    ],
+    ids=["perovskite-sulfate", "yanacocha-chlorine"],
+)
+def test_perovskite_and_yanacocha_separate_purchases_survive_the_hub_route(rule_id, owner_code, amounts, target):
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    options = (*audit.reviewed_native_alternatives(decision), *audit.reviewed_recipe_alternatives(decision))
+    reviewed = [item for item in options if item["foregrounds"][0]["code"] == owner_code]
+    assert len(reviewed) == 2 and decision["confidence"] == "medium"
+    owner = reviewed[0]["foregrounds"][0]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    purchases = [
+        {
+            **dict(zip(audit.FIELDS, source, strict=True)),
+            "type": "technosphere",
+            "amount": amount,
+            "database": "ecoinvent-3.10-cutoff",
+            **({"comment": item["exchange_match"]["comment"]} if item["exchange_match"]["comment"] else {}),
+        }
+        for item, amount in zip(reviewed, amounts, strict=True)
+    ]
+    sample = {
+        **identity,
+        "code": owner_code,
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
+    }
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document([sample], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and doc.data == [sample]
+    (converted,) = [dataset for dataset in result.value.data if dataset["name"] == identity["name"]]
+    linked = converted["exchanges"][1:]
+    assert all(
+        exchange["name"] == target or exchange["name"].startswith(f"{target} [BrightPath UVEK conversion ")
+        for exchange in linked
+    )
+    if purchases[0].get("comment"):
+        assert len(linked) == 4
+        for purchase in purchases:
+            branches = [exchange for exchange in linked if purchase["comment"] in exchange["comment"].splitlines()]
+            assert len(branches) == 2
+            assert sum(row["amount"] for row in branches) == pytest.approx(purchase["amount"])
+    else:
+        assert [exchange["amount"] for exchange in linked] == amounts
+    outside = audit.document([{**sample, "code": "unreviewed-supplier-use"}], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     rule_id = "bp-2c31977a8dd582df"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]

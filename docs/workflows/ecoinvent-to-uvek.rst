@@ -18751,6 +18751,18 @@ The screen excludes direct emissions and unmatched links.
 `González-Campo et al., Table 1, water-treatment rows <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3>`_,
 `RAWCLIC gold workbook, PR10 rows 12 and 18 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
+The two Yanacocha chlorine purchases reuse the existing liquid chlorine
+helper. Ingwersen's Tables B-10 and B-11 report separate chlorine doses
+for conventional treatment and reverse osmosis pretreatment, in the
+same ratio as the archived 122.01 and 217.94 kg per kg of gold. Keep
+both rows and preserve each total when the ecoinvent version migration
+splits the regional suppliers. The European capacity mix includes
+chlorine production and liquefaction. It does not identify the mine's
+supplier, represent delivery to Peru or imply that the actual site
+buys chlorine today rather than a different disinfectant.
+`Ingwersen, Appendix B, Tables B-10 and B-11 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`__,
+`RAWCLIC gold workbook, PR10 rows 17 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__.
+
 The same Peruvian gold inventory keeps two separate polyacrylamide
 demands, one for acid-water treatment and one for conventional
 process-water treatment. Their mass ratio is 3.0733, which matches
@@ -20530,6 +20542,16 @@ production and allocation assumptions apply for these purchases.
 `Published CLIC archive, reagent purchases <https://zenodo.org/records/24278693>`_,
 `RAWCLIC source workbooks <https://doi.org/10.5281/zenodo.15075067>`__,
 `BAT4EVER source workbook <https://doi.org/10.5281/zenodo.12724732>`_.
+
+The Spiro-OMeTAD deposition inventory (342) also uses the existing
+native magnesium sulfate supply for its two separately listed
+purchases. The workbook gives 0.819 and 0.778 g per declared cell
+without specifying a hydrate or solution. Keep the reported compound
+masses and amounts separate. The supplier represents commercial
+MgSO₄ at the plant gate, not a particular laboratory grade. This
+approval does not cover the aluminium inventory's magnesium fluoride
+row mislabeled as magnesium sulfate.
+`Premise perovskite workbook, rows 281 and 304 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 
 The Indonesian nickel oxide workbook (4710) labels a converter input
 activated silica. The original study identifies this charge as silica flux
