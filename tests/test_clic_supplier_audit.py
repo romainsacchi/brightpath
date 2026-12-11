@@ -3959,6 +3959,41 @@ def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_genesis_thiosulfate_helper_preserves_the_dry_purchase_only():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-5484396eb5e79c5d"]
+    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    recipe = audit.load_uvek_technosphere_resource()["recipes"][scope["recipe_id"]]
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    amount = 3851.8068
+    exchange = {**source, **scope["exchange_match"], "type": "technosphere", "database": "ecoinvent-3.12-cutoff"}
+    assert decision["confidence"] == "medium" and exchange["amount"] == amount
+    reagents = {e["name"]: e["amount"] for e in recipe["inputs"] if e["type"] == "technosphere"}
+    assert reagents["Sulphite, at plant"] + reagents["Secondary sulphur, at refinery"] == pytest.approx(1)
+    assert reagents["Secondary sulphur, at refinery"] == pytest.approx(0.2028, abs=0.0001)
+    assert reagents["Steam, for chemical processes, at plant"] == 3
+    assert reagents["Electricity, medium voltage, at grid"] == pytest.approx(0.15 / 3.6)
+    water = reagents["Water, deionised, water balance according to MoeK 2013, at plant"]
+    (vapour,) = [e for e in recipe["inputs"] if e["type"] == "biosphere"]
+    assert (vapour["name"], vapour["categories"], vapour["unit"]) == ("Water", ["air"], "cubic meter")
+    assert vapour["amount"] == pytest.approx(water / 1000)
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    for owner in scope["foregrounds"]:
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        output = {**identity, "type": "production", "amount": 1}
+        data = {**identity, "code": owner["code"], "exchanges": [output, exchange]}
+        doc = audit.document([data], context)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded and doc.data == [data], [issue.code for issue in result.report.issues]
+        (foreground,) = [d for d in result.value.data if d["code"] == owner["code"]]
+        assert foreground["exchanges"][1]["reference product"] == "sodium thiosulfate"
+        assert foreground["exchanges"][1]["amount"] == amount
+    changed = {**data, "exchanges": [output, {**exchange, "amount": amount + 1}]}
+    outside = audit.document([changed], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_tesla_pack_preserves_the_sealer_and_elastomer_as_separate_rubber_purchases():
     rule_id = "bp-82cb48b8f46820d5"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]

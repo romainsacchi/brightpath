@@ -11606,41 +11606,6 @@
       ]
     },
     {
-      "archived_amount": 3851.8068,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for sodium sulfite",
-        "sodium sulfite",
-        "RoW",
-        "kilogram"
-      ],
-      "links": [
-        {
-          "consumer_id": 4276,
-          "consumer_publication": 6477,
-          "exchange_index": 17,
-          "runtime_owner": {
-            "code": "1e9c3eade50765b3a9238df8391883f7",
-            "identity": [
-              "battery pack production, lithium-sulfur, for regional aircraft",
-              "battery pack, lithium-sulfur, for regional aircraft",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input sodium thiosulfate. The GENESIS workbook and the CLIC snapshot assign the same dose to sodium sulfite. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
-      "evidence": [
-        "https://zenodo.org/records/24278693 (record 4276)",
-        "https://zenodo.org/records/8250228 (Battery Li-S rows 29 and 59–74)",
-        "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
-      ]
-    },
-    {
       "archived_amount": 60.66595710000001,
       "archived_amount_sign": 1,
       "archived_identity": [
@@ -15272,6 +15237,42 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_amount": 3851.8068,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "market for sodium sulfite",
+        "sodium sulfite",
+        "RoW",
+        "kilogram"
+      ],
+      "links": [
+        {
+          "consumer_id": 4276,
+          "consumer_publication": 6477,
+          "exchange_index": 17,
+          "runtime_owner": {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
+        }
+      ],
+      "basis": "The GENESIS workbook explicitly labels sodium sulfite as a proxy for sodium thiosulfate. Deng’s sulfur yield and reagent dose identify dry thiosulfate, not pentahydrate mass. Use a dedicated European anhydrous thiosulfate scenario. A stoichiometric net charge of native dry sodium sulfite and recovered sulfur replaces the source study’s mass-allocated sodium sulfide coproduct model. The latter does not identify a complete sulfur balance. Use the European anhydrous sulphites industry midpoint of 3 kg steam and 0.15 MJ electricity per kg dry product for conversion and finishing. A 70% liquor basis estimates net deionised make-up water, returned to air on drying. It is a model assumption, not measured process water. No specific purge, process sulfur emissions, packaging, finished freight or plant infrastructure are quantified. Keep the exact published dry dose and the separate hydrochloric acid link. Do not apply this recipe to other sodium sulfite demands.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4276, publication 6477, exchange 17)",
+        "https://zenodo.org/records/8250228 (GENESIS Battery Li-S rows 15 and 27–29, explicit thiosulfate proxy)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., section 2.3, Equation 18 and Tables S7 and S9)",
+        "https://www.usitc.gov/publications/701_731/pub2358.pdf#page=38 (commercial sodium sulfite and sulfur process and anhydrous crystallisation)",
+        "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610 (European inorganic chemicals reference, sections 7.16.2–3 and Tables 7.88–89, 70% liquor basis and anhydrous product-family utility range)"
+      ]
+    },
     {
       "archived_identity": [
         "market for magnesium",

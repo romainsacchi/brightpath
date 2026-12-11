@@ -16497,8 +16497,18 @@ Four inputs to the graphene-sulfur composite repeat the published
 quantities of graphene oxide, sodium thiosulfate, polyvinylpyrrolidone
 and hydrochloric acid in Deng et al. The GENESIS workbooks link those
 quantities to graphite, sodium sulfite, emulsion PVC and liquid chlorine.
-The emulsion PVC approval for the cathode is withdrawn. The graphite,
-sulfite and PVC links still need review. The liquid-chlorine row pools
+The emulsion PVC approval for the cathode is withdrawn. The graphite
+and PVC links still need review. The sodium sulfite row is explicitly a
+proxy for thiosulfate. The published sulfur yield identifies an anhydrous
+mass basis. A single helper supplies that dry mass using native dry sulfite,
+recovered sulfur, steam, electricity and process water. It models dedicated
+European crystallisation, not the source study's allocation of a sodium
+sulfide coproduct. The documented industry ranges estimate the utilities.
+The source coproduct inventory does not identify enough sulfur to verify its
+joint material balance from the published inputs. The European substitute
+does not represent a specific supplier, delivery, or measured releases.
+
+The liquid-chlorine row pools
 two separate workbook entries. Deng et al. use active hydrochloric
 acid in 30% solution for the composite, while the GENESIS germanium
 worksheet explicitly models liquid chlorine and records its electricity
@@ -16509,7 +16519,9 @@ No finished-product freight is added. The chlorine link preserves the
 published germanium proxy and does not validate the underlying refining
 model or infer the route from acid stoichiometry.
 `GENESIS workbooks, Battery Li-S rows 28–31 and 59–74 <https://zenodo.org/records/8250228>`_,
-`Deng et al., supplementary graphene-sulfur inventory, Table S7 <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_.
+`Deng et al., supplementary graphene-sulfur and thiosulfate inventories, Tables S7 and S9 <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
+`USITC, sodium thiosulfate manufacturing process <https://www.usitc.gov/publications/701_731/pub2358.pdf#page=38>`_,
+`European inorganic chemicals reference, section 7.16.3 and Tables 7.88–89 <https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610>`_.
 
 The GENESIS operative equipment inventory also buys finished printed
 paper for manuals and specifies HFC-152a as its modelled fire-extinguisher

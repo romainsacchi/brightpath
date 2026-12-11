@@ -235235,6 +235235,42 @@
         {"code": "rawclic-reviewed-0699","identity": ["mining and concentration of zinc concentrate in jiangxi, china","zinc concentrate","CN-JX","kilogram"]
         }
       ],
+      "recipe_alternative": {
+        "evidence": [
+          "https://zenodo.org/records/24278693 (CLIC 4276, publication 6477, exchange 17)",
+          "https://zenodo.org/records/8250228 (GENESIS Battery Li-S rows 15 and 27–29, explicit thiosulfate proxy)",
+          "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., section 2.3, Equation 18 and Tables S7 and S9)",
+          "https://www.usitc.gov/publications/701_731/pub2358.pdf#page=38 (commercial sodium sulfite and sulfur process and anhydrous crystallisation)",
+          "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610 (European inorganic chemicals reference, sections 7.16.2–3 and Tables 7.88–89, 70% liquor basis and anhydrous product-family utility range)"
+        ],
+        "exchange_match": {
+          "amount": 3851.8068,
+          "comment": "Input to graphene sulfur composite manufacture."
+        },
+        "fingerprint": "78be7d17d381d28aba5513f8a9c0abb691bf67035e87b6dc6277a3f96b646220",
+        "foregrounds": [
+          {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ]
+          },
+          {
+            "code": "clic-72bd1a0a41b948b59455ca512779a11b",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ]
+          }
+        ],
+        "reason": "The GENESIS workbook explicitly labels sodium sulfite as a proxy for sodium thiosulfate. Deng’s sulfur yield and reagent dose identify dry thiosulfate, not pentahydrate mass. Use a dedicated European anhydrous thiosulfate scenario. A stoichiometric net charge of native dry sodium sulfite and recovered sulfur replaces the source study’s mass-allocated sodium sulfide coproduct model. The latter does not identify a complete sulfur balance. Use the European anhydrous sulphites industry midpoint of 3 kg steam and 0.15 MJ electricity per kg dry product for conversion and finishing. A 70% liquor basis estimates net deionised make-up water, returned to air on drying. It is a model assumption, not measured process water. No specific purge, process sulfur emissions, packaging, finished freight or plant infrastructure are quantified. Keep the exact published dry dose and the separate hydrochloric acid link. Do not apply this recipe to other sodium sulfite demands.",
+        "recipe_id": "clic-genesis-dry-sodium-thiosulfate"
+      },
       "reason": "The thiosulfate recipe buys anhydrous sodium sulfite by salt mass. The UVEK label uses the sulfite ion CAS, but the model consumes active caustic soda and sulfur dioxide in the amounts required to make one kilogram of dry disodium sulfite. Its utilities describe chemical manufacturing. Use the native inventory on a kilogram of dry salt basis for this reaction. The target is a European industry approximation with its own utilities and emissions. The BAT4EVER market adds finished-product freight. The native producer has its own transport assumptions and ends at its plant gate. Six RAWCLIC metal inventories select the same dry sulfite market for positive reagent purchases in the cited workbooks. Use the same native match on the recorded dry mass. Keep the separately recorded sulfur salts and waste treatments. This is a European plant-gate supply for the original rest-of-world market. The workbooks give no supplier-specific grade or haul for these purchases.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 11},"identity": ["market for sodium sulfite","sodium sulfite","RoW","kilogram"],"inventory_sha256": "f4d728e02635c956f07d1ffb3bf033751f7de5152aaf263dafbf050b9a1e9829","metadata_sha256": "f2ff86631f0d5085280af8f5826aedb0073584ff7668fce6843ea5878594886c","reference_outputs": [[1.0,true]]
