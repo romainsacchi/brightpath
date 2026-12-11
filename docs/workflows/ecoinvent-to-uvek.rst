@@ -1184,6 +1184,50 @@ finishing inventory and paired replacement have not been verified.
 `Li et al., Tables S9 and S10 <https://doi.org/10.1021/es4037786.s002>`_,
 `Jungbluth et al., silicon purification, sections 5.2–5.4 <https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=43>`_.
 
+The Kaihua powder-plant design separates 200–325-mesh commercial powder
+at 99% purity from a high-purity jet-milled stream at 1–10 micrometres.
+It therefore does not certify the grade and size together. The high-purity
+line buys silicon blocks at 99.9–99.999% purity and mills them under
+nitrogen. On the nominal annual basis, 508 tonnes of purchased silicon
+and 500 tonnes of product give about 1.016 kg of silicon feed per kg of
+powder. Captured fines that enter the product are not a second waste
+stream. The design tables estimate about 5.2 g of combined stack and
+fugitive dust per kilogram of high-purity powder. They do not give a
+particle-size split for the emitted dust, or a separate electricity and
+nitrogen balance for making the coarser 99.99% powder.
+
+The exact BAT4EVER electricity row combines 350.2 kWh for powder making
+with 20.833 kWh for nanowire synthesis. A replacement must reduce that
+single row to the synthesis demand and replace the 6.25 kg silica proxy
+with a five-kilogram powder demand together. The historical study names
+Aldrich but gives no catalogue or batch number. Aldrich's period catalogue
+listed a 325-mesh silicon powder at 99% trace-metals purity. Other suppliers
+offer 325-mesh silicon at 99.999%. These offers do not establish the
+material actually used. Keep the study's stated purity for the review.
+`Kaihua permit, sections 2.2 and 2.3 and Table 4-3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=29>`_,
+`Aldrich materials catalogue, silicon powder <https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/marketing/global/documents/322/482/material-matters-v8-n4.pdf#page=14>`_,
+`Fisher high-purity silicon powder catalogue <https://www.fishersci.com/us/en/browse/90347103/silicon-si>`_.
+
+In a UVEK-only screen, the US fluidised-bed and modified-Siemens
+candidates give about 155–158 and 143–146 kg CO₂ equivalent,
+respectively, for the five kilograms of powder including the analogue
+material yield. The ranges vary milling electricity only, from zero to
+1.4 kWh/kg. They exclude milling dust, nitrogen and the downstream
+nanowire process. The larger differences between regional suppliers
+are not explained by milling electricity.
+
+Both US candidates also inherit the Brazilian reservoir evaporation
+unit discrepancy through the native US grid. The Brazilian generation
+dataset records 25 cubic metres per kWh where the technical report says
+25 kilograms. A diagnostic that changes only this contribution reduces
+the US fluidised-bed water-use score from about 1,349 to 4.59 m³ world
+equivalent per kilogram of purified silicon and the modified-Siemens
+score from about 1,513 to 5.26. These are scarcity-weighted scores, not
+site water volumes. The diagnostic does not change the background or
+establish the laboratory powder's actual upstream route. Neither
+candidate is approved for this foreground.
+`Flury and Frischknecht, hydropower inventories, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`_.
+
 The nanowire inventory reuses the European UVEK hydrogen peroxide
 supply. The study gives the peroxide dose on a 100% active-mass basis
 and the BAT4EVER workbook carries the same mass into its supplier for
@@ -4008,6 +4052,28 @@ products unspecified, so both of those exchanges remain open.
 `RAWCLIC copper workbook <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `CLIC shaft furnace inventory <https://clic.psi.ch/datasets/copper-production-and-refining-cathode-pyrometallurgical-shaft-furnace/versions/1.0.0/>`_,
 `CLIC flash furnace inventory <https://clic.psi.ch/datasets/copper-production-and-refining-cathode-pyrometallurgical-flash-furnace/versions/1.0.0/>`_.
+
+The historical Legnica flowsheet shows a separate 52–56% copper matte
+from briquetted concentrate, coke and recycled converter slag. Its
+typical concentrate contains 18% copper and 12% sulfur. If that concentrate
+supplies all new copper, the theoretical minimum is 3.11 kg of dry
+concentrate per kilogram of 56% matte before losses. The plant used the
+matte in its own converters. This does not identify the supplier or
+handling of the small matte purchase in the Głogów flash inventory.
+
+A Canadian oxygen-flash design reports a similar matte grade (55.2%) but
+starts with 30% copper and 30% sulfur concentrate. Per kg of matte, the
+design uses 1.78 kg of concentrate and about 0.34 kg of pure oxygen. It
+allows about 0.051 kWh for handling, drying and gas cleaning, excluding
+oxygen production, and 0.97 MJ of dryer fuel. Those figures cannot be
+transferred to the Polish shaft route. The reported dust and sulfur-rich
+off-gas are process streams before final treatment, not direct releases.
+UVEK 2025 has concentrate and blister copper but no separate copper matte
+supplier. Keep the exchange blocked pending a matching smelting and
+gas-treatment balance. Do not use either adjacent copper product at the
+archived gross mass.
+`Micon/KGHM technical report, Table 17.3 and Figure 17.5 <https://kghm.com/sites/default/files/document-attachments/kghm_technical_report_micon.pdf#page=126>`_,
+`British Columbia Geological Survey, INCO flash-smelting design, Tables 7 and 8 <https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/Paper/BCGS_P1981-05.pdf#page=40>`_.
 
 The aluminium-tab inventories buy primary ingot through a wrought-alloy
 market link and record casting infrastructure and sheet rolling separately.
@@ -14545,6 +14611,24 @@ before using a UVEK oil supplier for this exchange.
 `Engels et al., supplementary Table 5 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
 `Lai et al., graphite workbook, PR1_NaturalGraphite_CN, rows 33–34 <https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx>`_.
 
+The pine oil links in graphite flotation (4554) and tungsten flotation
+(4986) can use the same product definition, but their supply is not yet
+approved. The No. 2 flotation oil reference specifies a mixed oil with
+at least 45–49% terpene alcohol, depending on grade. It is not pure
+terpineol. The published route recovers acid and ethanol, so its batch
+charge does not quantify fresh chemicals. A Guangdong plant's separate
+gum-turpentine inventory, allocated by the mass of turpentine and rosin
+sold, gives about 1.14 kg of tapped resin, 0.109 kWh of electricity and
+8.15 MJ of estimated delivered heat per kg of turpentine. The estimate
+uses the disclosed biomass boiler fuel and efficiency. Its production
+wastewater is treated and reused on site, not released as a routine
+industrial discharge. Use these as distillation coefficients only.
+The assigned forest and tapping burdens and the finishing line's
+net utilities and reagent makeup still need a physical basis.
+`Kaiping rosin and turpentine assessment, Tables 2.1-1, 5-1b and 5-5 and section 5 <https://www.jiangmen.gov.cn/attachment/0/163/163517/2282215.pdf#page=42>`_,
+`Chinese pine oil technical reference, No. 2 flotation grades and recovery <https://www.pwsannong.com/c/2016-04-13/556458.shtml>`_,
+`Lu et al., Chinese rosin assessment, carbon benchmark rather than physical inventory <https://doi.org/10.1016/j.indcrop.2025.121849>`_.
+
 The Qingdao Xintaihe acceptance report provides a comparable industrial
 case for the purification stream. The plant uses hydrofluoric and
 hydrochloric acids, with nitric acid for some feedstocks. After on-site
@@ -19157,8 +19241,17 @@ inventory (4986), and BAT4EVER sulfide ore beneficiation (3861).
 The Qinghai cyanide, electricity and municipal waste amounts reproduce
 the study's doses per tonne of ore divided by 0.00173 kg of refined
 gold, which is exactly 1.73 g. The previous unit-conversion concern
-was unfounded. These quantities stay unchanged. The landfill supplier
-still needs its own treatment-boundary review. The tungsten workbook
+was unfounded. These quantities stay unchanged. Chen et al. explicitly
+report 0.0772 kg of municipal solid waste sent to landfill per tonne of
+ore, separately from hazardous incineration and wastewater treatment.
+At the reported gold yield, that is about 44.62 kg per kilogram of gold.
+The ecoinvent version steps split the archived waste exchange across
+28 regional references. Reuse the existing Swiss sanitary-landfill
+supplier for this exact exchange, keeping the total wet mass and
+changing the sign once to express a positive treatment demand. The
+Swiss waste composition, gas capture and leachate treatment are proxy
+assumptions, not a description of the Qinghai facility. The other waste
+exchanges are unaffected. The tungsten workbook
 preserves the separate flotation input on its concentrate basis.
 The BAT4EVER inventory keeps its separate cyanide release to surface
 water. The approved supplier representation ends at the factory gate.
@@ -22337,6 +22430,18 @@ therefore use the existing CLIC disodium disulphite inventory without
 changing the mass.
 `RAWCLIC Qinghai gold, PR1_Au_CN_Qinghai rows 6, 13 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_.
+
+The same Qinghai gold inventory (4521) buys copper sulfate. The study
+reports 0.26 kg per tonne of ore and 1.73 g of refined gold from that ore,
+which reproduces the archived 150.289 kg per kilogram of gold. A separate
+Qinghai mineral-processing tender specifies at least 98% copper sulfate
+pentahydrate. Reuse the existing delivered pentahydrate helper for this
+exact purchase without changing the amount. The tender supports the grade
+as a regional analogue, not as proof of the mine's historical supplier.
+The helper's copper feed and delivery remain representative scenarios.
+The separate sulfuric acid credit is unaffected.
+`Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_,
+`Qinghai Haxiyatu mineral-processing tender <https://www.yfbzb.com/inviteBid/detail/20261125_650906985.html>`_.
 
 The Chinese titanium sponge and tungsten carbide inventories also use
 the native steam-coal supply. The titanium study specifies coal energy
