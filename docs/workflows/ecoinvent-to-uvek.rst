@@ -11436,6 +11436,38 @@ emissions. The integrated plant is a benchmark for the Huainan model,
 not a source of missing Huainan utilities.
 `Dongying Herui assessment, section 2.4 and Table 2.7-6 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%9C%E8%90%A5%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B47%E6%9C%8820%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E5%85%AC%E7%A4%BA-%E4%B8%9C%E8%90%A5%E5%B8%82%E5%92%8C%E7%91%9E%E5%8C%96%E5%AD%A6%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B88%E4%B8%87%E5%90%A8%E7%94%B5%E6%B1%A0%E6%96%B0%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6--%E5%85%AC%E7%A4%BA%E7%89%88.pdf#page=59>`_.
 
+The newer Fushun Dongke assessment provides an independent material
+balance for the same solvent reaction. For each kilogram of ethyl methyl
+carbonate, the joint line buys 1.198 kg of 99.9% dimethyl carbonate,
+0.599 kg of 99.95% ethanol and 0.00150 kg of catalyst solution. It also
+makes 0.200 kg of diethyl carbonate and sells 0.597 kg of a mixed stream
+that includes 0.418 kg of methanol and 0.178 kg of unreacted dimethyl
+carbonate. Keep the full fresh dimethyl carbonate purchase in this
+plant-gate benchmark. The exported stream is a mixed coproduct, so
+treating it as an internal recycle or giving it a pure methanol credit
+would change the boundary in the assessment.
+
+Allocating by the mass of the three saleable outputs assigns 55.7%
+of the line's burden to ethyl methyl carbonate, compared with 61.9%
+for the Huainan design. On that basis, the two designs use 0.667 and
+0.631 kg of purchased dimethyl carbonate per allocated kilogram of
+ethyl methyl carbonate, respectively. Their allocated ethanol inputs
+are 0.334 and 0.371 kg. These are useful bounds for the material
+comparison under the same allocation convention. They do not establish
+the ethanol production route or the actual coproduct prices.
+
+Fushun's 16 GWh electricity, 384,000 tonnes of steam and 8.4 million
+normal cubic metres of natural gas are project totals, shared with a
+separate ethylene carbonate line and wax production. The report also
+distinguishes on-site gas-fired process boilers from park steam for
+heating. A solvent helper still needs a defensible share of each
+utility and an accounting of purchased steam and on-site generation
+that avoids counting the same heat twice. The site totals therefore
+serve as a check on a future line model. The three BAT4EVER exchanges
+remain blocked with their original amounts.
+`Fushun Dongke joint-line material balance, Table 4.2-11 <https://sthj.fushun.gov.cn/hbj/55b6f63e-1494-4cda-8d28-f53a2318c59b/9b324b31-21f1-4b25-8297-388a4e2ca96c/%E6%8A%9A%E9%A1%BA%E4%B8%9C%E7%A7%91%E6%96%B0%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B816%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A2%B3%E9%85%B8%E9%85%AF%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%8F%8A5%E4%B8%87%E5%90%A8%E5%B9%B4%E7%89%B9%E7%A7%8D%E8%9C%A1%E9%A1%B9%E7%9B%AE.pdf#page=116>`__,
+`Fushun Dongke project energy and heat supply, section 3.7 <https://sthj.fushun.gov.cn/hbj/55b6f63e-1494-4cda-8d28-f53a2318c59b/9b324b31-21f1-4b25-8297-388a4e2ca96c/%E6%8A%9A%E9%A1%BA%E4%B8%9C%E7%A7%91%E6%96%B0%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B816%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A2%B3%E9%85%B8%E9%85%AF%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%8F%8A5%E4%B8%87%E5%90%A8%E5%B9%B4%E7%89%B9%E7%A7%8D%E8%9C%A1%E9%A1%B9%E7%9B%AE.pdf#page=97>`__.
+
 Six electrolyte inventories use the same global dimethyl carbonate
 market (1220, 1257, 1333, 3927, 3929 and 3931). Three BAT4EVER records
 use it twice, giving nine exchanges in the family. UVEK 2025 has Chinese
