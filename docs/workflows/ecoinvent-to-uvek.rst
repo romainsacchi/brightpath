@@ -1313,14 +1313,19 @@ still block those chains.
 `BAT4EVER nickel worksheet, rows 177, 265, 311 and 355 <https://zenodo.org/records/12724733>`_,
 `Published CLIC archive, records 1187, 4447, 4575 and 4733–4736 <https://zenodo.org/records/24278693>`_.
 
-The Xinjiang cobalt sulfate inventory (4447) has a separate input
-recorded as natural gas pipeline transport. The source study reports
-natural gas by mass, not a transport service. BrightPath blocks that
-exact exchange during conversion until a gas supplier and its unit
-conversion have been reviewed. This does not affect genuine pipeline
-transport in other inventories or the incineration approval above.
+The Xinjiang cobalt sulfate inventory (4447) models a natural gas
+purchase using a pipeline transport link. The source study reports
+the gas by mass, and TianGong identifies the input as high-pressure
+gas. BrightPath restores 0.07111 kg of delivered gas per kilogram
+of cobalt sulfate on that exact exchange. The IPCC default of
+48 MJ/kg gives 3.41328 MJ, using the earlier Chinese high-pressure
+gas mapping. The energy content is an estimate. UVEK supplies the
+gas through its national network model. The conversion retains the
+separate fuels and direct emissions from the foreground.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
-`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20 <https://zenodo.org/records/15075067>`_.
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20 <https://zenodo.org/records/15075067>`_,
+`TianGong transcription, natural gas purchase <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
+`IPCC, Table 1.2, net calorific values <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>`__.
 
 Two other Xinjiang exchanges also need foreground clarification.
 The ammonia dose agrees with Zhang et al.'s rounded material balance,
@@ -1346,6 +1351,28 @@ three generic chemical links on this basis.
 `TianGong, Xinjiang cobalt sulfate material inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
 `RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 36 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
 `CLIC Chinese P204 production, version 1.0.0 <https://clic.psi.ch/datasets/p204-extractant-production/versions/1.0.0/>`_.
+
+The Xinjiang inventory's 0.0103 kg generic organic chemical purchase
+matches TianGong's carboxymethyl cellulose powder dose. The conversion
+reuses the European UVEK powder at the plant gate and keeps the mass.
+The exact commercial grade and delivery route are unknown. The separate
+0.00875 kg row corresponds to a flotation collector labelled butylamine
+aerofloat. It stays open pending a supplier for the collector. TianGong
+reports 1.32 square metres of land transformation per tonne of cobalt
+sulfate. The workbook records 0.00132 cubic metres of building per
+kilogram. The link stays open pending a documented building volume or
+confirmation of the original land transformation.
+
+The wastewater amount matches 14.94 kg of untreated effluent per kg of
+cobalt sulfate in the TianGong baseline. Zhang et al. describe process
+water recovery, treatment of the extraction raffinate and direct releases
+to water. The available evidence does not establish which treatment steps
+or releases the separate wastewater exchange covers. The generic sewage
+link remains open.
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang rows 24 and 29–31 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`__,
+`TianGong, Xinjiang baseline, material and waste flows <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
+`TianGong, carboxymethyl cellulose powder flow <https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=ab3e2bac-18e0-427b-ad88-91499c3bc367&version=00.01.005>`__,
+`Zhang et al., supplementary sections S2, S3.3 and S7 <https://doi.org/10.1007/s11367-021-01925-x>`__.
 
 The original Weber inventory does not contain the two FKM gasket waste
 entries. The later published CLIC engineering version (1388, 1.0.2)
@@ -2434,6 +2461,19 @@ so that the correction does not double count them.
 `RAWCLIC aluminium workbook, sheets Al_Mining_GLO row 48, PR2_Al_OCA row 44 and PR5_Al_ROE row 14 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `International Aluminium Institute 2019 survey, natural gas row 46, and LCI report sections 3.1 and 4.2.6–4.2.7 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `Standard natural-gas CO2 factor on a net-energy basis, Annex VI <https://www.legislation.gov.uk/eur/2018/2066/adopted>`_.
+
+The IAI report separates fuel use from direct process carbon dioxide.
+Its alumina notes attribute some of the reported nitrogen oxides and
+sulfur dioxide to fuel combustion, and all three archived inventories
+retain those pollutants. Substituting the whole UVEK gas-turbine
+inventory would add nitrogen oxides equal to about 44–49% of the
+recorded global amount, 95–106% for Oceania, and 640–710% for
+Russia and Other Europe, depending on the heating-value convention.
+These figures test an available combustion inventory. They do not
+estimate emissions from an alumina calciner. A future fuel-supply
+mapping needs to account for missing gas-use carbon dioxide while
+retaining the reported releases of nitrogen oxides and sulfur dioxide.
+`IAI 2019 LCI report, section 3.1 and Appendix B, alumina refining air emissions <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`__.
 
 Published comparisons use different conventions for the IAI gas
 figures. The North American example in the Resources for the Future
@@ -5157,21 +5197,19 @@ inventory (4865). The remaining Fujian blocker is industrial sludge
 recorded as dried sewage sludge. All nine tested consumers of the
 reviewed oxide markets depend on that link. Six also depend on the
 Sichuan separation inventory (4781), whose calcium fluoride credit and
-P507 purchase remain open. Adding direct oxide-to-UVEK mappings would
-bypass the reviewed CLIC supply chains. Premise's
-current archive preparation still treats the two oxide purchases as
-background links. To use the reviewed published markets in Premise,
-the archive resolver needs to load those suppliers and their verified
-dependencies before the background conversion.
+P507 purchase remain open. Premise uses the same reviewed CLIC market
+links as the audit. It loads their production dependencies before
+converting the remaining background exchanges to UVEK.
 `Published CLIC archive, records 3694, 3695, 4762 and 4772 <https://zenodo.org/records/24278693>`_,
 `RAWCLIC rare-earth workbook, RE_Market_GLO and AllocationDetails <https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx>`_.
 
-The same workbook provides nine more oxide markets for the reviewed
-ceramics, electronics and dysprosium reduction purchases. The conversion
-follows the published 2023 global production mix for each chemical and
-preserves kilograms of oxide. These markets have separate contained-metal
-references. The native Chinese neodymium and praseodymium oxide links
-also cover five additional component and screen-printing purchases.
+The reviewed ceramics, electronics and dysprosium reduction purchases
+use the same route. Premise resolves 25 exchanges in nine CLIC consumers
+to ten published oxide markets, preserving every oxide mass. Each uses
+the published 2023 production mix. Those markets have separate
+contained-metal references. The native Chinese neodymium and praseodymium
+oxide links also cover five additional component and screen-printing
+purchases.
 Those two supplies use the native bastnasite route and end at the
 factory gate. The other oxide inventories still have open production
 and waste-treatment dependencies.
@@ -7056,6 +7094,73 @@ receiving service and pretreatment, rather than a generic municipal model.
 `CLIC QAPS alkalization, version 1.0.1 <https://clic.psi.ch/datasets/alkalization-of-qaps-for-rfb/versions/1.0.1/>`_,
 `Zhang et al., prospective assessment of organic redox flow batteries <https://doi.org/10.1039/D4EB00027G>`_,
 `European Commission, chemical-sector wastewater treatment, BAT 11 and 12 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng>`_.
+
+The quaternization inventory (1374) buys trimethylamine. Of the 0.5301 kg
+bought, 0.3534 kg is reported as a direct air release. The remainder
+matches the amount needed for the polymer's reported substitution.
+BrightPath uses native European anhydrous trimethylamine for that
+purchase and keeps the direct release separate. The UVEK supplier
+ends at the factory gate. Across 16 EF 3.1 indicators, freight
+accounts for up to 8.26% of the original market's score and 0.21%
+of the foreground's matched positive background inputs. Replacing
+the supplier changes that subtotal by at most 7.64%. The subtotal
+excludes direct releases, credits and unmatched exchanges.
+`Zhang et al., organic redox-flow battery inventory <https://doi.org/10.1039/D4EB00027G>`__,
+`Premise workbook, rows 827, 837, 839 and 843 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`_,
+`European supplier, anhydrous trimethylamine <https://www.eastman.com/en/products/product-detail/71104073/trimethylamine-anhydrous-tma-eu>`_.
+
+The same quaternization inventory's 8.2329 kg dimethylformamide
+purchase remains open. The candidate's marine eutrophication score
+is about 85 times the original market score per kilogram. Nearly
+all of the native result comes through its dimethylamine input.
+The dimethylamine inventory reports 0.397 kg of ammonium released to
+surface water per kilogram of product. The nitrogen in its recorded
+ammonia feed is about 0.091 kg. The product and that discharge alone
+contain about 0.619 kg of nitrogen. The supplier inventory therefore
+needs a checked nitrogen balance. Adding customer freight would not
+address this gap. No correction to that emission has been assumed.
+
+Public design tables give an independent starting point for a helper.
+The Solapur Unit IV proposal needs 0.643 kg of dimethylamine per kg
+of dimethylformamide if the listed recycle is reused. The design
+calls for 2.96 tonnes of dimethylamine per hour and the co-located
+methylamines plant is designed for 2.90. A second proposed line needs
+another 1.32 tonnes per hour. At simultaneous design output, about a
+third of their combined demand requires another supply. The company
+reports methylamines production at Unit IV and dimethylformamide
+production at Unit III. A single operating inventory cannot be
+inferred from the Unit IV proposal.
+
+The Unit IV permit calls for treatment and reuse of process water.
+The site-wide treatment volume does not establish the energy use,
+nitrogen fate or residues for this product. An independent commercial
+process description gives 0.63 kg of dimethylamine and 1.3 kg of steam
+per kg of product. Its 100 L of cooling water per kg describes cooling
+service and does not quantify fresh makeup or consumption. A helper
+still needs a consistent source for the precursor, utilities and
+nitrogen treatment. The public figures are screening inputs.
+`Balaji Unit IV methylamines design, page 16 <https://forestsclearance.nic.in/writereaddata/Addinfo/0_0_91121121912171AdditionalAttachment.pdf#page=16>`_,
+`Balaji Unit IV expansion, dimethylacetamide and dimethylformamide balances <https://environmentclearance.nic.in/writereaddata/Online/TOR/27_Aug_2021_18032154787558658AA.pdf#page=37>`_,
+`Unit IV environmental clearance, paragraphs 11 to 14 <https://environmentclearance.nic.in/writereaddata/Form-1A/EC/_ECL_6557F1-EC_LETTER_FINAL.pdf#page=5>`_,
+`Balaji annual report, manufacturing sites and products <https://balajiamines.com/ar2026/manufacturing-infrastructure.html>`_,
+`Kvaerner commercial dimethylformamide process <https://fenix.tecnico.ulisboa.pt/downloadFile/1689468335700324/Petrochemical%20Processes%202001.pdf#page=41>`_.
+
+The chloromethylated polysulfone inventory (1375) lists a 2.0229 kg
+purchase of dimethyldichlorosilane and a separate trimethylchlorosilane
+release. The published experiment at degree 1.95 uses
+trimethylchlorosilane. The workbook charges correspond to about 10
+moles of trimethylchlorosilane, 10 moles of formaldehyde units and 2
+moles of tin tetrachloride per mole of polysulfone repeat units. The
+archived supplier name would give only 8.42 moles of silane per repeat.
+It may represent a deliberate supply proxy. BrightPath flags this
+exact purchase pending a reviewed supplier and preserves the recorded
+purchase mass and release. The separate CLIC lithium-sulfur battery
+reagent inventory is based on a reallocation of an ecoinvent inventory
+and cannot serve as an independently sourced helper.
+`Liu and Wang, published membrane experiment <https://doi.org/10.1016/j.memsci.2019.117591>`_,
+`Membrane patent, Example 1 <https://patents.google.com/patent/CN110508167B/en>`_,
+`Premise workbook, rows 857 and 860–866 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`__,
+`CLIC lithium-sulfur battery reagent inventory provenance <https://clic.psi.ch/datasets/trimethylchlorosilane-production-for-lis-battery/>`_.
 
 The alkalization inventory's 20.1 litres closely match the entire
 input mass left after subtracting the finished membrane (20.1061 kg).
@@ -19523,6 +19628,21 @@ this exact exchange and leaves conventional water treatment separate.
 `FHWA, compacted road-soil density range <https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/07d.cfm>`_,
 `Yanacocha site assessment, La Quinua service-road cross-section <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=164>`_,
 `RAWCLIC gold workbook, PR10 rows 16 and 32–34 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
+
+The conventional treatment plant and reverse-osmosis system also stay
+open. Normalizing the original tables using the same factor as the
+neighboring reagent rows gives 0.05 of a conventional plant in the
+study and 0.001 in the workbook, a factor of 50. The background
+candidate models lagoon construction. The source describes chemical
+treatment of mine process water. The reverse-osmosis row implies
+0.8 square metres of membrane per installed system. Historical reports
+describe complete systems rated at 250 and 1,000 cubic metres per hour
+and give no basis for that membrane area. Both models need the scope
+and quantities of their capital equipment confirmed. The separately
+recorded electricity and reagents do not enter this review.
+`Ingwersen, Appendix B, Tables B-9 to B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`__,
+`RAWCLIC gold workbook, PR10 rows 12, 17, 23, 24 and 27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__,
+`Universidad de Piura, Yanacocha reverse-osmosis installations, section 1.3 <https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13>`__.
 
 The same Peruvian gold inventory (4539) buys sodium hydrosulfide for
 conventional process-water treatment. Ingwersen's Table B-10 specifies
@@ -32816,6 +32936,21 @@ wastewater or cooling water, or to other users of the same market.
 `Roffeis et al., section 2.2.1 <https://doi.org/10.1039/D2SE00096B>`_,
 `CLIC perovskite record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`_.
 
+The wafer-cleaning inventory (338) remains blocked on the hydrogen
+fluoride dose. Following the published CLIC chain to the installed
+panel (351) gives 73.14 cleaning units and 53.3 mg of active HF per
+panel. The paper reports 73.3 wafers and 108.8 mL of 49% solution per
+module. Using water density for comparison gives 53.3 g of active
+HF, almost exactly 1,000 times the archived quantity. Using published
+densities for commercial 49% solution gives 61.3–62.4 g. This points
+to a mass-unit conversion problem. The wafer count is already close
+to the published one. BrightPath keeps the exchange blocked until
+its original dose conversion can be checked.
+`Roffeis et al., Table 2 and Figure 10 <https://doi.org/10.1039/D2SE00096B>`__,
+`CLIC archive, wafer-cleaning and installed-panel inventories <https://zenodo.org/records/24278693>`__,
+`Commercial 49% solution density, section 9 <https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/hydrofluoric-acid/pmt-am-49-aqueous.pdf#page=13>`__,
+`Second commercial density comparator <https://www.rcilabscan.com/wp-content/uploads/2020/10/AR-A-HF049_1337-Hydrofluoric-Acid-49-201020.pdf#page=1>`_.
+
 The same workbook identifies the Spiro-OMeTAD deposition purchases
 of acetic acid, benzene, benzaldehyde, diethyl ether, 1-butanol and
 deionised water. They reuse the existing UVEK supplies at their
@@ -32826,6 +32961,48 @@ water grades, separately modelled ether production, iodide salts or
 waste treatment. The native plant-gate supplies still differ in
 production assumptions and do not include final delivery.
 `Premise perovskite workbook, PV-perovskite rows 251–314, 339 and 354 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_.
+
+The separate 46.0 mg diethyl ether exchange in the same inventory
+resolves to production by ethanol dehydration in ecoinvent 3.12.
+The 292 mg market purchase has its own approval. A public Roha plant
+proposal for dehydration gives 1.243 kg of ethanol and 0.243 kg of
+reaction water sent to treatment per kilogram of ether. Those figures
+match the theoretical mass balance. The proposal gives no measured
+losses or product assay for that stream. An independent process
+simulation publishes separation duties at 96.43% ether on its stated
+molar basis. These duties include heating and cooling and do not
+establish the energy or emissions for a 99.95% supplier. Use these
+figures to screen a route-specific inventory. Keep the two purchases
+separate while the higher-purity production link is open.
+`Premise perovskite workbook, PV-perovskite rows 263 and 279 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
+`Dharamsi Morarji pre-feasibility report, section 10 <https://environmentclearance.nic.in/writereaddata/Online/TOR/17_Nov_2017_143019197Y3MIEGZRAnnexure-Pre-feasibilityReport%28PFR%29File.pdf#page=29>`_,
+`Diethyl ether separation study, Tables 9 and 10 <https://doi.org/10.1038/s41598-025-10516-x>`_.
+
+The Spiro-OMeTAD deposition inventory also reuses the Swiss ferric
+chloride producer and the European palladium supply at regional
+storage. The ferric chloride exchange is measured as active FeCl3.
+The source solution's 14% iron content corresponds to about 40.7%
+FeCl3, close to the native 40% solution. The native inventory ends
+at the plant gate. The palladium exchange represents the metal mass
+used in the synthesis model. The regional stock has its own primary
+and recycled metal mix and includes freight. Each approval keeps
+the recorded amount and the separate reagent and processing inputs.
+In an EF 3.1 check of the matched direct background inputs, replacing
+ferric chloride changes each of the 16 scores by less than 0.001%.
+Replacing palladium changes the metals and minerals score for that subset
+by about 36%. The check excludes upstream CLIC processes and direct
+emissions, so the percentage applies only to the screened inputs.
+`Premise perovskite workbook, PV-perovskite rows 265 and 286 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
+`CLIC Spiro-OMeTAD deposition, record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`__,
+`Roffeis et al., section 2.2.1 and Figure 4 <https://doi.org/10.1039/D2SE00096B>`__.
+
+The same Spiro-OMeTAD inventory buys anhydrous liquid ammonia in three
+separate rows. Two now reuse the European regional storehouse alongside
+the purchase already mapped to the Swiss storehouse. All three retain their
+recorded ammonia masses and separate water inputs. The regional
+storehouse uses European production and distribution as a proxy.
+`Premise perovskite workbook, PV-perovskite rows 260, 299 and 312 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
+`CLIC Spiro-OMeTAD deposition, version 1.0.0 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`__.
 
 Keep the Chinese chloride-route titanium dioxide record (4970)
 outside that approval. The titanium workbook combines water discharge

@@ -16979,7 +16979,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         ("bp-14c85826881a6371", "3.12", 1),
         ("bp-168324086066bce9", "3.12", 0),
         ("bp-6fb26c0289134e9b", "3.12", 0),
-        pytest.param("bp-d7d358d48a007a28", "3.12", 16, id="bat4ever-caustic-solution-to-active-mass"),
+        pytest.param("bp-d7d358d48a007a28", "3.12", 15, id="bat4ever-caustic-solution-to-active-mass"),
         pytest.param("bp-15cba0ab8cf2223b", "3.10", 0, id="taranto-blast-furnace-coal"),
         pytest.param("bp-dfd19ab20aef043f", "3.12", 0, id="kerosene-corrected-station-sludge"),
         pytest.param("bp-1f54d92b26da6fa2", "3.12", 2, id="rawclic-and-bat4ever-packed-hydrated-lime"),
@@ -17031,6 +17031,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-ed48fb5bb01803ff", "3.12", 0, id="triacetonamine-neutraliser-rer"),
         pytest.param("bp-de322894b5c5b443", "3.12", 0, id="temptma-refinery-electricity"),
         pytest.param("bp-de322894b5c5b443", "3.12", 1, id="rfb-membrane-refinery-electricity"),
+        pytest.param("bp-44a4e6726ef7470d", "3.12", 0, id="rfb-membrane-trimethylamine"),
         pytest.param("bp-89b0ace02c127879", "3.12", 0, id="hybrid-flow-battery-electrolyte-water"),
         pytest.param("bp-89b0ace02c127879", "3.12", 1, id="organic-flow-battery-electrolyte-water"),
         pytest.param("bp-86d40fed1e499150", "3.12", 0, id="flow-battery-spent-catalyst"),
@@ -17073,6 +17074,12 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-174cb5fcb6c9ef88", "3.12", 1, id="perovskite-methylamine"),
         pytest.param("bp-979d38887500c26f", "3.12", 0, id="methyl-viologen-ortho-dichlorobenzene"),
         pytest.param("bp-3f630ebb80a761ed", "3.12", 1, id="perovskite-chloroform"),
+        pytest.param("bp-b735e6a7fd3c5bb9", "3.10", 2, id="perovskite-ferric-chloride"),
+        pytest.param("bp-e9cdd018f5d75d22", "3.10", 0, id="perovskite-palladium"),
+        pytest.param("bp-48df3f130afafd5c", "3.10", 3, id="perovskite-first-row-ammonia"),
+        pytest.param("bp-48df3f130afafd5c", "3.10", 4, id="perovskite-second-row-ammonia"),
+        pytest.param("bp-782c14f0ae16e98d", "3.10", 1, id="xinjiang-cobalt-gas-supply"),
+        pytest.param("bp-c63a1747fd444679", "3.10", 0, id="xinjiang-cobalt-cmc-powder"),
         pytest.param("bp-8be1ae15c0ed8dc7", "3.12", 1, id="methyl-viologen-inert-landfill"),
         pytest.param("bp-5df95a4dc7805fe3", "3.10", 0, id="zhangjiagang-active-peroxide"),
     ],
@@ -17117,7 +17124,7 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         assert (exchange["name"], exchange["location"], exchange["unit"]) == ("Hard coal supply mix", "IT", "kilogram")
     expected_mass_fraction = {
         ("bp-7532c17fac15ff33", 6): 0.96,
-        ("bp-d7d358d48a007a28", 16): 0.32,
+        ("bp-d7d358d48a007a28", 15): 0.32,
         ("bp-63feb1a58a3e75b7", 0): 0.54,
         ("bp-737435bee6abb0c8", 0): 0.212,
     }.get((rule_id, alternative_index))
@@ -17136,6 +17143,8 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
     elif rule_id == "bp-550e76dacfbee109":
         assert exchange["amount"] == pytest.approx(16.842105263157894 / 2**alternative_index)
         assert exchange["name"] == "Cationic resin, at plant"
+    elif rule_id == "bp-782c14f0ae16e98d":
+        assert exchange["amount"] == pytest.approx(0.07111 * 48)
     else:
         assert exchange["amount"] == abs(match.get("amount", 2.5))
     assert document.data == [dataset]
@@ -18319,7 +18328,7 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         (alternative,) = (
             candidate
             for candidate in uvek_quality.reviewed_native_alternatives(decision)
-            if candidate["conversion_factor"] == pytest.approx(energy_per_volume)
+            if "exchange_match" not in candidate and candidate["conversion_factor"] == pytest.approx(energy_per_volume)
         )
         scopes = alternative["foregrounds"]
         context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)

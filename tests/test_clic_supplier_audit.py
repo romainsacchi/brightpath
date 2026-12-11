@@ -3050,6 +3050,8 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
         (4392, "3.10", True),
         (4401, "3.10", False),
         (4405, "3.10", False),
+        (4447, "3.10", False),
+        (4447, "3.10", True),
         (4970, "3.10", True),
         (3825, "3.12", False),
     ],
@@ -3069,6 +3071,8 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
         "beryllium-ore-haul",
         "colemanite-mining-diesel",
         "tincal-petrol",
+        "xinjiang-cmc",
+        "xinjiang-gas-supply",
         "titania-sulfuric-acid-solution",
         "sodium-acetate-carbonate",
     ],
@@ -3869,6 +3873,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4406,
         4409,
         4434,
+        4447,
         4455,
         4505,
         4539,
@@ -3890,7 +3895,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 156
+    assert len(reviews) == 158
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -3948,13 +3953,35 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
 
 
 def test_speaker_elemental_gadolinium_is_not_linked_to_the_foreground_oxide_market():
-    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
     assert {
         (link["consumer_id"], link["exchange_index"])
-        for review in proof["foreground_market_reviews"]
-        for link in review["links"]
+        for link in reviewed_clic_market_links()
         if link["supplier_id"] == 4760
     } == {(4063, 27), (4064, 34)}
+
+
+def test_rare_earth_oxide_runtime_uses_the_reviewed_compound_mass_markets():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    supplier_ids = {4752, 4754, 4758, 4760, 4762, 4766, 4770, 4772, 4776, 4778}
+    reviewed = [
+        link
+        for review in proof["foreground_market_reviews"]
+        for link in review["links"]
+        if link["supplier_id"] in supplier_ids
+    ]
+    runtime = [link for link in reviewed_clic_market_links() if link["supplier_id"] in supplier_ids]
+    assert len(reviewed) == 25 and runtime == reviewed
+    assert {link["supplier_id"] for link in runtime} == supplier_ids
+    for link in runtime:
+        source, target = link["archived_identity"], link["supplier_identity"]
+        assert source[1:] == target[1:] == [source[1], "GLO", "kilogram"]
+        assert source[1].endswith(" oxide")
+        assert target[0] == f"market for {source[1]}, 2023 supply mix"
+        assert link["archived_amount"] > 0
 
 
 def test_sodium_acetate_replaces_the_false_credit_with_its_process_release():
@@ -4265,6 +4292,18 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (4346, 6547, [14, 16, 17], ["scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"]),
+        (4326, 6527, [8, 12], ["omits fuel-use carbon dioxide", "external recycling"]),
+        (
+            4335,
+            6536,
+            [7, 11, 14, 15],
+            [
+                "omits fuel-use carbon dioxide",
+                "external recycling",
+                "other solid industrial waste",
+                "other solid industrial waste",
+            ],
+        ),
         (
             4347,
             6548,
@@ -4280,8 +4319,14 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4350,
             6551,
-            [8, 9, 11, 12],
-            ["external recycling", "external recycling", "other solid industrial waste", "count the subtotal twice"],
+            [5, 8, 9, 11, 12],
+            [
+                "omits fuel-use carbon dioxide",
+                "external recycling",
+                "external recycling",
+                "other solid industrial waste",
+                "count the subtotal twice",
+            ],
         ),
         (4352, 6553, [3, 6, 7, 11], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
         (4356, 6557, [5, 8, 9, 14], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
@@ -4293,8 +4338,14 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4447,
             6648,
-            [7, 11, 21, 30],
-            ["28% solution", "natural gas by mass", "butyl xanthate", "municipal solid waste deposition"],
+            [7, 20, 21, 22, 30],
+            [
+                "28% solution",
+                "land transformation",
+                "butyl xanthate",
+                "butylamine aerofloat",
+                "municipal solid waste deposition",
+            ],
         ),
         *[
             (
@@ -4337,7 +4388,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
-        (4539, 6740, [7], ["fractions of a complete plant"]),
+        (
+            4539,
+            6740,
+            [7, 14, 18],
+            ["fractions of a complete plant", "a factor of 50 lower", "0.8 square metres per system"],
+        ),
         (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
         (3863, 6064, [13], ["sulfur dioxide gas from smelting and conversion"]),
         (3879, 6080, [1], ["normal butane entering isomerization"]),
@@ -4410,6 +4466,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),
+        (1375, 1375, [4, 15], ["The membrane experiment used trimethylchlorosilane", "6.41666 L stream"]),
         (4521, 6722, [15], ["does not identify that output"]),
         (4543, 6744, [1, 2], ["zero economic allocation", "only as iron"]),
         (4545, 6746, [1, 2], ["zero economic allocation", "only as iron"]),
@@ -4867,13 +4924,25 @@ def test_copper_refining_named_reagents_cannot_use_the_generic_organic_approval(
                 "rawclic-reviewed-0411",
             ],
         ),
-        ("bp-b735e6a7fd3c5bb9", ["rawclic-reviewed-0215", "rawclic-reviewed-0215"]),
+        (
+            "bp-b735e6a7fd3c5bb9",
+            ["0a3c3472a30bea10f3a4f697d16f0e3e", "rawclic-reviewed-0215", "rawclic-reviewed-0215"],
+        ),
         ("bp-90d9ae3ee389f465", ["99273e6494d6536686efba3c7d57c734", "c89e7f8a766d1fec87a635bd8cdcd7af"]),
         ("bp-23f293b98c9d5570", ["73c62441ee23553fa50a2123d5d4e455", "rawclic-reviewed-0360", "rawclic-reviewed-0363"]),
         ("bp-ed9567d915d3e1af", ["rawclic-reviewed-0411"]),
         ("bp-0bbfeb07da304c0c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "a47790168efb56f28fb08efbbb7e65ec"]),
         ("bp-6266394c5017e628", ["1e2bfd8ca8755fa8abdeb44100d2b3ad"]),
-        ("bp-48df3f130afafd5c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "rawclic-reviewed-0411", "rawclic-reviewed-0412"]),
+        (
+            "bp-48df3f130afafd5c",
+            [
+                "0a3c3472a30bea10f3a4f697d16f0e3e",
+                "0a3c3472a30bea10f3a4f697d16f0e3e",
+                "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+                "rawclic-reviewed-0411",
+                "rawclic-reviewed-0412",
+            ],
+        ),
         (
             "bp-9de0ca70214f2aa1",
             [

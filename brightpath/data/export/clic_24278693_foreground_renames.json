@@ -3,6 +3,97 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.0103,
+      "basis": "The TianGong inventory for the same Xinjiang study lists 10.3 kg of carboxymethyl cellulose per tonne of cobalt sulfate. Its linked flow describes CMC powder by mass. RAWCLIC row 24 reproduces that dose under a generic organic chemical market. Reuse the European plant-gate carboxymethyl cellulose powder for this discrete purchase. Keep the recorded powder mass and separate reagents and water. The published baseline gives no plant-specific polymer grade, purity, manufacturer or delivery route.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 24.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 24.",
+          "supplier_identity": [
+            "market for carboxymethyl cellulose, powder",
+            "carboxymethyl cellulose, powder",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 24)",
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 15)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang baseline inventory)",
+        "https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=ab3e2bac-18e0-427b-ad88-91499c3bc367&version=00.01.005 (powder reference flow)",
+        "https://cje.ustb.edu.cn/en/article/doi/10.13374/j.issn2095-9389.2023.02.28.006 (use of CMC in sulfide flotation)",
+        "https://wp-canadanickel-2025.s3.ca-central-1.amazonaws.com/media/2025/01/Crawford-43-101-Technical-Report-and-PEA-May-19-2022.pdf#page=332 (section 17.13, dry CMC reagent in a nickel sulfide circuit)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for transport, pipeline, long distance, natural gas",
+        "transport, pipeline, long distance, natural gas",
+        "RoW",
+        "ton kilometer"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.07110999999999999,
+      "basis": "Zhang et al. report natural gas by mass and TianGong records 71.11 kg of high-pressure gas per tonne of cobalt sulfate. The archived RAWCLIC value matches this mass after normalization but names a pipeline transport service. Restore 0.07111 kg of delivered natural gas. Apply the IPCC default net calorific value of 48 MJ per kg and use the existing Chinese high-pressure gas conversion to express 3.41328 MJ as standard cubic metres before the UVEK step. The supplier uses the Chinese national network mix. This is an estimated energy equivalent, with no plant-specific heating value or supplier stated. Retain all separately reported fuel and emissions and introduce no combustion exchange.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "supplier_identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "CN",
+            "cubic meter"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 11)",
+        "https://zenodo.org/records/15075067 (RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20)",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., Table S4, natural gas in tonnes per tonne of cobalt sulfate)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (separate transcription into a gas input)",
+        "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf (Table 1.2, natural gas net calorific value on a mass basis)",
+        "https://zenodo.org/records/24278693",
+        "https://zenodo.org/records/15075067",
+        "https://support.ecoinvent.org/fuels (natural gas standard reference since ecoinvent 3.9)",
+        "Exact UVEK 2025 high-pressure gas supply and net calorific value per normal cubic metre"
+      ],
+      "corrected_amount": 0.10001999633900788
+    },
+    {
+      "archived_identity": [
         "market for enzymes",
         "enzymes",
         "GLO",
@@ -5482,6 +5573,7 @@
     },
     {
       "basis": "The exact published global market supplies CeO2 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 56–61)",
         "https://zenodo.org/records/24278693 (supplier 4752 and consumers 2068, 4101)"
@@ -5539,6 +5631,7 @@
     },
     {
       "basis": "The exact published global market supplies Dy2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 86–89)",
         "https://zenodo.org/records/24278693 (supplier 4754 and consumers 3696, 4063, 4064)"
@@ -5620,6 +5713,7 @@
     },
     {
       "basis": "The exact published global market supplies Eu2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 138–143)",
         "https://zenodo.org/records/24278693 (supplier 4758 and consumers 4063, 4064)"
@@ -5677,6 +5771,7 @@
     },
     {
       "basis": "The exact published global market supplies Gd2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 168–173)",
         "https://zenodo.org/records/24278693 (supplier 4760 and consumers 4063, 4064)"
@@ -5734,6 +5829,7 @@
     },
     {
       "basis": "The exact published global market supplies Lu2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 252–254)",
         "https://zenodo.org/records/24278693 (supplier 4766 and consumers 4063, 4064)"
@@ -5791,6 +5887,7 @@
     },
     {
       "basis": "The exact published global market supplies Sm2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 306–311)",
         "https://zenodo.org/records/24278693 (supplier 4770 and consumers 4063, 4064)"
@@ -5848,6 +5945,7 @@
     },
     {
       "basis": "The exact published global market supplies Tb4O7 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 336–339)",
         "https://zenodo.org/records/24278693 (supplier 4772 and consumers 4063, 4064)"
@@ -5905,6 +6003,7 @@
     },
     {
       "basis": "The exact published global market supplies Yb2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 386–388)",
         "https://zenodo.org/records/24278693 (supplier 4776 and consumers 4063, 4064)"
@@ -5962,6 +6061,7 @@
     },
     {
       "basis": "The exact published global market supplies Y2O3 on a kilogram-of-oxide basis. Reuse the positive purchased masses for the stated engineering, components or oxide-reduction uses and follow the actual published mining and separation routes. The 2023 market mix replaces the source market's producers and generic delivery. Keep separate foreground materials and processing. Do not use the separate contained-element reference.",
+      "premise_runtime": true,
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (RE_Market_GLO, rows 410–414)",
         "https://zenodo.org/records/24278693 (supplier 4778 and consumers 2068, 3698, 4063, 4064, 4314)"
@@ -6115,6 +6215,290 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market group for natural gas, high pressure",
+        "natural gas, high pressure",
+        "GLO",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.06103173626454002,
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "links": [
+        {
+          "consumer_id": 4326,
+          "consumer_publication": 6527,
+          "exchange_index": 8,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0002",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (Al_Mining_GLO row 48)",
+        "https://zenodo.org/records/24278693 (record 4326, publication 6527, exchange 8)",
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in GLO at the recorded reference fuel energy."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for natural gas, high pressure",
+        "natural gas, high pressure",
+        "AU",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.1586227603138299,
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "links": [
+        {
+          "consumer_id": 4335,
+          "consumer_publication": 6536,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0011",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 44)",
+        "https://zenodo.org/records/24278693 (record 4335, publication 6536, exchange 7)",
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in AU at the recorded reference fuel energy."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for natural gas, high pressure",
+        "natural gas, high pressure",
+        "RoE",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.3522664847129904,
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "links": [
+        {
+          "consumer_id": 4350,
+          "consumer_publication": 6551,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0026",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "IAI Area, Russia & RER w/o EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 14)",
+        "https://zenodo.org/records/24278693 (record 4350, publication 6551, exchange 5)",
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in RoE at the recorded reference fuel energy."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater treatment facility, capacity 1E9l/year",
+        "wastewater treatment facility, capacity 1E9l/year",
+        "GLO",
+        "unit"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.042794232410917e-08,
+      "basis": "Ingwersen Table B-10 models 0.05 of the conventional process-water treatment plant. At the normalization independently reproduced by the chlorine and ferric chloride rows, the archived plant demand represents 0.001 of a plant, a factor of 50 lower. The archive selects a 1 billion litre per year wastewater facility market for lagoon infrastructure. The study describes chemical treatment of mine process water and gives no equivalence to a lagoon by plant count or capacity. Verify the facility boundary and source normalization before altering this demand. Keep the separate acid-water and reverse-osmosis capital inputs separate.",
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B, Tables B-9 to B-10)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 12, 17, 24 and 23)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 14)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for seawater reverse osmosis module",
+        "seawater reverse osmosis module",
+        "GLO",
+        "square meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.426542509938136e-05,
+      "basis": "Ingwersen Table B-11 models 1.71 reverse-osmosis systems. At the normalization reproduced by the chlorine rows, the archived seawater membrane purchase implies 1.368 square metres across those 1.71 systems, or 0.8 square metres per system. The original and the published mine reports document complete mine-water systems and do not establish that membrane area per system. A membrane module covers only part of the installed system. Verify the historical membrane area, replacement rate and full infrastructure boundary before relinking this exchange. Keep the separate power and reagent demands.",
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 18,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B, Tables B-9 to B-11)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 12, 17, 24 and 27)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 18)",
+        "https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13 (Yanacocha 2004 pilot and 2005 expansion, nominal treatment capacities)",
+        "https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm (operator disclosure on conventional and reverse-osmosis plants)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for building, multi-storey",
+        "building, multi-storey",
+        "GLO",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.00132,
+      "basis": "The archived 0.00132 cubic metre of multi-storey building reproduces the numerical value of 1.32 square metres of land transformation per tonne of cobalt sulfate in the TianGong baseline. The linked elementary flow represents land transformation to discontinuously built urban land. Neither the baseline nor Zhang et al. document the corresponding building volume, building structure or an area-to-volume calculation. The archive already has separate land occupation; confirm the provenance of the baseline transformation and its paired land flow before replacing the building link.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 20,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 29)",
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 20)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang baseline inventory)",
+        "https://lcdn.tiangong.earth/datasetdetail/elementaryFlow.xhtml?uuid=dc3f4893-9db3-4d19-b108-bcd3a44ed78d&version=03.00.004 (elementary transformation flow by area)",
+        "https://doi.org/10.1007/s11367-021-01925-x (Table S4, land occupation)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for t-butyl amine",
+        "t-butyl amine",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.00875,
+      "basis": "The TianGong baseline reports 8.75 kg of butylamine aerofloat per tonne of cobalt sulfate, matching the archived mass. Aerofloat is a flotation collector formulation. The archived tert-butylamine market supplies a standalone amine. Confirm the collector composition and match its full product boundary. The shared name element butylamine is not evidence that the pure amine is the purchased reagent.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 22,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 31)",
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 22)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang baseline inventory)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "dimethyldichlorosilane production",
+        "dimethyldichlorosilane",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 2.0229,
+      "archived_amount_sign": 1,
+      "basis": "The membrane experiment used trimethylchlorosilane. The workbook charge gives about 10 moles per polysulfone repeat on that basis, with about 10 moles of formaldehyde units and 2 moles of tin tetrachloride, matching the published experiment. The same silane charge gives only 8.42 moles per repeat on the archived dimethyldichlorosilane basis. The workbook also records a separate trimethylchlorosilane release. The archived supplier may have been a proxy. Keep the input mass and release unchanged pending a reviewed supply for the intended reagent.",
+      "evidence": [
+        "https://doi.org/10.1016/j.memsci.2019.117591 (Liu and Wang, chloromethylated polysulfone at degree 1.95)",
+        "https://patents.google.com/patent/CN110508167B/en (Example 1, chloromethylation molar ratios)",
+        "https://doi.org/10.1039/D4EB00027G (Zhang et al., flow-battery life-cycle inventory)",
+        "https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx (rows 857, 860–862 and 866)",
+        "https://zenodo.org/records/24278693 (CLIC record and publication 1375, exchange 4)"
+      ],
+      "links": [
+        {
+          "consumer_id": 1375,
+          "consumer_publication": 1375,
+          "exchange_index": 4,
+          "archived_database": "cutoff39",
+          "runtime_owner": {
+            "code": "baba0e98f3b6ea0b4691b71cf60f9ec1",
+            "identity": [
+              "chloromethylated PS (DF = 1.95) production, for RFB",
+              "chloromethylated PS (DF = 1.95)",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "runtime_code_aliases": [
+            "clic-cb5506fb78f94933b09cc0eabf96914e"
+          ]
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for tetrafluoroethane, R134a",
@@ -10986,41 +11370,6 @@
     },
     {
       "archived_identity": [
-        "market for transport, pipeline, long distance, natural gas",
-        "transport, pipeline, long distance, natural gas",
-        "RoW",
-        "ton kilometer"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.07110999999999999,
-      "basis": "The RAWCLIC workbook and CLIC archive record a pipeline transport service, but the upstream cobalt refining inventory reports a purchase of natural gas by mass, not tonne-kilometres. Use a reviewed gas supply and a documented basis for its mass-to-reference-unit conversion before replacing this exchange. Do not relabel the archived tonne-kilometres as a gas supply or assume that the foreground already accounts for fuel combustion.",
-      "links": [
-        {
-          "consumer_id": 4447,
-          "consumer_publication": 6648,
-          "exchange_index": 11,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0123",
-            "identity": [
-              "mining, concentration and production of cobalt sulfate",
-              "cobalt sulfate",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 11)",
-        "https://zenodo.org/records/15075067 (RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20)",
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., Table S4, natural gas in tonnes per tonne of cobalt sulfate)",
-        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (separate transcription into a gas input)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for glass wool mat",
         "glass wool mat",
         "GLO",
@@ -15650,7 +15999,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The perovskite wafer-cleaning publication reports hydrochloric and hydrofluoric acid solutions by volume. The archived hydrofluoric acid exchange uses an active hydrogen fluoride supplier by mass. Rolling up the archived wafer-cleaning demand to a module gives a dose below the order of magnitude in the publication on either mass basis. Confirm the wafer-to-module normalization and whether the dose counts active HF or commercial solution.",
+      "basis": "The archived foreground chain gives 73.1423 cleaning units per panel and 53.3 mg of active HF in its sole HF purchase. Roffeis et al. report 108.8 mL of a 49% solution per module. This corresponds to 53.3 g active HF if water density is used, about 1,000 times the archived amount. Published product densities instead give 61.3–62.4 g. The wafer count is close to the study and does not account for the gap. The calculation points to a mass-unit conversion problem. Confirm the original B.01 dose conversion before applying an exact correction.",
       "links": [
         {
           "consumer_id": 338,
@@ -15672,7 +16021,9 @@
       ],
       "evidence": [
         "https://zenodo.org/records/24278693 (CLIC wafer cleaning 338 and module inventory 351)",
-        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1 (Roffeis et al., Table 2 and Figure 4)"
+        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1 (Roffeis et al., Table 2 and Figure 4)",
+        "https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/hydrofluoric-acid/pmt-am-49-aqueous.pdf#page=13 (49% solution density; public commercial comparator)",
+        "https://www.rcilabscan.com/wp-content/uploads/2020/10/AR-A-HF049_1337-Hydrofluoric-Acid-49-201020.pdf#page=1 (second commercial 49% solution density comparator)"
       ]
     },
     {
