@@ -12773,8 +12773,8 @@ def test_plastic_conversion_uses_the_same_material_boundary(rule_id, amount, dis
         ("bp-d2eed8d56fc802f9", "reject", "assigns 20% water by wet mass"),
         ("bp-c197bb54869c8cb4", "outside_foreground_scope", "limited to its reviewed foregrounds"),
         ("bp-8efd79139149417d", "outside_foreground_scope", "limited to its reviewed foregrounds"),
-        ("bp-3d5ec01310f44efd", "reject", "does not supply the named reagent"),
-        ("bp-511888b7076dcccb", "reject", "trisodium orthophosphate"),
+        ("bp-3d5ec01310f44efd", "outside_foreground_scope", "supplies a different material and remains blocked"),
+        ("bp-511888b7076dcccb", "outside_foreground_scope", "Trisodium orthophosphate"),
         ("bp-4313a47a17ab2080", "reject", "does not preserve the separate market delivery"),
         ("bp-1fbe2f8a366c90d7", "reject", "lacks the original mix, collection and final delivery"),
         ("bp-7b25ba9a5d7952c4", "reject", "remove the residue production burden"),
@@ -14141,7 +14141,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-6db51cce596a9ea3", 2, "Plastics processing factory", 6),
         ("bp-7bb87cea8e133871", 2, "Aluminium, primary, at plant", 13),
         ("bp-6206d7098aaa1c8e", 2, "Aluminium scrap, new, at plant", 2),
-        ("bp-d57552347b187336", 2, "Antimony, at refinery", 10),
+        ("bp-d57552347b187336", 2, "Antimony, at refinery", 12),
         ("bp-548c151eafe8725b", 2, "Phosphorus, white, liquid, at plant", 20),
         ("bp-d48eb25095b39fa4", 2, "Chlorine, gaseous, membrane cell, at plant", 4),
         ("bp-1d02d57e06e24b45", 2, "Nylon 6, at plant", 25),
@@ -17030,6 +17030,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-a7eac76090d17135", "3.12", 0, id="triacetonamine-neutraliser-row"),
         pytest.param("bp-ed48fb5bb01803ff", "3.12", 0, id="triacetonamine-neutraliser-rer"),
         pytest.param("bp-de322894b5c5b443", "3.12", 0, id="temptma-refinery-electricity"),
+        pytest.param("bp-de322894b5c5b443", "3.12", 1, id="rfb-membrane-refinery-electricity"),
         pytest.param("bp-89b0ace02c127879", "3.12", 0, id="hybrid-flow-battery-electrolyte-water"),
         pytest.param("bp-89b0ace02c127879", "3.12", 1, id="organic-flow-battery-electrolyte-water"),
         pytest.param("bp-86d40fed1e499150", "3.12", 0, id="flow-battery-spent-catalyst"),
@@ -17698,6 +17699,7 @@ def test_eucalyptus_vinyl_acetate_keeps_the_full_purchase_and_only_adds_delivery
     [
         ("bp-4a1b3d6cfc32b13a", 36.472449433843, "Kerosene, at regional storage"),
         ("bp-64a7cdce91ece1be", 0.0060571, "Propylene oxide, liquid, at plant"),
+        ("bp-6f3fb12a5ad579e0", 0.005, "Zinc, primary, at regional storage"),
     ],
 )
 def test_reviewed_native_material_purchases_preserve_the_exact_mass(rule_id, amount, target):
@@ -17706,6 +17708,8 @@ def test_reviewed_native_material_purchases_preserve_the_exact_mass(rule_id, amo
     (owner,) = scope["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    if comment := scope["exchange_match"]["comment"]:
+        purchase["comment"] = comment
     dataset = {
         **identity,
         "code": owner["code"],

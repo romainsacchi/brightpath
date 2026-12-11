@@ -1689,6 +1689,16 @@ refinery outlet, not a grid market. The two original electricity demands
 stay separate. The Swiss refinery has its own fuel mix and allocation
 between refinery products.
 
+The chloromethylated polymer inventory (1375) reuses the same native
+refinery outlet. Its workbook separately lists 0.45766176 kWh from
+refinery generation and 0.33 kWh from the European low-voltage grid.
+The conversion preserves both quantities. The refinery proxy supplies
+electricity at the plant and uses Swiss fuel and refinery allocation
+assumptions. The separately recorded waste heat is unchanged by
+this supplier decision.
+`Premise workbook, chloromethylated polymer rows 856 and 867–869 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`_,
+`CLIC chloromethylated polymer inventory <https://clic.psi.ch/datasets/chloromethylated-ps-df-195-production-for-rfb/>`_.
+
 The upstream triacetonamine process (1348) buys ammonium nitrate as a
 catalyst and uses sodium hydroxide during work-up. The source patent
 identifies both compounds. The native ammonium nitrate supply includes
@@ -7072,6 +7082,17 @@ including the reported allocation, and does not cover
 plant-gate water purchases elsewhere.
 `Francini et al., LCI_leaching_recovery, rows 20, 43, 44 and 138 <https://zenodo.org/records/17348137>`_.
 
+The Francini copper-recovery inventory (4013) models 5 g of zinc powder
+with a primary refined zinc inventory. BrightPath keeps that bulk-metal
+proxy and reuses native European primary zinc at regional storage. Both
+supplies include smelting and refining and omit powder manufacture.
+The native model uses its own concentrate mix, transport and allocation.
+The conversion keeps the original zinc mass and separate lab delivery
+and applies only to that recorded cementation input.
+`Francini et al., section 2.1, zinc cementation <https://iris.unimore.it/retrieve/9db12a18-dec0-41bc-a834-f40fd16107cb/1-s2.0-S095965262502373X-main.pdf#page=3>`_,
+`Francini et al., LCI_leaching_recovery, Table A24, rows 135 and 147 <https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx>`_,
+`Swiss zinc inventory, Table A.7.3 <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Building_and_Construction/670_LCA_constructionMaterials_1.5C_v2.0.pdf#page=156>`_.
+
 The spent activated carbon identifier in the same study covers two
 different materials. The air-filter inventory (3997) sends 54.398 kg
 of spent granular carbon to reactivation over the filter lifetime,
@@ -7114,6 +7135,44 @@ vapours again in the experiment inventories.
 `Wallonia, Feluy reactivation permit <https://twice.spw.wallonie.be/api/public/permis/40229f45-bffc-45cb-929c-cfee66aa78f9#page=42>`_,
 `Quzhou commissioning report, Table 3.3-5 <https://www.zjshjkj.com/uploadfile/upfiles/202412061527376752a769e586e.pdf#page=43>`_,
 `Ningbo reactivation assessment, sections 1.1, 3.1.7 and 3.4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3462/site/attach/0/ba18ce11352542d4bec038d7c2e92f79.pdf#page=117>`_.
+
+An operating granular-carbon line in Wenzhou provides a closer
+reference for the equipment's reactivation service. Its 2022 figures
+give 0.072 m³ of natural gas, 0.120 kWh of electricity and 0.711 L
+of freshwater per kilogram of spent carbon received. The reactor
+uses steam from its own waste-heat boiler. The report's greenhouse-gas
+chapter counts 3,600 tonnes of steam as purchased heat. Use the
+process description to account for the steam and verify any external
+purchase before assigning that additional burden. The line sent about
+0.014 L of pretreated production wastewater per kilogram to a shared
+treatment plant. The report gives stack test results and names the
+residue treatment routes. Its upgrade balance groups CO₂ with
+nitrogen and other gases. The reported combined mass is smaller
+than the CO₂ calculated from natural gas alone in the same report.
+Its greenhouse-gas inventory also excludes CO₂ from the carbon
+medium and its adsorbed compounds. These gaps prevent a complete
+reactivation inventory from the published tables.
+
+In a read-only EF 3.1 screen, the three reported utility inputs
+with native UVEK suppliers and calculated direct gas combustion
+give 0.29 kg CO₂-equivalent per kilogram received. If 0.05–0.10 kg
+of fossil carbon in the medium also oxidises, that limited result
+rises to 0.47–0.65 kg CO₂-equivalent. These are sensitivity cases
+for carbon loss. They exclude treatment chemicals, residues and
+releases from adsorbed compounds.
+
+The six lab stages already allocate a share of the filter's 54.398 kg
+of lifetime media to each experiment. For copper recovery, that
+allocation represents 1.36 g of filter medium, alongside a separate
+2.97 g of captured material, mainly water from washing. The captured
+mass is more than twice the allocated medium. A treatment measured
+per kilogram of industrial spent carbon cannot represent that second
+stream. Resolve the captured substances as distinct loads on the
+filter treatment, without applying a second media-reactivation
+burden to them.
+`Wenzhou upgrade assessment, Table 3.1-3, sections 3.2 and 3.5 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=72>`_,
+`Wenzhou upgrade assessment, Table 4.5-1 and section 6.4.3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/2eda932bd14d4121880fce5a42b863ea.pdf#page=134>`_,
+`Francini et al., equipment Table A8 and leaching and recovery Table A24 <https://zenodo.org/records/17348137/files/LCI_data_NMs_recovery.xlsx>`_.
 
 The same eight stages and the lab coat use the European 7.5-tonne
 Euro VI diesel lorry for the study's 100 km deliveries. This extends the
@@ -28952,7 +29011,24 @@ as leakage. If that 5% was intended as uncaptured combustion CO₂,
 the residual from the generation input already includes it. If it
 was intended as additional leakage, the interpretation needs its own
 evidence. A change of generation supplier alone cannot settle this.
-`CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_.
+After the normal migration to ecoinvent 3.12, the 28 oil suppliers
+together emit about 0.881 kg of direct fossil CO₂ per kWh of foreground
+output. The fixed capture amount thus corresponds to about 96.0% of
+that combustion CO₂, before the separate leakage entry. A screen of
+20 native UVEK country models found nine with enough combustion CO₂
+to supply the recorded capture mass at the same 1.1 kWh purchase.
+They emit about 0.861–1.140 kg on the foreground basis, so the implied
+capture fraction would range from about 74% to 98%. None represents
+the documented regional oil supply. Picking a country to get close
+to 95% would leave the meaning of the leakage entry unresolved.
+The linked lignite capture module assigns capture electricity to the
+host process and passes one kilogram to its transport and storage
+service. Its public record also flags a storage mass-normalisation
+question. Resolve the oil host's carbon balance and the storage basis
+together before selecting a UVEK supplier or building a helper.
+`CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`CLIC oil-generation proxy, archived purchases and capture annotation <https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`_,
+`CLIC capture module, energy allocation and storage notes <https://clic.psi.ch/datasets/carbon-dioxide-captured-from-lignite-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`_.
 
 The CARMA syngas and wood-to-gas inventories (69–72) use a carbon
 precoat for gas cleaning. Reuse BrightPath's existing powdered
