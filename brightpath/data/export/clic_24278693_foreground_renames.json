@@ -3,6 +3,140 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for diesel, burned in diesel-electric generating set, 18.5kW",
+        "diesel, burned in diesel-electric generating set, 18.5kW",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount": 0.01854,
+      "archived_amount_sign": 1,
+      "corrected_amount": 0.0176336,
+      "basis": "The published colemanite concentrator fuel, oil and electricity match the average of the Bigadiç, Hisarcık and Espey concentrator rows. The historical Bigadiç row has no diesel. Eti Maden's Hisarcık specification documents loaders and trucks moving ore, product and residues for its concentrator. Represent the published aggregate diesel with the existing non-road mobile machinery service. Its Swiss fleet and fuel supply are proxies for this historical mix, which gives no truck-to-loader fuel share. Keep the published 0.412 kg of diesel per tonne of concentrate and express it at 42.8 MJ per kg for the native service.",
+      "evidence": [
+        "https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=49 (Tables 3.12–3.13, Bigadiç, Hisarcık and Espey concentrators)",
+        "https://www.etimaden.gov.tr/storage/tenders/2019/02/lXHIsEB8iHXPu7FC2QXTEia16I0Y45bJPRm5Vnm1.pdf#page=3 (Hisarcık concentrator loading, stockpiling and on-site transport)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S1, concentrator fuel)",
+        "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88 (Table 6.4, mobile machinery net fuel basis)",
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR1_BoricAcid_TR_Colemanite row 18)",
+        "https://zenodo.org/records/24278693 (CLIC record 4401, publication 6602)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4401,
+          "consumer_publication": 6602,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): B_LCIs_BW_Final_v1.xlsx / PR1_BoricAcid_TR_Colemanite / row 18.",
+          "supplier_identity": [
+            "market for diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0077",
+            "identity": [
+              "mining and concentration of colemanite concentrate",
+              "colemanite concentrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for diesel, burned in diesel-electric generating set, 18.5kW",
+        "diesel, burned in diesel-electric generating set, 18.5kW",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount": 0.00423,
+      "archived_amount_sign": 1,
+      "corrected_amount": 0.0040232,
+      "basis": "The Kırka operating report gives 0.094 kg of concentrator diesel per tonne of concentrate. Eti Maden specifies loaders and trucks feeding the concentrator and moving ore on site. Its later contract supports the mobile service boundary, without identifying the 1998 fleet or its fuel split. Represent the published aggregate diesel with the existing Swiss-average non-road machinery service. Keep the reported fuel mass and express it at 42.8 MJ per kg for the native service. The separate open-pit diesel, concentrator electricity, oil and petrol retain their own links.",
+      "evidence": [
+        "https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48 (Table 3.10, Kırka concentrator diesel, oil and electricity)",
+        "https://www.etimaden.gov.tr/storage/tenders/2023/07/WNG3JHe4FMMPRU4PxT96tWTKo5gvVEJAmHvEsObz.pdf#page=2 (Kırka loaders and trucks feeding concentrator crushers and handling stockpiles)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S2, concentrator fuel)",
+        "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88 (Table 6.4, mobile machinery net fuel basis)",
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal row 18)",
+        "https://zenodo.org/records/24278693 (CLIC record 4405, publication 6606)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4405,
+          "consumer_publication": 6606,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): B_LCIs_BW_Final_v1.xlsx / PR2_BoraxPenta_TR_Tincal / row 18.",
+          "supplier_identity": [
+            "market for diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0081",
+            "identity": [
+              "mining and concentration of tincal concentrate",
+              "tincal concentrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for diesel, burned in diesel-electric generating set, 18.5kW",
+        "diesel, burned in diesel-electric generating set, 18.5kW",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount": 0.064253763,
+      "archived_amount_sign": 1,
+      "corrected_amount": 0.0312547,
+      "basis": "The Kırka planning report gives 0.508 kg of open-pit diesel per tonne of run-of-mine ore in Table 3.10. The lower survey value equals this figure times 0.85, although the primary table labels it in kilograms. The study's calculation h gives 1.4375 tonnes of ore per tonne of concentrate. Multiplying by the separate 2.3 tonnes of concentrate per tonne of borax pentahydrate gives the 3.306 value in Table S2. Use the mine-report fuel mass and concentrate denominator, with 42.8 MJ per kg on the mobile machinery inventory's net heating value basis. Reuse the reviewed Swiss-average mobile non-road diesel service. The fleet, historical emission controls and diesel sourcing are proxies. The separate concentrator demand and other mining exchanges retain their archived values.",
+      "evidence": [
+        "https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48 (Kırka planning report, Table 3.10)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S2 calculations h and n)",
+        "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88 (Table 6.4, net heating value and mobile machine boundary)",
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal row 10)",
+        "https://zenodo.org/records/24278693 (CLIC record 4405, publication 6606)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4405,
+          "consumer_publication": 6606,
+          "exchange_index": 1,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0081",
+            "identity": [
+              "mining and concentration of tincal concentrate",
+              "tincal concentrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): B_LCIs_BW_Final_v1.xlsx / PR2_BoraxPenta_TR_Tincal / row 10.",
+          "supplier_identity": [
+            "market for diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for chemical, organic",
         "chemical, organic",
         "GLO",
@@ -6217,6 +6351,149 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00257,
+      "archived_amount_sign": 1,
+      "basis": "The Xinjiang baseline lists Z-200 and potassium ethyl xanthate at equal doses of 2.57 kg per tonne of cobalt sulfate. The two archived generic chemical rows reproduce that pair. Equal amounts do not distinguish the two rows. The Liaoning design documents granular potassium ethyl xanthate and a separate Z-200 line with a sodium thioglycolate coproduct. The reported potassium line mass balance does not close. Establish the row assignment and commercial product supplies before converting the pair.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 22)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
+        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium ethyl xanthate and separate Z-200 process)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 22.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 22."
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00257,
+      "archived_amount_sign": 1,
+      "basis": "The Xinjiang baseline lists Z-200 and potassium ethyl xanthate at equal doses of 2.57 kg per tonne of cobalt sulfate. The two archived generic chemical rows reproduce that pair. Equal amounts do not distinguish the two rows. The Liaoning design documents granular potassium ethyl xanthate and a separate Z-200 line with a sodium thioglycolate coproduct. The reported potassium line mass balance does not close. Establish the row assignment and commercial product supplies before converting the pair.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 23)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
+        "https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24 (Table 2.4-5, potassium ethyl xanthate and separate Z-200 process)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 14,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 23.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 23."
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00101,
+      "archived_amount_sign": 1,
+      "basis": "The dose matches the Xinjiang baseline copper extractant and the rounded N902 quantity in Zhang et al., Table S4. The active compound is a nonylsalicylaldoxime. N902, its separately reported carrier and the adjacent P204 and P507 extractants have different roles. Confirm the supplied N902 formulation and its manufacturing inventory.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 35)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)",
+        "https://patents.google.com/patent/CN102234722A/zh (N902 active compound and separate carrier)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 26,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 35.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 35."
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0012,
+      "archived_amount_sign": 1,
+      "basis": "The dose matches the Xinjiang baseline P507 extractant. The primary supplement separates P507 from P204, and the adjacent P204 quantity matches its own independent approval. Use a verified P507 supply before converting this purchase.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 37)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang inventory, input table)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supporting Table S4 and sections 3.2–3.3)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 28,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 37.\nB09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Co_LCIs_BW_Final_v1.xlsx / PR1_CoSO4_CN_Xinjiang / row 37."
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market group for natural gas, high pressure",
         "natural gas, high pressure",
         "GLO",
@@ -9299,41 +9576,6 @@
           },
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": -0.007281396547648239
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for diesel, burned in diesel-electric generating set, 18.5kW",
-        "diesel, burned in diesel-electric generating set, 18.5kW",
-        "GLO",
-        "megajoule"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The operating report identifies this as open-pit diesel rather than a stationary generator. The archived energy uses the 3.306 tonne ore ratio in Table S2, but the same supplement and the cited site capacities imply 1.4375 tonnes of raw ore per tonne of concentrate. The operating report also quotes 0.508 kg of diesel, while Table S2 reports 0.4318 kg on its mining basis. The archive quantity is retained. Confirm the ore denominator and original fuel unit before applying the mobile machinery approval to this purchase.",
-      "evidence": [
-        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Türkbay et al., Table S2 and footnotes g–i)",
-        "https://api.maden.org.tr/uploads/portal/resimler/ekler/ba54c23d97bf132_ek.pdf#page=47 (Turkish planning report, section 3 and Table 3.10, Kırka)",
-        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal row 10)",
-        "https://zenodo.org/records/24278693 (CLIC publication 6606)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4405,
-          "consumer_publication": 6606,
-          "exchange_index": 1,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0081",
-            "identity": [
-              "mining and concentration of tincal concentrate",
-              "tincal concentrate",
-              "TR",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.064253763
         }
       ]
     },
@@ -15261,7 +15503,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The RAWCLIC vegetable-oil purchase has the same dose as pine oil in Engels et al. Table 5. That study identifies pine oil as a flotation reagent and records diesel separately as the collector. Confirm the intended frother or a documented equivalent and keep the two reagent functions separate. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. Do not transfer the refined product amounts to this unknown flotation grade without a separate material and energy basis.",
+      "basis": "The RAWCLIC vegetable-oil purchase has the same dose as pine oil in Engels et al. Table 5. That study identifies pine oil as a flotation reagent and records diesel separately as the collector. Confirm the intended frother or a documented equivalent and keep the two reagent functions separate. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. The Deqing plant confirms that pine oil can be separated from a shared turpentine line. Its materials table and VOC diagram use different annual feed totals. The flotation-grade assay, shared utilities and allocation of forestry burdens still need a consistent basis.",
       "links": [
         {
           "consumer_id": 4554,
@@ -15282,6 +15524,8 @@
         }
       ],
       "evidence": [
+        "https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30 (Deqing Shangpin emergency plan, finishing line, annual materials and VOC balance)",
+        "https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=916388&stockid=002679 (Fujian Jinsen forestry prospectus, p. 1-1-96, tapped resin context)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 5)",
         "https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx (PR1_NaturalGraphite_CN, rows 33–34)",
         "https://www.yunfu.gov.cn/pub/yfhjbhj/xxgk/zdlyxxgkzl/jsxmhjyxpj/slgg/201906/P020190703674865594355.pdf (Yunfu Linxing environmental assessment, Tables 3.5-1, 3.8-5 and 3.9-1; refined terpineol grade, process water and vented hydrocarbons)",
@@ -16165,8 +16409,9 @@
       ]
     },
     {
-      "basis": "The corn-ethanol reuse scenario describes an avoided purchase of liquid carbon dioxide. The amount credited per kilogram of ethanol exceeds the fermentation carbon dioxide benchmark from the cited GREET production route. Confirm the quantity and normalization of the credit before treating the foreground as verified.",
+      "basis": "The corn-ethanol reuse scenario credits displaced liquid carbon dioxide. The archived dose matches GREET!B2586 in the Premise workbook. Its gross gas formula subtracts only ethanol carbon from corn uptake and leaves the carbon retained in distillers grains and corn oil in the calculated gas. The separate workbook fermentation parameter implies 0.771 kg captured per kg of ethanol, while the cited GREET 2020 dry-mill case with oil extraction implies 0.702 kg at the archived capture rate. Confirm one basis for vented gas, captured gas and compression electricity before approving this credit.",
       "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (GREET B2381, B2574, B2582 and B2586, Parameters B4, B12 and C63)",
         "https://zenodo.org/records/24278693 (record 1546, version 1.0.1)",
         "https://publications.anl.gov/anlpubs/2020/10/163298.pdf (Table 1, corn dry mill with oil extraction)"
       ],
@@ -16198,8 +16443,9 @@
       ]
     },
     {
-      "basis": "The corn-ethanol storage scenario records a positive chemical-industry carbon dioxide purchase labelled as co-production. Its description instead refers to displacement of liquid carbon dioxide, and the inventory already has a separate storage service. Confirm the intended function, sign and normalization of the chemical-industry exchange.",
+      "basis": "The corn-ethanol storage scenario records a positive chemical-industry carbon dioxide purchase because GREET!B2663 in the Premise workbook reads the fodder yeast amount from B2455. The separate storage formula already sends the full modeled captured stream to storage. Flipping the purchase sign or fixing only the cell reference would count the stored stream again as a sold product. Review the storage recipe without the spurious purchase and confirm the revised gas and compression quantities together.",
       "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (GREET B2381, B2455, B2659, B2663 and B2664)",
         "https://zenodo.org/records/24278693 (record 1549, version 1.0.1)"
       ],
       "archived_identity": [
@@ -16617,7 +16863,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.0004570114942528732,
-      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation, not the much larger oleic acid entry. The latter already has a separate fatty acid exchange. Keep those two roles separate. Confirm the pine oil supplier or a suitable flotation-grade pine oil model before relinking. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. Do not transfer the refined product amounts to this unknown flotation grade without a separate material and energy basis.",
+      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation, not the much larger oleic acid entry. The latter already has a separate fatty acid exchange. Keep those two roles separate. Confirm the pine oil supplier or a suitable flotation-grade pine oil model before relinking. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. The Deqing plant confirms that pine oil can be separated from a shared turpentine line. Its materials table and VOC diagram use different annual feed totals. The flotation-grade assay, shared utilities and allocation of forestry burdens still need a consistent basis.",
       "links": [
         {
           "consumer_id": 4986,
@@ -16637,6 +16883,8 @@
         }
       ],
       "evidence": [
+        "https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30 (Deqing Shangpin emergency plan, finishing line, annual materials and VOC balance)",
+        "https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=916388&stockid=002679 (Fujian Jinsen forestry prospectus, p. 1-1-96, tapped resin context)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 15)",
         "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=8 (Tables S2–S3, source chemistry and flotation doses)",
         "https://www.yunfu.gov.cn/pub/yfhjbhj/xxgk/zdlyxxgkzl/jsxmhjyxpj/slgg/201906/P020190703674865594355.pdf (Yunfu Linxing environmental assessment, Tables 3.5-1, 3.8-5 and 3.9-1; refined terpineol grade, process water and vented hydrocarbons)",

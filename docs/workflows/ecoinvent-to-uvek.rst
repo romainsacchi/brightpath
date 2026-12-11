@@ -1352,6 +1352,33 @@ three generic chemical links on this basis.
 `RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 36 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
 `CLIC Chinese P204 production, version 1.0.0 <https://clic.psi.ch/datasets/p204-extractant-production/versions/1.0.0/>`_.
 
+The same Xinjiang reconstruction lists two other flotation collectors at
+2.57 kg per tonne of cobalt sulfate each. They are Z-200 and potassium
+ethyl xanthate. RAWCLIC assigns their equal doses to separate generic
+organic and inorganic rows. The public evidence identifies the pair.
+It leaves the assignment of the two equal-mass rows to be confirmed.
+The existing sodium ethyl xanthate helper represents a sodium salt in
+solution. A Liaoning design covers a granular potassium ethyl xanthate
+product, but its table reports about 212 tonnes of input versus 221
+tonnes of output, including water, for the stated annual run. The
+discrepancy and finishing utilities need to be resolved before using
+that balance. The same design makes Z-200 with a separate sodium
+thioglycolate coproduct. Its shared production and waste burdens need
+to be accounted for together.
+
+The 1.01 g generic purchase per kilogram of cobalt sulfate matches the
+N902 copper extractant named by Zhang et al. The supplier catalogue
+has no equivalent N902 production inventory. An industrial reference
+identifies the main active compound as a nonylsalicylaldoxime and treats
+kerosene as a separate carrier. The nearby 1.2 g generic purchase matches
+the baseline P507 dose and needs its own supply. The previously approved
+P204 producer covers the separate 0.6 g purchase only.
+`TianGong, Xinjiang baseline, input table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
+`PubChem, potassium ethyl xanthate identity <https://pubchem.ncbi.nlm.nih.gov/compound/2735045>`__,
+`Zhang et al., Table S4 and sections 3.2–3.3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc>`__,
+`Liaoning Chihong design, section 2.4 and Table 2.4-5 <https://www.wysafety.com/uploads/20260211/33c6b1d79f4f32c23e4270b0a7b2e444.pdf#page=24>`__,
+`N902 in nickel, cobalt and copper separation, CN102234722A <https://patents.google.com/patent/CN102234722A/zh>`_.
+
 The Xinjiang inventory's 0.0103 kg generic organic chemical purchase
 matches TianGong's carboxymethyl cellulose powder dose. The conversion
 reuses the European UVEK powder at the plant gate and keeps the mass.
@@ -15010,6 +15037,33 @@ net utilities and reagent makeup still need a physical basis.
 `Chinese pine oil technical reference, No. 2 flotation grades and recovery <https://www.pwsannong.com/c/2016-04-13/556458.shtml>`_,
 `Lu et al., Chinese rosin assessment, carbon benchmark rather than physical inventory <https://doi.org/10.1016/j.indcrop.2025.121849>`_.
 
+The Deqing Shangpin plant documents a second stage for making pine oil.
+It buys turpentine, recirculates phosphoric acid, and separates pine
+oil, terpineol and dipentene by vacuum distillation. The annual materials
+table and product list together imply 1 kg of purchased turpentine,
+3 g of phosphoric acid and 60 g of diesel per kilogram of combined
+product. These are shared line quantities. The separate VOC diagram
+starts from a different feed total of 1,600 tonnes per year, compared
+with 1,000 tonnes in the materials table. Its 80 tonnes of wastewater
+and 1.6 tonnes of VOC generated therefore cannot be combined with the
+table as a single operating inventory. The report also leaves the
+pine oil's flotation grade and line electricity unquantified. A Ji'an
+plant's No. 2 frother balance covers blending two purchased oils and
+leaves their production outside its boundary.
+
+A Fujian timber producer reports roughly 600–700 tonnes per year of
+resin from 2,800 hectares available for tapping, or about 40–47 square
+metre-years of shared forest per kilogram of resin. This is a physical
+benchmark before allocation between timber and resin. It gives no
+allocation for the Deqing turpentine supply. The two CLIC flotation
+exchanges still need a UVEK-linked inventory covering both the tapped
+resin and the finishing stage, with a consistent product and utility
+basis.
+`Deqing Shangpin emergency plan, sections 2.2.1–2.2.3, materials table and VOC diagram <https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30>`__,
+`Ji'an Tianzhuo assessment, Table 2.6.1.4-1 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=48>`__,
+`China's flotation pine oil standard YS/T 32-2011 <https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F1ED12BB19E05397BE0A0AB44A>`__,
+`Fujian Jinsen forestry prospectus, p. 1-1-96 <https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=916388&stockid=002679>`_.
+
 The Qingdao Xintaihe acceptance report provides a comparable industrial
 case for the purification stream. The plant uses hydrofluoric and
 hydrochloric acids, with nitric acid for some feedstocks. After on-site
@@ -20422,6 +20476,16 @@ replacement chemicals. Neither scenario is used for conversion.
 `Rönnskär leach-plant assessment, sections 9.2.2 and 10 <https://www.boliden.com/globalassets/operations/smelters/ronnskar/miljotillstand/bilaga-d_mkb_lakverket-ronnskar_180219.pdf#page=46>`_,
 `Magnusson, Table 8, Scandinavian green liquor composition <https://www.diva-portal.org/smash/get/diva2%3A844083/FULLTEXT01.pdf#page=38>`_.
 
+The Nordic Investment Bank identifies nearby pulp mills as the source
+for the later leach plant. The site scrubber study budgets about SEK 800
+per tonne of green liquor. The study gives a cost at the receiving site
+without a breakdown of freight and the value at the supplying mill.
+An economic allocation would need the mill-gate price and the mill's
+other product outputs. A freight-only model still lacks evidence that
+the mills supplied this liquid as a burden-free residue.
+`Nordic Investment Bank, Rönnskär leach plant project <https://www.nib.int/loan/boliden-mineral-ab-22739>`__,
+`Rönnskär scrubber design study, Table 3.1.5 <https://www.diva-portal.org/smash/get/diva2%3A1607300/FULLTEXT01.pdf#page=29>`_.
+
 The six Rönnskär metal inventories purchase European gaseous chlorine.
 Their reviewed links use the native European membrane-cell chlorine
 dataset and preserve the total kilograms across the ecoinvent version
@@ -21445,14 +21509,38 @@ planning report and the subsequent study's mining calculation.
 Shared preparation routes that one purchase to the existing UVEK
 mobile machinery service instead of a stationary generator. It
 keeps the recorded fuel energy. The newer UVEK machine mix is
-a proxy, and the separate concentrator diesel is unchanged.
+a proxy for the open-pit fleet.
 
-The Kırka mining diesel has a similar mobile role but an unresolved
-quantity. The study uses 3.306 tonnes of ore per tonne of concentrate
-in its table and 1.4375 in its calculation notes. The latter follows
-the cited annual mine and concentrate figures. The planning report
-also reports a different diesel quantity from the study table.
-The archive is left unchanged pending reconciliation.
+The Kırka mining diesel now uses the same mobile machinery service.
+The planning report gives 0.508 kg of open-pit diesel per tonne of ore.
+The study's smaller figure equals 0.508 multiplied by 0.85, although
+the report gives a mass directly. The study's annual ore and concentrate
+figures give 1.4375 tonnes of ore per tonne of concentrate. Applying the
+separate borax refining factor of 2.3 gives 3.306 tonnes of ore per tonne
+of borax pentahydrate. This explains the larger ratio in Table S2.
+For the concentrator's one-kilogram output, the corrected mining fuel is
+0.03125 MJ on the native service's 42.8 MJ/kg net heating value basis.
+The mobile model represents a Swiss average fleet and does not identify
+the historical Kırka equipment.
+`Kırka planning report, Table 3.10 <https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48>`__,
+`Türkbay et al., Table S2 and calculations h and n <https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip>`__,
+`Stolz et al., Table 6.4, non-road transport inventory <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88>`_.
+
+The separate concentrator diesel inputs in CLIC 4401 and 4405 also use
+the existing mobile machinery service. The colemanite study's diesel,
+oil and electricity match the averages of the Bigadiç, Hisarcık and Espey
+concentrator rows. Its diesel rate is 0.412 kg per tonne of concentrate,
+and the Kırka table gives 0.094 kg per tonne. Eti Maden documents loaders
+and trucks for concentrator feeding and on-site handling at Hisarcık and
+Kırka. The contracts date from later years and support the equipment proxy
+without establishing the historical vehicles or their respective fuel shares.
+Using the UVEK service's net heating value, the conversion represents the
+reported fuel masses as 0.01763 and 0.00402 MJ per kilogram of concentrate.
+Electricity, oil, petrol and the separate open-pit diesel keep their own
+links.
+`Turkish planning report, Tables 3.10 and 3.12–3.13 <https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48>`__,
+`Eti Maden, Hisarcık concentrator loading and transport specification, section 3.6 <https://www.etimaden.gov.tr/storage/tenders/2019/02/lXHIsEB8iHXPu7FC2QXTEia16I0Y45bJPRm5Vnm1.pdf#page=3>`__,
+`Eti Maden, Kırka ore handling and crusher feeding specification <https://www.etimaden.gov.tr/storage/tenders/2023/07/WNG3JHe4FMMPRU4PxT96tWTKo5gvVEJAmHvEsObz.pdf#page=2>`_.
 
 The Kırka concentrator's small sludge entry is not sewage.
 The study reports the boron-bearing mineral sludge by mass.
@@ -28142,20 +28230,38 @@ inventories use about 2.96 kg of gross fermentation carbon dioxide and
 also imply higher gross amounts, and each capture pair uses the same
 gross quantity as its corresponding uncaptured inventory.
 
-The reuse scenario explicitly credits displaced liquid carbon dioxide.
-Native UVEK liquid carbon dioxide supplies that product. Its approval
-requires confirmation of the quantity basis for the credit. The storage
-scenario has a separate storage service and records a positive chemical
-industry carbon dioxide demand of 1.86 kg per kg ethanol, labelled as
-co-production even though its description refers to a displacement
-credit. Confirm the original normalization and the intended storage
-exchange before changing either amount or approving the remaining
-supplier links. Existing technical link results retain the published
-inventory quantities.
+The Premise workbook reproduces both archived amounts. In the reuse
+case, the formula for gross fermentation CO₂ subtracts only the ethanol
+carbon from the carbon taken up by the corn. The scenario separately
+credits distillers' grains and corn oil. The formula leaves the carbon
+retained in those products in the amount assigned to the fermentation
+gas. It then applies the 97.5% capture rate to that inflated amount.
+The workbook's separate fermentation value, 2.36 kg CO₂ per US gallon,
+would give 0.790 kg gross and 0.771 kg captured per kilogram of ethanol.
+The cited GREET 2020 dry-mill case with oil extraction gives 0.720 kg
+gross and 0.702 kg captured on the same basis. These are two distinct
+source values. A corrected scenario needs to use one consistent basis
+for vented gas, captured gas and compression power.
+The workbook currently adds 0.190 kWh per kilogram of ethanol in both
+scenarios. At the GREET capture quantity, the report implies about
+0.070 kWh for nearby reuse and 0.126 kWh for pressurization for storage,
+per kilogram of ethanol. The reuse figure applies to a nearby user.
+
+In the storage case, ``GREET!B2663`` reads the mass of fodder yeast
+from ``B2455`` in place of the corn carbon uptake used by the adjacent
+storage formula. This reproduces the positive 1.864 kg CO₂ purchase
+shown in CLIC version 1.0.1. The separate storage service already
+receives the full modeled captured stream. Switching the cell reference
+or flipping the sign would also credit some or all of the same stream
+for sale. Review the storage recipe without the spurious purchase and
+confirm the revised capture and electricity quantities together. Both
+published exchanges retain their holds while these foreground issues
+are open.
 `Published CLIC archive, records 1543, 1546 and 1549 <https://zenodo.org/records/24278693>`_,
 `CLIC corn ethanol with carbon capture and reuse <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-with-carbon-capture-and-reuse-system-expansion/>`_,
 `CLIC corn ethanol with carbon capture and storage <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-with-carbon-capture-and-storage-system-expansion/>`_,
 `Argonne GREET 2020 carbon balance, Table 1 <https://publications.anl.gov/anlpubs/2020/10/163298.pdf>`_,
+`Premise biofuels workbook, GREET B2381, B2455, B2582, B2586 and B2659:B2664, and Parameters B4, B12 and C63 <https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`__,
 `NOPA and United Soybean Board refinery inventory, Table 7.1 <https://www.nopa.org/wp-content/uploads/2024/02/2024-US-Soy-LCA-Study_PEER-REVIEW-FINAL.pdf>`_,
 `Argonne GREET refinery inventory and fuel pathways <https://publications.anl.gov/anlpubs/2025/02/193611.pdf>`_,
 `USDA distillers grains substitution study <https://www.ers.usda.gov/media/9423/fds-11i01.pdf>`_.
