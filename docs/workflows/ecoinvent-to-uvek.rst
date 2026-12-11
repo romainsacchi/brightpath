@@ -24696,6 +24696,28 @@ with its earlier coke-oven-gas-only design without reconciling the
 boundaries.
 `Zhanjiang 2026 assessment, Tables 2.4-2 to 2.4-5 <https://www.zhanjiang.gov.cn/attachment/0/288/288683/2226926.pdf#page=94>`_.
 
+The integrated Henan Haixing design covers both tar distillation and
+pitch finishing in one plant. Its balance reconciles 306,428 tonnes
+of feed and auxiliaries to 300,258 tonnes of saleable products and
+6,170 tonnes of waste streams and recovered process gas. It produces
+153,450 tonnes of modified pitch with a softening point of 108–114 °C.
+Allocating shared inputs by saleable product mass gives 0.999 kg of
+coal tar and 1.402 MJ of coke-oven gas per kilogram of pitch. The gas
+total includes onsite steam generation. The steam is not an additional
+purchase. The plant treats and reuses phenol- and cyanide-bearing
+wastewater rather than discharging the untreated stream.
+
+The report gives two different electricity bases, equivalent to
+about 0.013–0.047 kWh per kilogram with this allocation. A screen with
+UVEK tar, gas and electricity plus IPCC combustion CO₂ gives
+1.13–1.15 kg CO₂-eq/kg across those two estimates. This covers the
+major material and energy inputs but is not a finished inventory.
+The plant publishes stack estimates, but wastewater treatment and
+residue-handling burdens still need to be separated from recirculating
+flows. No pitch supplier approval is added by this screen.
+`Henan Haixing assessment, Tables 3.2.2-8, 3.2.2-13/14, 3.2.7-1, 3.2.8-6 and 3.4-2 <https://www.baofeng.gov.cn/upload/files/2022/6/27105554699.pdf>`_,
+`IPCC, stationary combustion, coke-oven gas factor <https://www.ipcc-nggip.iges.or.jp/public/2006gl//pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18>`_.
+
 Eight regional RAWCLIC ingot-casting inventories send dross to a landfill
 market. Their published masses match the International Aluminium
 Institute's separate row for dross sent to external recycling, not
