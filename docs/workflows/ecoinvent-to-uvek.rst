@@ -14545,6 +14545,24 @@ before using a UVEK oil supplier for this exchange.
 `Engels et al., supplementary Table 5 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
 `Lai et al., graphite workbook, PR1_NaturalGraphite_CN, rows 33–34 <https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx>`_.
 
+The pine oil links in graphite flotation (4554) and tungsten flotation
+(4986) can use the same product definition, but their supply is not yet
+approved. The No. 2 flotation oil reference specifies a mixed oil with
+at least 45–49% terpene alcohol, depending on grade. It is not pure
+terpineol. The published route recovers acid and ethanol, so its batch
+charge does not quantify fresh chemicals. A Guangdong plant's separate
+gum-turpentine inventory, allocated by the mass of turpentine and rosin
+sold, gives about 1.14 kg of tapped resin, 0.109 kWh of electricity and
+8.15 MJ of estimated delivered heat per kg of turpentine. The estimate
+uses the disclosed biomass boiler fuel and efficiency. Its production
+wastewater is treated and reused on site, not released as a routine
+industrial discharge. Use these as distillation coefficients only.
+The assigned forest and tapping burdens and the finishing line's
+net utilities and reagent makeup still need a physical basis.
+`Kaiping rosin and turpentine assessment, Tables 2.1-1, 5-1b and 5-5 and section 5 <https://www.jiangmen.gov.cn/attachment/0/163/163517/2282215.pdf#page=42>`_,
+`Chinese pine oil technical reference, No. 2 flotation grades and recovery <https://www.pwsannong.com/c/2016-04-13/556458.shtml>`_,
+`Lu et al., Chinese rosin assessment, carbon benchmark rather than physical inventory <https://doi.org/10.1016/j.indcrop.2025.121849>`_.
+
 The Qingdao Xintaihe acceptance report provides a comparable industrial
 case for the purification stream. The plant uses hydrofluoric and
 hydrochloric acids, with nitric acid for some feedstocks. After on-site
