@@ -3200,6 +3200,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
         (5029, 7230, [6], ["equipment quantity before relinking"]),
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
+        (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),
         (4521, 6722, [3, 6, 13], ["1.73 grams of gold per tonne of ore"] * 3),
@@ -3261,6 +3262,9 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         incoming = -0.000576913932477413 if consumer_id == 5038 else -0.000648002853067047
         other_amount = {**exchanges[0], "amount": incoming}
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
+    if consumer_id == 5023:
+        domestic = {**exchanges[0], "amount": -0.000460992907801418}
+        assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [domestic]}], source)
     if consumer_id == 4781:
         other_amount = {**exchanges[0], "amount": 0.05}
         # A positive calcium chloride purchase coexists with the mislabelled
@@ -3713,6 +3717,56 @@ def test_fankou_flotation_reuses_the_ethyl_supplier_but_not_for_butyl():
         )
 
 
+def test_jiangxi_lead_retains_the_xanthate_proxy_without_approving_the_zinc_row():
+    rule_id = "bp-6046387e041ea5c2"
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    (scope,) = [
+        row
+        for row in audit.reviewed_recipe_alternatives(decision)
+        if row["foregrounds"][0]["code"] == "rawclic-reviewed-0294"
+    ]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    amount = 0.01 / 1500
+    exchange = {**dict(zip(audit.FIELDS, source, strict=True)), "amount": amount, "type": "technosphere"}
+    assert scope["exchange_match"]["amount"] == amount
+    if scope["exchange_match"]["comment"] is not None:
+        exchange["comment"] = scope["exchange_match"]["comment"]
+    profile = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    data = {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, exchange]}
+    original = audit.document([data], profile)
+    result = audit.execute_background_migration(
+        original, audit.TARGET, audit.PackageCatalogProvider(), audit.MigrationPolicy.permissive()
+    )
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    (helper,) = [row for row in helpers if row["brightpath_conversion"]["recipe_id"] == scope["recipe_id"]]
+    assert scope["recipe_id"] == "clic-liquid-sodium-ethyl-xanthate-za"
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert converted["exchanges"][1]["amount"] == amount
+    assert original.data == [data]
+    resource = audit.load_uvek_technosphere_resource()
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
+    zinc = {
+        **data,
+        "code": "rawclic-reviewed-0699",
+        "name": "mining and concentration of zinc concentrate in jiangxi, china",
+        "reference product": "zinc concentrate",
+        "location": "CN-JX",
+    }
+    zinc_exchange = {**exchange, "amount": 0.4 / 1410}
+    assert audit.screen_uvek_supplier(
+        resource,
+        candidates,
+        decisions,
+        set(),
+        foreground={**zinc, "exchanges": [zinc_exchange]},
+        exchange=zinc_exchange,
+    ) == ("outside_foreground_scope", rule_id)
+
+
 def test_pangang_coal_approval_covers_only_the_sintering_purchase():
     rule_id = "bp-0d8a6f1f99941aa5"
     decisions = audit.load_uvek_quality_review()["decisions"]
@@ -4129,6 +4183,41 @@ def test_scoped_supplier_audit_checks_amounts_after_version_market_split():
             resource, candidates, decisions, set(), foreground=snapshot, exchange=gas
         ) == ("outside_foreground_scope", rule["id"])
     assert snapshot == original
+
+
+@pytest.mark.parametrize(
+    "code, amount", [("rawclic-reviewed-0294", 0.000186), ("rawclic-reviewed-0699", 0.008127659574468087)]
+)
+def test_jiangxi_flotation_lime_reuses_quicklime_at_the_archived_mass(code, amount):
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions["bp-aaad45c466e08242"]
+    (scope,) = [
+        entry for entry in audit.reviewed_native_alternatives(decision) if entry["foregrounds"][0]["code"] == code
+    ]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = ("market for lime, packed", "lime, packed", "RoW", "kilogram")
+    purchase = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", "amount": amount}
+    activity = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, purchase]}
+    profile = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([activity], profile)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert converted["exchanges"][1]["name"] == "Quicklime, milled, packed, at plant"
+    assert converted["exchanges"][1]["amount"] == amount
+    assert document.data == [activity]
+
+    for changed in (
+        {**activity, "code": "unreviewed-owner"},
+        {**activity, "exchanges": [activity["exchanges"][0], {**purchase, "amount": amount * 2}]},
+    ):
+        original = audit.document([changed], profile)
+        blocked = audit.execute_background_migration(
+            original, audit.TARGET, provider, audit.MigrationPolicy.permissive()
+        )
+        assert not blocked.succeeded and blocked.value is original
 
 
 def test_cerro_matoso_keeps_the_lime_charge_and_includes_dolomite_calcination():

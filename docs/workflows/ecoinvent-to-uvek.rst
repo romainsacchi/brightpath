@@ -11081,6 +11081,25 @@ or the lower patent scenarios as a measurement of the Huainan plant.
 `China standard GB/T 2589-2020, standard-coal conversion <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
 `Haike disclosure, per-product energy section <https://pdf.dfcfw.com/pdf/H2_AN202203281555540548_1.pdf#page=156>`_.
 
+The Dongying Herui design gives a separate, integrated candidate for
+battery-grade ethyl methyl carbonate. It makes its own dimethyl
+carbonate through propylene carbonate and dehydrates 95% ethanol on
+site. Do not add the existing industrial dimethyl carbonate helper to
+this design. That would repeat a production step already inside the
+plant. Its electricity, steam and fresh water cover the whole site.
+Dividing the reported totals by all saleable output, including
+propylene glycol, gives 0.342 kWh, 2.31 kg of steam and 1.51 litres of
+fresh water per kilogram of mixed products. These are figures for a
+mass-allocation sensitivity, not metered ethyl methyl carbonate values
+or net water consumption. Excluding propylene glycol from the divisor
+would raise all three values by 61%, without separating the processes.
+The design also recovers organic vapours and sends non-condensable gas
+to the neighbouring plant's fuel-gas system. It does not establish a
+fuel substitution credit or justify treating those vapours as direct
+emissions. The integrated plant is a benchmark for the Huainan model,
+not a source of missing Huainan utilities.
+`Dongying Herui assessment, section 2.4 and Table 2.7-6 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%9C%E8%90%A5%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B47%E6%9C%8820%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E5%85%AC%E7%A4%BA-%E4%B8%9C%E8%90%A5%E5%B8%82%E5%92%8C%E7%91%9E%E5%8C%96%E5%AD%A6%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B88%E4%B8%87%E5%90%A8%E7%94%B5%E6%B1%A0%E6%96%B0%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6--%E5%85%AC%E7%A4%BA%E7%89%88.pdf#page=59>`_.
+
 Six electrolyte inventories use the same global dimethyl carbonate
 market (1220, 1257, 1333, 3927, 3929 and 3931). Three BAT4EVER records
 use it twice, giving nine exchanges in the family. UVEK 2025 has Chinese
@@ -11107,6 +11126,24 @@ for the ethylene carbonate route.
 `Zong et al., downstream stream flows and integrated utility duties <https://hgjz.cip.com.cn/EN/10.16085/j.issn.1000-6613.2023-1527>`_,
 `Chinese Academy of Sciences, Jiangsu demonstration <https://ilct.ipe.ac.cn/sysdt/201812/t20181226_10078.html>`_,
 `Tai'an plant assessment, sections 2.3.8 and 2.3.11 <https://sthjj.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=5f9d23084efb40a084196c71e027c68a.pdf>`_.
+
+The Jiangsu Sipai design confirms a commercial ethylene
+carbonate route alongside a distinct propylene carbonate line. Its
+finished electronic-grade dimethyl carbonate specification is at least
+99.99% purity and at most 30 ppm water. The ethylene carbonate line
+makes its intermediate from ethylene oxide and carbon dioxide. Its
+methanol balance includes methanol carried in the sodium methoxide
+solution. Use that balance to check an industrial model, but do not add
+those methanol and catalyst entries to the separate Zong simulation.
+The Jiangsu design distinguishes spent catalyst and distillation
+residues from the shared off-gas controls. No process wastewater from
+the reaction does not imply zero cooling or scrubbing water. The
+published Chinese route comparison also shows that ethylene carbonate
+is one of several commercial routes, not a proxy for the entire global
+market. These checks do not change the existing scoped dimethyl
+carbonate approval or clear the ethyl methyl carbonate purchases.
+`Jiangsu Sipai assessment, Tables 3.1.2-7 and 3.2.3-3 and section 3.2.2.3 <https://www.xwxq.gov.cn/xxxq/upload/ueditor/1559094401883.pdf>`_,
+`Comparison of Chinese dimethyl carbonate routes, Table 2 <https://hgxb.cip.com.cn/CN/10.11949/0438-1157.20251332>`_.
 
 For dichlorosulfonimide synthesis route B (CLIC 3829), the workbook gives
 phosphorus pentachloride a molar mass of 208.22 g/mol but uses the separate
@@ -12949,6 +12986,23 @@ larger process-water exchange still needs a treatment match.
 `Qi et al., Jiangxi zinc-concentration flows, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
 `RAWCLIC zinc workbook, PR1_Zn_CN_Jiangxi_Hydro, rows 15, 21 and 24–25 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_.
 
+For the Jiangxi zinc inventory, the process-water treatment load is
+24.78 tonnes per 1.41 tonnes of concentrate. The separate domestic
+stream is 0.65 tonnes, and reported fresh-water intake is 1.09 tonnes.
+Process wastewater is therefore 22.7 times the listed intake. That
+ratio does not establish the recycle rate or the final discharge. A
+lead-zinc concentrator design illustrates why the distinction matters.
+Its water balance includes both mine inflow and clarified water returned
+to flotation. A separate Sichuan design gives a flocculation and
+settling scenario for reused lead-zinc process water. Its modeled
+outlet concentrations describe water returned to the plant, not
+emissions to a river. Keep the Jiangxi process stream open until its
+treatment and water destination can be separated. The approved
+domestic treatment and both recorded volumes are unchanged.
+`Qi et al., Figure 2, mining water flows <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`Chongqing concentrator design, Figure 3.4-4 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202406/P020240607355860749610.pdf#page=101>`_,
+`Leshan concentrator design, Table 3.4-6 <https://www.leshan.gov.cn/lsswszf/hpslgs/3341feef33f04618af77f2e661849880/e2ea4f023ab5411eafb36b88ec5f15db.pdf#page=86>`_.
+
 The Jiangxi lead and zinc concentration inventories (4618 and 5023)
 also reuse the delivered virgin hard-coal granular activated carbon
 helper. The original studies report 24.1 g per 1.50 tonnes of lead
@@ -12962,6 +13016,22 @@ reactivation, or replace the separate wastewater and waste treatments.
 `Yang et al., lead concentration, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3>`_,
 `Qi et al., zinc concentration, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
 `Granular carbon in sulfide-flotation process water, section 3.3 <https://doi.org/10.3390/min12030279>`_.
+
+The same Jiangxi lead and zinc concentrate inventories now reuse
+Swiss packed quicklime for their recorded flotation-lime purchases.
+The source figures give 279 g per 1.50 tonnes of lead concentrate and
+11.46 kg per 1.41 tonnes of zinc concentrate. The lead study explicitly
+distinguishes mining-stage lime from refining-stage limestone. The
+version migration renames the old packed-lime link to packed milled
+limestone, which does not represent reactive flotation lime. Chinese
+concentrators document buying quicklime and slaking it on site. The
+native supplier therefore represents the dry reagent purchase at medium
+confidence, not the measured grade or exact supplier. It keeps each
+archived mass and adds no helper, final delivery, or slaking step.
+`Yang et al., lead production, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3/figures/1>`_,
+`Qi et al., zinc production, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`Guangxi lead-zinc mining assessment, flotation reagent purchases <https://dnr.gxzf.gov.cn/zfxxgk/fdzdgknr/tzgg/gggs/W020230322417094946827.pdf#page=25>`_,
+`Industrial concentrator, quicklime and milk-of-lime preparation <https://www.constru.com.cn/index.php/lbd-2-11-6284>`_.
 
 The Brazilian iron-concentration workbook (4575) records the entire
 starch dose under potato starch. Table 4.7 of Ferreira's thesis gives
@@ -14303,6 +14373,35 @@ after recirculation. This evidence does not extend the graphite purification
 approval to the flotation link.
 `Luobei development-zone assessment, existing plants, printed p. 196 <https://qxb-img-osscache.qixin.com/qianlima/%E9%BB%91%E9%BE%99%E6%B1%9F%E8%90%9D%E5%8C%97%E7%BB%8F%E6%B5%8E%E5%BC%80%E5%8F%91%E5%8C%BA%E6%80%BB%E4%BD%93%E8%A7%84%EF%BC%882021-2025%E5%B9%B4%EF%BC%89%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%A8%E6%9C%AC%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_285372556_184399985.pdf#page=199>`_,
 `Jixi environmental authority, Didao graphite project, water impacts <https://www.jixi.gov.cn/jixi/c100079/202312/c06_281868.shtml>`_.
+
+For graphite flotation (2005 and 4554), the national emissions guidance
+supports two different treatment boundaries. For northern plants with
+complete recirculation it specifies zero routine water discharge. For
+southern plants without complete recirculation it gives a settling
+scenario. For a plant producing at least 3,000 tonnes per year the
+scenario is 65.88 tonnes of wastewater generated and 38.84 tonnes
+discharged per tonne of concentrate, with about 2.22 kilograms of chemical
+oxygen demand and 11.3 grams of petroleum hydrocarbons per cubic
+metre discharged, assuming a water density of one tonne per cubic
+metre. These are ratios of sector factors, not measured concentrations
+or data for the CLIC plant. The archived 21.707 cubic metres per tonne
+comes from water intake minus drying steam. It is neither the national
+generation factor nor the discharge factor. Do not load the full
+archive volume onto a municipal or high-salt treatment service, or
+count its separately reported collector residue again.
+
+A separate published reconstruction of the same recipe uses a generic
+wastewater service. Its table gives the 0.021707 value in kilograms
+and labels the drying loss of 0.320145 as cubic metres per kilogram.
+Those printed units do not match the original study. The original
+loss is 0.320145 kilograms of steam and the remainder is 0.021707
+cubic metres of water per kilogram of concentrate. This reconstruction
+therefore does not validate the destination of the wastewater. A
+replacement should model the selected plant's settling and recycle or
+receiving water explicitly, without changing the two archived amounts
+on the strength of the sector scenario alone.
+`Chinese Ministry of Ecology and Environment, industry 1092, pp. 130–132 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202104/W020210430349811955644.pdf#page=138>`_,
+`Jansens, Table A.2 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=187>`_.
 
 Several waste streams in the flow-battery retirement inventories use the
 treatments specified by Weber et al. The stack, electrolyte tank and
@@ -22540,10 +22639,10 @@ freight. Its ammonium nitrate is recorded by product mass. The native
 European supply is expressed as nitrogen mass, so the conversion applies
 the public reference grade's nitrogen content and keeps the associated
 upstream chemical supply. Refinery supply, nitrate production and
-distribution follow the native inventories. The flotation and
-purification wastewater links remain open pending compatible treatment
-suppliers for the flotation effluent and the neutralized purification
-stream. China's emissions inventory guidance distinguishes closed-loop
+distribution follow the native inventories. The flotation effluent
+remains open. The two neutralized purification streams reuse the
+separately reviewed high-salt effluent helper. China's emissions
+inventory guidance distinguishes closed-loop
 flotation water use from sites that discharge part of the water. The
 published process volumes leave the receiving treatment unspecified.
 `Engels et al., supplementary tables 4, 5 and 7 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
@@ -22562,8 +22661,8 @@ Chinese high-pressure gas supply for drying and converts the archived
 standard cubic metres to net megajoules at the catalogues' common
 reference value. It also uses a European 40-tonne Euro V truck as a
 proxy for the short sludge haul, preserving the recorded tonne-kilometres
-and the separate disposal. Wastewater treatment remains the sole supplier
-gap in the RAWCLIC version. The study describes the stream as neutralized
+and the separate disposal. Calcium sludge disposal remains open in the
+RAWCLIC version. The study describes the wastewater as neutralized
 and records calcium sludge disposal separately. It gives neither the
 receiving treatment nor the residual concentrations of fluoride, chloride
 and nitrate needed to select a treatment model.
@@ -23179,6 +23278,22 @@ positive-input screen, the ethyl substitution changes every score by
 less than 0.018%. The separate larger butyl purchase remains blocked.
 `Tao et al., Fankou ore inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2019.117833>`_,
 `Fankou mine operator, two different sodium collectors <https://patents.google.com/patent/CN101823023A/zh>`_.
+
+The Jiangxi lead concentrate inventory (4618) also reuses this helper.
+Yang et al. report 10 g of an unspecified xanthate per 1.50 tonnes of
+concentrate, which matches the published workbook's sodium ethyl
+xanthate proxy. Chinese lead flotation documents ethyl xanthate use,
+and the Yanshan plant in Jiangxi makes the sodium ethyl salt. These
+are evidence for the proxy, not for the actual supplier or grade.
+The conversion keeps the positive active-equivalent amount and reuses
+the existing South African production and freight scenario. The
+separate Jiangxi zinc inventory remains open for its unspecified
+collector. The comparator distinguishes ethyl xanthate in lead
+flotation from butyl xanthate in the zinc circuit.
+`Yang et al., lead concentrate, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3/figures/1>`_,
+`RAWCLIC lead workbook, PR1_Pb_CN_Jiangxi row 12 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Lead and zinc flotation collector comparison, p. 52 <https://hj.chncgri.cn/cn/article/pdf/preview/8d7effc5-4e03-470e-9e40-d66f0fe68a3f.pdf#page=5>`_,
+`Jiangxi Yanshan assessment, Table 2.1-1 <https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271077115428.pdf#page=25>`_.
 
 Fankou's later purchasing notice specifies a first-grade powder under
 YS/T 269-2008. That narrows the representative form, but does not

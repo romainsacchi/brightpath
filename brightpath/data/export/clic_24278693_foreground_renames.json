@@ -15021,6 +15021,41 @@
         "https://zenodo.org/records/24278693 (archived exchange and allocation)",
         "Exact read-only 3.12 market and electric conveyor producer, plus UVEK installed equipment reference."
       ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.0175744680851064,
+      "links": [
+        {
+          "consumer_id": 5023,
+          "consumer_publication": 7224,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Zn_LCIs_BW_Final_v2.xlsx / PR1_Zn_CN_Jiangxi_Hydro / row 25.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0699",
+            "identity": [
+              "mining and concentration of zinc concentrate in jiangxi, china",
+              "zinc concentrate",
+              "CN-JX",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "basis": "Qi et al. Figure 2 separates 24.78 tonnes of process wastewater from 0.65 tonnes of domestic sewage per 1.41 tonnes of zinc concentrate. Both workbook volumes match, but the process wastewater alone is 22.7 times the separately reported freshwater intake. The diagram describes a treatment load, not a demonstrated final discharge or a complete water balance. Lead-zinc concentrator designs distinguish clarified water returned to flotation, mine inflow, and any discharge. Verify the treatment and water destination or missing inflows before assigning this process stream to a receiving service. Retain the quantity and the separate approved domestic sewage link.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg (Qi et al. Figure 2, mining section)",
+        "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR1_Zn_CN_Jiangxi_Hydro, rows 24 and 25)",
+        "https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202406/P020240607355860749610.pdf#page=101 (Figure 3.4-4, separate mine-water inputs and flotation recycle)"
+      ]
     }
   ],
   "reviewed_supplier_intent_notes": [
