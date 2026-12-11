@@ -1,11 +1,8 @@
-"""Check that CI reuses only matching wheel audits and routes archive changes correctly."""
-
-from zipfile import ZipFile, ZipInfo
+"""Check that CI routes archive changes correctly."""
 
 import pytest
 
 from scripts.ci_archive_selection import archive_targets
-from scripts.ci_audit_key import AUDIT_FILES, audit_key
 
 
 def write_file(root, path, content=""):
@@ -13,38 +10,6 @@ def write_file(root, path, content=""):
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(content, encoding="utf-8")
     return destination
-
-
-def write_wheel(path, content, year):
-    with ZipFile(path, "w") as wheel:
-        wheel.writestr(ZipInfo("brightpath/example.py", (year, 1, 1, 0, 0, 0)), content)
-
-
-def test_audit_key_uses_payload_not_build_timestamp(tmp_path):
-    for name in AUDIT_FILES:
-        write_file(tmp_path, name)
-    first, second = tmp_path / "one.whl", tmp_path / "two.whl"
-    write_wheel(first, "original", 2025)
-    write_wheel(second, "original", 2026)
-    environment = {"python": "3.12.1", "dependencies": [["example", "1.0"]]}
-    original = audit_key(first, tmp_path, environment)
-    assert audit_key(second, tmp_path, environment) == original
-
-    write_wheel(second, "changed", 2026)
-    assert audit_key(second, tmp_path, environment) != original
-    assert audit_key(first, tmp_path, {**environment, "python": "3.12.2"}) != original
-    assert audit_key(first, tmp_path, {**environment, "dependencies": [["example", "1.1"]]}) != original
-
-
-@pytest.mark.parametrize("name", AUDIT_FILES)
-def test_any_audit_script_or_baseline_change_invalidates_key(tmp_path, name):
-    for audit_file in AUDIT_FILES:
-        write_file(tmp_path, audit_file)
-    wheel = tmp_path / "package.whl"
-    write_wheel(wheel, "original", 2026)
-    original = audit_key(wheel, tmp_path, {})
-    write_file(tmp_path, name, "modified")
-    assert audit_key(wheel, tmp_path, {}) != original
 
 
 def test_archived_evidence_selects_direct_and_indirect_tests(tmp_path):

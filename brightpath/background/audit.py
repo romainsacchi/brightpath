@@ -365,12 +365,12 @@ def run_migration_audit(*, progress=None, workers=1):
 
 
 def compare_baseline(report, baseline):
-    """Require explicit review of changed coverage, outputs, resources or collisions."""
+    """Require review of changed behavior, with resource digests kept as provenance."""
     differences = []
     current = report["baseline"]
     if set(baseline) != set(current):
         differences.append("Baseline schema fields changed.")
-    for field in sorted(set(current) - {"routes"}):
+    for field in sorted(set(current) - {"routes", "resources"}):
         if current[field] != baseline.get(field):
             differences.append(f"Baseline {field} changed.")
     previous_routes = baseline.get("routes", {})

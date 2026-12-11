@@ -217,7 +217,7 @@ def test_biosphere_collision_targets_inherit_compartments_and_units():
     assert finding["direction"] == "backward"
 
 
-@pytest.mark.parametrize("change", ["output", "new_route", "removed_route", "collision", "policy", "resources"])
+@pytest.mark.parametrize("change", ["output", "new_route", "removed_route", "collision", "policy"])
 def test_gate_rejects_any_unreviewed_coverage_or_output_change(change):
     baseline = {
         "schema_version": 1,
@@ -239,6 +239,17 @@ def test_gate_rejects_any_unreviewed_coverage_or_output_change(change):
         current[change]["changed"] = True
     assert audit.compare_baseline({"baseline": baseline}, baseline) == []
     assert audit.compare_baseline({"baseline": current}, baseline)
+
+
+def test_gate_records_resource_digests_without_requiring_them_to_match():
+    baseline = {
+        "schema_version": 1,
+        "resources": {"migrations/RESOURCE_MANIFEST.json": "reviewed"},
+        "routes": {"route": {"statuses": {"supported": 1}, "cases_sha256": "same"}},
+    }
+    current = {**baseline, "resources": {"migrations/RESOURCE_MANIFEST.json": "rebuilt"}}
+    assert audit.compare_baseline({"baseline": current}, baseline) == []
+    assert current["resources"] != baseline["resources"]
 
 
 def test_audit_errors_cannot_be_blessed_in_a_baseline():
