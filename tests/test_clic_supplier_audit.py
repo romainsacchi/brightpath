@@ -2305,6 +2305,40 @@ def test_shift_pentane_adds_delivery_to_the_exact_foam_purchase():
     assert not audit.execute_background_migration(changed, audit.TARGET, catalog, audit.POLICY).succeeded
 
 
+def test_shift_foam_scrap_uses_the_documented_native_incinerator_without_a_helper():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-c9db7ad304450865"]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    alternative = decision["native_alternative"]
+    (owner,) = alternative["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    waste = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **alternative["exchange_match"],
+        "type": "technosphere",
+    }
+    ctx = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    for code in [owner["code"], *alternative["runtime_foreground_codes"]]:
+        data = {**identity, "code": code, "exchanges": [production, waste]}
+        doc = audit.document([data], ctx)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded, result.report.to_json()
+        assert doc.data == [data]
+        (converted,) = result.value.data
+        linked = converted["exchanges"][1]
+        assert linked["name"] == "Disposal, polyurethane, 0.2% water, to municipal incineration"
+        assert linked["amount"] == -waste["amount"] == 0.02
+    for changed in (
+        {**data, "code": "unreviewed"},
+        {**data, "exchanges": [production, {**waste, "amount": -0.03}]},
+        {**data, "exchanges": [production, {**waste, "comment": "building demolition"}]},
+    ):
+        doc = audit.document([changed], ctx)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert not result.succeeded and result.value is doc
+
+
 def test_oled_aluminium_sulfate_preserves_the_active_salt_mass():
     decision = audit.load_uvek_quality_review()["decisions"]["bp-309772879dd39d26"]
     (scope,) = decision["native_alternative"]

@@ -548144,6 +548144,8 @@
       }
     },
     "bp-c9db7ad304450865": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyurethane","waste polyurethane","CH","kilogram"],"inventory_sha256": "7a4786c7cfffcd5895332a90ef5ef8058005b5dac22067af9be2fc81ed4f8c69","metadata_sha256": "951582febcefa68ef07eb53d73f1613f76945fa8e79a989fea0ff93844d6af6a","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -548156,10 +548158,59 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Mixed construction and demolition waste to sorting","Mixed construction and demolition waste to sorting","CH","kilogram"],"inventory_sha256": "bbab0351525c772415b85bcfc57590067059cd49ba2a891bd1bd214de1087697","metadata_sha256": "965925295faf413f2ee6e5e3adfe3559751642e122097243ef26a3bc327964ea","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "regional polyurethane waste market replaced by foam deconstruction",
       "fingerprint": "00813773f666691f447bf1386d684324fe092a4dc3a02aad8663190f35db9935",
-      "reason": "The original market combines country-specific disposal routes for general polyurethane waste. The native candidate is a Swiss polyurethane foam deconstruction and disposal bundle.",
+      "native_alternative": {
+        "evidence": [
+          "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m LP:Polyurethane production, non-avoided waste output)",
+          "https://highperformanceinsulation.eu/wp-content/uploads/2016/08/Eco_profile_PU.pdf#page=7 (PlasticsEurope, Boustead, Table 2, matching rigid-foam recipe and 20 g of production scrap)",
+          "https://slideum.com/doc/4945815/l%C3%A4s-mer-om-studien-h%C3%A4r. (Helgstrand, Lindahl and Svensson, 2011, Table 24, matching production recipe and incineration at 20 g/kg)",
+          "https://esu-services.ch/fileadmin/download/steiner-2006-GF_COOL-FIT_LCA_Report_EN.pdf#page=111 (Steiner et al., Appendix A6.4, same treatment for comparable European rigid-foam production scrap)",
+          "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328, exchange 6)"
+        ],
+        "exchange_match": {
+          "amount": -0.02,
+          "comment": "Mapping disposition: exact. Source provider: market group for waste polyurethane | waste polyurethane | RER; target ecoinvent 3.12: market group for waste polyurethane | waste polyurethane | RER."
+        },
+        "foregrounds": [
+          {
+            "code": "6f7e0d2f2700552590b875fc2e2d2cc7",
+            "identity": [
+              "polyurethane production",
+              "polyurethane",
+              "GLO",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "The original SHIFT6m openLCA inventory uses a generic European rigid-foam process as a proxy and records 0.020 kg of factory foam scrap as a non-avoided waste output. Boustead's PlasticsEurope example identifies that exact production scrap mass and matches the retained foam recipe, pentane release and electricity. Helgstrand et al., Table 24, documents the matching historical production inventory and assigns the same 0.020 kg directly to Swiss municipal incineration for 0.2% water polyurethane. The COOL-FIT assessment uses that same plant-gate treatment for comparable European rigid-foam manufacturing scrap. Restore the specific treatment with the native positive-mass service, preserving the 0.020 kg and adding no demolition, recycling credit or waste collection. The newer generic market includes separate collection and country-level incineration, landfill, open burning and dumping. It is not the specific manufacturing treatment used here. The approval does not establish the actual factory's route or apply to any other market use.",
+        "runtime_foreground_codes": {
+          "clic-77de9796bd1048ba9385993966d26aac": "6f7e0d2f2700552590b875fc2e2d2cc7"
+        },
+        "target_witness": {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, polyurethane, 0.2% water, to municipal incineration",
+            "Disposal, polyurethane, 0.2% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "f6cc2b29d6fc8f9376248351cbebe5bb2a960d7f39a1fe4812b10f366592ab20",
+          "metadata_sha256": "46b53805ef6053e40a867129713d38554d51e2e86cc264ba7b8290a14056ba1b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      },
+      "reason": "The original market combines country-specific disposal routes for general polyurethane waste. The native candidate is a Swiss polyurethane foam deconstruction and disposal bundle. Only the exact SHIFT6m manufacturing scrap exchange has a documented native treatment alternative.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for waste polyurethane","waste polyurethane","RER","kilogram"],"inventory_sha256": "4e791ca9c5e621f86600f38a91f71c09c8ae1da0901bf9b933d71b01b9edf61b","metadata_sha256": "d51528357bf9f66bcf0f61b05b2fd8a58973b8625871397868f64a972d2e149e","reference_outputs": [[-1.0,true]]
         },

@@ -15988,16 +15988,22 @@ from the original supplier. BrightPath restores the legacy generic
 polyether polyol model and uses the native European MDI producer.
 Both helpers add the same European default delivery legs as pentane.
 They preserve the original masses and do not claim a particular grade
-or the actual factory's supply chain. The 0.020 kg of production scrap
-remains blocked. Both the original and current waste markets include
-incineration, landfill and uncontrolled disposal. The UVEK building-disposal
-bundle adds demolition, which is outside this foreground's boundary. The
-German block-foam declaration describes recycling for clean production scrap
-and models incineration as a worst case. It does not establish the treatment
-mix for the SHIFT6m proxy.
+or the actual factory's supply chain. The polyurethane eco-profile's
+rigid-foam example identifies the same 0.020 kg of production scrap.
+A published reproduction of the matching historical inventory sends
+that exact quantity to municipal incineration for dry polyurethane.
+The COOL-FIT study uses the same service for comparable manufacturing
+scrap. BrightPath restores the native Swiss incineration link and
+preserves the mass as a positive treatment demand. It does not add
+the newer generic market's collection and mixed disposal routes, the
+UVEK building bundle's demolition, or a recycling credit. This
+medium-confidence approval applies only to the SHIFT6m proxy and does
+not establish the factory's actual waste route.
 `Original SHIFT6m inventory, LP:Polyurethane production <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `ISOPA polyether polyol eco-profile, Sections 2.1 and 2.2 <https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf>`_,
-`IVPU block-foam environmental product declaration, Section 3.3 <https://uegpu.de/fileadmin/downloads/content_nachhaltiges_bauen/EPD_2022_09_21_PU-Daemmplatten_aus_Blockschaumstoff_englisch.pdf#page=5>`_.
+`PlasticsEurope, polyurethane rigid foam, Table 2 <https://highperformanceinsulation.eu/wp-content/uploads/2016/08/Eco_profile_PU.pdf#page=7>`_,
+`Helgstrand, Lindahl and Svensson, Table 24 <https://slideum.com/doc/4945815/l%C3%A4s-mer-om-studien-h%C3%A4r.>`_,
+`COOL-FIT inventory, Appendix A6.4 <https://esu-services.ch/fileadmin/download/steiner-2006-GF_COOL-FIT_LCA_Report_EN.pdf#page=111>`_.
 
 The SHIFT6m OLED precursor inventory (4059) uses 0.9921 kg of
 aluminium sulfate under an active-salt market label. A published
