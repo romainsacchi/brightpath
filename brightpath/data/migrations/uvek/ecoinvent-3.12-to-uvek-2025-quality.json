@@ -140585,6 +140585,63 @@
         {"code": "rawclic-reviewed-0713","identity": ["mining and concentration of heavy mineral concentrate (hmc)","heavy mineral concentrate","GLO","kilogram"]
         }
       ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Alq3, UUID f5b8a43f-8f92-45f9-bd8f-5e8513bfcd40)",
+            "https://www.sciencedirect.com/science/article/pii/S0959652616309131 (Amasawa et al., cited by SHIFT6m)",
+            "https://patents.google.com/patent/GB2371678A/en (Example 1: matching reagent and process-water quantities)",
+            "https://zenodo.org/records/24278693 (CLIC 4059, publication 6260)"
+          ],
+          "exchange_match": {
+            "amount": 0.9921,
+            "comment": "Mapping disposition: exact. Source provider: market for aluminium sulfate, without water, in 4.33% aluminium solution state | aluminium sulfate, without water, in 4.33% aluminium solution state | GLO; target ecoinvent 3.12: market for aluminium sulfate, without water, in 4.33% aluminium solution state | aluminium sulfate, without water, in 4.33% aluminium solution state | GLO."
+          },
+          "foregrounds": [
+            {
+              "code": "c3b89c15d99b51f79a282263cc6d9634",
+              "identity": [
+                "tris(8-hydroxyquinolinato)aluminium production",
+                "tris(8-hydroxyquinolinato)aluminium",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "mass_basis": {
+            "evidence": [
+              "https://patents.google.com/patent/GB2371678A/en (Example 1: aluminium sulfate hexadecahydrate)",
+              "https://pubchem.ncbi.nlm.nih.gov/compound/23065692 (630.4 g/mol hexadecahydrate)",
+              "https://assets.thermofisher.com/chem-specs-pdf/retrievePdf?countryCode=kr&erp_type=KR_E1_LCD&rootSku=A611&sku=A611-3 (342.15 g/mol anhydrous basis)"
+            ],
+            "quantity": "aluminium sulfate as anhydrous salt",
+            "source_mass_fraction": 0.5427506345177665,
+            "target_mass_fraction": 1.0
+          },
+          "reason": "The SHIFT6m OLED precursor credits Amasawa et al. and archives 0.9921 kg under a generic active aluminium sulfate market. The quantities of that row, 8-hydroxyquinoline and separate ultrapure water independently reproduce 25, 35 and 93 g in patent Example 1 after dividing by the 36 g crude yield and 70% purification recovery. The patent identifies the 25 g as aluminium sulfate hexadecahydrate, not aqueous solution or anhydrous powder. Convert the recorded hydrate purchase to its anhydrous equivalent using 342.15 / 630.40. Reuse the native at-plant powder. Crystal water and hydrate finishing are not independently inventoried; the foreground ultrapure-water purchase, caustic and product yield stay unchanged. This approval does not establish an OLED reagent purity, supplier or delivery route.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 3,
+              "production": 1,
+              "technosphere": 3
+            },
+            "identity": [
+              "Aluminium sulphate, powder, at plant",
+              "Aluminium sulphate, powder, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "fd12138e1b6845f3c3aeee267823bd98477721fd0309c36bf799e89b6fd04290",
+            "metadata_sha256": "348d9327395f3fc6ba7b6a2c20c804b9fc34a6693a7e92ee261b413f8f35b482",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
       "reason": "The two reviewed heavy-mineral concentrate inventories reproduce the aluminium sulfate dose in Gediga et al., Table 2, per kilogram of concentrate. The archived exchange counts the active salt by mass. The native powder declares aluminium sulfate with CAS 10043-01-3. Use one kilogram of native anhydrous salt per kilogram of active salt. The plant-gate model uses its own process and has no solution preparation or finished-product delivery. Preserve the separate foreground water and treatment exchanges.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for aluminium sulfate, without water, in 4.33% aluminium solution state","aluminium sulfate, without water, in 4.33% aluminium solution state","GLO","kilogram"],"inventory_sha256": "24eef5f1d6eceb793ec2d3889ee1847e76478225255667f94100f574e91afe50","metadata_sha256": "a3be51f3c995f310d7226d15954d4ebfa41dd32d48ed2ad157ddd4f64efcef2c","reference_outputs": [[1.0,true]]

@@ -2111,6 +2111,39 @@ def test_tomago_recycling_keeps_the_two_waste_masses_separate_from_landfill():
     assert not audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY).succeeded
 
 
+def test_oled_aluminium_sulfate_preserves_the_active_salt_mass():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-309772879dd39d26"]
+    (scope,) = decision["native_alternative"]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    supplier = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    dose = {**supplier, **scope["exchange_match"], "type": "technosphere", "database": "ecoinvent-3.12-cutoff"}
+    water = {
+        "name": "market for water, ultrapure",
+        "reference product": "water, ultrapure",
+        "location": "RoW",
+        "unit": "kilogram",
+        "amount": 3.69,
+        "type": "technosphere",
+    }
+    production = {**identity, "type": "production", "amount": 0.7}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    catalog = audit.PackageCatalogProvider()
+    before = {**identity, "code": owner["code"], "exchanges": [production, dose, water]}
+    doc = audit.document([before], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, catalog, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    (dataset,) = result.value.data
+    product, powder, converted_water = dataset["exchanges"]
+    assert powder["name"] == "Aluminium sulphate, powder, at plant"
+    assert dose["amount"] == 0.9921
+    assert powder["amount"] == pytest.approx(0.9921 * 342.15 / 630.40)
+    assert (product["amount"], converted_water["amount"]) == (0.7, 3.69)
+    assert doc.data == [before]
+    changed = doc.replace(data=[{**before, "exchanges": [production, {**dose, "amount": 1.0}, water]}])
+    assert not audit.execute_background_migration(changed, audit.TARGET, catalog, audit.POLICY).succeeded
+
+
 def test_vanadium_oxygen_does_not_replace_the_separate_compressed_air_purchase():
     from scripts.review_clic_supplier_endpoints import reviewed_vanadium_oxygen
 
