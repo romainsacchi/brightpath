@@ -23835,6 +23835,28 @@ needs industrial quantities for yield, utilities and waste treatment
 on the applicable grade basis.
 `Chinese patent CN101376514A, background and product applications <https://patents.google.com/patent/CN101376514A/zh>`_.
 
+An independent magnesium fluoride patent reports that the direct
+oxide route can leave unreacted feed and carry calcium salts into the
+product. Its near-theoretical yield is for precipitation from dissolved
+salts, not the oxide route. The native UVEK magnesia record gives a
+one-kilogram MgO reference but documents neither a purity specification
+nor a conversion yield. A read-only UVEK EF 3.1 calculation using only
+the theoretical oxide and hydrogen fluoride inputs gives 2.00 kg
+CO₂-equivalent per kilogram of magnesium fluoride, or about 5.6 g per
+kilogram of aluminium at the archived dose. About two-thirds of the
+precursor score comes from hydrogen fluoride. This excludes finishing
+and treatment and cannot establish either supplier equivalence or a
+complete climate score. The Fujian energy review reports about
+2.67 MJ of standard-coal equivalent per kilogram for the combined
+sodium, calcium and magnesium fluoride product group. Its magnesium
+line is documented separately as a planned line, not a metered share
+of that energy total. Use the total only as a finishing-energy
+cross-check. The oxide route still needs a measured yield and the
+fluoride fate at a plant making suitable metallurgical material.
+`US3257166A, discussion of oxide conversion and Example 3 <https://patents.google.com/patent/US3257166A/en>`_,
+`Fujian industry department, fluoride expansion energy review <https://gxt.fujian.gov.cn/zwgk/zfxxgk/fdzdgknr/bszn/202205/t20220530_5922045.htm>`_,
+`Fujian project environmental assessment, section 2.3.9 and Figure 2.3-10 <https://oss.fjhb.org/202412/12/110730/4731/%E4%B8%AD%E6%AC%A3%E6%B0%9F%E6%9D%90%E7%94%B5%E5%AD%90%E7%BA%A7%E6%B0%A2%E6%B0%9F%E9%85%B8%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%EF%BC%88%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%8902.pdf#page=18>`_.
+
 The RAWCLIC beryllium hydroxide and Tasmanian ferromanganese inventories
 use the same named diesel generating-set combustion service. The
 existing UVEK approval retains the purchased fuel megajoules and uses a
