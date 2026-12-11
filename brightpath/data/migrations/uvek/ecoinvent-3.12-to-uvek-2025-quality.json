@@ -594174,14 +594174,81 @@
       }
     },
     "bp-da9c91253514c468": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "missing market delivery",
-      "fingerprint": "7133e4523191dae07d582755b77fe662148916c1e9ccd26efc68629f1e194487",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "fingerprint": "0e52eec9f0378439781ed6d3d802fce4ffd4f419fa6920254e3e472b299545e6",
+      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage. The base substitution remains blocked. Only the exact SHIFT6m exchange can use the delivered alternative.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (loopPHONE LP:Polyurethane production)",
+            "https://echa.europa.eu/legislation-obligation/-/obligations/100.003.358 (n-pentane, CAS 109-66-0)",
+            "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 (Annex I, European non-packaging supplier-to-factory scenario)",
+            "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328)"
+          ],
+          "exchange_match": {
+            "amount": 0.054,
+            "comment": "Mapping disposition: exact. Source provider: market for pentane | pentane | GLO; target ecoinvent 3.12: market for pentane | pentane | GLO."
+          },
+          "fingerprint": "bb6668b774eb1e818a75e47028ce110c4ba1fa8c257d57a6c339a4387ebde54a",
+          "foregrounds": [
+            {
+              "code": "6f7e0d2f2700552590b875fc2e2d2cc7",
+              "identity": [
+                "polyurethane production",
+                "polyurethane",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original loopPHONE polyurethane file uses a European rigid-foam proxy and buys n-pentane separately from the recorded pentane emission. UVEK supplies the same CAS 109-66-0 industrial liquid at plant gate. Add the European Product Environmental Footprint supplier-to-factory freight scenario. It represents generic delivery from the European proxy, not an actual Chinese or other global supplier, and does not specify a tanker fleet. Preserve the archived purchase amount and leave the separate foam manufacture and direct emission unchanged.",
+          "recipe_id": "clic-delivered-european-n-pentane"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 23},"identity": ["market for pentane","pentane","GLO","kilogram"],"inventory_sha256": "1e9c39b72cf43aecdad8d3e8b00e0ceb83202fd227fc520a5f1c4a068b0c5187","metadata_sha256": "33095289decf682801dc7cdddfbeb9e72e9c0567587caff4be2330d89094b570","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 23
+          },
+          "identity": [
+            "market for pentane",
+            "pentane",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "1e9c39b72cf43aecdad8d3e8b00e0ceb83202fd227fc520a5f1c4a068b0c5187",
+          "metadata_sha256": "33095289decf682801dc7cdddfbeb9e72e9c0567587caff4be2330d89094b570",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Pentane, at plant","Pentane, at plant","RER","kilogram"],"inventory_sha256": "32dd8029aa72fcc6cbf9e1084f34f7b5f5bd215d54864f3307f1c0e868309cef","metadata_sha256": "715f5e9af386ace00f148179192dc1f02e4c262973379aaf0d6939ee3917ba8c","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 137,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Pentane, at plant",
+            "Pentane, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "32dd8029aa72fcc6cbf9e1084f34f7b5f5bd215d54864f3307f1c0e868309cef",
+          "metadata_sha256": "715f5e9af386ace00f148179192dc1f02e4c262973379aaf0d6939ee3917ba8c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -15639,6 +15639,15 @@ silicon quantity still needs confirmation.
 `SHIFT6m original LCI deposit, LED process <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `UVEK ICT inventories, LED input table 8.4-27 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
 
+The SHIFT6m polyurethane inventory (4127) buys 0.054 kg of n-pentane.
+The UVEK plant supplies the same CAS 109-66-0 material. A small helper
+adds European default supplier-to-factory freight to that plant-gate
+reference. This represents delivery for the European foam proxy,
+not known sourcing in China. The separate 0.003 kg air emission,
+polyurethane manufacturing and other inputs stay as published.
+`Original SHIFT6m inventory, LP:Polyurethane production <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`EU Product Environmental Footprint, Annex I, default freight <https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46>`_.
+
 The SHIFT6m OLED precursor inventory (4059) uses 0.9921 kg of
 aluminium sulfate under an active-salt market label. A published
 Alq3 recipe reports 25 g of aluminium sulfate hexadecahydrate,

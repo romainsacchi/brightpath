@@ -2961,6 +2961,15 @@ def reviewed_clic_endpoints():
     )
     calcination_heat_recipe = "clic-blast-furnace-gas-useful-heat"
     reviews = {
+        "bp-da9c91253514c468": {
+            "target": _native("Pentane, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "Read-only references confirm positive kilograms and the same n-pentane (CAS 109-66-0). "
+                "The plant-gate rule is not approved on its own."
+            ),
+            "evidence": ["Exact ecoinvent 3.12 cutoff and UVEK 2025 product and reference output witnesses."],
+        },
         **dict.fromkeys(
             DISPLAY_GLASS_AMMONIA_RULES,
             {
@@ -27149,6 +27158,52 @@ def reviewed_vanadium_oxygen():
     }
 
 
+def reviewed_shift_pentane():
+    """Keep the SHIFT6m foam proxy's exact n-pentane purchase and delivery boundary."""
+    reason = (
+        "The original loopPHONE polyurethane file uses a European rigid-foam proxy and buys n-pentane "
+        "separately from the recorded pentane emission. UVEK supplies the same CAS 109-66-0 industrial "
+        "liquid at plant gate. Add the European Product Environmental Footprint supplier-to-factory "
+        "freight scenario. It represents generic delivery from the European proxy, not an actual "
+        "Chinese or other global supplier, and does not specify a tanker fleet. Preserve the archived "
+        "purchase amount and leave the separate foam manufacture and direct emission unchanged."
+    )
+    evidence = [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (loopPHONE LP:Polyurethane production)",
+        "https://echa.europa.eu/legislation-obligation/-/obligations/100.003.358 (n-pentane, CAS 109-66-0)",
+        "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 "
+        "(Annex I, European non-packaging supplier-to-factory scenario)",
+        "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328)",
+    ]
+    freight = (
+        ("Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul", 130),
+        ("Transport, freight, rail", 240),
+        ("Transport, barge", 270),
+    )
+    return {
+        ("bp-da9c91253514c468", 4127): {
+            "recipe_id": "clic-delivered-european-n-pentane",
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Pentane, delivered, European supplier proxy",
+                "reference product": "n-Pentane",
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native("Pentane, at plant", "RER", "kilogram"), "type": "technosphere", "amount": 1},
+                    *(
+                        {**_native(name, "RER", "ton kilometer"), "type": "technosphere", "amount": distance / 1000}
+                        for name, distance in freight
+                    ),
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -27532,6 +27587,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_dprk_rail_grid(),
         **reviewed_tomago_lining_recycling(),
         **reviewed_vanadium_oxygen(),
+        **reviewed_shift_pentane(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
