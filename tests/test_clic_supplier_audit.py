@@ -3685,6 +3685,47 @@ def test_supplier_reuse_keeps_amount_and_requires_the_exact_purchase(rule_id, co
         assert native_alternative_factor(entry, candidates[0][1], 1) == 1
 
 
+@pytest.mark.parametrize(
+    "rule_id, native_name, amounts",
+    [
+        ("bp-0556214c517e8224", "LCD glass, at plant", [0.743, 0.99817142]),
+        ("bp-3170af38d412b946", "Assembly, LCD module, at plant", [1, 1]),
+    ],
+)
+def test_shift_display_migrates_only_the_reviewed_glass_or_fabrication_exchange(rule_id, native_name, amounts):
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    alternatives = audit.reviewed_native_alternatives(decision)
+    assert [item["exchange_match"]["amount"] for item in alternatives] == amounts
+    target = (native_name, native_name, "GLO", "kilogram")
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    for item in alternatives:
+        (reviewed_owner,) = item["foregrounds"]
+        identity = dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True))
+        exchange = {
+            **dict(zip(audit.FIELDS, source, strict=True)),
+            **item["exchange_match"],
+            "type": "technosphere",
+        }
+        owner = {
+            **identity,
+            "code": reviewed_owner["code"],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+        }
+        doc = audit.document([owner], context)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded and doc.data == [owner]
+        (converted,) = result.value.data
+        assert len(converted["exchanges"]) == 2
+        assert audit._identity(converted["exchanges"][1]) == target
+        assert converted["exchanges"][1]["amount"] == exchange["amount"]
+        outside = audit.document([{**owner, "code": "unreviewed-display"}], context)
+        blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+        assert not blocked.succeeded and blocked.value is outside
+
+
 def test_fankou_flotation_reuses_the_ethyl_supplier_but_not_for_butyl():
     rule_id = "bp-6046387e041ea5c2"
     decisions = audit.load_uvek_quality_review()["decisions"]

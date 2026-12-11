@@ -17955,6 +17955,31 @@ resolve the assembly's material quantity.
 `SHIFT6m original LP: Manufacturing of Display file <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
 `SHIFT6m handset specification <https://shop.shift.eco/shift6m>`_.
 
+The SHIFT6m assembly and OLED inventories reuse two native UVEK
+references from the same historical EPA display study as the original
+suppliers. The two fabrication inputs use LCD module assembly, not a
+finished LCD module or the separate panel-components process. The two
+glass inputs use new LCD glass at the factory gate, not CRT glass
+disposal. This preserves the glass proxy the OLED inventory already
+uses. It does not claim a measured recipe for modern OLED glass.
+All four exchanges keep their recorded kilograms and the foregrounds
+keep their separately modeled materials, deposition and freight.
+
+The finished-glass freight omitted by the plant-gate substitution
+accounts for less than 3.6% of the source supplier scores in all 16
+EF 3.1 categories. The production models differ much more. In the
+supplier-only check, the native LCD glass was about 28% lower for
+climate change but about 32 times higher for water use. The native
+assembly was about 17% lower for climate change and 69% higher for
+water use. These are differences between background inventories, not
+changes to the SHIFT6m quantities or scores for a complete display.
+The display supply (4088) and OLED supply (4118) now convert on
+their own. Their foreground dependencies still have unresolved
+links, including three inputs to 8-hydroxyquinoline production.
+`SHIFT6m original LP: Display, LP: Manufacturing of Display and LP: OLED processes <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`FOEN ICT inventories, sections 8.5.12 and 8.5.14 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_,
+`US EPA historical desktop display inventory <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100M8XQ.TXT>`_.
+
 The deionised-water market for Europe outside Switzerland passes through
 production by ion exchange. The native Swiss plant supplies the same water
 grade by kilogram and uses European tap water. Its electricity demand,
