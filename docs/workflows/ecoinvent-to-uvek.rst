@@ -25245,6 +25245,40 @@ checking the grade, machining yield and packing material boundary.
 `East Hope retrospective, section 3.5.2, Tables 3.5-5 to 3.5-8 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202304/e7cf3d36869847ad9a095b40edbe4270/files/-%E6%96%B0%E7%96%86%E4%B8%9C%E6%96%B9%E5%B8%8C%E6%9C%9B%E7%A2%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A73%E4%B8%87%E5%90%A8%E7%9F%B3%E5%A2%A8%E7%94%B5%E6%9E%81%E9%A1%B9%E7%9B%AE.pdf#page=64>`_,
 `Pandey et al., Figure 2, graphitized block supply <https://www.osti.gov/servlets/purl/3008207#page=7>`_.
 
+The Chenfeng design supplies a joint material balance for 60,000 tonnes
+of graphitized electrodes and 20,000 tonnes of graphitized cathodes.
+At the combined output, the design uses 1.446 kg of raw petroleum coke,
+0.322 kg of pitch and 4.02 MJ of fuel gas per kilogram of finished
+products. This is a mass-allocation benchmark for the shared line.
+The coke is counted before on-site calcination, so an upstream
+calcined-coke inventory would duplicate that step if combined with
+the full line's quantities. The report gives electrical transformer
+capacities, not line electricity consumption. The loss rows close the
+mass balance but include more than direct air emissions. They cannot
+all be assigned to the atmosphere.
+
+The Ningping reports illustrate how much the scope can change. The
+earlier design's 30,000-tonne production mix included 5,000 tonnes of
+cathode blocks. Its material balance starts with calcined petroleum
+coke and graphite scrap. The revised design doubles the cathode share
+to 10,000 tonnes while reducing electrode output. Its electricity
+indicators in Table 4.11-1 apply to the high-power electrodes. Combining
+them with the earlier balance would mix two product portfolios and
+treat electrode electricity as cathode electricity.
+
+The East Hope approval confirms that its retrofit adds pitch impregnation,
+a second bake and a cooling circuit to the existing graphitized cathode
+line. Treated effluent is reused as cooling-system makeup at the
+associated power station. The approval does not quantify the whole
+line's purchased energy and materials. A helper for the eight CLIC
+purchases still needs a cathode-specific material and energy balance,
+or an explicit allocation supported by the individual manufacturing
+stages. Installation and spent-lining treatment remain separate.
+`Chenfeng design, section 3.1.8 and Table 3.2-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202408/b99986fc5f0a49fda50799ae8e81d5c6/files/%E6%96%B0%E7%96%86%E8%BE%B0%E4%B8%B0%E7%A2%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%BB%BF%E8%89%B2%E8%8A%82%E8%83%BD%E4%B8%80%E4%BD%93%E5%8C%96%E8%AF%95%E9%AA%8C%E9%A1%B9%E7%9B%AE.pdf#page=151>`__,
+`Ningping original design, Table 3.3-1 <https://www.pingluo.gov.cn/zzb/gsgg_66625/202204/P020220402366663777417.pdf#page=89>`__,
+`Ningping revised design, Tables 4.3-1 and 4.11-1 <https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202401/P020240118348001603948.pdf#page=97>`__,
+`East Hope cathode retrofit approval, sections 1 and 3 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202503/e3a7bdb0b7df4caf8b35fb6c8c4067a8.shtml>`__.
+
 The Oceania and other-Asia inventories (4337 and 4365) send 92.96 and
 95.07 kg of mixed spent pot lining to landfill per tonne of liquid
 aluminium. The archived supplier calls the full amounts refractory
