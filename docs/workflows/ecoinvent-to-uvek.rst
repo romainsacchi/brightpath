@@ -24616,12 +24616,19 @@ Do not turn the input into a landfill demand. The diagram does not
 identify the dust composition or collection point, and industry guidance
 distinguishes electrolysis gas-cleaning dust from recycled anode carbon.
 The same diagram records an asphalt input for the anode binder. It
-does not establish its grade. Neither the archived paving mix nor
-refinery bitumen is a verified replacement for this use. Both exact
+does not specify the binder grade, but China's pre-baked anode
+energy-standard annex identifies coal-tar pitch at this same forming
+stage. A contemporaneous Chinese plant study also describes melted
+coal-tar pitch mixed with calcined coke. The recorded 0.15 kg per
+kilogram of green pressing is consistent with that binder use, not
+with a paving mix. Neither mastic asphalt nor refinery bitumen is
+a verified replacement. Both exact
 exchanges stay blocked, as does the electrolysis exchange that labels
 magnesium fluoride as magnesium sulfate.
 `RAWCLIC aluminium workbook, PR9_Al_CN rows 113–126 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Yang et al., Figure 1 and section 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`__,
+`Chinese pre-baked anode energy-standard draft, Annex A.1 <https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6>`_,
+`Zhengzhou plant study, anode forming description <https://www.sciencedirect.com/science/article/abs/pii/S1309104219304623>`_,
 `Environment and Climate Change Canada, anode manufacture and aluminium reduction <https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html>`_.
 
 The same eight anode-paste inventories also buy pitch at the rates in
@@ -24656,6 +24663,38 @@ The water diagram uses recycled process water for pitch cooling. The
 steam balance and the separation of pitch-specific and joint burdens
 still need reconciliation.
 `Xinhe coal-tar distillation assessment, Tables 4.1-1 and 4.3-1 to 4.3-3, Figures 4-3-2 and 4-3-3 and section 4.4.1.1 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf>`_.
+
+The separate Zhanjiang design documents the finishing stage. It takes
+1.535 kg of soft coal-tar pitch per kilogram of finished pitch and
+also outputs 0.4605 kg of anthracene oil and 0.0745 kg of flash oil.
+The three outputs reconcile with the soft pitch charge. At full design
+capacity the stage uses 0.0972 normal cubic metres of coke-oven gas,
+0.068 kWh of electricity and 0.448 kg of steam per kilogram of pitch
+before allocating burdens. Use the annual steam mass in Table 3.13-1,
+not the conflicting volume label in Table 3.6-1. These are stage totals,
+not a finished-pitch inventory. A later public filing confirms that the
+stage has operated since 2019 and is fed by the onsite tar distillation
+plant. Connecting the two stages requires the upstream soft-pitch
+balance and its share of joint burdens. Raw coal tar cannot replace
+soft pitch by mass, and the Xinhe integrated fuel inventory cannot be
+added to this finishing stage.
+`Zhanjiang modified-pitch assessment, Tables 3.6-1 and 3.13-1 <https://gdee.gd.gov.cn/protect/P0201803/P020180301/P020180301344824052570.pdf#page=60>`_,
+`Zhanjiang subsequent site filing, project background <https://www.zhanjiang.gov.cn/attachment/0/86/86700/1578423.pdf#page=6>`_.
+
+The 2025 operating figures connect those stages. The tar plant
+processed 251,275 tonnes of coal tar and reported 199,146 tonnes of
+heavy oil, of which the finishing stage used 171,448 tonnes. It
+produced 118,892 tonnes of finished pitch and 54,978 tonnes of
+anthracene oil. The published product totals fall about 2.3% short of
+tar charged upstream, and the reported finishing outputs exceed its
+heavy oil input by 1.4%. These annual records provide a feedstock and
+coproduct check. They are not closed process balances. The same filing
+reports mixed blast-furnace and coke-oven gas and several steam
+pressures for the site, which also makes phthalic anhydride. Do not
+assign those combined utilities to the pitch line or combine them
+with its earlier coke-oven-gas-only design without reconciling the
+boundaries.
+`Zhanjiang 2026 assessment, Tables 2.4-2 to 2.4-5 <https://www.zhanjiang.gov.cn/attachment/0/288/288683/2226926.pdf#page=94>`_.
 
 Eight regional RAWCLIC ingot-casting inventories send dross to a landfill
 market. Their published masses match the International Aluminium
