@@ -423616,14 +423616,19 @@
       }
     },
     "bp-9b300ab0b7c5fae7": {
+      "alternatives_only": true,
+      "confidence": "high",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 18,"production": 1,"technosphere": 11},"identity": ["skidding, skidder","skidding, skidder","RoW","hour"],"inventory_sha256": "bfa8ac149264fdeec3ac0b1a97990d1ce448592fdb4cd905ebfcb725a8cc11a7","metadata_sha256": "a64698f61320290aa3aa29d599cb93ec53d9943bd715c72f86e9ac0247aa4ec6","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
-      "family": "machinery operation versus telecommunications",
+      "disposition": "keep",
+      "family": "skidder productive machine hour",
       "fingerprint": "3036c4cb8a59f892a5fc91c49eb0be1cd022fcff145af762fd556c7cfcdd0405",
-      "reason": "The source supplies an hour of skidding, skidder. UVEK supplies an hour of Swiss telecommunications equipment use. Those operating functions differ.",
+      "native_alternative": [
+        {"conversion_factor":1,"evidence":["https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=234 (Annex, printed pp. 234–235, one hour of skidding)","https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.1/ (archived forestry service, labelled hour)","https://zenodo.org/records/24278693 (CLIC 1567, publication 4623, archived exchange 19)","Exact UVEK 2025 reference and native per-output input and emission checks."],"exchange_match":{"amount":4.03e-05,"comment":"from ecoinvent's hardwood forestry, eucalyptus ssp., planted forest management"},"foregrounds":[{"code":"0e684d21ca2e9dd6bce55b840f507acd","identity":["farming and supply of eucalyptus","Eucalyptus, harvested, at ethanol plant","ES","kilogram"]}],"reason":"Match the archived productive hour of pulling harvested logs to the landing. The native European skidding service includes skidder use, diesel combustion, lubricant and mobilization, not the wood, felling, forwarding or haulage of logs to the mill. The UVEK catalog labels the reference as year, but Werner’s underlying inventory specifies one hour. The native inventory matches the published one-hour amounts of 10.9 kg diesel, 37.5 tonne-kilometres of mobilization and 34.1 kg fossil CO2. Treat one native reference as one productive hour, not as a calendar year. Preserve the archived demand. This translates the CLIC background input, not a claim that the Galicia field study used a skidder.","runtime_foreground_codes":{"clic-e790d54152db4de28f4cc32e60a068d2":"0e684d21ca2e9dd6bce55b840f507acd"},"target_witness":{"exchange_counts":{"biosphere":18,"production":1,"technosphere":5},"identity":["Skidding","Skidding","RER","year"],"inventory_sha256":"ea13aa81000f8c01ab0724bf710ca0b7bcb494348756de4bfbcc8f6a85cb9301","metadata_sha256":"eda2ac81bdfde94dfc360b2fee8f3212c1609b08e0b43dcebe5098739394299e","reference_outputs":[[1.0,true]]}}
+      ],
+      "reason": "The source supplies an hour of skidding, skidder. UVEK supplies an hour of Swiss telecommunications equipment use. Those operating functions differ. That candidate remains blocked. Only the exact reviewed native forestry alternative is allowed.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for skidding, skidder","skidding, skidder","GLO","hour"],"inventory_sha256": "7abeb5339fd32746e0ffb268068961318c2fcb7a12725b6a451425026057398e","metadata_sha256": "44dc4810b35aed48ecc5eeb40fee26592252943eeec15143bee10a781c94de45","reference_outputs": [[1.0,true]]
         },

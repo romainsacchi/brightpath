@@ -5586,6 +5586,42 @@ def test_siasteragi_urban_sewage_preserves_volume_and_is_exchange_specific():
     assert demand["amount"] * native_alternative_factor(entry, candidates[0][1], -1) == 0.00144
 
 
+def test_eucalyptus_skidding_preserves_the_productive_hour_and_exact_scope():
+    rule_id = "bp-9b300ab0b7c5fae7"
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    assert decision["confidence"] == "high"
+    source = ("market for skidding, skidder", "skidding, skidder", "GLO", "hour")
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    (entry,) = audit.reviewed_native_alternatives(decision)
+    (approved,) = entry["foregrounds"]
+    (runtime_code,) = entry["runtime_foreground_codes"]
+    owner = {**dict(zip(audit.FIELDS, approved["identity"], strict=True)), "code": runtime_code}
+    demand = {
+        **dict(zip(audit.FIELDS, source, strict=True)),
+        "type": "technosphere",
+        "amount": 4.03e-05,
+        "comment": "from ecoinvent's hardwood forestry, eucalyptus ssp., planted forest management",
+    }
+    owner["exchanges"] = [demand]
+    assert entry["target_witness"]["identity"] == ["Skidding", "Skidding", "RER", "year"]
+    assert native_alternative_factor(entry, candidates[0][1], 1) == 1
+    assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=demand) == (
+        "keep",
+        rule_id,
+    )
+    for foreground, exchange in (
+        ({**owner, "code": "unreviewed"}, demand),
+        ({**owner, "exchanges": [demand, demand.copy()]}, demand),
+        (owner, {**demand, "amount": 1}),
+        (owner, {**demand, "comment": "different use"}),
+    ):
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
+        ) == ("outside_foreground_scope", rule_id)
+
+
 def test_supplier_screen_respects_a_direct_approval_for_a_lossy_market():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]

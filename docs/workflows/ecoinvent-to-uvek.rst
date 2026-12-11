@@ -33632,6 +33632,16 @@ when varying road delivery from 150 to 600 km.
 `Spanish natural gypsum, product declaration <https://www.environdec.com/library/epd9685>`_,
 `Portuguese agricultural gypsum product sheet <https://www.biocal.pt/wp-content/uploads/2024/11/Biocal-Gypsum_v2024-en.pdf>`_.
 
+For eucalyptus forestry (1567), the archived skidder input uses the
+native European skidding service. UVEK 2025 labels its unit as a year,
+but the underlying inventory and the native diesel, machine transport
+and exhaust quantities describe one productive hour. BrightPath keeps
+the recorded 0.0000403 hours per kilogram of wood without annualizing it.
+The UVEK 2026 bridge already corrects the unit label to hours. This is
+an approval for the exact archived exchange, not a change to the
+forestry operations reported by the study.
+`Werner forestry inventory, pp. 234–235 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=234>`_.
+
 The Shandong sinter inventory (4581) explicitly treats its gypsum
 coproduct as a substitute for mined mineral gypsum. BrightPath keeps the
 archived credit of 0.00491 kg of displaced gypsum per kilogram of sinter.
