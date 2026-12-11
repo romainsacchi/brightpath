@@ -2462,6 +2462,19 @@ so that the correction does not double count them.
 `International Aluminium Institute 2019 survey, natural gas row 46, and LCI report sections 3.1 and 4.2.6–4.2.7 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `Standard natural-gas CO2 factor on a net-energy basis, Annex VI <https://www.legislation.gov.uk/eur/2018/2066/adopted>`_.
 
+The IAI report separates fuel use from direct process carbon dioxide.
+Its alumina notes attribute some of the reported nitrogen oxides and
+sulfur dioxide to fuel combustion, and all three archived inventories
+retain those pollutants. Substituting the whole UVEK gas-turbine
+inventory would add nitrogen oxides equal to about 44–49% of the
+recorded global amount, 95–106% for Oceania, and 640–710% for
+Russia and Other Europe, depending on the heating-value convention.
+These figures test an available combustion inventory. They do not
+estimate emissions from an alumina calciner. A future fuel-supply
+mapping needs to account for missing gas-use carbon dioxide while
+retaining the reported releases of nitrogen oxides and sulfur dioxide.
+`IAI 2019 LCI report, section 3.1 and Appendix B, alumina refining air emissions <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`__.
+
 Published comparisons use different conventions for the IAI gas
 figures. The North American example in the Resources for the Future
 analysis reproduces the IAI worksheet's 4.102 MJ/kg of alumina. It

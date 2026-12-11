@@ -6208,6 +6208,111 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market group for natural gas, high pressure",
+        "natural gas, high pressure",
+        "GLO",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.06103173626454002,
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "links": [
+        {
+          "consumer_id": 4326,
+          "consumer_publication": 6527,
+          "exchange_index": 8,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0002",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (Al_Mining_GLO row 48)",
+        "https://zenodo.org/records/24278693 (record 4326, publication 6527, exchange 8)",
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in GLO at the recorded reference fuel energy."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for natural gas, high pressure",
+        "natural gas, high pressure",
+        "AU",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.1586227603138299,
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "links": [
+        {
+          "consumer_id": 4335,
+          "consumer_publication": 6536,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0011",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 44)",
+        "https://zenodo.org/records/24278693 (record 4335, publication 6536, exchange 7)",
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in AU at the recorded reference fuel energy."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for natural gas, high pressure",
+        "natural gas, high pressure",
+        "RoE",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.3522664847129904,
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "links": [
+        {
+          "consumer_id": 4350,
+          "consumer_publication": 6551,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0026",
+            "identity": [
+              "alumina production",
+              "alumina",
+              "IAI Area, Russia & RER w/o EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 14)",
+        "https://zenodo.org/records/24278693 (record 4350, publication 6551, exchange 5)",
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in RoE at the recorded reference fuel energy."
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater treatment facility, capacity 1E9l/year",
         "wastewater treatment facility, capacity 1E9l/year",
         "GLO",

@@ -4265,6 +4265,18 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (4346, 6547, [14, 16, 17], ["scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"]),
+        (4326, 6527, [8, 12], ["omits fuel-use carbon dioxide", "external recycling"]),
+        (
+            4335,
+            6536,
+            [7, 11, 14, 15],
+            [
+                "omits fuel-use carbon dioxide",
+                "external recycling",
+                "other solid industrial waste",
+                "other solid industrial waste",
+            ],
+        ),
         (
             4347,
             6548,
@@ -4280,8 +4292,14 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4350,
             6551,
-            [8, 9, 11, 12],
-            ["external recycling", "external recycling", "other solid industrial waste", "count the subtotal twice"],
+            [5, 8, 9, 11, 12],
+            [
+                "omits fuel-use carbon dioxide",
+                "external recycling",
+                "external recycling",
+                "other solid industrial waste",
+                "count the subtotal twice",
+            ],
         ),
         (4352, 6553, [3, 6, 7, 11], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
         (4356, 6557, [5, 8, 9, 14], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
