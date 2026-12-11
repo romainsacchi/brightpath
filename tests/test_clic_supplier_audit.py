@@ -3021,8 +3021,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3997, 6198, [6], ["end-of-life reactivation"]),
         (3854, 6055, [9], ["saline mother liquor"]),
         (3857, 6058, [9], ["saline mother liquor"]),
-        (3860, 6061, [8], ["63.1 kg of in-ground ore"]),
-        (3861, 6062, [10], ["off-site sulfidic tailings treatment and as residue bookkeeping"]),
         (3865, 6066, [7], ["555 kg of in-ground ore"]),
         (3867, 6068, [6], ["do not add a second residue disposal"]),
         (4008, 6209, [15], ["spent carbon reactivation service"]),
@@ -3151,6 +3149,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3879, 6080, [1], ["normal butane entering isomerization"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
         (3881, 6082, [12], ["this favors waste treatment over purchased slag"]),
+        (3971, 6172, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
+        (3972, 6173, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
+        (3973, 6174, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
         (
             4101,
             6302,
@@ -3682,6 +3683,84 @@ def test_supplier_reuse_keeps_amount_and_requires_the_exact_purchase(rule_id, co
             exchange=reagent,
         ) == ("outside_foreground_scope", rule_id)
         assert native_alternative_factor(entry, candidates[0][1], 1) == 1
+
+
+@pytest.mark.parametrize(
+    "rule_id, native_name, amounts",
+    [
+        ("bp-0556214c517e8224", "LCD glass, at plant", [0.743, 0.99817142]),
+        ("bp-3170af38d412b946", "Assembly, LCD module, at plant", [1, 1]),
+    ],
+)
+def test_shift_display_migrates_only_the_reviewed_glass_or_fabrication_exchange(rule_id, native_name, amounts):
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    alternatives = audit.reviewed_native_alternatives(decision)
+    assert [item["exchange_match"]["amount"] for item in alternatives] == amounts
+    target = (native_name, native_name, "GLO", "kilogram")
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    for item in alternatives:
+        (reviewed_owner,) = item["foregrounds"]
+        identity = dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True))
+        exchange = {
+            **dict(zip(audit.FIELDS, source, strict=True)),
+            **item["exchange_match"],
+            "type": "technosphere",
+        }
+        owner = {
+            **identity,
+            "code": reviewed_owner["code"],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+        }
+        doc = audit.document([owner], context)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded and doc.data == [owner]
+        (converted,) = result.value.data
+        assert len(converted["exchanges"]) == 2
+        assert audit._identity(converted["exchanges"][1]) == target
+        assert converted["exchanges"][1]["amount"] == exchange["amount"]
+        outside = audit.document([{**owner, "code": "unreviewed-display"}], context)
+        blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+        assert not blocked.succeeded and blocked.value is outside
+
+
+def test_kuipers_chilean_tailings_keep_the_published_impoundment_and_amounts():
+    rule_id = "bp-27ddfb3d3ee28197"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["alternatives_only"] and decision["confidence"] == "medium"
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    target = ("Disposal, sulfidic tailings, off-site",) * 2 + ("GLO", "kilogram")
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    approvals = audit.reviewed_native_alternatives(decision)
+    assert [item["exchange_match"]["amount"] for item in approvals] == [-61.1, -35.1]
+    for item in approvals:
+        (reviewed_owner,) = item["foregrounds"]
+        identity = dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True))
+        exchange = {
+            **dict(zip(audit.FIELDS, source, strict=True)),
+            **item["exchange_match"],
+            "database": "ecoinvent-3.12-cutoff",
+            "type": "technosphere",
+        }
+        owner = {
+            **identity,
+            "code": reviewed_owner["code"],
+            "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+        }
+        doc = audit.document([owner], context)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded and doc.data == [owner]
+        (converted,) = result.value.data
+        assert len(converted["exchanges"]) == 2
+        linked = converted["exchanges"][1]
+        assert audit._identity(linked) == target and linked["amount"] == -exchange["amount"]
+        changed = {**owner, "exchanges": [owner["exchanges"][0], {**exchange, "amount": exchange["amount"] + 1}]}
+        outside = audit.document([changed], context)
+        blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+        assert not blocked.succeeded and blocked.value is outside
 
 
 def test_fankou_flotation_reuses_the_ethyl_supplier_but_not_for_butyl():

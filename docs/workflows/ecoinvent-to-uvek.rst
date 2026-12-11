@@ -11775,8 +11775,8 @@ The apparent mismatch with one kilogram of bulk ore is therefore not
 evidence that BAT4EVER copied the tailings masses incorrectly. The
 Australian leaching and Chilean beneficiation tables each list the same
 mass as a treatment demand and as a residue bookkeeping flow. Do not
-count it twice. The four findings remain open for the physical basis of
-the intermediate, the receiving facility and the treatment model.
+count it twice. These conversions do not change the physical basis or
+normalization of the intermediate outputs.
 
 The native global UVEK treatment is a sulfidic tailings impoundment, not
 a generic residual-waste landfill. It and the regional copper-tailings
@@ -11787,12 +11787,19 @@ the waste mass. The same substitution increases modeled long-term
 groundwater arsenic while decreasing modeled copper, so there is no
 single correction for both. An independent site-level study also finds
 substantial within-country variation for sulfide concentration tailings.
-This evidence makes the UVEK impoundment a candidate for confirmed
-sulfidic beneficiation tailings, but not for unspecified oxide-leach
-residue. Verify the intended receiving route for the individual rows.
+Kuipers explicitly selected the historical global off-site sulfidic
+tailings treatment for the two sulfide stages, at 61.1 and 35.1 kg.
+The BAT4EVER workbook retained those masses but selected the Chilean
+market. BrightPath restores the original study's global treatment
+scenario with the native UVEK impoundment for these two rows only.
+It flips each sign once to express a positive treatment demand.
+This represents the original global scenario, not a claim that its
+leachate model describes a specific Chilean facility. Other uses of the
+Chilean market remain blocked, as do the two Australian oxide cases.
 `BAT4EVER foreground workbook, 0.Cu rows 6–25, 43–50, 77–78, 102–103, 133–134, 144–162, 178–179, 197–199 and 215–216 <https://zenodo.org/records/12724733>`_,
 `Published CLIC archive, records 3860–3868 <https://zenodo.org/records/24278693>`_,
 `Kuipers et al., original inventory, Supplement S2, sections S2.1, S2.2, S2.7 and S2.9 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`Kuipers et al., global-average scope, section 2.1 <https://doi.org/10.1016/j.gloenvcha.2018.02.008>`_,
 `Doka, legacy impoundment model, sections 2 and 3.1 <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`_,
 `Turner et al., regional tailings models, sections 2.1 and 2.3–2.5 <https://www.doka.ch/SulfidicTailingsLCITurner2019.pdf>`_,
 `Adrianto et al., site-level ecotoxicity estimates, supplementary Table S2.5 <https://acs.figshare.com/articles/dataset/Regionalized_Life_Cycle_Inventories_of_Global_Sulfidic_Copper_Tailings/19372351>`_,
@@ -12043,6 +12050,31 @@ emissions. A replacement needs to represent both gas treatment and the
 acid output so it does not credit or count either twice.
 `Kuipers et al., Supplement S2, rows 59, 79 and 92–96 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
 `BAT4EVER inventory workbook, 0.Cu rows 82 and 108 <https://zenodo.org/records/12724733>`_.
+
+The Chilean smelting inventory (3863) does restore two other supplies
+from the Kuipers study. The original wastewater exchange sends all
+0.00441 m³ to the Swiss unpolluted sewage service, class 3. The newer
+market model releases some of the water untreated. The scoped native
+match restores full treatment and keeps the separate river-water
+withdrawal. It does not identify the actual Chilean receiving plant.
+The 0.000906 kg anode row also returns to a generic European
+aluminium-electrolysis anode as originally modeled, instead of unbaked
+paste. The European mix is predominantly prebaked. Neither approval
+changes the sulfur dioxide exchanges, and neither needs a helper.
+`Kuipers et al., Supplement S2, rows 71 and 74 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`European Aluminium, anode and paste production, Table 3-4 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=25>`_.
+
+The BAT4EVER copper sheet does not carry forward Kuipers's separate
+acid-plant product. Its other sulfuric acid purchases link to external
+suppliers, not this recovery plant. The published acid-plant table
+reports the two gas inputs, product and a direct sulfur dioxide
+release, but not gas composition, utilities or a full sulfur balance.
+The native UVEK acid producer supplies acid from secondary sulfur.
+It cannot take the two off-gas streams or stand in for their
+treatment. Leave the sulfur links open until the treatment and
+recovered product can be modeled together.
+`Kuipers et al., Supplement S2, sections S2.5, S2.6 and S2.9 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`BAT4EVER original copper workbook, 0.Cu <https://zenodo.org/records/12724733>`_.
 
 The sodium disulphite, coated graphite, Li–S electrolyte and six ammonia
 inventories reuse the existing delivered liquid nitrogen model. The
@@ -17954,6 +17986,63 @@ scoped alumina approval for the separately modelled glass does not
 resolve the assembly's material quantity.
 `SHIFT6m original LP: Manufacturing of Display file <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
 `SHIFT6m handset specification <https://shop.shift.eco/shift6m>`_.
+
+The SHIFT6m assembly and OLED inventories reuse two native UVEK
+references from the same historical EPA display study as the original
+suppliers. The two fabrication inputs use LCD module assembly, not a
+finished LCD module or the separate panel-components process. The two
+glass inputs use new LCD glass at the factory gate, not CRT glass
+disposal. This preserves the glass proxy the OLED inventory already
+uses. It does not claim a measured recipe for modern OLED glass.
+All four exchanges keep their recorded kilograms and the foregrounds
+keep their separately modeled materials, deposition and freight.
+
+The finished-glass freight omitted by the plant-gate substitution
+accounts for less than 3.6% of the source supplier scores in all 16
+EF 3.1 categories. The production models differ much more. In the
+supplier-only check, the native LCD glass was about 28% lower for
+climate change but about 32 times higher for water use. The native
+assembly was about 17% lower for climate change and 69% higher for
+water use. These are differences between background inventories, not
+changes to the SHIFT6m quantities or scores for a complete display.
+The display supply (4088) and OLED supply (4118) now convert on
+their own. Their foreground dependencies still have unresolved
+links, including three inputs to 8-hydroxyquinoline production.
+`SHIFT6m original LP: Display, LP: Manufacturing of Display and LP: OLED processes <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`FOEN ICT inventories, sections 8.5.12 and 8.5.14 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_,
+`US EPA historical desktop display inventory <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100M8XQ.TXT>`_.
+
+The original 8-hydroxyquinoline inventory (4055) confirms three
+separate chemical inputs on a 0.8 kg output basis. UVEK has no
+exact supplier for any of the three. Do not substitute a generic
+chemical or change the recorded output and input quantities.
+
+The Environmental Genome acrolein inventory gives a product and
+utility balance for the isolated chemical. A partial UVEK-only
+screen of feedstock, electricity and heat gives 2.72–3.07 kg
+CO₂-eq per kilogram of commercial output, depending on assumed
+heat recovery. The range excludes auxiliaries, waste treatment,
+process releases, delivery and allocation to the two acid
+coproducts. The reported gaseous acrolein loss is about sixteen
+times the historical U.S. EPA estimate for releases from isolated
+production. These are different boundaries, not two interchangeable
+emission factors. A helper needs an explicit treatment boundary and
+an allocation basis for the recovered products.
+
+The Ningxia plant report confirms separate ortho-nitrophenol and
+ortho-aminophenol lines and shows where they share waste treatment.
+Two sections report different amounts of ortho-nitrophenol sent to
+the aminophenol line. Dividing either by the stated product capacity
+gives about 1.18–1.21 kg per kilogram, below the 1.27 kg minimum
+for pure compounds. Do not use these capacity figures as a process
+yield. The report gives a shared stack measurement, not emissions
+per product, and UVEK also lacks the specified nitrophenol
+precursor. Keep both links open pending a consistent production,
+purity and treatment basis.
+`SHIFT6m original LP:8-hydroquinoline process <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`Environmental Genome, acrolein inventory summary <https://environmentalgenome.org/wp-content/uploads/2017/09/ES_V4_Acrolein-from-propylene_2016-09-01_15-09.pdf#page=6>`_,
+`U.S. EPA, historic acrolein production releases, Table 2-6 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100C0J5.TXT>`_,
+`Ningxia Huayu, production capacity and stack monitoring, pages 93, 95, 102, 126 and 175 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%AD%E5%8D%AB%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E2023%E5%B9%B49%E6%9C%8819%E6%97%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_376477226_239658643.pdf#page=93>`_.
 
 The deionised-water market for Europe outside Switzerland passes through
 production by ion exchange. The native Swiss plant supplies the same water
@@ -32871,8 +32960,8 @@ are unchanged.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
 `TianGong cobalt sulfate inventory, output table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_.
 
-The exact rest-of-world inert-waste market has no crosswalk rule. The
-local ecoinvent inventory combines sanitary landfill for cement-like inert
+The exact rest-of-world inert-waste market is rejected for conversion.
+The local ecoinvent inventory combines sanitary landfill for cement-like inert
 material with regional collection freight. The native Swiss sanitary
 landfill is the closest treatment candidate for that composition, but
 it does not establish the same collection model or receiving-site
@@ -32889,12 +32978,20 @@ kilograms for landfill and hazardous incineration even though both
 the workbook's original and the archive's current ecoinvent markets
 use negative treatment references. The shared foreground review
 records the correct sign for all six exchanges and preserves the
-masses and separate scenario fractions. The treatment links still
-block conversion. The workbook does not establish that the battery
-fraction sent to landfill is mineral inert waste or that the native
-generic incinerator represents the assumed battery waste.
-`BAT4EVER workbook, 11.EoL rows 42–43, 58–59 and 74–75 <https://zenodo.org/records/12724732>`_,
-`Lavigne Philippot et al., European battery end-of-life scenarios <https://doi.org/10.1016/j.jclepro.2024.144645>`_.
+masses and separate scenario fractions. BAT4EVER derived its baseline
+shares from European phone waste statistics, then applied them to
+the spent cell. The workbook routes 0.52 kg to hydrometallurgical
+recycling, 0.09 kg to landfill and 0.07 kg to incineration per
+kilogram of cells. The sensitivity cases move mass between the
+three routes but still cover only 0.68 kg. The project excludes
+uncollected phones. Do not rescale the modeled routes to one
+kilogram or add a new treatment for the excluded share. The two
+disposal routes use the mass of spent cells, not a separated inert
+residue or combustible fraction. They remain blocked. UVEK's
+battery recycling routes cannot stand in for them, and the generic
+incinerator does not establish the fate of the cell's residues.
+`BAT4EVER workbook, 11.EoL rows 40–43, 56–59 and 72–75 <https://zenodo.org/records/12724732>`_,
+`BAT4EVER D6.2, Table 2-2 and section 11.1 <https://cordis.europa.eu/project/id/957225/results>`_.
 
 The BAT4EVER spodumene routes to lithium hydroxide and lithium carbonate
 (CLIC 3871 and 3875) use a shared high-purity ground limestone helper.
