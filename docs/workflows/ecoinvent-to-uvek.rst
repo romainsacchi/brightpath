@@ -1187,8 +1187,9 @@ finishing inventory and paired replacement have not been verified.
 The Kaihua powder-plant design separates 200–325-mesh commercial powder
 at 99% purity from a high-purity jet-milled stream at 1–10 micrometres.
 It therefore does not certify the grade and size together. The high-purity
-line buys silicon blocks at 99.9–99.999% purity and mills them under
-nitrogen. On the nominal annual basis, 508 tonnes of purchased silicon
+line buys silicon blocks at 99.9–99.999% purity. Its design specifies
+nitrogen in line A and a compressor-fed jet mill in lines B and C.
+On the nominal annual basis, 508 tonnes of purchased silicon
 and 500 tonnes of product give about 1.016 kg of silicon feed per kg of
 powder. Captured fines that enter the product are not a second waste
 stream. The design tables estimate about 5.2 g of combined stack and
@@ -1207,6 +1208,30 @@ material actually used. Keep the study's stated purity for the review.
 `Kaihua permit, sections 2.2 and 2.3 and Table 4-3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=29>`_,
 `Aldrich materials catalogue, silicon powder <https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/marketing/global/documents/322/482/material-matters-v8-n4.pdf#page=14>`_,
 `Fisher high-purity silicon powder catalogue <https://www.fishersci.com/us/en/browse/90347103/silicon-si>`_.
+
+An independent 2015 study also reported buying 99.99% 325-mesh powder
+from Aldrich. It gives a distributor address in Germany and no production
+site. Two equipment catalogues list 85 kW for the QLM10 and DQW10 size
+classes named in the Kaihua design and a product specification of 97%
+passing a size between 2 and 45 micrometres. The permit gives a combined
+throughput of 38 kg/hour for lines B and C at 1–10 micrometres. At that
+throughput, one or two 85 kW nameplate loads give scenarios of 2.24 and
+4.47 kWh/kg. The permit gives no measured power for the two lines. The
+catalogues also give no measured rate for silicon at 325 mesh.
+
+For the five-kilogram powder demand, the European UVEK modified-Siemens
+scenario gives 149–156 kg CO₂ equivalent from zero to two nameplate loads.
+Most of the climate score comes from purified silicon production. For
+particulate matter the finding is different. Assigning all of the permit's
+unsized dust to particles below 2.5 micrometres, with stack and fugitive
+releases scored separately, increases the EF 3.1 particulate matter
+score about fourfold in the European scenario. This is a sensitivity to
+the unknown airborne size distribution. Approving a finishing recipe
+requires a defensible split of the dust or comparable emissions data.
+`Surface Characteristics and Catalytic Activity of Copper Deposited Porous Silicon Powder, section 3.1 <https://pmc.ncbi.nlm.nih.gov/articles/PMC5456440/>`_,
+`Kaihua permit, equipment schedule and process description <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=28>`_,
+`Shanghai Youwei QLM10 equipment catalogue <https://uv-powder.com/product/air-jet-miling/>`_,
+`Shandong Depeng DQW10 equipment schedule <https://www.21food.cn/productshow/5456835.html>`_.
 
 In a UVEK-only screen, the US fluidised-bed and modified-Siemens
 candidates give about 155–158 and 143–146 kg CO₂ equivalent,
