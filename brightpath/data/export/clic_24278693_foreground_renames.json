@@ -4645,6 +4645,76 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for sulfur dioxide, liquid",
+        "sulfur dioxide, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The published Kuipers inventory identifies W4093 as sulfuric acid gas from drying and roasting and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link.",
+      "links": [
+        {
+          "consumer_id": 3862,
+          "consumer_publication": 6063,
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "9b8bf1fd5bdd5f09ba4f01001ae2a0a5",
+            "identity": [
+              "sulfide ore drying and roasting",
+              "pre treated copper concentrate from sulfide copper ore (pyrometallurgy)",
+              "CL",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -0.199,
+          "archived_comment": "Source 0.Cu!A82; published amount -0.199 kilogram. Source comment: [W4093] Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., Supplement S2, rows 59, 92, 94 and 96)",
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Cu row 82)",
+        "https://zenodo.org/records/24278693 (CLIC record 3862, publication 6063)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfur dioxide, liquid",
+        "sulfur dioxide, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The published Kuipers inventory identifies W4094 as sulfur dioxide gas from smelting and conversion and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link.",
+      "links": [
+        {
+          "consumer_id": 3863,
+          "consumer_publication": 6064,
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "7b6bb7b798d45cd2b8110d4d4586d6c6",
+            "identity": [
+              "sulfide ore smelting and conversion",
+              "blister copper from sulfide copper ore (pyrometallurgy)",
+              "CL",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -0.415,
+          "archived_comment": "Source 0.Cu!A108; published amount -0.415 kilogram. Source comment: [W4094] Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., Supplement S2, rows 79, 93, 94 and 96)",
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Cu row 108)",
+        "https://zenodo.org/records/24278693 (CLIC record 3863, publication 6064)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for selenium",
         "selenium",
         "GLO",

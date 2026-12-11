@@ -3106,6 +3106,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "reclamation is included per kilogram",
             ],
         ),
+        (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
+        (3863, 6064, [13], ["sulfur dioxide gas from smelting and conversion"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
         (3881, 6082, [12], ["this favors waste treatment over purchased slag"]),
         (

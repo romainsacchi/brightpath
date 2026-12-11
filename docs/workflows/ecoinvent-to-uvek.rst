@@ -11990,10 +11990,22 @@ liquid sulfur dioxide purchases and separately modelled releases. They
 use the same plant-gate proxy. Their workbooks leave the supplier and
 route unspecified. In the read-only screen, omitted market delivery was
 below 5% of the impacts of electricity and sulfuric acid alone in each
-of 16 EF 3.1 categories for each inventory. The two copper-smelting
-credits still require a review of the recovery or credit they represent.
+of 16 EF 3.1 categories for each inventory.
 `BAT4EVER inventory workbook, 0.Ni rows 143 and 395 and 6.Electrolyte row 90 <https://zenodo.org/records/12724732>`_,
 `RAWCLIC nickel workbook, PR11_NiSO4_World row 204 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+
+The two Chilean copper exchanges (3862 and 3863) are not purchases or
+credits for liquid sulfur dioxide. Kuipers et al. identify the first as
+sulfuric acid gas from drying and roasting and the second as sulfur
+dioxide gas from smelting and conversion. Their IDs and quantities
+match the BAT4EVER workbook. The original inventory sends both gases to
+the same acid plant, which produces liquid sulfuric acid and records a
+separate sulfur dioxide release to air. BrightPath blocks the two
+liquid-market links without changing their quantities or adding any
+emissions. A replacement needs to represent both gas treatment and the
+acid output so it does not credit or count either twice.
+`Kuipers et al., Supplement S2, rows 59, 79 and 92–96 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`BAT4EVER inventory workbook, 0.Cu rows 82 and 108 <https://zenodo.org/records/12724733>`_.
 
 The sodium disulphite, coated graphite, Li–S electrolyte and six ammonia
 inventories reuse the existing delivered liquid nitrogen model. The
