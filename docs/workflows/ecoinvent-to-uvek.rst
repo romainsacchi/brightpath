@@ -2172,10 +2172,17 @@ helper preserves the archived amount. In a supplier-only EF 3.1 check,
 the delivered helper scores about 12% higher for climate change and
 87% lower for land use. Road delivery contributes about two-thirds
 of the helper's climate score.
-The clay and ilmenite markets also include customer freight, which
-accounts for roughly 27% and 57% of their source climate scores.
-The proposed native suppliers end at the mine or plant. The ilmenite
-candidate also uses a different mining route.
+The raw clay purchase uses a second scoped helper. It combines the
+native Swiss clay pit with 20 km of road delivery, the mean distance
+reported by Brazilian dry-process ceramic tile producers for their
+raw clay. This represents regional delivery and keeps the recorded
+mass. The steelworks' actual route is unspecified. At 20 km the
+helper's climate score is about 36% lower than the source market's.
+At 60 km the same helper would score about 31% higher. The
+ilmenite link remains open because the native candidate would omit
+delivery and use a different mining route. The manganese workbook
+row gives a mass without identifying the purchased grade. It stays
+outside the existing metallic manganese approval.
 The older sand helper is rejected for 3.12. It substitutes a Swiss
 joint sand-and-gravel mine for both Brazilian hydraulic extraction routes.
 The riverbed model includes dredging, vessel movement to a loading port,
@@ -2191,6 +2198,7 @@ blocks that exact exchange without deleting it or turning it into an
 electricity purchase.
 `RAWCLIC iron workbook, PR1_CrudeSteel_BR, rows 54–69 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Lefebvre et al., São Paulo basalt road distance, sections 2.3 and 2.4 <https://doi.org/10.1016/j.jclepro.2019.06.099>`_,
+`ANFACER, Brazilian ceramic tile inventory, p. 26 <https://assets-global.website-files.com/60c391baead50a6c731a3193/63725f14c22b2539faace93c_ACV%20EN.pdf#page=26>`_,
 `Brazilian construction materials inventories, Sand chapter <https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20>`_,
 `Lai et al., supporting information, ProductionRoutes_Details, row 55 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
 
