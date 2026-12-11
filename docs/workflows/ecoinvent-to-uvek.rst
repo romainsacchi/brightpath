@@ -17963,6 +17963,19 @@ also remains open.
 `SHIFT6m original inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
 `Fairphone 1 assessment, Table 5 and accompanying text <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf>`_.
 
+The ten kilogram-labelled inputs in the SHIFT6m microphone (4194)
+match the Fairphone 1 grouped camera, earpiece, speaker and vibrator
+inventory at about 543 times the reported kilograms per group. This
+includes inductor production as well as the metals and oxides. The
+close match points to a shared source but does not establish why the
+values were scaled or what share belongs to one microphone. The donor
+uses elemental chromium and mixed rare-earth concentrate rather than
+the chromium trioxide and mixed oxide in the archived links. Both
+links need a confirmed product and amount. The separate 6.3 g liquid
+CO₂ input is explicitly specified in the SHIFT6m file and is unchanged.
+`Fairphone 1 assessment, grouped process P4089 <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87>`_,
+`Published CLIC archive, record 4194 <https://zenodo.org/records/24278693>`__.
+
 The separate SHIFT6m earpiece and speaker records (4193 and 4196)
 reproduce the Fairphone material table's copper masses exactly, but
 their background links point to mined copper concentrate. The speaker

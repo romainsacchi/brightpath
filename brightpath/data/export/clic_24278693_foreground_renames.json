@@ -4645,6 +4645,82 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for samarium-europium-gadolinium oxide",
+        "samarium-europium-gadolinium oxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "All ten kilogram-labelled inputs repeat the quantities in the Fairphone 1 grouped camera, earpiece, speaker and vibrator inventory at roughly 543 times their reported kilograms per group. The source does not identify a microphone share or explain that multiplier. The donor supplies elemental chromium and mixed rare-earth concentrate, not chromium trioxide or separated mixed oxide. Confirm the per-microphone basis and product identities before replacing either input. The independently recorded 6.3 g liquid CO2 input is not part of this review.",
+      "links": [
+        {
+          "consumer_id": 4194,
+          "consumer_publication": 6395,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.000961,
+          "runtime_code_aliases": [
+            "clic-ed024c84532c4378aafa2c69a2f21f98"
+          ],
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "84543d409749590788a185f95fea1d14",
+            "identity": [
+              "fairphone microphone production",
+              "fairphone microphone",
+              "GLO",
+              "unit"
+            ]
+          },
+          "archived_comment": "Mapping disposition: exact. Source provider: market for samarium-europium-gadolinium oxide | samarium-europium-gadolinium oxide | GLO; target ecoinvent 3.12: market for samarium-europium-gadolinium oxide | samarium-europium-gadolinium oxide | GLO."
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m microphone process bb0bb37e-f827-4fdf-a3c4-56cc907b269f)",
+        "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87 (Fairphone 1 grouped process P4089, kilograms per unit)",
+        "https://zenodo.org/records/24278693 (CLIC 4194, publication 6395, exchanges 7 and 9)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chromium trioxide, flakes",
+        "chromium trioxide, flakes",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "All ten kilogram-labelled inputs repeat the quantities in the Fairphone 1 grouped camera, earpiece, speaker and vibrator inventory at roughly 543 times their reported kilograms per group. The source does not identify a microphone share or explain that multiplier. The donor supplies elemental chromium and mixed rare-earth concentrate, not chromium trioxide or separated mixed oxide. Confirm the per-microphone basis and product identities before replacing either input. The independently recorded 6.3 g liquid CO2 input is not part of this review.",
+      "links": [
+        {
+          "consumer_id": 4194,
+          "consumer_publication": 6395,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.0271,
+          "runtime_code_aliases": [
+            "clic-ed024c84532c4378aafa2c69a2f21f98"
+          ],
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "84543d409749590788a185f95fea1d14",
+            "identity": [
+              "fairphone microphone production",
+              "fairphone microphone",
+              "GLO",
+              "unit"
+            ]
+          },
+          "archived_comment": "Mapping disposition: proxy. Source provider: market for chromium oxide, flakes | chromium oxide, flakes | GLO; target ecoinvent 3.12: market for chromium trioxide, flakes | chromium trioxide, flakes | GLO."
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m microphone process bb0bb37e-f827-4fdf-a3c4-56cc907b269f)",
+        "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87 (Fairphone 1 grouped process P4089, kilograms per unit)",
+        "https://zenodo.org/records/24278693 (CLIC 4194, publication 6395, exchanges 7 and 9)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for carbon dioxide, liquid",
         "carbon dioxide, liquid",
         "RoW",
