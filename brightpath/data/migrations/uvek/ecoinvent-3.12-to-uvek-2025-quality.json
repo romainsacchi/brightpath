@@ -44231,18 +44231,128 @@
         },
         {"code": "rawclic-reviewed-0611","identity": ["mining and concentration of silica sand through magnetic separation","silica sand","US","kilogram"]
         },
-        {"code": "rawclic-reviewed-0682","identity": ["vanadium pentoxide production, through sub-molten salt in china","vanadium pentoxide","CN","kilogram"]
-        },
         {"code": "rawclic-reviewed-0693","identity": ["refining of vanadium slag","vanadium slag","ZA","kilogram"]
         },
         {"code": "rawclic-reviewed-0694","identity": ["vanadium pentoxide production","vanadium pentoxide","ZA","kilogram"]
         }
       ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.1016/j.resconrec.2023.106926 (Zhang et al., Supporting Table S4)",
+            "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten, separate air and oxygen)",
+            "https://zenodo.org/records/24278693 (CLIC record 5006, publication 7207)"
+          ],
+          "exchange_match": {
+            "amount": 3.2,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): V_LCIs_BW_Final_v1.xlsx / PR2_V2O5_CN_SubMolten / row 16."
+          },
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0682",
+              "identity": [
+                "vanadium pentoxide production, through sub-molten salt in china",
+                "vanadium pentoxide",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Zhang et al. Table S4 explicitly records the 3.20 cubic metre compressed-air purchase, distinct from oxygen. Retain the previously approved UVEK 800 kPa gauge air supply only for this exact volume. Preserve the positive cubic metre demand; the European model includes network distribution.",
+          "target_witness": {
+            "exchange_counts": {
+              "production": 1,
+              "technosphere": 5
+            },
+            "identity": [
+              "Compressed air, average installation, >30kW, 8 bar gauge, at supply network",
+              "Compressed air, average installation, >30kW, 8 bar gauge, at supply network",
+              "RER",
+              "cubic meter"
+            ],
+            "inventory_sha256": "bac54fe602d7d32c7acb66b145b1beb4a4734dfb95846282a55d8537a92e178a",
+            "metadata_sha256": "83ee26b665a754272d5b6bce878a6a078c2c35e15ad16a76890f38dda7b85d1d",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
       "reason": "The Indonesian laterite mining and concentration inventory requests industrial compressed air supplied at 800 kPa gauge. The native industrial installation supplies the same 8 bar gauge service on the same normal cubic metre basis, with the distribution network included. The source market covers several compressor classes from the same inventory lineage. The native average large installation uses European electricity and a single equipment class, with its own allocation of network losses. Apply this proxy to the original generic mining utility demand and preserve the separately reported mine operations. The Polish shaft and flash smelter inventories retain two separate air demands and a separately recorded oxygen supply. The archived air inputs specify 800 kPa gauge. The native large European installation supplies 8 bar gauge air on the same volume basis at its network. Preserve each air volume. The compressor operation, power mix, network and leaks use the native assumptions. The three reviewed ferromolybdenum inventories buy the same 800 kPa gauge network-air service. Keep each separate positive cubic metre and leave roasting and furnace operations in the foreground. The Colombia mining and refining foregrounds buy separate 800 kPa gauge compressed air services. Preserve each recorded cubic metre through the existing European 8 bar gauge reference. Its electricity, compressor, leakage and network assumptions are European proxies. The additional RAWCLIC ore beneficiation, refining, smelting and coke inventories buy industrial air at 800 kPa gauge on the same normal cubic metre basis. The native European large compressor includes the distribution network. Preserve each positive air demand, including separately recorded rows, and retain separate oxygen and process inputs. The native compressor load, electricity and distribution losses represent a European proxy for the archived operations.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.1016/j.resconrec.2023.106926 (Zhang et al., Supporting Table S4)",
+            "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten, separate air and oxygen)",
+            "https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102 (Table 3.1-4, normal volume and oxygen purity)",
+            "https://jproeng.ipe.ac.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=3453#page=2 (Chengde demonstration process and Table 1, oxygen in the 0.6–1.0 MPa oxidation stage)",
+            "https://scjg.hebei.gov.cn/uploads/1/file/public/202205/20220511145042_owdxlnmlrk.pdf#page=13 (Hebei 2020 survey, Tables 2–3, medium-pressure factor and median equipment row 74)",
+            "https://img.zjw.cn/u/cms/www/202409/24163210or1i.pdf#page=255 (Qujing design, Section 3.3.5.8, new 30,000 Nm³/h air-separation plant water balance)",
+            "https://zenodo.org/records/24278693 (CLIC record 5006, publication 7207)"
+          ],
+          "exchange_match": {
+            "amount": 0.29111,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): V_LCIs_BW_Final_v1.xlsx / PR2_V2O5_CN_SubMolten / row 17."
+          },
+          "fingerprint": "fd54adefcead142c0a805ea26ffdd18e7ad88d46cdbd1266e7fdaaae5b0a7c77",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0682",
+              "identity": [
+                "vanadium pentoxide production, through sub-molten salt in china",
+                "vanadium pentoxide",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Zhang et al. Table S4 lists oxygen separately from compressed air. The Chengde demonstration plant uses gaseous oxygen above 99.9% purity under pressure and reports an oxygen-to-slag ratio that reproduces the recorded normal volume within 1%. Preserve the recorded volume and the separate air demand. Use the median of 147 Hebei cryogenic units, 0.531 kWh per normal cubic metre of low-pressure oxygen, multiplied by 1.184 for medium-pressure oxygen to cover the reported reactor range. Use native Chinese grid power. An independent Chinese steelworks design supplies cooling-water makeup and evaporation as a proxy, conservatively assigned to oxygen without a credit for water reused elsewhere. No equipment, oxygen liquefaction, outbound freight, cylinders or co-product displacement are modelled.",
+          "recipe_id": "clic-cn-vanadium-oxidation-gaseous-oxygen"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for compressed air, 800 kPa gauge","compressed air, 800 kPa gauge","RoW","cubic meter"],"inventory_sha256": "51f55450c46a09237f032e047b03359a8b9a3ff6bd22a579d192ea75dbc0f380","metadata_sha256": "43a5ae128a6e93b76ec779c3ef4c0c136f2d966fba24a0dee808bc053c99d324","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for compressed air, 800 kPa gauge",
+            "compressed air, 800 kPa gauge",
+            "RoW",
+            "cubic meter"
+          ],
+          "inventory_sha256": "51f55450c46a09237f032e047b03359a8b9a3ff6bd22a579d192ea75dbc0f380",
+          "metadata_sha256": "43a5ae128a6e93b76ec779c3ef4c0c136f2d966fba24a0dee808bc053c99d324",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["Compressed air, average installation, >30kW, 8 bar gauge, at supply network","Compressed air, average installation, >30kW, 8 bar gauge, at supply network","RER","cubic meter"],"inventory_sha256": "bac54fe602d7d32c7acb66b145b1beb4a4734dfb95846282a55d8537a92e178a","metadata_sha256": "83ee26b665a754272d5b6bce878a6a078c2c35e15ad16a76890f38dda7b85d1d","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Compressed air, average installation, >30kW, 8 bar gauge, at supply network",
+            "Compressed air, average installation, >30kW, 8 bar gauge, at supply network",
+            "RER",
+            "cubic meter"
+          ],
+          "inventory_sha256": "bac54fe602d7d32c7acb66b145b1beb4a4734dfb95846282a55d8537a92e178a",
+          "metadata_sha256": "83ee26b665a754272d5b6bce878a6a078c2c35e15ad16a76890f38dda7b85d1d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

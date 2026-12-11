@@ -12551,40 +12551,6 @@
     },
     {
       "archived_identity": [
-        "market for compressed air, 800 kPa gauge",
-        "compressed air, 800 kPa gauge",
-        "RoW",
-        "cubic meter"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Zhang et al., Table S4 separately lists oxygen and compressed air. The smaller archived positive compressed-air exchange tracks the oxygen row after scaling from the tonne-based inventory. Verify oxygen's physical unit and supply grade before linking it. The larger compressed-air purchase is a separate input.",
-      "links": [
-        {
-          "consumer_id": 5006,
-          "consumer_publication": 7207,
-          "exchange_index": 8,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0682",
-            "identity": [
-              "vanadium pentoxide production, through sub-molten salt in china",
-              "vanadium pentoxide",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.29111
-        }
-      ],
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Table S4)",
-        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten)",
-        "https://zenodo.org/records/24278693"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for chemical, inorganic",
         "chemical, inorganic",
         "GLO",

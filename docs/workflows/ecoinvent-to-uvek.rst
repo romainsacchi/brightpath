@@ -19845,6 +19845,19 @@ and comments. The Swiss dataset does not describe the actual Chinese
 supplier or delivery. No helper or extra slaking water is added.
 `Chengde industrial assessment, Table 3.1-4 and Section 3.1.6.5 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102>`_.
 
+The same process records two compressed-air exchanges, 3.20 and
+0.29111 cubic metres. The original study lists air and oxygen separately.
+The Chengde line's reported oxygen volume per tonne of slag corroborates
+the smaller volume as normal cubic metres of oxygen to within 1%. BrightPath
+keeps the larger air demand and supplies the smaller demand as
+high-purity gaseous oxygen. The focused Chinese air-separation helper
+uses 0.629 kWh per normal cubic metre, including an allowance for
+compression, and models cooling-water makeup and evaporation from a
+separate industrial design. It does not model liquid-oxygen manufacture,
+delivery, or equipment. The change applies only to these two exchanges.
+`Chengde industrial assessment, Table 3.1-4 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102>`_,
+`Hebei cryogenic air-separation survey, Tables 2 and 3 <https://scjg.hebei.gov.cn/uploads/1/file/public/202205/20220511145042_owdxlnmlrk.pdf#page=13>`_.
+
 The iron scrap exchange in the same process is not covered.
 The workbook lists 0.95 kg of unsorted iron scrap as a purchase.
 The underlying study reports that quantity as recovered iron slag
