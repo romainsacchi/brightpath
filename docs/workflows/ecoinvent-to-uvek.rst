@@ -29765,6 +29765,13 @@ archived rail purchases are approved, at medium confidence.
 `World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
 `World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
 
+The two North Korean rail exchanges use the UN's estimated 2022 power
+balance, dominated by hydropower and coal. They represent the average
+domestic supply, not a named local grid. Coal use, cooling, shared
+reservoirs and losses by voltage are estimates rather than measured
+plant values. The approvals apply only to the two archived exchanges
+and preserve their kilowatt-hours.
+
 The two Turkmenistan rail exchanges use domestic gas from UVEK and the
 2022 power balance. The share of exports supplied by the newer Mary-3
 plant is estimated from plant records. Canal water, coastal seawater and

@@ -106576,14 +106576,93 @@
       }
     },
     "bp-235590fab20854f2": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "1656009eeb8308a5693b99dfc8e13bb9402f3006a072cc276dcbf55a54679192",
-      "reason": "The source supplies the KP consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "6f27736d2a259ea961a0847d900c6bb6c85794928d7cb4d60a265154667624b4",
+      "reason": "The source supplies the KP consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pgl.pdf#page=35 (UN grid and fuel estimates)",
+            "https://www.38north.org/2023/03/north-koreas-energy-sector-defining-the-landscape/ (historical uncertainty)",
+            "https://iea.blob.core.windows.net/assets/2144706e-a521-4353-a9c0-2ff3b170669f/WORLDBAL_Documentation_July2025.pdf#page=404 (estimated coal efficiency)",
+            "https://beyondparallel.csis.org/powering-the-korean-peninsula-economic-and-strategic-considerations/ (Pyongyang canal cooling)",
+            "https://www.nknews.org/pro/north-korea-expanding-aging-coal-power-plant-in-bid-to-fix-electricity-shortages/ (local tower evidence)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (cooling water benchmarks)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=16 (energy-industry combustion factors)",
+            "https://china.aiddata.org/projects/63945/ (Supung area)",
+            "https://nkinfo.unikorea.go.kr/nkp/pge/view.do?menuId=MENU_52 (shared hydro and multipurpose dams)",
+            "https://www.codil.or.kr/filebank/original/RK/OTKCRK190672/OTKCRK190672.pdf#page=198 (reservoir areas)",
+            "https://www.codil.or.kr/filebank/original/RK/OTKCRK190698/OTKCRK190698.pdf?stream=T#page=72 (Unbong area)",
+            "https://doi.org/10.1029/2022JD037095 (Khanka lake evaporation benchmark)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch07_Wetlands.pdf#page=15 (2019 IPCC mature reservoir methane, cool temperate)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 7.375234477430481e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "044aa424b3a5864ba8e6aaa07dc8a2f89abf270b93a5adb785ec669ba074ec15",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the UN 2022 electricity and fuel estimates, with exports assigned to hydro and solar representing the small other-renewables category. The literature disagrees on the size of historical thermal generation, and fuel estimates should not be read as independent efficiency measurements. The helper represents pooled domestic grid supply, not an assertion that all regional grids were interconnected. Use regional native mining and capital proxies. Apply energy-industry stack defaults, with illustrative sulfur, particulate, nitrogen oxide and cooling parameters in the absence of verified fleet measurements. Estimate water and land from known reservoirs and shared use, not a generic hydro generation process. Reservoir methane uses a mature cool-temperate screening factor, with no credit for sequestration. The local evaporative loss is not measured. The published loss estimate is distributed across voltage stages as a physical-loss scenario, not as a validated breakdown. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-kp-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 6},"identity": ["market for electricity, high voltage","electricity, high voltage","KP","kilowatt hour"],"inventory_sha256": "92c8ff7604653a989aa0dd23030dc6984a990ae2021c45cba663dfeccba90e71","metadata_sha256": "caa87b1529aee80fc084f60c7ad88e0c756823a1e6c67662d3fd3c4296ba2720","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "KP",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "92c8ff7604653a989aa0dd23030dc6984a990ae2021c45cba663dfeccba90e71",
+          "metadata_sha256": "caa87b1529aee80fc084f60c7ad88e0c756823a1e6c67662d3fd3c4296ba2720",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -606236,13 +606315,94 @@
       }
     },
     "bp-df766535b7bad5b9": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "e77b2b4f0c0c836e1d7bfdc01118c2ad0ddb24437d8f81ba286cb9ce77671340",
-      "reason": "The source supplies the KP medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "f768a5df410637bbe52ac1d3dc7daa2f37f851043c247c2bd5917b6646936831",
+      "reason": "The source supplies the KP medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pgl.pdf#page=35 (UN grid and fuel estimates)",
+            "https://www.38north.org/2023/03/north-koreas-energy-sector-defining-the-landscape/ (historical uncertainty)",
+            "https://iea.blob.core.windows.net/assets/2144706e-a521-4353-a9c0-2ff3b170669f/WORLDBAL_Documentation_July2025.pdf#page=404 (estimated coal efficiency)",
+            "https://beyondparallel.csis.org/powering-the-korean-peninsula-economic-and-strategic-considerations/ (Pyongyang canal cooling)",
+            "https://www.nknews.org/pro/north-korea-expanding-aging-coal-power-plant-in-bid-to-fix-electricity-shortages/ (local tower evidence)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (cooling water benchmarks)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=16 (energy-industry combustion factors)",
+            "https://china.aiddata.org/projects/63945/ (Supung area)",
+            "https://nkinfo.unikorea.go.kr/nkp/pge/view.do?menuId=MENU_52 (shared hydro and multipurpose dams)",
+            "https://www.codil.or.kr/filebank/original/RK/OTKCRK190672/OTKCRK190672.pdf#page=198 (reservoir areas)",
+            "https://www.codil.or.kr/filebank/original/RK/OTKCRK190698/OTKCRK190698.pdf?stream=T#page=72 (Unbong area)",
+            "https://doi.org/10.1029/2022JD037095 (Khanka lake evaporation benchmark)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch07_Wetlands.pdf#page=15 (2019 IPCC mature reservoir methane, cool temperate)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.12667851315308e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "0b0df135cf087077528b1c580a7ef8c1e89c5c34dfd4b4fadfefd1fa029e4100",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the UN 2022 electricity and fuel estimates, with exports assigned to hydro and solar representing the small other-renewables category. The literature disagrees on the size of historical thermal generation, and fuel estimates should not be read as independent efficiency measurements. The helper represents pooled domestic grid supply, not an assertion that all regional grids were interconnected. Use regional native mining and capital proxies. Apply energy-industry stack defaults, with illustrative sulfur, particulate, nitrogen oxide and cooling parameters in the absence of verified fleet measurements. Estimate water and land from known reservoirs and shared use, not a generic hydro generation process. Reservoir methane uses a mature cool-temperate screening factor, with no credit for sequestration. The local evaporative loss is not measured. The published loss estimate is distributed across voltage stages as a physical-loss scenario, not as a validated breakdown. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-kp-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","KP","kilowatt hour"],"inventory_sha256":"950d30d09a1cb53a2a71a387112670b0cc58e0e0d4d6588821dd9bf7d4f0d47a","metadata_sha256":"be31213f734abab7f4c620c835ab89d1e3a8b8117de47ce6a3b5bc80b40f39b8","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "KP",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "950d30d09a1cb53a2a71a387112670b0cc58e0e0d4d6588821dd9bf7d4f0d47a",
+          "metadata_sha256": "be31213f734abab7f4c620c835ab89d1e3a8b8117de47ce6a3b5bc80b40f39b8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-df7e0de2378acdb0": {

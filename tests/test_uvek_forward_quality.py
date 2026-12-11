@@ -9917,6 +9917,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_cameroon_rail_grid,
         reviewed_coastal_west_africa_rail_grids,
         reviewed_cyprus_rail_grid,
+        reviewed_dprk_rail_grid,
         reviewed_eritrea_rail_grid,
         reviewed_gabon_rail_grid,
         reviewed_jordan_rail_grid,
@@ -9947,6 +9948,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_kenya_rail_grid(),
         **reviewed_myanmar_rail_grid(),
         **reviewed_turkmenistan_rail_grid(),
+        **reviewed_dprk_rail_grid(),
         **reviewed_brunei_rail_grid(),
         **reviewed_cambodia_rail_grid(),
         **reviewed_cameroon_rail_grid(),
@@ -10047,6 +10049,24 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             assert water["Water, salt, ocean", ("natural resource", "in water")] == water["Water", ("water", "ocean")]
             assert water["Water, lake", ("natural resource", "in water")] > 0.05
             assert water["Water, well, in ground", ("natural resource", "in water")] > 0
+        elif recipe["location"] == "KP":
+            domestic_gwh = 26_465 - 2_507 - 517
+            ratios = (1.04321655875448, 1.01519091598406, 1.08913377604687)
+            high = (domestic_gwh / (domestic_gwh - 4_101)) ** (log(ratios[0]) / sum(map(log, ratios)))
+            inputs = {x["name"]: x for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            assert inputs["Hard coal, at mine"]["location"] == "CN"
+            assert inputs["Hard coal, at mine"]["amount"] * 18.5 == pytest.approx(high * 119_680 / domestic_gwh)
+            flows = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere"
+            }
+            assert flows["Water, lake", ("natural resource", "in water")] > 0.007
+            assert flows["Methane, non-fossil", ("air", "non-urban air or from high stacks")] > 0
+            assert flows["Water", ("air",)] + flows["Water", ("water", "surface water")] == pytest.approx(
+                flows["Water, lake", ("natural resource", "in water")]
+                + flows["Water, river", ("natural resource", "in water")]
+            )
         elif recipe["location"] == "TM":
             (gas,) = [x for x in recipe["inputs"] if x.get("name") == "Natural gas, high pressure, at consumer"]
             assert gas["location"] == "TM" and 15 < gas["amount"] < 18

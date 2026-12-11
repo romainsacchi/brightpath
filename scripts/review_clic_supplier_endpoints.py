@@ -19010,6 +19010,8 @@ def reviewed_clic_endpoints():
         ("bp-4ad69c2f62e90f0c", "medium", "GLO"),
         ("bp-bea7d91e22bf0a9f", "high", "CH"),
         ("bp-26c82ca4b6476fbf", "medium", "GLO"),
+        ("bp-235590fab20854f2", "high", "CH"),
+        ("bp-df766535b7bad5b9", "medium", "GLO"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23466,6 +23468,107 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_dprk_rail_grid():
+    """Represent the estimated 2022 grid average, not an individual North Korean supply island."""
+    hydro, thermal, solar, station_use, exports, losses = 16_600, 9_800, 65, 2_507, 517, 4_101  # GWh
+    # The country balance is an estimate. Allocate most station use to steam plants
+    # and assign the small export total to hydro, not to all suppliers.
+    thermal_net = thermal - 0.9 * station_use
+    hydro_net = hydro - 0.1 * station_use - exports
+    sent_out = thermal_net + hydro_net + solar
+    stages = tuple(map(log, (1.04321655875448, 1.01519091598406, 1.08913377604687)))
+    high, medium = ((sent_out / (sent_out - losses)) ** (stage / fsum(stages)) for stage in stages[:2])
+    scale = high / sent_out
+    hard, brown, oil = (scale * fuel_tj for fuel_tj in (119_680, 2_380, 10_346))
+    # Heat-normalise the UVEK mine proxy. Approximate wet-basis energy at the mine
+    # by 18.5 MJ/kg net, based on its documented 19.7 MJ/kg gross coal.
+    hard_kg, brown_kg, oil_kg = hard / 18.5, brown / 11.9, oil / 40.4
+    # Documented major impoundments only. Share Supung and Wiwon equally at the
+    # international boundary, and assign one quarter of multipurpose Unbong to
+    # domestic hydropower (half for power, half of output domestically).
+    reservoir_area_km2 = (274 + 33.10) / 2 + 104.9 / 4 + fsum((46.88, 54.71 * 0.5, 32.72, 25.26, 17.36, 28.40))
+    area = scale * reservoir_area_km2 * (1 - exports / hydro)
+    evap = area * 0.618  # regional lake benchmark, gross before a pre-impoundment correction
+    # Existing Pyongyang canal cooling and documented local tower construction
+    # support the alternatives, not a measured fleet split.
+    steam = scale * thermal_net
+    water_factor = 3.785411784e-6  # gal/MWh to m³/kWh
+    open_water = steam * 0.5 * 27_088 * water_factor
+    open_evap = steam * 0.5 * 113 * water_factor
+    tower_water = steam * 0.5 * 1_203 * water_factor
+    tower_evap = steam * 0.5 * 826 * water_factor
+    water_heat = (open_water - open_evap) * 4.18 * 6
+    generation = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Hard coal, at mine", "CN", "kilogram", hard_kg),
+            ("Lignite, at mine", "RER", "kilogram", brown_kg),
+            ("Heavy fuel oil, at regional storage", "RER", "kilogram", oil_kg),
+            ("Hard coal power plant", "RER", "unit", steam / (100e6 * 150_000) * 1e9),
+            ("Reservoir hydropower plant", "BR", "unit", scale * hydro_net * 8.888888889e-14),
+            ("Electricity, production mix photovoltaic, at plant", "CN", "kilowatt hour", solar * scale),
+        )
+    ]
+    air = ["air", "non-urban air or from high stacks"]
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Carbon dioxide, fossil", air, "kilogram", 0.0983 * hard + 0.101 * brown + 0.0774 * oil),
+            ("Methane, fossil", air, "kilogram", (hard + brown) * 1e-6 + oil * 3e-6),
+            ("Dinitrogen monoxide", air, "kilogram", (hard + brown) * 1.5e-6 + oil * 0.6e-6),
+            ("Nitrogen oxides", air, "kilogram", (hard + brown) * 2.5e-4 + oil * 1.5e-4),
+            ("Particulate Matter, < 2.5 um", air, "kilogram", (hard + brown) * 6e-5 + oil * 2.5e-5),
+            ("Sulfur dioxide", air, "kilogram", 2 * ((hard_kg + brown_kg) * 0.008 * 0.8 + oil_kg * 0.012)),
+            ("Methane, non-fossil", air, "kilogram", area * 0.0054),
+            ("Occupation, lake, artificial", ["natural resource", "land"], "square meter-year", area),
+            ("Water, lake", ["natural resource", "in water"], "cubic meter", evap),
+            ("Water, river", ["natural resource", "in water"], "cubic meter", open_water + tower_water),
+            ("Water", ["water", "surface water"], "cubic meter", open_water + tower_water - open_evap - tower_evap),
+            ("Water", ["air"], "cubic meter", evap + open_evap + tower_evap),
+            ("Heat, waste", ["water", "surface water"], "megajoule", water_heat),
+            ("Heat, waste", air, "megajoule", hard + brown + oil - 3.6 * steam - water_heat),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "KP",
+        "North Korea",
+        ("bp-235590fab20854f2", "bp-df766535b7bad5b9"),
+        generation,
+        high,
+        medium,
+        "Use the UN 2022 electricity and fuel estimates, with exports assigned to hydro and solar representing "
+        "the small other-renewables category. The literature disagrees on the size of historical thermal "
+        "generation, and fuel estimates should not be read as independent efficiency measurements. The helper "
+        "represents pooled domestic grid supply, not an assertion that all regional grids were interconnected. "
+        "Use regional native mining and capital proxies. Apply energy-industry stack defaults, with illustrative "
+        "sulfur, particulate, nitrogen oxide and cooling parameters in the absence of verified fleet measurements. "
+        "Estimate water and land from known reservoirs and shared use, not a generic hydro generation process. "
+        "Reservoir methane uses a mature cool-temperate screening factor, with no credit for sequestration. "
+        "The local evaporative loss is not measured. The published loss estimate is distributed across voltage "
+        "stages as a physical-loss scenario, not as a validated breakdown.",
+        [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pgl.pdf#page=35 (UN grid and fuel estimates)",
+            "https://www.38north.org/2023/03/north-koreas-energy-sector-defining-the-landscape/ (historical uncertainty)",
+            "https://iea.blob.core.windows.net/assets/2144706e-a521-4353-a9c0-2ff3b170669f/"
+            "WORLDBAL_Documentation_July2025.pdf#page=404 (estimated coal efficiency)",
+            "https://beyondparallel.csis.org/powering-the-korean-peninsula-economic-and-strategic-considerations/ "
+            "(Pyongyang canal cooling)",
+            "https://www.nknews.org/pro/north-korea-expanding-aging-coal-power-plant-in-bid-to-fix-electricity-shortages/ "
+            "(local tower evidence)",
+            "https://doi.org/10.1088/1748-9326/7/4/045802 (cooling water benchmarks)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=16 "
+            "(energy-industry combustion factors)",
+            "https://china.aiddata.org/projects/63945/ (Supung area)",
+            "https://nkinfo.unikorea.go.kr/nkp/pge/view.do?menuId=MENU_52 (shared hydro and multipurpose dams)",
+            "https://www.codil.or.kr/filebank/original/RK/OTKCRK190672/OTKCRK190672.pdf#page=198 (reservoir areas)",
+            "https://www.codil.or.kr/filebank/original/RK/OTKCRK190698/OTKCRK190698.pdf?stream=T#page=72 (Unbong area)",
+            "https://doi.org/10.1029/2022JD037095 (Khanka lake evaporation benchmark)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch07_Wetlands.pdf#page=15 "
+            "(2019 IPCC mature reservoir methane, cool temperate)",
+        ],
+    )
+
+
 def reviewed_turkmenistan_rail_grid():
     """Use Turkmen gas, distinct plant groups, and a domestic rather than export power balance."""
     gross, hydro, station_use, exports, losses = 32_600, 6, 2_464, 9_000, 3_144  # UN 2022, GWh
@@ -27279,6 +27382,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_kenya_rail_grid(),
         **reviewed_myanmar_rail_grid(),
         **reviewed_turkmenistan_rail_grid(),
+        **reviewed_dprk_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
