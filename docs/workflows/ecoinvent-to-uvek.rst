@@ -12051,6 +12051,31 @@ acid output so it does not credit or count either twice.
 `Kuipers et al., Supplement S2, rows 59, 79 and 92–96 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
 `BAT4EVER inventory workbook, 0.Cu rows 82 and 108 <https://zenodo.org/records/12724733>`_.
 
+The Chilean smelting inventory (3863) does restore two other supplies
+from the Kuipers study. The original wastewater exchange sends all
+0.00441 m³ to the Swiss unpolluted sewage service, class 3. The newer
+market model releases some of the water untreated. The scoped native
+match restores full treatment and keeps the separate river-water
+withdrawal. It does not identify the actual Chilean receiving plant.
+The 0.000906 kg anode row also returns to a generic European
+aluminium-electrolysis anode as originally modeled, instead of unbaked
+paste. The European mix is predominantly prebaked. Neither approval
+changes the sulfur dioxide exchanges, and neither needs a helper.
+`Kuipers et al., Supplement S2, rows 71 and 74 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`European Aluminium, anode and paste production, Table 3-4 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf#page=25>`_.
+
+The BAT4EVER copper sheet does not carry forward Kuipers's separate
+acid-plant product. Its other sulfuric acid purchases link to external
+suppliers, not this recovery plant. The published acid-plant table
+reports the two gas inputs, product and a direct sulfur dioxide
+release, but not gas composition, utilities or a full sulfur balance.
+The native UVEK acid producer supplies acid from secondary sulfur.
+It cannot take the two off-gas streams or stand in for their
+treatment. Leave the sulfur links open until the treatment and
+recovered product can be modeled together.
+`Kuipers et al., Supplement S2, sections S2.5, S2.6 and S2.9 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`BAT4EVER original copper workbook, 0.Cu <https://zenodo.org/records/12724733>`_.
+
 The sodium disulphite, coated graphite, Li–S electrolyte and six ammonia
 inventories reuse the existing delivered liquid nitrogen model. The
 conversion preserves the combined nitrogen mass across the five regional

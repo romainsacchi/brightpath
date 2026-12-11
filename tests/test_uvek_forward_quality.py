@@ -12071,7 +12071,6 @@ def test_swiss_tillage_keeps_hectares_and_reports_emission_differences():
         ("bp-9db1ecf407083e57", "uses the cumene route"),
         ("bp-0a9ce2359dab4bf9", "delivery of the finished monomer"),
         ("bp-5b123acae7e9a1ff", "bundles that original distribution"),
-        ("bp-3696e77f293c5503", "95 percent prebaked anodes"),
         ("bp-3b60e0bdec1aea6c", "provides no chemical-grade specification"),
         ("bp-cc43c05bc6e1c8ed", "the same solids sum to 45 percent"),
         pytest.param("bp-2beb1e580714d176", "includes delivery of the active ingredient", id="glyphosate-at-factory"),
@@ -17921,10 +17920,20 @@ def test_scoped_supplies_use_native_links_and_preserve_reference_sign(
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
-def test_perovskite_unpolluted_wastewater_preserves_only_the_reviewed_volume():
-    rule_id = "bp-c7e4264eac8d8ea6"
+@pytest.mark.parametrize(
+    "rule_id, archived_amount, target_amount",
+    [
+        pytest.param("bp-c7e4264eac8d8ea6", -2.971829333692912e-11, 2.971829333692912e-11, id="perovskite-water"),
+        pytest.param("bp-c7e4264eac8d8ea6", -0.00441, 0.00441, id="copper-smelter-water"),
+        pytest.param("bp-3696e77f293c5503", 0.000906, 0.000906, id="copper-smelter-anode"),
+    ],
+)
+def test_original_study_proxy_is_restored_only_for_the_reviewed_exchange(rule_id, archived_amount, target_amount):
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (alternative,) = uvek_quality.reviewed_native_alternatives(decision)
+    (alternative,) = [
+        item for item in uvek_quality.reviewed_native_alternatives(decision)
+        if item["exchange_match"]["amount"] == archived_amount
+    ]
     (scope,) = alternative["foregrounds"]
     keys = ("name", "reference product", "location", "unit")
     identity = dict(zip(keys, scope["identity"], strict=True))
@@ -17944,11 +17953,19 @@ def test_perovskite_unpolluted_wastewater_preserves_only_the_reviewed_volume():
     assert len(result.value.data) == 1
     exchange = result.value.data[0]["exchanges"][1]
     assert [exchange[key] for key in keys] == alternative["target_witness"]["identity"]
-    assert exchange["amount"] == -match["amount"] and demand["amount"] == match["amount"]
+    assert exchange["amount"] == target_amount and demand["amount"] == archived_amount
 
     unreviewed = InventoryDocument(data=[{**activity, "code": "other-foreground"}], context=context)
     blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
     assert not blocked.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+    if rule_id == "bp-3696e77f293c5503":
+        assert any("95 percent prebaked anodes" in issue.message for issue in blocked.report.issues)
+
+    changed_amount = {**activity, "exchanges": [activity["exchanges"][0], {**demand, "amount": 2 * archived_amount}]}
+    changed = InventoryDocument(data=[changed_amount], context=context)
+    blocked = execute_background_migration(changed, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is changed
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
