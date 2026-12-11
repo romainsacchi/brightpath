@@ -67542,15 +67542,19 @@
       }
     },
     "bp-164bcaa9029fe5af": {
-      "disposition": "reject",
-      "family": "linear versus conventional low-density polyethylene",
-      "fingerprint": "ba0696beb552c68e5f01e1bd0b56cacfe80ec5d016bbdec66a2732b61066e3d8",
-      "reason": "The source specifies linear low-density polyethylene. The UVEK dataset covers conventional LDPE, which has a different resin architecture and polymerisation route.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "evidence": [
+        "https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf#page=8 (Table 2.1 distinguishes LDPE and LLDPE)",
+        "https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?lang=en&uuid=b8c432bd-e016-4226-94db-91074f2cef9f&version=00.00.001 (European LLDPE production mix, at plant)",
+        "Exact ecoinvent 3.12 cutoff reference products and documented plant-gate or market boundaries; exact UVEK 2025 reference"
+      ],
+      "family": "LLDPE resin supply",
+      "fingerprint": "a15797f23f410acaf61aa7bbb3f226c3879619a58ab07f59f8509ba32792eae1",
+      "reason": "The rest-of-world production dataset documents an extrapolation from the European LLDPE inventory. The native PlasticsEurope supply preserves the same resin and factory-gate stage. European utilities and updated methane do not reproduce a rest-of-world production mix.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 85},"identity": ["polyethylene production, linear low density, granulate","polyethylene, linear low density, granulate","RoW","kilogram"],"inventory_sha256": "1439703fa820075161d5bbdba5fca430fd833cd8c3d006fd2904b0edb4b92620","metadata_sha256": "f9384c91a4b50889f5d8d5731ff9b9cc011c92ae113ccab25daa7a9a0ee05ee0","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 393,"production": 1,"technosphere": 16},"identity": ["Polyethylene, LDPE, granulate, at plant","Polyethylene, LDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "ced92136881164ac0c028e70e0865a3b51100c264b3a24044dea665db05d5bd3","metadata_sha256": "0f344e80de496a2c54d96d2c9334075384c335b949df81a4e645c13237e9496b","reference_outputs": [[1.0,true]]
-        }
+        "source": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":85},"identity":["polyethylene production, linear low density, granulate","polyethylene, linear low density, granulate","RoW","kilogram"],"inventory_sha256":"1439703fa820075161d5bbdba5fca430fd833cd8c3d006fd2904b0edb4b92620","metadata_sha256":"f9384c91a4b50889f5d8d5731ff9b9cc011c92ae113ccab25daa7a9a0ee05ee0","reference_outputs":[[1.0,true]]},
+        "target": {"exchange_counts":{"biosphere":391,"production":1,"technosphere":17},"identity":["Polyethylene, LLDPE, granulate, at plant","Polyethylene, LLDPE, granulate, at plant","RER","kilogram"],"inventory_sha256":"c13ce53015482096faf96a1c60f0d0076b64b71f8f3b64d31d4b84ad9b65618d","metadata_sha256":"1b223eac1e713ba34aea0d54b4c2cade5be55da9dce7001c78571d73d439a4e8","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-164ecaf55addc4c9": {
@@ -145915,15 +145919,19 @@
       }
     },
     "bp-325a629b394956d9": {
-      "disposition": "reject",
-      "family": "linear versus conventional low-density polyethylene",
-      "fingerprint": "b5c38c8a43f77349d284197a327007903f2ec3cabe59407bfde7e7e8d3e58b78",
-      "reason": "The source specifies linear low-density polyethylene. The UVEK dataset covers conventional LDPE, which has a different resin architecture and polymerisation route.",
+      "confidence": "high",
+      "disposition": "keep",
+      "evidence": [
+        "https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf#page=8 (Table 2.1 distinguishes LDPE and LLDPE)",
+        "https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?lang=en&uuid=b8c432bd-e016-4226-94db-91074f2cef9f&version=00.00.001 (European LLDPE production mix, at plant)",
+        "Exact ecoinvent 3.12 cutoff reference products and documented plant-gate or market boundaries; exact UVEK 2025 reference"
+      ],
+      "family": "LLDPE resin supply",
+      "fingerprint": "8125fcac367ecb469a41da2bde1e4a7b8818e6bb32efe871d4a0c10c0a2f76da",
+      "reason": "The European production reference and the native PlasticsEurope supply both cover LLDPE granulate at the plant gate and refer to the 2011 European production survey. Preserve kilograms. The native update uses its own methane, upstream supply and waste assumptions. No downstream resin delivery or film production is added.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 21},"identity": ["polyethylene production, linear low density, granulate","polyethylene, linear low density, granulate","RER","kilogram"],"inventory_sha256": "678f6227ccaf11ca3ecad95e08ada40e6e4531c1cef40d26ab8a3eb24f8f3bfb","metadata_sha256": "0e401b28b47f92f5c952417e85ad249b4b838105dcb7b4413b5a343757bf7d0d","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 393,"production": 1,"technosphere": 16},"identity": ["Polyethylene, LDPE, granulate, at plant","Polyethylene, LDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "ced92136881164ac0c028e70e0865a3b51100c264b3a24044dea665db05d5bd3","metadata_sha256": "0f344e80de496a2c54d96d2c9334075384c335b949df81a4e645c13237e9496b","reference_outputs": [[1.0,true]]
-        }
+        "source": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":21},"identity":["polyethylene production, linear low density, granulate","polyethylene, linear low density, granulate","RER","kilogram"],"inventory_sha256":"678f6227ccaf11ca3ecad95e08ada40e6e4531c1cef40d26ab8a3eb24f8f3bfb","metadata_sha256":"0e401b28b47f92f5c952417e85ad249b4b838105dcb7b4413b5a343757bf7d0d","reference_outputs":[[1.0,true]]},
+        "target": {"exchange_counts":{"biosphere":391,"production":1,"technosphere":17},"identity":["Polyethylene, LLDPE, granulate, at plant","Polyethylene, LLDPE, granulate, at plant","RER","kilogram"],"inventory_sha256":"c13ce53015482096faf96a1c60f0d0076b64b71f8f3b64d31d4b84ad9b65618d","metadata_sha256":"1b223eac1e713ba34aea0d54b4c2cade5be55da9dce7001c78571d73d439a4e8","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-325c741dcd89c1fa": {
@@ -526622,15 +526630,18 @@
       }
     },
     "bp-c0d29ea64f27b6d8": {
-      "disposition": "reject",
-      "family": "different construction material or service",
-      "fingerprint": "5bf4bfb29f77a019cc729856f907e98b46305d39949381d0b23dad4f8a6a9f71",
-      "reason": "The inspected ecoinvent reference supplies inert filler. The UVEK inventory supplies Disposal, concrete, 5% water, to inert material landfill. The inventories represent different materials, services or stages, so the source reference quantity has no defensible one-to-one interpretation here.",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "Scoped borrow-clay supply",
+      "fingerprint": "c7ddd033bff7ed795e36ce2f23593fbebd50903adea0717b9ce195ec86cd4737",
+      "native_alternative": [
+        {"evidence":["https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Leaching and Table B-6, separate clay fill, gravel and haul fuel)","https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 52)","https://segundameiayanacocha.com/wp-content/uploads/2021/01/Informe-0817-2020-SENACE-PE-DEAR.pdf#page=116 (Table 50, later distinction between soil liner and ordinary fill)","https://zenodo.org/records/24278693 (CLIC 4539, publication 6740, exact exchange 43)"],"exchange_match":{"amount":166.8470771857468,"comment":null},"foregrounds":[{"code":"rawclic-reviewed-0215","identity":["mining, concentration, production and refining of gold","gold, refined","PE","kilogram"]}],"reason":"The Yanacocha study specifies a clay liner taken from on-site borrow areas and inventories gravel and haul fuel separately. The archived generic filler mass reconciles to the clay fill figure using the same workbook scaling as the liners. Link only the exact fill entry to native clay extraction. The Swiss clay operation supplies the raw material at the mine gate. It does not reconstruct local extraction methods, finished pad service, compaction or material haul. Preserve the workbook amount and do not apply the decision to other fillers.","target_witness":{"exchange_counts":{"biosphere":5,"production":1,"technosphere":2},"identity":["Clay, at mine","Clay, at mine","CH","kilogram"],"inventory_sha256":"0993e953439048ae41c9db8208e1ead9abb8309ad22158e141c824df54612006","metadata_sha256":"15038bb631ea472b24487f2f21fb3f97dab40ce3601636131dfabc5d44dda9a3","reference_outputs":[[1.0,true]]}}
+      ],
+      "reason": "The inspected ecoinvent reference supplies inert filler. The UVEK inventory supplies Disposal, concrete, 5% water, to inert material landfill. The inventories represent different materials, services or stages, so the source reference quantity has no defensible one-to-one interpretation here. The default disposal process remains blocked.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for inert filler","inert filler","GLO","kilogram"],"inventory_sha256": "1a78d652294ab07104df0bc8288fa22fdabd43163a801af89297907017f0f144","metadata_sha256": "baddbed7d386259fa86e7921b6edee35bbeb38912b0dd04d648cd389f404b506","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"production": 1},"identity": ["Disposal, concrete, 5% water, to inert material landfill","Disposal, concrete, 5% water, to inert material landfill","GLO","kilogram"],"inventory_sha256": "d7a73857b83410a5c856675afb4bebfb45b3e95d1fdccdab0848e89509a6ffae","metadata_sha256": "b76c4fecf75cd194dff901e87ef6caf20b6cab9193537f285799ff3689a1a6c5","reference_outputs": [[1.0,true]]
-        }
+        "source": {"exchange_counts":{"production":1,"technosphere":5},"identity":["market for inert filler","inert filler","GLO","kilogram"],"inventory_sha256":"1a78d652294ab07104df0bc8288fa22fdabd43163a801af89297907017f0f144","metadata_sha256":"baddbed7d386259fa86e7921b6edee35bbeb38912b0dd04d648cd389f404b506","reference_outputs":[[1.0,true]]},
+        "target": {"exchange_counts":{"production":1},"identity":["Disposal, concrete, 5% water, to inert material landfill","Disposal, concrete, 5% water, to inert material landfill","GLO","kilogram"],"inventory_sha256":"d7a73857b83410a5c856675afb4bebfb45b3e95d1fdccdab0848e89509a6ffae","metadata_sha256":"b76c4fecf75cd194dff901e87ef6caf20b6cab9193537f285799ff3689a1a6c5","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-c0d2d002d9472b5e": {
@@ -547290,15 +547301,19 @@
       }
     },
     "bp-c919019013298815": {
-      "disposition": "reject",
-      "family": "linear versus conventional low-density polyethylene",
-      "fingerprint": "abd4fa3d66561a90ea054f6c0053e21ed3a4ab034c29bf0df3f1d0f1ee8a2859",
-      "reason": "The source specifies linear low-density polyethylene. The UVEK dataset covers conventional LDPE, which has a different resin architecture and polymerisation route.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "evidence": [
+        "https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf#page=8 (Table 2.1 distinguishes LDPE and LLDPE)",
+        "https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?lang=en&uuid=b8c432bd-e016-4226-94db-91074f2cef9f&version=00.00.001 (European LLDPE production mix, at plant)",
+        "Exact ecoinvent 3.12 cutoff reference products and documented plant-gate or market boundaries; exact UVEK 2025 reference"
+      ],
+      "family": "LLDPE resin supply",
+      "fingerprint": "608d8e3095d542ae9592abb608bad58ab2bdbdca3325ee8597c95ccec44d115f",
+      "reason": "The US production dataset states that it extrapolates European LLDPE production. Use the native plastics inventory on the same virgin granulate kilogram and factory-gate basis. The native European upstream mix is a proxy, not an independently measured US supply.",
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 22,"production": 1,"technosphere": 17},"identity": ["polyethylene production, linear low density, granulate","polyethylene, linear low density, granulate","US","kilogram"],"inventory_sha256": "8cdad6cb96883ff2c8fe4ee41faf859d480d9be3c0c4398ff067a2c01e5fb7e8","metadata_sha256": "53830ea98448913ee2f7deff20a52ff345f91d8826ca50b7b9291fc55d567fd9","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 393,"production": 1,"technosphere": 16},"identity": ["Polyethylene, LDPE, granulate, at plant","Polyethylene, LDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "ced92136881164ac0c028e70e0865a3b51100c264b3a24044dea665db05d5bd3","metadata_sha256": "0f344e80de496a2c54d96d2c9334075384c335b949df81a4e645c13237e9496b","reference_outputs": [[1.0,true]]
-        }
+        "source": {"exchange_counts":{"biosphere":22,"production":1,"technosphere":17},"identity":["polyethylene production, linear low density, granulate","polyethylene, linear low density, granulate","US","kilogram"],"inventory_sha256":"8cdad6cb96883ff2c8fe4ee41faf859d480d9be3c0c4398ff067a2c01e5fb7e8","metadata_sha256":"53830ea98448913ee2f7deff20a52ff345f91d8826ca50b7b9291fc55d567fd9","reference_outputs":[[1.0,true]]},
+        "target": {"exchange_counts":{"biosphere":391,"production":1,"technosphere":17},"identity":["Polyethylene, LLDPE, granulate, at plant","Polyethylene, LLDPE, granulate, at plant","RER","kilogram"],"inventory_sha256":"c13ce53015482096faf96a1c60f0d0076b64b71f8f3b64d31d4b84ad9b65618d","metadata_sha256":"1b223eac1e713ba34aea0d54b4c2cade5be55da9dce7001c78571d73d439a4e8","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-c91a8f6500aaecb3": {
@@ -654409,15 +654424,21 @@
       }
     },
     "bp-f012209793741f3e": {
-      "disposition": "reject",
-      "family": "linear versus conventional low-density polyethylene",
-      "fingerprint": "97eda1d593d9cea33d5b6749114cab73399a6f65bf6c98b31a7b2b2a6fdf037e",
-      "reason": "The source specifies linear low-density polyethylene. The UVEK dataset covers conventional LDPE, which has a different resin architecture and polymerisation route.",
+      "confidence": "medium",
+      "disposition": "keep",
+      "evidence": [
+        "https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf#page=8 (Table 2.1 distinguishes LDPE and LLDPE)",
+        "https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?lang=en&uuid=b8c432bd-e016-4226-94db-91074f2cef9f&version=00.00.001 (European LLDPE production mix, at plant)",
+        "Exact ecoinvent 3.12 cutoff reference products and documented plant-gate or market boundaries; exact UVEK 2025 reference",
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Tables B-6 and B-7, LLDPE sheet dimensions)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 51 and 56, distinct LLDPE granulate amounts)"
+      ],
+      "family": "LLDPE resin supply",
+      "fingerprint": "4809bbcfb44bb1fe6c48b256d424b390af7ae6d2fcec30b34397976628a0c501",
+      "reason": "The global market delivers virgin LLDPE granulate. The native European LLDPE supply produces the same resin at the plant gate. Preserve the recorded kilograms. This is a geographic production proxy without finished-resin delivery or conversion of the granulate to film. Do not substitute conventional LDPE.",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for polyethylene, linear low density, granulate","polyethylene, linear low density, granulate","GLO","kilogram"],"inventory_sha256": "45b6774738a658cde0a80a72a6c1bf0c92320449dfb61f3e88fa2072e287b162","metadata_sha256": "543ae30ea56b7726cf9f976bf608518489b394576cbe7fcc0920eb89ac8170e9","reference_outputs": [[1.0,true]]
-        },
-        "target": {"exchange_counts": {"biosphere": 393,"production": 1,"technosphere": 16},"identity": ["Polyethylene, LDPE, granulate, at plant","Polyethylene, LDPE, granulate, at plant","RER","kilogram"],"inventory_sha256": "ced92136881164ac0c028e70e0865a3b51100c264b3a24044dea665db05d5bd3","metadata_sha256": "0f344e80de496a2c54d96d2c9334075384c335b949df81a4e645c13237e9496b","reference_outputs": [[1.0,true]]
-        }
+        "source": {"exchange_counts":{"production":1,"technosphere":6},"identity":["market for polyethylene, linear low density, granulate","polyethylene, linear low density, granulate","GLO","kilogram"],"inventory_sha256":"45b6774738a658cde0a80a72a6c1bf0c92320449dfb61f3e88fa2072e287b162","metadata_sha256":"543ae30ea56b7726cf9f976bf608518489b394576cbe7fcc0920eb89ac8170e9","reference_outputs":[[1.0,true]]},
+        "target": {"exchange_counts":{"biosphere":391,"production":1,"technosphere":17},"identity":["Polyethylene, LLDPE, granulate, at plant","Polyethylene, LLDPE, granulate, at plant","RER","kilogram"],"inventory_sha256":"c13ce53015482096faf96a1c60f0d0076b64b71f8f3b64d31d4b84ad9b65618d","metadata_sha256":"1b223eac1e713ba34aea0d54b4c2cade5be55da9dce7001c78571d73d439a4e8","reference_outputs":[[1.0,true]]}
       }
     },
     "bp-f0133704b3c2a920": {

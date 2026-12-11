@@ -19507,10 +19507,32 @@ conversion retains 479.69 kg per kg of gold from leaching, distinct from
 the acid-water quicklime and from hydrated lime for backfill. The Swiss
 plant-gate proxy uses its own production model and excludes finished
 lime delivery.
+
+The pad and pool record two separate layers of linear low-density
+polyethylene (LLDPE). Both archived quantities reproduce the sheet areas
+and thicknesses at a resin density of 925 kg/m³, after applying the
+workbook's common division by 50 and gold allocation. Keep the recorded
+kilograms, use the native European LLDPE resin and do not substitute
+conventional LDPE. This supplies granulate at the plant gate, not finished
+geomembrane production, installation or delivery to Peru. The factor of
+50 is reproducible from the workbook but its physical basis is still open.
+The separate pad fill uses the same scaling. The original study names clay
+from borrow pits separately from washed gravel. Use native clay extraction
+for the exact fill purchase and leave the separate gravel, haul fuel and
+pad machinery untouched. The native Swiss clay is a raw-material proxy,
+not a compacted liner or a site-specific quarry.
+
+Three LLDPE production references also use the native European resin.
+The European source and UVEK share the PlasticsEurope survey. The US and
+rest-of-world source inventories extrapolate from that survey already.
+The native model uses its own upstream and methane assumptions and does
+not represent independently measured US or rest-of-world production.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit rows 11 and 61 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `González-Campo et al., Tables 1 and 2 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_,
 `Ingwersen, Appendix B, Mine Vehicle Model and Tables B-1–B-6, B-12, B-13, B-20 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
 `Swiss road and non-road inventories, excavator manufacture and operation <https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89>`_,
+`Swiss plastics inventory, Table 2.1, separate LDPE and LLDPE supplies <https://esu-services.ch/fileadmin/download/ulrich-2026-FOEN-LCI%20of%20plastics.pdf#page=8>`_,
+`PlasticsEurope LLDPE production and reference product <https://plasticseurope.lca-data.com/datasetdetail/process.xhtml?lang=en&uuid=b8c432bd-e016-4226-94db-91074f2cef9f&version=00.00.001>`_,
 `Buenaventura, 2005 Form 20-F, China Linda <https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm>`_,
 `Yanacocha mine assessment, China Linda lime <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139>`_.
 

@@ -5170,6 +5170,64 @@ def test_yanacocha_extraction_reuses_equipment_supply_without_changing_fuel_ener
     assert not audit.execute_background_migration(extra, audit.TARGET, provider, audit.POLICY).succeeded
 
 
+def test_yanacocha_liner_resin_and_borrow_clay_keep_separate_masses():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    filler_rule = decisions["bp-c0d29ea64f27b6d8"]
+    (alternative,) = audit.reviewed_native_alternatives(filler_rule)
+    (reviewed_owner,) = alternative["foregrounds"]
+    identity = dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True))
+    filler = dict(zip(audit.FIELDS, filler_rule["witnesses"]["source"]["identity"], strict=True))
+    resin = dict(zip(audit.FIELDS, decisions["bp-f012209793741f3e"]["witnesses"]["source"]["identity"], strict=True))
+    dataset = {
+        **identity,
+        "code": reviewed_owner["code"],
+        "exchanges": [
+            {**identity, "type": "production", "amount": 1},
+            {**resin, "type": "technosphere", "amount": 0.810251118583283},
+            {**filler, "type": "technosphere", **alternative["exchange_match"]},
+            {**resin, "type": "technosphere", "amount": 0.01987044409859003},
+        ],
+    }
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document([dataset], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and doc.data == [dataset]
+    assert [(e["name"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
+        ("Polyethylene, LLDPE, granulate, at plant", 0.810251118583283),
+        ("Clay, at mine", 166.8470771857468),
+        ("Polyethylene, LLDPE, granulate, at plant", 0.01987044409859003),
+    ]
+    outside = audit.document([{**dataset, "code": "another-filler-use"}], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
+def test_lldpe_production_references_do_not_fall_back_to_conventional_ldpe():
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    identities = [
+        dict(zip(audit.FIELDS, decisions[rule_id]["witnesses"]["source"]["identity"], strict=True))
+        for rule_id in ("bp-325a629b394956d9", "bp-164bcaa9029fe5af", "bp-c919019013298815")
+    ]
+    assert {identity["location"] for identity in identities} == {"RER", "RoW", "US"}
+    dataset = {
+        **audit.FOREGROUND,
+        "exchanges": [
+            {**audit.FOREGROUND, "type": "production", "amount": 1},
+            *[{**identity, "type": "technosphere", "amount": n} for n, identity in enumerate(identities, 1)],
+        ],
+    }
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    doc = audit.document([dataset], context)
+    result = audit.execute_background_migration(doc, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert result.succeeded and doc.data == [dataset]
+    linked = result.value.data[0]["exchanges"][1:]
+    assert [e["amount"] for e in linked] == [1, 2, 3]
+    assert {audit._identity(e) for e in linked} == {
+        ("Polyethylene, LLDPE, granulate, at plant",) * 2 + ("RER", "kilogram")
+    }
+
+
 def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     rule_id = "bp-2c31977a8dd582df"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
