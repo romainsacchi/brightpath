@@ -23888,6 +23888,35 @@ powder composition or origin.
 `ZZG-522 mineral press specifications <https://www.briquette-machine.com/Mineral-Powder-Briquetting-Press-Machine.html>`__,
 `Steelmaking pellet trial, CN1035017C <https://patents.google.com/patent/CN1035017C/en>`__.
 
+The Shandong silicomanganese purchase still needs an alloy supplier.
+The Yongzhou expansion identifies grade 6818 and lists 4 kWh of
+electricity and 0.04 kg of electrode paste per kilogram of alloy.
+The expansion's purchase table lists 2.25 kg of ore in place of
+the existing ore and manganese-rich slag mix. The combined furnace
+balance for the expanded site lists 1.46 kg of ore and 1.00 kg of
+sinter per kilogram of alloy, and the report describes using furnace
+gas for sintering. These tables cover different boundaries. Do not
+add the full ore purchase to the furnace's sinter input or count the
+recovered gas as purchased fuel.
+
+The 2022 Gabon plant study separates sintering and smelting. Its
+midpoints imply around 4.46 kWh of plant electricity and 2.31 kg of
+reported direct fossil CO₂ per kilogram of alloy, including sintering.
+The partial screen uses the published charge quantities and native
+UVEK concentrate, silica, dolomite, coke and diesel. It charges the
+ore fines with native concentrate, without reusing the original
+study's ecoinvent mining data or its convention of burden-free fines.
+The climate score goes from about 3.03 to 6.02 kg CO₂-equivalent per
+kilogram when the Brazilian reservoir power proxy is replaced with
+Chinese grid power. This varies the power supply only and is neither
+a full Gabon assessment nor a Chinese furnace inventory. Paste supply,
+slag and sludge handling, freight, process water and direct pollutants
+other than CO₂ are outside the screen. The two plants are useful
+separate cases. For a Chinese helper, reconcile the sinter and gas
+balance and verify paste manufacture and residue handling first.
+`Gabon plant study, supplementary Tables 2 and 3 and Text 3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344926000820-mmc1.pdf>`__,
+`Yongzhou plant assessment, Table 4.2-4 and sections 4.3 and 4.4 <https://www.yzcity.gov.cn/hbj/031002/202308/b5b42d7eda1e4892ae2a32781e22b7d5/files/a4638f2cf13b41e4b7a2c00ef9e4efe7.pdf#page=80>`__.
+
 The Crofer-type interconnect alloy reuses commodity metallurgical silicon
 for a minor alloying addition. The Francini electric motor reuses
 secondary copper cathode and keeps separate wire drawing. The SHIFT6m

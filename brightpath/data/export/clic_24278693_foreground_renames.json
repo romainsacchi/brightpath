@@ -4753,11 +4753,14 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Ma et al. Table S2 gives 4.21 kg of silicomanganese per 0.61 t billet. The two preceding ferromanganese masses also match independently. The archived manganese(III) oxide row is on the same mass basis but represents a different material. Require a silicomanganese alloy supply and do not change either ferromanganese input.",
+      "basis": "Ma et al. Table S2 gives 4.21 kg of silicomanganese per 0.61 t billet. The two preceding ferromanganese masses also match independently. The archived manganese(III) oxide row is on the same mass basis but represents a different material. The published Gabon inventory supplies furnace and sinter ranges but not all air emissions or an independently reusable mining inventory. The Yongzhou expansion identifies a Chinese ore-fed furnace and its separate sinter stage, but project-wide balance and specific consumption cover different process boundaries. Neither supplies a complete UVEK route for unbaked electrode paste and furnace residues. Keep the archived mass and both ferromanganese inputs unchanged. Do not substitute an oxide or combine the two plants into an apparent measured supply.",
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 71)",
-        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 10)"
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 10)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344926000820-mmc1.pdf (Gabon 2022, Supplementary Tables 2 and 3, Text 3)",
+        "https://www.yzcity.gov.cn/hbj/031002/202308/b5b42d7eda1e4892ae2a32781e22b7d5/files/a4638f2cf13b41e4b7a2c00ef9e4efe7.pdf#page=80 (Yongzhou, Table 4.2-4 and section 4.4.2)",
+        "https://link.springer.com/article/10.1007/s11663-018-1358-9 (Figure 3, industrial furnace and separate slag, metal and dust streams)"
       ],
       "links": [
         {
