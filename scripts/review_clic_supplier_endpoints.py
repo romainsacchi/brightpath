@@ -18998,6 +18998,8 @@ def reviewed_clic_endpoints():
         ("bp-02ead287df03be41", "medium", "GLO"),
         ("bp-b3e23ebebfd0a834", "high", "CH"),
         ("bp-e6810cfd3a5725a7", "medium", "CH"),
+        ("bp-cb9ed72249c94daa", "high", "CH"),
+        ("bp-7b5fb8000198589b", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23454,6 +23456,118 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_sudan_rail_grid():
+    """Use the pre-war public grid and distinguish reservoir and cooling water."""
+    hydro, solar, egypt, ethiopia = 11_804, 126, 506.7, 881.9  # GWh
+    # Nearly all bagasse generation is captive; include a small sugar-mill grid export.
+    bagasse_gwh, captive_bagasse = 15, 92
+    captive_fossil = 4_842 - 4_735 - captive_bagasse
+    fossil_gwh = 4_735 - bagasse_gwh - 740  # assume station own use is incurred by fossil steam and turbines
+    fossil_share = 1 - captive_fossil / (4_842 - bagasse_gwh - captive_bagasse)
+    high = 1 / (1 - 0.05)
+    medium = (1 / (1 - 0.06)) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+    # Subtract the small separately supplied Renk export using the same load scenario as the Renk helper.
+    scale = high / fsum((hydro, solar, egypt, ethiopia, fossil_gwh, bagasse_gwh, -8.76))
+    hydro -= 8.76
+    crude, diesel, hfo, petcoke = (scale * fossil_share * tj for tj in (12_948, 8_931, 16_369, 8_775))
+    fossil = fsum((crude, diesel, hfo, petcoke))
+    # Merowe net evaporation, plus half of Roseires, Khashm and Upper Atbara/Setit:
+    # this is an explicit multipurpose allocation scenario, not measured allocation.
+    hydro_evap = scale * (1_540 + 0.5 * (700 + 600 + 330)) * hydro / 11_804
+    hydro_land = scale * (690.15 + 0.5 * (248.2 + 315 + 241.55)) * hydro / 11_804
+    # NREL's recirculating oil-steam benchmark, with steam share proxied by non-gasoil fuel.
+    steam_kwh = scale * fossil_gwh * (1 - diesel / fossil)
+    withdraw, cooling_evap = (steam_kwh * gallons * 3.785411784e-6 for gallons in (1_203, 826))
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Electricity, high voltage, at grid", "EG", "kilowatt hour", scale * egypt),
+            ("Electricity, high voltage, at grid", "ET", "kilowatt hour", scale * ethiopia),
+            ("Electricity, production mix photovoltaic, at plant", "ZA", "kilowatt hour", scale * solar),
+            ("Electricity, bagasse, sugarcane, at fermentation plant", "BR", "kilowatt hour", scale * bagasse_gwh),
+            ("Reservoir hydropower plant", "BR", "unit", scale * hydro * 8.888888889e-14),
+            ("Crude oil, at production onshore", "EG", "kilogram", crude / 42.3),
+            ("Diesel, at regional storage", "RER", "kilogram", diesel / 43.0),
+            ("Heavy fuel oil, at regional storage", "RER", "kilogram", hfo / 40.4),
+            ("Petroleum coke, at refinery", "RER", "kilogram", petcoke / 32.5),
+            ("Oil power plant 500MW", "RER", "unit", scale * fossil_gwh / (500_000 * 150_000)),
+        )
+    ]
+    air = ["air", "non-urban air or from high stacks"]
+    co2 = fsum(mj * factor for mj, factor in zip((crude, diesel, hfo, petcoke), (0.0733, 0.0741, 0.0774, 0.0975)))
+    # Keep the native tropical stress-test factors for reservoir gases, but replace native
+    # area and evaporation. Do not introduce a humid-climate native reservoir operation dataset.
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, lake", ["natural resource", "in water"], "cubic meter", hydro_evap),
+            ("Water, river", ["natural resource", "in water"], "cubic meter", withdraw),
+            ("Water", ["water", "surface water"], "cubic meter", withdraw - cooling_evap),
+            ("Water", ["air"], "cubic meter", hydro_evap + cooling_evap),
+            ("Occupation, lake, artificial", ["natural resource", "land"], "square meter-year", hydro_land),
+            (
+                "Energy, potential (in hydropower reservoir), converted",
+                ["natural resource", "in water"],
+                "megajoule",
+                scale * hydro * 3.79,
+            ),
+            ("Heat, waste", air, "megajoule", fossil - scale * fossil_gwh * 3.6),
+            *(
+                (name, air, "kilogram", amount)
+                for name, amount in (
+                    ("Carbon dioxide, from soil or biomass stock", scale * hydro * 0.03085106322),
+                    ("Methane, non-fossil", scale * hydro * 0.000556068375),
+                    ("Carbon dioxide, fossil", co2),
+                    ("Methane, fossil", fossil * 3e-6),
+                    ("Dinitrogen monoxide", fossil * 0.6e-6),
+                    ("Nitrogen oxides", fossil * 1.5e-4),
+                    ("Particulate Matter, < 2.5 um", fossil * 1.5e-5),
+                    ("Sulfur dioxide", 2 * (crude / 42.3 * 0.006 + hfo / 40.4 * 0.024 + petcoke / 32.5 * 0.03)),
+                )
+            ),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "SD",
+        "Sudan",
+        ("bp-cb9ed72249c94daa", "bp-7b5fb8000198589b"),
+        generation,
+        high,
+        medium,
+        "Use the 2022 pre-war public grid, including both EAPP imports, excluding captive generation and the "
+        "small Renk export. Use UN fuel-specific energy inputs and remove captive generation and station own "
+        "use before weighting delivered electricity. The bagasse export is a small scenario, not an annual "
+        "meter reading. Fuel supply, sulphur and stack factors are proxies, not individual plant inventories. "
+        "Use separate native reservoir capital with locally estimated water and land occupation. Attribute "
+        "Merowe's net evaporation and half the estimated Roseires, Khashm and Upper Atbara/Setit evaporation "
+        "to electricity as a multipurpose scenario. Leave Sennar and Jebel Aulia impoundment to the original "
+        "non-electric uses. Reservoir gas factors are native tropical proxies, not measurements. Estimate "
+        "separate fresh-water cooling from a steam tower benchmark informed by the Um Dabakir cooling towers. "
+        "Use historical physical transmission and distribution benchmarks rather than including reported "
+        "commercial losses as waste heat.",
+        [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/prt.pdf#page=30 (UN fuel and output balance)",
+            "https://wearevuka.com/wp-content/uploads/2025/06/14h45-James-Wahogo.pdf#page=5 (EAPP 2022 imports)",
+            "https://doi.org/10.1002/eng2.13116 (sugar-mill cogeneration and the small Assalaya export)",
+            "https://nilebasin.org/sites/default/files/2023-09/"
+            "Nile%2520Basin%2520Water%2520Resources%2520Atlas_chapter%25207.pdf#page=7 (Merowe net evaporation)",
+            "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/f/680/files/2024/07/"
+            "Khalifa_et_al_2023_JH.pdf#page=9 (Table 3, Roseires and Khashm losses and areas)",
+            "https://www.researchgate.net/publication/334468419_Estimation_of_evaporation_losses_from_water_bodies"
+            "_in_the_Sudan_and_Ethiopia (Table 5 reservoir areas and Upper Atbara/Setit evaporation)",
+            "https://tender.sd/company/21 (Sudan thermal generation company cooling tower tender, 8/2023)",
+            "https://www.nrel.gov/docs/fy17osti/67067.pdf#page=50 (oil-steam recirculating cooling benchmark)",
+            "https://documents.worldbank.org/curated/en/486961588608080192/pdf/From-Subsidy-to-"
+            "Sustainability-Diagnostic-Review-of-Sudan-Electricity-Sector.pdf#page=54 (technical distribution loss)",
+            "https://documents1.worldbank.org/curated/en/178091626330795606/pdf/"
+            "Concept-Project-Information-Document-PID-Sudan-Energy-Transition-and-Access-Project-P176711.pdf#page=5 "
+            "(transmission loss benchmark)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf "
+            "(fuel-specific CO2 and default stationary-combustion factors)",
+        ],
+    )
+
+
 def reviewed_south_sudan_rail_grid():
     """Model Juba's bulk supply and Renk's separate cross-border connection."""
     juba, renk = 128, 2 * 8_760 * 0.5 / 1_000  # GWh; Renk uses a half-year equivalent at the reported load
@@ -26566,6 +26680,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_lebanon_rail_grid(),
         **reviewed_mongolia_rail_grid(),
         **reviewed_south_sudan_rail_grid(),
+        **reviewed_sudan_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

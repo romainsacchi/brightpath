@@ -343970,14 +343970,91 @@
       }
     },
     "bp-7b5fb8000198589b": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "73c0e824c81313a9c8dbc8b58d5590818c5d67a0e0b5ab3bc6716e7d084cdace",
-      "reason": "The source supplies the SD consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "a52003f5eba4da1d015434c8a2e0455739525b9e18ff827e2d29558f30674060",
+      "reason": "The source supplies the SD consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/prt.pdf#page=30 (UN fuel and output balance)",
+            "https://wearevuka.com/wp-content/uploads/2025/06/14h45-James-Wahogo.pdf#page=5 (EAPP 2022 imports)",
+            "https://doi.org/10.1002/eng2.13116 (sugar-mill cogeneration and the small Assalaya export)",
+            "https://nilebasin.org/sites/default/files/2023-09/Nile%2520Basin%2520Water%2520Resources%2520Atlas_chapter%25207.pdf#page=7 (Merowe net evaporation)",
+            "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/f/680/files/2024/07/Khalifa_et_al_2023_JH.pdf#page=9 (Table 3, Roseires and Khashm losses and areas)",
+            "https://www.researchgate.net/publication/334468419_Estimation_of_evaporation_losses_from_water_bodies_in_the_Sudan_and_Ethiopia (Table 5 reservoir areas and Upper Atbara/Setit evaporation)",
+            "https://tender.sd/company/21 (Sudan thermal generation company cooling tower tender, 8/2023)",
+            "https://www.nrel.gov/docs/fy17osti/67067.pdf#page=50 (oil-steam recirculating cooling benchmark)",
+            "https://documents.worldbank.org/curated/en/486961588608080192/pdf/From-Subsidy-to-Sustainability-Diagnostic-Review-of-Sudan-Electricity-Sector.pdf#page=54 (technical distribution loss)",
+            "https://documents1.worldbank.org/curated/en/178091626330795606/pdf/Concept-Project-Information-Document-PID-Sudan-Energy-Transition-and-Access-Project-P176711.pdf#page=5 (transmission loss benchmark)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (fuel-specific CO2 and default stationary-combustion factors)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.372211982925193e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "64078a2c4b46bddddf8a105949f2babb9e490ccd9b5c83669558877cfd314e0d",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the 2022 pre-war public grid, including both EAPP imports, excluding captive generation and the small Renk export. Use UN fuel-specific energy inputs and remove captive generation and station own use before weighting delivered electricity. The bagasse export is a small scenario, not an annual meter reading. Fuel supply, sulphur and stack factors are proxies, not individual plant inventories. Use separate native reservoir capital with locally estimated water and land occupation. Attribute Merowe's net evaporation and half the estimated Roseires, Khashm and Upper Atbara/Setit evaporation to electricity as a multipurpose scenario. Leave Sennar and Jebel Aulia impoundment to the original non-electric uses. Reservoir gas factors are native tropical proxies, not measurements. Estimate separate fresh-water cooling from a steam tower benchmark informed by the Um Dabakir cooling towers. Use historical physical transmission and distribution benchmarks rather than including reported commercial losses as waste heat. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-sd-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","SD","kilowatt hour"],"inventory_sha256": "b6804782b5e955e4dfd7c37b4dee8257066df73158337d04181a4c77f3e4f5ed","metadata_sha256": "99e033fcf5637bc4bffa8107beff6d6e48a113fee05f5cdd32b74242cd7c46c1","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "SD",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b6804782b5e955e4dfd7c37b4dee8257066df73158337d04181a4c77f3e4f5ed",
+          "metadata_sha256": "99e033fcf5637bc4bffa8107beff6d6e48a113fee05f5cdd32b74242cd7c46c1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -550507,14 +550584,91 @@
       }
     },
     "bp-cb9ed72249c94daa": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "92eb6f792fad02324f7df8e46bfe55a4d1c32b582eb063432a6c705b20da614a",
-      "reason": "The source supplies the SD consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "aa8ac5fa7d498f5ec6acc107ecf0419d5ae09227894378f5dae5f7682ca8d642",
+      "reason": "The source supplies the SD consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/prt.pdf#page=30 (UN fuel and output balance)",
+            "https://wearevuka.com/wp-content/uploads/2025/06/14h45-James-Wahogo.pdf#page=5 (EAPP 2022 imports)",
+            "https://doi.org/10.1002/eng2.13116 (sugar-mill cogeneration and the small Assalaya export)",
+            "https://nilebasin.org/sites/default/files/2023-09/Nile%2520Basin%2520Water%2520Resources%2520Atlas_chapter%25207.pdf#page=7 (Merowe net evaporation)",
+            "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/f/680/files/2024/07/Khalifa_et_al_2023_JH.pdf#page=9 (Table 3, Roseires and Khashm losses and areas)",
+            "https://www.researchgate.net/publication/334468419_Estimation_of_evaporation_losses_from_water_bodies_in_the_Sudan_and_Ethiopia (Table 5 reservoir areas and Upper Atbara/Setit evaporation)",
+            "https://tender.sd/company/21 (Sudan thermal generation company cooling tower tender, 8/2023)",
+            "https://www.nrel.gov/docs/fy17osti/67067.pdf#page=50 (oil-steam recirculating cooling benchmark)",
+            "https://documents.worldbank.org/curated/en/486961588608080192/pdf/From-Subsidy-to-Sustainability-Diagnostic-Review-of-Sudan-Electricity-Sector.pdf#page=54 (technical distribution loss)",
+            "https://documents1.worldbank.org/curated/en/178091626330795606/pdf/Concept-Project-Information-Document-PID-Sudan-Energy-Transition-and-Access-Project-P176711.pdf#page=5 (transmission loss benchmark)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (fuel-specific CO2 and default stationary-combustion factors)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 9.104810596719904e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "92eb110174d5041efbdbb557aa857a1ca58fd68c8c10de5cecd3156e795520b6",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the 2022 pre-war public grid, including both EAPP imports, excluding captive generation and the small Renk export. Use UN fuel-specific energy inputs and remove captive generation and station own use before weighting delivered electricity. The bagasse export is a small scenario, not an annual meter reading. Fuel supply, sulphur and stack factors are proxies, not individual plant inventories. Use separate native reservoir capital with locally estimated water and land occupation. Attribute Merowe's net evaporation and half the estimated Roseires, Khashm and Upper Atbara/Setit evaporation to electricity as a multipurpose scenario. Leave Sennar and Jebel Aulia impoundment to the original non-electric uses. Reservoir gas factors are native tropical proxies, not measurements. Estimate separate fresh-water cooling from a steam tower benchmark informed by the Um Dabakir cooling towers. Use historical physical transmission and distribution benchmarks rather than including reported commercial losses as waste heat. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-sd-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 5},"identity": ["market for electricity, high voltage","electricity, high voltage","SD","kilowatt hour"],"inventory_sha256": "0000640e4d8e5db11b9d4bf7a79adc09b5dd76ba2aacabf7bb2e7b1631129c48","metadata_sha256": "7a20c3c60311d4658aa51d82f84a40f3d7f5af6e286e19dab9f844c25aeb2d8b","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "SD",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "0000640e4d8e5db11b9d4bf7a79adc09b5dd76ba2aacabf7bb2e7b1631129c48",
+          "metadata_sha256": "7a20c3c60311d4658aa51d82f84a40f3d7f5af6e286e19dab9f844c25aeb2d8b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

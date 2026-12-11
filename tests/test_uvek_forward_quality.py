@@ -9932,6 +9932,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_rail_grid_pairs,
         reviewed_republic_of_the_congo_rail_grid,
         reviewed_south_sudan_rail_grid,
+        reviewed_sudan_rail_grid,
         reviewed_sri_lanka_rail_grid,
     )
 
@@ -9949,6 +9950,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_lebanon_rail_grid(),
         **reviewed_mongolia_rail_grid(),
         **reviewed_south_sudan_rail_grid(),
+        **reviewed_sudan_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -10020,6 +10022,23 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "SD":
+            imports = {
+                x["location"]: x["amount"]
+                for x in recipe["inputs"]
+                if x.get("name") == "Electricity, high voltage, at grid"
+            }
+            assert imports.keys() == {"EG", "ET"}
+            assert imports["ET"] / imports["EG"] == pytest.approx(881.9 / 506.7)
+            water = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere" and x["name"].startswith("Water")
+            }
+            lake = water["Water, lake", ("natural resource", "in water")]
+            river = water["Water, river", ("natural resource", "in water")]
+            assert lake > 0.1 and river > 0
+            assert water["Water", ("air",)] + water["Water", ("water", "surface water")] == pytest.approx(lake + river)
         elif recipe["location"] == "SS":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"]}
             assert "Diesel, at regional storage" not in inputs
