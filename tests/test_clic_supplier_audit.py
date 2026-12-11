@@ -3205,11 +3205,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4583,
             6784,
-            [4, 10, 12, 13, 16],
+            [4, 10, 13, 16],
             [
                 "precipitator dust ball",
                 "silicomanganese",
-                "light-burned magnesia balls",
                 "steelmaking electrode",
                 "protective slag",
             ],
@@ -3779,6 +3778,53 @@ def test_kuipers_tailings_keep_the_published_impoundment_and_amounts(rule_id, am
         outside = audit.document([changed], context)
         blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
         assert not blocked.succeeded and blocked.value is outside
+
+
+def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
+    rule_id = "bp-2c31977a8dd582df"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    resource = audit.load_uvek_technosphere_resource()
+    (scope,) = [
+        entry
+        for entry in audit.reviewed_recipe_alternatives(decision)
+        if entry["recipe_id"] == "clic-shandong-light-burned-magnesia-balls"
+    ]
+    (owner,) = scope["foregrounds"]
+    recipe_id = scope["recipe_id"]
+    recipe = resource["recipes"][recipe_id]
+    assert decision["confidence"] == "medium"
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert recipe["reference product"] == "light-burned magnesia balls"
+    assert [(e["name"], e["amount"]) for e in recipe["inputs"]] == [
+        ("Magnesium oxide, at plant", 1.0),
+        ("Electricity, medium voltage, at grid", 70 / 3000),
+    ]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    purchase = {
+        **dict(zip(audit.FIELDS, source, strict=True)),
+        "type": "technosphere",
+        "amount": scope["exchange_match"]["amount"],
+        "database": "ecoinvent-3.10-cutoff",
+    }
+    assert purchase["amount"] == pytest.approx(2.5 / 610)
+    data = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    original = audit.document([data], context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and original.data == [data]
+    (refining,) = [ds for ds in result.value.data if ds["name"] == identity["name"]]
+    assert refining["exchanges"][1]["reference product"] == recipe["reference product"]
+    assert refining["exchanges"][1]["amount"] == purchase["amount"]
+    changed = {**data, "exchanges": [data["exchanges"][0], {**purchase, "amount": purchase["amount"] * 2}]}
+    outside = audit.document([changed], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
 
 
 def test_fankou_flotation_reuses_the_ethyl_supplier_but_not_for_butyl():

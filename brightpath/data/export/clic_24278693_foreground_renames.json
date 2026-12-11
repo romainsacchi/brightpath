@@ -4781,42 +4781,6 @@
     },
     {
       "archived_identity": [
-        "market for magnesium",
-        "magnesium",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Ma et al. Table S2 gives 2.50 kg of light-burned magnesia balls per 0.61 t billet, not magnesium metal. The dose is the whole pellet mass, not contained magnesium or pure MgO. Chinese specifications confirm that these pellets are pressed MgO-bearing materials with varied composition. Verify a finished-ball model or a documented caustic-magnesia forming proxy.",
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 73)",
-        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 12)",
-        "https://patents.google.com/patent/CN1035017C/en (light-burned magnesia pellet example)",
-        "https://m.mysteel.com/a/24052810/78D7354AD6C9DA9E_abc.html (2024 Tianjin steelmaking procurement specification)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4583,
-          "consumer_publication": 6784,
-          "exchange_index": 12,
-          "archived_amount": 0.004098360655737705,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0259",
-            "identity": [
-              "refining of steel in shandong, china",
-              "steel",
-              "CN-SD",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for anode, for metal electrolysis",
         "anode, for metal electrolysis",
         "GLO",
@@ -15169,6 +15133,45 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for magnesium",
+        "magnesium",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original inventory charges 2.50 kg of light-burned magnesia balls per 0.61 t billet. The archived magnesium-metal label retains this whole-ball mass but identifies a different material. Use a documented dry, binder-free forming scenario for caustic magnesia at the same purchased mass. Native European generic MgO proxies powder production, with recirculation of clean undersize and a 1:1 net powder balance. Forming uses 0.023333 kWh per kg from 15 plus 55 kW at three tonnes per hour, using native Chinese grid power. The manufacturer table is a nameplate proxy, not the actual production rate. This is a dry plant-gate scenario, with no pellet firing, drying or wet binder. The original plant grade, binder route, forming dust, building loads and final delivery are not established. Do not rescale this dose to contained MgO or apply the recipe to metallic magnesium.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2, whole-pellet purchase)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 73)",
+        "https://patents.google.com/patent/CN1035017C/en (light-burned MgO steelmaking pellet application, example uses water)",
+        "https://www.qmag.com.au/about-qmag/what-we-do/modal-windows/briquetting.html (binder-free caustic magnesia pressure forming before any kiln)",
+        "https://en.jsfuyi.cn/product_1/c-_detailId=1091765635076739072.html (caustic magnesia as a feedstock for binder-free roller pressing)",
+        "https://www.briquette-machine.com/Mineral-Powder-Briquetting-Press-Machine.html (ZZG-522 nameplate motor powers and nominal capacity)",
+        "https://m.mysteel.com/a/24052810/78D7354AD6C9DA9E_abc.html (steelmaking procurement, example commercial pellet specification)",
+        "Exact UVEK 2025 magnesium oxide and Chinese grid references, one positive unit each."
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 12,
+          "archived_amount": 0.004098360655737705,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for sulfidic tailings, from copper mine operation",

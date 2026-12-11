@@ -23864,13 +23864,29 @@ separately specified ferromanganese inputs. The 2.50 kg of light-burned
 magnesia balls, 0.14 kg of electrode and 0.22 kg of protective slag also
 match archived amounts, but the workbook labels them magnesium metal,
 metal-electrolysis anode and blast-furnace slag. Do not use those labels
-to select a supplier. Confirm the pellet composition and forming,
-electrode grade, protective-slag formulation and whether the dust
-balls are an internal return. The audit and runtime retain the amounts
-and flag the seven affected exchanges across sintering and refining.
+to select a supplier. The electrode grade, protective-slag formulation
+and whether the dust balls are an internal return remain unresolved.
 `Ma et al., supplementary Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 65 and 69–77 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
 `CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
+
+For the exact magnesia exchange, a two-input helper represents a dry
+plant-gate supply. It presses one kilogram of native magnesium oxide
+into one kilogram of pellets, assuming clean undersize is recirculated.
+It adds 0.0233 kWh of Chinese grid power per kilogram based on the press
+and feeder nameplate ratings at nominal throughput. It keeps the
+published dose of 4.098 g per kilogram of billet and does not infer a
+measured Shandong grade. Industrial sources document binder-free pressing
+of caustic magnesia. A separate steelmaking example uses water and drying.
+The helper represents the dry route only. The European MgO supply is a
+generic proxy and delivery, dust and building loads are unquantified.
+In a UVEK-only sensitivity check, changing pressing electricity from
+0.0132 to 0.052 kWh/kg changes the climate score by 2.7% of the base
+result, and land use by 19.4%. That check varies only electricity, not
+powder composition or origin.
+`QMAG, binder-free caustic magnesia briquetting <https://www.qmag.com.au/about-qmag/what-we-do/modal-windows/briquetting.html>`__,
+`ZZG-522 mineral press specifications <https://www.briquette-machine.com/Mineral-Powder-Briquetting-Press-Machine.html>`__,
+`Steelmaking pellet trial, CN1035017C <https://patents.google.com/patent/CN1035017C/en>`__.
 
 The Crofer-type interconnect alloy reuses commodity metallurgical silicon
 for a minor alloying addition. The Francini electric motor reuses

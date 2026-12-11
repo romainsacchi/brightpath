@@ -5250,7 +5250,12 @@ def test_standalone_dichromate_residue_treatment_preserves_waste_mass():
 
 
 def test_carma_olivine_preserves_both_bed_material_rows_and_checks_intent():
-    review = uvek_quality.load_uvek_quality_review()["decisions"]["bp-2c31977a8dd582df"]["recipe_alternative"]
+    decision = uvek_quality.load_uvek_quality_review()["decisions"]["bp-2c31977a8dd582df"]
+    (review,) = [
+        entry
+        for entry in uvek_quality.reviewed_recipe_alternatives(decision)
+        if entry["recipe_id"] == "clic-carma-syngas-coarse-olivine"
+    ]
     owner, *_ = review["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     markets = (
