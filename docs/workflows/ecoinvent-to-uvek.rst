@@ -10767,6 +10767,17 @@ model for both migration branches and preserves the combined 0.039303 kg.
 Neither source market adds a distinct finished-product transport exchange.
 The former ethylene oxide candidate was a different chemical.
 
+The separate liquid propylene oxide purchase keeps its recorded
+0.0060571 kg. UVEK's existing European chlorohydrin plant supplies the
+same material at the plant gate. The archived proxy gives no preferred
+production route, and the source market adds no separate delivery
+exchange. The native plant changes the mix of production technologies
+and the treatment of coproducts. The approval applies only to this
+purchase and leaves the separately recorded emissions unchanged.
+`CLIC methyl viologen inventory, propylene oxide purchase <https://clic.psi.ch/datasets/methyl-viologen-mv-production-negolyte-active-material-for-rfb/versions/1.0.0/>`__,
+`Dow Stade site, propylene oxide production <https://de.dow.com/de-de/standorte/stade.html>`__,
+`Argus, European propylene oxide routes by site <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/sample-reports/argus-propylene-oxide-and-derivatives.pdf#page=10>`__.
+
 A second group reuses the native plants for methylamine, 2-butanol,
 acetaldehyde, acetic anhydride, benzyl chloride, gamma-butyrolactone,
 monochlorobenzene, nitrobenzene, the two named dichlorobenzene isomers,

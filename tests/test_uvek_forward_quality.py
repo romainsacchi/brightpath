@@ -17693,18 +17693,22 @@ def test_eucalyptus_vinyl_acetate_keeps_the_full_purchase_and_only_adds_delivery
     assert set(rule_ids) <= {issue.details.get("rule_id") for issue in blocked.report.issues}
 
 
-def test_colombian_open_pit_gold_uses_delivered_kerosene_for_the_reviewed_purchase():
-    rule_id = "bp-4a1b3d6cfc32b13a"
-    identity = {
-        "name": "mining, concentration, production and refining of gold",
-        "reference product": "gold, refined",
-        "location": "CO",
-        "unit": "kilogram",
-    }
-    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 36.472449433843}
+@pytest.mark.parametrize(
+    "rule_id,amount,target",
+    [
+        ("bp-4a1b3d6cfc32b13a", 36.472449433843, "Kerosene, at regional storage"),
+        ("bp-64a7cdce91ece1be", 0.0060571, "Propylene oxide, liquid, at plant"),
+    ],
+)
+def test_reviewed_native_material_purchases_preserve_the_exact_mass(rule_id, amount, target):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = uvek_quality.reviewed_native_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
     dataset = {
         **identity,
-        "code": "rawclic-reviewed-0211",
+        "code": owner["code"],
         "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
     }
     original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
@@ -17713,12 +17717,12 @@ def test_colombian_open_pit_gold_uses_delivered_kerosene_for_the_reviewed_purcha
     assert result.succeeded, result.report.to_json()
     converted = result.value.data[0]["exchanges"][1]
     assert (converted["name"], converted["location"], converted["amount"], converted["unit"]) == (
-        "Kerosene, at regional storage",
+        target,
         "RER",
         purchase["amount"],
         "kilogram",
     )
-    wrong_owner = original.replace(data=[{**dataset, "code": "unreviewed-kerosene-buyer"}])
+    wrong_owner = original.replace(data=[{**dataset, "code": "unreviewed-material-buyer"}])
     blocked = execute_background_migration(wrong_owner, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is wrong_owner
     assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)

@@ -281110,6 +281110,8 @@
       }
     },
     "bp-64a7cdce91ece1be": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 9},"identity": ["propylene oxide production, from isobutene, PO/TBA process","propylene oxide, liquid","RER","kilogram"],"inventory_sha256": "31a03c31622b692a4aff9759635b83c0718ccaf7704dfd1dbb5d764545c5bf54","metadata_sha256": "d58c3b89e71e248310645e05989947ee125914b689b0207e382abf155c721818","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -281122,10 +281124,59 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "propylene oxide market routes collapse into one plant process",
-      "fingerprint": "73be26cff4402b06eabdf332a0adc46354247d9b5abc8b2a5e667c52d2cbc7c5",
-      "reason": "The source combines the generic plant route with two separately allocated co-production routes. The native candidate supplies only the chlorohydrin route. The source production mix is not preserved.",
+      "disposition": "keep",
+      "family": "liquid propylene oxide for the methyl viologen proxy",
+      "fingerprint": "c9dd9eae5e1685c45ace4a39b43a782617ff163a0be77d8cabf0f56e5b2590f0",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/methyl-viologen-mv-production-negolyte-active-material-for-rfb/versions/1.0.0/ (separate positive generic liquid propylene oxide purchase)",
+            "https://zenodo.org/records/24278693 (CLIC dataset and publication 1362, exchange 172)",
+            "https://doi.org/10.1039/D4EB00027G (Zhang et al., section 2.3, methyl viologen background proxy)",
+            "https://de.dow.com/de-de/standorte/stade.html (large European site identifies propylene oxide production)",
+            "https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/sample-reports/argus-propylene-oxide-and-derivatives.pdf#page=10 (European capacities identify chlorohydrin production at Stade and other sites and show other routes operate separately)",
+            "Exact ecoinvent 3.12 cutoff market has three production branches and no separate delivery activity; exact native European chlorohydrin plant already reviewed for Pluronic P123"
+          ],
+          "exchange_match": {
+            "amount": 0.0060571,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "ca174ed8046f82fddbfdd432475a73b0",
+              "identity": [
+                "methyl viologen (MV) production, negolyte active material, for RFB",
+                "electroactive material, MV",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The methyl viologen proxy records a separate positive purchase of generic liquid propylene oxide, with no required production technology. The source market has no separate finished-product delivery. Use the existing native European chlorohydrin plant, a documented European production route, at the same positive mass. The single plant changes the source technology mix and the allocation of burdens from co-production. Keep the foreground releases and other inputs unchanged. The approval applies only to the archived purchase.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 14,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Propylene oxide, liquid, at plant",
+              "Propylene oxide, liquid, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "47247df7ee42a50fcbab1beb7d416679ba624f3742386a6e6256b0392a97d083",
+            "metadata_sha256": "d77982660c189e70dd37991bdab03dc294c4a86fe75f2231537b334ee5539c7a",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The original market pools three production routes. A single chlorohydrin plant is admissible only for the exact generic liquid propylene oxide purchase in the methyl viologen proxy.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for propylene oxide, liquid","propylene oxide, liquid","RER","kilogram"],"inventory_sha256": "9f0f49e1c8ad56d42f6f0ccad7e7dc87172ea81e07db60adaccbd18f4cf1a84b","metadata_sha256": "f6577266de8a68f30162ec52d0d3c383a93fa6b6a8f2eea521eb6efdc3081b85","reference_outputs": [[1.0,true]]
         },
