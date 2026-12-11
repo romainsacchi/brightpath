@@ -217,6 +217,52 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
         assert not record["dependency_coverage"]["passed"]
 
 
+@pytest.mark.parametrize(
+    "rule_id, kind, amount",
+    [
+        ("bp-3696e77f293c5503", "native_alternative", 0.000906),
+        ("bp-c4d523bcaba06d16", "recipe_alternative", 0.184375),
+    ],
+)
+def test_runtime_foreground_alias_reuses_only_the_exact_approved_exchange(rule_id, kind, amount):
+    from brightpath.background.uvek_quality import (
+        _valid_native_alternative,
+        _valid_recipe_alternative,
+        native_alternative_for_owner,
+        recipe_alternative_for_owner,
+    )
+
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    alternatives = decision[kind]
+    (review,) = [
+        item
+        for item in ([alternatives] if isinstance(alternatives, dict) else alternatives)
+        if item.get("exchange_match", {}).get("amount") == amount and item.get("runtime_foreground_codes")
+    ]
+    alias, source_code = next(iter(review["runtime_foreground_codes"].items()))
+    (source,) = [item for item in review["foregrounds"] if item["code"] == source_code]
+    owner = {**source, "code": alias}
+    assert owner not in review["foregrounds"]
+    exchange = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **review["exchange_match"],
+        "type": "technosphere",
+    }
+    native = kind == "native_alternative"
+    matcher = native_alternative_for_owner if native else recipe_alternative_for_owner
+    assert matcher(decision, owner, exchange=exchange, exchanges=[exchange]) == review
+    assert matcher(decision, source, exchange=exchange, exchanges=[exchange]) == review
+    assert matcher(decision, {**owner, "code": alias + "-unknown"}, exchange=exchange, exchanges=[exchange]) is None
+    wrong_identity = {**owner, "identity": [*owner["identity"][:2], "GLO-other", owner["identity"][3]]}
+    assert matcher(decision, wrong_identity, exchange=exchange, exchanges=[exchange]) is None
+    changed = {**exchange, "amount": 2 * amount}
+    assert matcher(decision, owner, exchange=changed, exchanges=[changed]) is None
+    assert matcher(decision, owner, exchange=exchange, exchanges=[exchange, exchange]) is None
+    bad = {**review, "runtime_foreground_codes": {alias: "different-source-code"}}
+    validator = _valid_native_alternative if native else _valid_recipe_alternative
+    assert not validator({**decision, kind: [bad]})
+
+
 def test_chinese_copper_pac_does_not_use_generic_inorganic_approval():
     rule_id = "bp-1d21220403ae07ee"
     assert "Table S1 lists PAC" in audit.CLIC_24278693_REUSE_EXCLUSIONS[(rule_id, 4511)]

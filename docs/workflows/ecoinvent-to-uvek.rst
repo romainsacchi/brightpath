@@ -66,6 +66,13 @@ and its inputs. The migration report identifies the selected supplier.
 When a helper is used, its report entry and the converted exchange note
 explain the approval that applies to that foreground.
 
+CLIC archive snapshots and Premise can assign different activity codes to
+the same published inventory. A reviewed alternative may list both codes
+after checking that the exact identity, amount and exchange note survive
+Premise preparation. This does not approve a different exchange or add a
+helper. If Premise already links the exchange to a published foreground
+supplier, that foreground link is left in place.
+
 The Australian and Canada–United States high-voltage markets use the
 corresponding UVEK 2021–2023 grids. The Canadian and US supplies appear
 in both versions of the regional market. The Australian versions differ

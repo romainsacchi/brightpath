@@ -173,7 +173,7 @@ def reviewed_native_alternatives(decision):
 def native_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()):
     """Return a native supplier reviewed for this foreground and, where required, exchange."""
     for alternative in reviewed_native_alternatives(decision):
-        if owner not in alternative["foregrounds"]:
+        if not _alternative_owns(alternative, owner):
             continue
         if alternative.get("recorded_waste_demand") and not _is_recorded_positive_waste(exchange):
             continue
@@ -183,6 +183,34 @@ def native_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
         if _matches_unique_exchange(exchange, match, exchanges):
             return alternative
     return None
+
+
+def _alternative_owns(alternative, owner):
+    if owner in alternative["foregrounds"]:
+        return True
+    if owner is None:
+        return False
+    source_code = alternative.get("runtime_foreground_codes", {}).get(owner["code"])
+    return source_code is not None and {**owner, "code": source_code} in alternative["foregrounds"]
+
+
+def _valid_runtime_foreground_codes(alternative):
+    if "runtime_foreground_codes" not in alternative:
+        return True
+    codes = alternative["runtime_foreground_codes"]
+    return (
+        "exchange_match" in alternative
+        and isinstance(codes, dict)
+        and bool(codes)
+        and all(
+            isinstance(code, str)
+            and code.startswith("clic-")
+            and isinstance(source, str)
+            and code != source
+            and sum(owner["code"] == source for owner in alternative["foregrounds"]) == 1
+            for code, source in codes.items()
+        )
+    )
 
 
 def _matches_unique_exchange(exchange, match, exchanges):
@@ -240,18 +268,23 @@ def _alternative_scopes_are_disjoint(alternatives, whole_foregrounds=()):
         match = entry.get("exchange_match")
         key = (match["comment"], _workbook_amount(match["amount"])) if match is not None else None
         for owner in entry["foregrounds"]:
-            scopes[owner["code"], tuple(owner["identity"])].append(key)
+            code, identity = owner["code"], tuple(owner["identity"])
+            scopes[code, identity].append(key)
+            for alias, source in entry.get("runtime_foreground_codes", {}).items():
+                if source == code:
+                    scopes[alias, identity].append(key)
     return all(len(keys) == len(set(keys)) and (None not in keys or len(keys) == 1) for keys in scopes.values())
 
 
 def _valid_native_alternative_entry(alternative):
     required = {"target_witness", "foregrounds", "reason", "evidence"}
     bases = {"conversion_factor", "mass_basis", "recorded_energy_unit", "recorded_waste_demand"}
-    optional = bases | {"exchange_match"}
+    optional = bases | {"exchange_match", "runtime_foreground_codes"}
     if not (
         isinstance(alternative, dict)
         and required <= alternative.keys() <= required | optional
         and _valid_foreground_scope(alternative["foregrounds"])
+        and _valid_runtime_foreground_codes(alternative)
         and isinstance(alternative["reason"], str)
         and alternative["reason"].strip()
         and isinstance(alternative["evidence"], list)
@@ -367,7 +400,7 @@ def recipe_alternative_for_owner(decision, owner, *, exchange=None, exchanges=()
         (
             item
             for item in reviewed_recipe_alternatives(decision)
-            if owner in item["foregrounds"]
+            if _alternative_owns(item, owner)
             and ("exchange_match" not in item or _matches_unique_exchange(exchange, item["exchange_match"], exchanges))
         ),
         None,
@@ -395,7 +428,8 @@ def _valid_recipe_alternative(decision):
 def _valid_recipe_alternative_entry(alternative):
     return (
         isinstance(alternative, dict)
-        and alternative.keys() - {"exchange_match"} == {"recipe_id", "fingerprint", "foregrounds", "reason", "evidence"}
+        and alternative.keys() - {"exchange_match", "runtime_foreground_codes"}
+        == {"recipe_id", "fingerprint", "foregrounds", "reason", "evidence"}
         and ("exchange_match" not in alternative or _valid_exchange_match(alternative["exchange_match"]))
         and all(isinstance(alternative[key], str) and alternative[key].strip() for key in ("recipe_id", "reason"))
         and isinstance(alternative["fingerprint"], str)
@@ -405,6 +439,7 @@ def _valid_recipe_alternative_entry(alternative):
         and bool(alternative["evidence"])
         and all(isinstance(item, str) and item.strip() for item in alternative["evidence"])
         and _valid_foreground_scope(alternative["foregrounds"])
+        and _valid_runtime_foreground_codes(alternative)
     )
 
 
@@ -551,7 +586,7 @@ def supplier_review(
         if decision.get("preserve_base_for_other_foregrounds"):
             # The original supplier remains approved, but it must not mask a
             # changed exchange in an owner with a separately identified intent.
-            exchange_only = any(owner in entry["foregrounds"] for entry in alternatives)
+            exchange_only = any(_alternative_owns(entry, owner) for entry in alternatives)
         if exchange_only or (scope and owner not in scope):
             if owner in decision.get("provisional_foregrounds", ()):
                 provisional_recipe = decision.get("provisional_recipe")
