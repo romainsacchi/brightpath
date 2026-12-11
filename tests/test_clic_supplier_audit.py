@@ -4777,6 +4777,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
     "recipe_id",
     [
         "clic-capacitor-barium-carbonate",
+        "clic-delivered-european-polycarboxylates-40",
         "clic-chilean-mined-sodium-nitrate",
         "clic-temco-ferromanganese-slag-stock-handoff",
         "clic-iai-africa-aluminium-medium-voltage",

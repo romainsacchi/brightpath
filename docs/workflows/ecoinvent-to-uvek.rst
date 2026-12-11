@@ -33174,6 +33174,18 @@ purchases only. Sodium arsenide remains unsuitable for this link.
 `Premise perovskite workbook, PV-perovskite rows 290–291 and 306–307 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
 `Published CLIC archive, record 342 <https://zenodo.org/records/24278693>`_.
 
+The same workbook records 24.4 mg of 40%-active polycarboxylate
+solution per cell. One medium-confidence helper supplies the same
+solution from the native European plant and adds the European
+Commission's default road, rail and barge delivery scenario. Freight
+uses the full solution mass. The approval covers the single recorded
+purchase. The shipment route is unknown. In the EF 3.1 supplier
+comparison, the delivered UVEK model scores about 5% lower for climate
+change and 94% lower for water use per kilogram of solution.
+`Premise perovskite workbook, PV-perovskite row 257 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`EMPA detergent ingredient inventory, section 4.7 <https://euzepa.eu/images/5.LCIProdDet.pdf>`_,
+`EU Product Environmental Footprint method, section 4.4.3.4 <https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46>`_.
+
 Keep the Chinese chloride-route titanium dioxide record (4970)
 outside that approval. The titanium workbook combines water discharge
 from mining, concentration and pigment production without identifying
