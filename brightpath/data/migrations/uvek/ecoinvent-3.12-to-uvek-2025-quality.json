@@ -141108,6 +141108,15 @@
                 "Europe without Switzerland",
                 "kilogram"
               ]
+            },
+            {
+              "code": "clic-cff3b216c8b64b899e503191b1a29f91",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, baseline supply scenario",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
             }
           ],
           "reason": "This exact BAT4EVER workbook row buys dimethyl carbonate as a positive solvent mass. Reuse the existing reviewed high-purity dimethyl carbonate producer at the unchanged kilograms. Its oxidative carbonylation, utilities and raw-material freight represent a plant-gate supply; final delivery is not specified. The other archived row of the same mass is a separate formulation input and must not inherit this approval. The precursor study uses dimethyl carbonate as a proxy for ethyl methyl carbonate. This link does not resolve that proxy or the reported formulation balance.",
@@ -141133,6 +141142,15 @@
                 "Europe without Switzerland",
                 "kilogram"
               ]
+            },
+            {
+              "code": "clic-a6fd16f5e1634f8aa6e82ec442f96193",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
             }
           ],
           "reason": "This exact BAT4EVER workbook row buys dimethyl carbonate as a positive solvent mass. Reuse the existing reviewed high-purity dimethyl carbonate producer at the unchanged kilograms. Its oxidative carbonylation, utilities and raw-material freight represent a plant-gate supply; final delivery is not specified. The other archived row of the same mass is a separate formulation input and must not inherit this approval. The precursor study uses dimethyl carbonate as a proxy for ethyl methyl carbonate. This link does not resolve that proxy or the reported formulation balance.",
@@ -141152,6 +141170,15 @@
           "foregrounds": [
             {
               "code": "d1d79e65ebd45b219235bc5cf48d92cf",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-5a71645405444830bc78bd91cff91e0d",
               "identity": [
                 "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
                 "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",

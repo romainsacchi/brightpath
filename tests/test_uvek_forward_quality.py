@@ -6156,7 +6156,8 @@ def test_clic_dimethyl_carbonate_approval_does_not_cover_identical_looking_purch
     rule_id = "bp-30a490e8e65d619a"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     registration = decision["recipe_alternative"][0]
-    (owner,) = registration["foregrounds"]
+    owner = registration["foregrounds"][1]
+    assert owner["code"] == "clic-cff3b216c8b64b899e503191b1a29f91"
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     reviewed = {**rule(rule_id)["source"], **registration["exchange_match"], "type": "technosphere"}
     if blocker == "other_solvent":

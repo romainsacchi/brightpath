@@ -4703,6 +4703,85 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for dimethyl carbonate",
+        "dimethyl carbonate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.375,
+      "archived_amount_sign": 1,
+      "basis": "This second nominal dimethyl carbonate input is the workbook proxy for ethyl methyl carbonate. It has the same archived mass as the genuine dimethyl carbonate row, but the original formulation and the preceding two variants identify it separately. Use a battery-grade ethyl methyl carbonate route with its own ethanol supply and joint-product energy and waste basis. The Huainan design reports only combined energy for the solvent line. The patent energy examples are independent scenarios, not metered Huainan utilities. Do not extend the dimethyl carbonate helper to this exchange or rescale the published formulation.",
+      "links": [
+        {
+          "consumer_id": 3927,
+          "consumer_publication": 6128,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A69; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "df91137111495bdba9ca1632887f8e85",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, baseline supply scenario",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-cff3b216c8b64b899e503191b1a29f91"
+          ]
+        },
+        {
+          "consumer_id": 3929,
+          "consumer_publication": 6130,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A128; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "16e2247e39f454fdb00c0eef492b41d3",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-a6fd16f5e1634f8aa6e82ec442f96193"
+          ]
+        },
+        {
+          "consumer_id": 3931,
+          "consumer_publication": 6132,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A178; published amount 0.375 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "d1d79e65ebd45b219235bc5cf48d92cf",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-5a71645405444830bc78bd91cff91e0d"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (6.Electrolyte, rows 68–69, 127–128 and 177–178)",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf (Chordia et al., Tables S2-5 and S7-5)",
+        "https://patents.google.com/patent/EP4053100A1/en (Table 1 and grade measurements)",
+        "https://zenodo.org/records/24278693 (CLIC 3927, 3929 and 3931)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for samarium-europium-gadolinium oxide",
         "samarium-europium-gadolinium oxide",
         "GLO",

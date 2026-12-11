@@ -11081,9 +11081,10 @@ background table also uses dimethyl carbonate as a proxy for ethyl methyl
 carbonate. There is no evidence for rescaling the archived formulation.
 The conversion reviews the two solvent rows separately despite their
 identical archived supplier names and masses. The exact dimethyl
-carbonate row in each variant can reuse the reviewed plant-gate
-dimethyl carbonate helper. The second row does not inherit that
-approval, and ethyl methyl carbonate remains open. The high scenario's
+carbonate row in each variant reuses the reviewed plant-gate
+dimethyl carbonate helper in both the archive audit and Premise. The
+second row is blocked in both with the documented ethyl methyl
+carbonate reason. The high scenario's
 source row 178 lacks the proxy comment, but it occupies the same slot
 as the explicitly labelled rows 69 and 128 in the other two scenarios.
 The product name and the four formulation quantities are the same.
@@ -11144,6 +11145,14 @@ kg of steam per kg of combined subsidiary output. Its electricity figures
 are group-wide and cannot be paired with that steam as a metered EMC
 inventory. Do not treat either disclosure as a measured utility split
 or the lower patent scenarios as a measurement of the Huainan plant.
+The three patent examples imply about 0.090 kg standard-coal equivalent
+per kilogram of steam after subtracting electricity at 0.1229 kg per
+kWh. On that accounting basis, the Huainan total would allow about
+3.83–5.83 kg steam per kilogram of EMC if all non-electric energy were
+steam. The patent's conventional 5.2 kg/kg case falls within that range;
+its heat-recovery examples do not. The calculation is a bound on a
+design scenario, not a measurement of delivered steam enthalpy or a
+verified split for Huainan.
 `Huainan assessment, sections 3.1.3 and 2.3.2 and site utility table <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`_,
 `China standard GB/T 2589-2020, standard-coal conversion <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
 `Haike disclosure, per-product energy section <https://pdf.dfcfw.com/pdf/H2_AN202203281555540548_1.pdf#page=156>`_.

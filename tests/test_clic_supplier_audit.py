@@ -139,6 +139,8 @@ def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
 
 
 def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path, monkeypatch):
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+
     rule_id = "bp-30a490e8e65d619a"
     resource = audit.load_uvek_technosphere_resource()
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
@@ -148,11 +150,17 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
         3929: ("16e2247e39f454fdb00c0eef492b41d3", 127, True),
         3931: ("d1d79e65ebd45b219235bc5cf48d92cf", 177, False),
     }
+    runtime_codes = {
+        3927: "clic-cff3b216c8b64b899e503191b1a29f91",
+        3929: "clic-a6fd16f5e1634f8aa6e82ec442f96193",
+        3931: "clic-5a71645405444830bc78bd91cff91e0d",
+    }
     records = {}
     for record_id, (code, workbook_row, labelled) in cases.items():
         (alternative,) = [a for a in decision["recipe_alternative"] if a["foregrounds"][0]["code"] == code]
-        (owner,) = alternative["foregrounds"]
+        owner, runtime_owner = alternative["foregrounds"]
         identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        assert runtime_owner == {**owner, "code": runtime_codes[record_id]}
         dimethyl = {**mapping["source"], **alternative["exchange_match"], "type": "technosphere"}
         assert dimethyl["amount"] == 0.375
         assert dimethyl["comment"].startswith(f"Source 6.Electrolyte!A{workbook_row};")
@@ -161,6 +169,20 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
             other_comment = other_comment.replace(
                 "Mapping disposition:", "Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition:", 1
             )
+        runtime_dimethyl = {**dimethyl, "database": "ecoinvent-3.12-cutoff"}
+        runtime_other = {**runtime_dimethyl, "comment": other_comment}
+        runtime = {**identity, "code": runtime_owner["code"], "exchanges": [runtime_dimethyl, runtime_other]}
+        (issue,) = reviewed_clic_exchange_blockers([runtime], audit.UVEK_IMPORT_SOURCE)
+        assert issue.path == "datasets[0].exchanges[1]"
+        assert "proxy for ethyl methyl carbonate" in issue.message
+        source = tuple(audit._identity(runtime_dimethyl))
+        candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+        assert audit.screen_uvek_supplier(
+            resource, candidates, {rule_id: decision}, set(), foreground=runtime, exchange=runtime_dimethyl
+        ) == ("keep", rule_id)
+        assert audit.screen_uvek_supplier(
+            resource, candidates, {rule_id: decision}, set(), foreground=runtime, exchange=runtime_other
+        ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
         records[record_id] = {
             "id": record_id,
             "dataset_id": record_id,
