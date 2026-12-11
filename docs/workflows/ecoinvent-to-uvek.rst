@@ -21509,7 +21509,7 @@ planning report and the subsequent study's mining calculation.
 Shared preparation routes that one purchase to the existing UVEK
 mobile machinery service instead of a stationary generator. It
 keeps the recorded fuel energy. The newer UVEK machine mix is
-a proxy, and the separate concentrator diesel is unchanged.
+a proxy for the open-pit fleet.
 
 The Kırka mining diesel now uses the same mobile machinery service.
 The planning report gives 0.508 kg of open-pit diesel per tonne of ore.
@@ -21520,12 +21520,27 @@ separate borax refining factor of 2.3 gives 3.306 tonnes of ore per tonne
 of borax pentahydrate. This explains the larger ratio in Table S2.
 For the concentrator's one-kilogram output, the corrected mining fuel is
 0.03125 MJ on the native service's 42.8 MJ/kg net heating value basis.
-The conversion keeps the separate concentrator diesel and the other
-exchanges at their archived amounts. The mobile model represents a Swiss
-average fleet and does not identify the historical Kırka equipment.
+The mobile model represents a Swiss average fleet and does not identify
+the historical Kırka equipment.
 `Kırka planning report, Table 3.10 <https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48>`__,
 `Türkbay et al., Table S2 and calculations h and n <https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip>`__,
 `Stolz et al., Table 6.4, non-road transport inventory <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88>`_.
+
+The separate concentrator diesel inputs in CLIC 4401 and 4405 also use
+the existing mobile machinery service. The colemanite study's diesel,
+oil and electricity match the averages of the Bigadiç, Hisarcık and Espey
+concentrator rows. Its diesel rate is 0.412 kg per tonne of concentrate,
+and the Kırka table gives 0.094 kg per tonne. Eti Maden documents loaders
+and trucks for concentrator feeding and on-site handling at Hisarcık and
+Kırka. The contracts date from later years and support the equipment proxy
+without establishing the historical vehicles or their respective fuel shares.
+Using the UVEK service's net heating value, the conversion represents the
+reported fuel masses as 0.01763 and 0.00402 MJ per kilogram of concentrate.
+Electricity, oil, petrol and the separate open-pit diesel keep their own
+links.
+`Turkish planning report, Tables 3.10 and 3.12–3.13 <https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48>`__,
+`Eti Maden, Hisarcık concentrator loading and transport specification, section 3.6 <https://www.etimaden.gov.tr/storage/tenders/2019/02/lXHIsEB8iHXPu7FC2QXTEia16I0Y45bJPRm5Vnm1.pdf#page=3>`__,
+`Eti Maden, Kırka ore handling and crusher feeding specification <https://www.etimaden.gov.tr/storage/tenders/2023/07/WNG3JHe4FMMPRU4PxT96tWTKo5gvVEJAmHvEsObz.pdf#page=2>`_.
 
 The Kırka concentrator's small sludge entry is not sewage.
 The study reports the boron-bearing mineral sludge by mass.

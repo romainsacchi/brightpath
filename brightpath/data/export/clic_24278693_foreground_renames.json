@@ -8,6 +8,96 @@
         "GLO",
         "megajoule"
       ],
+      "archived_amount": 0.01854,
+      "archived_amount_sign": 1,
+      "corrected_amount": 0.0176336,
+      "basis": "The published colemanite concentrator fuel, oil and electricity match the average of the Bigadiç, Hisarcık and Espey concentrator rows. The historical Bigadiç row has no diesel. Eti Maden's Hisarcık specification documents loaders and trucks moving ore, product and residues for its concentrator. Represent the published aggregate diesel with the existing non-road mobile machinery service. Its Swiss fleet and fuel supply are proxies for this historical mix, which gives no truck-to-loader fuel share. Keep the published 0.412 kg of diesel per tonne of concentrate and express it at 42.8 MJ per kg for the native service.",
+      "evidence": [
+        "https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=49 (Tables 3.12–3.13, Bigadiç, Hisarcık and Espey concentrators)",
+        "https://www.etimaden.gov.tr/storage/tenders/2019/02/lXHIsEB8iHXPu7FC2QXTEia16I0Y45bJPRm5Vnm1.pdf#page=3 (Hisarcık concentrator loading, stockpiling and on-site transport)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S1, concentrator fuel)",
+        "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88 (Table 6.4, mobile machinery net fuel basis)",
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR1_BoricAcid_TR_Colemanite row 18)",
+        "https://zenodo.org/records/24278693 (CLIC record 4401, publication 6602)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4401,
+          "consumer_publication": 6602,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): B_LCIs_BW_Final_v1.xlsx / PR1_BoricAcid_TR_Colemanite / row 18.",
+          "supplier_identity": [
+            "market for diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0077",
+            "identity": [
+              "mining and concentration of colemanite concentrate",
+              "colemanite concentrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for diesel, burned in diesel-electric generating set, 18.5kW",
+        "diesel, burned in diesel-electric generating set, 18.5kW",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount": 0.00423,
+      "archived_amount_sign": 1,
+      "corrected_amount": 0.0040232,
+      "basis": "The Kırka operating report gives 0.094 kg of concentrator diesel per tonne of concentrate. Eti Maden specifies loaders and trucks feeding the concentrator and moving ore on site. Its later contract supports the mobile service boundary, without identifying the 1998 fleet or its fuel split. Represent the published aggregate diesel with the existing Swiss-average non-road machinery service. Keep the reported fuel mass and express it at 42.8 MJ per kg for the native service. The separate open-pit diesel, concentrator electricity, oil and petrol retain their own links.",
+      "evidence": [
+        "https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48 (Table 3.10, Kırka concentrator diesel, oil and electricity)",
+        "https://www.etimaden.gov.tr/storage/tenders/2023/07/WNG3JHe4FMMPRU4PxT96tWTKo5gvVEJAmHvEsObz.pdf#page=2 (Kırka loaders and trucks feeding concentrator crushers and handling stockpiles)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S2, concentrator fuel)",
+        "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88 (Table 6.4, mobile machinery net fuel basis)",
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal row 18)",
+        "https://zenodo.org/records/24278693 (CLIC record 4405, publication 6606)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4405,
+          "consumer_publication": 6606,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): B_LCIs_BW_Final_v1.xlsx / PR2_BoraxPenta_TR_Tincal / row 18.",
+          "supplier_identity": [
+            "market for diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0081",
+            "identity": [
+              "mining and concentration of tincal concentrate",
+              "tincal concentrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for diesel, burned in diesel-electric generating set, 18.5kW",
+        "diesel, burned in diesel-electric generating set, 18.5kW",
+        "GLO",
+        "megajoule"
+      ],
       "archived_amount": 0.064253763,
       "archived_amount_sign": 1,
       "corrected_amount": 0.0312547,
