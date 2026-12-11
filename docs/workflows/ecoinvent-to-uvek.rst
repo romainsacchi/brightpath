@@ -14341,6 +14341,35 @@ approval to the flotation link.
 `Luobei development-zone assessment, existing plants, printed p. 196 <https://qxb-img-osscache.qixin.com/qianlima/%E9%BB%91%E9%BE%99%E6%B1%9F%E8%90%9D%E5%8C%97%E7%BB%8F%E6%B5%8E%E5%BC%80%E5%8F%91%E5%8C%BA%E6%80%BB%E4%BD%93%E8%A7%84%EF%BC%882021-2025%E5%B9%B4%EF%BC%89%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%A8%E6%9C%AC%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_285372556_184399985.pdf#page=199>`_,
 `Jixi environmental authority, Didao graphite project, water impacts <https://www.jixi.gov.cn/jixi/c100079/202312/c06_281868.shtml>`_.
 
+For graphite flotation (2005 and 4554), the national emissions guidance
+supports two different treatment boundaries. For northern plants with
+complete recirculation it specifies zero routine water discharge. For
+southern plants without complete recirculation it gives a settling
+scenario. For a plant producing at least 3,000 tonnes per year the
+scenario is 65.88 tonnes of wastewater generated and 38.84 tonnes
+discharged per tonne of concentrate, with about 2.22 kilograms of chemical
+oxygen demand and 11.3 grams of petroleum hydrocarbons per cubic
+metre discharged, assuming a water density of one tonne per cubic
+metre. These are ratios of sector factors, not measured concentrations
+or data for the CLIC plant. The archived 21.707 cubic metres per tonne
+comes from water intake minus drying steam. It is neither the national
+generation factor nor the discharge factor. Do not load the full
+archive volume onto a municipal or high-salt treatment service, or
+count its separately reported collector residue again.
+
+A separate published reconstruction of the same recipe uses a generic
+wastewater service. Its table gives the 0.021707 value in kilograms
+and labels the drying loss of 0.320145 as cubic metres per kilogram.
+Those printed units do not match the original study. The original
+loss is 0.320145 kilograms of steam and the remainder is 0.021707
+cubic metres of water per kilogram of concentrate. This reconstruction
+therefore does not validate the destination of the wastewater. A
+replacement should model the selected plant's settling and recycle or
+receiving water explicitly, without changing the two archived amounts
+on the strength of the sector scenario alone.
+`Chinese Ministry of Ecology and Environment, industry 1092, pp. 130–132 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202104/W020210430349811955644.pdf#page=138>`_,
+`Jansens, Table A.2 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=187>`_.
+
 Several waste streams in the flow-battery retirement inventories use the
 treatments specified by Weber et al. The stack, electrolyte tank and
 peripheral equipment send their separated plastic waste to municipal
@@ -22577,10 +22606,10 @@ freight. Its ammonium nitrate is recorded by product mass. The native
 European supply is expressed as nitrogen mass, so the conversion applies
 the public reference grade's nitrogen content and keeps the associated
 upstream chemical supply. Refinery supply, nitrate production and
-distribution follow the native inventories. The flotation and
-purification wastewater links remain open pending compatible treatment
-suppliers for the flotation effluent and the neutralized purification
-stream. China's emissions inventory guidance distinguishes closed-loop
+distribution follow the native inventories. The flotation effluent
+remains open. The two neutralized purification streams reuse the
+separately reviewed high-salt effluent helper. China's emissions
+inventory guidance distinguishes closed-loop
 flotation water use from sites that discharge part of the water. The
 published process volumes leave the receiving treatment unspecified.
 `Engels et al., supplementary tables 4, 5 and 7 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx>`_,
@@ -22599,8 +22628,8 @@ Chinese high-pressure gas supply for drying and converts the archived
 standard cubic metres to net megajoules at the catalogues' common
 reference value. It also uses a European 40-tonne Euro V truck as a
 proxy for the short sludge haul, preserving the recorded tonne-kilometres
-and the separate disposal. Wastewater treatment remains the sole supplier
-gap in the RAWCLIC version. The study describes the stream as neutralized
+and the separate disposal. Calcium sludge disposal remains open in the
+RAWCLIC version. The study describes the wastewater as neutralized
 and records calcium sludge disposal separately. It gives neither the
 receiving treatment nor the residual concentrations of fluoride, chloride
 and nitrate needed to select a treatment model.
