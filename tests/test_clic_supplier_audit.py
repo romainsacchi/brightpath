@@ -2801,6 +2801,59 @@ def test_titania_sulfuric_acid_correction_preserves_the_two_water_purchases():
     assert not prepare_clic_foregrounds([dataset], profile)
 
 
+@pytest.mark.parametrize(
+    "consumer_id, products",
+    [
+        (1204, {"copper scrap, sorted, pressed"}),
+        (1205, {"copper scrap, sorted, pressed", "iron scrap, unsorted"}),
+        (1206, {"iron scrap, unsorted", "electronics scrap"}),
+    ],
+)
+def test_lis_sorting_passes_outgoing_metals_to_existing_cutoff_stock(consumer_id, products):
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    reviewed = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == consumer_id
+    ]
+    assert {link["supplier_identity"][1] for _, link in reviewed} == products
+    _, first = reviewed[0]
+    for code in [first["runtime_owner"]["code"], *first["runtime_code_aliases"]]:
+        identity = dict(zip(audit.FIELDS, first["runtime_owner"]["identity"], strict=True))
+        exchanges = [
+            {
+                **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+                "type": "technosphere",
+                "amount": link["archived_amount"],
+                "comment": link["archived_comment"],
+            }
+            for review, link in reviewed
+        ]
+        document = audit.document(
+            [
+                {
+                    **identity,
+                    "code": code,
+                    "exchanges": [{**identity, "type": "production", "amount": -1}, *exchanges],
+                }
+            ],
+            audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.9", "cutoff"), audit.OUTPUT_BIOSPHERE),
+        )
+        result = audit.execute_background_migration(
+            document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+        )
+        assert result.succeeded, result.report.to_json()
+        foreground, *stocks = result.value.data
+        assert foreground["exchanges"][0]["amount"] == -1
+        assert {stock["reference product"] for stock in stocks} == products
+        assert all([(ex["type"], ex["amount"]) for ex in stock["exchanges"]] == [("production", 1)] for stock in stocks)
+        for applied, original, (_, link) in zip(foreground["exchanges"][1:], exchanges, reviewed, strict=True):
+            assert applied["amount"] == original["amount"] < 0
+            assert applied["reference product"] == link["supplier_identity"][1]
+        assert document.data[0]["exchanges"][1:] == exchanges
+
+
 def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
 
@@ -2823,6 +2876,9 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         74,
         1136,
         1139,
+        1204,
+        1205,
+        1206,
         1316,
         1318,
         1370,
@@ -2875,7 +2931,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 125
+    assert len(reviews) == 130
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -3298,6 +3354,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [8, 9, 10, 11, 12],
             ["PA-14 F 30%", "Bulab 7099", "five-product flocculant blend", "Magnafloc LT 7990", "cassava starch"],
         ),
+        (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
         (4576, 6777, [13], ["upstream energy input"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4629, 6830, [6], ["equipment quantity before relinking"]),
@@ -3420,6 +3477,15 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         # A positive calcium chloride purchase coexists with the mislabelled
         # negative calcium fluoride credit and must not inherit its block.
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
+    if consumer_id == 4507:
+        runtime = {**data[0], "code": "clic-c02e87dfd96045ee9c412cf992b79ec0"}
+        (liquor,) = reviewed_clic_exchange_blockers([runtime], source)
+        assert liquor.path == "datasets[0].exchanges[2]"
+        changed = {**exchanges[1], "amount": exchanges[1]["amount"] * 0.5}
+        assert not reviewed_clic_exchange_blockers([{**runtime, "exchanges": [changed]}], source)
+        assert not reviewed_clic_exchange_blockers(
+            [{**runtime, "exchanges": [{**exchanges[1], "comment": "Different assay basis"}]}], source
+        )
     if consumer_id == 4509:
         other_amount = {**exchanges[0], "amount": 1}
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)

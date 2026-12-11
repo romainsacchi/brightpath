@@ -3949,11 +3949,35 @@ reviewed synthetic-diamond methane feedstock use.
 `Bussa et al., high-pressure gas distribution <https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf>`_.
 
 The two Polish foregrounds also document material proxy errors. The shaft
-inventory represents sodium lignosulfonate with sodium cumenesulfonate.
-The flash inventory represents copper matte with copper sulfate. These
-two links still need a supplier for the material the study specifies.
-The flash furnace also uses two copper-anode market exchanges for different
-inputs. Table S3 and the workbook quantities identify row 12 as blister
+furnace (4507) buys wet spent sulphite liquor for briquetting, not the
+archived sodium cumenesulfonate or a dried lignosulfonate powder. The
+original table calls it sodium lignosulfonate and gives 110,000 tonnes for
+900,000 tonnes of concentrate. The operator describes the liquid binder
+at about 10–11% of the mixed charge, and the engineering reference gives
+about 50% solids for the conventional liquor. This supports the wet-mass
+interpretation, not an exact assay. The audit and Premise now flag the
+specific 0.4614 kg exchange and retain its amount. Do not carry over this
+interpretation to the South China lead-refining case.
+
+A published six-effect sulphite-liquor plant suggests about 0.37–0.70 kg
+of steam per kilogram of 50%-solids liquid if the feed is 12–18% solids.
+That is a concentration estimate, not a full supplier. Domsjö reports
+plant inputs, releases and saleable products, but its declared
+lignosulfonate output is dried and its stream-specific burdens are not
+disclosed. The KGHM procurement arm buys liquors and transports them in
+rail or road tankers. The exact supplier and mode split remain unknown.
+The link still needs a documented wet-liquor coproduct or recovery
+boundary and a representative delivery scenario.
+`KGHM technical report, section 17.3.1 <https://kghm.com/sites/default/files/archive-attachments/raport_micon_en.pdf#page=127>`_,
+`Śmieszek et al., shaft furnace charge <https://journal.uctm.edu/node/j2017-2/10-16_102_Smieszek_221_234.pdf#page=3>`_,
+`PL249424B1, prior-art binder specification <https://patents.google.com/patent/PL249424B1/pl>`_,
+`US4941946A, six-effect evaporator operating example <https://patents.google.com/patent/US4941946A/en>`_,
+`Domsjö Fabriker FY26 report, lignosulfonate and Tables 3–8 <https://www.domsjo.adityabirla.com/wp-content/uploads/2026/08/DFAB-Sustainability-Report-FY26.pdf#page=18>`_,
+`KGHM Metraco, bulk liquor logistics <https://metraco.pl/produkty-i-uslugi/uslugi-logistyczne/>`_.
+
+The flash inventory represents copper matte with copper sulfate and
+still needs a supplier for the material the study specifies. It also
+uses two copper-anode market exchanges for different inputs. Table S3 and the workbook quantities identify row 12 as blister
 copper and row 14 as semi-finished copper products. The shaft furnace's
 single anode exchange also represents semi-finished products. The approved
 UVEK 2025 supplier provides blister copper at a primary smelter. The mapping
@@ -14559,28 +14583,29 @@ modelled by the global market. The approval is specific to these pipes.
 `Weber et al., section 1.4.7 and Table S23 <https://doi.org/10.1021/acs.est.8b02073>`_,
 `CLIC vanadium flow-battery pipes <https://clic.psi.ch/datasets/pipes-assembly-for-vrfb-system/versions/1.0.1/>`_.
 
-The Wickerts lithium-sulfur study ends cell-metal sorting at the point
-where recyclable scrap leaves the system. The latest CLIC cell inventory
-(1204, v1.0.1) uses the corrected study's scenario shares for separated
-aluminium and copper and retains the signed copper treatment exchange.
-The latest module inventory (1205, v1.0.1) likewise retains its treatment
-suppliers and excludes recovery credits. In both cases the ecoinvent
-migration preserves the sign and kilogram basis and renames the supplier
-from scrap copper to waste copper. The source route sends recovered copper
-to sorted scrap. A read-only check of the original 3.9 market and the 3.12
-successor found that both use municipal incineration with a recovered-copper
-handoff. The native UVEK copper disposal inventory covers incineration and
-ash handling. This supports a comparison of the disposal models if the
-archived incineration demand is intentional. The published sorting boundary
-ends at recyclable scrap, so the cell and module records still need
-confirmation of the intended treatment service. This is the only observed
-blocker for the cell inventory.
-`Wickerts et al., section S3.13 and Table S34 <https://doi.org/10.1021/acssuschemeng.3c00141>`_,
-`Wickerts et al., correction, Table S36 <https://doi.org/10.1021/acssuschemeng.4c01782>`_,
+The Wickerts lithium-sulfur study ends metal sorting at the point
+where recyclable scrap leaves the system. Corrected Table S36 labels the
+cell's copper as a cut-off output. Tables S32 and S33 do the same for
+the module's copper and steel and the installation's steel and
+electronics scrap. Table S34 already accounts for the sorting energy.
+The archived copper and steel waste markets instead add final disposal,
+and the archived electronic-scrap market would credit delivery freight
+when linked as a negative exchange. BrightPath now changes only the
+five exact exchanges in CLIC records 1204–1206, reusing the existing
+production-only copper, generic ferrous and electronic stocks to record
+the outgoing kilograms. The stocks do not add processing, disposal,
+delivery or an avoided virgin material credit. Their labels do not certify
+the grade or preparation of the scrap. The published masses, sorting
+utilities, existing aluminium handoff and the module's separate
+plastic waste remain unchanged. The complete cell and installation
+sorting inventories pass the UVEK 2025 replay and Premise's route to
+UVEK 2026. The module still needs a match for its plastic waste.
+`Wickerts et al., revised supplement, Section S3.13 and Tables S32–S36 <https://acs.figshare.com/articles/journal_contribution/_/25551629>`_,
 `CLIC lithium-sulfur cell sorting <https://clic.psi.ch/datasets/shredding-and-sorting-cell-for-lis-battery/>`_,
 `CLIC lithium-sulfur module sorting <https://clic.psi.ch/datasets/shredding-and-sorting-module-for-lis-battery/>`_.
 
-The same supplier appears in RAWCLIC's Chinese zinc-bearing residue treatment
+The archived copper waste market also appears in RAWCLIC's Chinese
+zinc-bearing residue treatment
 (4428, v1.0.0). The inventory records an outgoing copper treatment demand
 and documents substitution for co-produced sulfuric acid. The primary
 study distinguishes the copper system's solid waste and product. The
@@ -23834,6 +23859,28 @@ The oxide route could use the existing UVEK magnesia supply. It still
 needs industrial quantities for yield, utilities and waste treatment
 on the applicable grade basis.
 `Chinese patent CN101376514A, background and product applications <https://patents.google.com/patent/CN101376514A/zh>`_.
+
+An independent magnesium fluoride patent reports that the direct
+oxide route can leave unreacted feed and carry calcium salts into the
+product. Its near-theoretical yield is for precipitation from dissolved
+salts, not the oxide route. The native UVEK magnesia record gives a
+one-kilogram MgO reference but documents neither a purity specification
+nor a conversion yield. A read-only UVEK EF 3.1 calculation using only
+the theoretical oxide and hydrogen fluoride inputs gives 2.00 kg
+CO₂-equivalent per kilogram of magnesium fluoride, or about 5.6 g per
+kilogram of aluminium at the archived dose. About two-thirds of the
+precursor score comes from hydrogen fluoride. This excludes finishing
+and treatment and cannot establish either supplier equivalence or a
+complete climate score. The Fujian energy review reports about
+2.67 MJ of standard-coal equivalent per kilogram for the combined
+sodium, calcium and magnesium fluoride product group. Its magnesium
+line is documented separately as a planned line, not a metered share
+of that energy total. Use the total only as a finishing-energy
+cross-check. The oxide route still needs a measured yield and the
+fluoride fate at a plant making suitable metallurgical material.
+`US3257166A, discussion of oxide conversion and Example 3 <https://patents.google.com/patent/US3257166A/en>`_,
+`Fujian industry department, fluoride expansion energy review <https://gxt.fujian.gov.cn/zwgk/zfxxgk/fdzdgknr/bszn/202205/t20220530_5922045.htm>`_,
+`Fujian project environmental assessment, section 2.3.9 and Figure 2.3-10 <https://oss.fjhb.org/202412/12/110730/4731/%E4%B8%AD%E6%AC%A3%E6%B0%9F%E6%9D%90%E7%94%B5%E5%AD%90%E7%BA%A7%E6%B0%A2%E6%B0%9F%E9%85%B8%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%EF%BC%88%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%8902.pdf#page=18>`_.
 
 The RAWCLIC beryllium hydroxide and Tasmanian ferromanganese inventories
 use the same named diesel generating-set combustion service. The

@@ -2,6 +2,209 @@
   "archive_sha256": "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6",
   "background_supplier_corrections": [
     {
+      "archived_identity": [
+        "market for scrap copper",
+        "scrap copper",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The original study lists the separated material as recyclable scrap leaving the assessed system at the cut-off. Table S33 and S36 gives the material classification, and Table S34 accounts for shredding and sorting energy separately. Use an existing production-only background stock to record the exact outgoing mass. This does not add treatment, downstream recovery, delivery, avoided production or a freight credit. Use the stock as an accounting reference only; this does not assert that the metal is pressed.",
+      "links": [
+        {
+          "consumer_id": 1204,
+          "consumer_publication": 4348,
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "cd0e2151da0c9a4e389b44e7a6678c16",
+            "identity": [
+              "shredding and sorting, cell, for LiS battery",
+              "shredded and sorted cell components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.04017857142857143,
+          "supplier_identity": [
+            "copper scrap, sorted, pressed, Recycled Content cut-off",
+            "copper scrap, sorted, pressed",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_code_aliases": [
+            "clic-7cdc7a2160674bc0b287a7e4897cb320"
+          ],
+          "archived_comment": null
+        },
+        {
+          "consumer_id": 1205,
+          "consumer_publication": 4349,
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "12d0888cfb9fbf87db4271a7e34cbee7",
+            "identity": [
+              "shredding and sorting, module, for LiS battery",
+              "shredded and sorted module components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.06856478984423295,
+          "supplier_identity": [
+            "copper scrap, sorted, pressed, Recycled Content cut-off",
+            "copper scrap, sorted, pressed",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_code_aliases": [
+            "clic-a81fa8c12afc4903bc765afec28b0ac5"
+          ],
+          "archived_comment": null
+        }
+      ],
+      "evidence": [
+        "https://acs.figshare.com/articles/journal_contribution/_/25551629 (corrected Tables S33 and S36 and S34, section S3.13 recyclable output cut-off)",
+        "https://zenodo.org/records/24278693 (exact archived sorting exchanges)",
+        "Verified 3.9 to 3.12 succession and existing production-only supplier approved for UVEK 2025."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for scrap steel",
+        "scrap steel",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The original study lists the separated material as recyclable scrap leaving the assessed system at the cut-off. Table S33 gives the material classification, and Table S34 accounts for shredding and sorting energy separately. Use an existing production-only background stock to record the exact outgoing mass. This does not add treatment, downstream recovery, delivery, avoided production or a freight credit. The generic ferrous stock is only an accounting reference; the study does not specify a commercial scrap grade or pressing.",
+      "links": [
+        {
+          "consumer_id": 1205,
+          "consumer_publication": 4349,
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "12d0888cfb9fbf87db4271a7e34cbee7",
+            "identity": [
+              "shredding and sorting, module, for LiS battery",
+              "shredded and sorted module components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.4030307915524746,
+          "supplier_identity": [
+            "iron scrap, unsorted, Recycled Content cut-off",
+            "iron scrap, unsorted",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_code_aliases": [
+            "clic-a81fa8c12afc4903bc765afec28b0ac5"
+          ],
+          "archived_comment": null
+        }
+      ],
+      "evidence": [
+        "https://acs.figshare.com/articles/journal_contribution/_/25551629 (corrected Tables S33 and S34, section S3.13 recyclable output cut-off)",
+        "https://zenodo.org/records/24278693 (exact archived sorting exchanges)",
+        "Verified 3.9 to 3.12 succession and existing production-only supplier approved for UVEK 2025."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for scrap steel",
+        "scrap steel",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The original study lists the separated material as recyclable scrap leaving the assessed system at the cut-off. Table S32 gives the material classification, and Table S34 accounts for shredding and sorting energy separately. Use an existing production-only background stock to record the exact outgoing mass. This does not add treatment, downstream recovery, delivery, avoided production or a freight credit. The generic ferrous stock is only an accounting reference; the study does not specify a commercial scrap grade or pressing.",
+      "links": [
+        {
+          "consumer_id": 1206,
+          "consumer_publication": 1206,
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "2ce491faf8f653b32fa44aab448f1a3b",
+            "identity": [
+              "shredding and sorting, installation, for LiS battery",
+              "shredded and sorted installation components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.68,
+          "supplier_identity": [
+            "iron scrap, unsorted, Recycled Content cut-off",
+            "iron scrap, unsorted",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_code_aliases": [
+            "clic-a4dd9d15cb714562a049329dc3dfedf3"
+          ],
+          "archived_comment": "Market for aluminium or steel? Original inventory was not consistent"
+        }
+      ],
+      "evidence": [
+        "https://acs.figshare.com/articles/journal_contribution/_/25551629 (corrected Tables S32 and S34, section S3.13 recyclable output cut-off)",
+        "https://zenodo.org/records/24278693 (exact archived sorting exchanges)",
+        "Verified 3.9 to 3.12 succession and existing production-only supplier approved for UVEK 2025."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for electronics scrap",
+        "electronics scrap",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The original study lists the separated material as recyclable scrap leaving the assessed system at the cut-off. Table S32 gives the material classification, and Table S34 accounts for shredding and sorting energy separately. Use an existing production-only background stock to record the exact outgoing mass. This does not add treatment, downstream recovery, delivery, avoided production or a freight credit.",
+      "links": [
+        {
+          "consumer_id": 1206,
+          "consumer_publication": 1206,
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "2ce491faf8f653b32fa44aab448f1a3b",
+            "identity": [
+              "shredding and sorting, installation, for LiS battery",
+              "shredded and sorted installation components",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "archived_database": null,
+          "archived_amount": -0.32,
+          "supplier_identity": [
+            "electronics scrap, Recycled Content cut-off",
+            "electronics scrap",
+            "GLO",
+            "kilogram"
+          ],
+          "runtime_code_aliases": [
+            "clic-a4dd9d15cb714562a049329dc3dfedf3"
+          ],
+          "archived_comment": null
+        }
+      ],
+      "evidence": [
+        "https://acs.figshare.com/articles/journal_contribution/_/25551629 (corrected Tables S32 and S34, section S3.13 recyclable output cut-off)",
+        "https://zenodo.org/records/24278693 (exact archived sorting exchanges)",
+        "Verified 3.9 to 3.12 succession and existing production-only supplier approved for UVEK 2025."
+      ]
+    },
+    {
       "archived_amount": 1869.303677005729,
       "archived_amount_sign": 1,
       "archived_identity": [
@@ -13860,6 +14063,47 @@
     },
     {
       "archived_identity": [
+        "market for sodium cumenesulphonate",
+        "sodium cumenesulphonate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The Polish shaft furnace buys wet spent sulphite liquor as a briquetting binder, not sodium cumenesulfonate or dried lignosulfonate. The source reports 110,000 tonnes of binder for 900,000 tonnes of concentrate. The operator describes dosing around 10–11% of the mixed charge, and the engineering reference describes the conventional binder as an approximately 50% aqueous product. Keep the exact recorded gross mass. Use a supplier for delivered wet sulphite liquor with documented coproduct treatment, concentration and freight. The available dried-product information cannot establish this supply, and the lead-refining exchange with the same supplier label is a separate case.",
+      "links": [
+        {
+          "consumer_id": 4507,
+          "consumer_publication": 6708,
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0183",
+            "identity": [
+              "copper production and refining, cathode, pyrometallurgical, shaft furnace",
+              "copper, cathode",
+              "PL",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-c02e87dfd96045ee9c412cf992b79ec0"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.4614085257817108,
+          "archived_comment": null
+        }
+      ],
+      "evidence": [
+        "https://media.springernature.com/original/springer-static/esm/art:10.1111%2Fjiec.12369/MediaObjects/44498_2016_2002009_MOESM1_ESM.pdf (Table S3, annual binder and concentrate masses)",
+        "https://kghm.com/sites/default/files/archive-attachments/raport_micon_en.pdf#page=127 (section 17.3.1, sulphite liquor briquetting)",
+        "https://journal.uctm.edu/node/j2017-2/10-16_102_Smieszek_221_234.pdf#page=3 (shaft furnace mixed charge, binder dose)",
+        "https://patents.google.com/patent/PL249424B1/pl (typical 50% aqueous binder and dry solids response)",
+        "https://metraco.pl/produkty-i-uslugi/uslugi-logistyczne/ (bulk liquid delivery by tank wagon and road tanker)",
+        "https://zenodo.org/records/24278693 (CLIC 4507, publication 6708, exchange 12)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for copper, anode",
         "copper, anode",
         "GLO",
@@ -14558,58 +14802,6 @@
       ]
     },
     {
-      "basis": "The original study and corrected sorting inventories model copper as separated recyclable scrap at the cut-off boundary. The archived negative copper exchange instead selects a municipal incineration service with some copper recovery. The records need a reviewed scrap handoff that preserves the signed mass and avoids adding incineration or a recycling credit.",
-      "evidence": [
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (section S3.13 and Table S34)",
-        "https://doi.org/10.1021/acssuschemeng.4c01782 (corrected Table S36)",
-        "https://zenodo.org/records/24278693 (cell and module sorting records 1204 and 1205, version 1.0.1)",
-        "Read-only check of the exact ecoinvent 3.9 scrap copper market and its incineration supplier"
-      ],
-      "archived_identity": [
-        "market for scrap copper",
-        "scrap copper",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "links": [
-        {
-          "consumer_id": 1204,
-          "consumer_publication": 4348,
-          "exchange_index": 4,
-          "runtime_owner": {
-            "code": "cd0e2151da0c9a4e389b44e7a6678c16",
-            "identity": [
-              "shredding and sorting, cell, for LiS battery",
-              "shredded and sorted cell components",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.9"
-          },
-          "archived_database": null,
-          "archived_amount": -0.04017857142857143
-        },
-        {
-          "consumer_id": 1205,
-          "consumer_publication": 4349,
-          "exchange_index": 4,
-          "runtime_owner": {
-            "code": "12d0888cfb9fbf87db4271a7e34cbee7",
-            "identity": [
-              "shredding and sorting, module, for LiS battery",
-              "shredded and sorted module components",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.9"
-          },
-          "archived_database": null,
-          "archived_amount": -0.06856478984423295
-        }
-      ]
-    },
-    {
       "basis": "The corn-ethanol reuse scenario describes an avoided purchase of liquid carbon dioxide. The amount credited per kilogram of ethanol exceeds the fermentation carbon dioxide benchmark from the cited GREET production route. Confirm the quantity and normalization of the credit before treating the foreground as verified.",
       "evidence": [
         "https://zenodo.org/records/24278693 (record 1546, version 1.0.1)",
@@ -14880,108 +15072,6 @@
         "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (SHA-256 61355c9fd0a9c631cae04820e9b0e22c8b054a5cde79604a2c3193b666a0cc79; GREET rows 1998–2018 and 2110; Parameters B4, B12, E61 and D68)",
         "https://doi.org/10.1186/1754-6834-6-141 (Additional file 1, section 2, SHA-256 cc31194439e1870ce360d39f956703e859d4543d4cf2af23c152806c5c73fe25)",
         "https://zenodo.org/records/24278693 (linked CLIC records 1527 and 1530)"
-      ]
-    },
-    {
-      "basis": "Wickerts Table S33 declares steel as recyclable module scrap and applies the cut-off convention. The archived ecoinvent 3.9 supplier treats discarded steel through landfill and municipal incineration and adds collection freight. Restore a sorted steel scrap handoff before approving conversion. Keep the separate waste plastic treatment.",
-      "evidence": [
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (Section S3.13 and Table S33, module steel scrap)",
-        "https://zenodo.org/records/24278693 (CLIC record 1205, exact archived exchange)",
-        "Read-only check of the exact ecoinvent 3.9 cut-off supplier and its signed reference"
-      ],
-      "archived_identity": [
-        "market for scrap steel",
-        "scrap steel",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "links": [
-        {
-          "consumer_id": 1205,
-          "consumer_publication": 4349,
-          "exchange_index": 5,
-          "runtime_owner": {
-            "code": "12d0888cfb9fbf87db4271a7e34cbee7",
-            "identity": [
-              "shredding and sorting, module, for LiS battery",
-              "shredded and sorted module components",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.9"
-          },
-          "archived_database": null,
-          "archived_amount": -0.4030307915524746
-        }
-      ]
-    },
-    {
-      "basis": "Wickerts Table S32 declares steel as recyclable installation scrap and applies the cut-off convention. It resolves the recorded aluminium-versus-steel ambiguity in favour of steel. The archived ecoinvent 3.9 supplier treats disposed steel through landfill and incineration. Restore a sorted steel scrap handoff before approving conversion.",
-      "evidence": [
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (Section S3.13 and Table S32, installation steel scrap)",
-        "https://zenodo.org/records/24278693 (CLIC record 1206, exact archived exchange)",
-        "Read-only check of the exact ecoinvent 3.9 cut-off supplier and its signed reference"
-      ],
-      "archived_identity": [
-        "market for scrap steel",
-        "scrap steel",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "links": [
-        {
-          "consumer_id": 1206,
-          "consumer_publication": 1206,
-          "exchange_index": 3,
-          "runtime_owner": {
-            "code": "2ce491faf8f653b32fa44aab448f1a3b",
-            "identity": [
-              "shredding and sorting, installation, for LiS battery",
-              "shredded and sorted installation components",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.9"
-          },
-          "archived_database": null,
-          "archived_amount": -0.68
-        }
-      ]
-    },
-    {
-      "basis": "Wickerts Table S32 declares separated electronic scrap as recyclable at the cut-off boundary. The archived negative exchange points to an ecoinvent 3.9 market supplying positive cut-off stock with freight. Applying the negative amount to that supply would credit its transport. Retain the recyclable handoff without adding disposal or avoided freight.",
-      "evidence": [
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (Section S3.13 and Table S32, installation electronic scrap)",
-        "https://zenodo.org/records/24278693 (CLIC record 1206, exact archived exchange)",
-        "Read-only check of the exact ecoinvent 3.9 cut-off supplier and its signed reference"
-      ],
-      "archived_identity": [
-        "market for electronics scrap",
-        "electronics scrap",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "links": [
-        {
-          "consumer_id": 1206,
-          "consumer_publication": 1206,
-          "exchange_index": 4,
-          "runtime_owner": {
-            "code": "2ce491faf8f653b32fa44aab448f1a3b",
-            "identity": [
-              "shredding and sorting, installation, for LiS battery",
-              "shredded and sorted installation components",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.9"
-          },
-          "archived_database": null,
-          "archived_amount": -0.32
-        }
       ]
     },
     {
