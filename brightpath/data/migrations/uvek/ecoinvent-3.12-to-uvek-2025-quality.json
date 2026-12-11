@@ -614621,14 +614621,310 @@
       }
     },
     "bp-e0c3caab8bda5d9b": {
-      "disposition": "reject",
-      "family": "different chemical reference",
-      "fingerprint": "0c852180f83648815d05b41c284b4630e6600b56bf8e5763f2ec4547b9e2e1af",
-      "reason": "The ecoinvent reference supplies thionyl chloride. The selected UVEK reference supplies vinyl chloride. The shared mass unit does not preserve the chemical identity.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for thionyl chloride","thionyl chloride","RER","kilogram"],"inventory_sha256": "577b05b4f7f3bf3a1c2d6e9c2b7f14657d31ff74a97dcd82978ca22fb099db32","metadata_sha256": "45a496fe3ceeda1f42050da776d25078a35be1977e90e505b2a565330e4f8399","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 14,
+            "production": 1,
+            "technosphere": 15
+          },
+          "identity": [
+            "Chlorine, gaseous, membrane cell, at plant",
+            "Chlorine, gaseous, membrane cell, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "b996584acfd72058a47a5d463e8c815740d5e6544138d36dde4808e82cd46f1c",
+          "metadata_sha256": "18b4944155c294af7cde3390302f2a5af18d82f86175b7b635d53b62c880b652",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "target": {"exchange_counts": {"biosphere": 397,"production": 1,"technosphere": 14},"identity": ["Vinyl chloride, at plant","Vinyl chloride, at plant","RER","kilogram"],"inventory_sha256": "69225a517f319291b9608206d5596dbdd7f5b900bf0a6ac9ad561e0d94f1d993","metadata_sha256": "7f48056d4651157f022d6ec97cf08774d1dc2b9438a6f85b5c7c4678a7307628","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "biosphere": 104,
+            "production": 1,
+            "technosphere": 24
+          },
+          "identity": [
+            "Secondary sulphur, at refinery",
+            "Secondary sulphur, at refinery",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "a2c44921f95262edecef4913cf5181235d277b3fe30ae46906c0edbcef1bdab3",
+          "metadata_sha256": "727d4fdbc74ed14f5aaf5a1094b9a446d7ef9f5ed4b876a8eceb02f9bc7b7423",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 5,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Sulphur trioxide, at plant",
+            "Sulphur trioxide, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "5a2bdccd2a0fb60d4bcf76ba648d1298b7a5a8199dfb667e16751e300bcfd8c3",
+          "metadata_sha256": "7755a0fda02edef8a4a755a541e9f54a301c0f3032d5ba5672cf87fb31d20cea",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 13,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+            "Sodium hydroxide, 50% in H2O, membrane cell, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "1395b3bab16cf3e212790a1214d1098bc7b72cc9ae90aaf11df97f59328b140d",
+          "metadata_sha256": "3b22b36581ace5300b158377f3c598bb3b1ddb8ea6b40f7467f4bfe0b8298d99",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Tap water, water balance according to MoeK 2013, at user",
+            "Tap water, water balance according to MoeK 2013, at user",
+            "CN",
+            "kilogram"
+          ],
+          "inventory_sha256": "dc8957a35cc5796841435c816d5af8c771ff5f0a9ebd204668c877afa6890cef",
+          "metadata_sha256": "5a8f0505ec9469cc5860d13d96f6d470763cfbaaf95cd526a7d4f568ae76f43b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, production CN, at grid",
+            "Electricity, medium voltage, production CN, at grid",
+            "CN",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "86c267381670cbfe975b5e41490b1912c3f2c81bb289b09ea7b3dd1cbaa74e7b",
+          "metadata_sha256": "b5503f21f7871fc581af6dd960d68f4d69112ddbfc52b73402a0ad96abb7f3c2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Heat, hard coal, at cogen, allocation exergy",
+            "Heat, hard coal, at cogen, allocation exergy",
+            "CN",
+            "megajoule"
+          ],
+          "inventory_sha256": "3387f272c141a3ed1b011f6c381dcc7ed617367465e89dfda1767d295740c844",
+          "metadata_sha256": "5da058b801c6afc5c04fa81ab3db4f8ecb2cf109262dd71bf0ce51bf6dfa8a3f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "34105c72a064039ced790d8267f66e052750c46ffb87dd1b79c1d21a2168a84e",
+          "metadata_sha256": "06214e449f7c85d9e42924f3deb6db6e48c1b5f440ac40792693a295ec10303d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 58,
+            "production": 1,
+            "technosphere": 21
+          },
+          "identity": [
+            "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+            "Disposal, hazardous waste, 25% water, to hazardous waste incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "922dfd4770ecc72fba41e4782de0657e48f3a3103175254d36290f2df1a9dfe5",
+          "metadata_sha256": "c1ac950e93ef5993de72f0eeaad38d9747bae9190d4cda43ede02522ac623bf2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 104,
+            "production": 1,
+            "technosphere": 30
+          },
+          "identity": [
+            "Treatment, sewage, to wastewater treatment, class 2",
+            "Treatment, sewage, to wastewater treatment, class 2",
+            "CH",
+            "cubic meter"
+          ],
+          "inventory_sha256": "4a9e365921dac65a2f26a2400c983016ed0bf174a26d40b481ff0afe2d8ddf1b",
+          "metadata_sha256": "4f07f4dc044c274481ac683d3d1766bd83f5d3361ce3c8fe4a4408eeaa780a96",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "different chemical reference",
+      "fingerprint": "7560f77298947c3082bc8b2604dafe31bcda4d69ca25adef0c306112eb2bbdd7",
+      "reason": "Vinyl chloride has a different chemical identity. Use the independently modelled thionyl chloride supply only for the exact BAT4EVER route C purchase.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.leemanchemical.com/tcc/gsxx/html/download/2017121803.pdf#page=20 (Jiangxi Lee & Man commissioning report, Tables 3-4, 3-5 and 7-11, sections 3.4.1 to 3.4.5)",
+            "https://pdf.dfcfw.com/pdf/H2_AN202508121726152310_1.pdf#page=165 (Xinlong, metered 2023 and 2024 electricity and steam per tonne, and section on purchased park cogeneration steam)",
+            "https://13188632.s21i.faiusr.com/61/2/ABUIABA9GAAg1LGLoQYog4zB7gI.pdf#page=94 (Daqing design, 0.6 MPa steam from existing site)",
+            "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Precursors row 259)"
+          ],
+          "exchange_match": {
+            "amount": 0.5732636907216496,
+            "comment": "Source 0.Precursors!A259; published amount 0.573263690722 kilogram. Published formula: =4.674*118.97/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "f500e60f3e3e10abbca8196f8c1dddf1bcb91c7db9dd0010149251f32d8d4721",
+          "foregrounds": [
+            {
+              "code": "60bb6543bacd57079af4d96fab075619",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route C",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-4d094d129a3a42c0891ab9ba031de0b2",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route C",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply the exact BAT4EVER route C thionyl chloride purchase on the recorded kilogram basis. Use the Jiangxi phase-one commissioning material balance, including scrubber consumption, controlled air releases and spent catalyst. Allocate shared materials, residue and releases by dry product mass, assigning 93.2% to thionyl chloride and the rest to recovered acid and sulfite. Use the 2024 Xinlong plant's metered product electricity and steam as operating proxies, charged in full. Convert steam at 2.08 MJ/kg latent heat, using Daqing's 0.6 MPa design for pressure and native Chinese coal cogeneration as a proxy for industrial park steam. Use active NaOH and make up the difference in water between the native 50% solution and the plant's 32% solution. Represent the reported mixed site effluent volume conservatively with native wastewater treatment, without adding those monitored loads again. Use granular activated lignite and generic hazardous incineration for the small catalyst flow, whose grade and licensed treatment method are unspecified. Use 100 km road scenarios for trucked sulfur and sulfur trioxide and for finished-product delivery. Chlorine and soda are supplied by onsite pipeline. The European upstream supply models, delivery distance and cogeneration mix are proxy choices. Plant and packaging inventories and cooling makeup beyond the reported water are unspecified.",
+          "recipe_id": "clic-thionyl-chloride-dichlorosulfonimide"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for thionyl chloride",
+            "thionyl chloride",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "577b05b4f7f3bf3a1c2d6e9c2b7f14657d31ff74a97dcd82978ca22fb099db32",
+          "metadata_sha256": "45a496fe3ceeda1f42050da776d25078a35be1977e90e505b2a565330e4f8399",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 397,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Vinyl chloride, at plant",
+            "Vinyl chloride, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "69225a517f319291b9608206d5596dbdd7f5b900bf0a6ac9ad561e0d94f1d993",
+          "metadata_sha256": "7f48056d4651157f022d6ec97cf08774d1dc2b9438a6f85b5c7c4678a7307628",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

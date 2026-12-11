@@ -11873,6 +11873,26 @@ held fixed. This is a model sensitivity, not a measured supplier score.
 `Hengguang selling price history <https://stock.tianyancha.com/Announcement/eastmoney/830b49708ae4673b5acea2a538ccc992.pdf#page=219>`_,
 `Published dilute-acid recovery valuation <https://static.cninfo.com.cn/finalpage/2022-06-23/1213806093.PDF#page=56>`_.
 
+BAT4EVER's dichlorosulfonimide route C (3830) keeps its 0.573264 kg
+purchase of thionyl chloride per kilogram of product. The scoped
+helper uses the Jiangxi Lee & Man commissioning balance for materials,
+scrubbing, controlled air releases and spent catalyst. It assigns 93.2%
+of shared burdens to thionyl chloride by dry product mass, including
+the active content of the recovered acid and sulfite in the allocation.
+It uses Xinlong's reported electricity and steam per tonne of thionyl
+chloride, with native Chinese grid power and cogeneration heat.
+Road distances are 100 km scenarios for trucked inputs and finished
+product delivery. The native upstream suppliers and waste treatment
+are proxies. Additional cooling-water makeup and the packaging format
+are unspecified. The approval covers the exact workbook row. A
+sensitivity that assigns all shared burdens to thionyl chloride, uses
+the higher electricity figure and doubles the freight distances raises
+the helper's climate score from 0.84 to 0.92 kg CO₂-equivalent per kg
+and its water-use score by about 14%.
+`BAT4EVER workbook, 0.Precursors row 259 <https://zenodo.org/records/12724733>`_,
+`Jiangxi Lee & Man commissioning report, Tables 3-4, 3-5 and 7-11 <https://www.leemanchemical.com/tcc/gsxx/html/download/2017121803.pdf#page=20>`_,
+`Xinlong stock exchange response, thionyl chloride utilities <https://pdf.dfcfw.com/pdf/H2_AN202508121726152310_1.pdf#page=165>`_.
+
 The N-vinylpyrrolidone inventory uses native acetylene at regional storage.
 The polyvinylpyrrolidone and peroxydisulfuric acid inventories retain their
 recorded active hydrogen peroxide masses using the native 50% aqueous supply.

@@ -24544,6 +24544,40 @@ def test_sulfamic_acid_reuses_one_delivered_helper_for_the_two_reviewed_purchase
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_thionyl_chloride_helper_requires_the_reviewed_route_c_purchase():
+    rid = "bp-e0c3caab8bda5d9b"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (option,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    scope = option["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    exchange = {**rule(rid)["source"], "type": "technosphere", **option["exchange_match"]}
+    owner = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+    }
+    doc = InventoryDocument(data=[owner], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded
+    (linked,) = [row["exchanges"][1] for row in result.value.data if row["code"] == owner["code"]]
+    (helper,) = [
+        row for row in result.value.data if row.get("brightpath_conversion", {}).get("recipe_id") == option["recipe_id"]
+    ]
+    assert linked["input"][1] == helper["code"]
+    assert linked["amount"] == exchange["amount"] == 0.5732636907216496
+    inputs = {edge["name"]: edge["amount"] for edge in helper["exchanges"] if edge["type"] == "technosphere"}
+    share = 40000 / (40000 + 687.7 * 0.20 + 11174 * 0.25)
+    assert inputs["Sodium hydroxide, 50% in H2O, membrane cell, at plant"] == pytest.approx(
+        5912.2 * 0.32 / 40000 * share
+    )
+    assert inputs["Heat, hard coal, at cogen, allocation exergy"] == pytest.approx(0.88 * 2.08)
+    changed = {**exchange, "amount": 0.5}
+    for other in ({**owner, "code": "other"}, {**owner, "exchanges": [owner["exchanges"][0], changed]}):
+        outside = doc.replace(data=[other])
+        assert not execute_background_migration(outside, TARGET, provider, policy).succeeded
+
+
 def test_smr_keeps_operational_decommissioning_and_spent_fuel_waste_separate():
     ids = ("bp-167c2e29f5d5b94d", "bp-a0ab98820bad5589", "bp-58b2415faa43c985")
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
