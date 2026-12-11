@@ -1770,6 +1770,8 @@ def test_foreground_supplier_intent_review_requires_the_archived_exchange_sign(s
         "type": "technosphere",
         "amount": link.get("archived_amount", review.get("archived_amount", float(sign))),
     }
+    if "archived_comment" in link:
+        exchange["comment"] = link["archived_comment"]
     latest = {
         link["consumer_id"]: {
             "id": link["consumer_publication"],
@@ -2711,6 +2713,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         2060,
         3822,
         3825,
+        3829,
         3861,
         3878,
         3884,
@@ -2749,7 +2752,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 123
+    assert len(reviews) == 124
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")

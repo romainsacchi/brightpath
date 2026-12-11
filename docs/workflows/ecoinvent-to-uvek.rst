@@ -1415,7 +1415,7 @@ once. The listed fresh solvents total 0.149 kg and do not establish the
 waste composition. The native model's 16.5% water content is a treatment
 assumption, not a measurement of the plant's waste.
 `BAT4EVER workbook, 0.Ni rows 42–47 <https://zenodo.org/records/12724733>`_,
-`Nickel-supply inventory, Table D.3 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=178>`_.
+`Nickel-supply inventory, Table D.3 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=178>`__.
 
 The Indonesian mixed nickel and cobalt hydroxide inventory (3876)
 uses the native European sulfuric acid plant and packed Swiss hydrated
@@ -8315,7 +8315,7 @@ radiation by 38% in the matched positive-input screen. In particular,
 the original generic market includes river-bed extraction. These
 are sensitivities to different background supply models, not
 differences in the foreground quantity or complete cathode scores.
-`Shahraki et al., Table 1 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=4>`_,
+`Shahraki et al., Table 1 <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ieam.4857#page=4>`__,
 `RAWCLIC copper workbook, PR8_Cu_IR_Hydro row 10 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
 
 The LFP cathode paste (1240) uses the same N-methyl-2-pyrrolidone and
@@ -9644,7 +9644,7 @@ vehicle battery packs reuse the generic cable proxy for the masses specified
 in their bills of materials. The proxy has its own insulation and conductor
 proportions.
 `Weber et al., supporting information, Table S25 <https://doi.org/10.1021/acs.est.8b02073>`_,
-`SHIFT6m inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`SHIFT6m inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`__,
 `Published CLIC archive, vehicle battery bills of materials <https://zenodo.org/records/24278693>`_.
 
 The original SHIFT6m battery model points to the Chinese ecoinvent 3.8
@@ -9862,7 +9862,7 @@ blast-furnace reference. The conversion keeps the two recorded amounts.
 The Indian steel and hydrogen freight train
 inventories reuse the low-voltage Indian grid with the same kilowatt-hours.
 UVEK supplies the local grid with its own generation and network model.
-`SHIFT6m inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`SHIFT6m inventory <https://doi.org/10.17632/w3gyzc4x5s.1>`__,
 `RAWCLIC iron and aluminium inventories <https://doi.org/10.5281/zenodo.15075067>`_,
 `Published CLIC archive, records 2670 and 4602 <https://zenodo.org/records/24278693>`_.
 
@@ -18560,7 +18560,7 @@ anionic and cationic grades. Those tests do not identify a commercial
 product used at Yanacocha. The existing dry anionic tailings helper
 therefore does not cover either treatment exchange.
 `Ingwersen dissertation, Tables B-10 and B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
-`González-Campo et al., Table 1 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3>`_,
+`González-Campo et al., Table 1 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3>`__,
 `Wong et al., polyacrylamide tests for paper-mill effluent <https://doi.org/10.1016/j.jhazmat.2005.11.076>`_,
 `RAWCLIC gold workbook, PR10 rows 13 and 20 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
@@ -24771,7 +24771,7 @@ Its feedstocks and plant assumptions can substantially change impact
 results. The mapping preserves reagent mass, and battery-grade purity
 remains unverified.
 `RAWCLIC metal inventories <https://zenodo.org/records/15075067>`_,
-`BAT4EVER workbook <https://zenodo.org/records/12724732>`_,
+`BAT4EVER workbook <https://zenodo.org/records/12724732>`__,
 `Wickerts et al., lithium-sulfur inventories <https://doi.org/10.1021/acssuschemeng.3c00141>`_,
 `Sutter, report 19, section 14 <https://support.ecoinvent.org/ecoinvent-version-2>`_.
 
@@ -35068,7 +35068,7 @@ record books a share of the same reference compressor corresponding
 to 1,600 kg. The workbook gives 10 kg per air system, so that link
 remains blocked until the amount is reconciled. Neither archived
 record is edited.
-`GENESIS PEM fuel-cell workbooks <https://doi.org/10.5281/zenodo.8155003>`_,
+`GENESIS PEM fuel-cell workbooks <https://doi.org/10.5281/zenodo.8155003>`__,
 `CLIC archive, records 4283 and 4301 <https://zenodo.org/records/24278693>`_.
 
 The German pressurized-water reactor inventory is not approved for
