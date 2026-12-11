@@ -10956,6 +10956,27 @@ runtime route until those dependencies and the product grade are resolved.
 `Jinchuan assessment, Table 2.1-11 and section 2.1.10.6 <https://sthj.gansu.gov.cn/sthj/c105990/202408/173973026/files/6c960e8268b64200b969088fa6d5e013.pdf#page=82>`_,
 `BAT4EVER workbook, 0.Co rows 208–230 and 266–288 and 0.Precursors rows 189, 523 and 573 <https://zenodo.org/records/12724732>`_.
 
+The Kokkola operating permit gives a European route that precipitates
+carbonate from an on-site cobalt solution and packages the products.
+The extraction line makes both sulfate and chloride solutions. The
+permit does not identify which feeds the carbonate line or report that
+line's output and utilities. The battery-materials department recovers
+ammonia from process wastewater. The limit of 6,000 kg per year covers
+cobalt plus nickel from the site at the inlet to the neighbouring
+Boliden treatment ponds. It is neither a carbonate-line load nor a
+direct discharge to water.
+
+Quzhou independently confirms gas-fired drying of cobalt carbonate
+before the separate electric calcination to cobalt oxide. Its 2018
+output table reports zero marketable carbonate against a 1,000-tonne
+permit figure expressed as contained cobalt. Neither the permit
+capacity nor the oxide output can serve as measured carbonate output
+for allocating the dryer or shared treatment inputs. Use these
+filings to distinguish the industrial processes, not to fill missing
+exchange amounts.
+`Kokkola environmental permit 278/2021, p. 12 and condition 2 <https://ylupa.avi.fi/api/v1/documents/attachment/11189361#page=12>`_,
+`Quzhou assessment, 2018 output and carbonate finishing <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3060/site/attach/0/48bd1776d29d4d41bef6307a2735fe9d.pdf#page=54>`_.
+
 The Guizhou refinery design gives a second route from cobalt sulfate,
 using ammonium bicarbonate. UVEK has both named reagents. The design's
 wash rate is about 7.43 kg per kilogram of dry cobalt carbonate, but
