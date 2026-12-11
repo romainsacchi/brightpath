@@ -3960,7 +3960,52 @@
     {"archived_identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","RoW","kilogram"],"archived_amount": -1.240564016792393e-07,"archived_amount_sign": -1,"restore_treatment_route": true,"basis": "The original Rönnskär inventory lists other waste flows separately and models municipal incineration. Restore the stated Swedish municipal waste treatment before ecoinvent version migration. The separately reported actual waste oil stays on its own treatment link. Preserve the archived negative kilogram at preparation and invert it only at the UVEK treatment reference.","evidence": ["https://doi.org/10.1007/s11367-021-02018-5 (SM-B row 40, reported treatment model)","https://zenodo.org/records/15075067/files/Te_LCIs_BW_Final_v2.xlsx (PR2_Te_SE_Pyro rows 85, 111 and 110)"],"links": [{"consumer_id": 4959,"consumer_publication": 7160,"exchange_index": 51,"supplier_identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","SE","kilogram"],"archived_database": "ecoinvent-3.10-cutoff","runtime_owner": {"code": "rawclic-reviewed-0635","identity": ["copper telluride production and refining, pyrometallurgical","copper telluride","SE","kilogram"],"source_version": "3.10"}}]},
     {"archived_identity": ["treatment of waste mineral oil, hazardous waste incineration","waste mineral oil","Europe without Switzerland","kilogram"],"archived_amount": -5.460042332216785e-07,"archived_amount_sign": -1,"restore_treatment_route": true,"basis": "The original Rönnskär inventory lists other combustible waste separately and models municipal incineration. Restore the stated Swedish municipal waste treatment before ecoinvent version migration. The separately reported actual waste oil stays on its own treatment link. Preserve the archived negative kilogram at preparation and invert it only at the UVEK treatment reference.","evidence": ["https://doi.org/10.1007/s11367-021-02018-5 (SM-B row 33, reported treatment model)","https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR5_ZnO2_SE_Pyro rows 85, 104 and 110)"],"links": [{"consumer_id": 5032,"consumer_publication": 7233,"exchange_index": 44,"supplier_identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","SE","kilogram"],"archived_database": "ecoinvent-3.10-cutoff","runtime_owner": {"code": "rawclic-reviewed-0708","identity": ["zinc clinker production, from copper smelting, pyrometallurgical, in sweden","zinc clinker","SE","kilogram"],"source_version": "3.10"}}]},
     {"archived_identity": ["market for waste emulsion paint","waste emulsion paint","RoW","kilogram"],"archived_amount": -2.257517502743477e-09,"archived_amount_sign": -1,"restore_treatment_route": true,"basis": "The primary Rönnskär inventory sends the recorded waste paint to municipal incineration. Use the explicit emulsion-paint incinerator rather than the generic treatment market. Preserve the as-discarded mass and keep the documented incineration boundary. Paint chemistry and moisture are unreported, so dry emulsion paint is a proxy, not a measurement. The native reference stops at the facility gate and models its own residues.","evidence": ["https://doi.org/10.1007/s11367-021-02018-5 (SM-B row 36, reported treatment model)","https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR5_ZnO2_SE_Pyro rows 85, 107 and 110)"],"links": [{"consumer_id": 5032,"consumer_publication": 7233,"exchange_index": 47,"supplier_identity": ["treatment of waste emulsion paint, municipal incineration","waste emulsion paint","RoW","kilogram"],"archived_database": "ecoinvent-3.10-cutoff","runtime_owner": {"code": "rawclic-reviewed-0708","identity": ["zinc clinker production, from copper smelting, pyrometallurgical, in sweden","zinc clinker","SE","kilogram"],"source_version": "3.10"}}]},
-    {"archived_identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","RoW","kilogram"],"archived_amount": -1.698388167761663e-08,"archived_amount_sign": -1,"restore_treatment_route": true,"basis": "The original Rönnskär inventory lists other waste flows separately and models municipal incineration. Restore the stated Swedish municipal waste treatment before ecoinvent version migration. The separately reported actual waste oil stays on its own treatment link. Preserve the archived negative kilogram at preparation and invert it only at the UVEK treatment reference.","evidence": ["https://doi.org/10.1007/s11367-021-02018-5 (SM-B row 40, reported treatment model)","https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR5_ZnO2_SE_Pyro rows 85, 111 and 110)"],"links": [{"consumer_id": 5032,"consumer_publication": 7233,"exchange_index": 51,"supplier_identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","SE","kilogram"],"archived_database": "ecoinvent-3.10-cutoff","runtime_owner": {"code": "rawclic-reviewed-0708","identity": ["zinc clinker production, from copper smelting, pyrometallurgical, in sweden","zinc clinker","SE","kilogram"],"source_version": "3.10"}}]}
+    {"archived_identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","RoW","kilogram"],"archived_amount": -1.698388167761663e-08,"archived_amount_sign": -1,"restore_treatment_route": true,"basis": "The original Rönnskär inventory lists other waste flows separately and models municipal incineration. Restore the stated Swedish municipal waste treatment before ecoinvent version migration. The separately reported actual waste oil stays on its own treatment link. Preserve the archived negative kilogram at preparation and invert it only at the UVEK treatment reference.","evidence": ["https://doi.org/10.1007/s11367-021-02018-5 (SM-B row 40, reported treatment model)","https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR5_ZnO2_SE_Pyro rows 85, 111 and 110)"],"links": [{"consumer_id": 5032,"consumer_publication": 7233,"exchange_index": 51,"supplier_identity": ["treatment of municipal solid waste, municipal incineration","municipal solid waste","SE","kilogram"],"archived_database": "ecoinvent-3.10-cutoff","runtime_owner": {"code": "rawclic-reviewed-0708","identity": ["zinc clinker production, from copper smelting, pyrometallurgical, in sweden","zinc clinker","SE","kilogram"],"source_version": "3.10"}}]},
+    {
+      "archived_identity": [
+        "market for lime, packed",
+        "lime, packed",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 830.0642089990904,
+      "corrected_amount": 83.00642089990903,
+      "basis": "Ingwersen Table B-12 gives 7.96 billion grams of loose lime for the modeled 2005 acid-water treatment. The later compilation quotes ten times that quantity from the same inventory while retaining the water output and adjacent treatment inputs. The 2005 operator filing reports total China Linda capacity of 66,000 tons of lime per year for both ore leaching and water treatment, below the later compilation’s 79,600 metric tonnes for this one branch alone. Restore the original published amount using the existing gold output and coproduct allocation. The capacity check corroborates the source trace; it does not measure consumption or exclude other supply. Site documentation identifies loose milled quicklime delivered to the on-site slaker. Keep the reclamation and hydrated leaching lime exchanges unchanged. The archive and caller-owned inputs are not edited.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Table B-12, original acid-water inventory)",
+        "https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3 (González-Campo et al., Table 1, later normalization basis)",
+        "https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm (Buenaventura 2005 Form 20-F, China Linda capacity and two uses)",
+        "https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139 (Yanacocha, China Linda quicklime and on-site slaking)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 11–15)",
+        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 2)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "supplier_identity": [
+            "market for lime, packed",
+            "lime, packed",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 11."
+        }
+      ]
+    }
   ],
   "foreground_supplier_corrections": [
     {
@@ -12078,42 +12123,6 @@
         "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Tables B-1, B-3 and B-24)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 34)",
         "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 25)"
-      ]
-    },
-    {
-      "archived_amount": 830.0642089990904,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for lime, packed",
-        "lime, packed",
-        "RoW",
-        "kilogram"
-      ],
-      "links": [
-        {
-          "consumer_id": 4539,
-          "consumer_publication": 6740,
-          "exchange_index": 2,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0215",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "PE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "basis": "The original Yanacocha acid-water inventory reports 7.96 billion grams of loose lime. The later compilation cites that inventory, retains the same water and adjacent treatment inputs, but reports 79.6 billion grams of lime. The workbook and CLIC reproduce the larger quantity at the same normalization as the neighboring iron chloride, polymer and electricity. Later site documentation identifies milled quicklime before on-site slaking, making loose quicklime the relevant supply candidate, not packed limestone. Confirm which of the tenfold-different lime quantities the study intended before binding this exchange. Do not divide the archived amount automatically or change the separate hydrated leaching lime or reclamation input.",
-      "evidence": [
-        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Table B-12, original acid-water inventory)",
-        "https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3 (González-Campo et al., Table 1, later normalization basis)",
-        "https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139 (Yanacocha, China Linda quicklime and on-site slaking)",
-        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 11–15)",
-        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 2)"
       ]
     },
     {

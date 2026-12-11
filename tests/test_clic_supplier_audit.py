@@ -5046,6 +5046,39 @@ def test_perovskite_and_yanacocha_separate_purchases_survive_the_hub_route(rule_
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_yanacocha_acid_water_lime_restores_source_mass_and_bulk_supply():
+    from brightpath.background.clic_preparation import reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        item for item in proof["background_supplier_corrections"] if item.get("archived_amount") == 830.0642089990904
+    ]
+    (link,) = review["links"]
+    assert (link["consumer_id"], link["exchange_index"]) == (4539, 2)
+    identity = dict(zip(audit.FIELDS, link["runtime_owner"]["identity"], strict=True))
+    purchase = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "database": link["archived_database"],
+        "amount": review["archived_amount"],
+        "comment": link["archived_comment"],
+    }
+    production = {**identity, "type": "production", "amount": 1}
+    owner = {**identity, "code": link["runtime_owner"]["code"], "exchanges": [production, purchase]}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([owner], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and document.data == [owner]
+    (linked,) = [e for d in result.value.data for e in d["exchanges"] if e["type"] == "technosphere"]
+    assert audit._identity(linked) == ("Quicklime, milled, loose, at plant",) * 2 + ("CH", "kilogram")
+    assert linked["amount"] == pytest.approx(83.00642089990904)
+    reclamation = {**purchase, "amount": 1.042794232410917e-08, "comment": "separate reclamation row"}
+    mixed = {**owner, "exchanges": [production, purchase, reclamation]}
+    assert set(reviewed_exchange_edits(mixed, context.technosphere)) == {1}
+    assert not reviewed_exchange_edits({**mixed, "code": "unreviewed"}, context.technosphere)
+
+
 def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     rule_id = "bp-2c31977a8dd582df"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
