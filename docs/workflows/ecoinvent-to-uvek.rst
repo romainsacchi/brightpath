@@ -18827,8 +18827,10 @@ purchase mass and uses the CLIC supplier's global production model.
 The first generic chemical row matches the P204 solvent-extractant
 purchase. Reuse the verified Chinese P204 production inventory for the
 same mass. It models production of the same reagent without a plant- or
-grade-specific match to Tongxiang. The separate P507 extractant still
-needs a supplier.
+grade-specific match to Tongxiang. Premise uses the same two reviewed
+links, with no change to either purchase amount. The separate P507
+extractant still needs a supplier, so the full Tongxiang inventory and
+its dependent chains do not yet pass.
 `Dai et al., Table 4 and section 2.3.1 <https://greet.anl.gov/files/update_cobalt>`_,
 `Tongxiang plant assessment, Table 4.2-6 <https://www.tx.gov.cn/module/download/downfile.jsp?classid=0&filename=99b33109082941db9b0b84f96f391bbb.pdf>`_,
 `RAWCLIC cobalt workbook, PR2_CoSO4_CD-CN_Tongxiang, rows 52–54 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,

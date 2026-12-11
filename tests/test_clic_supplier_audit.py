@@ -1127,7 +1127,7 @@ def test_qinghai_metabisulfite_reuses_clic_supplier_at_measured_gold_yield():
     (runtime,) = [entry for entry in reviewed_clic_market_links() if entry["consumer_id"] == 4521]
     assert runtime == {**link, "use_published_producer": True}
     assert audit.matches_reviewed_clic_producer(tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
-    assert not any(entry["consumer_id"] in {3849, 3852, 4452} for entry in reviewed_clic_market_links())
+    assert not any(entry["consumer_id"] in {3849, 3852} for entry in reviewed_clic_market_links())
 
 
 def test_xinjiang_p204_reuses_only_the_exact_published_producer_link():
@@ -1139,6 +1139,31 @@ def test_xinjiang_p204_reuses_only_the_exact_published_producer_link():
     assert link["supplier_identity"] == ["p204 extractant production", "extractant, P204", "CN", "kilogram"]
     assert link["use_published_producer"] is True
     assert audit.matches_reviewed_clic_producer(tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+
+
+def test_tongxiang_exports_two_reviewed_purchases_to_premise_and_keeps_p507_blocked():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    links = {entry["exchange_index"]: entry for entry in reviewed_clic_market_links() if entry["consumer_id"] == 4452}
+    assert {
+        index: (entry["consumer_publication"], entry["supplier_id"], entry["archived_amount"])
+        for index, entry in links.items()
+    } == {10: (6653, 4828, 0.001563044444444445), 12: (6653, 1819, 0.030416)}
+    for link in links.values():
+        assert link["use_published_producer"] is True
+        assert audit.matches_reviewed_clic_producer(tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+    (pending,) = [
+        entry
+        for review in proof["open_supplier_intent_reviews"]
+        for entry in review["links"]
+        if entry["consumer_id"] == 4452
+    ]
+    assert (pending["consumer_publication"], pending["exchange_index"], pending["archived_amount"]) == (
+        6653,
+        11,
+        0.001732022222222222,
+    )
 
 
 def test_clic_andrae_reuses_only_the_reviewed_reagent_purchases():
