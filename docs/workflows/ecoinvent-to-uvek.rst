@@ -32894,6 +32894,22 @@ waste treatment. The native plant-gate supplies still differ in
 production assumptions and do not include final delivery.
 `Premise perovskite workbook, PV-perovskite rows 251–314, 339 and 354 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_.
 
+The separate 46.0 mg diethyl ether exchange in the same inventory
+resolves to production by ethanol dehydration in ecoinvent 3.12.
+The 292 mg market purchase has its own approval. A public Roha plant
+proposal for dehydration gives 1.243 kg of ethanol and 0.243 kg of
+reaction water sent to treatment per kilogram of ether. Those figures
+match the theoretical mass balance. The proposal gives no measured
+losses or product assay for that stream. An independent process
+simulation publishes separation duties at 96.43% ether on its stated
+molar basis. These duties include heating and cooling and do not
+establish the energy or emissions for a 99.95% supplier. Use these
+figures to screen a route-specific inventory. Keep the two purchases
+separate while the higher-purity production link is open.
+`Premise perovskite workbook, PV-perovskite rows 263 and 279 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
+`Dharamsi Morarji pre-feasibility report, section 10 <https://environmentclearance.nic.in/writereaddata/Online/TOR/17_Nov_2017_143019197Y3MIEGZRAnnexure-Pre-feasibilityReport%28PFR%29File.pdf#page=29>`_,
+`Diethyl ether separation study, Tables 9 and 10 <https://doi.org/10.1038/s41598-025-10516-x>`_.
+
 Keep the Chinese chloride-route titanium dioxide record (4970)
 outside that approval. The titanium workbook combines water discharge
 from mining, concentration and pigment production without identifying
