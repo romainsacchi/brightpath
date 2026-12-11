@@ -28179,20 +28179,38 @@ inventories use about 2.96 kg of gross fermentation carbon dioxide and
 also imply higher gross amounts, and each capture pair uses the same
 gross quantity as its corresponding uncaptured inventory.
 
-The reuse scenario explicitly credits displaced liquid carbon dioxide.
-Native UVEK liquid carbon dioxide supplies that product. Its approval
-requires confirmation of the quantity basis for the credit. The storage
-scenario has a separate storage service and records a positive chemical
-industry carbon dioxide demand of 1.86 kg per kg ethanol, labelled as
-co-production even though its description refers to a displacement
-credit. Confirm the original normalization and the intended storage
-exchange before changing either amount or approving the remaining
-supplier links. Existing technical link results retain the published
-inventory quantities.
+The Premise workbook reproduces both archived amounts. In the reuse
+case, the formula for gross fermentation CO₂ subtracts only the ethanol
+carbon from the carbon taken up by the corn. The scenario separately
+credits distillers' grains and corn oil. The formula leaves the carbon
+retained in those products in the amount assigned to the fermentation
+gas. It then applies the 97.5% capture rate to that inflated amount.
+The workbook's separate fermentation value, 2.36 kg CO₂ per US gallon,
+would give 0.790 kg gross and 0.771 kg captured per kilogram of ethanol.
+The cited GREET 2020 dry-mill case with oil extraction gives 0.720 kg
+gross and 0.702 kg captured on the same basis. These are two distinct
+source values. A corrected scenario needs to use one consistent basis
+for vented gas, captured gas and compression power.
+The workbook currently adds 0.190 kWh per kilogram of ethanol in both
+scenarios. At the GREET capture quantity, the report implies about
+0.070 kWh for nearby reuse and 0.126 kWh for pressurization for storage,
+per kilogram of ethanol. The reuse figure applies to a nearby user.
+
+In the storage case, ``GREET!B2663`` reads the mass of fodder yeast
+from ``B2455`` in place of the corn carbon uptake used by the adjacent
+storage formula. This reproduces the positive 1.864 kg CO₂ purchase
+shown in CLIC version 1.0.1. The separate storage service already
+receives the full modeled captured stream. Switching the cell reference
+or flipping the sign would also credit some or all of the same stream
+for sale. Review the storage recipe without the spurious purchase and
+confirm the revised capture and electricity quantities together. Both
+published exchanges retain their holds while these foreground issues
+are open.
 `Published CLIC archive, records 1543, 1546 and 1549 <https://zenodo.org/records/24278693>`_,
 `CLIC corn ethanol with carbon capture and reuse <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-with-carbon-capture-and-reuse-system-expansion/>`_,
 `CLIC corn ethanol with carbon capture and storage <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-with-carbon-capture-and-storage-system-expansion/>`_,
 `Argonne GREET 2020 carbon balance, Table 1 <https://publications.anl.gov/anlpubs/2020/10/163298.pdf>`_,
+`Premise biofuels workbook, GREET B2381, B2455, B2582, B2586 and B2659:B2664, and Parameters B4, B12 and C63 <https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`__,
 `NOPA and United Soybean Board refinery inventory, Table 7.1 <https://www.nopa.org/wp-content/uploads/2024/02/2024-US-Soy-LCA-Study_PEER-REVIEW-FINAL.pdf>`_,
 `Argonne GREET refinery inventory and fuel pathways <https://publications.anl.gov/anlpubs/2025/02/193611.pdf>`_,
 `USDA distillers grains substitution study <https://www.ers.usda.gov/media/9423/fds-11i01.pdf>`_.

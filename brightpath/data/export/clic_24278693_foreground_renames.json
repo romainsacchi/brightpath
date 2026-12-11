@@ -16167,8 +16167,9 @@
       ]
     },
     {
-      "basis": "The corn-ethanol reuse scenario describes an avoided purchase of liquid carbon dioxide. The amount credited per kilogram of ethanol exceeds the fermentation carbon dioxide benchmark from the cited GREET production route. Confirm the quantity and normalization of the credit before treating the foreground as verified.",
+      "basis": "The corn-ethanol reuse scenario credits displaced liquid carbon dioxide. The archived dose matches GREET!B2586 in the Premise workbook. Its gross gas formula subtracts only ethanol carbon from corn uptake and leaves the carbon retained in distillers grains and corn oil in the calculated gas. The separate workbook fermentation parameter implies 0.771 kg captured per kg of ethanol, while the cited GREET 2020 dry-mill case with oil extraction implies 0.702 kg at the archived capture rate. Confirm one basis for vented gas, captured gas and compression electricity before approving this credit.",
       "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (GREET B2381, B2574, B2582 and B2586, Parameters B4, B12 and C63)",
         "https://zenodo.org/records/24278693 (record 1546, version 1.0.1)",
         "https://publications.anl.gov/anlpubs/2020/10/163298.pdf (Table 1, corn dry mill with oil extraction)"
       ],
@@ -16200,8 +16201,9 @@
       ]
     },
     {
-      "basis": "The corn-ethanol storage scenario records a positive chemical-industry carbon dioxide purchase labelled as co-production. Its description instead refers to displacement of liquid carbon dioxide, and the inventory already has a separate storage service. Confirm the intended function, sign and normalization of the chemical-industry exchange.",
+      "basis": "The corn-ethanol storage scenario records a positive chemical-industry carbon dioxide purchase because GREET!B2663 in the Premise workbook reads the fodder yeast amount from B2455. The separate storage formula already sends the full modeled captured stream to storage. Flipping the purchase sign or fixing only the cell reference would count the stored stream again as a sold product. Review the storage recipe without the spurious purchase and confirm the revised gas and compression quantities together.",
       "evidence": [
+        "https://raw.githubusercontent.com/polca/premise/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (GREET B2381, B2455, B2659, B2663 and B2664)",
         "https://zenodo.org/records/24278693 (record 1549, version 1.0.1)"
       ],
       "archived_identity": [
