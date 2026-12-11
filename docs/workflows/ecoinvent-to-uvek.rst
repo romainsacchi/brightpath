@@ -11556,8 +11556,8 @@ These links use existing UVEK datasets. The workbook rows and approved
 foreground identities are recorded in the supplier quality review.
 `Published CLIC archive, record 24278693 <https://zenodo.org/records/24278693>`_.
 
-Chlorosulfonic acid is the last supplier gap in the BAT4EVER
-peroxydisulfuric acid inventory (3912) and is also used in four
+Chlorosulfonic acid was the last supplier gap in the BAT4EVER
+peroxydisulfuric acid inventory (3912), and is also used in four
 dichlorosulfonimide routes (3828–3831). Their acid doses use the molar
 mass of chlorosulfonic acid. The same 0.97 divisor also appears in
 other reactant and coproduct rows, so it does not establish the acid's
@@ -11668,6 +11668,31 @@ score. No helper is approved on this partial screen.
 `Sree Rayalaseema, 2009–10 annual report, p. 11 <https://www.srhhl.com/wp-content/uploads/2024/07/srhhl-ar-2009-10.pdf#page=11>`_,
 `East Flanders, Ghent Duplo permit, pp. 16–17 <https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=947db14a-3562-4cda-84ef-18721e9784ea#page=17>`_,
 `Daqing Haoqing expansion assessment, Table 3.2-1 <https://13188632.s21i.faiusr.com/61/2/ABUIABA9GAAg1LGLoQYog4zB7gI.pdf>`_.
+
+The five BAT4EVER purchases now use one shared helper based on the
+historical Nagda plant rather than the partial Kutch screen. The
+2022–23 site statement reports the acid line's reactant doses, scrubber
+water and stack releases, and confirms no routine site liquid discharge.
+The plant assessment reports sale of the 78% drying acid. The helper
+assigns 70% of shared burdens to chlorosulfonic acid in a declared
+economic allocation scenario. This is not a reported selling price or
+a credit against fresh acid.
+
+The recipe includes native supplies, an estimate for the shared water
+recycling electricity, steam and salt disposal, and a 100 km road
+delivery scenario. It uses line water demand to apportion the shared
+treatment. Stack rates are converted per kilogram assuming rated
+annual output. Actual utilisation, line-specific residue shares and
+the imported supplier are not known. The closed historical Indian
+line illustrates the technology and does not represent a current
+European producer. The approval keeps each archived dose without
+a purity correction and leaves the four routes' other gaps separate.
+Varying the allocated share from 60% to 85% gives 0.59–0.83 kg
+CO₂-equivalent and 3.66–5.16 CTUe per kilogram in the UVEK screen.
+This is a supplier scenario, not a measured environmental score.
+`Grasim FY 2022–23 environmental statement, parts A–D <https://www.grasim.com/Upload/PDF/nagda-environmental-statement-formV-fy-2022-23.pdf#page=3>`_,
+`Nagda environmental assessment, section 2.7.6, tables 2.7–2.9 and section 2.8 <https://www.scribd.com/document/484933290/Aditya-birla-Nagda-EIA-pdf>`_,
+`Grasim compliance report, line closure <https://www.grasim.com/Upload/PDF/nagda-six-monthly-ec-compliance-report-apr25-sept25.pdf#page=59>`_.
 
 The BAT4EVER polyvinyl acetate inventory uses European factory-gate vinyl
 acetate and Swiss regional methanol storage. It retains the recorded methyl

@@ -67516,14 +67516,425 @@
       }
     },
     "bp-1644f1af1931f7ea": {
-      "disposition": "reject",
-      "family": "different industrial chemical reference",
-      "fingerprint": "2aa24c21b8331c70d1a58fe7f55beabc27dd0d5e8dfbf2e4e63e728c25b6df37",
-      "reason": "The positive source reference supplies chlorosulfonic acid, and the target supplies chloroacetic acid. The chemicals have distinct identities and cannot be substituted per kilogram. The exact UVEK 2025 catalogue does not supply chlorosulfonic acid. The Ghent Duplo permit reports site-wide cooling water and a separate shared treated wastewater outlet. Discharge limits cannot be divided by the acid line capacity to obtain actual per-kilogram discharges. A helper still needs product-specific water, scrubbing, direct releases and delivery data. Evidence: https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=947db14a-3562-4cda-84ef-18721e9784ea#page=17 (pp. 16–17).",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for chlorosulfonic acid","chlorosulfonic acid","RER","kilogram"],"inventory_sha256": "d112a1747ea9fe079c9e8eb9c102382a5a9f2efe757b8fe46d73bdb7d7ff53f9","metadata_sha256": "4f93f6beb8d843dfa8bc1c1f994695d63a6958213dff575739e1ac7ad56e637f","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Hydrochloric acid, 30% in H2O, at plant",
+            "Hydrochloric acid, 30% in H2O, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "5bf09c2abf0cc6f016914b03964ae13cdd1650de52d638921643ee684430f8d5",
+          "metadata_sha256": "107d7b144d4effb58e54c5a694dce49788b6de085b8f049229ac61fea7cbd51f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 7},"identity": ["xx Chloroacetic acid, at plant","xx Chloroacetic acid, at plant","RER","kilogram"],"inventory_sha256": "ac26b8321e078d3f05ac301acc5dc696c940230515880f6deadf1b61e48bf569","metadata_sha256": "097f1d03aa930ded54c0ba03bdb53e7936294f068fb686072abeaeda323681fe","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "biosphere": 5,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Sulphur trioxide, at plant",
+            "Sulphur trioxide, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "5a2bdccd2a0fb60d4bcf76ba648d1298b7a5a8199dfb667e16751e300bcfd8c3",
+          "metadata_sha256": "7755a0fda02edef8a4a755a541e9f54a301c0f3032d5ba5672cf87fb31d20cea",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 11,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "Sulphuric acid, liquid, at plant",
+            "Sulphuric acid, liquid, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "d8dd2e60c7e35033226ecf926135e5f4a55a5a98e52b1b59629780d69c0950a8",
+          "metadata_sha256": "737360ca6387aa33dbaba5f5f428bb906e7e8e00af87afc7e1a075ff69ffcdc9",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Tap water, water balance according to MoeK 2013, at user",
+            "Tap water, water balance according to MoeK 2013, at user",
+            "IN",
+            "kilogram"
+          ],
+          "inventory_sha256": "c19a6b8eeeb8d49d54bb8e3d714f0f0199cc24f20efc0dd0834c445fc2e36f25",
+          "metadata_sha256": "531d2bd83fdb73c407f673ff98fc57d55d0acf40128c89dec771a813fa8b6892",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, production IN, at grid",
+            "Electricity, medium voltage, production IN, at grid",
+            "IN",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "f568c22f4669da37550509f6d9141e14c84f69769e229676b65dd031cd2e16e8",
+          "metadata_sha256": "01708bc886151550beec1346df973132881e9697ce7f5ad91951c79db1839095",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Heat, from natural gas",
+            "Heat, from natural gas",
+            "DE",
+            "megajoule"
+          ],
+          "inventory_sha256": "a1dcda1c078b145a932044b49682e31fbc12abb1283342cfdf845b0281632ae7",
+          "metadata_sha256": "63405b12abdfc1b5feeca95b97a9cce9f9022d088e85a79e339aa8f51707837a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Disposal, hazardous waste, 0% water, to underground deposit",
+            "Disposal, hazardous waste, 0% water, to underground deposit",
+            "DE",
+            "kilogram"
+          ],
+          "inventory_sha256": "d4aa171da4bc964632bc2d8f11e6bf265e278f19eda77028e1c458186b08f5b8",
+          "metadata_sha256": "b8c8cb805ab565ecd8d30273b2763a116289369cb1628cb3f42dea3b2f82d9aa",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "34105c72a064039ced790d8267f66e052750c46ffb87dd1b79c1d21a2168a84e",
+          "metadata_sha256": "06214e449f7c85d9e42924f3deb6db6e48c1b5f440ac40792693a295ec10303d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "different industrial chemical reference",
+      "fingerprint": "3db825bbbdade31a96fe3f44626fee65a60e4f2bd0bf2f4c383a728bb8bae178",
+      "reason": "The base candidate remains blocked. Use the reviewed historic chlorosulfonic acid plant proxy only for the five exact BAT4EVER purchases.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.grasim.com/Upload/PDF/nagda-environmental-statement-formV-fy-2022-23.pdf#page=3 (Nagda FY2022–23 Form V parts A–D: reference capacity, product-specific inputs, measured stack rates, zero direct liquid discharge and site residue quantities)",
+            "https://www.scribd.com/document/484933290/Aditya-birla-Nagda-EIA-pdf (Nagda EIA, Figure 2.9, Tables 2.7, 2.8 and 2.9 and sections 2.7.6 and 2.8: line energy and recovery of dilute drying acid; site wastewater)",
+            "https://www.grasim.com/Upload/PDF/nagda-environment-clearance-compliance-report-oct-20-mar-21.pdf#page=21 (confirmed industrial wastewater recycling, RO and evaporation)",
+            "https://semcogroups.com/tools/zld-plant-estimator (indicative high-salinity RO power and dryer energies; not a Nagda measurement)",
+            "https://www.rexresearch1.com/SteamLibrary/ASME%20international%20steam%20tablesindustrialBellows.pdf#page=69 (latent heat at an assumed 0.8 MPa)",
+            "https://www.grasim.com/Upload/PDF/nagda-six-monthly-ec-compliance-report-apr25-sept25.pdf#page=59 (the historical line has since closed)",
+            "https://www.adityabirlachemicals.com/pdf/Specification_Sheet-CSA.pdf (historic industrial grade; no foreground purity correction)",
+            "https://zenodo.org/records/12724733 (BAT4EVER rows for the five reagent purchases)"
+          ],
+          "exchange_match": {
+            "amount": 0.5614582268041238,
+            "comment": "Source 0.Precursors!A211; published amount 0.561458226804 kilogram. Published formula: =4.674*116.52/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "5aab25bcd844a1c1801b3b873824f41f6d416a3bbfdcdc144ed4d94316b1c67d",
+          "foregrounds": [
+            {
+              "code": "92ba1f33307b5e90bbb50b5903c12b11",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route A",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-556e0ca714e14f4d901002cb07ef5400",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route A",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Represent these five positive purchases using the historical Nagda chemical plant as an industrial proxy, not a current European supplier. Use its line-specific FY2022–23 material and process water figures, and design amounts for steam and electricity. Account for the reported sale of the dilute drying acid without assuming that it displaces fresh acid. The recovered 78% acid contains about 3.12 kg of active sulfuric acid per kg of main product. Treat sulfuric acid as conserved across drying and apply a declared 70% value allocation to the shared industrial stage (equivalent to a dilute acid value of about one ninth of the main product per kg, not a known transfer price). The native aqueous hydrochloric acid uses active kilograms. Steam from the largely outsourced heat system is represented by a gas heat proxy. Site records document no regular liquid effluent release. Model an indicative share of the common liquid recycling system, its RO power, evaporation heat and dry salt disposal, using line-to-site process water ratios. This is a shared-treatment scenario, not a measured line effluent balance. Normalize the measured stack releases to full rated production assuming continuous operation, and count the unsized stack particles as fine in this scenario. Keep stack SO3 as recorded, with no unreacted acid or sulfur trioxide added to water. No non-routine releases, separate line sludge or its packaging are quantified. The delivered boundary adds a declared 100 km regional lorry leg. No ecoinvent values are used in this helper.",
+          "recipe_id": "clic-chlorosulfonic-acid-nagda-proxy"
+        },
+        {
+          "evidence": [
+            "https://www.grasim.com/Upload/PDF/nagda-environmental-statement-formV-fy-2022-23.pdf#page=3 (Nagda FY2022–23 Form V parts A–D: reference capacity, product-specific inputs, measured stack rates, zero direct liquid discharge and site residue quantities)",
+            "https://www.scribd.com/document/484933290/Aditya-birla-Nagda-EIA-pdf (Nagda EIA, Figure 2.9, Tables 2.7, 2.8 and 2.9 and sections 2.7.6 and 2.8: line energy and recovery of dilute drying acid; site wastewater)",
+            "https://www.grasim.com/Upload/PDF/nagda-environment-clearance-compliance-report-oct-20-mar-21.pdf#page=21 (confirmed industrial wastewater recycling, RO and evaporation)",
+            "https://semcogroups.com/tools/zld-plant-estimator (indicative high-salinity RO power and dryer energies; not a Nagda measurement)",
+            "https://www.rexresearch1.com/SteamLibrary/ASME%20international%20steam%20tablesindustrialBellows.pdf#page=69 (latent heat at an assumed 0.8 MPa)",
+            "https://www.grasim.com/Upload/PDF/nagda-six-monthly-ec-compliance-report-apr25-sept25.pdf#page=59 (the historical line has since closed)",
+            "https://www.adityabirlachemicals.com/pdf/Specification_Sheet-CSA.pdf (historic industrial grade; no foreground purity correction)",
+            "https://zenodo.org/records/12724733 (BAT4EVER rows for the five reagent purchases)"
+          ],
+          "exchange_match": {
+            "amount": 1.122916453608248,
+            "comment": "Source 0.Precursors!A236; published amount 1.12291645361 kilogram. Published formula: =9.348*116.52/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "5aab25bcd844a1c1801b3b873824f41f6d416a3bbfdcdc144ed4d94316b1c67d",
+          "foregrounds": [
+            {
+              "code": "4ca387301b6c5dbe8dcb2938aeab4dad",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route B",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-909a7a4e16a24a5ab1606c67fdbd08b0",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route B",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Represent these five positive purchases using the historical Nagda chemical plant as an industrial proxy, not a current European supplier. Use its line-specific FY2022–23 material and process water figures, and design amounts for steam and electricity. Account for the reported sale of the dilute drying acid without assuming that it displaces fresh acid. The recovered 78% acid contains about 3.12 kg of active sulfuric acid per kg of main product. Treat sulfuric acid as conserved across drying and apply a declared 70% value allocation to the shared industrial stage (equivalent to a dilute acid value of about one ninth of the main product per kg, not a known transfer price). The native aqueous hydrochloric acid uses active kilograms. Steam from the largely outsourced heat system is represented by a gas heat proxy. Site records document no regular liquid effluent release. Model an indicative share of the common liquid recycling system, its RO power, evaporation heat and dry salt disposal, using line-to-site process water ratios. This is a shared-treatment scenario, not a measured line effluent balance. Normalize the measured stack releases to full rated production assuming continuous operation, and count the unsized stack particles as fine in this scenario. Keep stack SO3 as recorded, with no unreacted acid or sulfur trioxide added to water. No non-routine releases, separate line sludge or its packaging are quantified. The delivered boundary adds a declared 100 km regional lorry leg. No ecoinvent values are used in this helper.",
+          "recipe_id": "clic-chlorosulfonic-acid-nagda-proxy"
+        },
+        {
+          "evidence": [
+            "https://www.grasim.com/Upload/PDF/nagda-environmental-statement-formV-fy-2022-23.pdf#page=3 (Nagda FY2022–23 Form V parts A–D: reference capacity, product-specific inputs, measured stack rates, zero direct liquid discharge and site residue quantities)",
+            "https://www.scribd.com/document/484933290/Aditya-birla-Nagda-EIA-pdf (Nagda EIA, Figure 2.9, Tables 2.7, 2.8 and 2.9 and sections 2.7.6 and 2.8: line energy and recovery of dilute drying acid; site wastewater)",
+            "https://www.grasim.com/Upload/PDF/nagda-environment-clearance-compliance-report-oct-20-mar-21.pdf#page=21 (confirmed industrial wastewater recycling, RO and evaporation)",
+            "https://semcogroups.com/tools/zld-plant-estimator (indicative high-salinity RO power and dryer energies; not a Nagda measurement)",
+            "https://www.rexresearch1.com/SteamLibrary/ASME%20international%20steam%20tablesindustrialBellows.pdf#page=69 (latent heat at an assumed 0.8 MPa)",
+            "https://www.grasim.com/Upload/PDF/nagda-six-monthly-ec-compliance-report-apr25-sept25.pdf#page=59 (the historical line has since closed)",
+            "https://www.adityabirlachemicals.com/pdf/Specification_Sheet-CSA.pdf (historic industrial grade; no foreground purity correction)",
+            "https://zenodo.org/records/12724733 (BAT4EVER rows for the five reagent purchases)"
+          ],
+          "exchange_match": {
+            "amount": 0.5614582268041238,
+            "comment": "Source 0.Precursors!A258; published amount 0.561458226804 kilogram. Published formula: =4.674*116.52/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "5aab25bcd844a1c1801b3b873824f41f6d416a3bbfdcdc144ed4d94316b1c67d",
+          "foregrounds": [
+            {
+              "code": "60bb6543bacd57079af4d96fab075619",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route C",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-4d094d129a3a42c0891ab9ba031de0b2",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route C",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Represent these five positive purchases using the historical Nagda chemical plant as an industrial proxy, not a current European supplier. Use its line-specific FY2022–23 material and process water figures, and design amounts for steam and electricity. Account for the reported sale of the dilute drying acid without assuming that it displaces fresh acid. The recovered 78% acid contains about 3.12 kg of active sulfuric acid per kg of main product. Treat sulfuric acid as conserved across drying and apply a declared 70% value allocation to the shared industrial stage (equivalent to a dilute acid value of about one ninth of the main product per kg, not a known transfer price). The native aqueous hydrochloric acid uses active kilograms. Steam from the largely outsourced heat system is represented by a gas heat proxy. Site records document no regular liquid effluent release. Model an indicative share of the common liquid recycling system, its RO power, evaporation heat and dry salt disposal, using line-to-site process water ratios. This is a shared-treatment scenario, not a measured line effluent balance. Normalize the measured stack releases to full rated production assuming continuous operation, and count the unsized stack particles as fine in this scenario. Keep stack SO3 as recorded, with no unreacted acid or sulfur trioxide added to water. No non-routine releases, separate line sludge or its packaging are quantified. The delivered boundary adds a declared 100 km regional lorry leg. No ecoinvent values are used in this helper.",
+          "recipe_id": "clic-chlorosulfonic-acid-nagda-proxy"
+        },
+        {
+          "evidence": [
+            "https://www.grasim.com/Upload/PDF/nagda-environmental-statement-formV-fy-2022-23.pdf#page=3 (Nagda FY2022–23 Form V parts A–D: reference capacity, product-specific inputs, measured stack rates, zero direct liquid discharge and site residue quantities)",
+            "https://www.scribd.com/document/484933290/Aditya-birla-Nagda-EIA-pdf (Nagda EIA, Figure 2.9, Tables 2.7, 2.8 and 2.9 and sections 2.7.6 and 2.8: line energy and recovery of dilute drying acid; site wastewater)",
+            "https://www.grasim.com/Upload/PDF/nagda-environment-clearance-compliance-report-oct-20-mar-21.pdf#page=21 (confirmed industrial wastewater recycling, RO and evaporation)",
+            "https://semcogroups.com/tools/zld-plant-estimator (indicative high-salinity RO power and dryer energies; not a Nagda measurement)",
+            "https://www.rexresearch1.com/SteamLibrary/ASME%20international%20steam%20tablesindustrialBellows.pdf#page=69 (latent heat at an assumed 0.8 MPa)",
+            "https://www.grasim.com/Upload/PDF/nagda-six-monthly-ec-compliance-report-apr25-sept25.pdf#page=59 (the historical line has since closed)",
+            "https://www.adityabirlachemicals.com/pdf/Specification_Sheet-CSA.pdf (historic industrial grade; no foreground purity correction)",
+            "https://zenodo.org/records/12724733 (BAT4EVER rows for the five reagent purchases)"
+          ],
+          "exchange_match": {
+            "amount": 0.5614582268041238,
+            "comment": "Source 0.Precursors!A281; published amount 0.561458226804 kilogram. Published formula: =4.674*116.52/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "5aab25bcd844a1c1801b3b873824f41f6d416a3bbfdcdc144ed4d94316b1c67d",
+          "foregrounds": [
+            {
+              "code": "07c933a070c05a3984efea046a63ccb2",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route D",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-9e2b6362b3424115b6b0ecddc833a92e",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route D",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Represent these five positive purchases using the historical Nagda chemical plant as an industrial proxy, not a current European supplier. Use its line-specific FY2022–23 material and process water figures, and design amounts for steam and electricity. Account for the reported sale of the dilute drying acid without assuming that it displaces fresh acid. The recovered 78% acid contains about 3.12 kg of active sulfuric acid per kg of main product. Treat sulfuric acid as conserved across drying and apply a declared 70% value allocation to the shared industrial stage (equivalent to a dilute acid value of about one ninth of the main product per kg, not a known transfer price). The native aqueous hydrochloric acid uses active kilograms. Steam from the largely outsourced heat system is represented by a gas heat proxy. Site records document no regular liquid effluent release. Model an indicative share of the common liquid recycling system, its RO power, evaporation heat and dry salt disposal, using line-to-site process water ratios. This is a shared-treatment scenario, not a measured line effluent balance. Normalize the measured stack releases to full rated production assuming continuous operation, and count the unsized stack particles as fine in this scenario. Keep stack SO3 as recorded, with no unreacted acid or sulfur trioxide added to water. No non-routine releases, separate line sludge or its packaging are quantified. The delivered boundary adds a declared 100 km regional lorry leg. No ecoinvent values are used in this helper.",
+          "recipe_id": "clic-chlorosulfonic-acid-nagda-proxy"
+        },
+        {
+          "evidence": [
+            "https://www.grasim.com/Upload/PDF/nagda-environmental-statement-formV-fy-2022-23.pdf#page=3 (Nagda FY2022–23 Form V parts A–D: reference capacity, product-specific inputs, measured stack rates, zero direct liquid discharge and site residue quantities)",
+            "https://www.scribd.com/document/484933290/Aditya-birla-Nagda-EIA-pdf (Nagda EIA, Figure 2.9, Tables 2.7, 2.8 and 2.9 and sections 2.7.6 and 2.8: line energy and recovery of dilute drying acid; site wastewater)",
+            "https://www.grasim.com/Upload/PDF/nagda-environment-clearance-compliance-report-oct-20-mar-21.pdf#page=21 (confirmed industrial wastewater recycling, RO and evaporation)",
+            "https://semcogroups.com/tools/zld-plant-estimator (indicative high-salinity RO power and dryer energies; not a Nagda measurement)",
+            "https://www.rexresearch1.com/SteamLibrary/ASME%20international%20steam%20tablesindustrialBellows.pdf#page=69 (latent heat at an assumed 0.8 MPa)",
+            "https://www.grasim.com/Upload/PDF/nagda-six-monthly-ec-compliance-report-apr25-sept25.pdf#page=59 (the historical line has since closed)",
+            "https://www.adityabirlachemicals.com/pdf/Specification_Sheet-CSA.pdf (historic industrial grade; no foreground purity correction)",
+            "https://zenodo.org/records/12724733 (BAT4EVER rows for the five reagent purchases)"
+          ],
+          "exchange_match": {
+            "amount": 1.237274226804124,
+            "comment": "Source 3.Anode materials!A170; published amount 1.2372742268 kilogram. Published formula: =116.52*10.3/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "5aab25bcd844a1c1801b3b873824f41f6d416a3bbfdcdc144ed4d94316b1c67d",
+          "foregrounds": [
+            {
+              "code": "edb4f76253f05087a546deb2fda13882",
+              "identity": [
+                "peroxydisulfuric acid production",
+                "peroxydisulfuric acid",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-6bd37cbef9e34edb9ec22d0627980da4",
+              "identity": [
+                "peroxydisulfuric acid production",
+                "peroxydisulfuric acid",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Represent these five positive purchases using the historical Nagda chemical plant as an industrial proxy, not a current European supplier. Use its line-specific FY2022–23 material and process water figures, and design amounts for steam and electricity. Account for the reported sale of the dilute drying acid without assuming that it displaces fresh acid. The recovered 78% acid contains about 3.12 kg of active sulfuric acid per kg of main product. Treat sulfuric acid as conserved across drying and apply a declared 70% value allocation to the shared industrial stage (equivalent to a dilute acid value of about one ninth of the main product per kg, not a known transfer price). The native aqueous hydrochloric acid uses active kilograms. Steam from the largely outsourced heat system is represented by a gas heat proxy. Site records document no regular liquid effluent release. Model an indicative share of the common liquid recycling system, its RO power, evaporation heat and dry salt disposal, using line-to-site process water ratios. This is a shared-treatment scenario, not a measured line effluent balance. Normalize the measured stack releases to full rated production assuming continuous operation, and count the unsized stack particles as fine in this scenario. Keep stack SO3 as recorded, with no unreacted acid or sulfur trioxide added to water. No non-routine releases, separate line sludge or its packaging are quantified. The delivered boundary adds a declared 100 km regional lorry leg. No ecoinvent values are used in this helper.",
+          "recipe_id": "clic-chlorosulfonic-acid-nagda-proxy"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market for chlorosulfonic acid",
+            "chlorosulfonic acid",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "d112a1747ea9fe079c9e8eb9c102382a5a9f2efe757b8fe46d73bdb7d7ff53f9",
+          "metadata_sha256": "4f93f6beb8d843dfa8bc1c1f994695d63a6958213dff575739e1ac7ad56e637f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "xx Chloroacetic acid, at plant",
+            "xx Chloroacetic acid, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ac26b8321e078d3f05ac301acc5dc696c940230515880f6deadf1b61e48bf569",
+          "metadata_sha256": "097f1d03aa930ded54c0ba03bdb53e7936294f068fb686072abeaeda323681fe",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -24150,6 +24150,43 @@ def test_ketone_market_and_acetoacetic_acid_cannot_use_incomplete_old_routes():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
 
 
+def test_chlorosulfonic_acid_keeps_five_distinct_doses_on_one_recipe():
+    rid = "bp-1644f1af1931f7ea"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    options = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert len(options) == 5 and decision["confidence"] == "medium"
+    fields = ("name", "reference product", "location", "unit")
+    owners = []
+    for alt in options:
+        scope = alt["foregrounds"][0]
+        identity = dict(zip(fields, scope["identity"], strict=True))
+        owners.append(
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rid)["source"], "type": "technosphere", **alt["exchange_match"]},
+                ],
+            }
+        )
+    doc = InventoryDocument(data=owners, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == owners
+    *linked, helper = result.value.data
+    assert len(linked) == 5
+    for row, source in zip(linked, owners, strict=True):
+        edge = row["exchanges"][1]
+        assert edge["amount"] == source["exchanges"][1]["amount"] and edge["input"][1] == helper["code"]
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs["Sulphuric acid, liquid, at plant"] == pytest.approx(0.70 * 4 * 0.78)
+    assert inputs["Disposal, hazardous waste, 0% water, to underground deposit"] > 0
+    assert all(e["categories"][0] == "air" for e in helper["exchanges"] if e["type"] == "biosphere")
+    outside = doc.replace(data=[{**owners[0], "code": "outside-approved-reagent-use"}])
+    assert not execute_background_migration(outside, TARGET, provider, policy).succeeded
+
+
 def test_sulfamic_acid_reuses_one_delivered_helper_for_the_two_reviewed_purchases():
     rid = "bp-2e509c3d15ba13ec"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
