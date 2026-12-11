@@ -6437,6 +6437,78 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for silver",
+        "silver",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.7794809265909225,
+      "basis": "The two archived proxy rows represent one 1.2275 kg purchase of silver nitrate. Resolve both rows together using a supplier that includes silver nitrate manufacture and treatment of the separated silver-bearing residues. The separate 3.7 kg active nitric acid purchase is outside this review.",
+      "evidence": [
+        "https://doi.org/10.1021/es4037786.s002 (Li et al., Table S10, silver nitrate purchase)",
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 3.Anode materials rows 221\u2013223)",
+        "https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf#page=47 (Tables 3.4-7, 3.4-8 and 3.4-11, separate wastewater and filter residue)",
+        "https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=68 (Jiyuan Table 3-26, separate silver balance)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3914,
+          "consumer_publication": 6115,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 3.Anode materials!A222; published amount 0.779480926591 kilogram. Published formula: =1.2275*107.87/169.87. Source comment: proxy for silver nitrate (M=169.87g/mol) M=107.87g/mol Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "a47790168efb56f28fb08efbbb7e65ec",
+            "identity": [
+              "silicon nanowire production",
+              "silicon nanowire",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for nitric acid, without water, in 50% solution state",
+        "nitric acid, without water, in 50% solution state",
+        "RER w/o RU",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.4553319008653676,
+      "basis": "The two archived proxy rows represent one 1.2275 kg purchase of silver nitrate. Resolve both rows together using a supplier that includes silver nitrate manufacture and treatment of the separated silver-bearing residues. The separate 3.7 kg active nitric acid purchase is outside this review.",
+      "evidence": [
+        "https://doi.org/10.1021/es4037786.s002 (Li et al., Table S10, silver nitrate purchase)",
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 3.Anode materials rows 221\u2013223)",
+        "https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf#page=47 (Tables 3.4-7, 3.4-8 and 3.4-11, separate wastewater and filter residue)",
+        "https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=68 (Jiyuan Table 3-26, separate silver balance)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3914,
+          "consumer_publication": 6115,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 3.Anode materials!A223; published amount 0.455331900865 kilogram. Published formula: =1.2275*63.012/169.87. Source comment: proxy for silver nitrate (M=169.87g/mol) M=107.87g/mol Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "a47790168efb56f28fb08efbbb7e65ec",
+            "identity": [
+              "silicon nanowire production",
+              "silicon nanowire",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for pitch",
         "pitch",
         "RoW",

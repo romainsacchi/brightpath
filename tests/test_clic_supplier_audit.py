@@ -4396,6 +4396,16 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3863, 6064, [13], ["sulfur dioxide gas from smelting and conversion"]),
         (3879, 6080, [1], ["normal butane entering isomerization"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
+        (
+            3914,
+            6115,
+            [2, 10, 11],
+            [
+                "5 kg of silicon powder",
+                "one 1.2275 kg purchase of silver nitrate",
+                "one 1.2275 kg purchase of silver nitrate",
+            ],
+        ),
         (3881, 6082, [12], ["this favors waste treatment over purchased slag"]),
         (3971, 6172, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
         (3972, 6173, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
