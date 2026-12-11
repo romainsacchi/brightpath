@@ -16530,6 +16530,195 @@
           }
         }
       ]
+    },
+    {
+      "archived_identity": [
+        "market for filter dust from Al electrolysis",
+        "filter dust from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.0002789354321095542,
+      "archived_amount_sign": -1,
+      "basis": "The IAI survey identifies this exact casting filter dust mass as external recycling, not landfill. The archive instead selects a filter dust landfill market for the electrolysis stage. Preserve the recorded mass, but establish the recovery route and handoff before choosing a supplier. Do not assume a displacement credit or a landfill service.",
+      "links": [
+        {
+          "consumer_id": 4348,
+          "consumer_publication": 6549,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0024",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-1b67396500164022b7d95cfbaa01fbaf"
+          ],
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 141."
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI 2019 Europe, casting column K, row 82)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR row 141)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36 (electrolysis filter-dust landfill scope)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for filter dust from Al electrolysis",
+        "filter dust from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -1.686446843434542e-05,
+      "archived_amount_sign": -1,
+      "basis": "The IAI survey identifies this exact casting filter dust mass as solid waste for landfilling. This is not the separate filter dust sent for external recycling. The archive selects a filter dust market for electrolysis. Confirm the casting dust composition, stabilisation and receiving service before selecting a landfill supplier.",
+      "links": [
+        {
+          "consumer_id": 4348,
+          "consumer_publication": 6549,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0024",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-1b67396500164022b7d95cfbaa01fbaf"
+          ],
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 143."
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI 2019 Europe, casting column K, row 95)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR row 143)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36 (electrolysis filter-dust landfill scope)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for filter dust from Al electrolysis",
+        "filter dust from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.001014288756588817,
+      "archived_amount_sign": -1,
+      "basis": "The IAI survey identifies this exact casting filter dust mass as external recycling, not landfill. The archive instead selects a filter dust landfill market for the electrolysis stage. Preserve the recorded mass, but establish the recovery route and handoff before choosing a supplier. Do not assume a displacement credit or a landfill service.",
+      "links": [
+        {
+          "consumer_id": 4357,
+          "consumer_publication": 6558,
+          "exchange_index": 8,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0033",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Gulf Cooperation Council",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-2b1f3e4a5ecf4ef1b8f462364a8d60b3"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI 2019 GCC, casting column K, row 82)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC row 83)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36 (electrolysis filter-dust landfill scope)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for filter dust from Al electrolysis",
+        "filter dust from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.000133537492374825,
+      "archived_amount_sign": -1,
+      "basis": "The IAI survey identifies this exact casting filter dust mass as external recycling, not landfill. The archive instead selects a filter dust landfill market for the electrolysis stage. Preserve the recorded mass, but establish the recovery route and handoff before choosing a supplier. Do not assume a displacement credit or a landfill service.",
+      "links": [
+        {
+          "consumer_id": 4366,
+          "consumer_publication": 6567,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0042",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Asia, without China and GCC",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-079bbd1425eb4b748e18a2b245a581ea"
+          ],
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR8_Al_OAS / row 112."
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI 2019 Other Asia, casting column K, row 82)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 112)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36 (electrolysis filter-dust landfill scope)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for filter dust from Al electrolysis",
+        "filter dust from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": -0.001380108764902579,
+      "archived_amount_sign": -1,
+      "basis": "The IAI survey identifies this exact casting filter dust mass as solid waste for landfilling. This is not the separate filter dust sent for external recycling. The archive selects a filter dust market for electrolysis. Confirm the casting dust composition, stabilisation and receiving service before selecting a landfill supplier.",
+      "links": [
+        {
+          "consumer_id": 4366,
+          "consumer_publication": 6567,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0042",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Asia, without China and GCC",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-079bbd1425eb4b748e18a2b245a581ea"
+          ],
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR8_Al_OAS / row 114."
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI 2019 Other Asia, casting column K, row 95)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS row 114)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36 (electrolysis filter-dust landfill scope)"
+      ]
     }
   ],
   "reviewed_supplier_intent_notes": [

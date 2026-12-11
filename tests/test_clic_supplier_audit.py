@@ -2389,6 +2389,44 @@ def test_other_asia_dross_landfill_helper_applies_to_the_actual_landfill_amount_
     assert not changed_result.succeeded
 
 
+def test_iai_casting_filter_dust_reviews_distinguish_recycling_from_landfill():
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+
+    expected = {
+        (4348, 12): "external recycling",
+        (4348, 14): "solid waste for landfilling",
+        (4357, 8): "external recycling",
+        (4366, 10): "external recycling",
+        (4366, 12): "solid waste for landfilling",
+    }
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    cases = {
+        (link["consumer_id"], link["exchange_index"]): (review, link)
+        for review in proof["open_supplier_intent_reviews"]
+        for link in review["links"]
+        if review["archived_identity"][0] == "market for filter dust from Al electrolysis"
+        and link["consumer_id"] in {4348, 4357, 4366}
+    }
+    assert cases.keys() == expected.keys()
+    for key, (review, link) in cases.items():
+        owner = link["runtime_owner"]
+        source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+        exchange = {
+            **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": review["archived_amount"],
+            "database": link["archived_database"],
+        }
+        if "archived_comment" in link:
+            exchange["comment"] = link["archived_comment"]
+        for code in (owner["code"], *link.get("runtime_code_aliases", ())):
+            dataset = {**dict(zip(audit.FIELDS, owner["identity"], strict=True)), "code": code}
+            (issue,) = reviewed_clic_exchange_blockers([{**dataset, "exchanges": [exchange]}], source)
+            assert expected[key] in issue.message
+            changed = {**exchange, "amount": exchange["amount"] * 2}
+            assert not reviewed_clic_exchange_blockers([{**dataset, "exchanges": [changed]}], source)
+
+
 def test_iai_industrial_waste_total_and_hazardous_subtotal_are_both_flagged():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
 
