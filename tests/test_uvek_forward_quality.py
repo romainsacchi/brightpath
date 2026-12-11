@@ -24150,6 +24150,44 @@ def test_ketone_market_and_acetoacetic_acid_cannot_use_incomplete_old_routes():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
 
 
+def test_sulfamic_acid_reuses_one_delivered_helper_for_the_two_reviewed_purchases():
+    rid = "bp-2e509c3d15ba13ec"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    options = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert len(options) == 2 and decision["confidence"] == "medium"
+    fields = ("name", "reference product", "location", "unit")
+    owners = []
+    for option in options:
+        scope = option["foregrounds"][0]
+        identity = dict(zip(fields, scope["identity"], strict=True))
+        owners.append(
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rid)["source"], "type": "technosphere", **option["exchange_match"]},
+                ],
+            }
+        )
+    doc = InventoryDocument(data=owners, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == owners
+    route_b, route_c, helper = result.value.data
+    for owner in (route_b, route_c):
+        link = owner["exchanges"][1]
+        assert link["input"][1] == helper["code"] and link["amount"] == 0.4678818556701031
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    allocated = 2800 / (2800 + 170 * 104999.146 / 30000)
+    assert inputs["Sulphuric acid, liquid, at plant"] == pytest.approx(allocated * 88606 * 0.8 / 30000)
+    assert inputs["Heat, from natural gas"] == pytest.approx(23200 * 2.05 / 30000)
+    assert all(amount > 0 for amount in inputs.values())
+    outside = doc.replace(data=[{**owners[0], "code": "not-reviewed"}])
+    blocked = execute_background_migration(outside, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_smr_keeps_operational_decommissioning_and_spent_fuel_waste_separate():
     ids = ("bp-167c2e29f5d5b94d", "bp-a0ab98820bad5589", "bp-58b2415faa43c985")
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]

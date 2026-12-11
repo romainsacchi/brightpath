@@ -11494,10 +11494,10 @@ being recalculated as the difference. Chlorosulfonic acid is unchanged.
 `BAT4EVER workbook, 0.Precursors rows 232–237 <https://zenodo.org/records/12724733>`_,
 `Chen et al., Table 3, sulfamic-acid route <https://jxhg.ijournals.cn/jxhg/article/html/202409290747>`_.
 
-Sulfamic acid is a separate unresolved purchase in CLIC 3829 and 3830.
-Both workbook rows record 0.46788 kg per kilogram of product. No exact
-UVEK supplier exists, but the Hengyang expansion assessment gives a
-plant balance for sulfamic acid. Per kg of product it reports about
+CLIC 3829 and 3830 use one scoped sulfamic acid helper. Both
+workbook rows retain 0.46788 kg per kilogram of product. No exact
+UVEK supplier exists, so the helper starts from the Hengyang
+expansion assessment's sulfamic acid plant balance. Per kg of product it reports about
 0.361 kg of urea, 2.954 kg of 20% oleum and 1.542 kg of fresh process
 water, excluding recirculating mother liquor. The urea purchase is
 equivalent to 0.166 kg of nitrogen on the UVEK urea reference basis.
@@ -11517,24 +11517,37 @@ The assessment estimates 63 mg of stack acid mist, 36 mg of fugitive
 line acid mist and 20 mg of stack dust per kg of sulfamic acid at design
 output. Older operating data from the same company report 0.227 to
 0.384 kWh/kg of electricity. This is a useful range, not a meter reading
-for the new line. The Laizhou project reports 23,200 tonnes of steam
-for its combined sulfamic acid and magnesium sulfate site. Giving the
-sulfamic acid line all that steam would be an upper scenario at design
-output, not a product estimate.
+for the new line.
 
-The main remaining choices for a helper are how to assign the burden
-of the dilute acid coproduct and how to represent heat and its supply.
-Do not charge the entire oleum input to sulfamic acid while omitting the
-dilute acid, or credit the entire dilute stream as market-grade acid.
-In a materials-only UVEK screen, crediting even just the active acid
-as if it replaced fresh acid reduces the gross score by 26% for climate
-change, 52% for acidification and 34% for freshwater ecotoxicity. The
-screen excludes heat, electricity and direct releases. It shows why the
-coproduct assumption matters, not that the full credit is warranted.
-The plant balance is not yet approved as a supplier inventory.
+The Laizhou assessment assigns 23,200 tonnes/year of steam
+to dissolution and drying on the 30,000 tonne/year sulfamic acid
+line. That is about 1.59 MJ of useful heat per kilogram using the
+latent heat of saturated steam at an assumed 0.8 MPa. Model the
+documented gas backup rather than the unquantified burden of the normal
+acid-plant waste steam. The electricity input is the midpoint of
+the older operating range.
+
+The Hengyang design recovers dilute sulfuric acid for magnesium
+sulfate and for sale. Assign 82.5% of shared synthesis inputs and
+releases to sulfamic acid using the historical same-producer price
+midpoint and a published valuation for a comparable dilute acid.
+These prices are scenario assumptions, not Hengyang transfer prices.
+Keep all product steam and the selected electricity and dust
+on the sulfamic acid output. There is no avoided-acid or CO₂
+credit. The helper recirculates the reported mother liquor and
+scrubber solution and uses estimated emissions and a 100 km road
+delivery scenario. Shared wastewater, packaging and residue balances
+do not resolve to this line and are not modelled. This approval
+does not extend to other suppliers or to the adjacent chlorosulfonic
+acid and waste exchanges. Varying the sulfamic acid price and the
+line electricity within their published ranges gives about 1.36–1.56
+kg CO₂-equivalent per kilogram in the UVEK scenario, with gas heat
+held fixed. This is a model sensitivity, not a measured supplier score.
 `Hengyang assessment, Tables 4.1-2d, 4.1-3 and 4.2-2, and section 4.3.1.5 <https://www.hengyang.gov.cn/DFS/network/gsgg/i3102766/169509113066115rt8g.pdf#page=90>`_,
 `Hunan Hengguang stock exchange response, product electricity use <https://pdf.dfcfw.com/pdf/H2_AN202011241432354578_1.pdf#page=106>`_,
-`Yantai Laizhou project approval and linked assessment, Table 2.2-11 <https://www.yantai.gov.cn/art/2024/8/26/art_43294_3209496.html>`_.
+`Yantai Laizhou assessment, steam section <https://www.yantai.gov.cn/module/download/downfile.jsp?classid=0&filename=da581b6c0d1e4f939e27cddc92e429d0.pdf#page=126>`_,
+`Hengguang selling price history <https://stock.tianyancha.com/Announcement/eastmoney/830b49708ae4673b5acea2a538ccc992.pdf#page=219>`_,
+`Published dilute-acid recovery valuation <https://static.cninfo.com.cn/finalpage/2022-06-23/1213806093.PDF#page=56>`_.
 
 The N-vinylpyrrolidone inventory uses native acetylene at regional storage.
 The polyvinylpyrrolidone and peroxydisulfuric acid inventories retain their
