@@ -3730,15 +3730,29 @@ kilograms to a positive disposal demand and preserve the allocated
 mass. The model assumes dry waste. Actual conditioning, moisture,
 local acceptance and collection are unspecified.
 
-The municipal waste rows come from two stages, mining and smelting.
-The same market label does not establish a single treatment facility.
-The ecoinvent market mixes incineration, burning and several disposal
-routes. A direct link to the Swiss sanitary landfill would select one
-treatment without evidence for either stream. Both municipal waste
-rows remain open.
+The two inventories share a municipal waste row in mining and
+concentration, split between lead and zinc by the existing coproduct
+allocation. Each also has a separate municipal waste row in smelting
+and refining. In the source workbooks these are rows 19 and 84. The
+workbooks identify the waste only by its market label. Jia et al.'s
+supplement distinguishes the two stages and reports air and water
+emissions, but does not provide municipal solid waste composition,
+collection or disposal routes for either stage. Do not use the
+separate hazardous waste row to infer treatment for these four exchanges.
+
+A direct link to the Swiss sanitary landfill would replace the mixed
+ecoinvent treatment market with a single route. Even a generic China
+proxy needs a year or a period assumption. Sanitary landfill fell from
+about 82% to 52% of formally treated urban municipal waste from 2008 to
+2018, the period covered by Jia et al. Incineration rose from about 15%
+to 45%. These national figures are not treatment records for the mines
+or smelters. Leave the four exchanges open rather than assume a single
+route or reuse a landfill approval from another study.
 `RAWCLIC lead workbook, PR5 rows 11 and 13 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC lead workbook, PR5 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
-`Jia et al., lead–zinc life cycle inventory <https://doi.org/10.1016/j.jclepro.2022.135218>`_.
+`RAWCLIC zinc workbook, PR3 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
+`Jia et al., supporting information, section S.2 and Tables S2–S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622047928-mmc1.docx>`_,
+`Chinese Ministry of Commerce, urban municipal waste statistics <https://picpolicy.mofcom.gov.cn/file/20220314/7031647225343930.pdf#page=5>`_.
 
 Both lead and zinc inventories request positive tonne-kilometres of
 conveyor transport, alongside separate lorry freight and mining
