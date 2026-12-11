@@ -13000,6 +13000,22 @@ reactivation, or replace the separate wastewater and waste treatments.
 `Qi et al., zinc concentration, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
 `Granular carbon in sulfide-flotation process water, section 3.3 <https://doi.org/10.3390/min12030279>`_.
 
+The same Jiangxi lead and zinc concentrate inventories now reuse
+Swiss packed quicklime for their recorded flotation-lime purchases.
+The source figures give 279 g per 1.50 tonnes of lead concentrate and
+11.46 kg per 1.41 tonnes of zinc concentrate. The lead study explicitly
+distinguishes mining-stage lime from refining-stage limestone. The
+version migration renames the old packed-lime link to packed milled
+limestone, which does not represent reactive flotation lime. Chinese
+concentrators document buying quicklime and slaking it on site. The
+native supplier therefore represents the dry reagent purchase at medium
+confidence, not the measured grade or exact supplier. It keeps each
+archived mass and adds no helper, final delivery, or slaking step.
+`Yang et al., lead production, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3/figures/1>`_,
+`Qi et al., zinc production, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`Guangxi lead-zinc mining assessment, flotation reagent purchases <https://dnr.gxzf.gov.cn/zfxxgk/fdzdgknr/tzgg/gggs/W020230322417094946827.pdf#page=25>`_,
+`Industrial concentrator, quicklime and milk-of-lime preparation <https://www.constru.com.cn/index.php/lbd-2-11-6284>`_.
+
 The Brazilian iron-concentration workbook (4575) records the entire
 starch dose under potato starch. Table 4.7 of Ferreira's thesis gives
 0.763 kg of maize starch and 0.404 kg of cassava starch per tonne of

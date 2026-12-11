@@ -4127,6 +4127,41 @@ def test_scoped_supplier_audit_checks_amounts_after_version_market_split():
     assert snapshot == original
 
 
+@pytest.mark.parametrize(
+    "code, amount", [("rawclic-reviewed-0294", 0.000186), ("rawclic-reviewed-0699", 0.008127659574468087)]
+)
+def test_jiangxi_flotation_lime_reuses_quicklime_at_the_archived_mass(code, amount):
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions["bp-aaad45c466e08242"]
+    (scope,) = [
+        entry for entry in audit.reviewed_native_alternatives(decision) if entry["foregrounds"][0]["code"] == code
+    ]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = ("market for lime, packed", "lime, packed", "RoW", "kilogram")
+    purchase = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", "amount": amount}
+    activity = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, purchase]}
+    profile = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([activity], profile)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.MigrationPolicy.permissive())
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert converted["exchanges"][1]["name"] == "Quicklime, milled, packed, at plant"
+    assert converted["exchanges"][1]["amount"] == amount
+    assert document.data == [activity]
+
+    for changed in (
+        {**activity, "code": "unreviewed-owner"},
+        {**activity, "exchanges": [activity["exchanges"][0], {**purchase, "amount": amount * 2}]},
+    ):
+        original = audit.document([changed], profile)
+        blocked = audit.execute_background_migration(
+            original, audit.TARGET, provider, audit.MigrationPolicy.permissive()
+        )
+        assert not blocked.succeeded and blocked.value is original
+
+
 def test_cerro_matoso_keeps_the_lime_charge_and_includes_dolomite_calcination():
     rule_id = "bp-aaad45c466e08242"
     decisions = audit.load_uvek_quality_review()["decisions"]
