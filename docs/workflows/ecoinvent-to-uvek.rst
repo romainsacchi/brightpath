@@ -2163,10 +2163,19 @@ plant-gate boundary.
 `RAWCLIC steel and nickel workbooks <https://zenodo.org/records/15075067>`_.
 
 The Brazilian crude-steel record (4576) still has several unresolved
-supplies. Its clay, basalt and ilmenite markets include customer freight.
-That freight accounts for roughly 27%, 49% and 57% of their respective
-source supplier climate scores. The native mine or plant datasets omit
-it, and the ilmenite candidate also uses a different mining route.
+supplies. Its basalt purchase uses a scoped medium-confidence helper
+with the native basalt quarry and 65 km of road delivery. The distance
+is a published São Paulo quarry-to-farm scenario used here to represent
+regional basalt delivery. The quarry and truck inventories are European
+proxies. The steelworks' actual delivery route is unspecified. The
+helper preserves the archived amount. In a supplier-only EF 3.1 check,
+the delivered helper scores about 12% higher for climate change and
+87% lower for land use. Road delivery contributes about two-thirds
+of the helper's climate score.
+The clay and ilmenite markets also include customer freight, which
+accounts for roughly 27% and 57% of their source climate scores.
+The proposed native suppliers end at the mine or plant. The ilmenite
+candidate also uses a different mining route.
 The older sand helper is rejected for 3.12. It substitutes a Swiss
 joint sand-and-gravel mine for both Brazilian hydraulic extraction routes.
 The riverbed model includes dredging, vessel movement to a loading port,
@@ -2181,6 +2190,7 @@ does not establish what it represents in this process. The conversion
 blocks that exact exchange without deleting it or turning it into an
 electricity purchase.
 `RAWCLIC iron workbook, PR1_CrudeSteel_BR, rows 54–69 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Lefebvre et al., São Paulo basalt road distance, sections 2.3 and 2.4 <https://doi.org/10.1016/j.jclepro.2019.06.099>`_,
 `Brazilian construction materials inventories, Sand chapter <https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20>`_,
 `Lai et al., supporting information, ProductionRoutes_Details, row 55 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
 
@@ -20710,6 +20720,15 @@ compositions unspecified. The audit records the open question for
 each step while retaining the separate hydrated lime and limestone.
 `Renzulli et al., Taranto primary inventory, Figures 3–5 <https://doi.org/10.3390/su8080719>`_,
 `RAWCLIC iron workbook, PR6_Steel_IT rows 10–12, 43 and 74 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+In the Taranto sinter inventory (4597), the prepared iron scrap dose
+matches the 17,758 tonnes of iron residues divided by the sinter
+output in Figure 3. The figure lists blast-furnace sludge separately.
+The source gives no origin or preparation step for the iron residues.
+The European scrap-yard approval therefore stays out of scope for
+this exchange.
+`Renzulli et al., sinter balance, Figure 3 <https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g003-1024.png>`_,
+`RAWCLIC iron workbook, PR6_Steel_IT row 13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
 In the Taranto blast-furnace inventory (4598), the row labelled
 unsaturated polyester resin has the exact mass of fossil pulverised
