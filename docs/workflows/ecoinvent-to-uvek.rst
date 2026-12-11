@@ -18434,15 +18434,19 @@ Swiss production and contains the water for the commercial solution.
 The ferric chloride and aluminium sulfate links end at the plant gate,
 while the source markets include final distribution.
 
-The sodium-ion NaPBA inventory (1328) still needs a foreground mass-basis
-check. If both archived iron chloride entries are read as pure salts,
-they supply about 0.270 kg of iron per kilogram of cathode material.
-The anhydrous formula in the source supplement would require about
-0.356 kg of iron. The supplement cites an earlier inventory but does
-not identify the two chloride masses. This comparison identifies a
-gap, not a correction. Confirm the precursor basis and product
-hydration before accepting a ferric chloride supplier for this use.
+The earlier inventory cited by Zhang et al. identifies the NaPBA
+ferric chloride purchase as active FeCl₃ supplied in solution. The
+archived purchase is about 9.1% smaller than the earlier value. The
+approval keeps the archived amount and uses the existing delivered
+European ferric chloride helper. It supplies 40% solution from the
+native Swiss plant and carries the full solution mass by road and
+rail. The medium-confidence approval covers that exact purchase.
+The overall iron balance remains open. Reading both archived iron
+chloride quantities as pure salts gives about 0.270 kg of iron per
+kilogram of cathode material, compared with about 0.356 kg for the
+anhydrous formula in the study supplement.
 `Zhang et al., supplementary materials 1 and 2 <https://doi.org/10.1016/j.resconrec.2023.107362>`_,
+`Peters et al., published NaPBA active material inventory <https://zenodo.org/records/4742246>`_,
 `CLIC NaPBA inventory, record 1328 <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`_.
 
 The Chinese wafer-packaging inventory (336) maps both migrated

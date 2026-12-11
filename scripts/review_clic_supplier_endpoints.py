@@ -261,12 +261,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "wastewater stream. Verify the salt separation and whether residual salts or cyanide-bearing inputs "
         "require treatment outside the generic sewage service."
     ),
-    ("bp-b735e6a7fd3c5bb9", 1328): (
-        "Interpreting both chloride purchases as active salts accounts for about 76% of the iron in one "
-        "kilogram of the anhydrous NaPBA formula listed by Zhang et al. The supplementary workbook does "
-        "not establish the iron-chloride quantities. Verify the precursor mass basis and product hydration "
-        "before extending the ferric chloride approval."
-    ),
     **dict.fromkeys(
         (("bp-aaad45c466e08242", rid) for rid in (4543, 4545, 4942)),
         "Andrae Tables S4 and S5 document the regional lime masses and leave the lime grade and hydration "
