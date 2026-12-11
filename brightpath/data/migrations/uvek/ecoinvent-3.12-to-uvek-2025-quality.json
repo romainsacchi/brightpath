@@ -363490,13 +363490,224 @@
       }
     },
     "bp-82568298dcb8c4d3": {
-      "disposition": "reject",
-      "fingerprint": "f45e1bea7e0b1605bd57cbd04a3c29ac4dfac0aac8929f532463b77c900737d9",
-      "reason": "The source supplies butane fuel from natural-gas liquid fractionation. The native candidate supplies butanediol or an unspecified organic-chemicals mix, which cannot represent a specified butane product.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["market for butane","butane","RoW","kilogram"],"inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f","metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 122,
+            "production": 1,
+            "technosphere": 34
+          },
+          "identity": [
+            "Propane, butane, at refinery",
+            "Propane, butane, at refinery",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "1c9bd6f6e0350bb7719ef6a4d7ecd1b0c873acd2d2951768e5943b98de42fb83",
+          "metadata_sha256": "1cb0837c480f94e1c0ab913fa22874c8c56d170d8405952fb1d3112285ce0033",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "target": {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 13},"identity": ["Butane-1,4-diol, at plant","Butane-1,4-diol, at plant","RER","kilogram"],"inventory_sha256": "46f88d1e97e41df84a4b257552aa691f1c522d92caa8ef86a1401b60ed9ee0c3","metadata_sha256": "0b57f595a8b9a4058328b4baeab29b96e23d9775071e8310e6011fa55582ebb0","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Heat, unspecific, in chemical plant",
+            "Heat, unspecific, in chemical plant",
+            "RER",
+            "megajoule"
+          ],
+          "inventory_sha256": "eee0bbfc3db1fc8693e8f879f71ea67e26bce59061cd6360034682e90b713825",
+          "metadata_sha256": "3bfd609c6d6a8eb4f7bafa4b5f003ba87b947407a2fc53c6bdff67bcf0419c40",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "RER",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "795b03441bf27b2f4eb67122163de34f3d044a4413815df067e155b1f969277b",
+          "metadata_sha256": "baced23efc71bd00a51a0b240d88644a0fdf7cf23ee92be99cb4d50b152fc4b2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "Tap water, water balance according to MoeK 2013, at user",
+            "Tap water, water balance according to MoeK 2013, at user",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "1d6f50c8c2cc1c587c872eed18711f6892e6dbf89227371cfa98816702555c1e",
+          "metadata_sha256": "9d9dd4e1c3a5981c752f5a70e350ec63e76e6fd82f3e2daf4867f75f675ba6a4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+            "Treatment, sewage, unpolluted, to wastewater treatment, class 3",
+            "CH",
+            "cubic meter"
+          ],
+          "inventory_sha256": "27572c5b3c85fb93680e890eb84438599ebcc2872b10c9db0371621f84623bf7",
+          "metadata_sha256": "6df6eeeeaeeb760437c360320f757dd785e9fa49623131a42ae856642eef9070",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "Transport, freight, lorry, diesel, 40t gross weight, fleet average, regional delivery",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "34105c72a064039ced790d8267f66e052750c46ffb87dd1b79c1d21a2168a84e",
+          "metadata_sha256": "06214e449f7c85d9e42924f3deb6db6e48c1b5f440ac40792693a295ec10303d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "fingerprint": "625e2448a607574e33dfb8438d5c0568977423fa95c53b0b070a6e23abcd7f9d",
+      "reason": "Butanediol cannot supply normal butane. Apply the independently modelled refinery separation and delivery only to the exact BAT4EVER Cyanex 272 purchase.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx (Abdelbaky et al., S3 and Table D.1, normal butane feed identity)",
+            "https://zenodo.org/records/12724733 (BAT4EVER workbook, 0.Ni row 93)",
+            "https://doi.org/10.1080/00986440108912837 (Klemola and Ilme, reconciled multicomponent Finnish plant measurements)",
+            "https://conservancy.umn.edu/server/api/core/bitstreams/42a9b404-88df-4d42-a521-d9c27fd870e6/content#page=93 (Section 4.4.1 and Table 4.1, high-purity conventional column simulation built on the Finnish measurements)",
+            "https://mdpi-res.com/d_attachment/energies/energies-12-00852/article_deploy/energies-12-00852-s001.pdf (Lee et al., Tables A1, A3 and D2, conventional depropanizer and auxiliary pumps)",
+            "https://products.evonik.com/assets/88/90/N_BUTANE_EN_EN_Asset_2228890.pdf (European normal-butane specification and handling)",
+            "https://www.energy.gov/cmei/femp/best-management-practice-10-cooling-tower-management (water balance and three-cycle scenario)"
+          ],
+          "exchange_match": {
+            "amount": 0.46665,
+            "comment": "Source 0.Ni!A93; published amount 0.46665 kilogram. Mapping disposition: proxy. ecoinvent-version adaptation from 'market for butane', product 'butane', location 'GLO'; resolved to 'market for butane', product 'butane', location 'RoW'."
+          },
+          "fingerprint": "d773156c3425c1f28c8f986f33ea3373c19d4638e9900c4dc6668aa3b6715343",
+          "foregrounds": [
+            {
+              "code": "b6e4cede98d25b9f8aabb31b01e14753",
+              "identity": [
+                "extractant production, Cyanex 272",
+                "extractant, Cyanex 272",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-247424fe31b24d899f721a622d6cb09b",
+              "identity": [
+                "extractant production, Cyanex 272",
+                "extractant, Cyanex 272",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply only the exact normal-butane feed identified upstream of the Cyanex isomerization operation. Use native European refinery LPG as the allocated feed proxy. Represent depropanization and final separation of the two butane isomers. Use the public depropanizer utilities and the high-purity Finnish-column simulation for useful heat, heat rejection and pump electricity. Allocate shared feed and separation work by mass across recovered products, with no substitution credit. Estimate cooling water from heat rejection, using three concentration cycles and treating the bleed as unpolluted wastewater. Use a European 150 km road-tanker scenario for delivery. The Finnish real column makes a 98.1% stream, and its binary simulation yields 99.5%; neither characterizes the actual Cyanex supplier. The model is a refinery procurement proxy for the foreground and leaves feed assay, trace impurities, site-specific fugitive losses, tower auxiliaries other than pumps, and capital equipment unspecified.",
+          "recipe_id": "clic-normal-butane-cyanex-272"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 12
+          },
+          "identity": [
+            "market for butane",
+            "butane",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "68b715fd0c5e09929c06973eef8061073e8c73b79de1423a953ab6be2f32191f",
+          "metadata_sha256": "c6f0958bf25074673aa2ddd5cef5991e0ca9e96df48247741bc3726a09409638",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 17,
+            "production": 1,
+            "technosphere": 13
+          },
+          "identity": [
+            "Butane-1,4-diol, at plant",
+            "Butane-1,4-diol, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "46f88d1e97e41df84a4b257552aa691f1c522d92caa8ef86a1401b60ed9ee0c3",
+          "metadata_sha256": "0b57f595a8b9a4058328b4baeab29b96e23d9775071e8310e6011fa55582ebb0",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

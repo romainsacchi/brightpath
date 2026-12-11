@@ -6335,7 +6335,7 @@ def test_clic_copper_refining_reuses_separate_lime_and_ferrous_sulfate_suppliers
     assert not refused.succeeded and refused.value is other and not refused.report.changes
 
 
-def test_clic_cyanex_reuses_the_two_named_precursors_and_leaves_butane_blocked():
+def test_clic_cyanex_preserves_the_three_reviewed_precursor_purchases():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     alcohol, phosphorus, butane = "bp-5ae1c7528389a5e1", "bp-548c151eafe8725b", "bp-82568298dcb8c4d3"
     (owner,) = decisions[alcohol]["foregrounds"]
@@ -6355,8 +6355,23 @@ def test_clic_cyanex_reuses_the_two_named_precursors_and_leaves_butane_blocked()
         ("Isobutanol, at plant", 0.595133),
         ("Phosphorus, white, liquid, at plant", 0.149674),
     ]
-    demand = {**rule(butane)["source"], "type": "technosphere", "amount": 0.46665}
-    for inventory, rule_id in [(probe(*inputs, demand), butane), (probe(*inputs, code="unreviewed-cyanex"), alcohol)]:
+    (option,) = uvek_quality.reviewed_recipe_alternatives(decisions[butane])
+    demand = {**rule(butane)["source"], "type": "technosphere", **option["exchange_match"]}
+    assert owner in option["foregrounds"]
+    result = execute_background_migration(probe(*inputs, demand), TARGET, provider, policy)
+    assert result.succeeded
+    precursor, helper = result.value.data
+    linked = precursor["exchanges"][3]
+    assert linked["amount"] == 0.46665 and linked["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == option["recipe_id"]
+    steps = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert steps["Propane, butane, at refinery"] == 1
+    assert steps["Heat, unspecific, in chemical plant"] == pytest.approx(10.24 / 7.08 + 0.325 * 2.12 * 3600 / 7060)
+    for inventory, rule_id in [
+        (probe({**demand, "amount": 0.5}), butane),
+        (probe(demand, code="unreviewed-cyanex"), butane),
+        (probe(*inputs, code="unreviewed-cyanex"), alcohol),
+    ]:
         refused = execute_background_migration(inventory, TARGET, provider, policy)
         assert not refused.succeeded and refused.value is inventory and not refused.report.changes
         assert any(i.details.get("rule_id") == rule_id and i.severity.value == "error" for i in refused.report.issues)

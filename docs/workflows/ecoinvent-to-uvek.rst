@@ -6935,8 +6935,7 @@ the original reaction sequence starts with normal butane. Isobutane
 is an intermediate made in the model, not the purchased feedstock.
 The reported 0.46665 kg of normal butane stays unchanged. Neither the
 native refinery propane/butane blend nor the native coproduct from
-butene hydration establishes an isolated normal-butane supply.
-The conversion keeps that purchase blocked and adds no helper.
+butene hydration directly supplies isolated normal butane.
 `Abdelbaky et al., supplement S3 and Table D.1 <https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx>`_,
 `BAT4EVER workbook, sheet 0.Ni, rows 93–95 <https://zenodo.org/records/12724733>`_.
 
@@ -6961,15 +6960,31 @@ mass-allocated check on the last separation step, not a full normal-butane
 inventory. The heat rejected is not a cooling-electricity input.
 UVEK's petroleum refinery model gives a combined propane/butane output
 without the mixed C4 feed composition in that design. The separate
-helium-extraction coproduct supplies mixed natural gas liquids, not
-isolated normal butane, and would need the earlier separation steps. NETL
-provides a public basis for upstream NGL allocation but not for
-assigning this final column to a specific native feed. No recipe is
-approved from the final-column figures alone.
+helium-extraction coproduct supplies mixed natural gas liquids and
+would need the earlier separation steps. NETL provides a public basis
+for upstream NGL allocation.
 `Bosman et al., conventional fractionation, Figure 3 <https://pure.tudelft.nl/ws/portalfiles/portal/186667193/1-s2.0-S0360544224009599-main.pdf#page=4>`_,
 `Evonik, normal butane chemical feedstock specification <https://products.evonik.com/assets/88/90/N_BUTANE_EN_EN_Asset_2228890.pdf>`_,
 `NETL U.S. natural-gas lifecycle model, coproduct allocation <https://netl.doe.gov/projects/files/LifeCycleAnalysisofNaturalGasExtractionandPowerGenerationUS2020EmissionsProfile_121724.pdf#page=84>`_,
 `Jungbluth et al., refinery inventory and products <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=78>`_.
+
+The exact Cyanex 272 purchase uses a medium-confidence refinery
+helper. It keeps the 0.46665 kg purchased per kilogram of extractant
+and uses the European refinery LPG inventory for the upstream feed.
+The helper includes depropanization and the final split between
+normal and iso-butane. A Finnish operating column produced a 98.1%
+normal-butane stream. A simulation based on that column estimates
+the heat needed for a 99.5% binary-mixture case. Shared refinery feed
+and column work are assigned by product mass. The helper models
+cooling-water makeup and bleed treatment, and adds 150 km of road
+delivery. The distance and cooling-tower conditions are scenarios.
+The actual feed assay and trace impurities are unknown. This is a
+regional refinery proxy. Varying the separation energy, cooling water
+and delivery distance gives a helper score of 1.20–1.36 kg
+CO₂-equivalent per kilogram.
+`Klemola and Ilme, measured industrial column <https://doi.org/10.1080/00986440108912837>`_,
+`Kelloway, high-purity distillation simulation, section 4.4.1 <https://conservancy.umn.edu/server/api/core/bitstreams/42a9b404-88df-4d42-a521-d9c27fd870e6/content#page=93>`_,
+`Lee et al., conventional utility loads, Table D2 <https://mdpi-res.com/d_attachment/energies/energies-12-00852/article_deploy/energies-12-00852-s001.pdf>`_.
 
 Both ammonia catalyst recipes select European loose milled limestone
 under its legacy lime name. The underlying source workbook identifies

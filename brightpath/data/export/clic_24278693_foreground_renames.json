@@ -11442,42 +11442,6 @@
     },
     {
       "archived_identity": [
-        "market for butane",
-        "butane",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount": 0.46665,
-      "archived_amount_sign": 1,
-      "basis": "Abdelbaky et al. trace the butane purchase to normal butane entering isomerization. Isobutane is the modelled intermediate that then reacts with isobutene, not the purchased input in Table D.1. The native propane/butane blend and the allocated butanes coproduct from butene hydration do not specify normal-butane purity or a compatible separation route. Keep the link open and retain the reported mass separately from isobutanol and the modelled conversion operations.",
-      "links": [
-        {
-          "consumer_id": 3879,
-          "consumer_publication": 6080,
-          "exchange_index": 1,
-          "runtime_owner": {
-            "code": "b6e4cede98d25b9f8aabb31b01e14753",
-            "identity": [
-              "extractant production, Cyanex 272",
-              "extractant, Cyanex 272",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx (Abdelbaky et al., Supplement S3, normal butane isomerization equation and Table D.1)",
-        "https://zenodo.org/records/12724733 (0.Ni row 93)",
-        "https://zenodo.org/records/24278693 (CLIC record 3879, publication 6080)",
-        "https://products.evonik.com/assets/88/90/N_BUTANE_EN_EN_Asset_2228890.pdf (European chemical-feedstock normal butane product specification)",
-        "Exact UVEK 2025 reference inspection for the propane/butane refinery blend and butane coproduct"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for chlorodifluoromethane",
         "chlorodifluoromethane",
         "RoW",
