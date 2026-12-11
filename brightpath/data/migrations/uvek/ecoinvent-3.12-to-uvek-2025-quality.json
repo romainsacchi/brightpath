@@ -564914,22 +564914,147 @@
       }
     },
     "bp-d047e80fee36b0c8": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 14},"identity": ["battery cell production, Li-ion, NCA","battery cell, Li-ion, NCA","CN","kilogram"],"inventory_sha256": "fbe4efe65e1505333a5234ec992ca35d9f647387d5f8bfc9edff6d6c8b4db6f7","metadata_sha256": "1a44ae17675bfaef9ff9852e519cebcf2d1663be54718f1d4f6c1228bb06a30f","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 14
+          },
+          "identity": [
+            "battery cell production, Li-ion, NCA",
+            "battery cell, Li-ion, NCA",
+            "CN",
+            "kilogram"
+          ],
+          "inventory_sha256": "fbe4efe65e1505333a5234ec992ca35d9f647387d5f8bfc9edff6d6c8b4db6f7",
+          "metadata_sha256": "1a44ae17675bfaef9ff9852e519cebcf2d1663be54718f1d4f6c1228bb06a30f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 65},"identity": ["battery cell production, Li-ion, NCA","battery cell, Li-ion, NCA","RoW","kilogram"],"inventory_sha256": "5f02662c22e9bc4ecdbc31b596ce5e0d3a4a031af1a8dc35f615a6f286275718","metadata_sha256": "2f97ceb1e010d4e16ed63c82abfdbaba66edae089eb8a51338c0f0b2c8bd3973","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 65
+          },
+          "identity": [
+            "battery cell production, Li-ion, NCA",
+            "battery cell, Li-ion, NCA",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "5f02662c22e9bc4ecdbc31b596ce5e0d3a4a031af1a8dc35f615a6f286275718",
+          "metadata_sha256": "2f97ceb1e010d4e16ed63c82abfdbaba66edae089eb8a51338c0f0b2c8bd3973",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["Cathode, lithium-ion battery, NMC111","Cathode, lithium-ion battery, NMC111","GLO","kilogram"],"inventory_sha256": "6c1901d8e653e2e917a945930077ba4078c243db1fd882ee6616b1702e5228e9","metadata_sha256": "a96846ca76e8af51d88e405597f4a22945bd1a79ec4803dfcc339f53aa556012","reference_outputs": [[1.0,true]],"role": "target"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "Cathode, lithium-ion battery, NMC111",
+            "Cathode, lithium-ion battery, NMC111",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "6c1901d8e653e2e917a945930077ba4078c243db1fd882ee6616b1702e5228e9",
+          "metadata_sha256": "a96846ca76e8af51d88e405597f4a22945bd1a79ec4803dfcc339f53aa556012",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "different battery chemistry",
-      "fingerprint": "bcc4ba450c3882b0315c4fd223ccabe18584571fb651f7efe86ce85923e3c629",
-      "reason": "The inspected ecoinvent reference is battery cell, Li-ion, NCA. The UVEK reference is Battery cell, Li-ion, NMC111. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification.",
+      "fingerprint": "2e1dee51cdaa24dcad94e3ab168a4b57a96b380c36cb10314c31834f712d373f",
+      "reason": "The inspected ecoinvent reference is battery cell, Li-ion, NCA. The UVEK reference is Battery cell, Li-ion, NMC111. The mapping changes the stated electrode chemistry or metal composition. Equal mass does not preserve this battery material or hardware specification. The native NMC111 candidate remains blocked. The finished NCA cell recipe applies only to the documented Tesla Model S exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx (Glans et al., LCI per kWh rows 11 and 64, Tesla Model S 2021)",
+            "https://zenodo.org/records/24278693 (CLIC record 3985 and publication 6186)",
+            "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)",
+            "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content (NCR18650B public cell teardown, Table 1)",
+            "https://www.bafu.admin.ch/dam/en/sd-web/Tydpxykf0LdS/report_mobitool_integration_project.pdf"
+          ],
+          "exchange_match": {
+            "amount": 3.6828,
+            "comment": "Published NCA cell mass: 3.6828 kg per kWh specified pack capacity (source LCI per kWh cell row). Exact name, reference-product and location match from the published ecoinvent 3.11 mapping."
+          },
+          "fingerprint": "b841c97940224ee380af8b49caf752b5aa44bfed0f269e2e6c22d0b2f7a259cf",
+          "foregrounds": [
+            {
+              "code": "bfb7f0593b215d77a18a7e10817dea1a",
+              "identity": [
+                "battery pack production, Tesla Model S 2021, NCA chemistry",
+                "battery pack, Tesla Model S 2021, NCA chemistry, per kWh specified capacity",
+                "GLO",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Glans et al. report cylindrical NCA cells at 257 Wh/kg, with 3.6828 kg of cells per kWh of specified Model S pack capacity. Reuse the existing 256 Wh/kg NCA-80 engineering model at the finished-cell boundary, normalized to one kilogram of cells. Keep the original cell mass and separate pack hardware. The proxy uses public Panasonic cell measurements and the same native UVEK materials and cell assembly as the reviewed NCA capacity pack. It does not identify the actual cell supplier, electrolyte formulation or electrode grade. The proxy ends at the factory gate, before finished-cell delivery. Factory-specific scrap and wastewater remain unquantified.",
+          "recipe_id": "clic-tesla-model-s-nca-cell-at-factory"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for battery cell, Li-ion, NCA","battery cell, Li-ion, NCA","GLO","kilogram"],"inventory_sha256": "eec7595917384798613e1621a4f86f1173e9e34ddc9df66ee83496180bfce61b","metadata_sha256": "e82e8742775fb476a2ec60eeff8d7a6cceeaaa252db6e4a62c896a5d7d4dda39","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for battery cell, Li-ion, NCA",
+            "battery cell, Li-ion, NCA",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "eec7595917384798613e1621a4f86f1173e9e34ddc9df66ee83496180bfce61b",
+          "metadata_sha256": "e82e8742775fb476a2ec60eeff8d7a6cceeaaa252db6e4a62c896a5d7d4dda39",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 20},"identity": ["Battery cell, Li-ion, NMC111","Battery cell, Li-ion, NMC111","GLO","kilogram"],"inventory_sha256": "16c7642bb65fcb7c2b905a1b6a364ad7f710e75a6d1759f0272e481c8d04bf8b","metadata_sha256": "dd7c7dcd5d136355a8cad6646f57099673a14f3523477a0b2f4f29cecfcdc753","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Battery cell, Li-ion, NMC111",
+            "Battery cell, Li-ion, NMC111",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "16c7642bb65fcb7c2b905a1b6a364ad7f710e75a6d1759f0272e481c8d04bf8b",
+          "metadata_sha256": "dd7c7dcd5d136355a8cad6646f57099673a14f3523477a0b2f4f29cecfcdc753",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

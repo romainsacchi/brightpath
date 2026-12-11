@@ -8013,6 +8013,21 @@ cell, terminal alloys and pack construction are representative assumptions.
 `Fraunhofer, Panasonic cell teardown, Table 1 <https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content#page=9>`_,
 `IEA HEV Task 40, Table 1 and Figures 5–6 <https://nachhaltigwirtschaften.at/resources/iea_pdf/schriftenreihe-2024-3-iea-hev-task40.pdf#page=21>`_.
 
+The 2021 Tesla Model S cell inventory (CLIC 3985) specifies 3.6828 kg
+of cylindrical NCA cells per kWh of rated pack capacity. Glans et al.
+report 257 Wh/kg at cell level, close to the 256 Wh/kg design above.
+The medium-confidence mapping reuses just the cell materials and
+assembly inputs, normalized to one kilogram of finished cells. It
+keeps the original mass and leaves pack hardware to its separate CLIC
+inventory (3984). The cell supplier, factory scrap and wastewater are
+not known. The helper stops at the factory gate. Separately modelled
+finished-cell freight in the source market contributed at most 0.86%
+across the 16 EF 3.1 indicators screened and 0.48% for climate change.
+The native NMC111 cell remains blocked as a substitute for NCA and
+the helper applies only to the reviewed Model S exchange.
+`Glans et al., Supplement 2, LCI per kWh rows 11 and 64 <https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx>`__,
+`CLIC archive, records 3984 and 3985 <https://zenodo.org/records/24278693>`__.
+
 Crenna's original parameter sheet gives 224 Wh/kg for its NCA cell and
 159 Wh/kg for its pack. The CLIC static mix assumes 280 Wh/kg at cell
 level before applying its 71% cell fraction. The measured cell and the

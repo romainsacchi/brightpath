@@ -3031,6 +3031,13 @@ def reviewed_clic_endpoints():
             "reason": "Verify positive kilogram outputs only. Silicon for photovoltaics remains blocked for ferrosilicon.",
             "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs"],
         },
+        "bp-d047e80fee36b0c8": {
+            "target": _native("Battery cell, Li-ion, NMC111", "GLO", "kilogram"),
+            "factor": 1,
+            "clear_shared_loss": True,
+            "reason": "Verify positive kilogram outputs only. NMC111 remains blocked as a substitute for NCA.",
+            "evidence": ["Exact ecoinvent 3.12 and UVEK 2025 positive reference outputs"],
+        },
         "bp-3eb67dbea29bc212": {
             "target": _native("Fatty alcohol, petrochemical, at plant", "RER", "kilogram"),
             "factor": 1,
@@ -20758,6 +20765,32 @@ def _reviewed_catalyst_magnetite():
     }
 
 
+def _reviewed_nca_cell_inputs(cell_share):
+    """Supply the measured cylindrical NCA cell materials and native assembly utilities."""
+    scale_cell = cell_share / 47.1
+    cathode_paste_g = 17.4 / 0.94  # Measured active material and native dry-paste active fraction.
+    return [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Cathode paste, NCA", "JP", "kilogram", cathode_paste_g * scale_cell),
+            ("Cathode current collector, NCA", "JP", "kilogram", (20 - cathode_paste_g) * scale_cell),
+            ("Graphite, battery grade, at plant", "CN", "kilogram", 11.4 * 0.95 * scale_cell),
+            ("Carbon black, at plant", "GLO", "kilogram", 11.4 * 0.01 * scale_cell),
+            ("Carboxymethyl cellulose, powder, at plant", "RER", "kilogram", 11.4 * 0.025 * scale_cell),
+            ("Synthetic rubber, at plant", "RER", "kilogram", 11.4 * 0.015 * scale_cell),
+            ("Anode current collector, NCA", "JP", "kilogram", (14.4 - 11.4) * scale_cell),
+            ("Electrolyte, NCA", "JP", "kilogram", 4.3 * scale_cell),
+            ("Separator, NCA", "JP", "kilogram", 1.5 * scale_cell),
+            ("Polypropylene, granulate, at plant", "RER", "kilogram", (0.31 + 0.09 + 0.04) * scale_cell),
+            ("Steel, low-alloyed, at plant", "RER", "kilogram", (3.65 + 1.56 + 0.69) * scale_cell),
+            ("Nickel, 99.5%, at plant", "GLO", "kilogram", 0.56 * scale_cell),
+            ("Electricity mix", "CN", "kilowatt hour", 4 * cell_share),
+            ("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule", 10.8 * cell_share),
+            ("Water, decarbonised, at plant", "RER", "kilogram", 5.01 * cell_share),
+        )
+    ]
+
+
 def _reviewed_static_nca_pack():
     """Supply the rated NCA pack in the static CLIC capacity mix."""
     reference_product = "battery, Li-ion, NCA, rechargeable"
@@ -20787,8 +20820,6 @@ def _reviewed_static_nca_pack():
     ]
     cell_share = 198.8 / 256
     hardware_share = 1 - cell_share
-    scale_cell = cell_share / 47.1
-    cathode_paste_g = 17.4 / 0.94  # Measured active material and native dry-paste active fraction.
     return {
         "new_source": {
             "name": f"market for {reference_product}",
@@ -20807,24 +20838,9 @@ def _reviewed_static_nca_pack():
             "reference product": reference_product,
             "location": "RER",
             "unit": "kilogram",
-            "inputs": [
+            "inputs": _reviewed_nca_cell_inputs(cell_share) + [
                 {**_native(name, location, unit), "type": "technosphere", "amount": amount}
                 for name, location, unit, amount in (
-                    ("Cathode paste, NCA", "JP", "kilogram", cathode_paste_g * scale_cell),
-                    ("Cathode current collector, NCA", "JP", "kilogram", (20 - cathode_paste_g) * scale_cell),
-                    ("Graphite, battery grade, at plant", "CN", "kilogram", 11.4 * 0.95 * scale_cell),
-                    ("Carbon black, at plant", "GLO", "kilogram", 11.4 * 0.01 * scale_cell),
-                    ("Carboxymethyl cellulose, powder, at plant", "RER", "kilogram", 11.4 * 0.025 * scale_cell),
-                    ("Synthetic rubber, at plant", "RER", "kilogram", 11.4 * 0.015 * scale_cell),
-                    ("Anode current collector, NCA", "JP", "kilogram", (14.4 - 11.4) * scale_cell),
-                    ("Electrolyte, NCA", "JP", "kilogram", 4.3 * scale_cell),
-                    ("Separator, NCA", "JP", "kilogram", 1.5 * scale_cell),
-                    ("Polypropylene, granulate, at plant", "RER", "kilogram", (0.31 + 0.09 + 0.04) * scale_cell),
-                    ("Steel, low-alloyed, at plant", "RER", "kilogram", (3.65 + 1.56 + 0.69) * scale_cell),
-                    ("Nickel, 99.5%, at plant", "GLO", "kilogram", 0.56 * scale_cell),
-                    ("Electricity mix", "CN", "kilowatt hour", 4 * cell_share),
-                    ("Heat, natural gas, at industrial furnace 1MW", "CH", "megajoule", 10.8 * cell_share),
-                    ("Water, decarbonised, at plant", "RER", "kilogram", 5.01 * cell_share),
                     ("Battery BoP", "GLO", "kilogram", hardware_share),
                     (
                         "Transport, freight, lorry, 16t-32t gross weight, fleet average",
@@ -20835,6 +20851,42 @@ def _reviewed_static_nca_pack():
                     ("Transport, transoceanic container ship", "OCE", "ton kilometer", 15.9 - 4.9 * hardware_share),
                 )
             ],
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
+def _reviewed_tesla_nca_cell():
+    """Represent the documented cylindrical NCA cell separately from the Model S pack."""
+    reason = (
+        "Glans et al. report cylindrical NCA cells at 257 Wh/kg, with 3.6828 kg of cells per kWh of "
+        "specified Model S pack capacity. Reuse the existing 256 Wh/kg NCA-80 engineering model at the "
+        "finished-cell boundary, normalized to one kilogram of cells. Keep the original cell mass and "
+        "separate pack hardware. The proxy uses public Panasonic cell measurements and the same native "
+        "UVEK materials and cell assembly as the reviewed NCA capacity pack. It does not identify the "
+        "actual cell supplier, electrolyte formulation or electrode grade. The proxy ends at the factory "
+        "gate, before finished-cell delivery. Factory-specific scrap and wastewater remain unquantified."
+    )
+    evidence = [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492600426X-mmc2.xlsx"
+        " (Glans et al., LCI per kWh rows 11 and 64, Tesla Model S 2021)",
+        "https://zenodo.org/records/24278693 (CLIC record 3985 and publication 6186)",
+        "https://doi.org/10.1002/batt.202100046 (Zülke et al., Table 1 and NCA-80 assay)",
+        "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/fdd3dee7-ac3a-4c34-80ca-d114faa4c609/content"
+        " (NCR18650B public cell teardown, Table 1)",
+        MOBITOOL_BATTERY_INTEGRATION,
+    ]
+    return {
+        "recipe_id": "clic-tesla-model-s-nca-cell-at-factory",
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Battery cell, lithium-ion, NCA-80, cylindrical, at factory",
+            "reference product": "battery cell, Li-ion, NCA",
+            "location": "CN",
+            "unit": "kilogram",
+            "inputs": _reviewed_nca_cell_inputs(1),
             "rationale": reason,
             "evidence": evidence,
         },
@@ -27814,6 +27866,7 @@ def reviewed_clic_recipe_alternatives():
             },
         },
         ("bp-aaad45c466e08242", 4714): _reviewed_cerro_matoso_dolime(),
+        ("bp-d047e80fee36b0c8", 3985): _reviewed_tesla_nca_cell(),
         ("bp-0983209c5d8a55bf", 4559): _reviewed_graphite_delivered_box(),
         **dict.fromkeys(
             ((rid, 4498) for rid in ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")),
