@@ -20648,6 +20648,20 @@ The native basket is not specific to surface-mount or RoHS components.
 `A100 source workbook, UPR rows 637–644 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
 `FOEN electronics inventory, Tables 8.4-19 and 8.4-61 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
 
+Two other A100 components do not inherit those approvals. UPR row 583
+specifies four RoHS surface-mount coils at 1.785 g each, which confirms
+the archived 7.14 g. The separate background-equivalent quantity in
+the workbook is not the physical component count. The UVEK ring-core
+inventory includes lead and does not verify the surface-mount coil
+design. Its unspecified inductor is an equal-weight mix of two chip
+types and the same ring-core choke, not a surface-mount production mix.
+Row 596 is one metal-bodied quartz oscillator of about 1 g, not an
+unspecified passive component. The exact UVEK catalog has no oscillator
+reference. Both exchanges remain open, with the separate soldering and
+assembly electricity unchanged.
+`A100 workbook, coil and quartz rows 582–597 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`FOEN, ring-core and unspecified inductor inventories, Tables 8.4-53 and 8.4-55 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=237>`_.
+
 The A100 main circuit board uses the native bare lead-free surface-mount
 board at the original area of 105 cm². This covers board fabrication,
 not the separately modelled components and soldering. The UVEK board
