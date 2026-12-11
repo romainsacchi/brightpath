@@ -22054,6 +22054,30 @@ does not establish an acceptable replacement. Keep both links open.
 `Pangang injection trial examples and grades <https://patentimages.storage.googleapis.com/93/ce/e5/082a774a3f68b1/CA2849151C.pdf#page=7>`_,
 `FOEN solid-fuel inventory, Chinese coal supply <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=59>`_.
 
+Three other records use the same Chinese hard-coal label, but the steam-coal
+approval does not carry over. The Chinese vanadium-bearing magnetite record
+(1414) actually represents blast-furnace hot metal. Its coal row cites the
+European iron and steel reference, which lists coal in the tuyère-injection
+section, separately from coke and stove fuels. This identifies the likely
+role of the modelled purchase, not its grade or a measured Chinese blend.
+
+The ferronickel workbook (4723) has one 1.2 kg coal purchase and a separate
+coke input. Industrial descriptions identify anthracite as a reductant
+in ferronickel production. The workbook does not distinguish reductant
+coal from any coal used as fuel. The metallurgical silicon workbook (4929) records
+2.14286 kg of coal alongside other carbon materials in an electrically
+heated reduction furnace. Published silicon studies distinguish reductant
+coal from fuel coal by ash and reactivity. Neither workbook confirms the
+grade and supply needed for a replacement. Keep the original masses and
+separate coke inputs. Using a fuel combustion inventory would add a process
+that these exchanges do not request.
+`CLIC Chinese blast-furnace inventory and modelling notes <https://clic.psi.ch/datasets/vanadium-bearing-magnetite-production/versions/1.0.0/>`_,
+`European iron and steel reference, Table 6.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf>`_,
+`RAWCLIC ferronickel workbook, PR8 row 11 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Nickel Institute, laterite smelting and reduction <https://nickelinstitute.org/en/blog/2024/august/nickel-industry-part-2-processing-nickel-laterites-and-smelting>`_,
+`RAWCLIC silicon workbook, PR1 rows 31–40 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
+`Technical comparison of power coal and silicon reductant <https://www.sciencedirect.com/science/article/abs/pii/S001623612401891X>`_.
+
 The same test does not support applying the supplier across other
 unreviewed coal uses. In the Chinese coal-production inventory (4590),
 it changes the partial water-use result by about 50% and particulate
@@ -34813,13 +34837,17 @@ for the separate coal purchase in the sintering charge, 0.01310 kg per
 kilogram of slag. The study describes blending coal and coke into the
 sinter feed, and the workbook lists coke separately. The second coal
 purchase follows the iron-ore charge later in the workbook and is
-not approved by this decision. Both recorded doses and all foreground
+not approved by this decision. The published summary combines coal
+across the chain per kilogram of vanadium pentoxide. It cannot verify
+the grade or use of the second exchange per kilogram of vanadium slag.
+Both recorded doses and all foreground
 emissions stay unchanged. For the matched positive background inputs,
 the single substitution changes the climate score by 0.72%, water use
 by 9.2%, and particulate matter formation by 20.5%. This is not a
 comparison of complete slag inventories.
 `RAWCLIC vanadium workbook, PR3_V2O5_CN_PanSteel rows 30–43 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
-`Chen et al., sintering and blast-furnace stages <https://doi.org/10.1016/j.jclepro.2015.03.076>`_.
+`Chen et al., sintering and blast-furnace stages <https://doi.org/10.1016/j.jclepro.2015.03.076>`_,
+`California Energy Commission, aggregated Pangang inventory, Table B-1 <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=110>`_.
 
 The sinter and pellet inventories (1412 and 1411) share a purchase
 of vanadium-bearing iron concentrate from a joint mining and
