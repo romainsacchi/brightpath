@@ -20385,7 +20385,11 @@ def test_rawclic_reuses_delivered_scrap_for_exact_purchase(code, location, amoun
 def test_rawclic_matte_gravel_uses_delivered_supply_without_approving_a_credit():
     rule_id = "bp-eaf600389047028d"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (approval,) = [
+        alt
+        for alt in uvek_quality.reviewed_native_alternatives(decision)
+        if alt["target_witness"]["identity"][0] == "Gravel, crushed, market mix, at regional storage"
+    ]
     (owner,) = approval["foregrounds"]
     assert owner["code"] == "rawclic-reviewed-0411"
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))

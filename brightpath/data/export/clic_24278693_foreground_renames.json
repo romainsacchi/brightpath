@@ -4278,12 +4278,14 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 16997.54598829796,
-      "basis": "Restore the direct combustion demand for leach-pad construction and local material haul instead of a generic market coupled to equipment. Preserve the recorded megajoules.",
+      "basis": "Restore the direct combustion demand for leach-pad construction and local material haul instead of a generic market coupled to equipment. Restore the original study’s usage-based construction demand: 669,000 m² per modeled year divided by the 2,100,000 m² reference pad. Keep the archived gold normalization and coproduct allocation. The published workbook flattens the combined pad equipment and material-haul fuel into the gold inventory using 1/1 of the reference pad instead of the ore-throughput share.",
       "evidence": [
         "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Table B-6, separately inventoried oil)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 54)",
         "https://zenodo.org/records/24278693 (CLIC 4539, publication 6740)",
-        "https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89"
+        "https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89",
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Tables B-5, B-6 and B-24: 669,000 m² of a 2,100,000 m² reference pad)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 54)"
       ],
       "links": [
         {
@@ -4309,7 +4311,8 @@
             "megajoule"
           ]
         }
-      ]
+      ],
+      "corrected_amount": 5414.932507700632
     },
     {
       "archived_identity": [
@@ -4488,6 +4491,211 @@
             "road",
             "GLO",
             "meter-year"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for polyethylene, high density, granulate",
+        "polyethylene, high density, granulate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.8452890047922899,
+      "corrected_amount": 13.464246290620038,
+      "basis": "Restore the original study’s usage-based construction demand: 669,000 m² per modeled year divided by the 2,100,000 m² reference pad. Keep the archived gold normalization and coproduct allocation. The published workbook flattens the HDPE liner into the gold inventory using 1/50 of the reference pad instead of the ore-throughput share.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Tables B-5, B-6 and B-24: 669,000 m² of a 2,100,000 m² reference pad)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 49)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 40,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 49.",
+          "supplier_identity": [
+            "market for polyethylene, high density, granulate",
+            "polyethylene, high density, granulate",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+        "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+        "GLO",
+        "hour"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.01939597272284306,
+      "corrected_amount": 0.006179002738848574,
+      "basis": "Restore the original study’s usage-based construction demand: 669,000 m² per modeled year divided by the 2,100,000 m² reference pad. Keep the archived gold normalization and coproduct allocation. The published workbook flattens the scraper manufacture into the gold inventory using 1/1 of the reference pad instead of the ore-throughput share.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Tables B-5, B-6 and B-24: 669,000 m² of a 2,100,000 m² reference pad)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 50)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 41,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 50.",
+          "supplier_identity": [
+            "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+            "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
+            "GLO",
+            "hour"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for polyethylene, linear low density, granulate",
+        "polyethylene, linear low density, granulate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.810251118583283,
+      "corrected_amount": 12.906142817433714,
+      "basis": "Restore the original study’s usage-based construction demand: 669,000 m² per modeled year divided by the 2,100,000 m² reference pad. Keep the archived gold normalization and coproduct allocation. The published workbook flattens the LLDPE liner into the gold inventory using 1/50 of the reference pad instead of the ore-throughput share.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Tables B-5, B-6 and B-24: 669,000 m² of a 2,100,000 m² reference pad)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 51)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 42,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 51.",
+          "supplier_identity": [
+            "market for polyethylene, linear low density, granulate",
+            "polyethylene, linear low density, granulate",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for inert filler",
+        "inert filler",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 166.8470771857468,
+      "corrected_amount": 2657.635586601537,
+      "basis": "Restore the original study’s usage-based construction demand: 669,000 m² per modeled year divided by the 2,100,000 m² reference pad. Keep the archived gold normalization and coproduct allocation. The published workbook flattens the borrow clay into the gold inventory using 1/50 of the reference pad instead of the ore-throughput share.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Tables B-5, B-6 and B-24: 669,000 m² of a 2,100,000 m² reference pad)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 52)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 43,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "supplier_identity": [
+            "market for inert filler",
+            "inert filler",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for gravel, crushed",
+        "gravel, crushed",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 233.5859080600455,
+      "corrected_amount": 3720.6898212421515,
+      "basis": "Restore the original study’s usage-based construction demand: 669,000 m² per modeled year divided by the 2,100,000 m² reference pad. Keep the archived gold normalization and coproduct allocation. The published workbook flattens the crushed and washed drainage aggregate into the gold inventory using 1/50 of the reference pad instead of the ore-throughput share.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Tables B-5, B-6 and B-24: 669,000 m² of a 2,100,000 m² reference pad)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 53)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 44,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "supplier_identity": [
+            "market for gravel, crushed",
+            "gravel, crushed",
+            "RoW",
+            "kilogram"
           ]
         }
       ]
@@ -7119,40 +7327,6 @@
               "kilogram"
             ],
             "source_version": "3.12"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for gravel, crushed",
-        "gravel, crushed",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 233.5859080600455,
-      "basis": "The Yanacocha study identifies crushed and washed leach-pad gravel sourced from China Linda, and models the 12 km dump-truck haul in the separate pad fuel. The RAWCLIC gravel amount matches the study pad gravel mass divided by 50 and then normalised to allocated gold. By contrast the adjacent fuel matches the study value without the same division. Confirm the pad service basis and separate haul accounting before approving a quarry product or delivered market. Keep the source mass, diesel and standalone quarry infrastructure inputs unchanged.",
-      "evidence": [
-        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Table B-6, China Linda gravel and haul)",
-        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit, rows 52–54 and 60)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4539,
-          "consumer_publication": 6740,
-          "exchange_index": 44,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0215",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "PE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
           }
         }
       ]

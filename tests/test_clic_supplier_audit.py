@@ -3848,7 +3848,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 151
+    assert len(reviews) == 156
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4295,7 +4295,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
-        (4539, 6740, [7, 44], ["fractions of a complete plant", "Confirm the pad service basis"]),
+        (4539, 6740, [7], ["fractions of a complete plant"]),
         (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
         (3863, 6064, [13], ["sulfur dioxide gas from smelting and conversion"]),
         (3879, 6080, [1], ["normal butane entering isomerization"]),
@@ -5162,12 +5162,13 @@ def test_yanacocha_liner_resin_and_borrow_clay_keep_separate_masses():
     identity = dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True))
     filler = dict(zip(audit.FIELDS, filler_rule["witnesses"]["source"]["identity"], strict=True))
     resin = dict(zip(audit.FIELDS, decisions["bp-f012209793741f3e"]["witnesses"]["source"]["identity"], strict=True))
+    pad_liner = 12.906142817433714
     dataset = {
         **identity,
         "code": reviewed_owner["code"],
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
-            {**resin, "type": "technosphere", "amount": 0.810251118583283},
+            {**resin, "type": "technosphere", "amount": pad_liner},
             {**filler, "type": "technosphere", **alternative["exchange_match"]},
             {**resin, "type": "technosphere", "amount": 0.01987044409859003},
         ],
@@ -5178,13 +5179,62 @@ def test_yanacocha_liner_resin_and_borrow_clay_keep_separate_masses():
     result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
     assert result.succeeded and doc.data == [dataset]
     assert [(e["name"], e["amount"]) for e in result.value.data[0]["exchanges"][1:]] == [
-        ("Polyethylene, LLDPE, granulate, at plant", 0.810251118583283),
-        ("Clay, at mine", 166.8470771857468),
+        ("Polyethylene, LLDPE, granulate, at plant", pad_liner),
+        ("Clay, at mine", 2657.635586601537),
         ("Polyethylene, LLDPE, granulate, at plant", 0.01987044409859003),
     ]
     outside = audit.document([{**dataset, "code": "another-filler-use"}], context)
     blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
     assert not blocked.succeeded and blocked.value is outside
+
+
+def test_yanacocha_pad_uses_the_same_throughput_for_material_equipment_and_fuel():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    rows = {
+        link["exchange_index"]: (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 4539 and link["exchange_index"] in range(40, 46)
+    }
+    assert set(rows) == set(range(40, 46))
+    scope = rows[44][1]["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, scope["identity"], strict=True))
+    purchases = [
+        {
+            **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": review["archived_amount"],
+            "database": link["archived_database"],
+            "comment": link["archived_comment"],
+        }
+        for review, link in (rows[i] for i in range(40, 46))
+    ]
+    owner = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
+    }
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    document = audit.document([owner], context)
+    converted = audit.execute_background_migration(document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert converted.succeeded and document.data == [owner]
+    (pad,) = converted.value.data
+    edges = pad["exchanges"][1:]
+    hdpe = [e for e in edges if e["name"] == "Polyethylene, HDPE, granulate, at plant"]
+    pad_share = 669000 / 2100000
+    assert sum(e["amount"] for e in hdpe) == pytest.approx(purchases[0]["amount"] * 50 * pad_share)
+    rest = [e for e in edges if e not in hdpe]
+    assert [edge["name"] for edge in rest] == [
+        "Lorry 40t",
+        "Polyethylene, LLDPE, granulate, at plant",
+        "Clay, at mine",
+        "Gravel, crushed, at mine",
+        "Fuel in building machine, hydraulic digger, average",
+    ]
+    factors = (pad_share * 62000 / 14000 / 16000, 50 * pad_share, 50 * pad_share, 50 * pad_share, pad_share)
+    assert [e["amount"] for e in rest] == pytest.approx(
+        [e["amount"] * f for e, f in zip(purchases[1:], factors, strict=True)]
+    )
 
 
 def test_lldpe_production_references_do_not_fall_back_to_conventional_ldpe():

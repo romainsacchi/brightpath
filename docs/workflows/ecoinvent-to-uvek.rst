@@ -2140,16 +2140,11 @@ the climate and water-use scores by about 0.2% each and no screened
 indicator by more than 1.2%. No helper is needed.
 `RAWCLIC nickel workbook, PR11 row 110 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
-Two other crushed-gravel links stay open. The cathode residue (3890)
-credits avoided gravel. Its cited source does not establish the
-recovered aggregate or what it displaces. The Yanacocha gold inventory
-(4539) uses crushed and washed gravel for leach pads. The original
-study accounts for its 12 km haul in the pad fuel. The archived gravel
-amount matches the study mass divided by 50 before allocation to gold,
-whereas the neighboring fuel entry matches without that division.
-Confirm the normalization and haul together before choosing a supplier.
-Neither the negative credit nor the Peru-specific haul is covered by
-the Swiss delivery approval.
+The cathode residue (3890) instead credits avoided gravel. Its
+cited source does not establish the recovered aggregate or what it
+displaces, so the credit stays blocked. The positive purchase in
+Yanacocha (4539) has a separate quarry-gate approval. It does not
+use the Swiss delivery mix because the mine models the haul separately.
 `CLIC cathode residues, exchange A146 <https://clic.psi.ch/datasets/precursor-and-active-material-residues-production-recyclable/versions/1.0.0/>`_,
 `Chordia et al., supporting Tables S5-22 and S7-23 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf>`_,
 `Ingwersen, Appendix B, Table B-6 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
@@ -19299,6 +19294,28 @@ and the two specified 0.1 m layer thicknesses. A later site drawing
 shows an 8 m service road, consistent with the narrower design. This
 is a construction scenario, not a survey of the historic road widths,
 material densities or actual haul conditions.
+
+The leach pad is sized by annual ore throughput, not by the
+25-year mine infrastructure lifetime. The original study allocates
+669,000 m² out of the 2.1 million m² reference pad. The workbook used
+one-fiftieth of the reference quantities for the two liners, clay and
+gravel, and the full reference quantities for the scraper and fuel.
+BrightPath applies the same 31.86% share to all six archived exchanges
+and retains the workbook's gold normalization and coproduct allocation.
+The correction does not add a pipe omitted from the workbook or change
+the separate leach-pool exchanges.
+
+The pad's drainage aggregate is crushed and washed. The Swiss
+quarry-gate supply preserves those operations without adding finished
+gravel delivery on top of the study's separately modelled 12 km haul.
+It does not reproduce China Linda's limestone co-production, local
+electricity or quarry allocation. This is a medium-confidence proxy
+for the positive purchase. It does not approve the separate BAT4EVER
+credit for avoided gravel, which remains blocked.
+`Ingwersen, Appendix B, Tables B-5, B-6 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`RAWCLIC workbook, PR10 rows 49–54 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
+`Kellenberger et al., crushed gravel production, section 6.3 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf#page=23>`_,
+`Buenaventura annual report, China Linda co-production <https://www.sec.gov/Archives/edgar/data/1013131/000101313105000010/bvnar04.htm>`_.
 
 The same inventory records acid-water treatment infrastructure as
 kilograms of generic chemical equipment. The original gives an
