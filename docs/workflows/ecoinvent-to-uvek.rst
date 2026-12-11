@@ -11121,6 +11121,48 @@ being recalculated as the difference. Chlorosulfonic acid is unchanged.
 `BAT4EVER workbook, 0.Precursors rows 232–237 <https://zenodo.org/records/12724733>`_,
 `Chen et al., Table 3, sulfamic-acid route <https://jxhg.ijournals.cn/jxhg/article/html/202409290747>`_.
 
+Sulfamic acid is a separate unresolved purchase in CLIC 3829 and 3830.
+Both workbook rows record 0.46788 kg per kilogram of product. No exact
+UVEK supplier exists, but the Hengyang expansion assessment gives a
+plant balance for sulfamic acid. Per kg of product it reports about
+0.361 kg of urea, 2.954 kg of 20% oleum and 1.542 kg of fresh process
+water, excluding recirculating mother liquor. The urea purchase is
+equivalent to 0.166 kg of nitrogen on the UVEK urea reference basis.
+The gross oleum purchase corresponds to 0.591 kg of sulfur trioxide
+and 2.363 kg of sulfuric acid in the mixture. The native liquid sulfur
+trioxide reference already consumes sulfuric acid upstream. Do not add
+another input for that conversion.
+
+The same Hengyang balance yields 3.500 kg of dilute acid per kg of
+sulfamic acid, containing about 1.925 kg of sulfuric acid. The design
+earmarks about 90% of the dilute acid for magnesium sulfate and about
+10% for sale. The reported 0.261 kg of collected reaction CO₂ per kg
+of product is not an air emission total. The design lists 0.035 kg/kg
+for the hydrotalcite line. Subtracting that transfer leaves 0.226 kg/kg
+as a design estimate if the remainder is vented, not a measured release.
+The assessment estimates 63 mg of stack acid mist, 36 mg of fugitive
+line acid mist and 20 mg of stack dust per kg of sulfamic acid at design
+output. Older operating data from the same company report 0.227 to
+0.384 kWh/kg of electricity. This is a useful range, not a meter reading
+for the new line. The Laizhou project reports 23,200 tonnes of steam
+for its combined sulfamic acid and magnesium sulfate site. Giving the
+sulfamic acid line all that steam would be an upper scenario at design
+output, not a product estimate.
+
+The main remaining choices for a helper are how to assign the burden
+of the dilute acid coproduct and how to represent heat and its supply.
+Do not charge the entire oleum input to sulfamic acid while omitting the
+dilute acid, or credit the entire dilute stream as market-grade acid.
+In a materials-only UVEK screen, crediting even just the active acid
+as if it replaced fresh acid reduces the gross score by 26% for climate
+change, 52% for acidification and 34% for freshwater ecotoxicity. The
+screen excludes heat, electricity and direct releases. It shows why the
+coproduct assumption matters, not that the full credit is warranted.
+The plant balance is not yet approved as a supplier inventory.
+`Hengyang assessment, Tables 4.1-2d, 4.1-3 and 4.2-2, and section 4.3.1.5 <https://www.hengyang.gov.cn/DFS/network/gsgg/i3102766/169509113066115rt8g.pdf#page=90>`_,
+`Hunan Hengguang stock exchange response, product electricity use <https://pdf.dfcfw.com/pdf/H2_AN202011241432354578_1.pdf#page=106>`_,
+`Yantai Laizhou project approval and linked assessment, Table 2.2-11 <https://www.yantai.gov.cn/art/2024/8/26/art_43294_3209496.html>`_.
+
 The N-vinylpyrrolidone inventory uses native acetylene at regional storage.
 The polyvinylpyrrolidone and peroxydisulfuric acid inventories retain their
 recorded active hydrogen peroxide masses using the native 50% aqueous supply.
