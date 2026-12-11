@@ -4310,6 +4310,49 @@
           ]
         }
       ]
+    },
+    {
+      "archived_identity": [
+        "market for water supply network",
+        "water supply network",
+        "GLO",
+        "kilometer"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 9.176589245216075e-06,
+      "corrected_amount": 1.835317849043215e-05,
+      "basis": "The historical Yanacocha model itself approximates the on-site pipes with a Swiss water-network construction inventory. It assumes 44 km and calls that construction at one twenty-fifth per operating year. The workbook divides by 50 instead. Restore the study’s explicit 25-year baseline while preserving gold-output normalization and coproduct allocation. Reuse native Swiss water network construction on the same kilometre basis. This models an allocated share of physical network construction, not a potable-water service, actual pipe designs, or a second pumping or treatment inventory. The native model has its own pipe mix and lifetime assumptions. Do not extend it to other network purchases.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Tables B-1, B-3 and B-24, explicit infrastructure share, 44 km, Swiss proxy and 25-year mine lifetime)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 37)",
+        "https://zenodo.org/records/24278693 (CLIC 4539, publication 6740)",
+        "Exact UVEK 2025 Swiss construction network reference and positive kilometre witness"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 28,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "supplier_identity": [
+            "market for water supply network",
+            "water supply network",
+            "GLO",
+            "kilometer"
+          ]
+        }
+      ]
     }
   ],
   "foreground_supplier_corrections": [

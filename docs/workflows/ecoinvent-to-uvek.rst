@@ -19249,17 +19249,30 @@ therefore does not cover either treatment exchange.
 `Wong et al., polyacrylamide tests for paper-mill effluent <https://doi.org/10.1016/j.jhazmat.2005.11.076>`_,
 `RAWCLIC gold workbook, PR10 rows 13 and 20 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
-The Peruvian gold inventory (4539) also buys tap water in three
-separate workbook rows. The UVEK catalog has no Peruvian tap-water
-reference. Its Colombian entry draws on Peruvian electricity, but the
-location on the supply itself is Colombia and the water withdrawal and
-loss exchanges do not identify a country in the imported inventory.
-The electricity link alone does not establish a Peruvian water service.
-The three purchases stay blocked. Keep the separate water network and
-reverse-osmosis components unchanged. Do not extend the older
-European tap-water proxy to this 3.12 route.
+The Peruvian gold workbook (4539) labels three process-water inputs
+as tap water. The original study instead models their water as
+groundwater and reports separate quantities for exploration,
+extraction and leaching. All three archived masses match the study
+after gold allocation. BrightPath uses one helper for the modeled
+withdrawal, at one litre per kilogram of water. It keeps the three
+demands and adds no pumping energy, chlorination, distribution,
+evaporation or guessed water return. The result tracks the study's
+assumed abstraction, not a measured withdrawal or net consumption.
+The mine's network, pump, recycled leach solution and wastewater
+treatment remain separate. The European tap-water proxy and native
+Colombian water inventory are not approved for general Peruvian use.
+
+For the water network construction, the original study uses a Swiss
+network proxy at 44 km and allocates construction over a 25-year mine
+life. The workbook applies 50 years. BrightPath restores the original
+25-year assumption for this exact network exchange while keeping the
+gold allocation, and uses the native Swiss network per constructed
+kilometre. This does not establish what pipe materials the mine used.
+The modern source market includes a different distribution design
+and is not mapped generally to the Swiss target. The pump station
+and reverse-osmosis equipment remain separate.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit, rows 27, 29, 37, 44 and 48 <https://zenodo.org/records/15075067>`_,
-`IEA PVPS, regionalised water inventories and accounting, Appendix A <https://iea-pvps.org/wp-content/uploads/2020/01/Water_Footprint_of_European_Rooftop_Photovoltaic_Electricity_based_in_Re-giornalised_Life_Cycle_Inventories_by_Task_12.pdf>`_.
+`Ingwersen, groundwater assumption and mine infrastructure, Tables A-1, B-1–B-5 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_.
 
 The Yanacocha source distinguishes two on-site mine roads from the
 provincial highway. The two mine roads have their own gravel and

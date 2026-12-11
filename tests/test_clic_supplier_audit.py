@@ -5228,6 +5228,59 @@ def test_lldpe_production_references_do_not_fall_back_to_conventional_ldpe():
     }
 
 
+def test_yanacocha_process_groundwater_is_not_municipal_water_or_infrastructure():
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    reviewed = decisions["bp-db195c1b804e5a53"]
+    source = dict(zip(audit.FIELDS, reviewed["witnesses"]["source"]["identity"], strict=True))
+    options = audit.reviewed_recipe_alternatives(reviewed)
+    (scope,) = options[0]["foregrounds"]
+    assert len(options) == 3 and reviewed["confidence"] == "medium"
+    recipe_id = "clic-yanacocha-process-groundwater-abstraction"
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert {option["recipe_id"] for option in options} == {recipe_id}
+    identity = dict(zip(audit.FIELDS, scope["identity"], strict=True))
+    water = [{**source, "type": "technosphere", **option["exchange_match"]} for option in options]
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        r
+        for r in proof["background_supplier_corrections"]
+        if any(link["consumer_id"] == 4539 and link["exchange_index"] == 28 for link in r["links"])
+    ]
+    (review_link,) = review["links"]
+    network = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "amount": review["archived_amount"],
+        "type": "technosphere",
+        "database": review_link["archived_database"],
+    }
+    sample = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *water, network],
+    }
+    source_context = audit.BackgroundContext(
+        audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE
+    )
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([sample], source_context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and document.data == [sample]
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert [edge["type"] for edge in helper["exchanges"]] == ["production", "biosphere"]
+    withdrawal = helper["exchanges"][1]
+    assert withdrawal["name"] == "Water, well, in ground" and withdrawal["amount"] == 0.001
+    links = converted["exchanges"][1:4]
+    assert [edge["amount"] for edge in links] == [edge["amount"] for edge in water]
+    assert all(edge["input"][1] == helper["code"] for edge in links)
+    pipeline = converted["exchanges"][4]
+    assert pipeline["name"] == "Water supply network" and pipeline["amount"] == 2 * network["amount"]
+    other = audit.document([{**sample, "code": "another-tap-water-user"}], source_context)
+    blocked = audit.execute_background_migration(other, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is other
+
+
 def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     rule_id = "bp-2c31977a8dd582df"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
