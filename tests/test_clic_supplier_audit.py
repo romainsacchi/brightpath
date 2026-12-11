@@ -2111,6 +2111,45 @@ def test_tomago_recycling_keeps_the_two_waste_masses_separate_from_landfill():
     assert not audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY).succeeded
 
 
+def test_shift_foam_precursors_preserve_both_purchases_with_delivery():
+    from scripts.review_clic_supplier_endpoints import reviewed_shift_foam_precursors
+
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    resource = audit.load_uvek_technosphere_resource()
+    definitions = reviewed_shift_foam_precursors()
+    purchases = []
+    for rid, amount in (("bp-cc4fa621316f7390", 0.616), ("bp-903a26e68845f1ff", 0.386)):
+        decision = decisions[rid]
+        (scope,) = decision["recipe_alternative"]
+        (owner,) = scope["foregrounds"]
+        assert owner["code"] == "6f7e0d2f2700552590b875fc2e2d2cc7"
+        assert decision["alternatives_only"]
+        assert scope["exchange_match"]["amount"] == amount
+        assert resource["recipes"][scope["recipe_id"]] == definitions[rid, 4127]["recipe"]
+        source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+        purchases.append({**source, "type": "technosphere", **scope["exchange_match"]})
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    foreground = {**identity, "code": owner["code"], "exchanges": [production, *purchases]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    original = audit.document([foreground], context)
+    catalog = audit.PackageCatalogProvider()
+    result = audit.execute_background_migration(original, audit.TARGET, catalog, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    assert [e["amount"] for e in converted["exchanges"][1:]] == [0.616, 0.386]
+    assert [e["reference product"] for e in converted["exchanges"][1:]] == [
+        "Methylene diphenyl diisocyanate",
+        "Polyether polyol, chain length unspecified",
+    ]
+    assert len(helpers) == 2
+    for helper in helpers:
+        assert sorted(e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere") == [0.13, 0.24, 0.27, 1]
+    assert original.data == [foreground]
+    altered = original.replace(data=[{**foreground, "exchanges": [production, {**purchases[0], "amount": 1}]}])
+    assert not audit.execute_background_migration(altered, audit.TARGET, catalog, audit.POLICY).succeeded
+
+
 def test_shift_pentane_adds_delivery_to_the_exact_foam_purchase():
     from scripts.review_clic_supplier_endpoints import reviewed_shift_pentane
 

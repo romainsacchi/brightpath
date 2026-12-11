@@ -2961,6 +2961,21 @@ def reviewed_clic_endpoints():
     )
     calcination_heat_recipe = "clic-blast-furnace-gas-useful-heat"
     reviews = {
+        **{
+            rid: {
+                "target": _native(plant, "RER", "kilogram"),
+                "factor": 1,
+                "reason": (
+                    "Both reference outputs are positive kilograms. Only the scoped delivered alternative "
+                    "is approved for the original SHIFT6m purchase."
+                ),
+                "evidence": ["Exact ecoinvent 3.12 cutoff and UVEK 2025 reference output witnesses."],
+            }
+            for rid, plant in (
+                ("bp-cc4fa621316f7390", "Methylene diphenyl diisocyanate, at plant"),
+                ("bp-903a26e68845f1ff", "Polyols, at plant"),
+            )
+        },
         "bp-da9c91253514c468": {
             "target": _native("Pentane, at plant", "RER", "kilogram"),
             "factor": 1,
@@ -27158,6 +27173,70 @@ def reviewed_vanadium_oxygen():
     }
 
 
+def reviewed_shift_foam_precursors():
+    """Supply the two original European polymer-precursor purchases with delivery."""
+    freight = (
+        ("Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul", 130),
+        ("Transport, freight, rail", 240),
+        ("Transport, barge", 270),
+    )
+    common_evidence = [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (loopPHONE LP:Polyurethane production)",
+        "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 "
+        "(Annex I, European non-packaging supplier-to-factory freight)",
+        "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328)",
+    ]
+    cases = (
+        (
+            "bp-cc4fa621316f7390",
+            "clic-delivered-european-mdi",
+            "Methylene diphenyl diisocyanate, at plant",
+            "Methylene diphenyl diisocyanate",
+            "The original European rigid-foam proxy buys MDI by kilogram. Use the native European "
+            "MDI producer and add the default European supplier-to-factory freight scenario. "
+            "The European profiles use different production years and do not establish the archived "
+            "MDI's polymeric fraction. Keep the separate base resin inputs, pentane and waste.",
+            "https://www.isopa.org/documentation/ (European MDI eco-profiles)",
+        ),
+        (
+            "bp-903a26e68845f1ff",
+            "clic-delivered-european-polyol-unspecified",
+            "Polyols, at plant",
+            "Polyether polyol, chain length unspecified",
+            "The original SHIFT6m foam proxy buys generic European polyol. Its 3.8 provider uses "
+            "the same historic PlasticsEurope alkoxylation profile as the native polyol. The current "
+            "long-chain market label is not found in the published original. Restore the original "
+            "generic precursor choice and add default European delivery. This is not a supplier for "
+            "a specified long-chain or short-chain grade. Preserve the recorded positive input.",
+            "https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf "
+            "(Sections 2.1 and 2.2 distinguish the two grades)",
+        ),
+    )
+    return {
+        (rid, 4127): {
+            "recipe_id": recipe_id,
+            "reason": reason,
+            "evidence": [*common_evidence, reference],
+            "recipe": {
+                "name": f"{product}, delivered, European supplier proxy",
+                "reference product": product,
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native(plant, "RER", "kilogram"), "type": "technosphere", "amount": 1},
+                    *(
+                        {**_native(name, "RER", "ton kilometer"), "type": "technosphere", "amount": distance / 1000}
+                        for name, distance in freight
+                    ),
+                ],
+                "rationale": reason,
+                "evidence": [*common_evidence, reference],
+            },
+        }
+        for rid, recipe_id, plant, product, reason, reference in cases
+    }
+
+
 def reviewed_shift_pentane():
     """Keep the SHIFT6m foam proxy's exact n-pentane purchase and delivery boundary."""
     reason = (
@@ -27588,6 +27667,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_tomago_lining_recycling(),
         **reviewed_vanadium_oxygen(),
         **reviewed_shift_pentane(),
+        **reviewed_shift_foam_precursors(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

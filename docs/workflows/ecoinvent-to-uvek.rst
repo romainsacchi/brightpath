@@ -15648,6 +15648,23 @@ polyurethane manufacturing and other inputs stay as published.
 `Original SHIFT6m inventory, LP:Polyurethane production <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `EU Product Environmental Footprint, Annex I, default freight <https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46>`_.
 
+The same SHIFT6m rigid-foam proxy buys 0.616 kg of MDI and 0.386 kg of
+generic European polyol. The current long-chain polyol label differs
+from the original supplier. BrightPath restores the legacy generic
+polyether polyol model and uses the native European MDI producer.
+Both helpers add the same European default delivery legs as pentane.
+They preserve the original masses and do not claim a particular grade
+or the actual factory's supply chain. The 0.020 kg of production scrap
+remains blocked. Both the original and current waste markets include
+incineration, landfill and uncontrolled disposal. The UVEK building-disposal
+bundle adds demolition, which is outside this foreground's boundary. The
+German block-foam declaration describes recycling for clean production scrap
+and models incineration as a worst case. It does not establish the treatment
+mix for the SHIFT6m proxy.
+`Original SHIFT6m inventory, LP:Polyurethane production <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`ISOPA polyether polyol eco-profile, Sections 2.1 and 2.2 <https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf>`_,
+`IVPU block-foam environmental product declaration, Section 3.3 <https://uegpu.de/fileadmin/downloads/content_nachhaltiges_bauen/EPD_2022_09_21_PU-Daemmplatten_aus_Blockschaumstoff_englisch.pdf#page=5>`_.
+
 The SHIFT6m OLED precursor inventory (4059) uses 0.9921 kg of
 aluminium sulfate under an active-salt market label. A published
 Alq3 recipe reports 25 g of aluminium sulfate hexadecahydrate,
