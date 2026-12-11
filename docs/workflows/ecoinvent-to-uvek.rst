@@ -29765,6 +29765,16 @@ archived rail purchases are approved, at medium confidence.
 `World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
 `World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
 
+The Mongolia rail exchanges use the 2022 national average, including
+separate Chinese and Russian imports rather than treating the southern
+connection as part of the central grid. The domestic coal plants produce
+both heat and electricity. The helper uses the regulator's fuel estimate
+for electricity, not the full plant fuel bill. Older CHP-4 stack and
+cooling measurements provide benchmarks, not fleet-wide 2022 measurements.
+The high- and medium-voltage helpers use the same generation mix with
+separate delivery losses. Approval covers only the two archived rail
+purchases and leaves the original amounts unchanged.
+
 The Lebanon rail exchanges use the 2022 public grid, excluding rooftop
 solar and neighbourhood diesel generators. Large combined-cycle
 plants ran on diesel, not natural gas. The helpers use the reported

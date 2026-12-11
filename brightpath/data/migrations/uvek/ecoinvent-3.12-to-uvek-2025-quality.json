@@ -14561,13 +14561,89 @@
       }
     },
     "bp-02ead287df03be41": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "f0790aa78f8a54bfeb86bf9c45f2556f3fb4c5a95337ccd2da992cdc29086e2d",
-      "reason": "The source supplies the MN medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "c82082f7a86814e8d6ea4fcc30fbbe242477e5d8107dcf604f3e3e936deace08",
+      "reason": "The source supplies the MN medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://fliphtml5.com/seigx/oedh/Statistic_-_2023_english/ (ERC historical tables pp. 16, 20—21, 29)",
+            "https://investmongolia.gov.mn/wp-content/uploads/2023/11/GUIDEBOOK-2023.pdf#page=99 (import origins)",
+            "https://www.jcm.go.jp/mn-jp/methodologies/156/attached_document1#page=4 (import market separation and local fuel heating value)",
+            "https://openjicareport.jica.go.jp/pdf/12289203_02.pdf#page=65 (CHP-4 stack factors)",
+            "https://paperzz.com/doc/7935856/mongolia---ulaanbaatar---2030-water-resources-group (2030 WRG Annex 5, CHP-4 cooling and electric output)",
+            "https://www.adb.org/sites/default/files/publication/42820/demand-desert.pdf#page=44 (CHP water supply)",
+            "https://unece.org/sites/default/files/datastore/fileadmin/DAM/energy/se/pdfs/UNFC/ws_UNFC_Mongolia_2016/Guide_Book_20160811.pdf#page=10 (Baganuur ash, distance to Ulaanbaatar)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (IPCC lignite stationary combustion default greenhouse gases)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 7.055551568093995e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "749ce7cd799328ebcb610765561c30a6518646e1a2de1e9ebc2ff15e428576c1",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the 2022 national electricity portfolio, including the separately connected southern Chinese imports as part of a national average, not as physical deliveries to the central grid. Use native national Chinese and Russian high-voltage proxies for the supplying grids. The regulator's specific fuel use assigns fuel to electricity separately from heat. Use the main domestic lignite as a fleet proxy, native open-pit lignite supply, a representative 130 km coal rail haul and native plant capital. Use CHP-4 stack factors and groundwater cooling as fleet benchmarks, not a 2022 stack test or water balance. Approximate the PM10 size split and ash fraction and use a native contained landfill proxy rather than assuming ash is sold or refills a mine. Exclude dedicated district heating. Apply the national transmission operator's high-voltage loss and approximate the medium-voltage share of the remaining central-system loss using native voltage proportions. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-mn-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","MN","kilowatt hour"],"inventory_sha256":"96c489517002bcbb7477ce28d61d950a4cbcebf847753d3f507724e4c660ff83","metadata_sha256":"5a110800d1f0f379b5a375f9ac0e0f65105aa103583820b1c6dae41e5e62c706","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "MN",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "96c489517002bcbb7477ce28d61d950a4cbcebf847753d3f507724e4c660ff83",
+          "metadata_sha256": "5a110800d1f0f379b5a375f9ac0e0f65105aa103583820b1c6dae41e5e62c706",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-02eeb3eadf48a8c7": {
@@ -82300,14 +82376,88 @@
       }
     },
     "bp-1b1de50aeb40af13": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "881dedcd50655be72dc8c0450dfacd8d1c64086e70f71133346605e9ba122de7",
-      "reason": "The source supplies the MN consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "5066528442bea18da3c25b182349529a1c1648a1322ecca0d4911874669d140a",
+      "reason": "The source supplies the MN consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://fliphtml5.com/seigx/oedh/Statistic_-_2023_english/ (ERC historical tables pp. 16, 20—21, 29)",
+            "https://investmongolia.gov.mn/wp-content/uploads/2023/11/GUIDEBOOK-2023.pdf#page=99 (import origins)",
+            "https://www.jcm.go.jp/mn-jp/methodologies/156/attached_document1#page=4 (import market separation and local fuel heating value)",
+            "https://openjicareport.jica.go.jp/pdf/12289203_02.pdf#page=65 (CHP-4 stack factors)",
+            "https://paperzz.com/doc/7935856/mongolia---ulaanbaatar---2030-water-resources-group (2030 WRG Annex 5, CHP-4 cooling and electric output)",
+            "https://www.adb.org/sites/default/files/publication/42820/demand-desert.pdf#page=44 (CHP water supply)",
+            "https://unece.org/sites/default/files/datastore/fileadmin/DAM/energy/se/pdfs/UNFC/ws_UNFC_Mongolia_2016/Guide_Book_20160811.pdf#page=10 (Baganuur ash, distance to Ulaanbaatar)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (IPCC lignite stationary combustion default greenhouse gases)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 4.588880932683425e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "3a1d0cec247128558672ad177eb40270ec3d6db3e813043b76d13247c4c0441f",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the 2022 national electricity portfolio, including the separately connected southern Chinese imports as part of a national average, not as physical deliveries to the central grid. Use native national Chinese and Russian high-voltage proxies for the supplying grids. The regulator's specific fuel use assigns fuel to electricity separately from heat. Use the main domestic lignite as a fleet proxy, native open-pit lignite supply, a representative 130 km coal rail haul and native plant capital. Use CHP-4 stack factors and groundwater cooling as fleet benchmarks, not a 2022 stack test or water balance. Approximate the PM10 size split and ash fraction and use a native contained landfill proxy rather than assuming ash is sold or refills a mine. Exclude dedicated district heating. Apply the national transmission operator's high-voltage loss and approximate the medium-voltage share of the remaining central-system loss using native voltage proportions. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-mn-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 8},"identity": ["market for electricity, high voltage","electricity, high voltage","MN","kilowatt hour"],"inventory_sha256": "19ae5d70a04d37c5ae56a6dc04f2699efe7048cda9d0a9c310ac0b7276a98984","metadata_sha256": "25b9fd26429ebfe2caf54db44d5b5dc319a879381fb7482a464a25c3a06ae7c4","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "MN",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "19ae5d70a04d37c5ae56a6dc04f2699efe7048cda9d0a9c310ac0b7276a98984",
+          "metadata_sha256": "25b9fd26429ebfe2caf54db44d5b5dc319a879381fb7482a464a25c3a06ae7c4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

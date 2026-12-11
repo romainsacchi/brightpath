@@ -9923,6 +9923,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_lebanon_rail_grid,
         reviewed_libya_rail_grid,
         reviewed_mauritius_rail_grid,
+        reviewed_mongolia_rail_grid,
         reviewed_mozambique_zimbabwe_rail_grids,
         reviewed_namibia_botswana_rail_grids,
         reviewed_nepal_rail_grid,
@@ -9945,6 +9946,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_republic_of_the_congo_rail_grid(),
         **reviewed_eritrea_rail_grid(),
         **reviewed_lebanon_rail_grid(),
+        **reviewed_mongolia_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -10016,6 +10018,18 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "MN":
+            imports = {
+                x["location"]: x["amount"]
+                for x in recipe["inputs"]
+                if x.get("name") == "Electricity, high voltage, at grid"
+            }
+            assert imports["CN"] / imports["RU"] == pytest.approx(13.9 / 6.8)
+            assert sum(imports.values()) > 0.23
+            coal = next(x["amount"] for x in recipe["inputs"] if x.get("name") == "Lignite, at mine")
+            flows = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "biosphere"}
+            assert flows["Carbon dioxide, fossil"] == pytest.approx(coal * 13.4 * 0.101)
+            assert flows["Water, well, in ground"] > 0
         elif recipe["location"] == "LB":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             flows = {

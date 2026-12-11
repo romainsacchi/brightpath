@@ -18994,6 +18994,8 @@ def reviewed_clic_endpoints():
         ("bp-58a7c9d96d92e2a7", "medium", "CH"),
         ("bp-530bd2a8b5eafe30", "high", "CH"),
         ("bp-536e79a61db3df53", "medium", "GLO"),
+        ("bp-1b1de50aeb40af13", "high", "CH"),
+        ("bp-02ead287df03be41", "medium", "GLO"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23450,6 +23452,93 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_mongolia_rail_grid():
+    """Represent coal CHP, renewable generation and imports in the national traction mix."""
+    # ERC gross generation and CHP own use. Use the central-grid auxiliary rate as
+    # the national CHP proxy. Small isolated diesel output is immaterial and omitted.
+    chp = 7_428.5 * (1 - 0.127)
+    wind, pv, hydro = 508.5, 178.7, 61.7
+    imports = 2_161.5
+    china = imports * 13.9 / (13.9 + 6.8)
+    high = 1 / (1 - 0.0351)  # ERC national transmission company
+    # Split the rest of central system losses across MV/LV as in the shared native voltage template.
+    medium = ((1 / (1 - 0.127)) / high) ** (log(1.00476748161128) / log(1.00476748161128 * 1.02687764089469))
+    scale = high / fsum((chp, wind, pv, hydro, imports))
+    chp_kwh = scale * chp
+    # ERC specific fuel already allocates heat separately. Coal equivalent is 29.3076 MJ/kg.
+    fuel = chp_kwh * 0.3126 * 29.3076
+    coal = fuel / 13.4  # regulator's Mongolian lignite net calorific value
+    cooling = chp_kwh * (6.5e6 / 3.315681e9)
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Electricity, high voltage, at grid", "CN", "kilowatt hour", scale * china),
+            ("Electricity, high voltage, at grid", "RU", "kilowatt hour", scale * (imports - china)),
+            ("Electricity, at wind farm", "RER", "kilowatt hour", scale * wind),
+            ("Electricity, production mix photovoltaic, at plant", "CN", "kilowatt hour", scale * pv),
+            ("Electricity, hydropower, at small hydropower plant", "RER", "kilowatt hour", scale * hydro),
+            ("Lignite, at mine", "RER", "kilogram", coal),
+            ("Operation, freight train, diesel", "RER", "ton kilometer", coal * 0.13),
+            ("Lignite power plant", "RER", "unit", chp_kwh / (400_000 * 150_000)),
+            ("Disposal, hard coal ash, 0% water, to residual material landfill", "CZ", "kilogram", coal * 0.15),
+        )
+    ]
+    air = ["air", "non-urban air or from high stacks"]
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, well, in ground", ["natural resource", "in water"], "cubic meter", cooling),
+            ("Heat, waste", air, "megajoule", fuel - 3.6 * chp_kwh),
+            *(
+                (name, air, "kilogram", amount)
+                for name, amount in (
+                    ("Carbon dioxide, fossil", fuel * 0.101),
+                    ("Methane, fossil", fuel * 1e-6),
+                    ("Dinitrogen monoxide", fuel * 1.5e-6),
+                    ("Sulfur dioxide", coal * 2.19e-3),
+                    ("Nitrogen oxides", coal * 3.87e-3),
+                    ("Carbon monoxide, fossil", coal * 0.03e-3),
+                    ("Particulate Matter, < 2.5 um", coal * 2.63e-3 * 0.4),
+                    ("Particulate Matter, > 2.5 um and < 10um", coal * 2.63e-3 * 0.6),
+                    ("Particulate Matter, > 10 um", coal * (2.87 - 2.63) * 1e-3),
+                )
+            ),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "MN",
+        "Mongolia",
+        ("bp-1b1de50aeb40af13", "bp-02ead287df03be41"),
+        generation,
+        high,
+        medium,
+        "Use the 2022 national electricity portfolio, including the separately connected southern Chinese "
+        "imports as part of a national average, not as physical deliveries to the central grid. Use native "
+        "national Chinese and Russian high-voltage proxies for the supplying grids. The regulator's specific "
+        "fuel use assigns fuel to electricity separately from heat. Use the main domestic lignite as a fleet "
+        "proxy, native open-pit lignite supply, a representative 130 km coal rail haul and native plant capital. "
+        "Use CHP-4 stack factors and groundwater cooling as fleet benchmarks, not a 2022 stack test or water "
+        "balance. Approximate the PM10 size split and ash fraction and use a native contained landfill proxy "
+        "rather than assuming ash is sold or refills a mine. Exclude dedicated district heating. Apply the "
+        "national transmission operator's high-voltage loss and approximate the medium-voltage share of the "
+        "remaining central-system loss using native voltage proportions.",
+        [
+            "https://fliphtml5.com/seigx/oedh/Statistic_-_2023_english/ (ERC historical tables pp. 16, 20—21, 29)",
+            "https://investmongolia.gov.mn/wp-content/uploads/2023/11/GUIDEBOOK-2023.pdf#page=99 (import origins)",
+            "https://www.jcm.go.jp/mn-jp/methodologies/156/attached_document1#page=4 "
+            "(import market separation and local fuel heating value)",
+            "https://openjicareport.jica.go.jp/pdf/12289203_02.pdf#page=65 (CHP-4 stack factors)",
+            "https://paperzz.com/doc/7935856/mongolia---ulaanbaatar---2030-water-resources-group "
+            "(2030 WRG Annex 5, CHP-4 cooling and electric output)",
+            "https://www.adb.org/sites/default/files/publication/42820/demand-desert.pdf#page=44 (CHP water supply)",
+            "https://unece.org/sites/default/files/datastore/fileadmin/DAM/energy/se/pdfs/UNFC/ws_UNFC_Mongolia_2016/"
+            "Guide_Book_20160811.pdf#page=10 (Baganuur ash, distance to Ulaanbaatar)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf "
+            "(IPCC lignite stationary combustion default greenhouse gases)",
+        ],
+    )
+
+
 def reviewed_lebanon_rail_grid():
     """Keep EDL generation separate from neighbourhood diesel and rooftop solar."""
     litani, other_hydro, thermal, naameh = 577.9, 633 - 577.9, 2_138, 18  # GWh
@@ -26367,6 +26456,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_republic_of_the_congo_rail_grid(),
         **reviewed_eritrea_rail_grid(),
         **reviewed_lebanon_rail_grid(),
+        **reviewed_mongolia_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
