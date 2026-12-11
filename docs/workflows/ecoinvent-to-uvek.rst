@@ -18037,6 +18037,17 @@ uses. It does not claim a measured recipe for modern OLED glass.
 All four exchanges keep their recorded kilograms and the foregrounds
 keep their separately modeled materials, deposition and freight.
 
+The same display fabrication inventory (4051) explicitly uses a bulk
+copper oxide proxy for a 1,288 mg input. Reuse the European UVEK
+copper(II) oxide plant and keep the 0.001288 kg already recorded
+by CLIC. The cited composition study measured elements, not the
+oxidation state or the commercial supplier. This is a match for
+the archived modelling choice, not proof of the display's material
+formulation. Native production ends at the plant gate, and the
+display's other supplier gaps are unchanged.
+`SHIFT6m original fabrication inventory, exchange 9 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
+`Gupta et al., analysis of elemental composition <https://www.sciencedirect.com/science/article/pii/S2213343720309520>`__.
+
 The finished-glass freight omitted by the plant-gate substitution
 accounts for less than 3.6% of the source supplier scores in all 16
 EF 3.1 categories. The production models differ much more. In the

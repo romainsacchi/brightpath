@@ -164103,6 +164103,53 @@
         {"code": "99133e7c444f742b8eab940d5f90350b","identity": ["catalyst production for ammonia synthesis from steam methane reforming","catalysts for ammonia from steam methane reforming","GLO","kilogram"]
         }
       ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP: Manufacturing of Display, original exchange 9, mg)",
+            "https://www.sciencedirect.com/science/article/pii/S2213343720309520 (Gupta et al., elemental composition)",
+            "https://zenodo.org/records/24278693 (CLIC 4051, publication 6252, exchange 24)",
+            "Exact ecoinvent 3.12 and UVEK 2025 positive bulk copper oxide supplies, reference-flow checks"
+          ],
+          "exchange_match": {
+            "amount": 0.001288,
+            "comment": "Mapping disposition: proxy. Source provider: market for copper oxide | copper oxide | GLO; target ecoinvent 3.12: market for copper oxide | copper oxide | GLO. Unit factor 1e-06."
+          },
+          "foregrounds": [
+            {
+              "code": "22d01758aa685882a25bb6f6d3b27062",
+              "identity": [
+                "display production",
+                "display, counted component",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m display inventory explicitly uses the generic copper oxide market for 1,288 mg of material. The cited study measures elemental composition, not the copper oxidation state or actual supplier. Reuse the native European bulk copper(II) oxide model as the published material proxy, preserving the converted 0.001288 kg. The native supply has its own production inputs and ends at the factory gate. It does not supply display fabrication or represent an identified Chinese producer. This approval does not change any other display exchange.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 7,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Copper oxide, at plant",
+              "Copper oxide, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "900c6d1a2953f05c47a80097f0ec455e21fdd8f1360bfd05fd235f2ab7a2af57",
+            "metadata_sha256": "285ea0c47d4c6cb230d8cbd0d90f980c335fb5bb3d1e8e868c6af51fe72ed146",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
       "reason": "The reviewed methanol and reverse water-gas shift inventories use copper(II) oxide as a separate catalyst constituent. The European UVEK plant provides CuO by kilogram. Preserve the recorded oxide mass. The European production inventory uses its own raw material and energy inputs and ends at the plant gate. The source market also covers finished-product delivery. The eight reviewed reformer scenarios use the same copper oxide and dose as the native reformers, supporting the same kilogram of factory-gate copper(II) oxide. The copper oxide purchase comes from the low-temperature shift catalyst. The public recipe specifies copper oxide by mass and no special assay. The same European CuO plant used for other shift catalyst constituents supplies the recorded mass and ends at the plant gate. The catalyst preparation stays separate.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for copper oxide","copper oxide","GLO","kilogram"],"inventory_sha256": "7e0605e5293a7f318fd60d7da23be01f29e3dfbf7cae31e48a98603f81b83df0","metadata_sha256": "48c30c2b0c1da22c9b6d3aba21349412a7f435cbd23579001718d3b2d67775f3","reference_outputs": [[1.0,true]]

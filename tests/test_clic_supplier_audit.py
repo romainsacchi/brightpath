@@ -3697,18 +3697,19 @@ def test_supplier_reuse_keeps_amount_and_requires_the_exact_purchase(rule_id, co
 
 
 @pytest.mark.parametrize(
-    "rule_id, native_name, amounts",
+    "rule_id, native_name, location, amounts, alternatives_only",
     [
-        ("bp-0556214c517e8224", "LCD glass, at plant", [0.743, 0.99817142]),
-        ("bp-3170af38d412b946", "Assembly, LCD module, at plant", [1, 1]),
+        ("bp-0556214c517e8224", "LCD glass, at plant", "GLO", [0.743, 0.99817142], True),
+        ("bp-3170af38d412b946", "Assembly, LCD module, at plant", "GLO", [1, 1], True),
+        ("bp-3977d3526b1a0617", "Copper oxide, at plant", "RER", [0.001288], False),
     ],
 )
-def test_shift_display_migrates_only_the_reviewed_glass_or_fabrication_exchange(rule_id, native_name, amounts):
+def test_shift_display_migrates_only_the_reviewed_exchange(rule_id, native_name, location, amounts, alternatives_only):
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
-    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    assert decision["confidence"] == "medium" and decision.get("alternatives_only", False) == alternatives_only
     alternatives = audit.reviewed_native_alternatives(decision)
     assert [item["exchange_match"]["amount"] for item in alternatives] == amounts
-    target = (native_name, native_name, "GLO", "kilogram")
+    target = (native_name, native_name, location, "kilogram")
     source = tuple(decision["witnesses"]["source"]["identity"])
     context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
     provider = audit.PackageCatalogProvider()
