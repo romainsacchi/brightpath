@@ -36482,12 +36482,17 @@ amount goes to the cut-off stock. Count these three priority entries
 as resolved by exact foreground corrections, not as new general
 approvals. The RoW slag market still has other unresolved uses.
 
-The packed fireclay refractory remains open. UVEK makes the named
-material with packaging, but omits delivery to the customer. In the
-source-market screen, that delivery accounted for up to 41% of a
-supplier-level indicator, even though the archived purchase is only
-2 g. A generic European plant-gate link would omit that stage. The
-source workbook gives no actual shipping route for the purchase.
+The 2 g packed fireclay refractory purchase uses a two-input helper.
+The workbook records the packed material, and the archive notes that
+the amount comes from European plant data. Use the existing German
+packed refractory and add 200 km of road freight for the finished
+goods, using a European fired-clay brick declaration as the freight
+analogue. The native plant already includes packaging and delivery of
+its raw materials. The helper represents a European supply scenario
+for the documented proxy. The actual Chinese supplier, grade and
+shipping route are unknown.
+`Zhang et al., inventory_chemical row 164 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`__,
+`Kingscourt fired-clay brick declaration, module A4 <https://epdireland.lca-data.com/datasetdetail/process.xhtml?uuid=80a5efba-f2c3-4faa-bc02-b6aadf594989&version=00.03.000>`__.
 
 For the separate 0.05 kg solid input, the CLIC description says
 coke, but the published study workbook names and links petroleum

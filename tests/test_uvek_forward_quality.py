@@ -17724,14 +17724,22 @@ def test_colombian_open_pit_gold_uses_delivered_kerosene_for_the_reviewed_purcha
     assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
 
 
-def test_nmvp_isopropyl_acetate_preserves_the_purchase_and_final_delivery():
-    rule_id = "bp-9534efee88a51b8c"
+@pytest.mark.parametrize(
+    "rule_id,amount,material,freight",
+    [
+        ("bp-9534efee88a51b8c", 0.652862, "xx Isopropyl acetate, at plant", 0.224),
+        ("bp-04c4aea3d5973dac", 0.002, "Refractory, fireclay, packed, at plant", 0.2),
+    ],
+)
+def test_reviewed_material_purchases_preserve_mass_and_final_delivery(rule_id, amount, material, freight):
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     (scope,) = uvek_quality.reviewed_recipe_alternatives(decision)
     (owner,) = scope["foregrounds"]
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
-    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.652862}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    if comment := scope["exchange_match"]["comment"]:
+        purchase["comment"] = comment
     dataset = {
         **identity,
         "code": owner["code"],
@@ -17745,12 +17753,12 @@ def test_nmvp_isopropyl_acetate_preserves_the_purchase_and_final_delivery():
     assert converted["exchanges"][1]["name"] == helper["name"]
     assert converted["exchanges"][1]["amount"] == purchase["amount"]
     assert {e["name"]: (e["amount"], e["unit"]) for e in helper["exchanges"] if e["type"] == "technosphere"} == {
-        "xx Isopropyl acetate, at plant": (1, "kilogram"),
-        "Transport, freight, lorry, 16t-32t gross weight, fleet average": (0.224, "ton kilometer"),
+        material: (1, "kilogram"),
+        "Transport, freight, lorry, 16t-32t gross weight, fleet average": (freight, "ton kilometer"),
     }
     for candidate in (
         {**dataset, "code": "unreviewed-solvent-buyer"},
-        {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "amount": 0.653}]},
+        {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "amount": amount * 2}]},
     ):
         other = original.replace(data=[candidate])
         blocked = execute_background_migration(other, TARGET, provider, policy)

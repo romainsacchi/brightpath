@@ -18540,16 +18540,47 @@
       }
     },
     "bp-04c4aea3d5973dac": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["refractory production, fireclay, packed","refractory, fireclay, packed","DE","kilogram"],"inventory_sha256": "951a1d88a42ccf44b61c8816f375aba0b5166ba6a0977bf61561fd274cfa275f","metadata_sha256": "24bcd07e4083d69df033d79367a839f770d4fef7d7dd4d4161c66bc2fe30886b","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 102},"identity": ["refractory production, fireclay, packed","refractory, fireclay, packed","RoW","kilogram"],"inventory_sha256": "a8b8c7ef63a74bd6060da51db9b009850837019e1aee52d615e81c8f8c88d5a5","metadata_sha256": "dffab7ba17d93bbcf37180bc33fd5edc5c39f7ad92c6034ca3af671ea98e37cd","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "industrial-product-delivery",
-      "fingerprint": "7de056c6beae20d9ae9be0e97c3ee912eec20240c1e48edd4653bbb2bc222e91",
-      "reason": "The source market adds freight of packed fireclay refractories to customers. The target supplies packed refractories from manufacturing. It includes the logistics of production inputs and packaging, with no evidence of the separate market delivery leg.",
+      "fingerprint": "e67eac5e7eb90bb3ed3ce6e379c7a0bcbb50241dd8db697ca40e86a8855202b7",
+      "reason": "The factory-gate candidate drops delivery of packed refractories. Only the exact vanadium-bearing pig iron purchase may use the reviewed finished-product delivery scenario.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical row 164, packed fireclay purchase)",
+            "https://zenodo.org/records/24278693 (CLIC record 1414, publication 4479, exchange 27, European source in the purchase note)",
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf (European iron and steel BAT reference, cited in the archive)",
+            "https://epdireland.lca-data.com/datasetdetail/process.xhtml?uuid=80a5efba-f2c3-4faa-bc02-b6aadf594989&version=00.03.002 (Kingscourt fired-clay brick declaration, module A4, 200 km road transport as a comparable goods-delivery scenario)",
+            "Exact UVEK 2025 German packed fireclay plant-gate reference and European fleet-average road freight reference"
+          ],
+          "exchange_match": {
+            "amount": 0.002,
+            "comment": "Average value of measured data from plants in Europe. Source: Remus, R., Aguado-Monsonet, M. A., Roudier, S. & Samcho, L. D. (2013). JRC reference report - Best available techniques (BAT) reference document for iron and steel production. Joint Research Centre - European Commission, Luxemboug."
+          },
+          "fingerprint": "5b07407c2ae8a7466d96fd88072472938665893551eec4b079f057b945674cfe",
+          "foregrounds": [
+            {
+              "code": "c386527019c626050984a9ea37a9bcab",
+              "identity": [
+                "vanadium bearing magnetite production",
+                "vanadium bearing magnetite",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original workbook records 0.002 kg of packed fireclay refractory, and the archived comment identifies the foreground amount as a European industry proxy. Keep the original mass, uncertainty and comment. The two-input helper supplies the packed refractory and a separate European delivery leg. It does not imply that the Chinese process bought European goods or assign a shipping route to that plant.",
+          "recipe_id": "clic-vanadium-pig-iron-delivered-fireclay"
+        }
+      ],
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for refractory, fireclay, packed","refractory, fireclay, packed","GLO","kilogram"],"inventory_sha256": "4bd4a31fa614b0b84e05c7caf6ec18552c5f356db1aef4139ae19b0efc47619a","metadata_sha256": "51412672c086958b073aef5ff0f765c20ca037eef6b1cb76420df0b35e1576f2","reference_outputs": [[1.0,true]]
         },
