@@ -19251,6 +19251,15 @@ and whether it includes water or recirculated liquor.
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
 
+The same open-pit inventory's kerosene purchase uses the existing
+European UVEK regional-storage supply. It represents the purchased
+petroleum product and includes refining, storage, distribution and
+associated wastewater. The archived mass and separate operations
+stay the same. European sourcing and freight serve as a proxy for
+Colombian supply, and the approval applies only to this exchange.
+`RAWCLIC gold workbook, PR8 open-pit inventory <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__,
+`Ecopetrol, Colombian petroleum product distribution <https://files.ecopetrol.com.co/web/esp/rigs2021/es/05-sobre-la-operacion.html>`__.
+
 For this exact carbon-in-pulp purchase, BrightPath uses one helper for
 delivered steam-activated coconut-shell granules. Philippine producers
 sell this type of carbon specifically for carbon-in-pulp duty. The helper

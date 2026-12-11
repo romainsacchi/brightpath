@@ -17693,6 +17693,37 @@ def test_eucalyptus_vinyl_acetate_keeps_the_full_purchase_and_only_adds_delivery
     assert set(rule_ids) <= {issue.details.get("rule_id") for issue in blocked.report.issues}
 
 
+def test_colombian_open_pit_gold_uses_delivered_kerosene_for_the_reviewed_purchase():
+    rule_id = "bp-4a1b3d6cfc32b13a"
+    identity = {
+        "name": "mining, concentration, production and refining of gold",
+        "reference product": "gold, refined",
+        "location": "CO",
+        "unit": "kilogram",
+    }
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 36.472449433843}
+    dataset = {
+        **identity,
+        "code": "rawclic-reviewed-0211",
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted = result.value.data[0]["exchanges"][1]
+    assert (converted["name"], converted["location"], converted["amount"], converted["unit"]) == (
+        "Kerosene, at regional storage",
+        "RER",
+        purchase["amount"],
+        "kilogram",
+    )
+    wrong_owner = original.replace(data=[{**dataset, "code": "unreviewed-kerosene-buyer"}])
+    blocked = execute_background_migration(wrong_owner, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is wrong_owner
+    assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
 def test_nmvp_isopropyl_acetate_preserves_the_purchase_and_final_delivery():
     rule_id = "bp-9534efee88a51b8c"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

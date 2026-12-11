@@ -210367,10 +210367,59 @@
       }
     },
     "bp-4a1b3d6cfc32b13a": {
-      "disposition": "reject",
-      "family": "refinery fuels",
-      "fingerprint": "1f704c2c7845df5d7f28e59c70ad48a698a65caacf68ed7ccb724c748529e7a5",
-      "reason": "The source supplies fuel to consumers and includes distribution from the producers or imports. The UVEK fuel is a refinery output with upstream crude-oil supply. The proposed link drops the source market’s downstream distribution and supply mix.",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum kerosene for Colombian open-pit gold inventory",
+      "fingerprint": "38167c47a1748eec7c853cc7fe906b3d08f8d460436173af9552c6c30b4a3630",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit, row 15, positive kerosene purchase)",
+            "https://zenodo.org/records/24278693 (CLIC record 4535, publication 6736, exchange 6)",
+            "https://files.ecopetrol.com.co/web/esp/rigs2021/es/05-sobre-la-operacion.html (Colombian kerosene is sold as a separate petroleum product)",
+            "Exact UVEK 2025 European kerosene at regional storage and positive kilogram reference, already used for the reviewed delivered kerosene mapping bp-94e99d669f988a94"
+          ],
+          "exchange_match": {
+            "amount": 36.472449433843,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0211",
+              "identity": [
+                "mining, concentration, production and refining of gold",
+                "gold, refined",
+                "CO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original workbook buys positive kilograms of petroleum kerosene from the Colombian market. Use the existing native European regional-storage kerosene. It includes refining, storage, distribution and associated wastewater on the same unburned product basis. Preserve the archived kilograms and the separate foreground operations and emissions. European crude sourcing, refining and freight are proxies for Colombian procurement. The approval is limited to this exact purchase.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 2,
+              "production": 1,
+              "technosphere": 13
+            },
+            "identity": [
+              "Kerosene, at regional storage",
+              "Kerosene, at regional storage",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "2d56d41b8634131d5ba7235d28195867223a667b755b6ee0c364aefa07507323",
+            "metadata_sha256": "4a67acf3178412ef1a2a9db504de43bbe09a867349c426729f09ca79acc6e386",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The original factory-gate candidate omits storage and distribution of the finished fuel. Only the documented Colombian open-pit gold purchase uses the European regional-storage proxy.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 16},"identity": ["market for kerosene","kerosene","CO","kilogram"],"inventory_sha256": "bbee81fc1e20779fe571d38cdd90bcf44a0653e1cf39d82fcf59a56fdc25e977","metadata_sha256": "45458acae3ca810488c205f0805cb32b64792d5615037835cac4012d940efe8b","reference_outputs": [[1.0,true]]
         },
