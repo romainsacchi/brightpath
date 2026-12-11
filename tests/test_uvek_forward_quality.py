@@ -9933,6 +9933,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_republic_of_the_congo_rail_grid,
         reviewed_south_sudan_rail_grid,
         reviewed_sudan_rail_grid,
+        reviewed_yemen_rail_grid,
         reviewed_sri_lanka_rail_grid,
     )
 
@@ -9951,6 +9952,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_mongolia_rail_grid(),
         **reviewed_south_sudan_rail_grid(),
         **reviewed_sudan_rail_grid(),
+        **reviewed_yemen_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
@@ -10022,6 +10024,20 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "YE":
+            inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
+            assert inputs["Crude oil, at production onshore"] > 0
+            assert inputs["Heavy fuel oil, at regional storage"] > 0
+            assert inputs["Diesel, burned in diesel-electric generating set"] > 0
+            assert inputs["Natural gas, burned in gas turbine"] < 0.2
+            assert not any("photovoltaic" in name for name in inputs)
+            water = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere" and x["name"].startswith("Water")
+            }
+            assert water["Water, salt, ocean", ("natural resource", "in water")] > 0
+            assert water["Water, salt, ocean", ("natural resource", "in water")] == water["Water", ("water", "ocean")]
         elif recipe["location"] == "SD":
             imports = {
                 x["location"]: x["amount"]

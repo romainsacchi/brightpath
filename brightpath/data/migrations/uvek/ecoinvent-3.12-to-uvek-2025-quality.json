@@ -245985,14 +245985,90 @@
       }
     },
     "bp-58610171f8590299": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "7bfb1c9978e8c393c8f1be8d3f9bdd97b200e2d2ac5c58952dbaabf0987fb59d",
-      "reason": "The source supplies the YE consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "19531fd38271a53e7c160164bc7672ebfc2e295d93460bfe516cd5a892a94e87",
+      "reason": "The source supplies the YE consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://cso-ye.org/storage/2025/06/%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%84%D8%B3%D9%86%D8%A9-2023.pdf#page=184 (Table 10, PEC annual public balance)",
+            "https://south24.org/news/images/news/ZG9jc18xNzQzNzQzMDY3.pdf#page=4 (PEC 2023 plant and fuel table)",
+            "https://sabanew.net/story/en/84816 (2022 crude oil supply to President power station)",
+            "https://almasila.com/images/Docs/Profile.pdf#page=22 (open-cycle 9E gas turbine equipment)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=14 (2022 fuel ratios)",
+            "https://www.spa.gov.sa/2343383 (diesel and residual oil deliveries, 2022)",
+            "https://www.theigc.org/sites/default/files/2021/11/Improving-electricity-services-in-Yemen_Final-report.pdf#page=28 (public-grid fragmentation and voltages)",
+            "https://documents1.worldbank.org/curated/en/384871468169462729/pdf/E12490v20Yemen10Project0EIA010FINAL.pdf#page=56 (Al-Hiswa coastal condenser)",
+            "https://documents1.worldbank.org/curated/en/720181468347332012/pdf/NonAsciiFileName0.pdf#page=170 (historic 12% technical loss benchmark, Sana'a pilot)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (distinguish crude and heavy fuel oil factors)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.413239816664559e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "73f06aaffbd57a873d08729ba8e88e85450bf3fb7927bb4c95f94b3e8e120353",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the Yemen Public Electricity Corporation's 2022 sent-out balance, not the smaller inconsistent UN public total. The mix pools separate public grids, not actual power transfers among them. Keep private generators, off-grid solar and later solar projects outside the boundary. Use adjacent-year Aden plant output and fuel use as proxies since the 2022 yearbook has no plant split. The President plant burned crude oil, not gas; the separate Marib and eastern gas contribution is estimated from UN fuel input. Allocate the remaining oil generation outside Aden using UN diesel and residual oil proportions, not the additional fuel provided through Saudi grants. Omani onshore crude and gas and native refinery products are supply proxies. Stack and sulfur estimates are scenarios. Use Al-Hiswa's documented seawater condenser flow at design load and a 5 K screening temperature rise, with no desalination coproduct and no claimed measured cooling balance for other sites. Use a historical 12% engineering estimate for physical grid losses and native voltage-stage proportions, rather than treating the combined 38% sales shortfall as heat. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ye-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 5},"identity": ["market for electricity, high voltage","electricity, high voltage","YE","kilowatt hour"],"inventory_sha256": "329fd372d3a8b48e82c573d21f5e86ddc488b67621ac023f5e568de468c47505","metadata_sha256": "03a1c36f38aaeb386df621754d231de986d7af47391d630c6dcc3534c9bb82e4","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "YE",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "329fd372d3a8b48e82c573d21f5e86ddc488b67621ac023f5e568de468c47505",
+          "metadata_sha256": "03a1c36f38aaeb386df621754d231de986d7af47391d630c6dcc3534c9bb82e4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -655516,13 +655592,91 @@
       }
     },
     "bp-f1c7b653d5a7f72c": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "ab159403895b71fb2bfed9d27f175c8f0b0c9d0b79d4c3b6610d95b167769cc3",
-      "reason": "The source supplies the YE medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "c2e0d68a07045fe1c15e652d1ad018758fd5af55508abaa431b2c566ae4e68b7",
+      "reason": "The source supplies the YE medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://cso-ye.org/storage/2025/06/%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%84%D8%B3%D9%86%D8%A9-2023.pdf#page=184 (Table 10, PEC annual public balance)",
+            "https://south24.org/news/images/news/ZG9jc18xNzQzNzQzMDY3.pdf#page=4 (PEC 2023 plant and fuel table)",
+            "https://sabanew.net/story/en/84816 (2022 crude oil supply to President power station)",
+            "https://almasila.com/images/Docs/Profile.pdf#page=22 (open-cycle 9E gas turbine equipment)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=14 (2022 fuel ratios)",
+            "https://www.spa.gov.sa/2343383 (diesel and residual oil deliveries, 2022)",
+            "https://www.theigc.org/sites/default/files/2021/11/Improving-electricity-services-in-Yemen_Final-report.pdf#page=28 (public-grid fragmentation and voltages)",
+            "https://documents1.worldbank.org/curated/en/384871468169462729/pdf/E12490v20Yemen10Project0EIA010FINAL.pdf#page=56 (Al-Hiswa coastal condenser)",
+            "https://documents1.worldbank.org/curated/en/720181468347332012/pdf/NonAsciiFileName0.pdf#page=170 (historic 12% technical loss benchmark, Sana'a pilot)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf (distinguish crude and heavy fuel oil factors)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 2.116503389191211e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "4137cbd7354c0cc4f0424f08040913c54e7dbaec872cee55bf031816708f4a85",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the Yemen Public Electricity Corporation's 2022 sent-out balance, not the smaller inconsistent UN public total. The mix pools separate public grids, not actual power transfers among them. Keep private generators, off-grid solar and later solar projects outside the boundary. Use adjacent-year Aden plant output and fuel use as proxies since the 2022 yearbook has no plant split. The President plant burned crude oil, not gas; the separate Marib and eastern gas contribution is estimated from UN fuel input. Allocate the remaining oil generation outside Aden using UN diesel and residual oil proportions, not the additional fuel provided through Saudi grants. Omani onshore crude and gas and native refinery products are supply proxies. Stack and sulfur estimates are scenarios. Use Al-Hiswa's documented seawater condenser flow at design load and a 5 K screening temperature rise, with no desalination coproduct and no claimed measured cooling balance for other sites. Use a historical 12% engineering estimate for physical grid losses and native voltage-stage proportions, rather than treating the combined 38% sales shortfall as heat. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ye-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","YE","kilowatt hour"],"inventory_sha256":"39d7970beedd7d198f00882be3c9d49b373b8008f5e6eff052c6c47e98dfe82d","metadata_sha256":"0497869f3ea5ddb65c38b777ea1aabc6ae7c4fdf46355111d3703b7425babebf","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "YE",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "39d7970beedd7d198f00882be3c9d49b373b8008f5e6eff052c6c47e98dfe82d",
+          "metadata_sha256": "0497869f3ea5ddb65c38b777ea1aabc6ae7c4fdf46355111d3703b7425babebf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-f1ce015348386e56": {

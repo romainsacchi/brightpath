@@ -19000,6 +19000,8 @@ def reviewed_clic_endpoints():
         ("bp-e6810cfd3a5725a7", "medium", "CH"),
         ("bp-cb9ed72249c94daa", "high", "CH"),
         ("bp-7b5fb8000198589b", "medium", "CH"),
+        ("bp-58610171f8590299", "high", "CH"),
+        ("bp-f1c7b653d5a7f72c", "medium", "GLO"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23456,6 +23458,113 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_yemen_rail_grid():
+    """Represent utility supply separately from Yemen's large off-grid solar and diesel supply."""
+    # PEC 2022 sent-out balance (GWh). Use adjacent-year dispatch for the established
+    # Aden plants because the national yearbook does not publish 2022 fuel by station.
+    sent_out, aden = 4_418.260, 1_910.6
+    crude, steam = 571.36, 150.0
+    mansoura_hfo = 215.73 * 41.23 / (41.23 + 10.30)
+    gas = 802 * 0.34 / 3.6  # UN fuel input and fleet-efficiency benchmark
+    rest = sent_out - aden - gas
+    hfo_share = 10_324 / (10_324 + 10_658)  # UN oil proportions, applied outside Aden only
+    other_hfo = mansoura_hfo + rest * hfo_share
+    diesel = sent_out - gas - crude - steam - other_hfo
+    # Historic physical proxy; the yearbook's 38% includes commercial losses.
+    stages = tuple(map(log, (1.04330419816609, 1.01522210275198, 1.08932766403119)))
+    high, medium = ((1 / (1 - 0.12)) ** (stage / fsum(stages)) for stage in stages[:2])
+    scale = high / sent_out
+    crude_kwh, steam_kwh = scale * crude, scale * steam
+    crude_kg = scale * 199.73 * 0.86
+    hfo_kg = scale * (81.33 + other_hfo * 0.27) * 0.98
+    diesel_mj = scale * diesel * 0.277 * 0.84 * 43
+    gas_mj = scale * 802
+    crude_mj, hfo_mj = crude_kg * 42.3, hfo_kg * 40.4
+    seawater = steam_kwh * (5 * 3_700) / (5 * 25_000)
+    sea_heat = seawater * 4 * 5
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Crude oil, at production onshore", "OM", "kilogram", crude_kg),
+            ("Heavy fuel oil, at regional storage", "RER", "kilogram", hfo_kg),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel_mj),
+            ("Natural gas, burned in gas turbine", "OM", "megajoule", gas_mj),
+            ("Gas turbine, 10MWe, at production plant", "RER", "unit", crude_kwh / (10_000 * 150_000)),
+            ("Oil power plant 500MW", "RER", "unit", steam_kwh / (500_000 * 150_000)),
+            (
+                "Diesel-electric generating set production 10MW",
+                "RER",
+                "unit",
+                scale * other_hfo / (10_000 * 150_000),
+            ),
+        )
+    ]
+    air = ["air", "non-urban air or from high stacks"]
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, salt, ocean", ["natural resource", "in water"], "cubic meter", seawater),
+            ("Water", ["water", "ocean"], "cubic meter", seawater),
+            ("Heat, waste", ["water", "ocean"], "megajoule", sea_heat),
+            (
+                "Heat, waste",
+                air,
+                "megajoule",
+                crude_mj + hfo_mj - 3.6 * (crude_kwh + steam_kwh + scale * other_hfo) - sea_heat,
+            ),
+            *(
+                (name, air, "kilogram", amount)
+                for name, amount in (
+                    ("Carbon dioxide, fossil", crude_mj * 0.0733 + hfo_mj * 0.0774),
+                    ("Methane, fossil", (crude_mj + hfo_mj) * 3e-6),
+                    ("Dinitrogen monoxide", (crude_mj + hfo_mj) * 0.6e-6),
+                    ("Sulfur dioxide", 2 * (crude_kg * 0.005 + hfo_kg * 0.018)),
+                    ("Nitrogen oxides", crude_mj * 0.00015 + hfo_mj * 0.00065),
+                    ("Particulate Matter, < 2.5 um", crude_mj * 1.5e-5 + hfo_mj * 2.5e-5),
+                )
+            ),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "YE",
+        "Yemen",
+        ("bp-58610171f8590299", "bp-f1c7b653d5a7f72c"),
+        generation,
+        high,
+        medium,
+        "Use the Yemen Public Electricity Corporation's 2022 sent-out balance, not the smaller inconsistent "
+        "UN public total. The mix pools separate public grids, not actual power transfers among them. Keep "
+        "private generators, off-grid solar and later solar projects outside the boundary. Use adjacent-year "
+        "Aden plant output and fuel use as proxies since the 2022 yearbook has no plant split. The President "
+        "plant burned crude oil, not gas; the separate Marib and eastern gas contribution is estimated from "
+        "UN fuel input. Allocate the remaining oil generation outside Aden using UN diesel and residual "
+        "oil proportions, not the additional fuel provided through Saudi grants. Omani onshore crude and "
+        "gas and native refinery products are supply proxies. Stack and sulfur estimates are scenarios. "
+        "Use Al-Hiswa's documented seawater condenser flow at design load and a 5 K screening temperature "
+        "rise, with no desalination coproduct and no claimed measured cooling balance for other sites. "
+        "Use a historical 12% engineering estimate for physical grid losses and native voltage-stage "
+        "proportions, rather than treating the combined 38% sales shortfall as heat.",
+        [
+            "https://cso-ye.org/storage/2025/06/"
+            "%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%86"
+            "%D9%88%D9%8A-%D9%84%D8%B3%D9%86%D8%A9-2023.pdf#page=184 (Table 10, PEC annual public balance)",
+            "https://south24.org/news/images/news/ZG9jc18xNzQzNzQzMDY3.pdf#page=4 (PEC 2023 plant and fuel table)",
+            "https://sabanew.net/story/en/84816 (2022 crude oil supply to President power station)",
+            "https://almasila.com/images/Docs/Profile.pdf#page=22 (open-cycle 9E gas turbine equipment)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/puz.pdf#page=14 (2022 fuel ratios)",
+            "https://www.spa.gov.sa/2343383 (diesel and residual oil deliveries, 2022)",
+            "https://www.theigc.org/sites/default/files/2021/11/Improving-electricity-services-in-Yemen_Final-report.pdf"
+            "#page=28 (public-grid fragmentation and voltages)",
+            "https://documents1.worldbank.org/curated/en/384871468169462729/pdf/"
+            "E12490v20Yemen10Project0EIA010FINAL.pdf#page=56 (Al-Hiswa coastal condenser)",
+            "https://documents1.worldbank.org/curated/en/720181468347332012/pdf/NonAsciiFileName0.pdf#page=170 "
+            "(historic 12% technical loss benchmark, Sana'a pilot)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf "
+            "(distinguish crude and heavy fuel oil factors)",
+        ],
+    )
+
+
 def reviewed_sudan_rail_grid():
     """Use the pre-war public grid and distinguish reservoir and cooling water."""
     hydro, solar, egypt, ethiopia = 11_804, 126, 506.7, 881.9  # GWh
@@ -26681,6 +26790,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_mongolia_rail_grid(),
         **reviewed_south_sudan_rail_grid(),
         **reviewed_sudan_rail_grid(),
+        **reviewed_yemen_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),
