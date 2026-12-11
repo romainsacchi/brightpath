@@ -19801,6 +19801,40 @@ The landfill class cannot be established from the reported mass.
 `International Aluminium Institute, 2019 LCI data v3, Russia and Other Euro E83/E96/E97 and Europe I90 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR5 rows 18, 20–21 and PR4 row 97 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The Gulf and African aluminium foregrounds (4355–4357 and 4359–4361)
+use two regional medium-voltage suppliers for anode paste, electrolysis
+and ingot casting. The archived kilowatt-hours stay unchanged. The
+2019 aluminium industry survey reports Gulf power as 100% natural gas
+and African power as 51% hydropower and 49% coal at the published
+percentage precision. The Gulf helper uses native Middle Eastern gas
+power. The African helper retains the Italian hard-coal generator
+used by UVEK's South African production mix. For hydropower it reuses
+the Cahora Bassa generation model reviewed for Mozambican rail, with
+native tropical reservoir infrastructure and a published estimate of
+296 litres evaporated per generated kilowatt-hour. South32 documents
+Cahora Bassa as the main power source for Mozal in 2019. It is a
+proxy for the regional hydro share, not the only African generator.
+The evaporation estimate is not split among reservoir uses. The
+model balances the turbine withdrawal and return separately.
+That replaces the earlier Brazilian generation proxy, whose native
+water flow records 25 cubic metres per kilowatt-hour instead of the
+approximately 25 litres in its source. Per delivered kilowatt-hour,
+the hydro share now contributes about 0.159 m³ of evaporation instead
+of 13.423 m³. This is a physical inventory comparison, not a
+water-scarcity score or a measurement at the aluminium plant.
+Both helpers use the native
+aluminium industry's high- and medium-voltage network and losses.
+These represent the industry mix and delivered voltage, not actual
+power contracts, plant efficiency or reservoir emissions. Neither
+helper uses ecoinvent coefficients. The generic global grid remains
+blocked for the two regional source markets.
+`International Aluminium Institute, 2019 inventory, Tables 2 and 8 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`__,
+`RAWCLIC aluminium workbook, PR6 and PR7 electricity purchases <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`EGA 2019 sustainability report, energy consumption <https://www.ega.ae/media/aeofxlvk/ega-2019-sustainability-report.pdf#page=31>`_,
+`South32 2019 annual report, Hillside and Mozal supply <https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34>`_,
+`CRIDF, Cahora Bassa physical evaporation per kilowatt-hour <https://cridf.net/RC/wp-content/uploads/2018/05/11VirtualWaterStrategy.pdf#page=137>`__,
+`Flury and Frischknecht, Brazilian hydropower inventory, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`__.
+
 Eight RAWCLIC regional ingot casting inventories label the International
 Aluminium Institute's alloy-additives input as a generic inorganic
 chemical. The archived positive kilogram amounts reproduce the survey's
@@ -25139,6 +25173,25 @@ graphite nor battery-grade powder represents a finished cathode block.
 `Carrère et al., graphitized cathodes, sections 2–3 <https://doi.org/10.71659/icsoba2024-al031>`_,
 `Honghe environmental authority, Yunnan Yuanxin cathode block plant <https://www.hh.gov.cn/info/11651/710932.htm>`_.
 
+Two more public sources narrow the manufacturing model. The Xinjiang
+East Hope retrospective gives separate air releases, process wastewater
+and residues for the built 30,000 tonne graphitized cathode line. At
+design output, its reported annual releases correspond to 2.09 g of
+particulates, 6.46 g of sulfur dioxide, and 3.35 g of nitrogen oxides
+per kilogram of cathode. The 0.117 litres of process wastewater per
+kilogram go to internal treatment and reuse, not to the environment.
+The separately documented 0.245 kg of spent graphitization packing per
+kilogram goes to an external handler. The report does not identify
+the receiving treatment or give this line's purchased material and
+energy balance. An independently published manufacturing inventory
+for graphitized blocks uses 10.09 kWh of electricity per kilogram
+before machining. Its block feeds crucible manufacture in that study.
+It is a manufacturing benchmark, not the electricity use or material
+balance of the East Hope cathode line. Combining the two requires
+checking the grade, machining yield and packing material boundary.
+`East Hope retrospective, section 3.5.2, Tables 3.5-5 to 3.5-8 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202304/e7cf3d36869847ad9a095b40edbe4270/files/-%E6%96%B0%E7%96%86%E4%B8%9C%E6%96%B9%E5%B8%8C%E6%9C%9B%E7%A2%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A73%E4%B8%87%E5%90%A8%E7%9F%B3%E5%A2%A8%E7%94%B5%E6%9E%81%E9%A1%B9%E7%9B%AE.pdf#page=64>`_,
+`Pandey et al., Figure 2, graphitized block supply <https://www.osti.gov/servlets/purl/3008207#page=7>`_.
+
 The Oceania and other-Asia inventories (4337 and 4365) send 92.96 and
 95.07 kg of mixed spent pot lining to landfill per tonne of liquid
 aluminium. The archived supplier calls the full amounts refractory
@@ -25190,6 +25243,37 @@ instead of using the Australian route or the mixed landfill helper.
 `NSW planning assessment, Appendix B and Table 36 <https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP06_0050-MOD-2%2120190829T061303.872+GMT#page=149>`__,
 `IAI regional product sheets, rows 75, 77 and 78 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1 through PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
+
+For the Gulf electrolysis inventory (4356), the two external recycling
+exchanges reproduce the survey's separate carbon and refractory cuts.
+The UAE operator confirms that it treated spent lining for use in
+cement in 2019, while a Bahrain operator reports landfilling the
+carbon and refractory fractions in the same year. This supports a
+recycling model for the explicitly recycled mass, not for the
+separate landfill mass or separately reported waste carbon. The
+UAE route uses crushing before kiln co-processing. Preparation
+alone does not represent the kiln's treatment. A published plant
+example in India gives a nominal 2.69 kWh per tonne of refractory
+throughput for the crusher and screen. This is rated equipment power
+divided by rated throughput, not metered Gulf electricity or total
+pre-treatment energy. A conversion still needs evidence for the
+kiln treatment and an explicit rule for assigning its burdens.
+`EGA 2019 spent lining recycling figures <https://media.ega.ae/ega-marks-global-recycling-day-after-reaching-highest-ever-levels-of-recycling-last-year/>`_,
+`Alba 2019 sustainability report, spent pot lining <https://www.albasmelter.com/uploads/kml3waam_ips.pdf#page=29>`_,
+`Mahan refractory processing, Table 4 <https://www.researchgate.net/publication/400075034_Sustainable_Utilization_of_Spent_Pot_Lining_SPL_Non-Carbon_Portion_by_Co-Processing_in_Cement_Industries>`_.
+
+The European, Gulf and other-Asia casthouses (4348, 4357 and 4366)
+use one electrolysis filter-dust market for distinct casting waste
+streams. The survey assigns three exact exchanges to external
+recycling. Two further exchanges in Europe and other Asia match
+the separate landfill row. Neither route simply takes the native
+electrolysis dust as a substitute. For recycling, identify the
+receiving recovery process and the material handoff. For landfill,
+identify the casting dust and any stabilisation required. The audit
+and runtime keep the scopes separate and leave all five amounts fixed.
+`IAI 2019 regional product sheets, casting column K, rows 82 and 95 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`__,
+`RAWCLIC aluminium workbook, PR4, PR6 and PR8 casting rows <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
+`Doka, native filter dust and landfill scope, section 7 <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf#page=36>`_.
 
 Fourteen RAWCLIC anode-paste and liquid-aluminium inventories use German
 packed high-alumina refractory for the recorded refractory purchases. The
