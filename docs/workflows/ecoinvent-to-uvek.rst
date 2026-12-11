@@ -15639,15 +15639,28 @@ silicon quantity still needs confirmation.
 `SHIFT6m original LCI deposit, LED process <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `UVEK ICT inventories, LED input table 8.4-27 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
 
-The SHIFT6m OLED precursor inventory (4059) retains its aluminium
-sulfate question. The original archive carries the same mass and names a
-supplier on an active-salt basis. Treating the amount as a 4.33% aluminium
-solution gives an aluminium dose close to the metal in the reported product
-output. Treating it as anhydrous salt gives roughly four times that amount.
-Confirm the basis of the recorded amount and the role of the separate water
-purchase before applying the native powder mapping.
+The SHIFT6m polyurethane inventory (4127) buys 0.054 kg of n-pentane.
+The UVEK plant supplies the same CAS 109-66-0 material. A small helper
+adds European default supplier-to-factory freight to that plant-gate
+reference. This represents delivery for the European foam proxy,
+not known sourcing in China. The separate 0.003 kg air emission,
+polyurethane manufacturing and other inputs stay as published.
+`Original SHIFT6m inventory, LP:Polyurethane production <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`EU Product Environmental Footprint, Annex I, default freight <https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46>`_.
+
+The SHIFT6m OLED precursor inventory (4059) uses 0.9921 kg of
+aluminium sulfate under an active-salt market label. A published
+Alq3 recipe reports 25 g of aluminium sulfate hexadecahydrate,
+35 g of 8-hydroxyquinoline and 93 g of water. All three match the
+original SHIFT6m quantities after scaling by the 36 g crude output
+and 70% purification recovery. Use 0.5385 kg of UVEK anhydrous powder
+to preserve the active salt, rather than interpreting 0.9921 kg as
+anhydrous salt or as aqueous solution. The plant-gate proxy does not
+model crystallisation or delivery. The separate ultrapure-water and
+caustic inputs and the published product output stay unchanged.
 `SHIFT6m original LCI deposit, LP:Alq3 process <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
-`PubChem, aluminium tris(8-quinolinolate) formula <https://pubchem.ncbi.nlm.nih.gov/compound/16683111>`_.
+`Organic EL material, patent GB2371678A, Example 1 <https://patents.google.com/patent/GB2371678A/en>`_,
+`PubChem, aluminium sulfate hexadecahydrate <https://pubchem.ncbi.nlm.nih.gov/compound/23065692>`_.
 
 The three aircraft furnishing inventories still require flame-retardant
 flexible polyurethane foam. The native general-purpose foam uses TDI
@@ -19833,8 +19846,33 @@ the actual nitrate grade, supplier or freight to Anhui.
 `Lead refining process description <https://www.ncbi.nlm.nih.gov/books/NBK321296/>`_,
 `SQM industrial nitrate production and uses <https://www.sec.gov/Archives/edgar/data/909037/000090903725000020/sqm-20241231.htm>`_.
 
-The Chinese sub-molten-salt vanadium pentoxide process (5006) is not
-covered. Its workbook lists 0.95 kg of unsorted iron scrap as a purchase.
+The Chinese sub-molten-salt vanadium pentoxide process (5006) has two
+separate lime purchases, 1.61 and 1.20 kg per kg of product. The
+underlying study lists both as lime and separately lists limestone in
+another process. The Chengde industrial report identifies calcium oxide
+for silica removal and shows that the plant slakes dry industrial lime
+for the vanadate work-up. Its total lime per tonne of slag is within
+1% of the two published doses combined. Reuse native packed quicklime
+at the plant gate for the two exact purchases, preserving their masses
+and comments. The Swiss dataset does not describe the actual Chinese
+supplier or delivery. No helper or extra slaking water is added.
+`Chengde industrial assessment, Table 3.1-4 and Section 3.1.6.5 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102>`_.
+
+The same process records two compressed-air exchanges, 3.20 and
+0.29111 cubic metres. The original study lists air and oxygen separately.
+The Chengde line's reported oxygen volume per tonne of slag corroborates
+the smaller volume as normal cubic metres of oxygen to within 1%. BrightPath
+keeps the larger air demand and supplies the smaller demand as
+high-purity gaseous oxygen. The focused Chinese air-separation helper
+uses 0.629 kWh per normal cubic metre, including an allowance for
+compression, and models cooling-water makeup and evaporation from a
+separate industrial design. It does not model liquid-oxygen manufacture,
+delivery, or equipment. The change applies only to these two exchanges.
+`Chengde industrial assessment, Table 3.1-4 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102>`_,
+`Hebei cryogenic air-separation survey, Tables 2 and 3 <https://scjg.hebei.gov.cn/uploads/1/file/public/202205/20220511145042_owdxlnmlrk.pdf#page=13>`_.
+
+The iron scrap exchange in the same process is not covered.
+The workbook lists 0.95 kg of unsorted iron scrap as a purchase.
 The underlying study reports that quantity as recovered iron slag
 leaving pretreatment, while the workbook supplies vanadium slag
 separately. Keep the scrap row unchanged and blocked until its recovery

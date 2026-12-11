@@ -2961,6 +2961,15 @@ def reviewed_clic_endpoints():
     )
     calcination_heat_recipe = "clic-blast-furnace-gas-useful-heat"
     reviews = {
+        "bp-da9c91253514c468": {
+            "target": _native("Pentane, at plant", "RER", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "Read-only references confirm positive kilograms and the same n-pentane (CAS 109-66-0). "
+                "The plant-gate rule is not approved on its own."
+            ),
+            "evidence": ["Exact ecoinvent 3.12 cutoff and UVEK 2025 product and reference output witnesses."],
+        },
         **dict.fromkeys(
             DISPLAY_GLASS_AMMONIA_RULES,
             {
@@ -27087,6 +27096,114 @@ def reviewed_tomago_lining_recycling():
     return {(rule, 4337): review for rule in ("bp-67f8423a34757c5d", "bp-cd0d149812e04170")}
 
 
+def reviewed_vanadium_oxygen():
+    """Restore the gaseous oxygen purchase mislabeled as a second compressed-air purchase."""
+    reason = (
+        "Zhang et al. Table S4 lists oxygen separately from compressed air. The Chengde demonstration "
+        "plant uses gaseous oxygen above 99.9% purity under pressure and reports an oxygen-to-slag ratio "
+        "that reproduces the recorded normal volume within 1%. Preserve the recorded volume and the "
+        "separate air demand. Use the median of 147 Hebei cryogenic units, 0.531 kWh per normal "
+        "cubic metre of low-pressure oxygen, multiplied by 1.184 for medium-pressure oxygen to cover "
+        "the reported reactor range. Use native Chinese grid power. An independent Chinese steelworks "
+        "design supplies cooling-water makeup and evaporation as a proxy, conservatively assigned "
+        "to oxygen without a credit for water reused elsewhere. No equipment, oxygen liquefaction, "
+        "outbound freight, cylinders or co-product displacement are modelled."
+    )
+    evidence = [
+        "https://doi.org/10.1016/j.resconrec.2023.106926 (Zhang et al., Supporting Table S4)",
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten, separate air and oxygen)",
+        "https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102 "
+        "(Table 3.1-4, normal volume and oxygen purity)",
+        "https://jproeng.ipe.ac.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=3453#page=2 "
+        "(Chengde demonstration process and Table 1, oxygen in the 0.6–1.0 MPa oxidation stage)",
+        "https://scjg.hebei.gov.cn/uploads/1/file/public/202205/20220511145042_owdxlnmlrk.pdf#page=13 "
+        "(Hebei 2020 survey, Tables 2–3, medium-pressure factor and median equipment row 74)",
+        "https://img.zjw.cn/u/cms/www/202409/24163210or1i.pdf#page=255 "
+        "(Qujing design, Section 3.3.5.8, new 30,000 Nm³/h air-separation plant water balance)",
+        "https://zenodo.org/records/24278693 (CLIC record 5006, publication 7207)",
+    ]
+    return {
+        ("bp-0e0e697c8c606fbf", 5006): {
+            "recipe_id": "clic-cn-vanadium-oxidation-gaseous-oxygen",
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Oxygen, gaseous, cryogenic separation and compression, at plant",
+                "reference product": "Oxygen, gaseous",
+                "location": "CN",
+                "unit": "cubic meter",
+                "inputs": [
+                    {
+                        **_native("Electricity, medium voltage, at grid", "CN", "kilowatt hour"),
+                        "type": "technosphere",
+                        "amount": 0.531 * 1.184,
+                    },
+                    {
+                        **_native("Tap water, water balance according to MoeK 2013, at user", "CN", "kilogram"),
+                        "type": "technosphere",
+                        "amount": 768_000 / (24 * 30_000),
+                    },
+                    {
+                        "name": "Water",
+                        "categories": ["air"],
+                        "unit": "cubic meter",
+                        "type": "biosphere",
+                        "amount": 576 / (24 * 30_000),
+                    },
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    }
+
+
+def reviewed_shift_pentane():
+    """Keep the SHIFT6m foam proxy's exact n-pentane purchase and delivery boundary."""
+    reason = (
+        "The original loopPHONE polyurethane file uses a European rigid-foam proxy and buys n-pentane "
+        "separately from the recorded pentane emission. UVEK supplies the same CAS 109-66-0 industrial "
+        "liquid at plant gate. Add the European Product Environmental Footprint supplier-to-factory "
+        "freight scenario. It represents generic delivery from the European proxy, not an actual "
+        "Chinese or other global supplier, and does not specify a tanker fleet. Preserve the archived "
+        "purchase amount and leave the separate foam manufacture and direct emission unchanged."
+    )
+    evidence = [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (loopPHONE LP:Polyurethane production)",
+        "https://echa.europa.eu/legislation-obligation/-/obligations/100.003.358 (n-pentane, CAS 109-66-0)",
+        "https://eur-lex.europa.eu/eli/reco/2021/2279/corrigendum/2022-05-23/oj/eng/pdf#page=46 "
+        "(Annex I, European non-packaging supplier-to-factory scenario)",
+        "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328)",
+    ]
+    freight = (
+        ("Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul", 130),
+        ("Transport, freight, rail", 240),
+        ("Transport, barge", 270),
+    )
+    return {
+        ("bp-da9c91253514c468", 4127): {
+            "recipe_id": "clic-delivered-european-n-pentane",
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Pentane, delivered, European supplier proxy",
+                "reference product": "n-Pentane",
+                "location": "RER",
+                "unit": "kilogram",
+                "inputs": [
+                    {**_native("Pentane, at plant", "RER", "kilogram"), "type": "technosphere", "amount": 1},
+                    *(
+                        {**_native(name, "RER", "ton kilometer"), "type": "technosphere", "amount": distance / 1000}
+                        for name, distance in freight
+                    ),
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -27469,6 +27586,8 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_turkmenistan_rail_grid(),
         **reviewed_dprk_rail_grid(),
         **reviewed_tomago_lining_recycling(),
+        **reviewed_vanadium_oxygen(),
+        **reviewed_shift_pentane(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

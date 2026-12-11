@@ -10130,40 +10130,6 @@
     },
     {
       "archived_identity": [
-        "market for aluminium sulfate, without water, in 4.33% aluminium solution state",
-        "aluminium sulfate, without water, in 4.33% aluminium solution state",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.9921,
-      "basis": "The SHIFT6m source carries the same aluminium sulfate exchange as the archive. It gives no explanation of the mass basis. If the number denotes 4.33% aluminium solution, the aluminium dose is close to the amount in the reference product. Reading it as anhydrous salt implies roughly four times the aluminium in the output. Confirm whether the original data used the solution mass and whether the separately listed ultrapure water already covers dilution before substituting powdered aluminium sulfate.",
-      "links": [
-        {
-          "consumer_id": 4059,
-          "consumer_publication": 6260,
-          "exchange_index": 4,
-          "runtime_owner": {
-            "code": "c3b89c15d99b51f79a282263cc6d9634",
-            "identity": [
-              "tris(8-hydroxyquinolinato)aluminium production",
-              "tris(8-hydroxyquinolinato)aluminium",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (lci-shift6m_20022025.zip, process f5b8a43f-8f92-45f9-bd8f-5e8513bfcd40, SHA-256 ba461e3e83a5d50ce9d528b23e5f3848ff47693ba5aa856246f1ac934366f3e3)",
-        "https://pubchem.ncbi.nlm.nih.gov/compound/16683111 (aluminium complex formula)",
-        "https://zenodo.org/records/24278693 (record 4059, publication 6260)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for chemical, organic",
         "chemical, organic",
         "GLO",
@@ -12541,40 +12507,6 @@
           },
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": 0.95
-        }
-      ],
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Table S4)",
-        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten)",
-        "https://zenodo.org/records/24278693"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for compressed air, 800 kPa gauge",
-        "compressed air, 800 kPa gauge",
-        "RoW",
-        "cubic meter"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Zhang et al., Table S4 separately lists oxygen and compressed air. The smaller archived positive compressed-air exchange tracks the oxygen row after scaling from the tonne-based inventory. Verify oxygen's physical unit and supply grade before linking it. The larger compressed-air purchase is a separate input.",
-      "links": [
-        {
-          "consumer_id": 5006,
-          "consumer_publication": 7207,
-          "exchange_index": 8,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0682",
-            "identity": [
-              "vanadium pentoxide production, through sub-molten salt in china",
-              "vanadium pentoxide",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.29111
         }
       ],
       "evidence": [
