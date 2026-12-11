@@ -17693,6 +17693,40 @@ def test_eucalyptus_vinyl_acetate_keeps_the_full_purchase_and_only_adds_delivery
     assert set(rule_ids) <= {issue.details.get("rule_id") for issue in blocked.report.issues}
 
 
+def test_nmvp_isopropyl_acetate_preserves_the_purchase_and_final_delivery():
+    rule_id = "bp-9534efee88a51b8c"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.652862}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    assert converted["exchanges"][1]["name"] == helper["name"]
+    assert converted["exchanges"][1]["amount"] == purchase["amount"]
+    assert {e["name"]: (e["amount"], e["unit"]) for e in helper["exchanges"] if e["type"] == "technosphere"} == {
+        "xx Isopropyl acetate, at plant": (1, "kilogram"),
+        "Transport, freight, lorry, 16t-32t gross weight, fleet average": (0.224, "ton kilometer"),
+    }
+    for candidate in (
+        {**dataset, "code": "unreviewed-solvent-buyer"},
+        {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "amount": 0.653}]},
+    ):
+        other = original.replace(data=[candidate])
+        blocked = execute_background_migration(other, TARGET, provider, policy)
+        assert not blocked.succeeded
+        assert any(issue.details.get("rule_id") == rule_id for issue in blocked.report.issues)
+
+
 def test_gansu_shandong_and_vanadium_lime_keep_their_distinct_purchases():
     rule_id = "bp-aaad45c466e08242"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

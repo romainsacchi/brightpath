@@ -14149,6 +14149,18 @@ and omit finished-product delivery.
 `Oxkem VOS16 technical data sheet <https://www.oxkem.com/wp-content/uploads/2025/04/Vanadium-Electrolyte-TDS-1.6mol.L.pdf>`_,
 `Published CLIC archive, records 1325 and 1384 <https://zenodo.org/records/24278693>`_.
 
+The NMVP precursor's separate isopropyl acetate purchase keeps its
+recorded 0.652862 kg. The helper uses the native European plant, which
+makes the branched ester from isopropanol, and adds 224 km of European
+road freight for the finished solvent. That distance is the 2024 EU
+average for road shipments in Eurostat's broad chemicals and related
+goods category. This is a representative delivery scenario. The
+inventory gives no actual supplier, carrier, or freight distance.
+The native producer already includes incoming feedstock transport.
+The approval applies only to this exact purchase.
+`CLIC NMVP inventory, solvent input <https://clic.psi.ch/datasets/nmvp-production-na4mnvpo43/versions/1.0.0/>`__,
+`Eurostat, road freight by commodity, Tables 1a and 1b <https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Road_freight_transport_by_type_of_goods>`__.
+
 The average wastewater links for the NMVP and Prussian-blue-analogue
 precursors (1325 and 1328) need separate checks. The NMVP foreground lists
 several solvents and acids. Zhang et al.'s supporting workbook gives a
