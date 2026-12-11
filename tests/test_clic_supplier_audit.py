@@ -4424,6 +4424,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4629, 6830, [6], ["equipment quantity before relinking"]),
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
+        (4684, 6885, [14], ["whole unbaked electrode paste"]),
+        (4687, 6888, [15, 17], ["whole unbaked electrode paste", "outgoing silicomanganese slag"]),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),
         (4781, 6982, [1, 6], ["calcium fluoride coproduct", "P507"]),
         (4888, 7089, [5], ["1.17 kg of solid waste"]),

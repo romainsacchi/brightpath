@@ -25097,6 +25097,28 @@ per kg or use the observed feed mass loss as a carbon loss.
 `Quintão et al., industrial calciner data, section 2.1 <https://doi.org/10.3389/fceng.2025.1695423>`_,
 `Norwegian regulator, Fiskaa inspection, observation 2 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=2011&companyID=6262&documentID=16441&documentType=K&epslanguage=no#page=3>`_.
 
+Elkem's Shizuishan plant report provides a separate commercial check on
+paste manufacture. Its specified mix contains 59.85% electrically
+calcined coal, 19.65% pitch, 9% petroleum coke and 11.5% anode scrap.
+It lists electricity and water jointly for the calciner and paste
+line. The calciner makes 30,000 tonnes per year, including 23,940
+tonnes used internally. Dividing the joint utilities by 40,000 tonnes
+of paste would charge the paste for calcined coal leaving the plant.
+The Shizuishan blend and the reported Bell Bay blend use different
+aggregates and binder shares. Shizuishan provides a check on the
+manufacturing boundary and emissions, separate from the Bell Bay recipe.
+
+For the paste mixing and forming stack, the annual summary uses a
+benzo[a]pyrene rate of 0.00019 kg per hour. This is the limit in
+the measurement table. The measured maximum is 0.00000230 kg per
+hour, about 83 times lower. At the report's assumed 7,200 operating
+hours the measured maximum would give 0.017 kg per year for this one
+stack, compared with 1.37 kg using the limit. Neither estimate covers
+the separate pitch tank or fugitive emissions. The CLIC audit and
+Premise now flag the two exact paste purchases with their documented
+material scope.
+`Elkem Shizuishan acceptance report, Tables 3-4, 3-5, 9-1 and 9-6 and section 9.2 <https://19562085.s21i.faiusr.com/61/ABUIABA9GAAg6NeAjgYo4bazzQc.pdf#page=19>`_.
+
 For the separate coal-tar binder stage, Danish reporting for the Nyborg
 tar refinery pairs air emissions with total saleable tar-product output.
 The 2022–2024 figures give a pooled screening intensity of 0.119 g of
