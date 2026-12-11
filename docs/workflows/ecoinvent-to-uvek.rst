@@ -19474,13 +19474,24 @@ restores the missing multiplier while keeping the workbook's gold output
 and allocation. The result is 684.94 kg of loose hydrated lime per kg of
 gold in the published closure scenario, not a measured use or proof that
 the mine actually backfilled all of the material. The native Swiss supply
-covers plant-gate hydrated lime and not transport or backfilling. The
-two neighboring machinery rows and the oil row show the same missing
-multiplier. The supplier and fuel boundaries for those rows need
-separate review, so their quantities are not silently changed.
+covers plant-gate hydrated lime and not transport or backfilling.
+
+The same backfill multiplier restores 0.904 haul-truck hours, 0.160
+loading-shovel hours and 6,706 MJ of diesel per kilogram of gold. In
+the original study, vehicle hours allocate equipment manufacture and
+the diesel is modeled separately. The workbook instead links the two
+hours to operation of a small underground mining machine. BrightPath
+uses native 40-tonne lorry and hydraulic excavator manufacture, scaled
+by the source model's empty masses and service lives. These are factory-gate
+proxies for a large open-pit truck and shovel, with different materials
+and no final shipment to the mine. The fuel uses the separate native
+off-road combustion process, which includes its fuel supply, exhaust
+and lubricants but no vehicle manufacture. This keeps diesel combustion
+in one place and leaves the unrelated underground equipment link blocked.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit rows 11 and 61 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `González-Campo et al., Tables 1 and 2 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_,
-`Ingwersen, Appendix B, Tables B-1, B-12, B-13 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`Ingwersen, Appendix B, Mine Vehicle Model and Tables B-1, B-12, B-13, B-20 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`Swiss road and non-road inventories, excavator manufacture and operation <https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89>`_,
 `Buenaventura, 2005 Form 20-F, China Linda <https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm>`_,
 `Yanacocha mine assessment, China Linda lime <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139>`_.
 
