@@ -21620,16 +21620,24 @@ waste outputs for each kilogram of cable. They total 25.269 g, of
 which 19.646 g (77.7%) goes to the rest-of-world market. These are
 production residues, not disposal of the finished connector or the
 separate hazardous waste. The geographic split is already in the author
-files and is not introduced by the version migration. Review the two
-inventories as one shared waste case. The current rest-of-world market
-includes open burning, open dumping and unsanitary landfill as well as
-municipal incineration. UVEK's mixed-plastics disposal catalog has
-municipal incineration and sanitary landfill, which do not cover those
-uncontrolled routes. A helper would need independent data for those
-routes and an applicable treatment mix for industrial plastic residues.
-Do not copy the ecoinvent treatment shares, or use the Swiss incinerator
-for all eight branches.
+files and is not introduced by the version migration. All eight region
+labels and masses match the standard background cable producer exactly.
+They do not document collection from the phone manufacturer's factory.
+The corresponding native UVEK cable inventory sends the same total
+manufacturing scrap to the Swiss mixed-plastics incinerator. BrightPath
+uses that production treatment on the two exact connector records and
+keeps every waste amount as a positive service demand. No helper is
+needed. The native service excludes the newer markets' regional
+collection and landfill, dumping and open-burning routes. This
+restores the treatment within the cable production proxy. It does not
+apply to finished cables sent for disposal or to other uses of the
+regional waste markets. In a read-only EF 3.1 screen, changing just
+this scrap treatment adds 0.043 kg CO₂-eq per kilogram of cable,
+about 0.5% of the native cable's climate score. The change is at most
+1.25% of the native cable score across the 16 indicators. This
+does not establish equivalence between the individual waste routes.
 `Original SHIFT6m process files, both connector processes, exchanges 18–25 <https://doi.org/10.17632/w3gyzc4x5s.1>`__,
+`UVEK ICT inventory report, native ribbon cable inventory <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59>`_,
 `Published CLIC archive, records 4122 and 4123 <https://zenodo.org/records/24278693>`_.
 
 The SHIFT6m cardboard and paper packaging sources describe their generic

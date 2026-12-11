@@ -519,6 +519,64 @@ def test_shift_polymer_production_restores_the_native_waste_services_without_hel
     assert not blocked.succeeded and blocked.value is outsider
 
 
+@pytest.mark.parametrize(
+    "owner_code, runtime_code",
+    [
+        ("a70f48272440597a977c37f1b09c385a", "clic-bf1a22a346004e1884bab6224349cbbd"),
+        ("548cac93aa9c5290897361c346985898", "clic-88c0b1e56c2240aa9abd2b5bb84977ff"),
+    ],
+)
+def test_shift_ribbon_cable_waste_uses_the_native_production_treatment(owner_code, runtime_code):
+    from math import fsum
+
+    ids = (
+        "bp-0943610ce782d86b",
+        "bp-ad5433894c7a9f02",
+        "bp-bb6f22bc64a8e1af",
+        "bp-2feecbe4a1443531",
+        "bp-f9c8c1c657842514",
+        "bp-a6490d59c28e716e",
+        "bp-5dc3e18e04c98bd0",
+        "bp-b7606642f4256898",
+    )
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    waste = []
+    for rid in ids:
+        decision = decisions[rid]
+        assert decision["confidence"] == "medium"
+        (scope,) = [
+            alt
+            for alt in audit.reviewed_native_alternatives(decision)
+            if alt.get("runtime_foreground_codes", {}).get(runtime_code) == owner_code
+        ]
+        (owner,) = [entry for entry in scope["foregrounds"] if entry["code"] == owner_code]
+        waste.append(
+            {
+                **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+                **scope["exchange_match"],
+                "type": "technosphere",
+            }
+        )
+    assert fsum(e["amount"] for e in waste) == pytest.approx(-0.025269)
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    catalog = audit.PackageCatalogProvider()
+    for code in (owner_code, runtime_code):
+        data = {**identity, "code": code, "exchanges": [production, *waste]}
+        original = audit.document([data], context)
+        result = audit.execute_background_migration(original, audit.TARGET, catalog, audit.POLICY)
+        assert result.succeeded, result.report.to_json()
+        assert original.data == [data]
+        (converted,) = result.value.data
+        linked = converted["exchanges"][1:]
+        assert {e["name"] for e in linked} == {"Disposal, plastics, mixture, 15.3% water, to municipal incineration"}
+        assert [e["amount"] for e in linked] == [-e["amount"] for e in waste]
+    outsider = audit.document([{**data, "code": "unreviewed"}], context)
+    blocked = audit.execute_background_migration(outsider, audit.TARGET, catalog, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outsider
+
+
 def test_tributyl_phosphate_reuses_the_reviewed_pcl3_reagent_supply():
     rule_id = "bp-b1ea2caff41bb098"
     resource = audit.load_uvek_technosphere_resource()

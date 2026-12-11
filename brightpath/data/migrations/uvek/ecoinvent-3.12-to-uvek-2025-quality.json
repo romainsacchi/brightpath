@@ -30083,6 +30083,14 @@
               ]
             ]
           }
+        },
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -0.00243225952515265,"comment": "Mapping disposition: exact. Source provider: market group for waste plastic, mixture | waste plastic, mixture | RER; target ecoinvent 3.12: market group for waste plastic, mixture | waste plastic, mixture | RER."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
         }
       ],
       "reason": "The European source market represents mixed plastic waste from multiple sectors and a mix of final treatments. The UVEK process represents building plastics and includes sorting mixed construction waste. That handling and source mix differ. The exact legacy SHIFT6m polycarbonate and acrylic-sheet production waste exchanges have separate native treatment approvals.",
@@ -138626,6 +138634,8 @@
       }
     },
     "bp-2feecbe4a1443531": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -138634,10 +138644,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "af8512555f717d86ff2ec2539116a5e546724c51b0a9c3f1281144bdc0835375",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -1.41812965252476e-05,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | CY; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | CY."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste plastic, mixture","waste plastic, mixture","CY","kilogram"],"inventory_sha256": "350c2807f5ab268ca341e21e84d9570e2b5a4e2e65cb6042afb4084cb24ed5c8","metadata_sha256": "9eb6e7a3e07459a3e0ede743821ec68629676eac8dbc7500443fe0cf07b5f358","reference_outputs": [[-1.0,true]]
         },
@@ -261978,6 +261998,8 @@
       }
     },
     "bp-5dc3e18e04c98bd0": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -261988,10 +262010,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "a52a13f7c0040e2a5b5fe347ca66fe8219e4c87f41d9e7926aace48565898dad",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -7.35455872376066e-05,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | ZA; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | ZA."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste plastic, mixture","waste plastic, mixture","ZA","kilogram"],"inventory_sha256": "e8bfa3b1422b24f1defec8b4ae678d2eb0648f353dc563a9116cca85652f126c","metadata_sha256": "8030ca6020ceea70e468ed11e34ff6dc7e95bf4f9dd69def8703cd3a89b6d20f","reference_outputs": [[-1.0,true]]
         },
@@ -456993,6 +457025,8 @@
       }
     },
     "bp-a6490d59c28e716e": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -457003,10 +457037,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "b9f05c2f44a55b2aae47e9d6f88d88b489526e0e6e5495e5e20f5e314be2e304",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -3.12887331309954e-05,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | PE; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | PE."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste plastic, mixture","waste plastic, mixture","PE","kilogram"],"inventory_sha256": "50f840cf2471e5597c65fd3611f294c756b46f0bfa42d9e0e870d9f58387fbd8","metadata_sha256": "2e9bed09db7bb0b14d800853dbe9faedf79e518cc5aafcdf9ed3a5a00ada3b54","reference_outputs": [[-1.0,true]]
         },
@@ -473912,6 +473956,8 @@
       "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste polypropylene, sanitary landfill", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "eeaaa1329c19119041c4605ee570665d18bc484b3bc95ace8fe56ce6d79b34dd", "metadata_sha256": "3b5cfb0754c5f70a8e91b61e923642e6a3a62a9e215a4109c2e15839f9fb5e5c", "reference_outputs": [[1.0, true]]}}
     },
     "bp-ad5433894c7a9f02": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 76,"production": 1,"technosphere": 35},"identity": ["treatment of waste plastic, mixture, municipal incineration","waste plastic, mixture","RoW","kilogram"],"inventory_sha256": "10c5757a908af778c6d3d7475580df2395abc772d6816e84115b1691f1271d5c","metadata_sha256": "b116cc34f042e5c24c5b127b898035235feeae0e2381ea1a326009bb813bf5b2","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -473924,10 +473970,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "4731d5da011ad619ba8b7e7a7624b21128f751c42b1f4748ebccb35b4c46410d",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -0.00280640124378573,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | BR; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | BR."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste plastic, mixture","waste plastic, mixture","BR","kilogram"],"inventory_sha256": "0fb8987e1c35068213bde977385cfb4ec84a76459dfbdfe56248e8f5bd1ae2e8","metadata_sha256": "4590783dd9a1831d6486c655edbbdd3606de1fdd6f5262a089fe7b6fc5bf7ec7","reference_outputs": [[-1.0,true]]
         },
@@ -498943,6 +498999,14 @@
       ],
       "native_alternative": [
         {"evidence": ["https://library.e.abb.com/public/8eb29c5519684381bfc61d575364e663/Self-Declared_Environmental_Claim_ACS880-01_R1_3AXD10002202558_RevB_EN_20240617.pdf (p. 9, frame R1 package declaration)","https://zenodo.org/records/24278693 (record 3708)","https://www.bafu.admin.ch/dam/en/sd-web/hxQmoaMEfWer/kunststoffe-8-verpackungen.pdf","Exact UVEK 2025 PE/PP incineration with incoming Swiss road freight"],"foregrounds": [{"code": "clic-169337c91e3649bf88c9bdf05a96ffa1","identity": ["motor drive production, industrial, 1.1 kw","motor drive, industrial, 1.1 kW","GLO","unit"]}],"reason": "The archived 1.1 kW drive records the expanded polypropylene packaging from ABB's frame R1 declaration and sends the same mass to mixed-plastic disposal. The native PE/PP route provides low-moisture polyolefin incineration and truck delivery to a Swiss plant, using its own fleet, receiving conditions and residue handling. Keep the archived packaging mass and sign conversion. The plant and collection trip are a proxy. The drive and the cardboard have separate routes.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, polyethylene/polypropylene products, to municipal waste incineration","Disposal, polyethylene/polypropylene products, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "82da91834ae418ec11bfe647d21594b2593f5647160b64533f59b5a541f02ba1","metadata_sha256": "d46d1652da4b4c70fc0faee03092db02880f0d9f29538a04e4563db8db2aa593","reference_outputs": [[1.0,true]]}
+        },
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -0.0196463611523163,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | RoW; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | RoW."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
         }
       ],
       "reason": "The historical auxiliary battery and electric mechanical-powertrain references use mixed plastic disposal as a proxy for their modelled polymer rejects and discarded polymer parts. The companion motorcycle inventory from the same historical component model uses this mixed-plastic proxy for polyphenylene sulfide fabrication rejects. Use the existing Swiss incinerator for the documented generic waste stream. Preserve each kilogram, including separate fabrication and retirement rows, and apply the waste sign conversion once. The native plant uses mixed-plastic composition, Swiss flue-gas and residue handling, and energy recovery. This scenario replaces the rest-of-world treatment mix and omits generic incoming collection freight. The actual resin grades, waste destination and plant-specific emissions are unspecified. The two rail tank foregrounds use the same mixed plastic proxy for discarded plastic protection and separate nylon fabrication rejects. Keep both masses and the separate composite incineration and metal scrap flows. The bus tank pair uses the same mixed-plastics treatment proxy for its separately modelled retirement polymer and the fabrication nylon rejects. Preserve each waste mass, the separately modelled composite treatment, the polyethylene exchange and the aluminium handoff. The transformer epoxy uses the same mixed-plastic plant as the native reference transformer. Six Swedish refining workbooks record a generic mixed-plastic residue with the same source supplier. Use the same native disposal proxy for their signed allocated masses. The retained electric mechanical powertrain has dedicated generic mixed-plastic treatment rows for production rejects and discarded components. Reuse the native mixed-plastic incinerator for those rows. The restored unburdened metal handoff remains separate.",
@@ -512359,6 +512423,8 @@
       }
     },
     "bp-bb6f22bc64a8e1af": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -512369,10 +512435,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "91fa345706cea336814721a6c326f1dbb932a96287a1ba3dc2b2fb067f0d8c0a",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -0.000187512913072889,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | CO; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | CO."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste plastic, mixture","waste plastic, mixture","CO","kilogram"],"inventory_sha256": "a507445b4ed28643ad4eb5597c4ed257df8afb82f201dd10cef664953f1b2103","metadata_sha256": "4da5e3d57fbc36eecc893968ce57aff66b1ff95f1b0e1f701636c5483f4077ba","reference_outputs": [[-1.0,true]]
         },
@@ -678777,6 +678853,8 @@
       }
     },
     "bp-f9c8c1c657842514": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -678787,10 +678865,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "6a376883e79bdfcde8935ae7d5e9886b41e387766ea8f44a9e07eb5214b26adb",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -7.74495487785513e-05,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | IN; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | IN."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste plastic, mixture","waste plastic, mixture","IN","kilogram"],"inventory_sha256": "4c2556c7d1c7b499e7944d298988e5bb0cd50cdd4c75dc2bcfa1aff7a392b741","metadata_sha256": "d232bd03507f4337d5d83d48bd688c966cd11ccb1376d4998b51c7c1f2b25b2e","reference_outputs": [[-1.0,true]]
         },
