@@ -15010,6 +15010,33 @@ net utilities and reagent makeup still need a physical basis.
 `Chinese pine oil technical reference, No. 2 flotation grades and recovery <https://www.pwsannong.com/c/2016-04-13/556458.shtml>`_,
 `Lu et al., Chinese rosin assessment, carbon benchmark rather than physical inventory <https://doi.org/10.1016/j.indcrop.2025.121849>`_.
 
+The Deqing Shangpin plant documents a second stage for making pine oil.
+It buys turpentine, recirculates phosphoric acid, and separates pine
+oil, terpineol and dipentene by vacuum distillation. The annual materials
+table and product list together imply 1 kg of purchased turpentine,
+3 g of phosphoric acid and 60 g of diesel per kilogram of combined
+product. These are shared line quantities. The separate VOC diagram
+starts from a different feed total of 1,600 tonnes per year, compared
+with 1,000 tonnes in the materials table. Its 80 tonnes of wastewater
+and 1.6 tonnes of VOC generated therefore cannot be combined with the
+table as a single operating inventory. The report also leaves the
+pine oil's flotation grade and line electricity unquantified. A Ji'an
+plant's No. 2 frother balance covers blending two purchased oils and
+leaves their production outside its boundary.
+
+A Fujian timber producer reports roughly 600–700 tonnes per year of
+resin from 2,800 hectares available for tapping, or about 40–47 square
+metre-years of shared forest per kilogram of resin. This is a physical
+benchmark before allocation between timber and resin. It gives no
+allocation for the Deqing turpentine supply. The two CLIC flotation
+exchanges still need a UVEK-linked inventory covering both the tapped
+resin and the finishing stage, with a consistent product and utility
+basis.
+`Deqing Shangpin emergency plan, sections 2.2.1–2.2.3, materials table and VOC diagram <https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30>`__,
+`Ji'an Tianzhuo assessment, Table 2.6.1.4-1 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=48>`__,
+`China's flotation pine oil standard YS/T 32-2011 <https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F1ED12BB19E05397BE0A0AB44A>`__,
+`Fujian Jinsen forestry prospectus, p. 1-1-96 <https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=916388&stockid=002679>`_.
+
 The Qingdao Xintaihe acceptance report provides a comparable industrial
 case for the purification stream. The plant uses hydrofluoric and
 hydrochloric acids, with nitric acid for some feedstocks. After on-site
@@ -20421,6 +20448,16 @@ replacement chemicals. Neither scenario is used for conversion.
 `Rönnskär court decision, historical green liquor purchases <https://www.boliden.com/globalassets/operations/smelters/ronnskar/miljotillstand/2018-12-17-mmd-deldom-lakverk.pdf#page=20>`_,
 `Rönnskär leach-plant assessment, sections 9.2.2 and 10 <https://www.boliden.com/globalassets/operations/smelters/ronnskar/miljotillstand/bilaga-d_mkb_lakverket-ronnskar_180219.pdf#page=46>`_,
 `Magnusson, Table 8, Scandinavian green liquor composition <https://www.diva-portal.org/smash/get/diva2%3A844083/FULLTEXT01.pdf#page=38>`_.
+
+The Nordic Investment Bank identifies nearby pulp mills as the source
+for the later leach plant. The site scrubber study budgets about SEK 800
+per tonne of green liquor. The study gives a cost at the receiving site
+without a breakdown of freight and the value at the supplying mill.
+An economic allocation would need the mill-gate price and the mill's
+other product outputs. A freight-only model still lacks evidence that
+the mills supplied this liquid as a burden-free residue.
+`Nordic Investment Bank, Rönnskär leach plant project <https://www.nib.int/loan/boliden-mineral-ab-22739>`__,
+`Rönnskär scrubber design study, Table 3.1.5 <https://www.diva-portal.org/smash/get/diva2%3A1607300/FULLTEXT01.pdf#page=29>`_.
 
 The six Rönnskär metal inventories purchase European gaseous chlorine.
 Their reviewed links use the native European membrane-cell chlorine
