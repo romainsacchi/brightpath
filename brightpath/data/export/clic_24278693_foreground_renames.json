@@ -13291,7 +13291,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The archived mass matches the copper system's reported solid waste, with a separate copper system product mass in the same study. Confirm the waste's form and receiving service before replacing the archived scrap-copper treatment.",
+      "basis": "Table S3 identifies 235.32 tonnes of solid waste from the zinc and copper recycling line, which reproduces the exact archived mass per kilogram of zinc. The 1,726.63 tonnes of copper-system product and 1,109.08 tonnes of zinc-bearing slag routed back to the kiln are separately listed. Figure 1(b) identifies the zinc residue loop but does not assign the 235.32 tonnes to it. The producer identifies different internal and external recovery routes for its different zinc plant residues. Keep the outgoing mass and the separate sulfuric acid credit. Do not use the scrap-copper cut-off handoff, generic copper incineration or the internal kiln without identifying the waste and its receiving service.",
       "links": [
         {
           "consumer_id": 4428,
@@ -13308,12 +13308,18 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.000732119607287459
+          "archived_amount": -0.000732119607287459,
+          "runtime_code_aliases": [
+            "clic-58a61ab7b83a4b5bafecdeaac9f9a715"
+          ],
+          "archived_comment": null
         }
       ],
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx (Liu et al., Table S3, solid waste and product rows)",
-        "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR2_Zn_CN_Yangtze_Hydro, row 118)"
+        "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR2_Zn_CN_Yangtze_Hydro, row 118)",
+        "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png (Liu et al., Figure 1(b), zinc residue return to volatilization kiln)",
+        "https://static.cninfo.com.cn/finalpage/2025-04-11/1223057777.PDF#page=54 (Zhuzhou, distinct routes for zinc-system residues)"
       ]
     },
     {

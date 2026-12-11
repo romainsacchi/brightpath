@@ -29974,6 +29974,8 @@
       }
     },
     "bp-0943610ce782d86b": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste plastic, mixture","waste plastic, mixture","CH","kilogram"],"inventory_sha256": "549a1d04163d5da957ecad5addd2b8ac6af2dc852afdf6b5866981f143c3173f","metadata_sha256": "e9badb3a8673678fe0d028065d5a15407d5c51981b90652686a982e01b40ab72","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -29984,10 +29986,114 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Mixed construction and demolition waste to sorting","Mixed construction and demolition waste to sorting","CH","kilogram"],"inventory_sha256": "bbab0351525c772415b85bcfc57590067059cd49ba2a891bd1bd214de1087697","metadata_sha256": "965925295faf413f2ee6e5e3adfe3559751642e122097243ef26a3bc327964ea","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "plastic-construction-waste-boundary",
       "fingerprint": "d71308637c54617aa288a44f9a3f6e890aa8f41b30a329f64c223d0897e138c1",
-      "reason": "The European source market represents mixed plastic waste from multiple sectors and a mix of final treatments. The UVEK process represents building plastics and includes sorting mixed construction waste. That handling and source mix differ.",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Polycarbonate (PC), non-avoided manufacturing waste)",
+            "https://zenodo.org/records/24278693 (CLIC 4125, publication 6326, exact waste amount)",
+            "https://esu-services.ch/bafu2025/ (UVEK inventory release; exact local 'Polycarbonate, at plant' RER production witness, positive 2.5939e-05 kg of 'Disposal, plastics, mixture, 15.3% water, to municipal incineration', CH)"
+          ],
+          "exchange_match": {
+            "amount": -2.5939e-05,
+            "comment": "Mapping disposition: exact. Source provider: market group for waste plastic, mixture | waste plastic, mixture | RER; target ecoinvent 3.12: market group for waste plastic, mixture | waste plastic, mixture | RER."
+          },
+          "foregrounds": [
+            {
+              "code": "e2b59af309d55d91acaa1854ec54b3c9",
+              "identity": [
+                "polycarbonate (pc) supply",
+                "polycarbonate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m Polycarbonate (PC) proxy reports this positive discarded mass as a non-avoided manufacturing output. The corresponding native UVEK European production inventory 'Polycarbonate, at plant' specifies this exact treatment at the same mass per kilogram of polymer. Restore that production treatment model and keep the exchange mass as a positive service. This is the manufacturing inventory's mixed-plastic waste row, not construction-site sorting, demolition, or verified clean single-polymer recycling. Other emissions, waste and disposal exchanges stay separate. This is a scope-specific restoration, not an approval of the modern waste market or evidence of the phone supplier's actual waste destination.",
+          "runtime_foreground_codes": {
+            "clic-c1636c78eb184d64b640cf1554f15529": "e2b59af309d55d91acaa1854ec54b3c9"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 105,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, plastics, mixture, 15.3% water, to municipal incineration",
+              "Disposal, plastics, mixture, 15.3% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3",
+            "metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Polymethyl methacrylate (PMMA), non-avoided manufacturing waste)",
+            "https://zenodo.org/records/24278693 (CLIC 4126, publication 6327, exact waste amount)",
+            "https://esu-services.ch/bafu2025/ (UVEK inventory release; exact local 'Polymethyl methacrylate, sheet, at plant' RER production witness, positive 2.9457e-05 kg of 'Disposal, plastics, mixture, 15.3% water, to municipal incineration', CH)"
+          ],
+          "exchange_match": {
+            "amount": -2.9457e-05,
+            "comment": "Mapping disposition: exact. Source provider: market group for waste plastic, mixture | waste plastic, mixture | RER; target ecoinvent 3.12: market group for waste plastic, mixture | waste plastic, mixture | RER."
+          },
+          "foregrounds": [
+            {
+              "code": "5bdd5ac7a35e540c8d7aae1d4e885fcb",
+              "identity": [
+                "polymethyl methacrylate (pmma) supply",
+                "polymethyl methacrylate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m Polymethyl methacrylate (PMMA) proxy reports this positive discarded mass as a non-avoided manufacturing output. The corresponding native UVEK European production inventory 'Polymethyl methacrylate, sheet, at plant' specifies this exact treatment at the same mass per kilogram of polymer. Restore that production treatment model and keep the exchange mass as a positive service. This is the manufacturing inventory's mixed-plastic waste row, not construction-site sorting, demolition, or verified clean single-polymer recycling. Other emissions, waste and disposal exchanges stay separate. This is a scope-specific restoration, not an approval of the modern waste market or evidence of the phone supplier's actual waste destination.",
+          "runtime_foreground_codes": {
+            "clic-50de38ccd6df464c9a52756cbe5ab1ce": "5bdd5ac7a35e540c8d7aae1d4e885fcb"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 105,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, plastics, mixture, 15.3% water, to municipal incineration",
+              "Disposal, plastics, mixture, 15.3% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3",
+            "metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -0.00243225952515265,"comment": "Mapping disposition: exact. Source provider: market group for waste plastic, mixture | waste plastic, mixture | RER; target ecoinvent 3.12: market group for waste plastic, mixture | waste plastic, mixture | RER."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The European source market represents mixed plastic waste from multiple sectors and a mix of final treatments. The UVEK process represents building plastics and includes sorting mixed construction waste. That handling and source mix differ. The exact legacy SHIFT6m polycarbonate and acrylic-sheet production waste exchanges have separate native treatment approvals.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for waste plastic, mixture","waste plastic, mixture","RER","kilogram"],"inventory_sha256": "41421c8eb5f5c19e114e6580fe51b6b7bb9064229b608530971b6625f13f70a8","metadata_sha256": "db5a1be49835fe32b9f545e277800260c5f17bf07dd84c55787d83adc03a0352","reference_outputs": [[-1.0,true]]
         },
@@ -138528,6 +138634,8 @@
       }
     },
     "bp-2feecbe4a1443531": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -138536,10 +138644,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "af8512555f717d86ff2ec2539116a5e546724c51b0a9c3f1281144bdc0835375",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -1.41812965252476e-05,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | CY; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | CY."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for waste plastic, mixture","waste plastic, mixture","CY","kilogram"],"inventory_sha256": "350c2807f5ab268ca341e21e84d9570e2b5a4e2e65cb6042afb4084cb24ed5c8","metadata_sha256": "9eb6e7a3e07459a3e0ede743821ec68629676eac8dbc7500443fe0cf07b5f358","reference_outputs": [[-1.0,true]]
         },
@@ -162625,6 +162743,8 @@
       }
     },
     "bp-390fc51873e2e091": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste wood, untreated","waste wood, untreated","AL","kilogram"],"inventory_sha256": "9a4b38be877f9cb92deac1690adcab0e8a4d1ef8fae78887ca2d791248a1c9f5","metadata_sha256": "a0c82b34f99990eb9435b25f0c39dd06ab3a8072baa7243c73d2af64e89e4941","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -162735,10 +162855,106 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "regional waste wood treatment mix replaced by municipal incineration",
       "fingerprint": "ae48036fe168138014d447e47b64473fe5b85db035e939027ad0dfadcfde1ba1",
-      "reason": "The source market groups supply a mix of incineration, different landfills and unmanaged treatments reached through regional collection. The native building-waste route sends the material solely to Swiss municipal incineration by lorry.",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Polycarbonate (PC), non-avoided manufacturing waste)",
+            "https://zenodo.org/records/24278693 (CLIC 4125, publication 6326, exact waste amount)",
+            "https://esu-services.ch/bafu2025/ (UVEK inventory release; exact local 'Polycarbonate, at plant' RER production witness, positive 2.848e-06 kg of 'Disposal, wood untreated, 20% water, to municipal incineration', CH)"
+          ],
+          "exchange_match": {
+            "amount": -2.848e-06,
+            "comment": "Mapping disposition: exact. Source provider: market group for waste wood, untreated | waste wood, untreated | RER; target ecoinvent 3.12: market group for waste wood, untreated | waste wood, untreated | RER."
+          },
+          "foregrounds": [
+            {
+              "code": "e2b59af309d55d91acaa1854ec54b3c9",
+              "identity": [
+                "polycarbonate (pc) supply",
+                "polycarbonate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m Polycarbonate (PC) proxy reports this positive discarded mass as a non-avoided manufacturing output. The corresponding native UVEK European production inventory 'Polycarbonate, at plant' specifies this exact treatment at the same mass per kilogram of polymer. Restore that production treatment model and keep the exchange mass as a positive service. Restore the separate untreated wood service without adding demolition or a second waste collection leg. Other emissions, waste and disposal exchanges stay separate. This is a scope-specific restoration, not an approval of the modern waste market or evidence of the phone supplier's actual waste destination.",
+          "runtime_foreground_codes": {
+            "clic-c1636c78eb184d64b640cf1554f15529": "e2b59af309d55d91acaa1854ec54b3c9"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 93,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, wood untreated, 20% water, to municipal incineration",
+              "Disposal, wood untreated, 20% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "c4d6ccf9e2d1fae9887ee89ddaeb1803f4f64f4a7b3777c07a08add10a1b6a6f",
+            "metadata_sha256": "22b3349571f29ee2e5917c18060594352dc801ed80930f161d7819d0a5283017",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Polymethyl methacrylate (PMMA), non-avoided manufacturing waste)",
+            "https://zenodo.org/records/24278693 (CLIC 4126, publication 6327, exact waste amount)",
+            "https://esu-services.ch/bafu2025/ (UVEK inventory release; exact local 'Polymethyl methacrylate, sheet, at plant' RER production witness, positive 2.6228e-06 kg of 'Disposal, wood untreated, 20% water, to municipal incineration', CH)"
+          ],
+          "exchange_match": {
+            "amount": -2.6228e-06,
+            "comment": "Mapping disposition: exact. Source provider: market group for waste wood, untreated | waste wood, untreated | RER; target ecoinvent 3.12: market group for waste wood, untreated | waste wood, untreated | RER."
+          },
+          "foregrounds": [
+            {
+              "code": "5bdd5ac7a35e540c8d7aae1d4e885fcb",
+              "identity": [
+                "polymethyl methacrylate (pmma) supply",
+                "polymethyl methacrylate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m Polymethyl methacrylate (PMMA) proxy reports this positive discarded mass as a non-avoided manufacturing output. The corresponding native UVEK European production inventory 'Polymethyl methacrylate, sheet, at plant' specifies this exact treatment at the same mass per kilogram of polymer. Restore that production treatment model and keep the exchange mass as a positive service. Restore the separate untreated wood service without adding demolition or a second waste collection leg. Other emissions, waste and disposal exchanges stay separate. This is a scope-specific restoration, not an approval of the modern waste market or evidence of the phone supplier's actual waste destination.",
+          "runtime_foreground_codes": {
+            "clic-50de38ccd6df464c9a52756cbe5ab1ce": "5bdd5ac7a35e540c8d7aae1d4e885fcb"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 93,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, wood untreated, 20% water, to municipal incineration",
+              "Disposal, wood untreated, 20% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "c4d6ccf9e2d1fae9887ee89ddaeb1803f4f64f4a7b3777c07a08add10a1b6a6f",
+            "metadata_sha256": "22b3349571f29ee2e5917c18060594352dc801ed80930f161d7819d0a5283017",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The source market groups supply a mix of incineration, different landfills and unmanaged treatments reached through regional collection. The native building-waste route sends the material solely to Swiss municipal incineration by lorry. The exact legacy SHIFT6m polycarbonate and acrylic-sheet production waste exchanges have separate native treatment approvals.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for waste wood, untreated","waste wood, untreated","RER","kilogram"],"inventory_sha256": "d74d2327cfb4ebcaab1bcf89cf4940c07f489f4b67cc99eb7859c3a7ccf4b347","metadata_sha256": "b47ebed11dcf272ced4326f9f1a6f45e953edbcae386c106837be9a494e01a03","reference_outputs": [[-1.0,true]]
         },
@@ -261782,6 +261998,8 @@
       }
     },
     "bp-5dc3e18e04c98bd0": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -261792,10 +262010,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "a52a13f7c0040e2a5b5fe347ca66fe8219e4c87f41d9e7926aace48565898dad",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -7.35455872376066e-05,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | ZA; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | ZA."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste plastic, mixture","waste plastic, mixture","ZA","kilogram"],"inventory_sha256": "e8bfa3b1422b24f1defec8b4ae678d2eb0648f353dc563a9116cca85652f126c","metadata_sha256": "8030ca6020ceea70e468ed11e34ff6dc7e95bf4f9dd69def8703cd3a89b6d20f","reference_outputs": [[-1.0,true]]
         },
@@ -310247,6 +310475,8 @@
       }
     },
     "bp-6e8c46ce1d2d37a9": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -310301,10 +310531,104 @@
         {"exchange_counts": {"biosphere": 28,"production": 1,"technosphere": 7},"identity": ["Transport, transoceanic container ship","Transport, transoceanic container ship","OCE","ton kilometer"],"inventory_sha256": "bfc7d9e7e4cf300178df599162a669f5cf889b3409d343999efc6753bc484459","metadata_sha256": "03407e29c161b23e19c2f7a40a63ccb0c6af3ae75e1b15a8411f63a9094c58ed","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "chemical-plant dismantling loses concrete sorting",
       "fingerprint": "a8f62660281ae64a291a2862c5cb5e1b61d8cc60c53c8d5408d0f6bfcac57668",
-      "reason": "The helper sends unreinforced concrete to final landfill and drops the source recycling and sorting. It also routes steel through building deconstruction, in place of the material-specific landfill and incineration in the source.",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Polycarbonate (PC), non-avoided manufacturing waste)",
+            "https://zenodo.org/records/24278693 (CLIC 4125, publication 6326, exact waste amount)",
+            "https://esu-services.ch/bafu2025/ (UVEK inventory release; exact local 'Polycarbonate, at plant' RER production witness, positive 2.1206e-05 kg of 'Disposal, facilities, chemical production', RER)"
+          ],
+          "exchange_match": {
+            "amount": -2.1206e-05,
+            "comment": "Mapping disposition: exact. Source provider: market for decommissioned chemical production facilities | decommissioned chemical production facilities | GLO; target ecoinvent 3.12: market for decommissioned chemical production facilities | decommissioned chemical production facilities | GLO."
+          },
+          "foregrounds": [
+            {
+              "code": "e2b59af309d55d91acaa1854ec54b3c9",
+              "identity": [
+                "polycarbonate (pc) supply",
+                "polycarbonate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m Polycarbonate (PC) proxy reports this positive discarded mass as a non-avoided manufacturing output. The corresponding native UVEK European production inventory 'Polycarbonate, at plant' specifies this exact treatment at the same mass per kilogram of polymer. Restore that production treatment model and keep the exchange mass as a positive service. Restore the legacy RER chemical-plant decommissioning service. UVEK applies its own rough estimates for concrete sorting and final disposal, insulation, control electronics, steel disposal and freight. It does not reproduce the modern global market. Other emissions, waste and disposal exchanges stay separate. This is a scope-specific restoration, not an approval of the modern waste market or evidence of the phone supplier's actual waste destination.",
+          "runtime_foreground_codes": {
+            "clic-c1636c78eb184d64b640cf1554f15529": "e2b59af309d55d91acaa1854ec54b3c9"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "production": 1,
+              "technosphere": 6
+            },
+            "identity": [
+              "Disposal, facilities, chemical production",
+              "Disposal, facilities, chemical production",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "a9f6f7bd6690020aee2ee0981f76835d8c1d05918f3896599e9aae9285c4bef8",
+            "metadata_sha256": "29606186ffc9a1bbad316b74d531edebf3ea225e63007ee12154900124ca290f",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Polymethyl methacrylate (PMMA), non-avoided manufacturing waste)",
+            "https://zenodo.org/records/24278693 (CLIC 4126, publication 6327, exact waste amount)",
+            "https://esu-services.ch/bafu2025/ (UVEK inventory release; exact local 'Polymethyl methacrylate, sheet, at plant' RER production witness, positive 1.7601e-05 kg of 'Disposal, facilities, chemical production', RER)"
+          ],
+          "exchange_match": {
+            "amount": -1.7601e-05,
+            "comment": "Mapping disposition: exact. Source provider: market for decommissioned chemical production facilities | decommissioned chemical production facilities | GLO; target ecoinvent 3.12: market for decommissioned chemical production facilities | decommissioned chemical production facilities | GLO."
+          },
+          "foregrounds": [
+            {
+              "code": "5bdd5ac7a35e540c8d7aae1d4e885fcb",
+              "identity": [
+                "polymethyl methacrylate (pmma) supply",
+                "polymethyl methacrylate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m Polymethyl methacrylate (PMMA) proxy reports this positive discarded mass as a non-avoided manufacturing output. The corresponding native UVEK European production inventory 'Polymethyl methacrylate, sheet, at plant' specifies this exact treatment at the same mass per kilogram of polymer. Restore that production treatment model and keep the exchange mass as a positive service. Restore the legacy RER chemical-plant decommissioning service. UVEK applies its own rough estimates for concrete sorting and final disposal, insulation, control electronics, steel disposal and freight. It does not reproduce the modern global market. Other emissions, waste and disposal exchanges stay separate. This is a scope-specific restoration, not an approval of the modern waste market or evidence of the phone supplier's actual waste destination.",
+          "runtime_foreground_codes": {
+            "clic-50de38ccd6df464c9a52756cbe5ab1ce": "5bdd5ac7a35e540c8d7aae1d4e885fcb"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "production": 1,
+              "technosphere": 6
+            },
+            "identity": [
+              "Disposal, facilities, chemical production",
+              "Disposal, facilities, chemical production",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "a9f6f7bd6690020aee2ee0981f76835d8c1d05918f3896599e9aae9285c4bef8",
+            "metadata_sha256": "29606186ffc9a1bbad316b74d531edebf3ea225e63007ee12154900124ca290f",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The helper sends unreinforced concrete to final landfill and drops the source recycling and sorting. It also routes steel through building deconstruction, in place of the material-specific landfill and incineration in the source. The exact legacy SHIFT6m polycarbonate and acrylic-sheet production waste exchanges have separate native treatment approvals.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for decommissioned chemical production facilities","decommissioned chemical production facilities","GLO","kilogram"],"inventory_sha256": "8e9e4b93674fac7a3086921a36366bc2493b95839d59136317282a6cd2fb0f5f","metadata_sha256": "78759521230e498c8045af0d3bf7b06367296e1f8e84423eac7995ea80608c76","reference_outputs": [[-1.0,true]]
         }
@@ -401124,6 +401448,7 @@
           ]
         }
       },
+      "preserve_base_for_other_foregrounds": true,
       "reason": "Both references supply hydrochloric acid by kilogram of active HCl in a 30% aqueous solution. The native European production mix uses Mannheim and direct synthesis, with different treatment of industrial by-production. Use the European Product Environmental Footprint road, rail and barge scenario to deliver the full solution mass. This keeps the active chemical amount and includes the water once in transport. Exact grades, routes and shares vary.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for hydrochloric acid, without water, in 30% solution state","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "d100bd29bf6e33ed64dfca521037df5758afc09fcffea6774d85101eb108720b","metadata_sha256": "d1d45b77e27817dc9239ebbc147fc6a1cf843ba82c51b8e2d12d16129ab8d635","reference_outputs": [[1.0,true]]
@@ -456700,6 +457025,8 @@
       }
     },
     "bp-a6490d59c28e716e": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -456710,10 +457037,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "b9f05c2f44a55b2aae47e9d6f88d88b489526e0e6e5495e5e20f5e314be2e304",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -3.12887331309954e-05,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | PE; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | PE."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste plastic, mixture","waste plastic, mixture","PE","kilogram"],"inventory_sha256": "50f840cf2471e5597c65fd3611f294c756b46f0bfa42d9e0e870d9f58387fbd8","metadata_sha256": "2e9bed09db7bb0b14d800853dbe9faedf79e518cc5aafcdf9ed3a5a00ada3b54","reference_outputs": [[-1.0,true]]
         },
@@ -473619,6 +473956,8 @@
       "witnesses": {"source": {"exchange_counts": {"production": 1}, "identity": ["treatment of waste polypropylene, sanitary landfill", "heat, district or industrial, other than natural gas", "RoW", "megajoule"], "inventory_sha256": "eeaaa1329c19119041c4605ee570665d18bc484b3bc95ace8fe56ce6d79b34dd", "metadata_sha256": "3b5cfb0754c5f70a8e91b61e923642e6a3a62a9e215a4109c2e15839f9fb5e5c", "reference_outputs": [[1.0, true]]}}
     },
     "bp-ad5433894c7a9f02": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 76,"production": 1,"technosphere": 35},"identity": ["treatment of waste plastic, mixture, municipal incineration","waste plastic, mixture","RoW","kilogram"],"inventory_sha256": "10c5757a908af778c6d3d7475580df2395abc772d6816e84115b1691f1271d5c","metadata_sha256": "b116cc34f042e5c24c5b127b898035235feeae0e2381ea1a326009bb813bf5b2","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -473631,10 +473970,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "4731d5da011ad619ba8b7e7a7624b21128f751c42b1f4748ebccb35b4c46410d",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -0.00280640124378573,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | BR; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | BR."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste plastic, mixture","waste plastic, mixture","BR","kilogram"],"inventory_sha256": "0fb8987e1c35068213bde977385cfb4ec84a76459dfbdfe56248e8f5bd1ae2e8","metadata_sha256": "4590783dd9a1831d6486c655edbbdd3606de1fdd6f5262a089fe7b6fc5bf7ec7","reference_outputs": [[-1.0,true]]
         },
@@ -494066,7 +494415,6 @@
             "amount": -0.00108603978924056,
             "comment": "Mapping disposition: exact. Source provider: market group for municipal solid waste | municipal solid waste | RER; target ecoinvent 3.12: market group for municipal solid waste | municipal solid waste | RER."
           },
-          "runtime_foreground_codes": {"clic-dbcbbf0215964c1aabb8249ce913c000":"fe462120fda259d9b7474357690cb9b9"},
           "foregrounds": [
             {
               "code": "fe462120fda259d9b7474357690cb9b9",
@@ -494079,6 +494427,9 @@
             }
           ],
           "reason": "The SHIFT6m author inventory explicitly models ordinary board manufacturing garbage sent to municipal incineration on this exact row. The newer provider route represents a regional market or a landfill and is not evidence that the foreground specifies those fates. Restore the stated municipal incineration service without changing the waste mass or merging the original rows. UVEK uses its own Swiss average waste composition, treatment, energy recovery and plant-gate boundary. The author file provides no actual receiving plant, haul or composition. Keep the separate hazardous waste, emulsion paint proxy and sludge untouched.",
+          "runtime_foreground_codes": {
+            "clic-dbcbbf0215964c1aabb8249ce913c000": "fe462120fda259d9b7474357690cb9b9"
+          },
           "target_witness": {
             "exchange_counts": {
               "biosphere": 127,
@@ -494111,7 +494462,6 @@
             "amount": -0.00108603978924056,
             "comment": "Mapping disposition: exact. Source provider: market group for municipal solid waste | municipal solid waste | RER; target ecoinvent 3.12: market group for municipal solid waste | municipal solid waste | RER."
           },
-          "runtime_foreground_codes": {"clic-9decb3474edc4a1d88f8d80c81c27ec4":"c332128214695f06b7a5cf7c72c1d7fe"},
           "foregrounds": [
             {
               "code": "c332128214695f06b7a5cf7c72c1d7fe",
@@ -494124,6 +494474,9 @@
             }
           ],
           "reason": "The SHIFT6m author inventory explicitly models ordinary board manufacturing garbage sent to municipal incineration on this exact row. The newer provider route represents a regional market or a landfill and is not evidence that the foreground specifies those fates. Restore the stated municipal incineration service without changing the waste mass or merging the original rows. UVEK uses its own Swiss average waste composition, treatment, energy recovery and plant-gate boundary. The author file provides no actual receiving plant, haul or composition. Keep the separate hazardous waste, emulsion paint proxy and sludge untouched.",
+          "runtime_foreground_codes": {
+            "clic-9decb3474edc4a1d88f8d80c81c27ec4": "c332128214695f06b7a5cf7c72c1d7fe"
+          },
           "target_witness": {
             "exchange_counts": {
               "biosphere": 127,
@@ -494156,7 +494509,6 @@
             "amount": -0.00108603978924056,
             "comment": "Mapping disposition: exact. Source provider: market group for municipal solid waste | municipal solid waste | RER; target ecoinvent 3.12: market group for municipal solid waste | municipal solid waste | RER."
           },
-          "runtime_foreground_codes": {"clic-4dda387b05f3478b91075397440c035d":"b9dc77641f6a5a019e10c8ed8b62ba48"},
           "foregrounds": [
             {
               "code": "b9dc77641f6a5a019e10c8ed8b62ba48",
@@ -494169,6 +494521,9 @@
             }
           ],
           "reason": "The SHIFT6m author inventory explicitly models ordinary board manufacturing garbage sent to municipal incineration on this exact row. The newer provider route represents a regional market or a landfill and is not evidence that the foreground specifies those fates. Restore the stated municipal incineration service without changing the waste mass or merging the original rows. UVEK uses its own Swiss average waste composition, treatment, energy recovery and plant-gate boundary. The author file provides no actual receiving plant, haul or composition. Keep the separate hazardous waste, emulsion paint proxy and sludge untouched.",
+          "runtime_foreground_codes": {
+            "clic-4dda387b05f3478b91075397440c035d": "b9dc77641f6a5a019e10c8ed8b62ba48"
+          },
           "target_witness": {
             "exchange_counts": {
               "biosphere": 127,
@@ -494191,7 +494546,147 @@
             ]
           }
         },
-        {"runtime_foreground_codes": {"clic-b7bff880ddb543d7b53f923f759da7c6":"91c001abef324560dbcef691fcd40243"},"foregrounds":[{"code":"91c001abef324560dbcef691fcd40243","identity":["proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology","proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology","RER","unit"]}],"target_witness":{"exchange_counts":{"biosphere":127,"production":1,"technosphere":20},"identity":["Disposal, municipal solid waste, 22.9% water, to municipal incineration","Disposal, municipal solid waste, 22.9% water, to municipal incineration","CH","kilogram"],"inventory_sha256":"b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10","metadata_sha256":"9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac","reference_outputs":[[1.0,true]]},"exchange_match":{"amount":-0.002434398696914951,"comment":"Input to polytetrafluoroethylene manufacture."},"reason":"The workbook uses the same ordinary municipal waste term in both PTFE reinforcement branches of the fuel cell plant. The independent published PTFE inventory identifies its original disposal as Swiss municipal incineration at 22.9% water and lists hazardous refinery sludge separately. The workbook expands the documented municipal mass, but points it to a European mixed-treatment market. Restore the specific native municipal-incineration treatment for this exact exchange. Keep the wet kilograms with one sign conversion and leave the hazardous sludge separate. This reinstates the published waste proxy, not treatment of PTFE polymer or PFAS destruction. The native process uses its own heat recovery and residue models and does not add European market collection.","evidence":["https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=192 (Table 15.8, separate municipal and hazardous disposal)","https://zenodo.org/records/8155003 (GENESIS 2040 PEMFC row 195)","https://zenodo.org/records/24278693 (published CLIC record 4283, exact combined municipal waste exchange)"]}
+        {
+          "evidence": [
+            "https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=192 (Table 15.8, separate municipal and hazardous disposal)",
+            "https://zenodo.org/records/8155003 (GENESIS 2040 PEMFC row 195)",
+            "https://zenodo.org/records/24278693 (published CLIC record 4283, exact combined municipal waste exchange)"
+          ],
+          "exchange_match": {
+            "amount": -0.002434398696914951,
+            "comment": "Input to polytetrafluoroethylene manufacture."
+          },
+          "foregrounds": [
+            {
+              "code": "91c001abef324560dbcef691fcd40243",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The workbook uses the same ordinary municipal waste term in both PTFE reinforcement branches of the fuel cell plant. The independent published PTFE inventory identifies its original disposal as Swiss municipal incineration at 22.9% water and lists hazardous refinery sludge separately. The workbook expands the documented municipal mass, but points it to a European mixed-treatment market. Restore the specific native municipal-incineration treatment for this exact exchange. Keep the wet kilograms with one sign conversion and leave the hazardous sludge separate. This reinstates the published waste proxy, not treatment of PTFE polymer or PFAS destruction. The native process uses its own heat recovery and residue models and does not add European market collection.",
+          "runtime_foreground_codes": {
+            "clic-b7bff880ddb543d7b53f923f759da7c6": "91c001abef324560dbcef691fcd40243"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Polycarbonate (PC), non-avoided manufacturing waste)",
+            "https://zenodo.org/records/24278693 (CLIC 4125, publication 6326, exact waste amount)",
+            "https://esu-services.ch/bafu2025/ (UVEK inventory release; exact local 'Polycarbonate, at plant' RER production witness, positive 0.0087472 kg of 'Disposal, municipal solid waste, 22.9% water, to municipal incineration', CH)"
+          ],
+          "exchange_match": {
+            "amount": -0.0087472,
+            "comment": "Mapping disposition: exact. Source provider: market group for municipal solid waste | municipal solid waste | RER; target ecoinvent 3.12: market group for municipal solid waste | municipal solid waste | RER."
+          },
+          "foregrounds": [
+            {
+              "code": "e2b59af309d55d91acaa1854ec54b3c9",
+              "identity": [
+                "polycarbonate (pc) supply",
+                "polycarbonate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m Polycarbonate (PC) proxy reports this positive discarded mass as a non-avoided manufacturing output. The corresponding native UVEK European production inventory 'Polycarbonate, at plant' specifies this exact treatment at the same mass per kilogram of polymer. Restore that production treatment model and keep the exchange mass as a positive service. The legacy household-like mixed waste is a separate row from plastic, untreated wood, hazardous waste and incinerator residue. Do not extend the airport collection and treatment-mix helper to it. Other emissions, waste and disposal exchanges stay separate. This is a scope-specific restoration, not an approval of the modern waste market or evidence of the phone supplier's actual waste destination.",
+          "runtime_foreground_codes": {
+            "clic-c1636c78eb184d64b640cf1554f15529": "e2b59af309d55d91acaa1854ec54b3c9"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.17632/w3gyzc4x5s.1 (original LP:Polymethyl methacrylate (PMMA), non-avoided manufacturing waste)",
+            "https://zenodo.org/records/24278693 (CLIC 4126, publication 6327, exact waste amount)",
+            "https://esu-services.ch/bafu2025/ (UVEK inventory release; exact local 'Polymethyl methacrylate, sheet, at plant' RER production witness, positive 0.052559 kg of 'Disposal, municipal solid waste, 22.9% water, to municipal incineration', CH)"
+          ],
+          "exchange_match": {
+            "amount": -0.052559,
+            "comment": "Mapping disposition: exact. Source provider: market group for municipal solid waste | municipal solid waste | RER; target ecoinvent 3.12: market group for municipal solid waste | municipal solid waste | RER."
+          },
+          "foregrounds": [
+            {
+              "code": "5bdd5ac7a35e540c8d7aae1d4e885fcb",
+              "identity": [
+                "polymethyl methacrylate (pmma) supply",
+                "polymethyl methacrylate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original SHIFT6m Polymethyl methacrylate (PMMA) proxy reports this positive discarded mass as a non-avoided manufacturing output. The corresponding native UVEK European production inventory 'Polymethyl methacrylate, sheet, at plant' specifies this exact treatment at the same mass per kilogram of polymer. Restore that production treatment model and keep the exchange mass as a positive service. The legacy household-like mixed waste is a separate row from plastic, untreated wood, hazardous waste and incinerator residue. Do not extend the airport collection and treatment-mix helper to it. Other emissions, waste and disposal exchanges stay separate. This is a scope-specific restoration, not an approval of the modern waste market or evidence of the phone supplier's actual waste destination.",
+          "runtime_foreground_codes": {
+            "clic-50de38ccd6df464c9a52756cbe5ab1ce": "5bdd5ac7a35e540c8d7aae1d4e885fcb"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 127,
+              "production": 1,
+              "technosphere": 20
+            },
+            "identity": [
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "b25803f9945c6b1ddbe5d5e07f48e3d0f469f724cf6fe08ee4a8c1f1b2659a10",
+            "metadata_sha256": "9a0833691b7e4ad3344900349497dfc4dfc69697a6cdeaef1cb0c5500499cdac",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
       ],
       "reason": "The assembled GENESIS airport workbooks send the terminal and aircraft waste to the same European non-hazardous mixed-waste treatment market. The published CLIC inventory combines their wet masses. Keep that combined mass as a positive disposal demand. Model the market's two principal treatment routes with the public 2022 EU-27 incineration and landfill quantities, normalised over those two routes. Use UVEK municipal incineration and sanitary landfill as treatment proxies and a 10 km regional collection journey. The native models use Swiss waste composition, recovery and emissions assumptions. The EU mix uses the same observed baseline for all five scenarios. It does not model separate recycling or the original market's uncontrolled treatment and separate national freight routes.",
       "witnesses": {
@@ -498504,6 +498999,14 @@
       ],
       "native_alternative": [
         {"evidence": ["https://library.e.abb.com/public/8eb29c5519684381bfc61d575364e663/Self-Declared_Environmental_Claim_ACS880-01_R1_3AXD10002202558_RevB_EN_20240617.pdf (p. 9, frame R1 package declaration)","https://zenodo.org/records/24278693 (record 3708)","https://www.bafu.admin.ch/dam/en/sd-web/hxQmoaMEfWer/kunststoffe-8-verpackungen.pdf","Exact UVEK 2025 PE/PP incineration with incoming Swiss road freight"],"foregrounds": [{"code": "clic-169337c91e3649bf88c9bdf05a96ffa1","identity": ["motor drive production, industrial, 1.1 kw","motor drive, industrial, 1.1 kW","GLO","unit"]}],"reason": "The archived 1.1 kW drive records the expanded polypropylene packaging from ABB's frame R1 declaration and sends the same mass to mixed-plastic disposal. The native PE/PP route provides low-moisture polyolefin incineration and truck delivery to a Swiss plant, using its own fleet, receiving conditions and residue handling. Keep the archived packaging mass and sign conversion. The plant and collection trip are a proxy. The drive and the cardboard have separate routes.","target_witness": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["Disposal, polyethylene/polypropylene products, to municipal waste incineration","Disposal, polyethylene/polypropylene products, to municipal waste incineration","CH","kilogram"],"inventory_sha256": "82da91834ae418ec11bfe647d21594b2593f5647160b64533f59b5a541f02ba1","metadata_sha256": "d46d1652da4b4c70fc0faee03092db02880f0d9f29538a04e4563db8db2aa593","reference_outputs": [[1.0,true]]}
+        },
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -0.0196463611523163,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | RoW; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | RoW."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
         }
       ],
       "reason": "The historical auxiliary battery and electric mechanical-powertrain references use mixed plastic disposal as a proxy for their modelled polymer rejects and discarded polymer parts. The companion motorcycle inventory from the same historical component model uses this mixed-plastic proxy for polyphenylene sulfide fabrication rejects. Use the existing Swiss incinerator for the documented generic waste stream. Preserve each kilogram, including separate fabrication and retirement rows, and apply the waste sign conversion once. The native plant uses mixed-plastic composition, Swiss flue-gas and residue handling, and energy recovery. This scenario replaces the rest-of-world treatment mix and omits generic incoming collection freight. The actual resin grades, waste destination and plant-specific emissions are unspecified. The two rail tank foregrounds use the same mixed plastic proxy for discarded plastic protection and separate nylon fabrication rejects. Keep both masses and the separate composite incineration and metal scrap flows. The bus tank pair uses the same mixed-plastics treatment proxy for its separately modelled retirement polymer and the fabrication nylon rejects. Preserve each waste mass, the separately modelled composite treatment, the polyethylene exchange and the aluminium handoff. The transformer epoxy uses the same mixed-plastic plant as the native reference transformer. Six Swedish refining workbooks record a generic mixed-plastic residue with the same source supplier. Use the same native disposal proxy for their signed allocated masses. The retained electric mechanical powertrain has dedicated generic mixed-plastic treatment rows for production rejects and discarded components. Reuse the native mixed-plastic incinerator for those rows. The restored unburdened metal handoff remains separate.",
@@ -511920,6 +512423,8 @@
       }
     },
     "bp-bb6f22bc64a8e1af": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -511930,10 +512435,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "91fa345706cea336814721a6c326f1dbb932a96287a1ba3dc2b2fb067f0d8c0a",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -0.000187512913072889,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | CO; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | CO."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste plastic, mixture","waste plastic, mixture","CO","kilogram"],"inventory_sha256": "a507445b4ed28643ad4eb5597c4ed257df8afb82f201dd10cef664953f1b2103","metadata_sha256": "4da5e3d57fbc36eecc893968ce57aff66b1ff95f1b0e1f701636c5483f4077ba","reference_outputs": [[-1.0,true]]
         },
@@ -522190,24 +522705,174 @@
       }
     },
     "bp-bf98a46d0c5003d1": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 86,"production": 1,"technosphere": 39},"identity": ["treatment of waste plastic, consumer electronics, municipal incineration","waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "a340fb4792420373bf0eabc94e842e7e2b2baedfd21d5bd41bf21629481ea89c","metadata_sha256": "36fc48e5fba0faafdf4503d316c51a1956290f1d162234eaf24a5b4c7670c79d","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 86,
+            "production": 1,
+            "technosphere": 39
+          },
+          "identity": [
+            "treatment of waste plastic, consumer electronics, municipal incineration",
+            "waste plastic, consumer electronics",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "a340fb4792420373bf0eabc94e842e7e2b2baedfd21d5bd41bf21629481ea89c",
+          "metadata_sha256": "36fc48e5fba0faafdf4503d316c51a1956290f1d162234eaf24a5b4c7670c79d",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 89,"production": 1},"identity": ["treatment of waste plastic, consumer electronics, open burning","waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "725804ea033ef7c498ff064f510a474fc8e09e7aa66fb837342dec512d5f4aaf","metadata_sha256": "57860a6dd2c77bb7f65a5c99b6cf993c15789bfad1ca1196cc5a56cdd6283707","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 89,
+            "production": 1
+          },
+          "identity": [
+            "treatment of waste plastic, consumer electronics, open burning",
+            "waste plastic, consumer electronics",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "725804ea033ef7c498ff064f510a474fc8e09e7aa66fb837342dec512d5f4aaf",
+          "metadata_sha256": "57860a6dd2c77bb7f65a5c99b6cf993c15789bfad1ca1196cc5a56cdd6283707",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 93,"production": 1,"technosphere": 46},"identity": ["treatment of waste plastic, consumer electronics, sanitary landfill, wet infiltration class (500mm)","waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "923e24dcf5751906af4dac84c0d7887e90f515f64c86a448324c57bb2b67c76d","metadata_sha256": "374b2389278c0f55647f77396af5875c66be1ef81e9ff04591c875d497e8d83a","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 93,
+            "production": 1,
+            "technosphere": 46
+          },
+          "identity": [
+            "treatment of waste plastic, consumer electronics, sanitary landfill, wet infiltration class (500mm)",
+            "waste plastic, consumer electronics",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "923e24dcf5751906af4dac84c0d7887e90f515f64c86a448324c57bb2b67c76d",
+          "metadata_sha256": "374b2389278c0f55647f77396af5875c66be1ef81e9ff04591c875d497e8d83a",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 2},"identity": ["treatment of waste plastic, consumer electronics, unsanitary landfill, wet infiltration class (500mm)","waste plastic, consumer electronics","GLO","kilogram"],"inventory_sha256": "02749a9e8ef978073aa343a0e27e13dc11bd63e0e24c3f01a3722ae63b916795","metadata_sha256": "175f315280a28b3bb6f5a9c1d7a7c24a85348915b0c1842dd6d1a01e163805fa","reference_outputs": [[-1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 121,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "treatment of waste plastic, consumer electronics, unsanitary landfill, wet infiltration class (500mm)",
+            "waste plastic, consumer electronics",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "02749a9e8ef978073aa343a0e27e13dc11bd63e0e24c3f01a3722ae63b916795",
+          "metadata_sha256": "175f315280a28b3bb6f5a9c1d7a7c24a85348915b0c1842dd6d1a01e163805fa",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "waste treatment mix versus single method",
       "fingerprint": "7e67efd4dcfeed7d8c3f8a1cb2ffd0c83c2743652a095541269f96e7617db3aa",
-      "reason": "The ecoinvent market has nonzero exchanges for multiple waste-treatment methods. The UVEK candidate supplies one treatment method at a facility. The substitution would redirect the fractions assigned to other methods into that facility.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for waste plastic, consumer electronics","waste plastic, consumer electronics","RoW","kilogram"],"inventory_sha256": "e0ec042198994315634511768a28c7d668f7c595a9ed40a81f8e458d92c25f8b","metadata_sha256": "653059c45a2588acaf572244ffdb8f2e7bea5724f7eaaaa17ec752888cdcc6eb","reference_outputs": [[-1.0,true]]
+      "reason": "The module use has a verified municipal route and a separate, independently modelled delivery. No other foreground is approved. Do not assume the same route and waste intent for all uses of this market.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://acs.figshare.com/articles/journal_contribution/_/25551629 (Wickerts et al., Table S33, separate consumer-electronics plastic waste; other materials leave as scrap)",
+          "https://zenodo.org/records/24278693 (CLIC 1205, publication 4349, exchange 6)",
+          "Read-only inspection of exact 3.9 and 3.12 RoW market: municipal incineration is effectively the entire service, and all other routes are numerical residuals; both markets include inbound transport.",
+          "https://www.doka.ch/13_II_WasteIncineration.pdf#page=15 (incinerator gate, separate incoming transport)",
+          "https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf#page=35 (municipal treatment of plastics separated from consumer electronics)",
+          "https://www.eco-conception.fr/data/sources/users/8/lca-of-management-options-for-mixed-waste-plastics.pdf#page=21 (WRAP Table 3.6.4, 50 km from sorting to incineration scenario)",
+          "https://www.epd-global.com/getfile.php/13217085-1741736358/EPDer/Byggevarer/NEPD-6365-5620_SAVE-VTR-150-K.pdf#page=6 (Nordic electronic equipment EPD, 50 km in a 16–32 t vehicle for waste transport as a cross-check)"
+        ],
+        "exchange_match": {
+          "amount": -0.4641056306738866,
+          "comment": null
         },
-        "target": {"exchange_counts": {"biosphere": 120,"production": 1,"technosphere": 20},"identity": ["Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration","Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "ae472d4c28fe66bafcdb81386fd35cb67ac0fe16d0da458acff74a333b56401c","metadata_sha256": "4a0a2ef7ab6e07b25caf8faf3396205f5a7967e768af0a273f4b806a69a4648c","reference_outputs": [[1.0,true]]
+        "fingerprint": "e0429de77fe19583f905dab8b8efbddf9a7c08b5b8ff450868d7af41537504c4",
+        "foregrounds": [
+          {
+            "code": "12d0888cfb9fbf87db4271a7e34cbee7",
+            "identity": [
+              "shredding and sorting, module, for LiS battery",
+              "shredded and sorted module components",
+              "GLO",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "Table S33 treats the separated module plastic as waste, distinct from the recyclable metal outputs. Both the exact 3.9 and 3.12 markets send effectively all of the waste to municipal incineration; the other paths have a combined share below one millionth. Use the UVEK consumer-electronics-plastic incinerator with its own plant and residue inventory. Add 50 km by a European 16–32 tonne lorry from sorting to the receiving plant as a public representative scenario, not the actual route. Keep the outgoing waste mass and book a positive treatment service. Do not add transport of intact modules to recycling, extra sorting, recovery credits, or repeat the native post-incineration residue transport. This does not authorize other uses of the market or establish the composition of the actual polymer mix.",
+        "recipe_id": "clic-wickerts-module-plastic-delivered-incineration",
+        "runtime_foreground_codes": {
+          "clic-a81fa8c12afc4903bc765afec28b0ac5": "12d0888cfb9fbf87db4271a7e34cbee7"
+        }
+      },
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for waste plastic, consumer electronics",
+            "waste plastic, consumer electronics",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "e0ec042198994315634511768a28c7d668f7c595a9ed40a81f8e458d92c25f8b",
+          "metadata_sha256": "653059c45a2588acaf572244ffdb8f2e7bea5724f7eaaaa17ec752888cdcc6eb",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 120,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration",
+            "Disposal, plastic, consumer electronics, 15.3% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "ae472d4c28fe66bafcdb81386fd35cb67ac0fe16d0da458acff74a333b56401c",
+          "metadata_sha256": "4a0a2ef7ab6e07b25caf8faf3396205f5a7967e768af0a273f4b806a69a4648c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -547993,6 +548658,8 @@
       }
     },
     "bp-c9db7ad304450865": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for waste polyurethane","waste polyurethane","CH","kilogram"],"inventory_sha256": "7a4786c7cfffcd5895332a90ef5ef8058005b5dac22067af9be2fc81ed4f8c69","metadata_sha256": "951582febcefa68ef07eb53d73f1613f76945fa8e79a989fea0ff93844d6af6a","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -548005,10 +548672,59 @@
         {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Mixed construction and demolition waste to sorting","Mixed construction and demolition waste to sorting","CH","kilogram"],"inventory_sha256": "bbab0351525c772415b85bcfc57590067059cd49ba2a891bd1bd214de1087697","metadata_sha256": "965925295faf413f2ee6e5e3adfe3559751642e122097243ef26a3bc327964ea","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "regional polyurethane waste market replaced by foam deconstruction",
       "fingerprint": "00813773f666691f447bf1386d684324fe092a4dc3a02aad8663190f35db9935",
-      "reason": "The original market combines country-specific disposal routes for general polyurethane waste. The native candidate is a Swiss polyurethane foam deconstruction and disposal bundle.",
+      "native_alternative": {
+        "evidence": [
+          "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m LP:Polyurethane production, non-avoided waste output)",
+          "https://highperformanceinsulation.eu/wp-content/uploads/2016/08/Eco_profile_PU.pdf#page=7 (PlasticsEurope, Boustead, Table 2, matching rigid-foam recipe and 20 g of production scrap)",
+          "https://slideum.com/doc/4945815/l%C3%A4s-mer-om-studien-h%C3%A4r. (Helgstrand, Lindahl and Svensson, 2011, Table 24, matching production recipe and incineration at 20 g/kg)",
+          "https://esu-services.ch/fileadmin/download/steiner-2006-GF_COOL-FIT_LCA_Report_EN.pdf#page=111 (Steiner et al., Appendix A6.4, same treatment for comparable European rigid-foam production scrap)",
+          "https://zenodo.org/records/24278693 (CLIC record 4127, publication 6328, exchange 6)"
+        ],
+        "exchange_match": {
+          "amount": -0.02,
+          "comment": "Mapping disposition: exact. Source provider: market group for waste polyurethane | waste polyurethane | RER; target ecoinvent 3.12: market group for waste polyurethane | waste polyurethane | RER."
+        },
+        "foregrounds": [
+          {
+            "code": "6f7e0d2f2700552590b875fc2e2d2cc7",
+            "identity": [
+              "polyurethane production",
+              "polyurethane",
+              "GLO",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "The original SHIFT6m openLCA inventory uses a generic European rigid-foam process as a proxy and records 0.020 kg of factory foam scrap as a non-avoided waste output. Boustead's PlasticsEurope example identifies that exact production scrap mass and matches the retained foam recipe, pentane release and electricity. Helgstrand et al., Table 24, documents the matching historical production inventory and assigns the same 0.020 kg directly to Swiss municipal incineration for 0.2% water polyurethane. The COOL-FIT assessment uses that same plant-gate treatment for comparable European rigid-foam manufacturing scrap. Restore the specific treatment with the native positive-mass service, preserving the 0.020 kg and adding no demolition, recycling credit or waste collection. The newer generic market includes separate collection and country-level incineration, landfill, open burning and dumping. It is not the specific manufacturing treatment used here. The approval does not establish the actual factory's route or apply to any other market use.",
+        "runtime_foreground_codes": {
+          "clic-77de9796bd1048ba9385993966d26aac": "6f7e0d2f2700552590b875fc2e2d2cc7"
+        },
+        "target_witness": {
+          "exchange_counts": {
+            "biosphere": 105,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Disposal, polyurethane, 0.2% water, to municipal incineration",
+            "Disposal, polyurethane, 0.2% water, to municipal incineration",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "f6cc2b29d6fc8f9376248351cbebe5bb2a960d7f39a1fe4812b10f366592ab20",
+          "metadata_sha256": "46b53805ef6053e40a867129713d38554d51e2e86cc264ba7b8290a14056ba1b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      },
+      "reason": "The original market combines country-specific disposal routes for general polyurethane waste. The native candidate is a Swiss polyurethane foam deconstruction and disposal bundle. Only the exact SHIFT6m manufacturing scrap exchange has a documented native treatment alternative.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for waste polyurethane","waste polyurethane","RER","kilogram"],"inventory_sha256": "4e791ca9c5e621f86600f38a91f71c09c8ae1da0901bf9b933d71b01b9edf61b","metadata_sha256": "d51528357bf9f66bcf0f61b05b2fd8a58973b8625871397868f64a972d2e149e","reference_outputs": [[-1.0,true]]
         },
@@ -678137,6 +678853,8 @@
       }
     },
     "bp-f9c8c1c657842514": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 79,"production": 1},"identity": ["treatment of waste plastic, mixture, open burning","waste plastic, mixture","GLO","kilogram"],"inventory_sha256": "e0c2903ef32fe10e5ee67261c1e74ffec6c43e410838f48d7a92703c50d51d58","metadata_sha256": "575d628e32a1fddedd80496b76d86d66da0fe061ae84f0deccc56e0d43f59eaf","reference_outputs": [[-1.0,true]],"role": "source"
         },
@@ -678147,10 +678865,20 @@
         {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["Deconstruction, average","Deconstruction, average","CH","kilogram"],"inventory_sha256": "5928b448fb8f8da0b587de62c466aca30ff3421aac16c8fe3ba58efa484a19f7","metadata_sha256": "697cecb5f0dc48fcf99d80cd964fadc0199fc922190925b6cc87de7c952832cf","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "building demolition versus waste treatment",
       "fingerprint": "6a376883e79bdfcde8935ae7d5e9886b41e387766ea8f44a9e07eb5214b26adb",
-      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste.",
+      "native_alternative": [
+        {
+          "evidence": ["https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m plug-in connector inventories and non-avoided waste outputs)","https://zenodo.org/records/24278693 (CLIC records 4122 and 4123; exact eight quantities and regions match the local background cable producer)","https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59 (native UVEK cable inventory; local production witness records 0.025269 kg of mixed plastics sent to the specified incinerator)"],
+          "exchange_match": {"amount": -7.74495487785513e-05,"comment": "Mapping disposition: exact. Source provider: market for waste plastic, mixture | waste plastic, mixture | IN; target ecoinvent 3.12: market for waste plastic, mixture | waste plastic, mixture | IN."},
+          "foregrounds": [{"code": "a70f48272440597a977c37f1b09c385a","identity": ["plug-in connection, back/front camera supply","plug-in connection, back/front camera","GLO","kilogram"]},{"code": "548cac93aa9c5290897361c346985898","identity": ["plug-in connection, flexible printed circuit supply","plug-in connection, flexible printed circuit","GLO","kilogram"]}],
+          "reason": "The two SHIFT6m plug-in connector inventories copy the same global 20-pin ribbon-cable manufacturing proxy. Every one of their eight negative waste masses and region labels matches the standard source producer exactly, rather than documenting site-specific waste collection. The archived amounts total 25.269 g of manufacturing scrap per kilogram of cable, matching the native UVEK cable producer's single mixed-plastic municipal incineration demand. Restore that lineage-specific production treatment for these exchanges only. Keep the exact mass of each row on the positive treatment basis and leave the separately accounted hazardous waste, materials, processing and finished-cable transport intact. UVEK models a Swiss incinerator at its gate. This does not retain the newer background market's regional transport and mixed treatment, or approve incineration for other waste or end-of-life cables.",
+          "runtime_foreground_codes": {"clic-88c0b1e56c2240aa9abd2b5bb84977ff": "548cac93aa9c5290897361c346985898","clic-bf1a22a346004e1884bab6224349cbbd": "a70f48272440597a977c37f1b09c385a"},
+          "target_witness": {"exchange_counts": {"biosphere": 105,"production": 1,"technosphere": 20},"identity": ["Disposal, plastics, mixture, 15.3% water, to municipal incineration","Disposal, plastics, mixture, 15.3% water, to municipal incineration","CH","kilogram"],"inventory_sha256": "05c21ab1252647fa81dd7d690771c568ce10dbf0ed250b9d3846d6d4e22f83e3","metadata_sha256": "9136b4675045dc8779fed3d49e1f6a557224acaa8c07f5d8f8eac5847dc364cd","reference_outputs": [[1.0,true]]}
+        }
+      ],
+      "reason": "The UVEK activity models building waste and adds an explicit deconstruction service. The source starts with waste already generated and models either a treatment operation or delivery to the treatment facilities. Substitution would add building demolition to the treatment of existing waste. Only the exact SHIFT6m cable-manufacturing exchange has a separately reviewed native treatment.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for waste plastic, mixture","waste plastic, mixture","IN","kilogram"],"inventory_sha256": "4c2556c7d1c7b499e7944d298988e5bb0cd50cdd4c75dc2bcfa1aff7a392b741","metadata_sha256": "d232bd03507f4337d5d83d48bd688c966cd11ccb1376d4998b51c7c1f2b25b2e","reference_outputs": [[-1.0,true]]
         },

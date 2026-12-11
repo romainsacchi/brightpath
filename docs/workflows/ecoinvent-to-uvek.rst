@@ -14596,23 +14596,38 @@ production-only copper, generic ferrous and electronic stocks to record
 the outgoing kilograms. The stocks do not add processing, disposal,
 delivery or an avoided virgin material credit. Their labels do not certify
 the grade or preparation of the scrap. The published masses, sorting
-utilities, existing aluminium handoff and the module's separate
-plastic waste remain unchanged. The complete cell and installation
-sorting inventories pass the UVEK 2025 replay and Premise's route to
-UVEK 2026. The module still needs a match for its plastic waste.
+utilities and existing aluminium handoff are preserved. The cell, module
+and installation inventories pass the UVEK 2025 replay and Premise's
+route to UVEK 2026.
 `Wickerts et al., revised supplement, Section S3.13 and Tables S32–S36 <https://acs.figshare.com/articles/journal_contribution/_/25551629>`_,
 `CLIC lithium-sulfur cell sorting <https://clic.psi.ch/datasets/shredding-and-sorting-cell-for-lis-battery/>`_,
 `CLIC lithium-sulfur module sorting <https://clic.psi.ch/datasets/shredding-and-sorting-module-for-lis-battery/>`_.
 
+The module's separated plastic (1205, exchange 6) is waste, not a
+recyclable output. Municipal incineration accounts for effectively all
+the original waste market's treatment. The scoped, medium-confidence
+helper buys one kilogram of UVEK consumer-electronics plastic treatment
+plus 0.05 tonne-kilometres of European lorry freight. This represents 50 km
+from sorting to the incinerator, a published scenario rather than a
+measured route. It adds neither transport of intact modules nor transport
+of residues after incineration. The waste mass is unchanged and the new
+link books a positive treatment service. The approval applies only to
+this exact exchange.
+`Doka, waste incineration boundary <https://www.doka.ch/13_II_WasteIncineration.pdf#page=15>`_,
+`WRAP, mixed plastics treatment scenarios, Table 3.6.4 <https://www.eco-conception.fr/data/sources/users/8/lca-of-management-options-for-mixed-waste-plastics.pdf#page=21>`_.
+
 The archived copper waste market also appears in RAWCLIC's Chinese
 zinc-bearing residue treatment
-(4428, v1.0.0). The inventory records an outgoing copper treatment demand
-and documents substitution for co-produced sulfuric acid. The primary
-study distinguishes the copper system's solid waste and product. The
-treatment demand matches its solid waste quantity. The composition and
-receiving route still need confirmation.
+(4428, v1.0.0). Its outgoing exchange matches the 235.32 tonnes of solid
+waste from the copper system in Table S3, not the copper product or the
+separately listed slag returned to the kiln. Figure 1(b) shows a zinc
+residue loop but does not identify this quantity as part of that loop.
+Both the audit and Premise leave the exchange unresolved until the
+receiving treatment is known. The separate sulfuric acid credit is not
+part of this review.
 `RAWCLIC zinc and copper waste treatment <https://clic.psi.ch/datasets/treatment-of-zinc-and-copper-waste/versions/1.0.0/>`_,
-`Liu et al., supplementary Table S3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx>`_.
+`Liu et al., supplementary Table S3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_MOESM1_ESM.docx>`_,
+`Liu et al., Figure 1(b) <https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs11367-022-02100-6/MediaObjects/11367_2022_2100_Fig1_HTML.png>`_.
 
 The EPR pressure-vessel and switchgear inventories name the native nickel
 stock in their published SimaPro exchange metadata. The linked UVEK inventory
@@ -15973,16 +15988,22 @@ from the original supplier. BrightPath restores the legacy generic
 polyether polyol model and uses the native European MDI producer.
 Both helpers add the same European default delivery legs as pentane.
 They preserve the original masses and do not claim a particular grade
-or the actual factory's supply chain. The 0.020 kg of production scrap
-remains blocked. Both the original and current waste markets include
-incineration, landfill and uncontrolled disposal. The UVEK building-disposal
-bundle adds demolition, which is outside this foreground's boundary. The
-German block-foam declaration describes recycling for clean production scrap
-and models incineration as a worst case. It does not establish the treatment
-mix for the SHIFT6m proxy.
+or the actual factory's supply chain. The polyurethane eco-profile's
+rigid-foam example identifies the same 0.020 kg of production scrap.
+A published reproduction of the matching historical inventory sends
+that exact quantity to municipal incineration for dry polyurethane.
+The COOL-FIT study uses the same service for comparable manufacturing
+scrap. BrightPath restores the native Swiss incineration link and
+preserves the mass as a positive treatment demand. It does not add
+the newer generic market's collection and mixed disposal routes, the
+UVEK building bundle's demolition, or a recycling credit. This
+medium-confidence approval applies only to the SHIFT6m proxy and does
+not establish the factory's actual waste route.
 `Original SHIFT6m inventory, LP:Polyurethane production <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
 `ISOPA polyether polyol eco-profile, Sections 2.1 and 2.2 <https://plasticseurope.org/wp-content/uploads/2023/03/ISOPA-Eco-profile_Polyols_2021.pdf>`_,
-`IVPU block-foam environmental product declaration, Section 3.3 <https://uegpu.de/fileadmin/downloads/content_nachhaltiges_bauen/EPD_2022_09_21_PU-Daemmplatten_aus_Blockschaumstoff_englisch.pdf#page=5>`_.
+`PlasticsEurope, polyurethane rigid foam, Table 2 <https://highperformanceinsulation.eu/wp-content/uploads/2016/08/Eco_profile_PU.pdf#page=7>`_,
+`Helgstrand, Lindahl and Svensson, Table 24 <https://slideum.com/doc/4945815/l%C3%A4s-mer-om-studien-h%C3%A4r.>`_,
+`COOL-FIT inventory, Appendix A6.4 <https://esu-services.ch/fileadmin/download/steiner-2006-GF_COOL-FIT_LCA_Report_EN.pdf#page=111>`_.
 
 The SHIFT6m OLED precursor inventory (4059) uses 0.9921 kg of
 aluminium sulfate under an active-salt market label. A published
@@ -16575,7 +16596,10 @@ of active acid and 87.84 kg of liquid chlorine per modelled pack, retaining
 the recorded total. Both use existing European plant-gate UVEK supplies.
 No finished-product freight is added. The chlorine link preserves the
 published germanium proxy and does not validate the underlying refining
-model or infer the route from acid stoichiometry.
+model or infer the route from acid stoichiometry. The plant-gate acid
+exception does not revoke the existing delivered-acid approval for
+other foregrounds. Both European combined-cycle inventories (52 and 53)
+still use the delivered supply at their recorded 0.000014525 kg per kWh.
 `GENESIS workbooks, Battery Li-S rows 28–31 and 59–74 <https://zenodo.org/records/8250228>`_,
 `Deng et al., supplementary graphene-sulfur and thiosulfate inventories, Tables S7 and S9 <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
 `USITC, sodium thiosulfate manufacturing process <https://www.usitc.gov/publications/701_731/pub2358.pdf#page=38>`_,
@@ -17668,12 +17692,21 @@ dependencies.
 `Doka, municipal waste collection, section 5 and table 5.1 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf>`_,
 `Doka, matching municipal waste treatment inventories <https://www.doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf>`_.
 
-The same supplier rule appears in the polycarbonate and PMMA production
-inventories (records 4125 and 4126), but the airport approval does not cover
-them. Its treatment shares and collection distance describe wet airport waste.
-The production records do not establish a matching wet-mass basis, waste
-composition or collection route. Keep both links blocked until their original
-production workbooks verify those details.
+The SHIFT6m polycarbonate and PMMA sheet inventories (4125 and 4126) do
+not use the airport waste helper. Their four separate waste quantities
+match the corresponding native European polymer-production inventories
+exactly. BrightPath restores those production inventories' treatment
+links for municipal solid waste, mixed plastic and untreated wood at
+their respective incinerator gates, and for chemical-plant
+decommissioning. The plant-disposal service includes its own freight
+and material-specific treatment assumptions. All eight quantities are
+preserved as positive service demands. The conversion adds no building
+demolition to the incineration links, no second collection leg and no
+new helper. Other production and disposal exchanges stay separate.
+This restores the documented proxy, not a claim about the phone
+supplier's actual waste practices.
+`Original SHIFT6m polycarbonate and PMMA inventories <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`UVEK 2025 release and database information <https://esu-services.ch/bafu2025/>`_.
 
 The three aluminium inventories also specify Swiss certified renewable
 electricity at medium voltage. UVEK supplies certified electricity at the
@@ -21587,16 +21620,24 @@ waste outputs for each kilogram of cable. They total 25.269 g, of
 which 19.646 g (77.7%) goes to the rest-of-world market. These are
 production residues, not disposal of the finished connector or the
 separate hazardous waste. The geographic split is already in the author
-files and is not introduced by the version migration. Review the two
-inventories as one shared waste case. The current rest-of-world market
-includes open burning, open dumping and unsanitary landfill as well as
-municipal incineration. UVEK's mixed-plastics disposal catalog has
-municipal incineration and sanitary landfill, which do not cover those
-uncontrolled routes. A helper would need independent data for those
-routes and an applicable treatment mix for industrial plastic residues.
-Do not copy the ecoinvent treatment shares, or use the Swiss incinerator
-for all eight branches.
+files and is not introduced by the version migration. All eight region
+labels and masses match the standard background cable producer exactly.
+They do not document collection from the phone manufacturer's factory.
+The corresponding native UVEK cable inventory sends the same total
+manufacturing scrap to the Swiss mixed-plastics incinerator. BrightPath
+uses that production treatment on the two exact connector records and
+keeps every waste amount as a positive service demand. No helper is
+needed. The native service excludes the newer markets' regional
+collection and landfill, dumping and open-burning routes. This
+restores the treatment within the cable production proxy. It does not
+apply to finished cables sent for disposal or to other uses of the
+regional waste markets. In a read-only EF 3.1 screen, changing just
+this scrap treatment adds 0.043 kg CO₂-eq per kilogram of cable,
+about 0.5% of the native cable's climate score. The change is at most
+1.25% of the native cable score across the 16 indicators. This
+does not establish equivalence between the individual waste routes.
 `Original SHIFT6m process files, both connector processes, exchanges 18–25 <https://doi.org/10.17632/w3gyzc4x5s.1>`__,
+`UVEK ICT inventory report, native ribbon cable inventory <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=59>`_,
 `Published CLIC archive, records 4122 and 4123 <https://zenodo.org/records/24278693>`_.
 
 The SHIFT6m cardboard and paper packaging sources describe their generic
