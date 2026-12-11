@@ -3949,11 +3949,35 @@ reviewed synthetic-diamond methane feedstock use.
 `Bussa et al., high-pressure gas distribution <https://esu-services.ch/fileadmin/download/bussa-2024-LCI%20of%20gas%20distribution.pdf>`_.
 
 The two Polish foregrounds also document material proxy errors. The shaft
-inventory represents sodium lignosulfonate with sodium cumenesulfonate.
-The flash inventory represents copper matte with copper sulfate. These
-two links still need a supplier for the material the study specifies.
-The flash furnace also uses two copper-anode market exchanges for different
-inputs. Table S3 and the workbook quantities identify row 12 as blister
+furnace (4507) buys wet spent sulphite liquor for briquetting, not the
+archived sodium cumenesulfonate or a dried lignosulfonate powder. The
+original table calls it sodium lignosulfonate and gives 110,000 tonnes for
+900,000 tonnes of concentrate. The operator describes the liquid binder
+at about 10–11% of the mixed charge, and the engineering reference gives
+about 50% solids for the conventional liquor. This supports the wet-mass
+interpretation, not an exact assay. The audit and Premise now flag the
+specific 0.4614 kg exchange and retain its amount. Do not carry over this
+interpretation to the South China lead-refining case.
+
+A published six-effect sulphite-liquor plant suggests about 0.37–0.70 kg
+of steam per kilogram of 50%-solids liquid if the feed is 12–18% solids.
+That is a concentration estimate, not a full supplier. Domsjö reports
+plant inputs, releases and saleable products, but its declared
+lignosulfonate output is dried and its stream-specific burdens are not
+disclosed. The KGHM procurement arm buys liquors and transports them in
+rail or road tankers. The exact supplier and mode split remain unknown.
+The link still needs a documented wet-liquor coproduct or recovery
+boundary and a representative delivery scenario.
+`KGHM technical report, section 17.3.1 <https://kghm.com/sites/default/files/archive-attachments/raport_micon_en.pdf#page=127>`_,
+`Śmieszek et al., shaft furnace charge <https://journal.uctm.edu/node/j2017-2/10-16_102_Smieszek_221_234.pdf#page=3>`_,
+`PL249424B1, prior-art binder specification <https://patents.google.com/patent/PL249424B1/pl>`_,
+`US4941946A, six-effect evaporator operating example <https://patents.google.com/patent/US4941946A/en>`_,
+`Domsjö Fabriker FY26 report, lignosulfonate and Tables 3–8 <https://www.domsjo.adityabirla.com/wp-content/uploads/2026/08/DFAB-Sustainability-Report-FY26.pdf#page=18>`_,
+`KGHM Metraco, bulk liquor logistics <https://metraco.pl/produkty-i-uslugi/uslugi-logistyczne/>`_.
+
+The flash inventory represents copper matte with copper sulfate and
+still needs a supplier for the material the study specifies. It also
+uses two copper-anode market exchanges for different inputs. Table S3 and the workbook quantities identify row 12 as blister
 copper and row 14 as semi-finished copper products. The shaft furnace's
 single anode exchange also represents semi-finished products. The approved
 UVEK 2025 supplier provides blister copper at a primary smelter. The mapping

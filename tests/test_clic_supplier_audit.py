@@ -3298,6 +3298,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [8, 9, 10, 11, 12],
             ["PA-14 F 30%", "Bulab 7099", "five-product flocculant blend", "Magnafloc LT 7990", "cassava starch"],
         ),
+        (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
         (4576, 6777, [13], ["upstream energy input"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4629, 6830, [6], ["equipment quantity before relinking"]),
@@ -3420,6 +3421,15 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         # A positive calcium chloride purchase coexists with the mislabelled
         # negative calcium fluoride credit and must not inherit its block.
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
+    if consumer_id == 4507:
+        runtime = {**data[0], "code": "clic-c02e87dfd96045ee9c412cf992b79ec0"}
+        (liquor,) = reviewed_clic_exchange_blockers([runtime], source)
+        assert liquor.path == "datasets[0].exchanges[2]"
+        changed = {**exchanges[1], "amount": exchanges[1]["amount"] * 0.5}
+        assert not reviewed_clic_exchange_blockers([{**runtime, "exchanges": [changed]}], source)
+        assert not reviewed_clic_exchange_blockers(
+            [{**runtime, "exchanges": [{**exchanges[1], "comment": "Different assay basis"}]}], source
+        )
     if consumer_id == 4509:
         other_amount = {**exchanges[0], "amount": 1}
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)

@@ -13860,6 +13860,47 @@
     },
     {
       "archived_identity": [
+        "market for sodium cumenesulphonate",
+        "sodium cumenesulphonate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The Polish shaft furnace buys wet spent sulphite liquor as a briquetting binder, not sodium cumenesulfonate or dried lignosulfonate. The source reports 110,000 tonnes of binder for 900,000 tonnes of concentrate. The operator describes dosing around 10–11% of the mixed charge, and the engineering reference describes the conventional binder as an approximately 50% aqueous product. Keep the exact recorded gross mass. Use a supplier for delivered wet sulphite liquor with documented coproduct treatment, concentration and freight. The available dried-product information cannot establish this supply, and the lead-refining exchange with the same supplier label is a separate case.",
+      "links": [
+        {
+          "consumer_id": 4507,
+          "consumer_publication": 6708,
+          "exchange_index": 12,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0183",
+            "identity": [
+              "copper production and refining, cathode, pyrometallurgical, shaft furnace",
+              "copper, cathode",
+              "PL",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-c02e87dfd96045ee9c412cf992b79ec0"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.4614085257817108,
+          "archived_comment": null
+        }
+      ],
+      "evidence": [
+        "https://media.springernature.com/original/springer-static/esm/art:10.1111%2Fjiec.12369/MediaObjects/44498_2016_2002009_MOESM1_ESM.pdf (Table S3, annual binder and concentrate masses)",
+        "https://kghm.com/sites/default/files/archive-attachments/raport_micon_en.pdf#page=127 (section 17.3.1, sulphite liquor briquetting)",
+        "https://journal.uctm.edu/node/j2017-2/10-16_102_Smieszek_221_234.pdf#page=3 (shaft furnace mixed charge, binder dose)",
+        "https://patents.google.com/patent/PL249424B1/pl (typical 50% aqueous binder and dry solids response)",
+        "https://metraco.pl/produkty-i-uslugi/uslugi-logistyczne/ (bulk liquid delivery by tank wagon and road tanker)",
+        "https://zenodo.org/records/24278693 (CLIC 4507, publication 6708, exchange 12)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for copper, anode",
         "copper, anode",
         "GLO",
