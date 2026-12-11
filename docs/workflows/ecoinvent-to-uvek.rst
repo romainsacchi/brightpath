@@ -1313,14 +1313,19 @@ still block those chains.
 `BAT4EVER nickel worksheet, rows 177, 265, 311 and 355 <https://zenodo.org/records/12724733>`_,
 `Published CLIC archive, records 1187, 4447, 4575 and 4733–4736 <https://zenodo.org/records/24278693>`_.
 
-The Xinjiang cobalt sulfate inventory (4447) has a separate input
-recorded as natural gas pipeline transport. The source study reports
-natural gas by mass, not a transport service. BrightPath blocks that
-exact exchange during conversion until a gas supplier and its unit
-conversion have been reviewed. This does not affect genuine pipeline
-transport in other inventories or the incineration approval above.
+The Xinjiang cobalt sulfate inventory (4447) models a natural gas
+purchase using a pipeline transport link. The source study reports
+the gas by mass, and TianGong identifies the input as high-pressure
+gas. BrightPath restores 0.07111 kg of delivered gas per kilogram
+of cobalt sulfate on that exact exchange. The IPCC default of
+48 MJ/kg gives 3.41328 MJ, using the earlier Chinese high-pressure
+gas mapping. The energy content is an estimate. UVEK supplies the
+gas through its national network model. The conversion retains the
+separate fuels and direct emissions from the foreground.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
-`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20 <https://zenodo.org/records/15075067>`_.
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20 <https://zenodo.org/records/15075067>`_,
+`TianGong transcription, natural gas purchase <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
+`IPCC, Table 1.2, net calorific values <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>`__.
 
 Two other Xinjiang exchanges also need foreground clarification.
 The ammonia dose agrees with Zhang et al.'s rounded material balance,
@@ -32942,6 +32947,14 @@ emissions, so the percentage applies only to the screened inputs.
 `Premise perovskite workbook, PV-perovskite rows 265 and 286 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
 `CLIC Spiro-OMeTAD deposition, record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`__,
 `Roffeis et al., section 2.2.1 and Figure 4 <https://doi.org/10.1039/D2SE00096B>`__.
+
+The same Spiro-OMeTAD inventory buys anhydrous liquid ammonia in three
+separate rows. Two now reuse the European regional storehouse alongside
+the purchase already mapped to the Swiss storehouse. All three retain their
+recorded ammonia masses and separate water inputs. The regional
+storehouse uses European production and distribution as a proxy.
+`Premise perovskite workbook, PV-perovskite rows 260, 299 and 312 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
+`CLIC Spiro-OMeTAD deposition, version 1.0.0 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`__.
 
 Keep the Chinese chloride-route titanium dioxide record (4970)
 outside that approval. The titanium workbook combines water discharge

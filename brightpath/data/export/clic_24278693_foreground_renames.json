@@ -3,6 +3,53 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for transport, pipeline, long distance, natural gas",
+        "transport, pipeline, long distance, natural gas",
+        "RoW",
+        "ton kilometer"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.07110999999999999,
+      "basis": "Zhang et al. report natural gas by mass and TianGong records 71.11 kg of high-pressure gas per tonne of cobalt sulfate. The archived RAWCLIC value matches this mass after normalization but names a pipeline transport service. Restore 0.07111 kg of delivered natural gas. Apply the IPCC default net calorific value of 48 MJ per kg and use the existing Chinese high-pressure gas conversion to express 3.41328 MJ as standard cubic metres before the UVEK step. The supplier uses the Chinese national network mix. This is an estimated energy equivalent, with no plant-specific heating value or supplier stated. Retain all separately reported fuel and emissions and introduce no combustion exchange.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "supplier_identity": [
+            "market for natural gas, high pressure",
+            "natural gas, high pressure",
+            "CN",
+            "cubic meter"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 11)",
+        "https://zenodo.org/records/15075067 (RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20)",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., Table S4, natural gas in tonnes per tonne of cobalt sulfate)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (separate transcription into a gas input)",
+        "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf (Table 1.2, natural gas net calorific value on a mass basis)",
+        "https://zenodo.org/records/24278693",
+        "https://zenodo.org/records/15075067",
+        "https://support.ecoinvent.org/fuels (natural gas standard reference since ecoinvent 3.9)",
+        "Exact UVEK 2025 high-pressure gas supply and net calorific value per normal cubic metre"
+      ],
+      "corrected_amount": 0.10001999633900788
+    },
+    {
+      "archived_identity": [
         "market for enzymes",
         "enzymes",
         "GLO",
@@ -11021,41 +11068,6 @@
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR12_Al_EUR_Recycling, row 30)",
         "https://zenodo.org/records/24278693 (CLIC 4382, publication 6583, exchange 11)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details, row 104 identifies the source study)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for transport, pipeline, long distance, natural gas",
-        "transport, pipeline, long distance, natural gas",
-        "RoW",
-        "ton kilometer"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.07110999999999999,
-      "basis": "The RAWCLIC workbook and CLIC archive record a pipeline transport service, but the upstream cobalt refining inventory reports a purchase of natural gas by mass, not tonne-kilometres. Use a reviewed gas supply and a documented basis for its mass-to-reference-unit conversion before replacing this exchange. Do not relabel the archived tonne-kilometres as a gas supply or assume that the foreground already accounts for fuel combustion.",
-      "links": [
-        {
-          "consumer_id": 4447,
-          "consumer_publication": 6648,
-          "exchange_index": 11,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0123",
-            "identity": [
-              "mining, concentration and production of cobalt sulfate",
-              "cobalt sulfate",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 11)",
-        "https://zenodo.org/records/15075067 (RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 20)",
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., Table S4, natural gas in tonnes per tonne of cobalt sulfate)",
-        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (separate transcription into a gas input)"
       ]
     },
     {

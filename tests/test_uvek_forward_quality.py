@@ -17076,6 +17076,9 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-3f630ebb80a761ed", "3.12", 1, id="perovskite-chloroform"),
         pytest.param("bp-b735e6a7fd3c5bb9", "3.10", 2, id="perovskite-ferric-chloride"),
         pytest.param("bp-e9cdd018f5d75d22", "3.10", 0, id="perovskite-palladium"),
+        pytest.param("bp-48df3f130afafd5c", "3.10", 3, id="perovskite-first-row-ammonia"),
+        pytest.param("bp-48df3f130afafd5c", "3.10", 4, id="perovskite-second-row-ammonia"),
+        pytest.param("bp-782c14f0ae16e98d", "3.10", 1, id="xinjiang-cobalt-gas-supply"),
         pytest.param("bp-8be1ae15c0ed8dc7", "3.12", 1, id="methyl-viologen-inert-landfill"),
         pytest.param("bp-5df95a4dc7805fe3", "3.10", 0, id="zhangjiagang-active-peroxide"),
     ],
@@ -17139,6 +17142,8 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
     elif rule_id == "bp-550e76dacfbee109":
         assert exchange["amount"] == pytest.approx(16.842105263157894 / 2**alternative_index)
         assert exchange["name"] == "Cationic resin, at plant"
+    elif rule_id == "bp-782c14f0ae16e98d":
+        assert exchange["amount"] == pytest.approx(0.07111 * 48)
     else:
         assert exchange["amount"] == abs(match.get("amount", 2.5))
     assert document.data == [dataset]
@@ -18322,7 +18327,7 @@ def test_clic_gas_uses_the_reviewed_volume_to_energy_basis(
         (alternative,) = (
             candidate
             for candidate in uvek_quality.reviewed_native_alternatives(decision)
-            if candidate["conversion_factor"] == pytest.approx(energy_per_volume)
+            if "exchange_match" not in candidate and candidate["conversion_factor"] == pytest.approx(energy_per_volume)
         )
         scopes = alternative["foregrounds"]
         context = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)

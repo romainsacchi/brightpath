@@ -3050,6 +3050,7 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
         (4392, "3.10", True),
         (4401, "3.10", False),
         (4405, "3.10", False),
+        (4447, "3.10", True),
         (4970, "3.10", True),
         (3825, "3.12", False),
     ],
@@ -3069,6 +3070,7 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
         "beryllium-ore-haul",
         "colemanite-mining-diesel",
         "tincal-petrol",
+        "xinjiang-gas-supply",
         "titania-sulfuric-acid-solution",
         "sodium-acetate-carbonate",
     ],
@@ -4289,8 +4291,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4447,
             6648,
-            [7, 11, 21, 30],
-            ["28% solution", "natural gas by mass", "butyl xanthate", "municipal solid waste deposition"],
+            [7, 21, 30],
+            ["28% solution", "butyl xanthate", "municipal solid waste deposition"],
         ),
         *[
             (
