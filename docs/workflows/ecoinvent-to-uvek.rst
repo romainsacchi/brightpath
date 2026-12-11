@@ -1352,6 +1352,28 @@ three generic chemical links on this basis.
 `RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 36 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
 `CLIC Chinese P204 production, version 1.0.0 <https://clic.psi.ch/datasets/p204-extractant-production/versions/1.0.0/>`_.
 
+The Xinjiang inventory's 0.0103 kg generic organic chemical purchase
+matches TianGong's carboxymethyl cellulose powder dose. The conversion
+reuses the European UVEK powder at the plant gate and keeps the mass.
+The exact commercial grade and delivery route are unknown. The separate
+0.00875 kg row corresponds to a flotation collector labelled butylamine
+aerofloat. It stays open pending a supplier for the collector. TianGong
+reports 1.32 square metres of land transformation per tonne of cobalt
+sulfate. The workbook records 0.00132 cubic metres of building per
+kilogram. The link stays open pending a documented building volume or
+confirmation of the original land transformation.
+
+The wastewater amount matches 14.94 kg of untreated effluent per kg of
+cobalt sulfate in the TianGong baseline. Zhang et al. describe process
+water recovery, treatment of the extraction raffinate and direct releases
+to water. The available evidence does not establish which treatment steps
+or releases the separate wastewater exchange covers. The generic sewage
+link remains open.
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang rows 24 and 29–31 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`__,
+`TianGong, Xinjiang baseline, material and waste flows <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
+`TianGong, carboxymethyl cellulose powder flow <https://lcdn.tiangong.earth/datasetdetail/productFlow.xhtml?uuid=ab3e2bac-18e0-427b-ad88-91499c3bc367&version=00.01.005>`__,
+`Zhang et al., supplementary sections S2, S3.3 and S7 <https://doi.org/10.1007/s11367-021-01925-x>`__.
+
 The original Weber inventory does not contain the two FKM gasket waste
 entries. The later published CLIC engineering version (1388, 1.0.2)
 assigns both manufacturing losses to generic hazardous incineration

@@ -17079,6 +17079,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-48df3f130afafd5c", "3.10", 3, id="perovskite-first-row-ammonia"),
         pytest.param("bp-48df3f130afafd5c", "3.10", 4, id="perovskite-second-row-ammonia"),
         pytest.param("bp-782c14f0ae16e98d", "3.10", 1, id="xinjiang-cobalt-gas-supply"),
+        pytest.param("bp-c63a1747fd444679", "3.10", 0, id="xinjiang-cobalt-cmc-powder"),
         pytest.param("bp-8be1ae15c0ed8dc7", "3.12", 1, id="methyl-viologen-inert-landfill"),
         pytest.param("bp-5df95a4dc7805fe3", "3.10", 0, id="zhangjiagang-active-peroxide"),
     ],
