@@ -3052,7 +3052,7 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
         audit.apply_reviewed_background_suppliers({rid: row}, proof, provider)
 
 
-def test_eucalyptus_enzyme_dose_correction_does_not_approve_a_supplier():
+def test_eucalyptus_enzyme_dose_correction_requires_the_exact_archived_exchange():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
@@ -3064,9 +3064,6 @@ def test_eucalyptus_enzyme_dose_correction_does_not_approve_a_supplier():
     assert review["corrected_amount"] == 0.3741
     identity = tuple(review["archived_identity"])
     profile = audit.TechnosphereProfile("ecoinvent", "3.8", "cutoff")
-    resource = audit.load_uvek_technosphere_resource()
-    decisions = audit.load_uvek_quality_review()["decisions"]
-    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[identity])[identity]
     for link in review["links"]:
         assert tuple(link["supplier_identity"]) == identity
         demand = {
@@ -3092,9 +3089,48 @@ def test_eucalyptus_enzyme_dose_correction_does_not_approve_a_supplier():
         assert not reviewed_exchange_edits(
             {**dataset, "exchanges": [demand], "code": "different-clic-record"}, profile
         )
+
+
+def test_eucalyptus_cellulase_uses_only_upstream_materials_for_the_corrected_wet_doses():
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    rule_id = "bp-f6d6c184410ec22b"
+    decision = decisions[rule_id]
+    source = ("market for enzymes", "enzymes", "GLO", "kilogram")
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    recipe_id = "clic-eucalyptus-integrated-cellulase-materials"
+    recipe = resource["recipes"][recipe_id]
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert decision["confidence"] == "medium"
+    assert recipe["unit"] == "kilogram"
+    assert {(row["name"], row["type"]) for row in recipe["inputs"]} == {
+        ("Maize starch, at plant", "technosphere"),
+        ("Ammonia, liquid, at regional storehouse", "technosphere"),
+        ("Sulphur dioxide, liquid, at plant", "technosphere"),
+    }
+    scopes = audit.reviewed_recipe_alternatives(decision)
+    assert len(scopes) == 2
+    for entry in scopes:
+        assert entry["recipe_id"] == recipe_id
+        (approved,) = entry["foregrounds"]
+        (runtime_code,) = entry["runtime_foreground_codes"]
+        demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
+        assert demand["amount"] == 0.3741
+        owner = {
+            **dict(zip(audit.FIELDS, approved["identity"], strict=True)),
+            "code": runtime_code,
+            "exchanges": [demand],
+        }
         assert audit.screen_uvek_supplier(
-            resource, candidates, decisions, set(), foreground=dataset, exchange=corrected
-        ) == ("reject", "bp-f6d6c184410ec22b")
+            resource, candidates, decisions, set(), foreground=owner, exchange=demand
+        ) == ("keep", rule_id)
+        for foreground, exchange in (
+            (owner, {**demand, "amount": 0.00037410000000000004}),
+            ({**owner, "code": "other"}, demand),
+        ):
+            assert audit.screen_uvek_supplier(
+                resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
+            ) == ("outside_foreground_scope", rule_id)
 
 
 def test_genesis_chlorine_split_uses_the_same_plant_gate_suppliers_in_audit_and_runtime():

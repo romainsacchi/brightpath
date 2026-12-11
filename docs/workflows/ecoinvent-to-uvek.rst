@@ -7889,21 +7889,24 @@ store 0.0003741 kilograms. BrightPath now corrects those exact
 exchanges to 0.3741 kilograms before background migration. The fix
 changes no other input, direct emission or carbon-capture exchange.
 
-The enzyme supplier is still blocked. Aden's activity and
-concentration assumptions support the scale of a liquid preparation
-but do not establish its protein content or exact activity. The
-eucalyptus study assigns internal electricity to both enzyme and
-ethanol production. The archive instead links a generic purchased
-enzyme and does not disaggregate the study's 4.2 kg of combined
-biogenic CO2. A replacement supplier must distinguish its energy
-and emissions from the burdens already counted at the plant.
-At the corrected dose, treating the existing helper as a separate
-purchase would add about 0.101 kWh and 0.0617 kg of biogenic CO2 per
-kilogram of ethanol. That CO2 amount is about 59% of the archived
-CCS variant's residual direct release. This comparison does not
-establish whether the streams overlap.
+The two variants use a scoped helper for the upstream materials in
+liquid cellulase made on site. It provides a carbohydrate feed
+represented by native maize starch, plus ammonia and sulfur dioxide.
+The eucalyptus study uses electricity from process residues for both
+enzyme and ethanol production. The helper adds no separate grid
+electricity, plant water or direct biogenic CO2. It leaves the
+foreground's aggregate flows and the CCS variant's separately recorded
+electricity, capture and storage unchanged.
+
+The material amounts come from a public wet cellulase manufacturing
+analogue. The starch is an external-feed proxy, not evidence of the
+actual plant's feed or an updated carbon balance. Aden's design
+supports the order of magnitude of a liquid dose, not a measured
+protein concentration. These approvals do not cover separately
+purchased enzyme or the forest-residue records' protein-based demand.
 `González-García et al., Table 3 and section 2.4 <https://doi.org/10.1016/j.scitotenv.2012.07.044>`_,
 `Aden et al., Section II.3.2 and Appendix D stream 312 <https://doi.org/10.2172/15001119>`_,
+`Morales et al., supplementary Table S.6 <https://zenodo.org/records/4491825>`_,
 `CLIC eucalyptus ethanol inventory and compiler notes <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-eucalyptus/>`_.
 
 The two forest-ethanol inventories still need a cellulase supplier and a
