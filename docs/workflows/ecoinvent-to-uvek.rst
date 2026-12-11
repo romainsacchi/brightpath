@@ -22146,10 +22146,24 @@ freight saving. It is not a comparison of complete GPUs. The separate
 negative 0.747 g silver row uses the identical primary-silver workbook
 module under the printed wiring board correction. It now uses the same
 helper without changing its sign or combining it with the positive rows.
-The Zamak rows and the four rows described as potassium oxide do not
-inherit these elemental-metal approvals.
+The Zamak rows have separate material and casting approvals.
 `A100 source workbook, UPR rows 433, 646–664, 677–696, 709–727 and 742–762 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`__,
 `Empa, primary silver refinery inventories <https://www.empa.ch/documents/56122/458579/LCA-Mobilitaetsvergleich_Bericht.pdf/824aec56-3393-439e-8bc9-d1a365041e4d#page=162>`_.
+
+The four A100 potassium rows use elemental mass. In each component
+group, the workbook amounts for potassium, lithium and arsenic
+reproduce the laboratory concentrations on the same component mass.
+The potassium oxide module label therefore describes the model entry
+while the quantities count elemental potassium. BrightPath keeps the
+5% loss already applied in the workbook and retains the CLIC potassium
+hydroxide proxy. The existing UVEK regional supply receives 1.435 kg
+of active KOH per kilogram of recorded potassium. This medium-confidence
+approval covers only the four analytical corrections. The chemical forms
+actually used in component manufacturing are unspecified.
+`A100 source workbook, UPR rows 655, 686, 718 and 751 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`A100 laboratory elemental reports <https://github.com/sophia-falk/more-than-carbon/tree/37b2cc9c5f959004c693d042150107b099e5d8d5/data/TnD_Results>`_,
+`NIST potassium <https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440097>`_,
+`NIST potassium hydroxide <https://webbook.nist.gov/cgi/cbook.cgi?ID=C1310583>`_.
 
 The positive Zamak purchase has its own primary ZL3 ingot helper. The
 103 g purchase already includes the workbook's casing manufacturing
@@ -26626,9 +26640,9 @@ hydroxide supply. Their recorded kilograms count active reagent for uses
 including wafer cleaning, used-oil transesterification, alkaline
 electrolysis and electronics manufacture. UVEK models a European
 production and delivery mix. Keep the archived doses and separate water.
-The graphics-card exchange remains open because its note records a mass
-of potassium oxide. The Chinese titanium dioxide supply remains open
-pending evidence for the reagent source.
+The A100 analytical corrections use the same regional supply on their
+separately reviewed elemental potassium basis. The Chinese titanium
+dioxide supply remains open pending evidence for the reagent source.
 
 Nine further redox flow battery and Swedish metals inventories use the
 existing European sodium chloride powder process. Keep the recorded

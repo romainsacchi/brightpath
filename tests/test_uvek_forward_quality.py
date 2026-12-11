@@ -1266,6 +1266,32 @@ def test_corrected_eps_water_is_only_used_for_the_exact_clic_purchase(key, expec
         assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_a100_potassium_proxy_preserves_the_elemental_basis():
+    key = "bp-51fc380f01708bab"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    alternatives = uvek_quality.reviewed_native_alternatives(decision)
+    assert len(alternatives) == 4
+    (scope,) = alternatives[0]["foregrounds"]
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    purchases = [{**rule(key)["source"], **entry["exchange_match"], "type": "technosphere"} for entry in alternatives]
+    production = {**identity, "amount": 1, "type": "production"}
+    owner = {**identity, "code": scope["code"], "exchanges": [production, *purchases]}
+    doc = foreground().replace(data=[owner])
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    for exchange, purchase in zip(converted["exchanges"][1:], purchases, strict=True):
+        assert exchange["name"] == "Potassium hydroxide, at regional storage"
+        assert exchange["amount"] * (39.0983 / 56.1056) == pytest.approx(purchase["amount"])
+    unreviewed = {**owner, "exchanges": [production, {**purchases[0], "comment": None}, *purchases[1:]]}
+    blocked = execute_background_migration(doc.replace(data=[unreviewed]), TARGET, provider, policy)
+    assert not blocked.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_spiro_ometad_sodium_reuses_one_helper_for_two_exact_purchases():
     key = "bp-13ebb9a329ffeae6"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
