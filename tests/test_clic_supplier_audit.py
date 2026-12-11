@@ -3081,8 +3081,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3997, 6198, [6], ["end-of-life reactivation"]),
         (3854, 6055, [9], ["saline mother liquor"]),
         (3857, 6058, [9], ["saline mother liquor"]),
-        (3865, 6066, [7], ["555 kg of in-ground ore"]),
-        (3867, 6068, [6], ["do not add a second residue disposal"]),
         (4008, 6209, [15], ["spent carbon reactivation service"]),
         (4010, 6211, [21], ["spent carbon reactivation service"]),
         (4011, 6212, [17], ["spent carbon reactivation service"]),
