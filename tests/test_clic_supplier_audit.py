@@ -1130,6 +1130,17 @@ def test_qinghai_metabisulfite_reuses_clic_supplier_at_measured_gold_yield():
     assert not any(entry["consumer_id"] in {3849, 3852, 4452} for entry in reviewed_clic_market_links())
 
 
+def test_xinjiang_p204_reuses_only_the_exact_published_producer_link():
+    from brightpath.background.clic_preparation import reviewed_clic_market_links
+
+    (link,) = [entry for entry in reviewed_clic_market_links() if entry["consumer_id"] == 4447]
+    assert (link["consumer_publication"], link["exchange_index"], link["supplier_publication"]) == (6648, 27, 7029)
+    assert link["archived_amount"] == 0.6 / 1000
+    assert link["supplier_identity"] == ["p204 extractant production", "extractant, P204", "CN", "kilogram"]
+    assert link["use_published_producer"] is True
+    assert audit.matches_reviewed_clic_producer(tuple(link["archived_identity"]), tuple(link["supplier_identity"]))
+
+
 def test_clic_andrae_reuses_only_the_reviewed_reagent_purchases():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]

@@ -1333,6 +1333,20 @@ until the chemical form and mass basis are confirmed.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
 `TianGong transcription, input table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_.
 
+One of the four generic inorganic purchases in the Xinjiang inventory
+(4447) is P204, a solvent extractant. The TianGong reconstruction of
+the same study lists 0.6 kg of P204 per tonne of cobalt sulfate,
+matching exactly row 36 at 0.0006 kg per kilogram. The source
+describes P204 separately from P507 and from the kerosene carrier.
+BrightPath and Premise reuse the existing Chinese CLIC P204 producer
+for this one purchase at the same mass. The local grade, supplier
+and haul are unknown. Do not add dilution or approve the other
+three generic chemical links on this basis.
+`Zhang et al., supplementary sections 3.2–3.3 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc>`_,
+`TianGong, Xinjiang cobalt sulfate material inventory <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 36 <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
+`CLIC Chinese P204 production, version 1.0.0 <https://clic.psi.ch/datasets/p204-extractant-production/versions/1.0.0/>`_.
+
 The original Weber inventory does not contain the two FKM gasket waste
 entries. The later published CLIC engineering version (1388, 1.0.2)
 assigns both manufacturing losses to generic hazardous incineration

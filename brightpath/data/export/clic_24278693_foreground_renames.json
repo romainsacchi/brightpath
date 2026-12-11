@@ -4037,6 +4037,43 @@
       ]
     },
     {
+      "basis": "Zhang et al. identify P204 as di-(2-ethylhexyl)phosphoric acid and distinguish it from the separate P507 extraction stage and kerosene carrier. The TianGong reconstruction of the same Xinjiang study reports 0.6 kg of P204 per tonne of cobalt sulfate, matching only RAWCLIC row 36 among the four generic inorganic purchases. Replace only that purchase with the verified Chinese P204 producer. Keep its original mass and do not add kerosene or a dilution factor. The producer is a plant-gate proxy, not a verified supplier or delivery route.",
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01925-x/MediaObjects/11367_2021_1925_MOESM1_ESM.doc (Zhang et al., supplementary sections 3.2–3.3)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (Xinjiang inventory, distinct P204 and P507 inputs)",
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang, rows 35–37)",
+        "https://clic.psi.ch/datasets/p204-extractant-production/versions/1.0.0/ (published Chinese P204 production by kilogram)"
+      ],
+      "premise_runtime": true,
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 27,
+          "archived_identity": [
+            "market for chemical, inorganic",
+            "chemical, inorganic",
+            "GLO",
+            "kilogram"
+          ],
+          "archived_amount": 0.0006,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "supplier_id": 4828,
+          "supplier_publication": 7029,
+          "supplier_key": [
+            "clic-28271e41d145",
+            "rawclic-reviewed-0504"
+          ],
+          "supplier_identity": [
+            "p204 extractant production",
+            "extractant, P204",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
       "basis": "The Tongxiang workbook dose matches the historical sodium metabisulfite purchase relative to the separately recorded limestone. The plant assessment names sodium metabisulfite. The published disodium disulphite inventory supplies the same substance by kilogram and uses a generic global production model. Preserve the published reagent mass and the separate freight and solvent-extractant purchases.",
       "evidence": [
         "https://greet.anl.gov/files/update_cobalt (Dai et al., Table 4)",
