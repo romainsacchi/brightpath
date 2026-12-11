@@ -420317,14 +420317,95 @@
       }
     },
     "bp-9a996e41f1861c27": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "0f35b3774732e15e8daef332c71b07a9801e5955b3a7d6fd658d68d115916c63",
-      "reason": "The source supplies the KE consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "33fc87afed0207835662b8b6e869ccfa8f2a740b64cd966d77e88773870b25d2",
+      "reason": "The source supplies the KE consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.knbs.or.ke/wp-content/uploads/2023/09/2023-Economic-Survey.pdf#page=255 (Table 9.8)",
+            "https://annualreport.cma.or.ke/media/ENERGY%20AND%20PETROLEUM/Kenya%20Power%20%26%20Lighting%20Co%20Ltd/documents/2022.pdf#page=146 (binary and off-grid purchases)",
+            "https://wearevuka.com/wp-content/uploads/2025/06/14h45-James-Wahogo.pdf#page=5 (HVDC)",
+            "https://iec.go.ug/wp-content/uploads/2025/09/C-2022-MEMD-Statistical-Abstract.pdf#page=11 (Uganda)",
+            "https://cdm.unfccc.int/UserManagement/FileStorage/SC2ADPZ0N46L93F7KMGTRWIVHY1EU8#page=14 (Olkaria I)",
+            "https://cdm.unfccc.int/UserManagement/FileStorage/HQB9FGV1ZWNADJSM0L3684KYOT75RP#page=14 (Olkaria IV)",
+            "https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2026/Nyawir.pdf#page=3 (flash steam rates)",
+            "https://greenfund.rw/sites/default/files/2021-06/Finance%20Sector%20Working%20Paper%20-%20Rwanda%20Green%20Growth%20Strategy.pdf#page=56 (binary forecast)",
+            "https://doi.org/10.15121/1148839 (flash plant construction)",
+            "https://publications.anl.gov/anlpubs/2010/09/67933.pdf (drilling materials)",
+            "https://documents1.worldbank.org/curated/en/932731468048839074/pdf/E23370EA0V60P1030370Box345601B01PUBLIC1.pdf#page=124 (startup water)",
+            "https://www.mdpi.com/2225-1154/5/1/12 (Masinga evaporation)",
+            "https://www.epra.go.ke/wp-content/uploads/2023/01/Retail-electricity-Tariffs-Setting-Guidelines-2022_by-RO-06-Dec-2022.pdf#page=23 (HFO consumption)",
+            "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/energy-efficiency-for-affordability_3dde31d9/dc9f0a60-en.pdf#page=46 (4.74% technical transmission loss)",
+            "https://kcckp.go.ke/api/media/file/MTAR%202023%20-%202027%20Vol%20II%20-%20Final%20Edited%20_260224_161747.pdf#page=112 (14% technical-loss target)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 5.41160506267875e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "fcce6c4270a5c0724b97c479fb8cc7b5d788a9194c7d0d0cc25aa5de4cae42a8",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use KNBS 2022 supply shares directly, with Kenya Power's fiscal-year off-grid oil exclusion and Olkaria III binary share as proxies. Assume exports were proportional to the mix. Use the recorded Ethiopian HVDC transfer and represent the remaining imports by Uganda's 2022 generation mix; this is a border-split estimate, not an exact reconciliation. Use Olkaria I and IV monitored flash gases with KenGen steam rates. Represent binary emissions with a phase-two forecast as CO2-equivalent emitted as CO2, without inventing a methane split. Use independent Argonne flash construction as a bulk-material proxy for both geothermal types. Include an Olkaria startup water scenario and half of modelled Masinga evaporation, not a complete reservoir or geothermal water inventory. HFO use follows the tariff benchmark; oil stack emissions and sulfur are scenarios. Apply the reported technical transmission loss and use the 14% national technical-loss target as a distribution scenario, excluding commercial losses. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ke-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 9},"identity": ["market for electricity, high voltage","electricity, high voltage","KE","kilowatt hour"],"inventory_sha256": "ac439bb5123d568ac1717768189a41873a85625de2393f2e9c1d57f3ac3a819c","metadata_sha256": "ddecdd2396ca4ab368b5b1aaebe27a28a6a415ef75075e863534767d906da0f1","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "KE",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "ac439bb5123d568ac1717768189a41873a85625de2393f2e9c1d57f3ac3a819c",
+          "metadata_sha256": "ddecdd2396ca4ab368b5b1aaebe27a28a6a415ef75075e863534767d906da0f1",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -661287,14 +661368,95 @@
       }
     },
     "bp-f40025fb554339ca": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "1f126ad1507e06e49ef2de22d142b016e1c0aa9bbeb24bf70bf469ec9b3a43bd",
-      "reason": "The source supplies the KE consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "ada8f50ddab111cfbac9c197d54f3e2cd2fd00139df5974cbe3e07ebd3a813c2",
+      "reason": "The source supplies the KE consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.knbs.or.ke/wp-content/uploads/2023/09/2023-Economic-Survey.pdf#page=255 (Table 9.8)",
+            "https://annualreport.cma.or.ke/media/ENERGY%20AND%20PETROLEUM/Kenya%20Power%20%26%20Lighting%20Co%20Ltd/documents/2022.pdf#page=146 (binary and off-grid purchases)",
+            "https://wearevuka.com/wp-content/uploads/2025/06/14h45-James-Wahogo.pdf#page=5 (HVDC)",
+            "https://iec.go.ug/wp-content/uploads/2025/09/C-2022-MEMD-Statistical-Abstract.pdf#page=11 (Uganda)",
+            "https://cdm.unfccc.int/UserManagement/FileStorage/SC2ADPZ0N46L93F7KMGTRWIVHY1EU8#page=14 (Olkaria I)",
+            "https://cdm.unfccc.int/UserManagement/FileStorage/HQB9FGV1ZWNADJSM0L3684KYOT75RP#page=14 (Olkaria IV)",
+            "https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2026/Nyawir.pdf#page=3 (flash steam rates)",
+            "https://greenfund.rw/sites/default/files/2021-06/Finance%20Sector%20Working%20Paper%20-%20Rwanda%20Green%20Growth%20Strategy.pdf#page=56 (binary forecast)",
+            "https://doi.org/10.15121/1148839 (flash plant construction)",
+            "https://publications.anl.gov/anlpubs/2010/09/67933.pdf (drilling materials)",
+            "https://documents1.worldbank.org/curated/en/932731468048839074/pdf/E23370EA0V60P1030370Box345601B01PUBLIC1.pdf#page=124 (startup water)",
+            "https://www.mdpi.com/2225-1154/5/1/12 (Masinga evaporation)",
+            "https://www.epra.go.ke/wp-content/uploads/2023/01/Retail-electricity-Tariffs-Setting-Guidelines-2022_by-RO-06-Dec-2022.pdf#page=23 (HFO consumption)",
+            "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/energy-efficiency-for-affordability_3dde31d9/dc9f0a60-en.pdf#page=46 (4.74% technical transmission loss)",
+            "https://kcckp.go.ke/api/media/file/MTAR%202023%20-%202027%20Vol%20II%20-%20Final%20Edited%20_260224_161747.pdf#page=112 (14% technical-loss target)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 8.163014842487585e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "134e52f99029a6af2d26c67b721e50520b8f6137b2aff04f041e8a27e36af1f2",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use KNBS 2022 supply shares directly, with Kenya Power's fiscal-year off-grid oil exclusion and Olkaria III binary share as proxies. Assume exports were proportional to the mix. Use the recorded Ethiopian HVDC transfer and represent the remaining imports by Uganda's 2022 generation mix; this is a border-split estimate, not an exact reconciliation. Use Olkaria I and IV monitored flash gases with KenGen steam rates. Represent binary emissions with a phase-two forecast as CO2-equivalent emitted as CO2, without inventing a methane split. Use independent Argonne flash construction as a bulk-material proxy for both geothermal types. Include an Olkaria startup water scenario and half of modelled Masinga evaporation, not a complete reservoir or geothermal water inventory. HFO use follows the tariff benchmark; oil stack emissions and sulfur are scenarios. Apply the reported technical transmission loss and use the 14% national technical-loss target as a distribution scenario, excluding commercial losses. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-ke-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage","electricity, medium voltage","KE","kilowatt hour"],"inventory_sha256": "5f7dfef6ba86827d19a4e12319f1fa52b3b441c14b4388fd5bb02228f827e862","metadata_sha256": "f1c1b82cd9608780de0adc13e1581c718b8cb73797e663858805b7db327af7b3","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "KE",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "5f7dfef6ba86827d19a4e12319f1fa52b3b441c14b4388fd5bb02228f827e862",
+          "metadata_sha256": "f1c1b82cd9608780de0adc13e1581c718b8cb73797e663858805b7db327af7b3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9","metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b4b736a40f8b3d1ec46647ae25b80c8617c7eedc7f7f884a1021cfea84f4fba9",
+          "metadata_sha256": "96cfaeaca0a79a57472f5ce192b512b53ee844d3c1000a5f8cbde38267d0ad06",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

@@ -29765,6 +29765,15 @@ archived rail purchases are approved, at medium confidence.
 `World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
 `World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
 
+The two Kenyan rail exchanges use the 2022 grid mix. The model includes
+measured steam gases from the Olkaria flash plants and uses a separate
+emissions estimate for binary geothermal. It includes imports from
+Uganda and Ethiopia. The medium-voltage helper reuses high-voltage
+electricity and adds only the next delivery stage. The split between
+imports and some water and distribution estimates remain uncertain.
+Only the two archived rail purchases are approved, at medium
+confidence, with their original amounts unchanged.
+
 The Syria rail exchanges use 2022 domestic public generation and add
 Turkish imports only at medium voltage, where the northwest links
 operated. The country average does not imply that the northwest was

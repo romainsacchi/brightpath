@@ -19004,6 +19004,8 @@ def reviewed_clic_endpoints():
         ("bp-f1c7b653d5a7f72c", "medium", "GLO"),
         ("bp-20dbeca4b3db45cd", "high", "CH"),
         ("bp-b68f333b0eb9e6d6", "medium", "GLO"),
+        ("bp-9a996e41f1861c27", "high", "CH"),
+        ("bp-f40025fb554339ca", "medium", "CH"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23460,6 +23462,132 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_kenya_rail_grid():
+    """Represent the Kenyan interconnected grid, including Olkaria flash and binary generation."""
+    # KNBS calendar-year supply in GWh. Separately reported KPLC fiscal-year off-grid oil
+    # and binary purchases are the nearest available plant-level quantities.
+    hydro, oil, geothermal, bagasse, wind, solar = 3_039.9, 1_584.9 - 71, 5_517.5, 0.3, 2_143, 383.7
+    ethiopia, uganda = 7.5, 316 - 7.5
+    binary, flash = 976, geothermal - 976
+    high = 1 / (1 - 0.0474)
+    medium = ((1 / (1 - 0.14)) / high) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+    scale = high / fsum((hydro, oil, geothermal, bagasse, wind, solar, ethiopia, uganda))
+    # UNFCCC measured plant steam (tonnes) and non-condensable gas mass fractions.
+    monitoring = (
+        (6_878_921.66, 7.2, 0.0007975, 0.00001254),
+        (7_146_590.24, 7.2, 0.0009310, 0.00001249),
+        (9_182_533.45, 7.1, 0.0018591, 0.0000307),
+        (9_602_553.66, 7.1, 0.0032448, 0.0000109),
+    )
+    flash_mwh = fsum(steam / rate for steam, rate, _, _ in monitoring)
+    flash_co2 = fsum(steam * co2 for steam, _, co2, _ in monitoring) / flash_mwh
+    flash_ch4 = fsum(steam * ch4 for steam, _, _, ch4 in monitoring) / flash_mwh
+    # Annual projected phase-two carbon equivalent, represented as CO2 at 90% utilisation.
+    binary_co2 = 6_255 / (34.4 * 8_760 * 0.9)
+    oil_kg = oil * 0.21
+    oil_mj = oil_kg * 40.4
+    hydro_evap = scale * 240 * 0.5  # Masinga evaporation in million m³, half attributed to power
+    startup = scale * flash * 2_500 / (140_000 * 8_760 * 0.8)
+    ug_scale = scale * uganda / 100.1  # the reported rounded shares sum to 100.1%
+    geo_capital = scale * geothermal / (1_000 * 8_760 * 0.82 * 30)
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Electricity, high voltage, at grid", "ET", "kilowatt hour", scale * ethiopia),
+            (
+                "Electricity, hydropower, at run-of-river power plant with reservoir",
+                "RER",
+                "kilowatt hour",
+                ug_scale * 90.3,
+            ),
+            (
+                "Electricity, bagasse, sugarcane, at fermentation plant",
+                "BR",
+                "kilowatt hour",
+                scale * bagasse + ug_scale * 6.6,
+            ),
+            (
+                "Electricity, production mix photovoltaic, at plant",
+                "ZA",
+                "kilowatt hour",
+                scale * solar + ug_scale * 1.8,
+            ),
+            ("Electricity, oil, at power plant", "UCTE", "kilowatt hour", ug_scale * 1.4),
+            ("Electricity, at wind farm", "RER", "kilowatt hour", scale * wind),
+            ("Reservoir hydropower plant", "BR", "unit", scale * hydro * 8.888888889e-14),
+            ("Heavy fuel oil, at regional storage", "RER", "kilogram", scale * oil_kg),
+            ("Diesel-electric generating set production 10MW", "RER", "unit", scale * oil / (10_000 * 150_000)),
+            ("Concrete, normal, at plant", "CH", "cubic meter", geo_capital * 159_000 / 2_400),
+            ("Portland cement, strength class Z 42.5, at plant", "CH", "kilogram", geo_capital * 225_000),
+            ("Steel, low-alloyed, at plant", "RER", "kilogram", geo_capital * 285_700),
+            ("Copper, at regional storage", "RER", "kilogram", geo_capital * 170),
+            ("Bentonite, at processing", "DE", "kilogram", geo_capital * 77_000),
+            (
+                "Diesel, burned in building machine, with particle filter",
+                "GLO",
+                "megajoule",
+                geo_capital * 58_518 * 35.8,
+            ),
+        )
+    ]
+    air = ["air", "non-urban air or from high stacks"]
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, lake", ["natural resource", "in water"], "cubic meter", hydro_evap + startup),
+            ("Water", ["air"], "cubic meter", hydro_evap + startup),
+            ("Heat, waste", air, "megajoule", scale * (oil_mj - 3.6 * oil)),
+            (
+                "Carbon dioxide, fossil",
+                air,
+                "kilogram",
+                scale * (oil_mj * 0.0774 + flash * flash_co2 + binary * binary_co2),
+            ),
+            ("Methane, fossil", air, "kilogram", scale * (oil_mj * 3e-6 + flash * flash_ch4)),
+            ("Dinitrogen monoxide", air, "kilogram", scale * oil_mj * 0.6e-6),
+            ("Nitrogen oxides", air, "kilogram", scale * oil_mj * 1.5e-4),
+            ("Particulate Matter, < 2.5 um", air, "kilogram", scale * oil_mj * 2.5e-5),
+            ("Sulfur dioxide", air, "kilogram", scale * oil_kg * 2 * 0.012),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "KE",
+        "Kenya",
+        ("bp-9a996e41f1861c27", "bp-f40025fb554339ca"),
+        generation,
+        high,
+        medium,
+        "Use KNBS 2022 supply shares directly, with Kenya Power's fiscal-year off-grid oil exclusion "
+        "and Olkaria III binary share as proxies. Assume exports were proportional to the mix. Use "
+        "the recorded Ethiopian HVDC transfer and represent the remaining imports by Uganda's 2022 "
+        "generation mix; this is a border-split estimate, not an exact reconciliation. Use Olkaria I and IV "
+        "monitored flash gases with KenGen steam rates. Represent binary emissions with a phase-two "
+        "forecast as CO2-equivalent emitted as CO2, without inventing a methane split. Use independent "
+        "Argonne flash construction as a bulk-material proxy for both geothermal types. Include an "
+        "Olkaria startup water scenario and half of modelled Masinga evaporation, not a complete "
+        "reservoir or geothermal water inventory. HFO use follows the tariff benchmark; oil stack "
+        "emissions and sulfur are scenarios. Apply the reported technical transmission loss and use "
+        "the 14% national technical-loss target as a distribution scenario, excluding commercial losses.",
+        [
+            "https://www.knbs.or.ke/wp-content/uploads/2023/09/2023-Economic-Survey.pdf#page=255 (Table 9.8)",
+            "https://annualreport.cma.or.ke/media/ENERGY%20AND%20PETROLEUM/Kenya%20Power%20%26%20Lighting%20Co%20Ltd/documents/2022.pdf#page=146 (binary and off-grid purchases)",
+            "https://wearevuka.com/wp-content/uploads/2025/06/14h45-James-Wahogo.pdf#page=5 (HVDC)",
+            "https://iec.go.ug/wp-content/uploads/2025/09/C-2022-MEMD-Statistical-Abstract.pdf#page=11 (Uganda)",
+            "https://cdm.unfccc.int/UserManagement/FileStorage/SC2ADPZ0N46L93F7KMGTRWIVHY1EU8#page=14 (Olkaria I)",
+            "https://cdm.unfccc.int/UserManagement/FileStorage/HQB9FGV1ZWNADJSM0L3684KYOT75RP#page=14 (Olkaria IV)",
+            "https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2026/Nyawir.pdf#page=3 (flash steam rates)",
+            "https://greenfund.rw/sites/default/files/2021-06/Finance%20Sector%20Working%20Paper%20-%20Rwanda%20Green%20Growth%20Strategy.pdf#page=56 (binary forecast)",
+            "https://doi.org/10.15121/1148839 (flash plant construction)",
+            "https://publications.anl.gov/anlpubs/2010/09/67933.pdf (drilling materials)",
+            "https://documents1.worldbank.org/curated/en/932731468048839074/pdf/E23370EA0V60P1030370Box345601B01PUBLIC1.pdf#page=124 (startup water)",
+            "https://www.mdpi.com/2225-1154/5/1/12 (Masinga evaporation)",
+            "https://www.epra.go.ke/wp-content/uploads/2023/01/Retail-electricity-Tariffs-Setting-Guidelines-2022_by-RO-06-Dec-2022.pdf#page=23 (HFO consumption)",
+            "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/energy-efficiency-for-affordability_3dde31d9/dc9f0a60-en.pdf#page=46 (4.74% technical transmission loss)",
+            "https://kcckp.go.ke/api/media/file/MTAR%202023%20-%202027%20Vol%20II%20-%20Final%20Edited%20_260224_161747.pdf#page=112 (14% technical-loss target)",
+        ],
+    )
+
+
 def reviewed_syria_rail_grid():
     """Represent Syria's domestic grid and add the 66 kV Turkish links at medium voltage."""
     gross, gas_out, hydro, solar, turkey = 19_200, 7_700, 754, 103, 469.1  # GWh
@@ -26920,6 +27048,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_sudan_rail_grid(),
         **reviewed_yemen_rail_grid(),
         **reviewed_syria_rail_grid(),
+        **reviewed_kenya_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

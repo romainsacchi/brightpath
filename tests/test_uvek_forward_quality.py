@@ -9920,6 +9920,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_eritrea_rail_grid,
         reviewed_gabon_rail_grid,
         reviewed_jordan_rail_grid,
+        reviewed_kenya_rail_grid,
         reviewed_lebanon_rail_grid,
         reviewed_libya_rail_grid,
         reviewed_mauritius_rail_grid,
@@ -9941,6 +9942,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
     definitions = {
         **reviewed_rail_grid_pairs(),
         **reviewed_cyprus_rail_grid(),
+        **reviewed_kenya_rail_grid(),
         **reviewed_brunei_rail_grid(),
         **reviewed_cambodia_rail_grid(),
         **reviewed_cameroon_rail_grid(),
@@ -10041,6 +10043,16 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             assert water["Water, salt, ocean", ("natural resource", "in water")] == water["Water", ("water", "ocean")]
             assert water["Water, lake", ("natural resource", "in water")] > 0.05
             assert water["Water, well, in ground", ("natural resource", "in water")] > 0
+        elif recipe["location"] == "KE":
+            inputs = {x["name"]: x for x in recipe["inputs"]}
+            assert inputs["Electricity, high voltage, at grid"]["location"] == "ET"
+            assert inputs["Electricity, high voltage, at grid"]["amount"] == pytest.approx(
+                7.5 / (3_039.9 + 1_584.9 - 71 + 5_517.5 + 0.3 + 2_143 + 383.7 + 316) / 0.9526
+            )
+            oil = inputs["Heavy fuel oil, at regional storage"]["amount"]
+            assert 0.004 < inputs["Carbon dioxide, fossil"]["amount"] - oil * 40.4 * 0.0774 < 0.01
+            assert inputs["Methane, fossil"]["amount"] > 0.00004
+            assert inputs["Water, lake"]["amount"] == inputs["Water"]["amount"]
         elif recipe["location"] == "YE":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             assert inputs["Crude oil, at production onshore"] > 0
