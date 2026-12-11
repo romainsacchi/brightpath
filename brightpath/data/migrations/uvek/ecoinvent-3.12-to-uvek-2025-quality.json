@@ -369157,6 +369157,53 @@
         {"code": "d98a9b48b86c59a88c1b051075d089a8","identity": ["lithium hexafluorophosphate production, supply sensitivity, high case","lithium hexafluorophosphate","CN","kilogram"]
         }
       ],
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER, 0.Precursors, rows 232–236)",
+            "https://zenodo.org/records/24278693 (CLIC record 3829)",
+            "https://jxhg.ijournals.cn/jxhg/article/html/202409290747 (Table 3, sulfamic acid route)",
+            "Exact UVEK 2025 Chinese phosphorus pentachloride reference"
+          ],
+          "exchange_match": {
+            "amount": 1.00331987628866,
+            "comment": "Source 0.Precursors!A235; published amount 0.561458226804 kilogram. Published formula: =4.674*116.52/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "foregrounds": [
+            {
+              "code": "4ca387301b6c5dbe8dcb2938aeab4dad",
+              "identity": [
+                "dichlorosulfonimide production, synthesis route B",
+                "dichlorosulfonimide",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the existing Chinese plant-gate phosphorus pentachloride reference for the corrected mass of the same purchased reagent in BAT4EVER synthesis route B. The archived global market does not specify the country or separately quantify final delivery. The native plant is a production proxy and does not reproduce the original market sourcing, allocation or last delivery. Other reactants and the unresolved waste balance stay separate.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 3,
+              "production": 1,
+              "technosphere": 7
+            },
+            "identity": [
+              "Phosphorous pentachloride, at plant",
+              "Phosphorous pentachloride, at plant",
+              "CN",
+              "kilogram"
+            ],
+            "inventory_sha256": "1a94a0e7396e6a279d98ed33d1c04bacd65b1b2528e77ee62c9d76bc6083990e",
+            "metadata_sha256": "af335d4d9e4cac9a5c6d7701da4dc1c3d911333224011bd6cec23ab271c9d402",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
       "reason": "The sodium hexafluorophosphate workbook buys phosphorus pentachloride on the same mass basis as the lithium hexafluorophosphate inventory it adapts. The earlier inventory specifies Chinese plant-gate supply. Use the native Chinese plant as a proxy for the published global market. Preserve the reagent mass and the separately modelled freight and phosphorus trichloride. The native production route and allocation represent the UVEK model and exclude final delivery. The BAT4EVER lithium hexafluorophosphate cases match the phosphorus pentachloride charge in Notter et al. Table S10 and retain the published basis and separate emissions. Reuse the native Chinese plant-gate supplier specified by that model as a proxy for the archived global market. Native allocation and finished-product delivery differ from the source market.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for phosphorus pentachloride","phosphorus pentachloride","GLO","kilogram"],"inventory_sha256": "3f1307c86d74dfeebce679efad0140afb3e111b6d1caed1a7ec3fd865c8a8e65","metadata_sha256": "82d1824f12b4fb3640d4a6e0a6a257dad008d01cb6ec62abf3ad24e38ca424b5","reference_outputs": [[1.0,true]]

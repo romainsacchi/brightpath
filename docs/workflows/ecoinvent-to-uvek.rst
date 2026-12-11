@@ -11108,11 +11108,18 @@ for the ethylene carbonate route.
 `Chinese Academy of Sciences, Jiangsu demonstration <https://ilct.ipe.ac.cn/sysdt/201812/t20181226_10078.html>`_,
 `Tai'an plant assessment, sections 2.3.8 and 2.3.11 <https://sthjj.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=5f9d23084efb40a084196c71e027c68a.pdf>`_.
 
-The dichlorosulfonimide route B workbook calculates the phosphorus
-pentachloride amount with the molar mass of its separate chlorosulfonic
-acid input. The phosphorus pentachloride link needs the intended dose
-confirmed. The audit keeps the published amounts in these reviews.
-`BAT4EVER workbook, 6.Electrolyte rows 67–74, 126–133 and 176–183 and 0.Precursors rows 232–236 <https://zenodo.org/records/12724733>`_.
+For dichlorosulfonimide synthesis route B (CLIC 3829), the workbook gives
+phosphorus pentachloride a molar mass of 208.22 g/mol but uses the separate
+chlorosulfonic acid value of 116.52 g/mol in its amount formula. BrightPath
+corrects only that factor, from 0.56146 to 1.00332 kg per kg of product, and
+maps the corrected purchase to the native Chinese plant-gate supplier.
+This medium-confidence link covers the exact exchange, not other purchases
+from the global market. The supplier does not model final delivery. The
+separate hazardous-waste estimate uses the same erroneous quantity and
+does not establish a waste mass or treatment. It stays blocked rather than
+being recalculated as the difference. Chlorosulfonic acid is unchanged.
+`BAT4EVER workbook, 0.Precursors rows 232–237 <https://zenodo.org/records/12724733>`_,
+`Chen et al., Table 3, sulfamic-acid route <https://jxhg.ijournals.cn/jxhg/article/html/202409290747>`_.
 
 The N-vinylpyrrolidone inventory uses native acetylene at regional storage.
 The polyvinylpyrrolidone and peroxydisulfuric acid inventories retain their

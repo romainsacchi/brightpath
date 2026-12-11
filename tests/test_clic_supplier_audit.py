@@ -2556,6 +2556,57 @@ def test_beryllium_ore_haul_counts_the_full_payload_in_runtime():
     assert not prepare_clic_foregrounds([dataset], source)
 
 
+def test_route_b_corrects_only_the_pentachloride_and_leaves_the_waste_blocked():
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (purchase,) = [
+        review for review in proof["background_supplier_corrections"] if review["links"][0]["consumer_id"] == 3829
+    ]
+    (waste,) = [review for review in proof["open_supplier_intent_reviews"] if review["links"][0]["consumer_id"] == 3829]
+    link = purchase["links"][0]
+    assert (link["consumer_publication"], link["exchange_index"]) == (6030, 2)
+    assert waste["links"][0]["exchange_index"] == 4
+    owner = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    reference = {**identity, "type": "production", "amount": 1}
+    demands = []
+    for review in (purchase, waste):
+        record = review["links"][0]
+        demands.append(
+            {
+                **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+                "type": "technosphere",
+                "database": record["archived_database"],
+                "amount": record["archived_amount"],
+                "comment": record["archived_comment"],
+            }
+        )
+    reagent, disposal = demands
+    foreground = {**identity, "code": owner["code"], "exchanges": [reference, reagent]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    original = audit.document([foreground], context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    resolved = converted["exchanges"][1]
+    assert resolved["name"] == "Phosphorous pentachloride, at plant"
+    assert resolved["location"] == "CN"
+    assert resolved["amount"] == pytest.approx(4.674 * 208.22 / 1000 / 0.97)
+    assert original.data[0]["exchanges"][1] == reagent
+    assert reagent["amount"] == pytest.approx(4.674 * 116.52 / 1000 / 0.97)
+    wrong_owner = {**foreground, "code": "other-owner"}
+    assert not audit.execute_background_migration(
+        audit.document([wrong_owner], context), audit.TARGET, provider, audit.POLICY
+    ).succeeded
+    with_waste = {**foreground, "exchanges": [reference, reagent, disposal]}
+    (issue,) = reviewed_clic_exchange_blockers([with_waste], context.technosphere)
+    assert issue.path == "datasets[0].exchanges[2]"
+    assert issue.code == "migration.clic_supplier_intent_unresolved"
+    assert disposal["amount"] == -1.121
+
+
 def test_titania_sulfuric_acid_correction_preserves_the_two_water_purchases():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
