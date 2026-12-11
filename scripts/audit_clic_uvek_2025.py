@@ -1117,10 +1117,25 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
         catalog = provider.load_technosphere(source).identities
         runtime_edits = reviewed_exchange_edits(migration_snapshot(row), source, proof=proof)
         positions = set()
+        extra = []
         for correction in corrections:
             position = correction["exchange_index"]
             exchange = exchanges[position]
             original = tuple(correction["archived_identity"])
+            if "supplier_split" in correction:
+                edit = runtime_edits.get(position)
+                if (
+                    position in positions
+                    or original not in catalog
+                    or not edit
+                    or not isinstance(edit[0], tuple)
+                    or any(_identity(item) not in catalog for item in edit[0])
+                ):
+                    raise ValueError(f"Invalid supplier split for CLIC publication {row['id']}, exchange {position}.")
+                positions.add(position)
+                exchanges[position] = edit[0][0]
+                extra.extend(edit[0][1:])
+                continue
             if elementary := correction.get("elementary_flow"):
                 name, categories, unit = elementary
                 release = name, tuple(categories), unit
@@ -1171,7 +1186,7 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
             )
         revised[rid] = {
             **row,
-            "inventory_snapshot": {**snapshot, "exchanges": exchanges},
+            "inventory_snapshot": {**snapshot, "exchanges": exchanges + extra},
             "reviewed_background_supplier_corrections": corrections,
         }
     return revised

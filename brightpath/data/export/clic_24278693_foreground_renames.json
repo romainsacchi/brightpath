@@ -2,6 +2,64 @@
   "archive_sha256": "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6",
   "background_supplier_corrections": [
     {
+      "archived_amount": 1869.303677005729,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "market for chlorine, liquid",
+        "chlorine, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "links": [
+        {
+          "consumer_id": 4276,
+          "consumer_publication": 6477,
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "supplier_split": [
+            [
+              [
+                "market for chlorine, liquid",
+                "chlorine, liquid",
+                "RoW",
+                "kilogram"
+              ],
+              87.84303200572909
+            ],
+            [
+              [
+                "market for hydrochloric acid, without water, in 30% solution state",
+                "hydrochloric acid, without water, in 30% solution state",
+                "RER",
+                "kilogram"
+              ],
+              1781.460645
+            ]
+          ],
+          "archived_comment": "Input to graphene sulfur composite manufacture and germanium manufacture.",
+          "runtime_code_aliases": [
+            "clic-72bd1a0a41b948b59455ca512779a11b"
+          ]
+        }
+      ],
+      "basis": "Split the pooled demand using the two identical GENESIS workbook branches. Deng’s supporting information specifies the composite dose as active HCl by mass and models 30% aqueous acid at the plant. The GENESIS germanium worksheet explicitly uses estimated liquid chlorine for its chlorination proxy. Preserve the inventory’s modeled chlorine mass and its separate electricity. Do not infer hydrochloric acid for the germanium branch from the numerical dose alone.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4276, publication 6477, exchange 6)",
+        "https://zenodo.org/records/8250228 (parallel GENESIS medium-term GT-bat and PEMFC-bat workbooks, rows 15, 31, 60, 71 and 73)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., synthesis of GSC and Table S7)"
+      ]
+    },
+    {
       "archived_identity": [
         "market for phosphorus pentachloride",
         "phosphorus pentachloride",
@@ -11613,41 +11671,6 @@
       "evidence": [
         "https://zenodo.org/records/24278693 (record 4276)",
         "https://zenodo.org/records/8250228 (Battery Li-S rows 30 and 59–74)",
-        "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
-      ]
-    },
-    {
-      "archived_amount": 1869.303677005729,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for chlorine, liquid",
-        "chlorine, liquid",
-        "RoW",
-        "kilogram"
-      ],
-      "links": [
-        {
-          "consumer_id": 4276,
-          "consumer_publication": 6477,
-          "exchange_index": 6,
-          "runtime_owner": {
-            "code": "1e9c3eade50765b3a9238df8391883f7",
-            "identity": [
-              "battery pack production, lithium-sulfur, for regional aircraft",
-              "battery pack, lithium-sulfur, for regional aircraft",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input hydrochloric acid. The GENESIS workbook and the CLIC snapshot assign the same dose to chlorine, liquid. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it. The archived chlorine purchase also combines the separate dose for refining germanium. The refining dose matches four moles of HCl per mole of germanium on a pure mass basis. Check the refining chemistry and both acid quantity bases before combining or replacing these demands.",
-      "evidence": [
-        "https://zenodo.org/records/24278693 (record 4276)",
-        "https://zenodo.org/records/8250228 (Battery Li-S rows 31 and 59–74)",
         "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
         "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
       ]

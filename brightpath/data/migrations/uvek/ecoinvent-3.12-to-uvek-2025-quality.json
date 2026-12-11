@@ -400887,6 +400887,58 @@
       "disposition": "keep",
       "family": "CLIC regional hydrochloric acid",
       "fingerprint": "ff8b9ec5896700a644fc6b5fde430847472a656f5503f05fc23f34515bacb00b",
+      "native_alternative": {
+        "evidence": [
+          "https://zenodo.org/records/24278693 (CLIC 4276, publication 6477, exchange 6)",
+          "https://zenodo.org/records/8250228 (parallel GENESIS medium-term GT-bat and PEMFC-bat workbooks, rows 15, 31, 60, 71 and 73)",
+          "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., synthesis of GSC and Table S7)"
+        ],
+        "exchange_match": {
+          "amount": 1781.460645,
+          "comment": "Input to graphene sulfur composite manufacture and germanium manufacture."
+        },
+        "foregrounds": [
+          {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ]
+          },
+          {
+            "code": "clic-72bd1a0a41b948b59455ca512779a11b",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ]
+          }
+        ],
+        "reason": "Split the pooled demand using the two identical GENESIS workbook branches. Deng’s supporting information specifies the composite dose as active HCl by mass and models 30% aqueous acid at the plant. The GENESIS germanium worksheet explicitly uses estimated liquid chlorine for its chlorination proxy. Preserve the inventory’s modeled chlorine mass and its separate electricity. Do not infer hydrochloric acid for the germanium branch from the numerical dose alone. Restore the plant-gate acid boundary from the original composite study. Keep the kilograms of active HCl once. The native European mix models production and allocation with its own technology shares. No finished-acid freight is added.",
+        "target_witness": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Hydrochloric acid, 30% in H2O, at plant",
+            "Hydrochloric acid, 30% in H2O, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "5bf09c2abf0cc6f016914b03964ae13cdd1650de52d638921643ee684430f8d5",
+          "metadata_sha256": "107d7b144d4effb58e54c5a694dce49788b6de085b8f049229ac61fea7cbd51f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      },
       "reason": "Both references supply hydrochloric acid by kilogram of active HCl in a 30% aqueous solution. The native European production mix uses Mannheim and direct synthesis, with different treatment of industrial by-production. Use the European Product Environmental Footprint road, rail and barge scenario to deliver the full solution mass. This keeps the active chemical amount and includes the water once in transport. Exact grades, routes and shares vary.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 15},"identity": ["market for hydrochloric acid, without water, in 30% solution state","hydrochloric acid, without water, in 30% solution state","RER","kilogram"],"inventory_sha256": "d100bd29bf6e33ed64dfca521037df5758afc09fcffea6774d85101eb108720b","metadata_sha256": "d1d45b77e27817dc9239ebbc147fc6a1cf843ba82c51b8e2d12d16129ab8d635","reference_outputs": [[1.0,true]]
@@ -608306,6 +608358,59 @@
         {"evidence":["https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Table B-10 and water-treatment scope)","https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 17)","https://zenodo.org/records/24278693 (CLIC 4539, publication 6740, exchange 8)"],"exchange_match":{"amount":106.886608289716,"comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 17."},"fingerprint":"f450d868df91966fcb23489b6e075f4dd60e2f96d11a0959d79a29a8255e48ed","foregrounds":[{"code":"rawclic-reviewed-0215","identity":["mining, concentration, production and refining of gold","gold, refined","PE","kilogram"]}],"reason":"Ingwersen Table B-10 models chlorine for conventional process water treatment at Yanacocha. The workbook reproduces the two original chlorine masses with the same normalization, dividing by gold output and applying its stated allocation. The author uses a modeled chlorine dose for cyanide destruction, not a measured current disinfectant grade. Reuse the existing chlor-alkali and liquefaction recipe on this exact branch. It represents European plant-gate production, not contemporary Peruvian procurement, liquid-to-gas handling on site or a substitution of sodium hypochlorite. Preserve both recorded amounts and the separate treatment stages.","recipe_id":"clic-liquid-chlorine-europe-2016"},
         {"evidence":["https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Table B-11 and water-treatment scope)","https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 24)","https://zenodo.org/records/24278693 (CLIC 4539, publication 6740, exchange 15)"],"exchange_match":{"amount":190.93419771410802,"comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 24."},"fingerprint":"f450d868df91966fcb23489b6e075f4dd60e2f96d11a0959d79a29a8255e48ed","foregrounds":[{"code":"rawclic-reviewed-0215","identity":["mining, concentration, production and refining of gold","gold, refined","PE","kilogram"]}],"reason":"Ingwersen Table B-11 models chlorine for reverse-osmosis process water pretreatment at Yanacocha. The workbook reproduces the two original chlorine masses with the same normalization, dividing by gold output and applying its stated allocation. The author uses a modeled chlorine dose for cyanide destruction, not a measured current disinfectant grade. Reuse the existing chlor-alkali and liquefaction recipe on this exact branch. It represents European plant-gate production, not contemporary Peruvian procurement, liquid-to-gas handling on site or a substitution of sodium hypochlorite. Preserve both recorded amounts and the separate treatment stages.","recipe_id":"clic-liquid-chlorine-europe-2016"}
       ],
+      "native_alternative": {
+        "evidence": [
+          "https://zenodo.org/records/24278693 (CLIC 4276, publication 6477, exchange 6)",
+          "https://zenodo.org/records/8250228 (parallel GENESIS medium-term GT-bat and PEMFC-bat workbooks, rows 15, 31, 60, 71 and 73)",
+          "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., synthesis of GSC and Table S7)"
+        ],
+        "exchange_match": {
+          "amount": 87.84303200572909,
+          "comment": "Input to graphene sulfur composite manufacture and germanium manufacture."
+        },
+        "foregrounds": [
+          {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ]
+          },
+          {
+            "code": "clic-72bd1a0a41b948b59455ca512779a11b",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ]
+          }
+        ],
+        "reason": "Split the pooled demand using the two identical GENESIS workbook branches. Deng’s supporting information specifies the composite dose as active HCl by mass and models 30% aqueous acid at the plant. The GENESIS germanium worksheet explicitly uses estimated liquid chlorine for its chlorination proxy. Preserve the inventory’s modeled chlorine mass and its separate electricity. Do not infer hydrochloric acid for the germanium branch from the numerical dose alone. Reuse the native European bulk chlorine supply and liquefaction for the independently recorded germanium demand. It ends at the plant gate, uses European cell shares and allocation, and approximates unspecified original sourcing and delivery.",
+        "target_witness": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Chlorine, liquid, production mix, at plant",
+            "Chlorine, liquid, production mix, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "ad9583a6d573b876ba711aad699c4f771fc659cb404a37dae9a818f134393b95",
+          "metadata_sha256": "63a106c6808283b56bf6036bed81036a84d9d2a04c65427f4df67078085ad6d8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      },
       "reason": "The reviewed extractant, cobalt chloride, lithium salt and aluminium ingot inventories specify bulk liquid chlorine by mass. Use the existing European chlor-alkali capacity mix with native liquefaction. The foregrounds give no chlorine supplier or separate transport scenario. Preserve the total chlorine dose through the version split. A read-only screen found less than 5% contribution from final delivery in each EF 3.1 category for the rest-of-world market and for the combined legacy purchase after migration. The standalone US market has a higher delivery contribution. The plant-gate model uses its own cell technologies, electricity and co-product allocation, and omits final delivery. The nickel matte wastewater treatment workbook buys liquid chlorine by mass. The reviewed liquefied supply covers the two regional successors while retaining their combined mass. Bai et al. Table 1 reports liquid chlorine in GFEM refining on a mass basis. Reuse the existing plant-gate liquefied chlorine supply for this regional successor. Retain the full chlorine mass across the two migration branches. Cell technology, electricity and co-product assumptions follow the existing helper. No customer haul or in-plant evaporation is added.",
       "witnesses": {
         "source": {

@@ -16497,17 +16497,19 @@ Four inputs to the graphene-sulfur composite repeat the published
 quantities of graphene oxide, sodium thiosulfate, polyvinylpyrrolidone
 and hydrochloric acid in Deng et al. The GENESIS workbooks link those
 quantities to graphite, sodium sulfite, emulsion PVC and liquid chlorine.
-The emulsion PVC approval for the cathode is withdrawn. All four
-exchanges need confirmation of the intended chemicals and whether the
-recorded links are deliberate proxies. The liquid-chlorine row combines
-the composite dose and a separate germanium-refining dose. The refining
-quantity also matches the stoichiometric hydrochloric acid demand per
-kilogram of germanium. The US EPA describes both hydrochloric acid and
-chlorine routes. The intended refining route and both dose bases need
-verification before substituting the combined link.
+The emulsion PVC approval for the cathode is withdrawn. The graphite,
+sulfite and PVC links still need review. The liquid-chlorine row pools
+two separate workbook entries. Deng et al. use active hydrochloric
+acid in 30% solution for the composite, while the GENESIS germanium
+worksheet explicitly models liquid chlorine and records its electricity
+separately. The audit and runtime split the pooled entry into 1,781.46 kg
+of active acid and 87.84 kg of liquid chlorine per modelled pack, retaining
+the recorded total. Both use existing European plant-gate UVEK supplies.
+No finished-product freight is added. The chlorine link preserves the
+published germanium proxy and does not validate the underlying refining
+model or infer the route from acid stoichiometry.
 `GENESIS workbooks, Battery Li-S rows 28–31 and 59–74 <https://zenodo.org/records/8250228>`_,
-`Deng et al., graphene-sulfur composite, Table 2 and section 3.1 <https://doi.org/10.1016/j.jpowsour.2017.01.036>`_,
-`U.S. EPA, germanium process flow, Exhibit 3 <https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/part5.pdf>`_.
+`Deng et al., supplementary graphene-sulfur inventory, Table S7 <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_.
 
 The GENESIS operative equipment inventory also buys finished printed
 paper for manuals and specifies HFC-152a as its modelled fire-extinguisher

@@ -2463,6 +2463,60 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
         audit.apply_reviewed_background_suppliers({rid: row}, proof, provider)
 
 
+def test_genesis_chlorine_split_uses_the_same_plant_gate_suppliers_in_audit_and_runtime():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [r for r in proof["background_supplier_corrections"] if r["links"][0].get("supplier_split")]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    demand = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "amount": 1869.303677005729,
+        "type": "technosphere",
+        "database": link["archived_database"],
+        "comment": link["archived_comment"],
+    }
+    exchanges = [production] + [{}] * 5 + [demand, {}]
+    snapshot = {**identity, "code": owner["code"], "exchanges": exchanges}
+    row = {
+        "id": link["consumer_publication"],
+        "background_family": "ecoinvent",
+        "background_version": "3.12",
+        "background_system_model": "cutoff",
+        "biosphere_family": "ecoinvent",
+        "biosphere_version": "3.12",
+        "inventory_snapshot": snapshot,
+    }
+    provider = audit.PackageCatalogProvider()
+    revised = audit.apply_reviewed_background_suppliers(
+        {4276: row}, {"background_supplier_corrections": [review]}, provider
+    )[4276]["inventory_snapshot"]
+    source = audit.source_context(row)
+    runtime = {**deepcopy(snapshot), "code": link["runtime_code_aliases"][0]}
+    (change,) = prepare_clic_foregrounds([runtime], source.technosphere)
+    assert runtime["exchanges"] == revised["exchanges"]
+    assert exchanges[6] == demand and len(exchanges) == 8
+    assert revised["exchanges"][7] == exchanges[7]
+    assert list(change.details["split_amounts"]) == [87.84303200572909, 1781.460645]
+    assert not prepare_clic_foregrounds([runtime], source.technosphere)
+    for bad in ({"formula": "mass"}, {"uncertainty type": 2}, {"comment": "Another purchase"}):
+        changed = {**snapshot, "exchanges": [{**demand, **bad}]}
+        assert not reviewed_exchange_edits(changed, source.technosphere)
+    for data in (snapshot, {**snapshot, "code": runtime["code"]}):
+        values = [{**data, "exchanges": [production, demand]}]
+        result = audit.execute_background_migration(
+            audit.document(values, source), audit.TARGET, provider, audit.POLICY
+        )
+        assert result.succeeded, [issue.code for issue in result.report.issues]
+        assert [(e["name"], e["amount"]) for e in result.value.data[0]["exchanges"] if e["type"] == "technosphere"] == [
+            ("Chlorine, liquid, production mix, at plant", 87.84303200572909),
+            ("Hydrochloric acid, 30% in H2O, at plant", 1781.460645),
+        ]
+
+
 def test_magnetite_runtime_restores_gas_and_slag_stock_without_touching_coke_or_heat():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds
 
@@ -2713,6 +2767,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         2060,
         3822,
         3825,
+        3829,
         3861,
         3878,
         3884,
@@ -2727,6 +2782,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4193,
         4196,
         4242,
+        4276,
         4382,
         4392,
         4401,
@@ -2739,6 +2795,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4579,
         4627,
         4632,
+        4682,
         4684,
         4687,
         4923,
@@ -2750,7 +2807,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 122
+    assert len(reviews) == 125
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -2800,6 +2857,8 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
             if "corrected_amount" in review:
                 assert change.details["corrected_amount"] == expected_amount
             assert replacement["comment"] == exchange["comment"]
+        elif split := link.get("supplier_split"):
+            assert [(list(audit._identity(e)), e["amount"]) for e in dataset["exchanges"]] == [tuple(x) for x in split]
         else:
             assert dataset["exchanges"] == []
         assert not prepare_clic_foregrounds([dataset], source)
