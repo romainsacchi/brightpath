@@ -1163,6 +1163,27 @@ issue and retains the archived quantities.
 `BAT4EVER workbook, sheet 3.Anode materials, rows 213–214 <https://zenodo.org/records/12724732>`_,
 `Li et al., supporting information, tables S9 and S10 <https://doi.org/10.1021/es4037786>`_.
 
+Table S10 specifies five kilograms of 325-mesh silicon powder, reported
+as 99.99% pure, per kilogram of nanowire. A
+possible replacement for the upstream powder stage uses the UVEK
+modified-Siemens silicon plant and separate milling to the specified
+mesh. The plant provides chemically purified silicon, not the finished
+powder. Ordinary metallurgical-grade silicon and milled silica do not
+meet the reported specification. If a powder helper is approved, it
+must replace both the 6.25 kg of silica and the 350.2 kWh attributed to
+powder production, while retaining the separate 75 MJ of nanowire
+production electricity. Approving only the material would count the
+powder-production energy twice. In a partial UVEK-only comparison, the
+European and Chinese modified-Siemens candidates scored about 146 and
+260 kg CO₂-equivalent respectively for the five kilograms of silicon,
+before milling. The original silica-and-electricity proxy scored about
+112 kg CO₂-equivalent. The comparison does not include the downstream
+nanowire process. The production route and location therefore need
+review even if the powder milling electricity is small. The exact powder
+finishing inventory and paired replacement have not been verified.
+`Li et al., Tables S9 and S10 <https://doi.org/10.1021/es4037786.s002>`_,
+`Jungbluth et al., silicon purification, sections 5.2–5.4 <https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=43>`_.
+
 The nanowire inventory reuses the European UVEK hydrogen peroxide
 supply. The study gives the peroxide dose on a 100% active-mass basis
 and the BAT4EVER workbook carries the same mass into its supplier for
@@ -12620,12 +12641,25 @@ uses 3.74 cubic metres per kilogram in both routes. The archive scales
 that thousandfold error to 8.563 and 6.528 cubic metres per kilogram of
 refined nickel instead of about 0.00856 and 0.00653. In contrast, both
 workbooks convert the matte water withdrawal and mine wastewater from
-the same table correctly. The audit and conversion flag the two exact
-matte exchanges without changing the archived amounts. The mine and
-refining wastewater exchanges remain separate supplier questions.
-Correcting the volume will not establish the treatment route.
+the same table correctly. The audit and Premise conversion now divide
+only the two matte volumes by 1,000. The negative waste signs and the
+separate mine and refining exchanges are unchanged.
+
+Jinchuan's plant report distinguishes flash-furnace water neutralised
+for slag quenching, general production wastewater treated centrally for
+reuse, and acid-plant purification water sent to heavy-metal treatment.
+The study's single wastewater volume does not split those streams.
+The corrected quantities therefore remain outside generic municipal
+treatment approval until their treatment boundary can be established.
+The site's central reuse plant uses coagulation, flotation and filtration.
+The smelter acceptance report also records that some hazardous treatment
+sludge returns to the smelter charge. Neither source assigns the central
+plant's inputs or sludge quantities to the matte wastewater in Table S1.
 `Bai et al., supporting Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
-`RAWCLIC nickel workbook, PR6 and PR7, rows 29, 72 and 75 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC nickel workbook, PR6 and PR7, rows 29, 72 and 75 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Jinchuan nickel refining assessment, existing water routes <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=76>`_,
+`Jinchuan central reuse treatment, section 9.2.2.3 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=346>`_,
+`Chinese environment ministry, smelter acceptance report <https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201405/t20140515_275076.htm>`_.
 
 The Chinese Pidgeon and Brazilian Bolzano magnesium inventories (4675
 and 4678) both use calcium fluoride to prepare their reduction charge.
@@ -24090,6 +24124,56 @@ inside the alloy furnace.
 `TEMCO furnace trials, Table 2 and paste selection <https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf#page=3>`_,
 `European Commission non-ferrous metals BREF, Figure 8.7 and accompanying text <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=847>`_.
 
+The Norwegian Fiskaa plant is a closer production analogue than a baked
+anode inventory. It imports washed anthracite and finished coal-tar pitch,
+electrically calcines the anthracite, then mixes and casts the unbaked
+paste. Calciner exhaust is flared, while the warm pitch and casting lines
+have separate dust and aromatic-emission controls. Historical agency
+records confirm that Bell Bay imported ready-made paste from Norway, but
+do not establish that Fiskaa supplied the two archived purchases.
+`Norwegian Institute for Water Research, Fiskaa process description, Appendix A <https://niva.brage.unit.no/niva-xmlui/bitstream/handle/11250/212862/5042_200dpi.pdf?isAllowed=y&sequence=2#page=87>`_,
+`Tasmanian Department of Mines, 1988–89 annual report <https://www.mrt.tas.gov.au/mrtdoc/dominfo/download/AR1988_89/AR1988_89.pdf#page=28>`_.
+
+A published industrial calciner provides a screening basis for 1.263 kg
+of raw anthracite as fed and 1.053 kWh of electricity per kg of calcined product
+(1,200 kg feed, 950 kg product and 1,000 kW at steady operation). Applying
+the Bell Bay 75% recipe to that analogue gives 0.947 kg of anthracite as fed
+and 0.789 kWh of calcining electricity per kg of paste before mixing and
+delivery. These are not measured Norwegian amounts. The gas composition
+in the study was sampled before discharge and is not a post-flare
+emission inventory for Fiskaa. The Norwegian regulator also found that
+the plant could not substantiate its historical hourly carbon dioxide
+and nitrogen oxide factors. Do not treat these as verified emissions
+per kg or use the observed feed mass loss as a carbon loss.
+`Quintão et al., industrial calciner data, section 2.1 <https://doi.org/10.3389/fceng.2025.1695423>`_,
+`Norwegian regulator, Fiskaa inspection, observation 2 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=2011&companyID=6262&documentID=16441&documentType=K&epslanguage=no#page=3>`_.
+
+For the separate coal-tar binder stage, Danish reporting for the Nyborg
+tar refinery pairs air emissions with total saleable tar-product output.
+The 2022–2024 figures give a pooled screening intensity of 0.119 g of
+sulfur dioxide per kg of total tar products. This is a site-average
+check, not a pitch-only measurement. Local records confirm that the
+refinery also processes petroleum tar and sends chemically contaminated
+process water through onsite pretreatment before municipal treatment.
+Cooling water is handled separately. The existing raw coke-plant tar
+and a generic wastewater link would therefore not cover the binder
+boundary on their own. Keep the two paste exchanges blocked until the
+binder and calcining release inventories are reconciled with those
+process boundaries.
+`Danish Centre for Environment and Energy, tables 4.3.10 and 4.3.12 <https://dce.au.dk/fileadmin/dce.au.dk/Udgivelser/Videnskabelige_rapporter_700-800/SR704.pdf#page=371>`_,
+`Nyborg municipal review, sections 5–7 <https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf>`_.
+
+The public graphite study's workbook does not independently fill this
+gap. Its pitch sheet reuses the Oak Ridge feed and fuel balance and
+combines upstream coke manufacture, electricity, fuel and process
+emissions. Its mass-allocation formula also uses total coke-oven output
+as the denominator, rather than the outputs of the tar refinery. The
+Oak Ridge process-emission table it cites is based on a different
+coal-liquefaction route. Do not import either set of emissions into a
+conventional coke-tar binder helper.
+`Graphite study LCI workbook, sheet G1b <https://zenodo.org/records/21980586>`_,
+`Oak Ridge report, section 2.12 and Table 17 <https://info.ornl.gov/sites/publications/Files/Pub151996.pdf#page=40>`_.
+
 Both furnace electricity rows were recorded too low. The source gives
 2.4 MWh per tonne of ferromanganese and 4.0 MWh per tonne of
 silicomanganese, so their exact furnace exchanges use 2.4 and 4.0 kWh
@@ -26412,6 +26496,18 @@ the separate silver entry is not changed.
 `Published CLIC archive, records 342, 1362, 2246, 2247, 2977 and 3914 <https://zenodo.org/records/24278693>`_.
 `BAT4EVER workbook, 3.Anode materials rows 221–223 <https://zenodo.org/records/12724733>`_.
 
+The nanowire inventory (3914) also reuses the native hydrogen fluoride
+plant for its separate etching reagent. The original study records
+142 kg of hydrogen fluoride per kilogram of nanowire, and the BAT4EVER
+workbook carries that amount to the European reagent market. The
+conversion keeps the reported compound mass. The study describes a
+water-based bath but does not state the HF concentration for that row.
+This approval does not validate the laboratory dose or estimate dilution
+water. The UVEK reference ends at the plant gate and omits final delivery.
+It does not change the silver nitrate proxy or waste treatment.
+`Li et al., silicon nanowire preparation and Table S10 <https://doi.org/10.1021/es4037786.s002>`_,
+`BAT4EVER workbook, 3.Anode materials row 220 <https://zenodo.org/records/12724732>`_.
+
 The formulas in rows 222 and 223 describe one 1.2275 kg silver nitrate
 purchase, not two additional reagents. A Guangdong design assessment
 reports a separate balance for saleable silver nitrate, including silver,
@@ -26423,6 +26519,31 @@ abatement and wastewater or recovery before it can replace both proxy
 rows together. The independent 3.7 kg active nitric acid purchase in
 row 221 is outside that replacement.
 `Guangdong Jinding assessment, Tables 4.2-1, 4.2-2 and 4.2-19 and sections 4.1.9 and 4.4.1 <https://gdee.gd.gov.cn/attachment/0/361/361333/2954300.pdf>`_.
+
+The Changde design is a stronger source for the silver nitrate helper.
+Silver nitrate is its only saleable product, so the site's electricity
+does not need to be split between different products. Normalizing by the
+3,024 tonnes per year in the production table gives 0.635 kg of silver,
+0.483 kg of active nitric acid and 1.61 kWh of electricity per kilogram
+of product. The electricity includes onsite electric heating and effluent
+treatment. The design reports releases after air treatment, and sends
+pretreated water to a separate municipal plant. Do not add another
+onsite evaporator or count the municipal inlet as a direct release.
+`Changde silver nitrate assessment, sections 3.1 and 3.4 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf#page=33>`_.
+
+The largest waste stream is 0.119 kg of hazardous evaporation residue
+per kilogram of product. The report does not specify its dry mass or
+receiving facility. A separate Chinese acceptance report records waste
+salts of the same classification entering reinforced-concrete landfill
+cells with leachate collection. It does not identify the destination of
+the Changde waste. Four UVEK treatment scenarios changed each screened
+EF 3.1 result by less than 0.6% relative to the matched production inputs.
+That screen did not account for silver released by this particular
+residue. It does not justify treating it as ordinary potash tailings,
+incinerating it, or assuming zero releases from a deep salt mine. The
+paired silver and nitric-acid proxy rows remain blocked.
+`Changde assessment, Tables 3.4-8 and 3.4-10 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf#page=48>`_,
+`Guazhou rigid-landfill acceptance report, sections 3.2 and 4.1 and Table 9.1-1 <https://www.lzjhhp.com/Public/euploads/file/20220711/20220711110816_25107.pdf#page=102>`_.
 
 The same silicon nanowire inventory reuses native US corn ethanol
 for its recorded cleaning solvent. The lab study reports a 96% wash.
