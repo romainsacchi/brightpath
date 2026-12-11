@@ -22149,16 +22149,27 @@ and the dependent advanced high-strength steel inventory.
 `He et al., Table A1 and Figure A2 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx>`_,
 `CLIC steel production and refining <https://clic.psi.ch/datasets/steel-production-and-refining-2/>`_.
 
-CLIC record 4584 is a separate Shandong coke-production inventory. Its
-published RAWCLIC row 98 records 1.333 kg of generic hard coal per kilogram
-of coke, without a coking grade or preparation basis. The existing Chinese
-hard-coal approval covers thermal uses and the UVEK supply represents steam
-coal. UVEK's generic coke model shows that its database also uses an
-unspecified hard-coal mix for coke, but that model uses a different regional
-supply and does not establish the grade of this Shandong purchase. Keep this
-link blocked until its coking-coal grade and supply basis are documented. A
-helper would need those inputs and would otherwise invent a product mix.
-`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, activity row 98 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+CLIC record 4584 is a separate Shandong coke-production inventory.
+Ma et al. report 480 kg of blended coal for 360 kg of coke, which
+reproduces the RAWCLIC hard-coal purchase. The study does not identify
+the blend's grades or preparation. The existing UVEK Chinese steam-coal
+approval is for fuel, not this coke feedstock. UVEK's own coke model uses
+an unspecified hard-coal mix from a different region.
+
+Three other workbook purchases reproduce separate rows of Ma et al.'s
+inventory, but their supplier names do not follow from the source.
+The compressed-air volume assumes 9.5 kg/m³ for air that has no
+specified pressure or compressed share. The steam mass assumes liquid
+water density, but the paper does not say the reported cubic metres
+are liquid-water equivalent. The 0.3703 kg LPG purchase reproduces
+the reported output of 166.65 m³ of crude oil gas using an implied
+density of 0.8 kg/m³. The study lists that gas under products and
+lists blast-furnace gas and coke-oven gas separately as inputs.
+BrightPath blocks the three exact purchases without changing their
+published amounts. Confirm the air and steam units and the gas
+coproduct identity and allocation before choosing replacements.
+`Ma et al., supplementary Table S1, coking column <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 ``UVEK 2025 Hard coal coke, at plant (GLO)``.
 
 Five Chinese graphite and borate inventories use hard coal for heat. The

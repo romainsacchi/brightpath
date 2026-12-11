@@ -3746,6 +3746,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
         (4576, 6777, [13], ["upstream energy input"]),
+        (
+            4584,
+            6785,
+            [2, 3, 5],
+            ["800 kPa supply", "liquid water density", "product-to-purchase transposition"],
+        ),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4629, 6830, [6], ["equipment quantity before relinking"]),
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
