@@ -23661,13 +23661,39 @@ mineral resource use when compared with the recorded electricity demand.
 `RAWCLIC aluminium workbook, PR1–PR9 electrolysis rows <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Althaus et al., aluminium fluoride and cryolite, chapter 10 <https://www.academia.edu/36619766/Swiss_Centre_for_Life_Cycle_Inventories_Life_Cycle_Inventories_of_Chemicals>`_.
 
-The Zhejiang Xinhuan assessment gives a material balance for a
-commercial-grade magnesium fluoride line, including the saleable mass,
-water, wastewater and residual emissions. The line buys magnesium
-hydroxide, which also lacks a native UVEK 2025 supplier. A helper still
-needs that feedstock and the electricity and drying energy attributable
-to this line within the multi-product plant.
-`Zhejiang Xinhuan assessment, Tables 4.1-2 and 5.3-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf>`_.
+Two Chinese plant designs agree closely on the reactant masses per
+kilogram of saleable magnesium fluoride. Zhejiang Xinhuan reports
+0.644 kg of active hydrogen fluoride fed as a 40% solution and
+0.939 kg of magnesium hydroxide as charged. Pingquan reports 0.645 kg
+of anhydrous hydrogen fluoride and 0.941 kg of magnesium hydroxide.
+The water streams are not interchangeable. The more dilute Zhejiang
+process sends 1.44 kg of centrifuge liquid per kilogram of product
+to site pretreatment. Pingquan sends 0.402 kg of condensate to water
+treatment and reports evaporation separately. Neither pretreatment
+stream is a direct discharge. Use the reported finished product mass
+in the balances, not the theoretical output, and keep each plant's
+water and treatment boundary intact.
+`Zhejiang Xinhuan assessment, Table 5.3-4 and section 8.1.1 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=75>`__,
+`Pingquan assessment, Figure 3-26 and Table 3-57 <https://www.pingquan.gov.cn/main/file/uploads/file/20150703/1435894144326_%E5%B9%B3%E6%B3%89%E9%95%BF%E5%9F%8E%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B43.3%E4%B8%87%E5%90%A8%E9%AB%98%E7%BA%AF%E6%B0%9F%E7%9B%90%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=108>`__.
+
+Qinghai Western Magnesium provides a possible upstream supply of
+high-purity magnesium hydroxide, which lacks a native UVEK 2025
+supplier. Its brine process recycles ammonia, recovers calcium
+chloride and also makes magnesium oxide. This is not the same
+boundary as the CLIC neutralisation-grade hydroxide inventory.
+The 2020 Qinghai carbon audit verifies 77,419 MWh from company
+electricity bills. The main calculation uses 0.6671 tonnes of CO₂
+per MWh, reproducing its reported 51,646 tonnes of CO₂. The workshop
+annex repeats the entire company electricity volume but lists
+12,968 tonnes of CO₂, which is not consistent with its own factor
+of 0.6101 tonnes per MWh. The audit does not establish separate
+utilities by powder grade. Use the group total as a site-level
+comparison, not as high-purity product electricity or emissions.
+The aluminium exchange remains blocked pending a grade-matched
+hydroxide supply model and attributable fluoride finishing and
+waste-treatment inputs.
+`China environmental technology centre, Qinghai process and coproducts <https://www.ceett.org.cn/nowastecity/jscg/589802647334981.shtml>`__,
+`Qinghai Western Magnesium 2020 carbon audit, Tables 2-26, 2-41 and 2-63 <https://www.westmininggroup.com/tzgg/xxgk/202106/P020231108798391121096.pdf#page=27>`__.
 
 A Chinese patent describes commercial oxide- and carbonate-based
 magnesium fluoride routes as sources of aluminium-electrolysis additive.
