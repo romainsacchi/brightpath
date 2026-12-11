@@ -9933,6 +9933,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_republic_of_the_congo_rail_grid,
         reviewed_south_sudan_rail_grid,
         reviewed_sudan_rail_grid,
+        reviewed_syria_rail_grid,
         reviewed_yemen_rail_grid,
         reviewed_sri_lanka_rail_grid,
     )
@@ -9952,6 +9953,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_mongolia_rail_grid(),
         **reviewed_south_sudan_rail_grid(),
         **reviewed_sudan_rail_grid(),
+        **reviewed_syria_rail_grid(),
         **reviewed_yemen_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
@@ -9994,6 +9996,11 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
                 high, medium = (full ** (log(ratio) / base) for ratio in ratios[:2])
                 assert parent["amount"] + local == pytest.approx(medium)
                 assert local / medium == pytest.approx(18 / (2771 / high + 18))
+            elif recipe["location"] == "SY":
+                (imported,) = [x for x in recipe["inputs"] if x.get("unit") == "kilowatt hour"]
+                assert imported["location"] == "TR" and imported["name"] == "Electricity, medium voltage, at grid"
+                net_domestic = (19_200 * (1 - 2_292 / 20_062) - 361) * (1 - 0.06)
+                assert local / (parent["amount"] + local) == pytest.approx(469.1 / (net_domestic + 469.1))
             elif recipe["location"] == "KH":
                 high = 1 / (1 - 4.93 / 218.89)
                 medium = (1 / (1 - 0.0717)) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
@@ -10024,6 +10031,16 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             else:
                 assert parent["amount"] > 1
                 assert local == 0
+        elif recipe["location"] == "SY":
+            assert not any(x.get("location") == "TR" for x in recipe["inputs"])
+            water = {
+                (x["name"], tuple(x["categories"])): x["amount"]
+                for x in recipe["inputs"]
+                if x.get("type") == "biosphere" and x["name"].startswith("Water")
+            }
+            assert water["Water, salt, ocean", ("natural resource", "in water")] == water["Water", ("water", "ocean")]
+            assert water["Water, lake", ("natural resource", "in water")] > 0.05
+            assert water["Water, well, in ground", ("natural resource", "in water")] > 0
         elif recipe["location"] == "YE":
             inputs = {x["name"]: x["amount"] for x in recipe["inputs"] if x.get("type") == "technosphere"}
             assert inputs["Crude oil, at production onshore"] > 0

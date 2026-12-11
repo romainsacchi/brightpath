@@ -99855,14 +99855,92 @@
       }
     },
     "bp-20dbeca4b3db45cd": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "25b5c1f86ee99aaca059cbfecff18a35e6d95b87e2877e39fd16d7d7f806ab14",
-      "reason": "The source supplies the SY consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "89c4e13d176476cee45467394372000c5ef8c7e92deaf79f5d49d09cbb7e2b93",
+      "reason": "The source supplies the SY consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://english.enabbaladi.net/archives/2023/12/fuel-prices-in-syria-surged-by-over-200-in-2023/ (minister's 2022 power-station total)",
+            "https://www.iene.eu/media/Monthly_Analysis_No_426__December_2024-January_2025_.pdf#page=9 (IEA oil, gas and hydropower production estimates)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/prt.pdf#page=34 (UN exports, station use and reported fuel inputs)",
+            "https://www.teias.gov.tr/suriye (66 kV interconnections)",
+            "https://www.enerjiatlasi.com/elektrik-ithalat-ihracat (TEIAS 2022 exports to Syria, rounded 12.6%)",
+            "https://www.eib.org/files/pipeline/20080244_eia_en.pdf#page=103 (Deir Ali dry cooling and makeup)",
+            "https://documents1.worldbank.org/curated/en/757131468304868493/pdf/multi-page.pdf#page=16 (Mehardeh wet cooling towers)",
+            "https://www.jica.go.jp/english/activities/evaluation/oda_loan/post/n_files/1565395_03.pdf#page=11 (coastal Banias; inland dry gas cooling)",
+            "https://www.nrel.gov/docs/fy17osti/67067.pdf#page=50 (oil-steam thermal cooling benchmark)",
+            "https://www.academia.edu/101245668/Impacts_of_the_southeastern_Anatolia_Project_in_Turkey_on_the_performance_of_the_Tabqa_dam_and_hydropower_plant_in_Syria (Lake Assad evaporation)",
+            "https://eprints.soas.ac.uk/33577/1/11010336.pdf#page=138 (Tishrin reservoir area)",
+            "https://documents1.worldbank.org/curated/en/099061125140013933/pdf/BOSIB-6d8f7a5d-6bf0-4d8f-a33c-78cb2338ab7f.pdf#page=15 (physical grid-loss breakdown)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 8.418655222308803e-06,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "a0e7b66224bd0ed41ee5ee596c74bcd54d32f8b2ce4776bc64cdffeb419f7358",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the ministry's 2022 power-station total, cross-checked with public reporting, and the IEA-estimated gas generation. Use the UN residual oil and gas energy inputs, with an explicit efficiency scenario to infer distillate generation rather than including all private and captive fuel estimates. Remove estimated station use and recorded exports. Include metered Turkish imports into the separate northwest 66 kV systems only in the pooled medium-voltage supply. This does not imply a connection to the central Syrian grid or include later cross-border projects. Use native regional fuel supply and technology proxies. Separate coastal condenser water from inland wet towers and use Deir Ali's small service-water intake as the dry gas plant proxy. Cooling shares, sulfur and stack values are scenarios. Model local reservoir evaporation and area, with a 50% power share for the multipurpose reservoirs. Transmission and distribution use the World Bank's later physical-loss breakdown as a proxy, excluding commercial losses. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-sy-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 7},"identity": ["market for electricity, high voltage","electricity, high voltage","SY","kilowatt hour"],"inventory_sha256": "8e63fda52515e7ccdab3cfefab58ae3d6a96cd0701cb068dec9559c84985b74b","metadata_sha256": "e8eddd376494297f45af6a65a6bc975dd6901b53df3e3a3e323c2a326a6afc25","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "SY",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "8e63fda52515e7ccdab3cfefab58ae3d6a96cd0701cb068dec9559c84985b74b",
+          "metadata_sha256": "e8eddd376494297f45af6a65a6bc975dd6901b53df3e3a3e323c2a326a6afc25",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -494907,13 +494985,93 @@
       }
     },
     "bp-b68f333b0eb9e6d6": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "3e2779578ea19a5ea5df86d0d6df5b484e979a5811c3616786c3e005d0a14572",
-      "reason": "The source supplies the SY medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "51de564c667acc6fd9175ea64e88175dcbc24fac89dcad759b1f709e5cf831ee",
+      "reason": "The source supplies the SY medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://english.enabbaladi.net/archives/2023/12/fuel-prices-in-syria-surged-by-over-200-in-2023/ (minister's 2022 power-station total)",
+            "https://www.iene.eu/media/Monthly_Analysis_No_426__December_2024-January_2025_.pdf#page=9 (IEA oil, gas and hydropower production estimates)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/prt.pdf#page=34 (UN exports, station use and reported fuel inputs)",
+            "https://www.teias.gov.tr/suriye (66 kV interconnections)",
+            "https://www.enerjiatlasi.com/elektrik-ithalat-ihracat (TEIAS 2022 exports to Syria, rounded 12.6%)",
+            "https://www.eib.org/files/pipeline/20080244_eia_en.pdf#page=103 (Deir Ali dry cooling and makeup)",
+            "https://documents1.worldbank.org/curated/en/757131468304868493/pdf/multi-page.pdf#page=16 (Mehardeh wet cooling towers)",
+            "https://www.jica.go.jp/english/activities/evaluation/oda_loan/post/n_files/1565395_03.pdf#page=11 (coastal Banias; inland dry gas cooling)",
+            "https://www.nrel.gov/docs/fy17osti/67067.pdf#page=50 (oil-steam thermal cooling benchmark)",
+            "https://www.academia.edu/101245668/Impacts_of_the_southeastern_Anatolia_Project_in_Turkey_on_the_performance_of_the_Tabqa_dam_and_hydropower_plant_in_Syria (Lake Assad evaporation)",
+            "https://eprints.soas.ac.uk/33577/1/11010336.pdf#page=138 (Tishrin reservoir area)",
+            "https://documents1.worldbank.org/curated/en/099061125140013933/pdf/BOSIB-6d8f7a5d-6bf0-4d8f-a33c-78cb2338ab7f.pdf#page=15 (physical grid-loss breakdown)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.27672596763244e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "ea23dd0fcb39ca99634c3cacfa3de2048385d5fb22eeebf9d807786acdf2e6ae",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the ministry's 2022 power-station total, cross-checked with public reporting, and the IEA-estimated gas generation. Use the UN residual oil and gas energy inputs, with an explicit efficiency scenario to infer distillate generation rather than including all private and captive fuel estimates. Remove estimated station use and recorded exports. Include metered Turkish imports into the separate northwest 66 kV systems only in the pooled medium-voltage supply. This does not imply a connection to the central Syrian grid or include later cross-border projects. Use native regional fuel supply and technology proxies. Separate coastal condenser water from inland wet towers and use Deir Ali's small service-water intake as the dry gas plant proxy. Cooling shares, sulfur and stack values are scenarios. Model local reservoir evaporation and area, with a 50% power share for the multipurpose reservoirs. Transmission and distribution use the World Bank's later physical-loss breakdown as a proxy, excluding commercial losses. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-sy-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","SY","kilowatt hour"],"inventory_sha256":"19c0602c80db4e4d5de7eaf3cd8fbd9df67d4397f8b193c1a0d0c5d4719222d3","metadata_sha256":"2c196397472592aa919222036e31bf33653510bd1874b8e6a2f93eea6463a6e4","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "SY",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "19c0602c80db4e4d5de7eaf3cd8fbd9df67d4397f8b193c1a0d0c5d4719222d3",
+          "metadata_sha256": "2c196397472592aa919222036e31bf33653510bd1874b8e6a2f93eea6463a6e4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-b69cce634e2b2765": {

@@ -19002,6 +19002,8 @@ def reviewed_clic_endpoints():
         ("bp-7b5fb8000198589b", "medium", "CH"),
         ("bp-58610171f8590299", "high", "CH"),
         ("bp-f1c7b653d5a7f72c", "medium", "GLO"),
+        ("bp-20dbeca4b3db45cd", "high", "CH"),
+        ("bp-b68f333b0eb9e6d6", "medium", "GLO"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23458,6 +23460,132 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_syria_rail_grid():
+    """Represent Syria's domestic grid and add the 66 kV Turkish links at medium voltage."""
+    gross, gas_out, hydro, solar, turkey = 19_200, 7_700, 754, 103, 469.1  # GWh
+    oil_out = gross - gas_out - hydro - solar
+    # Keep the IEA gas share and the ministry's total. The UN oil inputs cover a wider
+    # boundary, so do not load the entire gas-diesel estimate into public electricity.
+    hfo_tj, gas_tj = 69_407, 83_300
+    hfo_gross = hfo_tj * 0.33 / 3.6
+    distillate_tj = (oil_out - hfo_gross) * 3.6 / 0.36
+    net_thermal = 1 - (2_292 / 20_062) * gross / (gas_out + oil_out)
+    public = (gas_out + oil_out) * net_thermal + hydro + solar
+    # Subtract the reported aggregate exports proportionally, without assigning them to a fuel.
+    keep = 1 - 361 / public
+    sent_out = public * keep
+    high = 1 / (1 - 0.06)
+    medium = (1 / (1 - 0.11)) ** (log(1.01522210275198) / log(1.01522210275198 * 1.08932766403119))
+    scale = high * keep / sent_out
+    hfo, gas = scale * hfo_tj, scale * gas_tj
+    hfo_kwh, gas_kwh = scale * net_thermal * hfo_gross, scale * net_thermal * gas_out
+    # Coastal Banias and wet-tower Mehardeh are scenario shares within steam. Dry
+    # towers are documented at inland al-Zara and Tishreen, and at major gas plants.
+    sea = hfo_kwh * 0.25 * 35_000 * 3.785411784e-6
+    wet_withdraw, wet_evap = (hfo_kwh * 0.25 * gallons * 3.785411784e-6 for gallons in (1_203, 826))
+    sea_heat = sea * 4 * 5
+    dry_makeup = gas_kwh * 32 / 698_000
+    # Tabqa's 1.5 billion m³/year and 640 km² are screening averages. Apply that
+    # depth to Tishrin and attribute half of both reservoirs to power in this scenario.
+    area = (640 + 166) * 0.5
+    evap = scale * area * 1_500 / 640
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Natural gas, at production onshore", "IQ", "cubic meter", gas / 36),
+            ("Heavy fuel oil, at regional storage", "RER", "kilogram", hfo / 40.4),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", scale * distillate_tj),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", gas_kwh / (400_000 * 150_000)),
+            ("Oil power plant 500MW", "RER", "unit", hfo_kwh / (500_000 * 150_000)),
+            ("Reservoir hydropower plant", "BR", "unit", scale * hydro * 8.888888889e-14),
+            ("Electricity, production mix photovoltaic, at plant", "IL", "kilowatt hour", scale * solar),
+        )
+    ]
+    generation += _rail_gas_stack(gas)
+    air = ["air", "non-urban air or from high stacks"]
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Water, lake", ["natural resource", "in water"], "cubic meter", evap),
+            ("Water, river", ["natural resource", "in water"], "cubic meter", wet_withdraw),
+            ("Water, well, in ground", ["natural resource", "in water"], "cubic meter", dry_makeup),
+            ("Water", ["water", "surface water"], "cubic meter", wet_withdraw - wet_evap),
+            ("Water", ["air"], "cubic meter", evap + wet_evap),
+            ("Water, salt, ocean", ["natural resource", "in water"], "cubic meter", sea),
+            ("Water", ["water", "ocean"], "cubic meter", sea),
+            ("Occupation, lake, artificial", ["natural resource", "land"], "square meter-year", scale * area),
+            ("Heat, waste", ["water", "ocean"], "megajoule", sea_heat),
+            ("Heat, waste", air, "megajoule", gas + hfo - 3.6 * (gas_kwh + hfo_kwh) - sea_heat),
+            *(
+                (name, air, "kilogram", amount)
+                for name, amount in (
+                    ("Carbon dioxide, fossil", hfo * 0.0774),
+                    ("Methane, fossil", hfo * 3e-6),
+                    ("Dinitrogen monoxide", hfo * 0.6e-6),
+                    ("Nitrogen oxides", hfo * 1.5e-4),
+                    ("Particulate Matter, < 2.5 um", hfo * 2.5e-5),
+                    ("Sulfur dioxide", hfo / 40.4 * 2 * 0.02),
+                    ("Carbon dioxide, from soil or biomass stock", scale * hydro * 0.03085106322),
+                    ("Methane, non-fossil", scale * hydro * 0.000556068375),
+                )
+            ),
+        )
+    ]
+    rules = ("bp-20dbeca4b3db45cd", "bp-b68f333b0eb9e6d6")
+    alternatives = _rail_grid_alternatives(
+        "SY",
+        "Syria",
+        rules,
+        generation,
+        high,
+        medium,
+        "Use the ministry's 2022 power-station total, cross-checked with public reporting, and the IEA-estimated "
+        "gas generation. Use the UN residual oil and gas energy inputs, with an explicit efficiency scenario "
+        "to infer distillate generation rather than including all private and captive fuel estimates. "
+        "Remove estimated station use and recorded exports. Include metered Turkish imports into the "
+        "separate northwest 66 kV systems only in the pooled medium-voltage supply. This does not imply "
+        "a connection to the central Syrian grid or include later cross-border projects. Use native regional "
+        "fuel supply and technology proxies. Separate coastal condenser water from inland wet towers "
+        "and use Deir Ali's small service-water intake as the dry gas plant proxy. Cooling shares, "
+        "sulfur and stack values are scenarios. Model local reservoir evaporation and area, with a "
+        "50% power share for the multipurpose reservoirs. Transmission and distribution use the "
+        "World Bank's later physical-loss breakdown as a proxy, excluding commercial losses.",
+        [
+            "https://english.enabbaladi.net/archives/2023/12/fuel-prices-in-syria-surged-by-over-200-in-2023/ "
+            "(minister's 2022 power-station total)",
+            "https://www.iene.eu/media/Monthly_Analysis_No_426__December_2024-January_2025_.pdf#page=9 "
+            "(IEA oil, gas and hydropower production estimates)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/prt.pdf#page=34 "
+            "(UN exports, station use and reported fuel inputs)",
+            "https://www.teias.gov.tr/suriye (66 kV interconnections)",
+            "https://www.enerjiatlasi.com/elektrik-ithalat-ihracat (TEIAS 2022 exports to Syria, rounded 12.6%)",
+            "https://www.eib.org/files/pipeline/20080244_eia_en.pdf#page=103 (Deir Ali dry cooling and makeup)",
+            "https://documents1.worldbank.org/curated/en/757131468304868493/pdf/multi-page.pdf#page=16 "
+            "(Mehardeh wet cooling towers)",
+            "https://www.jica.go.jp/english/activities/evaluation/oda_loan/post/n_files/1565395_03.pdf#page=11 "
+            "(coastal Banias; inland dry gas cooling)",
+            "https://www.nrel.gov/docs/fy17osti/67067.pdf#page=50 (oil-steam thermal cooling benchmark)",
+            "https://www.academia.edu/101245668/Impacts_of_the_southeastern_Anatolia_Project_in_Turkey_on_the"
+            "_performance_of_the_Tabqa_dam_and_hydropower_plant_in_Syria (Lake Assad evaporation)",
+            "https://eprints.soas.ac.uk/33577/1/11010336.pdf#page=138 (Tishrin reservoir area)",
+            "https://documents1.worldbank.org/curated/en/099061125140013933/pdf/"
+            "BOSIB-6d8f7a5d-6bf0-4d8f-a33c-78cb2338ab7f.pdf#page=15 (physical grid-loss breakdown)",
+        ],
+    )
+    domestic = sent_out / high
+    available = domestic + turkey
+    alternatives[rules[1], 2681]["recipe"]["inputs"] = [
+        {"recipe": alternatives[rules[0], 2681]["recipe_id"], "amount": medium * domestic / available},
+        {
+            **_native("Electricity, medium voltage, at grid", "TR", "kilowatt hour"),
+            "type": "technosphere",
+            "amount": medium * turkey / available,
+        },
+        *_rail_delivery_stage("medium", medium),
+    ]
+    return alternatives
+
+
 def reviewed_yemen_rail_grid():
     """Represent utility supply separately from Yemen's large off-grid solar and diesel supply."""
     # PEC 2022 sent-out balance (GWh). Use adjacent-year dispatch for the established
@@ -26791,6 +26919,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_south_sudan_rail_grid(),
         **reviewed_sudan_rail_grid(),
         **reviewed_yemen_rail_grid(),
+        **reviewed_syria_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

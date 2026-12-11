@@ -29765,6 +29765,14 @@ archived rail purchases are approved, at medium confidence.
 `World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
 `World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
 
+The Syria rail exchanges use 2022 domestic public generation and add
+Turkish imports only at medium voltage, where the northwest links
+operated. The country average does not imply that the northwest was
+connected to the central Syrian grid. Reservoir evaporation, coastal
+condensers and inland cooling are modelled separately. The division of
+reservoir losses among shared uses and the plant cooling shares are
+estimates. The two approvals keep the archived amounts unchanged.
+
 The Yemen rail exchanges use the 2022 Public Electricity Corporation
 total for electricity sent to the grid. The mix uses adjacent-year Aden
 plant records to distinguish diesel, residual fuel oil and the crude oil
