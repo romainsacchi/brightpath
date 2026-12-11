@@ -17980,6 +17980,38 @@ links, including three inputs to 8-hydroxyquinoline production.
 `FOEN ICT inventories, sections 8.5.12 and 8.5.14 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_,
 `US EPA historical desktop display inventory <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100M8XQ.TXT>`_.
 
+The original 8-hydroxyquinoline inventory (4055) confirms three
+separate chemical inputs on a 0.8 kg output basis. UVEK has no
+exact supplier for any of the three. Do not substitute a generic
+chemical or change the recorded output and input quantities.
+
+The Environmental Genome acrolein inventory gives a product and
+utility balance for the isolated chemical. A partial UVEK-only
+screen of feedstock, electricity and heat gives 2.72–3.07 kg
+CO₂-eq per kilogram of commercial output, depending on assumed
+heat recovery. The range excludes auxiliaries, waste treatment,
+process releases, delivery and allocation to the two acid
+coproducts. The reported gaseous acrolein loss is about sixteen
+times the historical U.S. EPA estimate for releases from isolated
+production. These are different boundaries, not two interchangeable
+emission factors. A helper needs an explicit treatment boundary and
+an allocation basis for the recovered products.
+
+The Ningxia plant report confirms separate ortho-nitrophenol and
+ortho-aminophenol lines and shows where they share waste treatment.
+Two sections report different amounts of ortho-nitrophenol sent to
+the aminophenol line. Dividing either by the stated product capacity
+gives about 1.18–1.21 kg per kilogram, below the 1.27 kg minimum
+for pure compounds. Do not use these capacity figures as a process
+yield. The report gives a shared stack measurement, not emissions
+per product, and UVEK also lacks the specified nitrophenol
+precursor. Keep both links open pending a consistent production,
+purity and treatment basis.
+`SHIFT6m original LP:8-hydroquinoline process <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`Environmental Genome, acrolein inventory summary <https://environmentalgenome.org/wp-content/uploads/2017/09/ES_V4_Acrolein-from-propylene_2016-09-01_15-09.pdf#page=6>`_,
+`U.S. EPA, historic acrolein production releases, Table 2-6 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100C0J5.TXT>`_,
+`Ningxia Huayu, production capacity and stack monitoring, pages 93, 95, 102, 126 and 175 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%AD%E5%8D%AB%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E2023%E5%B9%B49%E6%9C%8819%E6%97%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E7%9A%84%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_376477226_239658643.pdf#page=93>`_.
+
 The deionised-water market for Europe outside Switzerland passes through
 production by ion exchange. The native Swiss plant supplies the same water
 grade by kilogram and uses European tap water. Its electricity demand,
