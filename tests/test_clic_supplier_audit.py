@@ -3653,6 +3653,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ]
         ],
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
+        (4541, 6742, [10], ["Confirm the exact stage"]),
+        (4925, 7126, [10], ["Confirm the exact stage"]),
+        (4940, 7141, [10], ["Confirm the exact stage"]),
+        (4956, 7157, [10], ["Confirm the exact stage"]),
         (
             4501,
             6702,

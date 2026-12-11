@@ -12328,7 +12328,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "All four RAWCLIC refiners send the same allocated Kaldo furnace residue to the copper slag market, which includes landfill treatment. The source process describes this slag as a furnace output without a receiving treatment. Tongling's reported 2021 copper production and national rank match the source description. Its Jinlong site reports returning Kaldo slag to the smelter for metal recovery after previously selling it. The site that supplied the inventory and the fate of this particular output are unspecified. Confirm whether the foreground intentionally assumes landfill or should represent a recovery handoff before choosing a UVEK service.",
+      "basis": "All four RAWCLIC refiners send the same allocated Kaldo furnace residue to the copper slag market, which includes landfill treatment. The source process describes this slag as a furnace output without a receiving treatment. Tongling's reported 2021 copper production and national rank match the source description. Its Jinlong site reports returning Kaldo slag to the smelter for metal recovery; a 2019 operating account separately identifies recovery from gold-bearing crude lead made from its smelting slag. Its Jinguan site's expansion notice identifies reuse of slag-beneficiation tailings but does not identify the destination of the inventoried raw slag. Published Kaldo operating data distinguish first-stage reduction slag, converter slag, refining slag and the tail slag left after metal recovery. They are not interchangeable. Confirm the exact stage and whether the foreground intentionally assumes landfill or should represent a recovery handoff before choosing a UVEK service.",
       "links": [
         {
           "consumer_id": 4541,
@@ -12404,7 +12404,10 @@
         "https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde@01.01.001 (technology and geographic context)",
         "https://static.cninfo.com.cn/finalpage/2022-04-20/1212973590.PDF (Tongling 2021 cathode production)",
         "https://gxj.tl.gov.cn/tlsjjhxxhj/bmxx11/pc/content/content_1718903075789471744.html (Tongling 2021 national ranking)",
-        "https://www.cnmn.com.cn/ShowNews1.aspx?id=387864 (Jinlong's return of Kaldo furnace slag to the smelter)"
+        "https://www.cnmn.com.cn/ShowNews1.aspx?id=387864 (Jinlong's return of Kaldo furnace slag to the smelter)",
+        "https://yq.cnmn.com.cn/bao/qiyebao/tongling/4725/4.pdf#page=1 (Jinlong's 2019 improvement project for gold-bearing crude lead from Kaldo smelting slag)",
+        "https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/pc/content/content_1926072148369924096.html (Jinguan's expansion notice, reuse of slag-beneficiation tailings, not a destination for the source raw slag)",
+        "https://enfijournals.enfi.com.cn/zgysyj/article/pdf/20230205#page=2 (Zong et al., Figure 1 and section 2.1, four distinct slag streams)"
       ]
     },
     {

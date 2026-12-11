@@ -23403,9 +23403,21 @@ no basis for assigning the inventoried slag to one of those plants.
 Jinlong's published patent describes a recovery route for a lead- and
 bismuth-bearing slag, illustrating why a generic copper-slag landfill or
 lead-smelter landfill is a weak proxy for this residue.
+The group's 2019 Jinlong operating account identifies a separate
+gold recovery project for crude lead made from Kaldo smelting slag.
+Jinguan's expansion notice reports reuse of slag-beneficiation tailings,
+not disposal of raw Kaldo slag. Operating data from another Kaldo
+line distinguish first-stage reduction slag, converter slag, refining
+slag and the tail slag that remains after metal recovery. Treatment
+described for one stream does not establish the fate of another.
+The four archived masses still need an exact stream and a receiving
+operation before BrightPath can link a treatment.
 `Tongling Nonferrous 2021 annual report, cathode copper production <https://static.cninfo.com.cn/finalpage/2022-04-20/1212973590.PDF>`_,
 `Tongling industry bureau, national ranking <https://gxj.tl.gov.cn/tlsjjhxxhj/bmxx11/pc/content/content_1718903075789471744.html>`_,
 `Jinlong operating report, slag return <https://www.cnmn.com.cn/ShowNews1.aspx?id=387864>`_,
+`Tongling company newspaper, Jinlong 2019 improvement project <https://yq.cnmn.com.cn/bao/qiyebao/tongling/4725/4.pdf#page=1>`_,
+`Tongling public notice, Jinguan anode slime line expansion <https://jjjskfq.tl.gov.cn/tlsjjjskfq/c00029/pc/content/content_1926072148369924096.html>`_,
+`Zong et al., Figure 1 and section 2.1, Kaldo slag stages <https://enfijournals.enfi.com.cn/zgysyj/article/pdf/20230205#page=2>`_,
 `Chinese Ministry of Ecology and Environment, Jinguang project 32 <https://www.mee.gov.cn/home/ztbd/2020/wfcsjssdgz/sdjz/ldms/202110/P020211012371618615643.pdf>`_,
 `Jinlong Kaldo slag recovery patent CN111549233B <https://patents.google.com/patent/CN111549233B/zh>`_.
 
