@@ -2111,6 +2111,39 @@ def test_tomago_recycling_keeps_the_two_waste_masses_separate_from_landfill():
     assert not audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY).succeeded
 
 
+def test_canadian_matte_hydrogen_sulfide_reuses_production_and_adds_delivery():
+    from scripts.review_clic_supplier_endpoints import reviewed_canadian_matte_hydrogen_sulfide
+
+    rid = "bp-42413d0c0ab90f1f"
+    decision = audit.load_uvek_quality_review()["decisions"][rid]
+    definition = reviewed_canadian_matte_hydrogen_sulfide()[rid, 3881]
+    (scope,) = [row for row in decision["recipe_alternative"] if row["recipe_id"] == definition["recipe_id"]]
+    (owner,) = scope["foregrounds"]
+    assert owner["code"] == "d53c17875f585cbbaf007a2f2557775c"
+    assert audit.load_uvek_technosphere_resource()["recipes"][scope["recipe_id"]] == definition["recipe"]
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    exchange = {**source, "type": "technosphere", **scope["exchange_match"]}
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    foreground = {**identity, "code": owner["code"], "exchanges": [production, exchange]}
+    original = audit.document([foreground], audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE))
+    provider = audit.PackageCatalogProvider()
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    _, purchase = converted["exchanges"]
+    assert purchase["amount"] == 0.00165625
+    (delivered,) = [row for row in helpers if row["name"] == purchase["name"]]
+    assert delivered["name"].startswith(definition["recipe"]["name"] + " [")
+    road, plant = sorted((e for e in delivered["exchanges"] if e["type"] == "technosphere"), key=lambda e: e["amount"])
+    assert (road["amount"], road["unit"]) == (0.427, "ton kilometer")
+    assert (plant["amount"], plant["unit"]) == (1, "kilogram")
+    assert any(row["name"] == plant["name"] for row in helpers)
+    assert original.data == [foreground]
+    altered = original.replace(data=[{**foreground, "exchanges": [production, {**exchange, "amount": 0.002}]}])
+    assert not audit.execute_background_migration(altered, audit.TARGET, provider, audit.POLICY).succeeded
+
+
 def test_shift_foam_precursors_preserve_both_purchases_with_delivery():
     from scripts.review_clic_supplier_endpoints import reviewed_shift_foam_precursors
 

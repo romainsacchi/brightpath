@@ -10385,21 +10385,20 @@ for at most 0.06% of the matched background-demand scores across 16
 EF 3.1 indicators. Substituting the full supplier changes those
 scores by at most 1.4%. The screen excludes unmatched inputs and
 does not establish that the complete foreground scores are equivalent.
-Record 3881 still needs a delivery review. The workbook records a
-positive 1.656 g hydrogen sulfide input per kilogram of matte, but
-does not identify its supplier or route. Source-market freight alone
-reaches 2.5% of the matched land-use score, and replacing the whole
-supplier shifts the matched particulate matter score by about 5.3%.
-The Nickel Institute reference is a global summary of several routes
-and does not publish this Canadian matte-stage balance. Vale's
-operating report lists hydrogen sulfide as a consumable at the
-Long Harbour hydrometallurgical refinery, which is not evidence of
-reagent delivery to the workbook's matte smelting stage. Do not borrow
-that plant's logistics or assume on-site supply for record 3881.
+For record 3881, the workbook records 1.65625 g of purchased hydrogen
+sulfide per kilogram of matte. The factory-gate helper alone would omit
+freight that reaches 2.5% of the matched land-use score. This exchange
+instead uses the same production model with 427 km of road delivery,
+the Canadian Fuel LCA Model's domestic chemical freight scenario.
+The calculation adds 0.427 tonne-kilometres per kilogram of gas using
+native UVEK heavy freight. It preserves the purchased mass and represents
+delivery, not the actual plant, vehicle, cylinder, or return journey.
+The production inputs still represent the reviewed European proxy.
+No coefficients from ecoinvent enter the helper.
 `BAT4EVER workbook, sheet 0.Ni, rows 153, 244 and 388 <https://zenodo.org/records/12724733>`_,
 `RAWCLIC workbook, sheet PR11_NiSO4_World, rows 113 and 191 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Nickel Institute nickel sulphate life-cycle summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_,
-`Vale Base Metals, Voisey's Bay technical report, section 14.3.4 <https://valebasemetals.com/wp-content/uploads/2026/03/Voiseys-TRS-2026-V12-website.pdf>`_.
+`Canadian Fuel LCA Model, chemical transport to end users <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_.
 
 The sodium salt also uses native European dichloromethane for its
 extraction solvent. Four other inventories use the same plant for

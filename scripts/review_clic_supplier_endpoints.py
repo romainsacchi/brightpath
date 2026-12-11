@@ -27283,6 +27283,53 @@ def reviewed_shift_pentane():
     }
 
 
+def reviewed_canadian_matte_hydrogen_sulfide():
+    """Use the reviewed gas production model with a Canadian delivery proxy."""
+    reason = (
+        "The Canadian matte inventory explicitly purchases hydrogen sulfide by kilogram. Reuse the same "
+        "European plant-gate proxy as the other reviewed nickel routes and add road delivery on a "
+        "427 km Canadian domestic chemical freight scenario. The UVEK truck represents average heavy "
+        "road freight, not a measured carrier, gas origin, cylinder, return trip or packaging inventory. "
+        "Keep the exact purchased mass and the separate matte-processing inputs. No ecoinvent coefficients "
+        "are used in the helper."
+    )
+    evidence = [
+        "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 244: 0.0053/3.2 kg purchased)",
+        "https://zenodo.org/records/24278693 (CLIC 3881, publication 6082, exchange 24)",
+        "https://www.canada.ca/en/environment-climate-change/services/managing-pollution/"
+        "fuel-life-cycle-assessment-model/methodology.html (Transport of chemicals to the end user; "
+        "427 km domestic truck scenario)",
+        "Reviewed UVEK-based hydrogen sulphide factory-gate recipe and exact UVEK heavy lorry inventory.",
+    ]
+    return {
+        ("bp-42413d0c0ab90f1f", 3881): {
+            "recipe_id": "clic-canadian-delivered-hydrogen-sulphide",
+            "reason": reason,
+            "evidence": evidence,
+            "recipe": {
+                "name": "Hydrogen sulphide, delivered to Canadian matte production, proxy",
+                "reference product": "hydrogen sulfide",
+                "location": "CA",
+                "unit": "kilogram",
+                "inputs": [
+                    {"recipe": "clic-hydrogen-sulphide-with-refinery-sulphur", "amount": 1},
+                    {
+                        **_native(
+                            "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+                            "RER",
+                            "ton kilometer",
+                        ),
+                        "type": "technosphere",
+                        "amount": 0.427,
+                    },
+                ],
+                "rationale": reason,
+                "evidence": evidence,
+            },
+        }
+    }
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -27668,6 +27715,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_vanadium_oxygen(),
         **reviewed_shift_pentane(),
         **reviewed_shift_foam_precursors(),
+        **reviewed_canadian_matte_hydrogen_sulfide(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

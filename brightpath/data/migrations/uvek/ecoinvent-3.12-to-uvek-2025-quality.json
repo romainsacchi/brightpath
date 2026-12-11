@@ -188015,6 +188015,34 @@
         }
       ],
       "reason": "Four reviewed nickel inventories buy generic gaseous hydrogen sulfide by mass. Reuse the existing European plant proxy with recovered refinery sulfur and preserve the full purchased quantity. The proxy differs in sulfur allocation, hydrogen supply, and geography, and does not include delivery of the finished gas. At the four recorded doses, the omitted source-market freight is at most 0.06% of matched background-demand scores across 16 EF 3.1 indicators, and the net supplier substitution changes those scores by at most 1.4%. This is a partial screen, not a full foreground comparison. Do not use this proxy for CLIC 3881, where final delivery alone reaches 2.5% for land use and the workbook does not establish a delivery or on-site basis.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Ni row 244: 0.0053/3.2 kg purchased)",
+            "https://zenodo.org/records/24278693 (CLIC 3881, publication 6082, exchange 24)",
+            "https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html (Transport of chemicals to the end user; 427 km domestic truck scenario)",
+            "Reviewed UVEK-based hydrogen sulphide factory-gate recipe and exact UVEK heavy lorry inventory."
+          ],
+          "exchange_match": {
+            "amount": 0.00165625,
+            "comment": "Source 0.Ni!A244; published amount 0.00165625 kilogram. Published formula: =0.0053/3.2. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "b4a8e8dcf11cf485648fb4c80a8e3940c558cbd72b0103207a734fde69006d18",
+          "foregrounds": [
+            {
+              "code": "d53c17875f585cbbaf007a2f2557775c",
+              "identity": [
+                "nickel matte production, nickel-cobalt sulphide and nickel sub materials, supply sensitivity, low case",
+                "nickel matte",
+                "CA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Canadian matte inventory explicitly purchases hydrogen sulfide by kilogram. Reuse the same European plant-gate proxy as the other reviewed nickel routes and add road delivery on a 427 km Canadian domestic chemical freight scenario. The UVEK truck represents average heavy road freight, not a measured carrier, gas origin, cylinder, return trip or packaging inventory. Keep the exact purchased mass and the separate matte-processing inputs. No ecoinvent coefficients are used in the helper.",
+          "recipe_id": "clic-canadian-delivered-hydrogen-sulphide"
+        }
+      ],
       "witnesses": {
         "source": {
           "exchange_counts": {
