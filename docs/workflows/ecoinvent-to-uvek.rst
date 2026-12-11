@@ -26355,19 +26355,24 @@ cooling-water makeup are not quantified.
 `Alcas standalone thermoforming and trim preparation <https://www.agroengineering.org/jae/article/download/2148/1515#page=8>`_.
 
 The refrigerant link in those two inventories remains blocked. The
-workbook combines five demands under one name, but the Nafion process
-underlying three of them calls for tetrafluoroethylene monomer, not
-tetrafluoroethane refrigerant. The two PTFE branches need their own
-identity check, and the 2050 membrane quantity error still applies.
+assembled workbook combines five rows under one purchase. The Nafion
+process underlying three of them calls for tetrafluoroethylene monomer,
+not tetrafluoroethane refrigerant. The engineering workbook puts the
+other two rows under PTFE manufacturing emissions. These require an
+elementary release rather than a refrigerant supply. The 2050
+membrane rows also require the grams-to-kilograms correction.
 `Weber et al., Nafion synthesis, supporting information Table S2 <https://doi.org/10.1021/acs.est.8b02073>`_.
+`GENESIS PEMFC engineering workbooks, Manufacturing Table 6.1 <https://zenodo.org/records/8155003>`_.
 
-The same membrane error affects the 2050 hexafluoroethane input.
-The archived 1,496.245 kg includes 1,496.131 kg from the membrane
-branch alone. Correcting only that branch would give about 1.610 kg
-including the two correctly scaled catalyst-layer branches. BrightPath
-leaves that exchange blocked and does not change its amount. The
-2040 workbook uses the correct membrane units and its recorded
-5.984 kg links to the existing UVEK plant-gate fluorochemical supplier.
+For four verified 2050 ionomer reagents, BrightPath corrects the
+membrane contribution from grams to kilograms and keeps both
+catalyst-layer contributions unchanged. Hexafluoroethane goes from
+1,496.245 kg to 1.610 kg and reuses the 2040 plant-gate supplier as
+the original study's proxy for hexafluoropropene. The correction also
+restores the doses of dense soda ash, active sodium hypochlorite and
+sulfur trioxide. UVEK supplies the corrected hypochlorite dose as a
+15% solution. These corrections do not change the unresolved
+chlorodifluoromethane and combined refrigerant inputs.
 Both aircraft cases reuse the native rigid polyurethane foam for
 stack enclosure insulation. The 2040 case also reuses the native
 4 kW screw air compressor already approved for the 2050 air system.

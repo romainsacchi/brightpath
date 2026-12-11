@@ -3,6 +3,190 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for hexafluoroethane",
+        "hexafluoroethane",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1496.244561091383,
+      "corrected_amount": 1.6095937023656215,
+      "basis": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This is the same explicit hexafluoropropene proxy as in the 2040 GENESIS foreground. The native production is not a new hexafluoropropene inventory.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 19,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+          "supplier_identity": [
+            "market for hexafluoroethane",
+            "hexafluoroethane",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for soda ash, dense",
+        "soda ash, dense",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 51.4334067875163,
+      "corrected_amount": 0.05532978351881823,
+      "basis": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This preserves the dense soda ash input and its existing native supplier.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 43,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+          "supplier_identity": [
+            "market for soda ash, dense",
+            "soda ash, dense",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sodium hypochlorite, without water, in 15% solution state",
+        "sodium hypochlorite, without water, in 15% solution state",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1402.729276023172,
+      "corrected_amount": 1.5089940959677701,
+      "basis": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. Both GENESIS models inherit the same active sodium hypochlorite row from Weber. The existing UVEK 15% solution link represents the corrected active mass, applying the 1/0.15 conversion once.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 45,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+          "supplier_identity": [
+            "market for sodium hypochlorite, without water, in 15% solution state",
+            "sodium hypochlorite, without water, in 15% solution state",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfur trioxide",
+        "sulfur trioxide",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 233.7882126705286,
+      "corrected_amount": 0.2514990159946283,
+      "basis": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This preserves the sulfur trioxide input and its existing native supplier.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 47,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture.",
+          "supplier_identity": [
+            "market for sulfur trioxide",
+            "sulfur trioxide",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for activated carbon, granular",
         "activated carbon, granular",
         "GLO",
@@ -4987,6 +5171,84 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for tetrafluoroethane, R134a",
+        "tetrafluoroethane, R134a",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 2.444872718278094,
+      "archived_amount_sign": 1,
+      "basis": "The five workbook leaves reproduce the combined archive quantity but not a single product. Weber specifies tetrafluoroethylene monomer for the three 1.30 kg PFSA precursor rows, not R134a. GENESIS Manufacturing Table 6.1 places the two 0.007 kg HFC-134a rows in PTFE manufacturing emissions, not in the purchased feedstock section. Restore separate monomer supply and elementary releases before conversion. Unchanged refrigerant supply would add the wrong background burden and omit the emissions.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (Medium-term PEM engineering workbook, Manufacturing Table 6.1 row 383)",
+        "https://zenodo.org/records/8155003 (Medium-term assembled PEMFC workbook, three PFSA and two PTFE leaves)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Supporting Information Table S2, TFE monomer)",
+        "https://zenodo.org/records/24278693 (CLIC 4283, publication 6484)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4283,
+          "consumer_publication": 6484,
+          "exchange_index": 49,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture and polytetrafluoroethylene manufacture.",
+          "runtime_owner": {
+            "code": "91c001abef324560dbcef691fcd40243",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-b7bff880ddb543d7b53f923f759da7c6"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for tetrafluoroethane, R134a",
+        "tetrafluoroethane, R134a",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 607.9641566853198,
+      "archived_amount_sign": 1,
+      "basis": "The five workbook leaves reproduce the combined archive quantity but not a single product. Weber specifies tetrafluoroethylene monomer for the three 1.30 kg PFSA precursor rows, not R134a. GENESIS Manufacturing Table 6.1 places the two 0.007 kg HFC-134a rows in PTFE manufacturing emissions, not in the purchased feedstock section. Restore separate monomer supply and elementary releases before conversion. Unchanged refrigerant supply would add the wrong background burden and omit the emissions. The 2050 membrane contributions also need grams-to-kilograms correction while catalyst and diffusion-layer contributions stay unchanged.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (Long-term PEM engineering workbook, Manufacturing Table 6.1 row 380)",
+        "https://zenodo.org/records/8250228 (Long-term assembled PEMFC workbook, three PFSA and two PTFE leaves)",
+        "https://doi.org/10.1021/acs.est.8b02073 (Supporting Information Table S2, TFE monomer)",
+        "https://zenodo.org/records/24278693 (CLIC 4301, publication 6502)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 49,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to perfluorosulfonic acid ionomer manufacture and polytetrafluoroethylene manufacture.",
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for sulfuric acid",
         "sulfuric acid",
         "RoW",
@@ -9569,40 +9831,6 @@
     },
     {
       "archived_identity": [
-        "market for sodium hypochlorite, without water, in 15% solution state",
-        "sodium hypochlorite, without water, in 15% solution state",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount": 1402.729276023172,
-      "archived_amount_sign": 1,
-      "basis": "The GENESIS 2050 engineering workbook gives 0.25 g PFSA and 0.0125 g PTFE per membrane. The assembled workbook copies both numbers into PEMFC Q175 and Q176 as kilograms, unlike the 2040 formulas. The archived 2050 process retains the resulting excess. The PFSA demand reproduces the archived sodium hypochlorite, hexafluoroethane, sulfur trioxide and soda ash quantities exactly. Correct both source formula references and re-expand the affected membrane branches, retaining separate catalyst-layer PFSA and other PTFE uses. Do not divide the flattened totals by 1,000. Recover the sodium hypochlorite concentration basis separately.",
-      "links": [
-        {
-          "consumer_id": 4301,
-          "consumer_publication": 6502,
-          "exchange_index": 45,
-          "runtime_owner": {
-            "code": "e44813e536690c160df55a65826ad820",
-            "identity": [
-              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/8155003 (2050 PEM fuel cell engineering workbook, Manufacturing Table 6, G321:H322)",
-        "https://zenodo.org/records/8250228 (assembled 2050 PEMFC workbook, PEMFC rows 13, 25, 51, 77, 94, 134–140, 161 and 175–176; compare 2040 rows 178–179)",
-        "https://zenodo.org/records/24278693 (CLIC 4301, publication 6502; compare CLIC 4283)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for chlorodifluoromethane",
         "chlorodifluoromethane",
         "RoW",
@@ -9610,7 +9838,7 @@
       ],
       "archived_amount": 31.21401399832074,
       "archived_amount_sign": 1,
-      "basis": "The GENESIS 2050 engineering workbook gives 0.25 g PFSA and 0.0125 g PTFE per membrane. The assembled workbook copies both numbers into PEMFC Q175 and Q176 as kilograms, unlike the 2040 formulas. The archived 2050 process retains the resulting excess. The PFSA demand reproduces the archived sodium hypochlorite, hexafluoroethane, sulfur trioxide and soda ash quantities exactly. Correct both source formula references and re-expand the affected membrane branches, retaining separate catalyst-layer PFSA and other PTFE uses. Do not divide the flattened totals by 1,000. Recover the sodium hypochlorite concentration basis separately.",
+      "basis": "The GENESIS 2050 engineering workbook gives 0.0125 g PTFE per membrane. The assembled workbook treats this as kilograms. Its combined chlorodifluoromethane exchange also includes direct PTFE manufacturing emissions, including CFC-11 and CFC-12, folded into the precursor purchase. Re-expand the membrane branch and separate the purchased chlorodifluoromethane from the emissions before choosing a supplier. The diffusion-layer PTFE quantities are unaffected.",
       "links": [
         {
           "consumer_id": 4301,
@@ -9626,7 +9854,10 @@
             ],
             "source_version": "3.12"
           },
-          "archived_database": "ecoinvent-3.12-cutoff"
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ]
         }
       ],
       "evidence": [

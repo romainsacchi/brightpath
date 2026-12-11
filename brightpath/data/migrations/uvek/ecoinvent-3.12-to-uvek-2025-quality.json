@@ -3897,7 +3897,74 @@
         "source_mass_fraction": 1,
         "target_mass_fraction": 0.15
       },
-      "reason": "Keep the recorded active NaOCl in exactly the reviewed 2040 GENESIS ionomer and RAWCLIC copper-concentration purchases. Weber’s downloadable model underlying the 2040 recipe explicitly uses a cut-off supplier counted without water. The copper author workbook specifies the active-mass market directly and retains it after version migration. Use the native UVEK 15% solution at 1/0.15 kilograms of solution per kilogram of active NaOCl. No other dose or chemical is changed. The source is a delivered US and rest-of-world membrane-cell mix. The European target uses captured chlorine and its own caustic supply up to the factory gate. Neither foreground selects the cell route as a technical requirement or specifies a supplier site. In a 16-category EF 3.1 source-market screen, final freight accounts for less than 2% in every category. This supports omitting modelled final freight for these purchases, not assuming equivalent upstream impacts or delivering European chemical to China. The 2050 GENESIS purchase stays outside this approval because its ionomer dose inherits a documented foreground scaling error. Evidence: https://zenodo.org/records/8155003 (2040 PEM fuel-cell workbook, Manufacturing row 247) | https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S2 and downloadable ecoinvent 3.3 cut-off JSON-LD Nafion model with the exact active-mass flow) | https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR16_Cu_CN_Pyro row 17) | https://zenodo.org/records/24278693 (CLIC records 4283 and 4511, exact modelled active-chemical purchases) | https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (native 15% solution, section 4.21 and Figure 25) | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference checks and source-market EF 3.1 final-freight screen.",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+            "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+            "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+            "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+          ],
+          "exchange_match": {
+            "amount": 1.5089940959677701,
+            "comment": "Input to perfluorosulfonic acid ionomer manufacture."
+          },
+          "foregrounds": [
+            {
+              "code": "e44813e536690c160df55a65826ad820",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "mass_basis": {
+            "evidence": [
+              "https://zenodo.org/records/8155003 (2040 PEM fuel-cell workbook, Manufacturing row 247)",
+              "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S2 and downloadable ecoinvent 3.3 cut-off JSON-LD Nafion model with the exact active-mass flow)",
+              "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR16_Cu_CN_Pyro row 17)",
+              "https://zenodo.org/records/24278693 (CLIC records 4283 and 4511, exact modelled active-chemical purchases)",
+              "https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (native 15% solution, section 4.21 and Figure 25)",
+              "Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference checks and source-market EF 3.1 final-freight screen.",
+              "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+              "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+              "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+              "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+            ],
+            "quantity": "kilograms of active sodium hypochlorite",
+            "source_mass_fraction": 1,
+            "target_mass_fraction": 0.15
+          },
+          "reason": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. Both GENESIS models inherit the same active sodium hypochlorite row from Weber. The existing UVEK 15% solution link represents the corrected active mass, applying the 1/0.15 conversion once.",
+          "runtime_foreground_codes": {
+            "clic-d7cec933589d4b3cbe05b478e555eaa2": "e44813e536690c160df55a65826ad820"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 2,
+              "production": 1,
+              "technosphere": 6
+            },
+            "identity": [
+              "Sodium hypochlorite, 15% in H2O, at plant",
+              "Sodium hypochlorite, 15% in H2O, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "27bcc1457189aaadad7337c6bd7dcc55d1c15a0e18c294d7b797ee2471a6615f",
+            "metadata_sha256": "21501669a3b01000e6781ecced8a051f07d9b97328e50b3dca8bd867d837ad54",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "Keep the recorded active NaOCl in exactly the reviewed 2040 GENESIS ionomer and RAWCLIC copper-concentration purchases. Weber’s downloadable model underlying the 2040 recipe explicitly uses a cut-off supplier counted without water. The copper author workbook specifies the active-mass market directly and retains it after version migration. Use the native UVEK 15% solution at 1/0.15 kilograms of solution per kilogram of active NaOCl. No other dose or chemical is changed. The source is a delivered US and rest-of-world membrane-cell mix. The European target uses captured chlorine and its own caustic supply up to the factory gate. Neither foreground selects the cell route as a technical requirement or specifies a supplier site. In a 16-category EF 3.1 source-market screen, final freight accounts for less than 2% in every category. This supports omitting modelled final freight for these purchases, not assuming equivalent upstream impacts or delivering European chemical to China. Evidence: https://zenodo.org/records/8155003 (2040 PEM fuel-cell workbook, Manufacturing row 247) | https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Table S2 and downloadable ecoinvent 3.3 cut-off JSON-LD Nafion model with the exact active-mass flow) | https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR16_Cu_CN_Pyro row 17) | https://zenodo.org/records/24278693 (CLIC records 4283 and 4511, exact modelled active-chemical purchases) | https://www.stowa.nl/sites/default/files/assets/PUBLICATIES%202012/STOWA%202012-06.pdf#page=46 (native 15% solution, section 4.21 and Figure 25) | Exact read-only ecoinvent 3.12 cut-off and UVEK 2025 reference checks and source-market EF 3.1 final-freight screen.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -322216,7 +322283,6 @@
             "amount": 5.983765801605792,
             "comment": "Input to perfluorosulfonic acid ionomer manufacture."
           },
-          "runtime_foreground_codes": {"clic-b7bff880ddb543d7b53f923f759da7c6":"91c001abef324560dbcef691fcd40243"},
           "foregrounds": [
             {
               "code": "91c001abef324560dbcef691fcd40243",
@@ -322228,7 +322294,58 @@
               ]
             }
           ],
-          "reason": "Three GENESIS 2040 ionomer branches explicitly purchase hexafluoroethane. Their scaled catalyst-layer and membrane quantities reproduce the recorded dose. Use the existing UVEK global plant-gate supply of the same modeled fluorochemical. This preserves the published material proxy but does not model ionomer synthesis in the supplier or establish a specific fluoropolymer recipe. Do not extend to the 2050 inventory, whose membrane branch has the separately documented gram to kilogram error.",
+          "reason": "Three GENESIS 2040 ionomer branches explicitly purchase hexafluoroethane. Their scaled catalyst-layer and membrane quantities reproduce the recorded dose. Use the existing UVEK global plant-gate supply of the same modeled fluorochemical. This preserves the published material proxy but does not model ionomer synthesis in the supplier or establish a specific fluoropolymer recipe.",
+          "runtime_foreground_codes": {
+            "clic-b7bff880ddb543d7b53f923f759da7c6": "91c001abef324560dbcef691fcd40243"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 7,
+              "production": 1,
+              "technosphere": 10
+            },
+            "identity": [
+              "Hexafluorethane, at plant",
+              "Hexafluorethane, at plant",
+              "GLO",
+              "kilogram"
+            ],
+            "inventory_sha256": "04839d8661477be0f7a90d516150dd34da9a90b0df16a08699c606d90e760695",
+            "metadata_sha256": "bc0d513ae2430775e2bc39a5b8b0e3ad097bf83505944929a0bbb067dca2d390",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+            "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+            "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+            "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+          ],
+          "exchange_match": {
+            "amount": 1.6095937023656215,
+            "comment": "Input to perfluorosulfonic acid ionomer manufacture."
+          },
+          "foregrounds": [
+            {
+              "code": "e44813e536690c160df55a65826ad820",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This is the same explicit hexafluoropropene proxy as in the 2040 GENESIS foreground. The native production is not a new hexafluoropropene inventory.",
+          "runtime_foreground_codes": {
+            "clic-d7cec933589d4b3cbe05b478e555eaa2": "e44813e536690c160df55a65826ad820"
+          },
           "target_witness": {
             "exchange_counts": {
               "biosphere": 7,
@@ -615519,15 +615636,6 @@
           ]
         },
         {
-          "code": "e44813e536690c160df55a65826ad820",
-          "identity": [
-            "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-            "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-            "RER",
-            "unit"
-          ]
-        },
-        {
           "code": "rawclic-reviewed-0046",
           "identity": [
             "refining of liquid aluminium, electrolytic",
@@ -615907,6 +616015,54 @@
             ],
             "inventory_sha256": "12b10e56d3f26c30052e037e6fd97857d5383e0748b2e89ae518912e33b1e31e",
             "metadata_sha256": "e52ee82e48f0f313b636422f736f3a102b724872643f95e9bcef51f6fa6fcfe6",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/8155003 (2050 PEM fuel-cell engineering workbook, Manufacturing Table 6, G321:H322)",
+            "https://zenodo.org/records/8250228 (2050 assembled PEMFC workbook, PEMFC Q175 and Q176 and catalyst-layer references)",
+            "https://doi.org/10.1021/acs.est.8b02073 (Weber et al., Supporting Information, Table S2)",
+            "https://zenodo.org/records/24278693 (CLIC record 4301, publication 6502)"
+          ],
+          "exchange_match": {
+            "amount": 0.05532978351881823,
+            "comment": "Input to perfluorosulfonic acid ionomer manufacture."
+          },
+          "foregrounds": [
+            {
+              "code": "e44813e536690c160df55a65826ad820",
+              "identity": [
+                "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The 2050 workbook enters 0.25 grams of PFSA per membrane as 0.25 kilograms. Re-expand this reagent after dividing the membrane contribution by 1,000. Retain the two independently scaled catalyst-layer contributions. This preserves the dense soda ash input and its existing native supplier.",
+          "runtime_foreground_codes": {
+            "clic-d7cec933589d4b3cbe05b478e555eaa2": "e44813e536690c160df55a65826ad820"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 7,
+              "production": 1,
+              "technosphere": 9
+            },
+            "identity": [
+              "Sodium carbonate from ammonium chloride production, at plant",
+              "Sodium carbonate from ammonium chloride production, at plant",
+              "GLO",
+              "kilogram"
+            ],
+            "inventory_sha256": "9ff79635b16065e9e3bc1c8509d19c92434ab76313c28c9f9bf4e0b350480d0d",
+            "metadata_sha256": "21e92d945df5bf32a3896d1cb06d45fcc0577bcd6a39675d6ead82ea12034e2c",
             "reference_outputs": [
               [
                 1.0,

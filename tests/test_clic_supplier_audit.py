@@ -2805,8 +2805,12 @@ def test_vanadium_oxygen_does_not_replace_the_separate_compressed_air_purchase()
 
 def test_genesis_membrane_quantity_findings_are_pinned_to_the_2050_fuel_cell():
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    reviews = [review for review in proof["open_supplier_intent_reviews"] if "PEMFC Q175 and Q176" in review["basis"]]
-    assert len(reviews) == 2
+    reviews = [
+        review
+        for review in proof["open_supplier_intent_reviews"]
+        if any(link["consumer_id"] == 4301 and link["exchange_index"] == 9 for link in review["links"])
+    ]
+    assert len(reviews) == 1
     exchanges = [{} for _ in range(46)]
     for review in reviews:
         (link,) = review["links"]
@@ -2823,10 +2827,60 @@ def test_genesis_membrane_quantity_findings_are_pinned_to_the_2050_fuel_cell():
     scope = {"open_supplier_intent_reviews": reviews}
     findings = audit.verified_foreground_supplier_intent_findings(latest, scope)
     assert set(findings) == {4301}
-    assert {finding["exchange_index"] for finding in findings[4301]} == {9, 45}
-    exchanges[45]["amount"] = 1.5089940959678643
-    with pytest.raises(ValueError, match="publication 6502, exchange 45"):
+    assert {finding["exchange_index"] for finding in findings[4301]} == {9}
+    exchanges[9]["amount"] = 1.5089940959678643
+    with pytest.raises(ValueError, match="publication 6502, exchange 9"):
         audit.verified_foreground_supplier_intent_findings(latest, scope)
+
+
+def test_genesis_2050_pfsa_reagents_correct_only_the_membrane_share():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    reviews = [
+        (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 4301
+    ]
+    assert {link["exchange_index"] for _, link in reviews} == {19, 43, 45, 47}
+    by_name = {review["archived_identity"][0]: review for review, _ in reviews}
+    for name, corrected in (
+        ("market for hexafluoroethane", 1.6095937023656215),
+        ("market for soda ash, dense", 0.05532978351881823),
+        ("market for sodium hypochlorite, without water, in 15% solution state", 1.5089940959677701),
+        ("market for sulfur trioxide", 0.2514990159946283),
+    ):
+        assert by_name[name]["corrected_amount"] == pytest.approx(corrected)
+
+    owner = reviews[0][1]["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchases = [
+        {
+            **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": review["archived_amount"],
+            "database": link["archived_database"],
+            "comment": link["archived_comment"],
+        }
+        for review, link in reviews
+    ]
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    for code in (owner["code"], reviews[0][1]["runtime_code_aliases"][0]):
+        original = audit.document([{**identity, "code": code, "exchanges": [production, *purchases]}], context)
+        result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded, result.report.to_json()
+        (converted,) = result.value.data
+        targets = {e["name"]: e["amount"] for e in converted["exchanges"][1:]}
+        assert targets == pytest.approx(
+            {
+                "Hexafluorethane, at plant": 1.6095937023656215,
+                "Sodium carbonate from ammonium chloride production, at plant": 0.05532978351881823,
+                "Sodium hypochlorite, 15% in H2O, at plant": 1.5089940959677701 / 0.15,
+                "Sulphur trioxide, at plant": 0.2514990159946283,
+            }
+        )
+        assert original.data[0]["exchanges"][1:] == purchases
 
 
 def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
@@ -3413,6 +3467,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4196,
         4242,
         4276,
+        4301,
         4382,
         4392,
         4401,
@@ -3438,7 +3493,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 131
+    assert len(reviews) == 135
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -3916,6 +3971,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4543, 6744, [1, 2], ["zero economic allocation", "only as iron"]),
         (4545, 6746, [1, 2], ["zero economic allocation", "only as iron"]),
         (4942, 7143, [1, 2], ["zero economic allocation", "does not identify the iron form"]),
+        (4283, 6484, [49], ["not in the purchased feedstock"]),
+        (
+            4301,
+            6502,
+            [9, 49],
+            ["direct PTFE manufacturing emissions", "not in the purchased feedstock"],
+        ),
         (4428, 6629, [5], ["235.32 tonnes"]),
     ],
 )

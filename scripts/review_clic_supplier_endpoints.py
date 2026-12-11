@@ -588,10 +588,12 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ),
     **dict.fromkeys(
         (("bp-6e0cbc978287095d", rid) for rid in (4283, 4301)),
-        "The GENESIS workbook groups five exchanges under one refrigerant label. The Nafion model underlying "
+        "The assembled GENESIS workbook groups five exchanges under one refrigerant label. The Nafion model underlying "
         "the three PFSA branches calls for tetrafluoroethylene monomer, not tetrafluoroethane refrigerant. "
-        "Resolve the two PTFE branches separately and correct the 2050 membrane basis before mapping the "
-        "combined exchange. Evidence: https://doi.org/10.1021/acs.est.8b02073 (supporting information, Table S2).",
+        "Manufacturing Table 6.1 places the two PTFE branches under direct HFC-134a emissions. Separate them "
+        "from the monomer purchase and correct the 2050 membrane basis. Evidence: "
+        "https://doi.org/10.1021/acs.est.8b02073 (supporting information, Table S2); "
+        "https://zenodo.org/records/8155003 (engineering workbooks, Manufacturing Table 6.1).",
     ),
     ("bp-0d8a6f1f99941aa5", 4590): (
         "RAWCLIC iron workbook PR4_CrudeSteel_CN, row 103, confirms the coal purchase. "
