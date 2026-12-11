@@ -92,6 +92,8 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-smr-spent-fuel-treatment": "1c564bfd10d91384d441240ccf763826b87f635bf33ca332e72f58d6d7e5ed81",
+    "clic-smr-operational-low-level-waste": "5f6e303e6ffd37540a47ced76ba158893a427b3216971f910df416e3674310d4",
     "clic-yanacocha-haul-road-construction": "2587b0313131be982bba261ddc20080ce2902e561bbd08564999042eaff52f56",
     "clic-yanacocha-service-road-construction": "eed49d56b4242f76216395425be39530856b295d8cbb9308aae8c1a6c4092818",
     "clic-yanacocha-process-groundwater-abstraction": "60db7d3aa3aaffa74e4399d7f3e450e9af30d20e41880f52c674b1cbe507ac5e",

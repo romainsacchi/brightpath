@@ -24150,6 +24150,74 @@ def test_ketone_market_and_acetoacetic_acid_cannot_use_incomplete_old_routes():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
 
 
+def test_smr_keeps_operational_decommissioning_and_spent_fuel_waste_separate():
+    ids = ("bp-167c2e29f5d5b94d", "bp-a0ab98820bad5589", "bp-58b2415faa43c985")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    (fuel,) = uvek_quality.reviewed_native_alternatives(decisions[ids[0]])
+    (operational,) = uvek_quality.reviewed_recipe_alternatives(decisions[ids[1]])
+    (spent,) = uvek_quality.reviewed_recipe_alternatives(decisions[ids[2]])
+    fields = ("name", "reference product", "location", "unit")
+    scope = fuel["foregrounds"][0]
+    identity = dict(zip(fields, scope["identity"], strict=True))
+    purchases = [
+        {**rule(rid)["source"], "type": "technosphere", **option["exchange_match"]}
+        for rid, option in zip(ids, (fuel, operational, spent), strict=True)
+    ]
+    direct_repository = {
+        "name": "market for low level radioactive waste for final repository",
+        "reference product": "low level radioactive waste for final repository",
+        "location": "GLO",
+        "unit": "cubic meter",
+        "type": "technosphere",
+        "amount": -6.196363636363635e-08,
+    }
+    owner = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases, direct_repository],
+    }
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.8"))
+    document = InventoryDocument(data=[owner], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy.permissive()
+    migration = execute_background_migration(document, TARGET, provider, policy)
+    assert migration.succeeded and document.data == [owner]
+    converted, *helpers = migration.value.data
+    _, fresh, low, used, direct = converted["exchanges"]
+    assert fresh["name"].startswith("xx Fuel elements PWR")
+    assert direct["name"] == "Radioactive waste, in final repository for nuclear waste LLW"
+    assert [exchange["amount"] for exchange in (fresh, low, used, direct)] == [
+        abs(exchange["amount"]) for exchange in (*purchases, direct_repository)
+    ]
+    for link, recipe, inputs in (
+        (
+            low,
+            operational["recipe_id"],
+            (
+                "Radioactive waste, in interim storage, for final repository LLW",
+                "Radioactive waste, in interim storage conditioning",
+            ),
+        ),
+        (
+            used,
+            spent["recipe_id"],
+            ("Nuclear spent fuel, in conditioning, at plant", "Nuclear spent fuel, in reprocessing, at plant"),
+        ),
+    ):
+        (helper,) = [h for h in helpers if h["brightpath_conversion"]["recipe_id"] == recipe]
+        assert helper["code"] == link["input"][1]
+        services = [e for e in helper["exchanges"] if e["type"] == "technosphere"]
+        assert tuple(e["name"] for e in services) == inputs
+        assert sum(e["amount"] for e in services) == pytest.approx(1)
+    for candidate in (
+        {**owner, "code": "different-reactor"},
+        {**owner, "exchanges": [*owner["exchanges"], {**purchases[1], "amount": purchases[1]["amount"] / 2}]},
+    ):
+        changed = document.replace(data=[candidate])
+        blocked = execute_background_migration(changed, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is changed
+
+
 def test_indian_hard_coal_market_uses_delivered_mix_not_domestic_storage():
     original = foreground({**rule("bp-f642a8e3a6cd4a5c")["source"], "type": "technosphere", "amount": 2.25})
     before = deepcopy(original.data)

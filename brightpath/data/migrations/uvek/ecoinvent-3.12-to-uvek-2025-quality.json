@@ -68027,10 +68027,67 @@
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["nuclear fuel element production, for pressure water reactor, UO2 4.2% & MOX","nuclear fuel element, for pressure water reactor, UO2 4.2% & MOX","RoW","kilogram"],"inventory_sha256": "3886f41f608f94ca883de150418cb24267f9a564447cdb69b30549a1927d4c85","metadata_sha256": "fb24efbdce44943f88db68dc852c08b44f55c27d07da530276cdac6acf97b4d4","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "delivered reactor fuel replaced with a fabrication-gate mix",
-      "fingerprint": "10594fc573e131372d049bad4aac4820e506a279212270ab6d529ad79b3c4e31",
-      "reason": "The source market includes delivery from its producers. The native mix at fabrication has no corresponding delivered fuel transport.",
+      "fingerprint": "60c955bc7919d46a9b8a8e2e05d280e77dfb518970888da50cf4625241c23136",
+      "reason": "A global delivered fuel market is not approved as a general plant-gate substitute; only the exact Swiss reactor purchase has an approved fabrication proxy.",
+      "confidence": "medium",
+      "alternatives_only": true,
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 2251, publication 4991)",
+            "https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/",
+            "Verified exact archived exchange and both preparation owners against the UVEK 2025 reference inventory.",
+            "Read-only EF 3.1 comparison of the four exact finished-fuel freight legs and both fuel supplies, 16 headline indicators."
+          ],
+          "exchange_match": {
+            "amount": 3.3456000000000006e-06,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "c89e7f8a766d1fec87a635bd8cdcd7af",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            },
+            {
+              "code": "clic-367ec7625ad940059c0d9952fee9b14c",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Keep the archived Swiss PWR-derived fresh-fuel proxy, not a new NuScale specification. The global market’s producers and the Swiss UVEK fabrication mix use the same enriched-uranium fuel and MOX proportion. Preserve the archived kilograms. The UVEK model uses its own upstream suppliers and omits final delivery from fabrication. Direct finished-fuel delivery contributes less than 0.01% in each screened EF 3.1 headline indicator. This is a scoped fabrication-gate substitute, not a match for a modern SMR fuel design.",
+          "target_witness": {
+            "exchange_counts": {
+              "production": 1,
+              "technosphere": 2
+            },
+            "identity": [
+              "xx Fuel elements PWR, UO2 4.2% & MOX, at nuclear fuel fabrication plant",
+              "xx Fuel elements PWR, UO2 4.2% & MOX, at nuclear fuel fabrication plant",
+              "CH",
+              "kilogram"
+            ],
+            "inventory_sha256": "58c7ac7409be767bcfec1d602362777459aa1e854d8217dc1c6ba49340d9e519",
+            "metadata_sha256": "b981a7b58e9180bb4850883d3460efdbd574e4c18c5bca47a7ea15c2c26a5400",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for nuclear fuel element, for pressure water reactor, UO2 4.2% & MOX","nuclear fuel element, for pressure water reactor, UO2 4.2% & MOX","GLO","kilogram"],"inventory_sha256": "3e4608b371b99eee77a95e3653e9c367f7b80c495e5ff9f8d7d4209e5b9851c7","metadata_sha256": "45111b97b10f2963066a6dff8c100df77860e7bb92e140197bdff925cb149306","reference_outputs": [[1.0,true]]
         },
@@ -248388,12 +248445,55 @@
         {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Transport, freight, lorry, fleet average","Transport, freight, lorry, fleet average","RER","ton kilometer"],"inventory_sha256": "22d4f5fe504956cb8774ee629f64ea5799f0eba27e825034f8a6ad6e2076e32c","metadata_sha256": "1712dcc1e47789fd051de828c7fa8576057a018e81bae15590c87e3285c8eae6","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts":{"production":1,"technosphere":8},"identity":["Nuclear spent fuel, in conditioning, at plant","Nuclear spent fuel, in conditioning, at plant","CH","kilogram"],"inventory_sha256":"d1bc54d22bd3e7ef13c7d1552bba63e83ae078d96d93b4717751b7f19d1e278e","metadata_sha256":"f60820cdfe484cda44acd117a712215d0588732c2c3f6a011c30c42282c09b43","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":32,"production":1,"technosphere":23},"identity":["Nuclear spent fuel, in reprocessing, at plant","Nuclear spent fuel, in reprocessing, at plant","RER","kilogram"],"inventory_sha256":"3a39d6e2444e50a01d678b103182512d307765ad8a9cdf9a003279cc67589ebc","metadata_sha256":"32bdc22755e4ea9d70232d8743a0e554ca270fc50b2d96f3a0173f0066a3198a","reference_outputs":[[1.0,true]],"role":"target"}
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "spent fuel treatment mix replaced by one conditioning pathway",
       "fingerprint": "d1462b78389e5caf51f537c50929d22fd88a472c0af034d0b80dec1dd5f14d81",
-      "reason": "The source market includes conditioning, reprocessing and freight across several regions. The native link uses one Swiss conditioning and disposal scenario and has no separately allocated reprocessing branch.",
+      "reason": "Direct Swiss spent-fuel conditioning is not a default substitute for the global mix. Only this exact Swiss reactor case may use the scoped historical treatment mix.",
+      "confidence": "medium",
+      "alternatives_only": true,
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 2251, publication 4991)",
+            "https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/",
+            "Verified exact archived exchange and both preparation owners against the UVEK 2025 reference inventory.",
+            "https://www.scribd.com/document/1070780286/2007-LCI-Energy-Systems-Dones (section 7.2.8 distinguishes the historical direct and reprocessed waste routes)",
+            "https://ensi.admin.ch/en/wp-content/uploads/sites/5/2025/09/10th_national_report_CNS_Switzerland.pdf#page=112 (section on Swiss spent fuel: historical reprocessing contracts and current prohibition of export for reprocessing)",
+            "Normalized historical spent fuel treatment paths from the native UVEK 2025 Swiss PWR only."
+          ],
+          "exchange_match": {
+            "amount": -4.235e-06,
+            "comment": null
+          },
+          "fingerprint": "1f209d14a9ca4820d8c06bf31b73f8aade3a25ac95f0a8f72739296bacedd83d",
+          "foregrounds": [
+            {
+              "code": "c89e7f8a766d1fec87a635bd8cdcd7af",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            },
+            {
+              "code": "clic-367ec7625ad940059c0d9952fee9b14c",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Use the two historical Swiss PWR routes in UVEK for this Swiss-PWR-derived scenario, direct conditioning with final disposal and treatment by reprocessing. The proportions derive from the native Swiss reference reactor; the historical native mix uses more reprocessing and different transport and disposal than the global provider. Both branches are complete native background services, so do not add a second disposal or generic waste freight leg. Preserve the archived spent fuel quantity without deriving it from fresh fuel. This is a historical modeling proxy, not a claim of current Swiss routing or an actual SMR inventory.",
+          "recipe_id": "clic-smr-spent-fuel-treatment"
+        }
+      ],
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market for spent nuclear fuel","spent nuclear fuel","GLO","kilogram"],"inventory_sha256": "f19f3effadd871d6d3a822688fca3daf0a306283235cc2ab98774049636a92f8","metadata_sha256": "829ebdbbbf96a00966ead1772a3636bbd9d199b656f5115296eba2a4d492df90","reference_outputs": [[-1.0,true]]
         },
@@ -438672,7 +438772,9 @@
         {"exchange_counts": {"biosphere": 35,"production": 1,"technosphere": 4},"identity": ["Excavation, hydraulic digger, average","Excavation, hydraulic digger, average","CH","cubic meter"],"inventory_sha256": "808162caf471df3eaf47f353b366c4ba5d67d4ce311323ba629e5db131a6454b","metadata_sha256": "c31dbcd05bac9519a11f0d377536d3b3457fc8d9eacdb62ac8fa3a7c65aa7cdb","reference_outputs": [[1.0,true]],"role": "target"
         },
         {"exchange_counts": {"biosphere": 21,"production": 1,"technosphere": 4},"identity": ["Excavation, skid-steer loader","Excavation, skid-steer loader","RER","cubic meter"],"inventory_sha256": "e3ac234abf221804ce375df080bfef7ffa188827de5fbeb27c06a3bf00955542","metadata_sha256": "89388bdd456da4f0002d74c2873cd73a4a64b81c279605ddc6fd32d9b69e2900","reference_outputs": [[1.0,true]],"role": "target"
-        }
+        },
+        {"exchange_counts":{"biosphere":1,"production":1,"technosphere":5},"identity":["Radioactive waste, in interim storage, for final repository LLW","Radioactive waste, in interim storage, for final repository LLW","CH","cubic meter"],"inventory_sha256":"aea3e3e54bb3f629745c07b730ec88b74650b96bbd0b0d524ad8d7c2d1fc11b5","metadata_sha256":"ba77533eada1ee7f9bc0c9983058b597fbb844aa4e9a8dc4bf6eed521ec3bc4a","reference_outputs":[[1.0,true]],"role":"target"},
+        {"exchange_counts":{"biosphere":26,"production":1,"technosphere":7},"identity":["Radioactive waste, in interim storage conditioning","Radioactive waste, in interim storage conditioning","CH","cubic meter"],"inventory_sha256":"488e2d75de27dd9baf554b588956ed9e4c5a3762fc974a519e82268f398d961b","metadata_sha256":"4a9cbfdc8aa2a32057a1e67f83f3e4bf3e8457d9a010922edc6a791742c5478c","reference_outputs":[[1.0,true]],"role":"target"}
       ],
       "disposition": "keep",
       "family": "mineral scale disposal for reviewed oil and gas production",
@@ -438826,6 +438928,44 @@
         }
       ],
       "reason": "The country production inventories use the study's Swiss low-activity waste disposal proxy for mineral scale deposited in extraction equipment. The native inventory models preliminary surface or trench disposal without leakage. The later global market mainly models interim storage and adds other routes. Restore the original disposal proxy and convert the negative waste volume into positive treatment demand without changing its magnitude. The European MOX fuel inventory names this Swiss low-activity disposal service. Preserve the archived waste volume as positive treatment demand. The French variant has the opposite sign and needs clarification of its waste accounting before applying this decision. The two parallel fabrication inventories repeat the reviewed European fuel fabrication model's low-activity waste proxy, including its recorded negative volume and waste category. Reuse the native Swiss service and preserve each volume as a positive treatment demand.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 2251, publication 4991)",
+            "https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/",
+            "Verified exact archived exchange and both preparation owners against the UVEK 2025 reference inventory.",
+            "https://www.scribd.com/document/1070780286/2007-LCI-Energy-Systems-Dones (Figure 7.1 and Tables 7.13 and 7.15 distinguish operating routes from direct decommissioning disposal)",
+            "Normalized operating waste paths from the native UVEK 2025 Swiss PWR only."
+          ],
+          "exchange_match": {
+            "amount": -3.934254545454545e-09,
+            "comment": null
+          },
+          "fingerprint": "6c346129278d573bf2912961b6b84e1638af2aac65f7dd8eb0c88d64ab17e9ab",
+          "foregrounds": [
+            {
+              "code": "c89e7f8a766d1fec87a635bd8cdcd7af",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            },
+            {
+              "code": "clic-367ec7625ad940059c0d9952fee9b14c",
+              "identity": [
+                "electricity production, nuclear, small modular reactor (SMR)",
+                "electricity, high voltage",
+                "CH",
+                "kilowatt hour"
+              ]
+            }
+          ],
+          "reason": "Use the native Swiss PWR’s operational waste split between interim storage and separate plasma conditioning. Both services already include their own final disposal. The direct repository exchange is a separate decommissioning allowance in the PWR ancestry; do not add it to this recipe or remove it. Normalize the two native operating volumes per cubic metre of waste, not per kWh, and preserve the archived operating waste volume. The historic Swiss plant-specific mix differs from the generic market and excludes the market’s shallow-disposal branch. This maps the archived operational waste treatment demand, not measured SMR wastes.",
+          "recipe_id": "clic-smr-operational-low-level-waste"
+        }
+      ],
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for low level radioactive waste","low level radioactive waste","GLO","cubic meter"],"inventory_sha256": "6dc699904802ae261ab21b921e366cf059527dbc06e3533eb3bca721a2800f18","metadata_sha256": "d49f0aec6cbd544c239b89dbcea357c72a460ce2350da4af9909f855a196856a","reference_outputs": [[-1.0,true]]
         },

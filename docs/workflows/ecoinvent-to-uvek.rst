@@ -10055,10 +10055,8 @@ treatment demand. The hydrogen link restores the archived liquid supplier
 after version migration relabels it as merchant gas. The native hydrogen
 inventory uses its own production mix and does not show liquefaction as a
 separate step. All four links are limited to this archived reactor record.
-The separate interim radioactive waste exchange remains open. The native
-interim service already includes a final repository, which the CLIC record
-also requests separately. Reusing both services would count some final
-disposal twice.
+The operating radioactive waste and direct repository demands are
+reviewed separately below.
 
 The same reactor inventory also retains the Swiss pressure water
 reactor's cast iron dose, scaled by 1.36. The exact ecoinvent and UVEK
@@ -10099,11 +10097,37 @@ The same Swiss reactor proxy uses the native Swiss final repository for
 its packaged low-level waste. The original and native Swiss reference
 reactors use the same unscaled volume per kWh. BrightPath retains the
 published scaled volume and changes the sign to a positive treatment
-demand. The native service includes transport to the repository. The
-foreground has no separate freight exchange for this waste, and
-interim waste handling and spent fuel remain separate.
+demand. The native service includes transport to the repository.
+
+The older reference report distinguishes this direct decommissioning
+allowance from two operating waste streams. One goes through interim
+storage and the other requires plasma conditioning. A scoped helper uses
+the native Swiss reactor's two operating routes, about 97.6% and 2.4%
+by volume. Each already includes final disposal for that operating waste.
+The helper does not include the separate direct decommissioning volume.
+
+A second helper keeps both spent fuel treatment routes used in the
+historical native Swiss reactor, about 60% direct conditioning and
+disposal and 40% reprocessing by mass. The global source market has a
+lower reprocessing share. The historical UVEK mix is a proxy for
+this Swiss reactor adaptation, not current Swiss practice. The
+conversion preserves the published spent fuel mass and does not infer
+it from the fresh fuel purchase.
+
+The fresh fuel uses the native Swiss factory-gate PWR mix. It has the
+same uranium-oxide and mixed-oxide proportions as the original
+market. Final delivery is omitted. It contributed less than 0.01%
+in each of 16 screened EF 3.1 indicators. Differences in upstream
+fuel supply remain. The conversion does not claim to validate the
+archived proxy as a specific SMR design. In the supplier-only EF 3.1
+screen, ionising radiation was about 73% lower for the operating
+waste service and roughly twice as high for the spent fuel service
+compared with the original markets. These are background treatment
+comparisons, not changes to reactor releases or full reactor scores.
 `CLIC small modular reactor proxy <https://clic.psi.ch/datasets/electricity-production-nuclear-small-modular-reactor-smr/>`_,
-`Swiss Federal Office of Energy, conditioned and packaged waste volumes <https://www.bfe.admin.ch/en/waste-disposal-principles>`_.
+`Dones et al., figure 7.1, tables 7.13 and 7.15, and section 7.2.8 <https://www.scribd.com/document/1070780286/2007-LCI-Energy-Systems-Dones>`_,
+`Swiss Federal Office of Energy, interim storage and conditioning <https://www.bfe.admin.ch/en/interim-storage>`_,
+`ENSI, historical reprocessing and current restrictions <https://ensi.admin.ch/en/wp-content/uploads/sites/5/2025/09/10th_national_report_CNS_Switzerland.pdf#page=112>`_.
 
 The pre-reduced magnetite inventory (1415) sends its recorded Swiss
 waste oil share to that same treatment. The Swiss market routes it
