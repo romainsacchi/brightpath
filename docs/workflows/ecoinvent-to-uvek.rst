@@ -32925,6 +32925,24 @@ separate while the higher-purity production link is open.
 `Dharamsi Morarji pre-feasibility report, section 10 <https://environmentclearance.nic.in/writereaddata/Online/TOR/17_Nov_2017_143019197Y3MIEGZRAnnexure-Pre-feasibilityReport%28PFR%29File.pdf#page=29>`_,
 `Diethyl ether separation study, Tables 9 and 10 <https://doi.org/10.1038/s41598-025-10516-x>`_.
 
+The Spiro-OMeTAD deposition inventory also reuses the Swiss ferric
+chloride producer and the European palladium supply at regional
+storage. The ferric chloride exchange is measured as active FeCl3.
+The source solution's 14% iron content corresponds to about 40.7%
+FeCl3, close to the native 40% solution. The native inventory ends
+at the plant gate. The palladium exchange represents the metal mass
+used in the synthesis model. The regional stock has its own primary
+and recycled metal mix and includes freight. Each approval keeps
+the recorded amount and the separate reagent and processing inputs.
+In an EF 3.1 check of the matched direct background inputs, replacing
+ferric chloride changes each of the 16 scores by less than 0.001%.
+Replacing palladium changes the metals and minerals score for that subset
+by about 36%. The check excludes upstream CLIC processes and direct
+emissions, so the percentage applies only to the screened inputs.
+`Premise perovskite workbook, PV-perovskite rows 265 and 286 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
+`CLIC Spiro-OMeTAD deposition, record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`__,
+`Roffeis et al., section 2.2.1 and Figure 4 <https://doi.org/10.1039/D2SE00096B>`__.
+
 Keep the Chinese chloride-route titanium dioxide record (4970)
 outside that approval. The titanium workbook combines water discharge
 from mining, concentration and pigment production without identifying
