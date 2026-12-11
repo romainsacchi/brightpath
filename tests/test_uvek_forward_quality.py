@@ -23524,9 +23524,11 @@ def test_hydraulic_sand_cannot_fall_back_to_the_swiss_joint_quarry():
         "bp-73fbd17cc5f2988e",
         "bp-d9a82f7d7db92faf",
         "bp-bf3c2382cef8dd4b",
-        "bp-7c1a7985c9812410",
     )
-    original = foreground(*({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in rejected))
+    scoped_market = "bp-7c1a7985c9812410"
+    original = foreground(
+        *({**rule(k)["source"], "type": "technosphere", "amount": 2.25} for k in (*rejected, scoped_market))
+    )
     before = deepcopy(original.data)
     result = execute_background_migration(original, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
 
@@ -23536,7 +23538,54 @@ def test_hydraulic_sand_cannot_fall_back_to_the_swiss_joint_quarry():
         issue.details["rule_id"]: issue.details["disposition"]
         for issue in result.report.issues
         if issue.code == "migration.uvek_supplier_quality_blocked"
-    } == dict.fromkeys(rejected, "reject")
+    } == {**dict.fromkeys(rejected, "reject"), scoped_market: "outside_foreground_scope"}
+
+
+def test_brazilian_steel_sand_uses_the_scoped_delivered_hydraulic_mix():
+    key = "bp-7c1a7985c9812410"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    (alternative,) = decision["recipe_alternative"]
+    (scope,) = alternative["foregrounds"]
+    dose = alternative["exchange_match"]["amount"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    purchase = {**rule(key)["source"], "type": "technosphere", "amount": dose}
+    dataset = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    original = foreground().replace(context=InventoryContext(FormatProfile("brightway_excel"), source), data=[dataset])
+    before = deepcopy(original.data)
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(original, TARGET, provider, policy)
+
+    assert result.succeeded, [issue for issue in result.report.issues if issue.severity.value == "error"]
+    assert original.data == before
+    steel = next(d for d in result.value.data if d["code"] == scope["code"])
+    helper = next(d for d in result.value.data if d["code"] != scope["code"])
+    assert steel["exchanges"][1]["amount"] == dose
+    assert steel["exchanges"][1]["name"] == helper["name"]
+    assert helper["brightpath_conversion"]["recipe_id"] == alternative["recipe_id"]
+    assert helper["location"] == "BR"
+    amounts = {exchange["name"]: exchange["amount"] for exchange in helper["exchanges"]}
+    assert amounts["Sand, unspecified"] == 1
+    assert amounts["Transport, freight, lorry, fleet average"] == 0.07
+    assert amounts["Water, river"] == pytest.approx(0.7 * 0.25 / 1600)
+    assert "Sand, at mine" not in amounts
+
+    for mismatched in (
+        {**dataset, "code": "another-brazilian-sand-buyer"},
+        {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "amount": 2 * dose}]},
+    ):
+        other = original.replace(data=[mismatched])
+        rejected = execute_background_migration(other, TARGET, provider, policy)
+        assert not rejected.succeeded and rejected.value is other
+        assert any(
+            issue.details.get("rule_id") == key and issue.details.get("disposition") == "outside_foreground_scope"
+            for issue in rejected.report.issues
+        )
 
 
 @pytest.mark.parametrize("version, scope_index, doses", [("3.10", 0, (0.0001, 0.0002, 0.0003)), ("3.12", 1, (0.65,))])

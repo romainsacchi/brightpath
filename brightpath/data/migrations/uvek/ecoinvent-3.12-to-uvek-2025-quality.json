@@ -3486,34 +3486,66 @@
       "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":11},"identity":["market for ethyl acetate","ethyl acetate","GLO","kilogram"],"inventory_sha256":"fb50c5bdc4354071aef8ce14b878535d972a7be01b7ad60a3501599339d91e7c","metadata_sha256":"bfc8b349e82a2d4b066b2a898e17a68d3e1c7ae21924066f10c40ac73fbaa50b","reference_outputs":[[1.0,true]]},"target":{"exchange_counts":{"biosphere":13,"production":1,"technosphere":8},"identity":["Ethyl acetate, at plant","Ethyl acetate, at plant","RER","kilogram"],"inventory_sha256":"c92ebede785678d29ab469c1afc85d200892b3ffa7d87e6b56df1b5622b72472","metadata_sha256":"5863279aa8b51095e94e11e6d86dea6048de7b7056b93dd5fb4c2aaf2cf44247","reference_outputs":[[1.0,true]]}}
     },
     "bp-7c1a7985c9812410": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 7},"identity": ["sand quarry operation, extraction from river bed","sand","BR","kilogram"],"inventory_sha256": "c74b9c90d33a02da7c19fbe96da9f5631f976f19aba6a45daa3fe6e64a4f2a70","metadata_sha256": "23c3dc1fe51b96a150d6ad4ca4714e82ea0f89945124dc0324d3f01ce62ab596","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 8,"production": 1,"technosphere": 7},"identity": ["sand quarry operation, open pit mine","sand","BR","kilogram"],"inventory_sha256": "7229d93a33c2c8e0b22fa9f587e2dead8f185ef7d32c49da7d355c36dd94f487","metadata_sha256": "7613a8ca1be30268653c07fb44b1e96af81724431d7d1ec6409d4140589f0930","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 3","transport, freight, lorry, 16-32 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "c6471bba0965e629dc52a55e91506b2a1b894f947cf3b603cc30890a445fbb07","metadata_sha256": "d52e65699120fe818608139eeb3ea0947b3053c1b389ef455eaee48e411bac6e","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 3.5-7.5 metric ton, diesel, EURO 3","transport, freight, lorry, 3.5-7.5 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "279fdf0db8cfd0ed660026d8eb6a6f248fd52eedc50619587c8f25bbd7c5ac59","metadata_sha256": "98cc31b765566a1bcace79b1e3e908160daf9ea3384d04c4742db07dc8543487","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, 7.5-16 metric ton, diesel, EURO 3","transport, freight, lorry, 7.5-16 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "2bb88894aee42c39718cf1eb74deb5ff20f2ceb997fcceb341e3fe60f9568fcb","metadata_sha256": "4ede4f6b76b3517e0b8f896fcada98c7ba17d566f1b5bf371d9f79db22faddef","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, lorry, >32 metric ton, diesel, EURO 3","transport, freight, lorry, >32 metric ton, diesel, EURO 3","BR","ton kilometer"],"inventory_sha256": "2ad2aeb29b29dcfc3f60323da2e7cc594f14ae4d9737b5af32e28a02911d189e","metadata_sha256": "a0cec853b77bdac37f6e79717fc818f65a88a9e0e3160e50a4ea5e5f61f42077","reference_outputs": [[1.0,true]],"role": "source"
-        },
-        {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 17},"identity": ["Sand, at mine","Sand, at mine","CH","kilogram"],"inventory_sha256": "dd8151bb714e44875ebcdab45a35e055463c28a74ba1d9c7759c044572983699","metadata_sha256": "48c5f452b29f5d7fe763948c877463541385c9a6f10c4230f10ecd0c6c9e4429","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 7,"production": 1,"technosphere": 3},"identity": ["Mine, gravel/sand","Mine, gravel/sand","CH","unit"],"inventory_sha256": "4a970b782760d6ad8831dfc903162205f024bf67dd65302f2a82d099ed79b10f","metadata_sha256": "722b44ad4f3a63544a4972a11823e733e8c7e5138b9b25b7c45127773eeb2b24","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage","Sand, market mix, at regional storage","CH","kilogram"],"inventory_sha256": "9a4ea3818b23ace1af77ab3dfae21ed801babb0144b7452512b41fcda6957aa1","metadata_sha256": "7f58039f74971e97464dbbf84d40d2f1338d03e480de7275d10cd01f06ff9beb","reference_outputs": [[1.0,true]],"role": "target"
-        },
-        {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["Sand, market mix, at regional storage, with resource correction","Sand, market mix, at regional storage, with resource correction","CH","kilogram"],"inventory_sha256": "89ff307e6976ada592dabfea2c9eae9c640b42be33a48c94a1b84612823269d3","metadata_sha256": "b574a85a1beb238e1de19d7d056867694384483877e6eae698f78c9035fa4fcf","reference_outputs": [[1.0,true]],"role": "target"
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [],
+      "disposition": "keep",
+      "family": "Brazilian sand market loses hydraulic supply routes",
+      "fingerprint": "2b052654c496d0ca9a123dc423532e190fbda5c1d1cd807a31de4055cbd8ee0b",
+      "reason": "Keep the former Swiss pit recipe out of use. Only the independently modelled hydraulic extraction and delivery recipe is approved for the exact CLIC purchase.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.senado.gov.br/comissoes/cae/ap/AP_20070910_ANEPAC_Mineracao.pdf#page=8 (DNPM survey, 70% riverbeds and 30% pits)",
+            "https://repositorio.ufscar.br/server/api/core/bitstreams/5a3e79ae-c090-49d6-980b-4df3a1a26dd0/content (Souza, sections 4.1 and 4.2 and Tables 8–11, primary extraction, processing, loading and delivery observations)",
+            "https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/qkE7s5y0H1VpDsVlyt6cIE55FvMsiGia.pdf#page=11 (Fazenda Cachoeira, sections 7, 11, 12 and 14, wet-pit dredging, hydrocyclones, water and land)",
+            "https://www.cetem.gov.br/antigo/livros/item/download/2832_4f8e4f14ca6461982aa933c6e3acc5c3#page=57 (Ocharán and Lima, Table 1, measured Jundiaí sand-site electricity and lubricant; excludes their database-derived emissions)",
+            "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR row 63)",
+            "https://zenodo.org/records/24278693 (CLIC record 4576, publication 6777)"
+          ],
+          "exchange_match": {
+            "amount": 0.00064410064,
+            "comment": null
+          },
+          "fingerprint": "2b052654c496d0ca9a123dc423532e190fbda5c1d1cd807a31de4055cbd8ee0b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0252",
+              "identity": [
+                "steel production and refining, in brazil",
+                "steel",
+                "BR",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply one kilogram of generic delivered Brazilian sand for the exact RAWCLIC steel purchase without changing its amount. Use the historical Brazilian 70% riverbed and 30% pit mix from the national mineral survey. The river operation uses independent field fuel for dredging, movement to the port, shore pumping and classification, and stockpiling and loading. At the wet pit, a documented dredge rating and production rate give a conservative fuel estimate. Use measured electricity and lubricant from a comparable Jundiaí dredging and screening operation to represent pit finishing, and the Cachoeira design for pit recirculation loss and a shared mine-area footprint at its stated capacity. Count net freshwater withdrawals, deducting water that returns to the river or aquifer, and exclude internal wash-water circulation. Use one 70 km finished-product road leg from the river study as a regional proxy. Native fuel operation, grid and freight supply represent those workloads. The actual supplier, river habitat impacts, equipment manufacture, sediment releases and post-mining restoration are unspecified. The model does not reuse the old Swiss quarry or any ecoinvent coefficients.",
+          "recipe_id": "clic-delivered-hydraulic-sand-for-brazilian-steel",
+          "runtime_foreground_codes": {
+            "clic-73356017615d45a59bc0be371d7312d4": "rawclic-reviewed-0252"
+          }
         }
       ],
-      "disposition": "reject",
-      "family": "Brazilian sand market loses hydraulic supply routes",
-      "fingerprint": "c9528eee3eac20774ab40a20a17d335e7375e1a4f0aba1f3eb396a7abbd1a9d2",
-      "reason": "The exact Brazilian market combines riverbed and hydraulic open-pit sand and adds customer road delivery. The old recipe substitutes the same Swiss joint sand-and-gravel mine for both hydraulic routes. It preserves the road freight workload but applies Swiss vehicle inventories. It does not establish river dredging, movement to the loading port or wet-pit classification. The native Swiss storage alternatives add regional handling but still use the Swiss mine and do not represent Brazil. Matching a kilogram and adding freight to the mine does not restore the extraction stages. Reject the older recipe for the exact 3.12 market without changing the recorded CLIC 4576 purchase. Evidence: exact local inventories and https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20 (Brazilian cement and construction materials inventories, Sand chapter). https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/change_report_v3_6_20190912.pdf#page=50 (distinct riverbed and open-pit activities). https://smi.uq.edu.au/files/83107/FinalReport_OreSand_v1.pdf#page=75 (Brazilian sand supply boundaries and alternatives).",
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for sand","sand","BR","kilogram"],"inventory_sha256": "9557441d71b5ea0147cfbb704a977ca4d2a686dc91c7bde847d710a79e0140fa","metadata_sha256": "a80ea40f6153dd476afa952b24b76c81caf54e83ac37a099c3809e3c6259c0eb","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for sand",
+            "sand",
+            "BR",
+            "kilogram"
+          ],
+          "inventory_sha256": "9557441d71b5ea0147cfbb704a977ca4d2a686dc91c7bde847d710a79e0140fa",
+          "metadata_sha256": "a80ea40f6153dd476afa952b24b76c81caf54e83ac37a099c3809e3c6259c0eb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

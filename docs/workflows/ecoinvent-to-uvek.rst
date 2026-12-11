@@ -2216,7 +2216,30 @@ and cyclone classification. Neither the Swiss mine nor its regional
 storage mixes establish these operations. The same review rejects the
 standalone Brazilian, Indian and RoW riverbed candidates and the
 Brazilian wet open-pit candidate. The Brazilian customer delivery is
-separate from these extraction stages. No sand purchase is removed.
+separate from these extraction stages.
+
+The exact Brazilian steel purchase uses one medium-confidence helper
+for delivered hydraulic sand. It retains the published 0.644 g per
+kilogram of steel. The helper represents the historical Brazilian mix
+of 70% riverbed and 30% pit extraction. The river branch includes
+field-observed dredge and vessel fuel, shore screening, and loading.
+The wet pit branch uses the Cachoeira dredge rating and output to
+estimate fuel. Its finishing electricity and lubricant use a comparable
+Jundiaí sand operation. The helper accounts for net water loss, wet-pit
+land occupation and a 70 km road delivery from the river study. UVEK
+supplies combustion, electricity and freight. The mine and delivery
+models are regional proxies. The helper has no site-specific estimates
+for equipment construction, sediment releases, river habitat impacts
+or restoration. The screened supplier climate score is 0.022 kg
+CO₂-equivalent per kilogram of sand. Varying fuel and delivery together
+gives 0.012–0.029 kg, or about 0.008–0.019 g per kilogram of steel at
+the archived dose. The standalone sand producers and other uses of the
+Brazilian market retain their previous restrictions.
+`Brazilian mineral survey, ANEPAC, slide 8 <https://www.senado.gov.br/comissoes/cae/ap/AP_20070910_ANEPAC_Mineracao.pdf#page=8>`_,
+`Souza, river sand field inventory, sections 4.1–4.2 and Tables 8–11 <https://repositorio.ufscar.br/server/api/core/bitstreams/5a3e79ae-c090-49d6-980b-4df3a1a26dd0/content>`_,
+`Cachoeira wet-pit assessment, sections 7 and 11–14 <https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/qkE7s5y0H1VpDsVlyt6cIE55FvMsiGia.pdf#page=11>`_,
+`Ocharán and Lima, measured Jundiaí sand operation, Table 1 <https://www.cetem.gov.br/antigo/livros/item/download/2832_4f8e4f14ca6461982aa933c6e3acc5c3#page=57>`_.
+
 The workbook also records a uranium ore purchase, but the source documentation
 does not establish what it represents in this process. The conversion
 blocks that exact exchange without deleting it or turning it into an
