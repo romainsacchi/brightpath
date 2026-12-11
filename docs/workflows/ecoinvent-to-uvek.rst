@@ -28952,7 +28952,24 @@ as leakage. If that 5% was intended as uncaptured combustion CO₂,
 the residual from the generation input already includes it. If it
 was intended as additional leakage, the interpretation needs its own
 evidence. A change of generation supplier alone cannot settle this.
-`CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_.
+After the normal migration to ecoinvent 3.12, the 28 oil suppliers
+together emit about 0.881 kg of direct fossil CO₂ per kWh of foreground
+output. The fixed capture amount thus corresponds to about 96.0% of
+that combustion CO₂, before the separate leakage entry. A screen of
+20 native UVEK country models found nine with enough combustion CO₂
+to supply the recorded capture mass at the same 1.1 kWh purchase.
+They emit about 0.861–1.140 kg on the foreground basis, so the implied
+capture fraction would range from about 74% to 98%. None represents
+the documented regional oil supply. Picking a country to get close
+to 95% would leave the meaning of the leakage entry unresolved.
+The linked lignite capture module assigns capture electricity to the
+host process and passes one kilogram to its transport and storage
+service. Its public record also flags a storage mass-normalisation
+question. Resolve the oil host's carbon balance and the storage basis
+together before selecting a UVEK supplier or building a helper.
+`CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`CLIC oil-generation proxy, archived purchases and capture annotation <https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`_,
+`CLIC capture module, energy allocation and storage notes <https://clic.psi.ch/datasets/carbon-dioxide-captured-from-lignite-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`_.
 
 The CARMA syngas and wood-to-gas inventories (69–72) use a carbon
 precoat for gas cleaning. Reuse BrightPath's existing powdered
