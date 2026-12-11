@@ -19274,15 +19274,31 @@ and reverse-osmosis equipment remain separate.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit, rows 27, 29, 37, 44 and 48 <https://zenodo.org/records/15075067>`_,
 `Ingwersen, groundwater assumption and mine infrastructure, Tables A-1, B-1–B-5 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_.
 
-The Yanacocha source distinguishes two on-site mine roads from the
-provincial highway. The two mine roads have their own gravel and
-subbase designs. Only the provincial highway uses a Swiss road proxy.
-The workbook gives all three the same road supplier. Its two mine
-road quantities use an extra factor of 1/50, but its highway quantity
-does not. The original study uses 25 years to annualize mine
-infrastructure. The review flags the exact highway exchange and
-keeps all three recorded quantities until their service periods
-and the workbook normalization are reconciled.
+The Yanacocha source distinguishes two unpaved mine roads from the
+provincial highway. Only the highway uses a Swiss road proxy in the
+original study. The workbook gives all three the same road supplier.
+BrightPath restores the study's 25-year allocation of the infrastructure
+package. The workbook had used 50 years for the two mine roads and no
+allocation of that package for the highway. The corrected demands keep
+the workbook's gold output and coproduct allocation.
+
+The provincial highway uses native Swiss road construction and renewal
+on the study's metre-year basis, with no separate operation or disposal.
+Two focused helpers cover construction of the unpaved haul road and
+service road. Both use native gravel and loam, a central compacted
+density of 2,000 kg/m³, and a separate diesel estimate for the 2.5 km
+material haul including the empty return. The estimate uses the study's
+mine-truck fuel rate with an assumed 90 tonne payload and 25 km/h
+round-trip speed. There is no separate use-phase road service, renewal
+or disposal in these two helpers.
+
+The haul-road layers use the cross-sections in the original table.
+For the service road the table's cross-sections imply a width of 25 m,
+but the text says about 10 m. The helper uses the stated 10 m width
+and the two specified 0.1 m layer thicknesses. A later site drawing
+shows an 8 m service road, consistent with the narrower design. This
+is a construction scenario, not a survey of the historic road widths,
+material densities or actual haul conditions.
 
 The same inventory records acid-water treatment infrastructure as
 kilograms of generic chemical equipment. The original gives an
@@ -19292,6 +19308,8 @@ reagent normalization. The source does not establish that equipment
 mass or show that it covers the original facility. The review flags
 this exact exchange and leaves conventional water treatment separate.
 `Ingwersen dissertation, Appendix B, Tables B-1, B-3, B-12 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`FHWA, compacted road-soil density range <https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/07d.cfm>`_,
+`Yanacocha site assessment, La Quinua service-road cross-section <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=164>`_,
 `RAWCLIC gold workbook, PR10 rows 16 and 32–34 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
 The same Peruvian gold inventory (4539) buys sodium hydrosulfide for

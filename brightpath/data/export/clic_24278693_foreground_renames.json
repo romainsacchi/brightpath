@@ -4353,6 +4353,144 @@
           ]
         }
       ]
+    },
+    {
+      "archived_identity": [
+        "market for road",
+        "road",
+        "GLO",
+        "meter-year"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.009176589245216074,
+      "corrected_amount": 0.018353178490432148,
+      "basis": "Restore the published 25-year allocation of this haul road from the mine infrastructure package. The archived row used a factor of 1/50 instead. Retain the workbook’s gold allocation. The source has unpaved gravel and clay–sand–silt layers, with material sourced 2.5 km away. One helper reference represents construction of one physical metre. It carries the archived road unit label, but the corrected caller amount already annualizes the construction, so do not divide again. Use 2,000 kg/m³ for the compacted layers, native gravel and loam as supply proxies, and the stated mine truck fuel rate with a 90 t payload and a 25 km/h average over the loaded and empty return legs. Use only the native off-road fuel, not public-road freight that adds a road service. The proxy omits separate road operation, renewal and disposal, and does not claim measured quarry, fleet, density or site diesel use.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B Tables B-1, B-3 and B-24, one mine infrastructure package and 25-year life)",
+        "https://zenodo.org/records/24278693 (CLIC 4539, publication 6740)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 32)",
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B road design discussion and Tables B-17 and B-18)",
+        "https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/07d.cfm (1,800–2,200 kg/m³ compacted soil range; 2,000 kg/m³ central proxy)",
+        "https://www.cat.com/en_US/products/new/equipment/off-highway-trucks/off-highway-trucks/115560.html/ (90 tonne payload scenario consistent with the 777 class, not historical loading data)",
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (road haul 2.5 km, and 129 L/h for the CAT 777C in the leach-pad model)",
+        "https://d39d3mj7qio96p.cloudfront.net/media/documents/SR118_Mitigating_the_impacts_of_climate_change_on_the_built_environment.pdf#page=9 (35.8 MJ per litre of diesel)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 23,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 32.",
+          "supplier_identity": [
+            "market for road",
+            "road",
+            "GLO",
+            "meter-year"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for road",
+        "road",
+        "GLO",
+        "meter-year"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.02294147311304019,
+      "corrected_amount": 0.04588294622608038,
+      "basis": "Restore the published 25-year allocation of this service road from the mine infrastructure package. The archived row used a factor of 1/50 instead. Retain the workbook’s gold allocation. The source has unpaved gravel and clay–sand–silt layers, with material sourced 2.5 km away. One helper reference represents construction of one physical metre. It carries the archived road unit label, but the corrected caller amount already annualizes the construction, so do not divide again. Use 2,000 kg/m³ for the compacted layers, native gravel and loam as supply proxies, and the stated mine truck fuel rate with a 90 t payload and a 25 km/h average over the loaded and empty return legs. Use only the native off-road fuel, not public-road freight that adds a road service. The proxy omits separate road operation, renewal and disposal, and does not claim measured quarry, fleet, density or site diesel use. The study prose says about 10 m wide while Table B-18 areas imply 25 m. Use the stated 10 m service-road width and both 0.1 m thicknesses. The later site drawing shows 8 m and supports the narrower service-road scenario.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B Tables B-1, B-3 and B-24, one mine infrastructure package and 25-year life)",
+        "https://zenodo.org/records/24278693 (CLIC 4539, publication 6740)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 33)",
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B road design discussion and Tables B-17 and B-18)",
+        "https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/07d.cfm (1,800–2,200 kg/m³ compacted soil range; 2,000 kg/m³ central proxy)",
+        "https://www.cat.com/en_US/products/new/equipment/off-highway-trucks/off-highway-trucks/115560.html/ (90 tonne payload scenario consistent with the 777 class, not historical loading data)",
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (road haul 2.5 km, and 129 L/h for the CAT 777C in the leach-pad model)",
+        "https://d39d3mj7qio96p.cloudfront.net/media/documents/SR118_Mitigating_the_impacts_of_climate_change_on_the_built_environment.pdf#page=9 (35.8 MJ per litre of diesel)",
+        "https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=164 (Figure 9.7-73, later La Quinua service road 8 m)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 24,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 33.",
+          "supplier_identity": [
+            "market for road",
+            "road",
+            "GLO",
+            "meter-year"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for road",
+        "road",
+        "GLO",
+        "meter-year"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 37.54059236679304,
+      "corrected_amount": 1.5016236946717216,
+      "basis": "Restore the published 25-year allocation of this provincial highway from the mine infrastructure package. The archived row used a factor of 1/1 instead. Retain the workbook’s gold allocation. The original study uses the Swiss road inventory for provincial highway materials and fuel. Reuse native Swiss Road on the original metre-year basis, without the separate road disposal or road operation. It represents Swiss network construction and its own structure, lifetime and renewal assumptions, not the actual Cajamarca roadway.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Appendix B Tables B-1, B-3 and B-24, one mine infrastructure package and 25-year life)",
+        "https://zenodo.org/records/24278693 (CLIC 4539, publication 6740)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 34)",
+        "Exact UVEK 2025 Swiss Road reference and construction inventory"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 25,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 34.",
+          "supplier_identity": [
+            "market for road",
+            "road",
+            "GLO",
+            "meter-year"
+          ]
+        }
+      ]
     }
   ],
   "foreground_supplier_corrections": [
@@ -12437,40 +12575,6 @@
         "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Table B-12 and process infrastructure)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 16)",
         "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 7)"
-      ]
-    },
-    {
-      "archived_amount": 37.54059236679304,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for road",
-        "road",
-        "GLO",
-        "meter-year"
-      ],
-      "links": [
-        {
-          "consumer_id": 4539,
-          "consumer_publication": 6740,
-          "exchange_index": 25,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0215",
-            "identity": [
-              "mining, concentration, production and refining of gold",
-              "gold, refined",
-              "PE",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "basis": "The original Yanacocha inventory uses a Swiss road proxy for the provincial highway, not for the two on-site mine roads. The archived highway amount reproduces the 3.60 million metre-years in Table B-3 scaled by gold output and allocation alone. The on-site road rows additionally use a factor of 1/50, while the original inventory annualizes the mine infrastructure over a 25-year life. Reconcile the highway service period and the archived normalization before extending the road provision recipe. Do not automatically divide the archived highway amount or change the two on-site roads.",
-      "evidence": [
-        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Tables B-1, B-3 and B-24)",
-        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 34)",
-        "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 25)"
       ]
     },
     {
