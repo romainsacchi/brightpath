@@ -3,7 +3,7 @@
 import json
 from collections import defaultdict
 from functools import lru_cache
-from math import isfinite
+from math import isclose, isfinite
 
 from brightpath import DATA_DIR
 from brightpath.background.validation import _biosphere_identity, _technosphere_identity
@@ -181,6 +181,38 @@ def _reviewed_elementary_release(dataset, exchange, review, link):
     return replacement
 
 
+def _reviewed_supplier_split(exchange, targets):
+    if (
+        len(targets) < 2
+        or exchange["amount"] <= 0
+        or exchange.get("formula")
+        or exchange.get("uncertainty type", 0) not in (0, 1)
+    ):
+        return None
+    replacements = []
+    seen = set()
+    for target, amount in targets:
+        identity = tuple(target)
+        if (
+            len(identity) != len(TECHNOSPHERE_FIELDS)
+            or not all(isinstance(field, str) and field for field in identity)
+            or identity[-1] != exchange["unit"]
+            or identity in seen
+            or type(amount) not in (int, float)
+            or not isfinite(amount)
+            or amount <= 0
+        ):
+            return None
+        seen.add(identity)
+        replacement = {**exchange, **dict(zip(TECHNOSPHERE_FIELDS, identity, strict=True)), "product": identity[1]}
+        scale_exchange(replacement, amount / exchange["amount"])
+        replacement["amount"] = amount
+        replacements.append(replacement)
+    if not isclose(sum(item["amount"] for item in replacements), exchange["amount"], rel_tol=1e-12):
+        return None
+    return tuple(replacements)
+
+
 def reviewed_exchange_edits(dataset, source, *, proof=None):
     """Return uniquely matched edits keyed by exchange position in an exact source owner."""
     if source.family != "ecoinvent" or source.system_model != "cutoff":
@@ -192,11 +224,16 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         target = link.get("supplier_identity")
         matches = _matching_archived_exchanges(dataset, review, link)
         elementary = link.get("elementary_flow")
-        if target is None and elementary is None:
+        split = link.get("supplier_split")
+        if target is None and elementary is None and split is None:
             matches = [(position, exchange) for position, exchange in matches if inactive_zero_demand(exchange)]
         if len(matches) != 1:
             continue
         ((position, exchange),) = matches
+        if split is not None:
+            if target is None and elementary is None and (replacements := _reviewed_supplier_split(exchange, split)):
+                edits[position] = (replacements, review, link)
+            continue
         if review.get("restore_treatment_route") is True and not (
             target is not None
             and identity[0].startswith(("market for ", "treatment of "))
@@ -248,16 +285,21 @@ def prepare_clic_foregrounds(data, source):
         edits = reviewed_exchange_edits(dataset, source)
         if not edits:
             continue
-        exchanges = []
+        exchanges, extra = [], []
         for exchange_index, exchange in enumerate(dataset["exchanges"]):
             if exchange_index not in edits:
                 exchanges.append(exchange)
                 continue
             replacement, review, link = edits[exchange_index]
-            if replacement is not None:
+            if isinstance(replacement, tuple):
+                exchanges.append(replacement[0])
+                extra.extend(replacement[1:])
+            elif replacement is not None:
                 exchanges.append(replacement)
             after = None
-            if replacement is not None:
+            if isinstance(replacement, tuple):
+                after = tuple(_technosphere_identity(item) for item in replacement)
+            elif replacement is not None:
                 after = (
                     _biosphere_identity(replacement)
                     if replacement["type"] == "biosphere"
@@ -273,6 +315,11 @@ def prepare_clic_foregrounds(data, source):
                     after=after,
                     details={
                         "amount": exchange["amount"],
+                        **(
+                            {"split_amounts": [item["amount"] for item in replacement]}
+                            if isinstance(replacement, tuple)
+                            else {}
+                        ),
                         **({"corrected_amount": replacement["amount"]} if "corrected_amount" in review else {}),
                         "consumer_id": link["consumer_id"],
                         "consumer_publication": link["consumer_publication"],
@@ -280,5 +327,5 @@ def prepare_clic_foregrounds(data, source):
                     },
                 )
             )
-        dataset["exchanges"] = exchanges
+        dataset["exchanges"] = exchanges + extra
     return tuple(changes)

@@ -2,6 +2,64 @@
   "archive_sha256": "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6",
   "background_supplier_corrections": [
     {
+      "archived_amount": 1869.303677005729,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "market for chlorine, liquid",
+        "chlorine, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "links": [
+        {
+          "consumer_id": 4276,
+          "consumer_publication": 6477,
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "supplier_split": [
+            [
+              [
+                "market for chlorine, liquid",
+                "chlorine, liquid",
+                "RoW",
+                "kilogram"
+              ],
+              87.84303200572909
+            ],
+            [
+              [
+                "market for hydrochloric acid, without water, in 30% solution state",
+                "hydrochloric acid, without water, in 30% solution state",
+                "RER",
+                "kilogram"
+              ],
+              1781.460645
+            ]
+          ],
+          "archived_comment": "Input to graphene sulfur composite manufacture and germanium manufacture.",
+          "runtime_code_aliases": [
+            "clic-72bd1a0a41b948b59455ca512779a11b"
+          ]
+        }
+      ],
+      "basis": "Split the pooled demand using the two identical GENESIS workbook branches. Deng’s supporting information specifies the composite dose as active HCl by mass and models 30% aqueous acid at the plant. The GENESIS germanium worksheet explicitly uses estimated liquid chlorine for its chlorination proxy. Preserve the inventory’s modeled chlorine mass and its separate electricity. Do not infer hydrochloric acid for the germanium branch from the numerical dose alone.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4276, publication 6477, exchange 6)",
+        "https://zenodo.org/records/8250228 (parallel GENESIS medium-term GT-bat and PEMFC-bat workbooks, rows 15, 31, 60, 71 and 73)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., synthesis of GSC and Table S7)"
+      ]
+    },
+    {
       "archived_identity": [
         "market for phosphorus pentachloride",
         "phosphorus pentachloride",
@@ -4643,6 +4701,161 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market for dimethyl carbonate",
+        "dimethyl carbonate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.375,
+      "archived_amount_sign": 1,
+      "basis": "This second nominal dimethyl carbonate input is the workbook proxy for ethyl methyl carbonate. It has the same archived mass as the genuine dimethyl carbonate row, but the original formulation and the preceding two variants identify it separately. Use a battery-grade ethyl methyl carbonate route with its own ethanol supply and joint-product energy and waste basis. The Huainan design reports only combined energy for the solvent line. The patent energy examples are independent scenarios, not metered Huainan utilities. Do not extend the dimethyl carbonate helper to this exchange or rescale the published formulation.",
+      "links": [
+        {
+          "consumer_id": 3927,
+          "consumer_publication": 6128,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A69; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "df91137111495bdba9ca1632887f8e85",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, baseline supply scenario",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-cff3b216c8b64b899e503191b1a29f91"
+          ]
+        },
+        {
+          "consumer_id": 3929,
+          "consumer_publication": 6130,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A128; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "16e2247e39f454fdb00c0eef492b41d3",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-a6fd16f5e1634f8aa6e82ec442f96193"
+          ]
+        },
+        {
+          "consumer_id": 3931,
+          "consumer_publication": 6132,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A178; published amount 0.375 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "d1d79e65ebd45b219235bc5cf48d92cf",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-5a71645405444830bc78bd91cff91e0d"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (6.Electrolyte, rows 68–69, 127–128 and 177–178)",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf (Chordia et al., Tables S2-5 and S7-5)",
+        "https://patents.google.com/patent/EP4053100A1/en (Table 1 and grade measurements)",
+        "https://zenodo.org/records/24278693 (CLIC 3927, 3929 and 3931)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for samarium-europium-gadolinium oxide",
+        "samarium-europium-gadolinium oxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "All ten kilogram-labelled inputs repeat the quantities in the Fairphone 1 grouped camera, earpiece, speaker and vibrator inventory at roughly 543 times their reported kilograms per group. The source does not identify a microphone share or explain that multiplier. The donor supplies elemental chromium and mixed rare-earth concentrate, not chromium trioxide or separated mixed oxide. Confirm the per-microphone basis and product identities before replacing either input. The independently recorded 6.3 g liquid CO2 input is not part of this review.",
+      "links": [
+        {
+          "consumer_id": 4194,
+          "consumer_publication": 6395,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.000961,
+          "runtime_code_aliases": [
+            "clic-ed024c84532c4378aafa2c69a2f21f98"
+          ],
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "84543d409749590788a185f95fea1d14",
+            "identity": [
+              "fairphone microphone production",
+              "fairphone microphone",
+              "GLO",
+              "unit"
+            ]
+          },
+          "archived_comment": "Mapping disposition: exact. Source provider: market for samarium-europium-gadolinium oxide | samarium-europium-gadolinium oxide | GLO; target ecoinvent 3.12: market for samarium-europium-gadolinium oxide | samarium-europium-gadolinium oxide | GLO."
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m microphone process bb0bb37e-f827-4fdf-a3c4-56cc907b269f)",
+        "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87 (Fairphone 1 grouped process P4089, kilograms per unit)",
+        "https://zenodo.org/records/24278693 (CLIC 4194, publication 6395, exchanges 7 and 9)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chromium trioxide, flakes",
+        "chromium trioxide, flakes",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "All ten kilogram-labelled inputs repeat the quantities in the Fairphone 1 grouped camera, earpiece, speaker and vibrator inventory at roughly 543 times their reported kilograms per group. The source does not identify a microphone share or explain that multiplier. The donor supplies elemental chromium and mixed rare-earth concentrate, not chromium trioxide or separated mixed oxide. Confirm the per-microphone basis and product identities before replacing either input. The independently recorded 6.3 g liquid CO2 input is not part of this review.",
+      "links": [
+        {
+          "consumer_id": 4194,
+          "consumer_publication": 6395,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.0271,
+          "runtime_code_aliases": [
+            "clic-ed024c84532c4378aafa2c69a2f21f98"
+          ],
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "84543d409749590788a185f95fea1d14",
+            "identity": [
+              "fairphone microphone production",
+              "fairphone microphone",
+              "GLO",
+              "unit"
+            ]
+          },
+          "archived_comment": "Mapping disposition: proxy. Source provider: market for chromium oxide, flakes | chromium oxide, flakes | GLO; target ecoinvent 3.12: market for chromium trioxide, flakes | chromium trioxide, flakes | GLO."
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (original SHIFT6m microphone process bb0bb37e-f827-4fdf-a3c4-56cc907b269f)",
+        "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87 (Fairphone 1 grouped process P4089, kilograms per unit)",
+        "https://zenodo.org/records/24278693 (CLIC 4194, publication 6395, exchanges 7 and 9)"
+      ]
+    },
     {
       "archived_identity": [
         "market for carbon dioxide, liquid",
@@ -11460,50 +11673,21 @@
             ],
             "source_version": "3.12"
           },
-          "archived_database": "ecoinvent-3.12-cutoff"
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_code_aliases": [
+            "clic-72bd1a0a41b948b59455ca512779a11b"
+          ],
+          "archived_comment": "Input to graphene sulfur composite manufacture."
         }
       ],
-      "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input graphene oxide. The GENESIS workbook and the CLIC snapshot assign the same dose to synthetic graphite, battery grade. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
+      "basis": "The GENESIS workbook explicitly uses battery-grade graphite as a proxy for graphene oxide. Deng provides graphite oxidation separately and models 0.100 m³ of effluent per kilogram of graphene oxide with a photovoltaic wastewater proxy. That native UVEK process represents a fluoride-bearing municipal stream, not the strong acid and manganese-bearing oxidation liquor. An industrial assessment for the same oxidation family separates centrifuge liquor as hazardous waste and treats the later wash water separately. Confirm the acid and manganese partition or use a documented compatible production and waste route before approving a graphene oxide helper.",
       "evidence": [
         "https://zenodo.org/records/24278693 (record 4276)",
-        "https://zenodo.org/records/8250228 (Battery Li-S rows 28 and 59–74)",
-        "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
-      ]
-    },
-    {
-      "archived_amount": 3851.8068,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for sodium sulfite",
-        "sodium sulfite",
-        "RoW",
-        "kilogram"
-      ],
-      "links": [
-        {
-          "consumer_id": 4276,
-          "consumer_publication": 6477,
-          "exchange_index": 17,
-          "runtime_owner": {
-            "code": "1e9c3eade50765b3a9238df8391883f7",
-            "identity": [
-              "battery pack production, lithium-sulfur, for regional aircraft",
-              "battery pack, lithium-sulfur, for regional aircraft",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input sodium thiosulfate. The GENESIS workbook and the CLIC snapshot assign the same dose to sodium sulfite. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
-      "evidence": [
-        "https://zenodo.org/records/24278693 (record 4276)",
-        "https://zenodo.org/records/8250228 (Battery Li-S rows 29 and 59–74)",
-        "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
+        "https://zenodo.org/records/8250228 (Battery Li-S row 28)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., Tables S7–S8 and GO material inventory)",
+        "https://www.doka.ch/13_IV_WastewaterTreatment.pdf (Swiss class 3 treatment and photovoltaic-effluent boundary)",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2167/site/attach/0/a31ce7703b4047109357cd7b3c346841.pdf#page=39 (Changshan assessment, Figure 2-1 and Table 2-9, acid liquor and subsequent wash water)",
+        "Read-only check of the exact UVEK 2025 photovoltaic effluent inventory."
       ]
     },
     {
@@ -11530,50 +11714,20 @@
             ],
             "source_version": "3.12"
           },
-          "archived_database": "ecoinvent-3.12-cutoff"
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_code_aliases": [
+            "clic-72bd1a0a41b948b59455ca512779a11b"
+          ],
+          "archived_comment": "Input to graphene sulfur composite manufacture. Includes product distribution transport through the supplier market."
         }
       ],
-      "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input polyvinylpyrrolidone. The GENESIS workbook and the CLIC snapshot assign the same dose to polyvinyl chloride, emulsion polymerised. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it.",
+      "basis": "The GENESIS workbook explicitly uses emulsion PVC as a proxy for polyvinylpyrrolidone. Deng labels the hydroxyethyl pyrrolidone intermediate as the monomer and models polymerisation immediately afterwards. The cited patent produces only that intermediate. A distinct dehydration stage makes the N-vinylpyrrolidone monomer and removes water. Establish its net yield, separation energy and waste before treating the published intermediate-stage inventory as finished polymer supply.",
       "evidence": [
         "https://zenodo.org/records/24278693 (record 4276)",
-        "https://zenodo.org/records/8250228 (Battery Li-S rows 30 and 59–74)",
-        "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
-      ]
-    },
-    {
-      "archived_amount": 1869.303677005729,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for chlorine, liquid",
-        "chlorine, liquid",
-        "RoW",
-        "kilogram"
-      ],
-      "links": [
-        {
-          "consumer_id": 4276,
-          "consumer_publication": 6477,
-          "exchange_index": 6,
-          "runtime_owner": {
-            "code": "1e9c3eade50765b3a9238df8391883f7",
-            "identity": [
-              "battery pack production, lithium-sulfur, for regional aircraft",
-              "battery pack, lithium-sulfur, for regional aircraft",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "basis": "The two GENESIS battery workbooks use the same four composite doses as Deng et al. The published laboratory inventory calls this input hydrochloric acid. The GENESIS workbook and the CLIC snapshot assign the same dose to chlorine, liquid. Confirm whether the workbook changed the material or used it as a proxy. Establish the intended material and supplier before substituting it. The archived chlorine purchase also combines the separate dose for refining germanium. The refining dose matches four moles of HCl per mole of germanium on a pure mass basis. Check the refining chemistry and both acid quantity bases before combining or replacing these demands.",
-      "evidence": [
-        "https://zenodo.org/records/24278693 (record 4276)",
-        "https://zenodo.org/records/8250228 (Battery Li-S rows 31 and 59–74)",
-        "https://doi.org/10.1016/j.jpowsour.2017.01.036 (Deng et al., Table 2 and section 3.1)",
-        "https://doi.org/10.1021/acssuschemeng.3c00141 (description of the Deng thiosulfate cathode)"
+        "https://zenodo.org/records/8250228 (Battery Li-S row 30)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., Table S10 and material inventory)",
+        "https://patents.google.com/patent/US3867405A/en (hydroxyethyl pyrrolidone intermediate)",
+        "https://patents.google.com/patent/US6982337B1/en (separate dehydration to vinylpyrrolidone monomer)"
       ]
     },
     {
@@ -15173,6 +15327,42 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_amount": 3851.8068,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "market for sodium sulfite",
+        "sodium sulfite",
+        "RoW",
+        "kilogram"
+      ],
+      "links": [
+        {
+          "consumer_id": 4276,
+          "consumer_publication": 6477,
+          "exchange_index": 17,
+          "runtime_owner": {
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff"
+        }
+      ],
+      "basis": "The GENESIS workbook explicitly labels sodium sulfite as a proxy for sodium thiosulfate. Deng’s sulfur yield and reagent dose identify dry thiosulfate, not pentahydrate mass. Use a dedicated European anhydrous thiosulfate scenario. A stoichiometric net charge of native dry sodium sulfite and recovered sulfur replaces the source study’s mass-allocated sodium sulfide coproduct model. The latter does not identify a complete sulfur balance. Use the European anhydrous sulphites industry midpoint of 3 kg steam and 0.15 MJ electricity per kg dry product for conversion and finishing. A 70% liquor basis estimates net deionised make-up water, returned to air on drying. It is a model assumption, not measured process water. No specific purge, process sulfur emissions, packaging, finished freight or plant infrastructure are quantified. Keep the exact published dry dose and the separate hydrochloric acid link. Do not apply this recipe to other sodium sulfite demands.",
+      "evidence": [
+        "https://zenodo.org/records/24278693 (CLIC 4276, publication 6477, exchange 17)",
+        "https://zenodo.org/records/8250228 (GENESIS Battery Li-S rows 15 and 27–29, explicit thiosulfate proxy)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., section 2.3, Equation 18 and Tables S7 and S9)",
+        "https://www.usitc.gov/publications/701_731/pub2358.pdf#page=38 (commercial sodium sulfite and sulfur process and anhydrous crystallisation)",
+        "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610 (European inorganic chemicals reference, sections 7.16.2–3 and Tables 7.88–89, 70% liquor basis and anhydrous product-family utility range)"
+      ]
+    },
     {
       "archived_identity": [
         "market for magnesium",

@@ -6076,8 +6076,8 @@ def test_jiangxi_concentrates_share_one_delivered_granular_carbon_helper():
         ),
     ]
     datasets = []
-    for code, name, product, location, amount in purchases:
-        key = {"name": name, "reference product": product, "location": location, "unit": "kilogram"}
+    for code, name, reference_product, location, amount in purchases:
+        key = {"name": name, "reference product": reference_product, "location": location, "unit": "kilogram"}
         datasets.append(
             {
                 **key,
@@ -6156,7 +6156,8 @@ def test_clic_dimethyl_carbonate_approval_does_not_cover_identical_looking_purch
     rule_id = "bp-30a490e8e65d619a"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     registration = decision["recipe_alternative"][0]
-    (owner,) = registration["foregrounds"]
+    owner = registration["foregrounds"][1]
+    assert owner["code"] == "clic-cff3b216c8b64b899e503191b1a29f91"
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     reviewed = {**rule(rule_id)["source"], **registration["exchange_match"], "type": "technosphere"}
     if blocker == "other_solvent":
@@ -9940,11 +9941,11 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_rail_grid_pairs,
         reviewed_republic_of_the_congo_rail_grid,
         reviewed_south_sudan_rail_grid,
+        reviewed_sri_lanka_rail_grid,
         reviewed_sudan_rail_grid,
         reviewed_syria_rail_grid,
         reviewed_turkmenistan_rail_grid,
         reviewed_yemen_rail_grid,
-        reviewed_sri_lanka_rail_grid,
     )
 
     definitions = {

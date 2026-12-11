@@ -66,6 +66,13 @@ and its inputs. The migration report identifies the selected supplier.
 When a helper is used, its report entry and the converted exchange note
 explain the approval that applies to that foreground.
 
+CLIC archive snapshots and Premise can assign different activity codes to
+the same published inventory. A reviewed alternative may list both codes
+after checking that the exact identity, amount and exchange note survive
+Premise preparation. This does not approve a different exchange or add a
+helper. If Premise already links the exchange to a published foreground
+supplier, that foreground link is left in place.
+
 The Australian and Canada–United States high-voltage markets use the
 corresponding UVEK 2021–2023 grids. The Canadian and US supplies appear
 in both versions of the regional market. The Australian versions differ
@@ -11081,9 +11088,10 @@ background table also uses dimethyl carbonate as a proxy for ethyl methyl
 carbonate. There is no evidence for rescaling the archived formulation.
 The conversion reviews the two solvent rows separately despite their
 identical archived supplier names and masses. The exact dimethyl
-carbonate row in each variant can reuse the reviewed plant-gate
-dimethyl carbonate helper. The second row does not inherit that
-approval, and ethyl methyl carbonate remains open. The high scenario's
+carbonate row in each variant reuses the reviewed plant-gate
+dimethyl carbonate helper in both the archive audit and Premise. The
+second row is blocked in both with the documented ethyl methyl
+carbonate reason. The high scenario's
 source row 178 lacks the proxy comment, but it occupies the same slot
 as the explicitly labelled rows 69 and 128 in the other two scenarios.
 The product name and the four formulation quantities are the same.
@@ -11144,6 +11152,14 @@ kg of steam per kg of combined subsidiary output. Its electricity figures
 are group-wide and cannot be paired with that steam as a metered EMC
 inventory. Do not treat either disclosure as a measured utility split
 or the lower patent scenarios as a measurement of the Huainan plant.
+The three patent examples imply about 0.090 kg standard-coal equivalent
+per kilogram of steam after subtracting electricity at 0.1229 kg per
+kWh. On that accounting basis, the Huainan total would allow about
+3.83–5.83 kg steam per kilogram of EMC if all non-electric energy were
+steam. The patent's conventional 5.2 kg/kg case falls within that range;
+its heat-recovery examples do not. The calculation is a bound on a
+design scenario, not a measurement of delivered steam enthalpy or a
+verified split for Huainan.
 `Huainan assessment, sections 3.1.3 and 2.3.2 and site utility table <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`_,
 `China standard GB/T 2589-2020, standard-coal conversion <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
 `Haike disclosure, per-product energy section <https://pdf.dfcfw.com/pdf/H2_AN202203281555540548_1.pdf#page=156>`_.
@@ -16497,17 +16513,48 @@ Four inputs to the graphene-sulfur composite repeat the published
 quantities of graphene oxide, sodium thiosulfate, polyvinylpyrrolidone
 and hydrochloric acid in Deng et al. The GENESIS workbooks link those
 quantities to graphite, sodium sulfite, emulsion PVC and liquid chlorine.
-The emulsion PVC approval for the cathode is withdrawn. All four
-exchanges need confirmation of the intended chemicals and whether the
-recorded links are deliberate proxies. The liquid-chlorine row combines
-the composite dose and a separate germanium-refining dose. The refining
-quantity also matches the stoichiometric hydrochloric acid demand per
-kilogram of germanium. The US EPA describes both hydrochloric acid and
-chlorine routes. The intended refining route and both dose bases need
-verification before substituting the combined link.
+The emulsion PVC approval for the cathode is withdrawn. The graphite
+and PVC links still need review. The sodium sulfite row is explicitly a
+proxy for thiosulfate. The published sulfur yield identifies an anhydrous
+mass basis. A single helper supplies that dry mass using native dry sulfite,
+recovered sulfur, steam, electricity and process water. It models dedicated
+European crystallisation, not the source study's allocation of a sodium
+sulfide coproduct. The documented industry ranges estimate the utilities.
+The source coproduct inventory does not identify enough sulfur to verify its
+joint material balance from the published inputs. The European substitute
+does not represent a specific supplier, delivery, or measured releases.
+
+For graphene oxide, Deng provides a graphite oxidation inventory, but
+assigns all reported wastewater to a photovoltaic-cell effluent proxy.
+The native Swiss proxy represents fluoride-bearing wastewater in a
+municipal system. A public assessment of the same oxidation family
+separates the acid-rich centrifuge liquor as hazardous waste and sends
+the later wash water through a different treatment. The original study
+does not give this split or the fate of its manganese. The graphite
+link remains open until the waste boundary can be represented.
+`Changshan assessment, Figure 2-1 and Table 2-9 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2167/site/attach/0/a31ce7703b4047109357cd7b3c346841.pdf#page=39>`_.
+
+For polyvinylpyrrolidone, the donor describes preparation of a
+hydroxyethyl pyrrolidone intermediate and then polymerisation. The
+intermediate is not the vinyl monomer. Commercial routes add a distinct
+dehydration and purification step. Neither the emulsion PVC mapping nor
+the published intermediate inventory covers that missing stage.
+`Commercial vinylpyrrolidone route, US6982337B1 <https://patents.google.com/patent/US6982337B1/en>`_.
+
+The liquid-chlorine row pools
+two separate workbook entries. Deng et al. use active hydrochloric
+acid in 30% solution for the composite, while the GENESIS germanium
+worksheet explicitly models liquid chlorine and records its electricity
+separately. The audit and runtime split the pooled entry into 1,781.46 kg
+of active acid and 87.84 kg of liquid chlorine per modelled pack, retaining
+the recorded total. Both use existing European plant-gate UVEK supplies.
+No finished-product freight is added. The chlorine link preserves the
+published germanium proxy and does not validate the underlying refining
+model or infer the route from acid stoichiometry.
 `GENESIS workbooks, Battery Li-S rows 28–31 and 59–74 <https://zenodo.org/records/8250228>`_,
-`Deng et al., graphene-sulfur composite, Table 2 and section 3.1 <https://doi.org/10.1016/j.jpowsour.2017.01.036>`_,
-`U.S. EPA, germanium process flow, Exhibit 3 <https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/part5.pdf>`_.
+`Deng et al., supplementary graphene-sulfur and thiosulfate inventories, Tables S7 and S9 <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
+`USITC, sodium thiosulfate manufacturing process <https://www.usitc.gov/publications/701_731/pub2358.pdf#page=38>`_,
+`European inorganic chemicals reference, section 7.16.3 and Tables 7.88–89 <https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf#page=610>`_.
 
 The GENESIS operative equipment inventory also buys finished printed
 paper for manuals and specifies HFC-152a as its modelled fire-extinguisher
@@ -17962,6 +18009,19 @@ of the mass, allocation and shipment bases. The passive component supplier
 also remains open.
 `SHIFT6m original inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
 `Fairphone 1 assessment, Table 5 and accompanying text <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf>`_.
+
+The ten kilogram-labelled inputs in the SHIFT6m microphone (4194)
+match the Fairphone 1 grouped camera, earpiece, speaker and vibrator
+inventory at about 543 times the reported kilograms per group. This
+includes inductor production as well as the metals and oxides. The
+close match points to a shared source but does not establish why the
+values were scaled or what share belongs to one microphone. The donor
+uses elemental chromium and mixed rare-earth concentrate rather than
+the chromium trioxide and mixed oxide in the archived links. Both
+links need a confirmed product and amount. The separate 6.3 g liquid
+CO₂ input is explicitly specified in the SHIFT6m file and is unchanged.
+`Fairphone 1 assessment, grouped process P4089 <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf#page=87>`_,
+`Published CLIC archive, record 4194 <https://zenodo.org/records/24278693>`__.
 
 The separate SHIFT6m earpiece and speaker records (4193 and 4196)
 reproduce the Fairphone material table's copper masses exactly, but

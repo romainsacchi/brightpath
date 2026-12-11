@@ -92,6 +92,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-genesis-dry-sodium-thiosulfate": "779366e61ad87889e71ac9e2366109d22640f0d629ff2dca9c5fdf1aed47125b",
     "clic-shandong-light-burned-magnesia-balls": "d601b5313fde6d3fdeb6aee07195b8a8bfca61bfa975bcb9e66e07b66b5c9421",
     "clic-francini-aluminium-remelting-half-treatment": "f1ba0d5f1a5598d9b789928a0caf8e90a827589dba1f4ee6d15437d28ec54551",
     "clic-swiss-paper-non-gas-process-heat": "146671c8d8be17ccf68bea3e7b6f1ed36f26fc65c3d31305f5f320f561429fb5",
@@ -1117,10 +1118,25 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
         catalog = provider.load_technosphere(source).identities
         runtime_edits = reviewed_exchange_edits(migration_snapshot(row), source, proof=proof)
         positions = set()
+        extra = []
         for correction in corrections:
             position = correction["exchange_index"]
             exchange = exchanges[position]
             original = tuple(correction["archived_identity"])
+            if "supplier_split" in correction:
+                edit = runtime_edits.get(position)
+                if (
+                    position in positions
+                    or original not in catalog
+                    or not edit
+                    or not isinstance(edit[0], tuple)
+                    or any(_identity(item) not in catalog for item in edit[0])
+                ):
+                    raise ValueError(f"Invalid supplier split for CLIC publication {row['id']}, exchange {position}.")
+                positions.add(position)
+                exchanges[position] = edit[0][0]
+                extra.extend(edit[0][1:])
+                continue
             if elementary := correction.get("elementary_flow"):
                 name, categories, unit = elementary
                 release = name, tuple(categories), unit
@@ -1171,7 +1187,7 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
             )
         revised[rid] = {
             **row,
-            "inventory_snapshot": {**snapshot, "exchanges": exchanges},
+            "inventory_snapshot": {**snapshot, "exchanges": exchanges + extra},
             "reviewed_background_supplier_corrections": corrections,
         }
     return revised

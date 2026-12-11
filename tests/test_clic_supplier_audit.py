@@ -139,6 +139,8 @@ def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
 
 
 def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path, monkeypatch):
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+
     rule_id = "bp-30a490e8e65d619a"
     resource = audit.load_uvek_technosphere_resource()
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
@@ -148,11 +150,17 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
         3929: ("16e2247e39f454fdb00c0eef492b41d3", 127, True),
         3931: ("d1d79e65ebd45b219235bc5cf48d92cf", 177, False),
     }
+    runtime_codes = {
+        3927: "clic-cff3b216c8b64b899e503191b1a29f91",
+        3929: "clic-a6fd16f5e1634f8aa6e82ec442f96193",
+        3931: "clic-5a71645405444830bc78bd91cff91e0d",
+    }
     records = {}
     for record_id, (code, workbook_row, labelled) in cases.items():
         (alternative,) = [a for a in decision["recipe_alternative"] if a["foregrounds"][0]["code"] == code]
-        (owner,) = alternative["foregrounds"]
+        owner, runtime_owner = alternative["foregrounds"]
         identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        assert runtime_owner == {**owner, "code": runtime_codes[record_id]}
         dimethyl = {**mapping["source"], **alternative["exchange_match"], "type": "technosphere"}
         assert dimethyl["amount"] == 0.375
         assert dimethyl["comment"].startswith(f"Source 6.Electrolyte!A{workbook_row};")
@@ -161,6 +169,20 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
             other_comment = other_comment.replace(
                 "Mapping disposition:", "Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition:", 1
             )
+        runtime_dimethyl = {**dimethyl, "database": "ecoinvent-3.12-cutoff"}
+        runtime_other = {**runtime_dimethyl, "comment": other_comment}
+        runtime = {**identity, "code": runtime_owner["code"], "exchanges": [runtime_dimethyl, runtime_other]}
+        (issue,) = reviewed_clic_exchange_blockers([runtime], audit.UVEK_IMPORT_SOURCE)
+        assert issue.path == "datasets[0].exchanges[1]"
+        assert "proxy for ethyl methyl carbonate" in issue.message
+        source = tuple(audit._identity(runtime_dimethyl))
+        candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+        assert audit.screen_uvek_supplier(
+            resource, candidates, {rule_id: decision}, set(), foreground=runtime, exchange=runtime_dimethyl
+        ) == ("keep", rule_id)
+        assert audit.screen_uvek_supplier(
+            resource, candidates, {rule_id: decision}, set(), foreground=runtime, exchange=runtime_other
+        ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
         records[record_id] = {
             "id": record_id,
             "dataset_id": record_id,
@@ -193,6 +215,52 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
         record = result["datasets"][str(record_id)]
         assert record["direct_findings"] == {"keep": 1, audit.OUTSIDE_FOREGROUND_SCOPE: 1}
         assert not record["dependency_coverage"]["passed"]
+
+
+@pytest.mark.parametrize(
+    "rule_id, kind, amount",
+    [
+        ("bp-3696e77f293c5503", "native_alternative", 0.000906),
+        ("bp-c4d523bcaba06d16", "recipe_alternative", 0.184375),
+    ],
+)
+def test_runtime_foreground_alias_reuses_only_the_exact_approved_exchange(rule_id, kind, amount):
+    from brightpath.background.uvek_quality import (
+        _valid_native_alternative,
+        _valid_recipe_alternative,
+        native_alternative_for_owner,
+        recipe_alternative_for_owner,
+    )
+
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    alternatives = decision[kind]
+    (review,) = [
+        item
+        for item in ([alternatives] if isinstance(alternatives, dict) else alternatives)
+        if item.get("exchange_match", {}).get("amount") == amount and item.get("runtime_foreground_codes")
+    ]
+    alias, source_code = next(iter(review["runtime_foreground_codes"].items()))
+    (source,) = [item for item in review["foregrounds"] if item["code"] == source_code]
+    owner = {**source, "code": alias}
+    assert owner not in review["foregrounds"]
+    exchange = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **review["exchange_match"],
+        "type": "technosphere",
+    }
+    native = kind == "native_alternative"
+    matcher = native_alternative_for_owner if native else recipe_alternative_for_owner
+    assert matcher(decision, owner, exchange=exchange, exchanges=[exchange]) == review
+    assert matcher(decision, source, exchange=exchange, exchanges=[exchange]) == review
+    assert matcher(decision, {**owner, "code": alias + "-unknown"}, exchange=exchange, exchanges=[exchange]) is None
+    wrong_identity = {**owner, "identity": [*owner["identity"][:2], "GLO-other", owner["identity"][3]]}
+    assert matcher(decision, wrong_identity, exchange=exchange, exchanges=[exchange]) is None
+    changed = {**exchange, "amount": 2 * amount}
+    assert matcher(decision, owner, exchange=changed, exchanges=[changed]) is None
+    assert matcher(decision, owner, exchange=exchange, exchanges=[exchange, exchange]) is None
+    bad = {**review, "runtime_foreground_codes": {alias: "different-source-code"}}
+    validator = _valid_native_alternative if native else _valid_recipe_alternative
+    assert not validator({**decision, kind: [bad]})
 
 
 def test_chinese_copper_pac_does_not_use_generic_inorganic_approval():
@@ -2463,6 +2531,60 @@ def test_background_supplier_correction_preserves_the_archive_and_requires_the_e
         audit.apply_reviewed_background_suppliers({rid: row}, proof, provider)
 
 
+def test_genesis_chlorine_split_uses_the_same_plant_gate_suppliers_in_audit_and_runtime():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [r for r in proof["background_supplier_corrections"] if r["links"][0].get("supplier_split")]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    demand = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "amount": 1869.303677005729,
+        "type": "technosphere",
+        "database": link["archived_database"],
+        "comment": link["archived_comment"],
+    }
+    exchanges = [production] + [{}] * 5 + [demand, {}]
+    snapshot = {**identity, "code": owner["code"], "exchanges": exchanges}
+    row = {
+        "id": link["consumer_publication"],
+        "background_family": "ecoinvent",
+        "background_version": "3.12",
+        "background_system_model": "cutoff",
+        "biosphere_family": "ecoinvent",
+        "biosphere_version": "3.12",
+        "inventory_snapshot": snapshot,
+    }
+    provider = audit.PackageCatalogProvider()
+    revised = audit.apply_reviewed_background_suppliers(
+        {4276: row}, {"background_supplier_corrections": [review]}, provider
+    )[4276]["inventory_snapshot"]
+    source = audit.source_context(row)
+    runtime = {**deepcopy(snapshot), "code": link["runtime_code_aliases"][0]}
+    (change,) = prepare_clic_foregrounds([runtime], source.technosphere)
+    assert runtime["exchanges"] == revised["exchanges"]
+    assert exchanges[6] == demand and len(exchanges) == 8
+    assert revised["exchanges"][7] == exchanges[7]
+    assert list(change.details["split_amounts"]) == [87.84303200572909, 1781.460645]
+    assert not prepare_clic_foregrounds([runtime], source.technosphere)
+    for bad in ({"formula": "mass"}, {"uncertainty type": 2}, {"comment": "Another purchase"}):
+        changed = {**snapshot, "exchanges": [{**demand, **bad}]}
+        assert not reviewed_exchange_edits(changed, source.technosphere)
+    for data in (snapshot, {**snapshot, "code": runtime["code"]}):
+        values = [{**data, "exchanges": [production, demand]}]
+        result = audit.execute_background_migration(
+            audit.document(values, source), audit.TARGET, provider, audit.POLICY
+        )
+        assert result.succeeded, [issue.code for issue in result.report.issues]
+        assert [(e["name"], e["amount"]) for e in result.value.data[0]["exchanges"] if e["type"] == "technosphere"] == [
+            ("Chlorine, liquid, production mix, at plant", 87.84303200572909),
+            ("Hydrochloric acid, 30% in H2O, at plant", 1781.460645),
+        ]
+
+
 def test_magnetite_runtime_restores_gas_and_slag_stock_without_touching_coke_or_heat():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds
 
@@ -2728,6 +2850,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4193,
         4196,
         4242,
+        4276,
         4382,
         4392,
         4401,
@@ -2752,7 +2875,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 124
+    assert len(reviews) == 125
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -2802,6 +2925,8 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
             if "corrected_amount" in review:
                 assert change.details["corrected_amount"] == expected_amount
             assert replacement["comment"] == exchange["comment"]
+        elif split := link.get("supplier_split"):
+            assert [(list(audit._identity(e)), e["amount"]) for e in dataset["exchanges"]] == [tuple(x) for x in split]
         else:
             assert dataset["exchanges"] == []
         assert not prepare_clic_foregrounds([dataset], source)
@@ -3018,6 +3143,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
     "consumer_id, publication, exchange_indices, reasons",
     [
         (4051, 6252, [1, 12], ["one kilogram of aluminium oxide", "impact result, not an inventory flow"]),
+        (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
+        (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1373, 4465, [8], ["combined alkalization stream"]),
         (3649, 5762, [4], ["clean unfilled PTFE forming and cutting rejects"]),
         (3997, 6198, [6], ["end-of-life reactivation"]),
@@ -3266,6 +3393,16 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
+    if consumer_id in {4194, 4276}:
+        alias = {
+            4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
+            4276: "clic-72bd1a0a41b948b59455ca512779a11b",
+        }[consumer_id]
+        runtime = {**data[0], "code": alias}
+        assert len(reviewed_clic_exchange_blockers([runtime], source)) == 2
+        for exchange in exchanges:
+            for changed in ({**exchange, "amount": exchange["amount"] / 2}, {**exchange, "comment": "Revised basis"}):
+                assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [changed]}], source)
     if consumer_id == 4591:
         for exchange in exchanges:
             assert exchange["amount"] < 0
@@ -3890,6 +4027,41 @@ def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     assert refining["exchanges"][1]["reference product"] == recipe["reference product"]
     assert refining["exchanges"][1]["amount"] == purchase["amount"]
     changed = {**data, "exchanges": [data["exchanges"][0], {**purchase, "amount": purchase["amount"] * 2}]}
+    outside = audit.document([changed], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
+def test_genesis_thiosulfate_helper_preserves_the_dry_purchase_only():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-5484396eb5e79c5d"]
+    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    recipe = audit.load_uvek_technosphere_resource()["recipes"][scope["recipe_id"]]
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    amount = 3851.8068
+    exchange = {**source, **scope["exchange_match"], "type": "technosphere", "database": "ecoinvent-3.12-cutoff"}
+    assert decision["confidence"] == "medium" and exchange["amount"] == amount
+    reagents = {e["name"]: e["amount"] for e in recipe["inputs"] if e["type"] == "technosphere"}
+    assert reagents["Sulphite, at plant"] + reagents["Secondary sulphur, at refinery"] == pytest.approx(1)
+    assert reagents["Secondary sulphur, at refinery"] == pytest.approx(0.2028, abs=0.0001)
+    assert reagents["Steam, for chemical processes, at plant"] == 3
+    assert reagents["Electricity, medium voltage, at grid"] == pytest.approx(0.15 / 3.6)
+    water = reagents["Water, deionised, water balance according to MoeK 2013, at plant"]
+    (vapour,) = [e for e in recipe["inputs"] if e["type"] == "biosphere"]
+    assert (vapour["name"], vapour["categories"], vapour["unit"]) == ("Water", ["air"], "cubic meter")
+    assert vapour["amount"] == pytest.approx(water / 1000)
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    for owner in scope["foregrounds"]:
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        output = {**identity, "type": "production", "amount": 1}
+        data = {**identity, "code": owner["code"], "exchanges": [output, exchange]}
+        doc = audit.document([data], context)
+        result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded and doc.data == [data], [issue.code for issue in result.report.issues]
+        (foreground,) = [d for d in result.value.data if d["code"] == owner["code"]]
+        assert foreground["exchanges"][1]["reference product"] == "sodium thiosulfate"
+        assert foreground["exchanges"][1]["amount"] == amount
+    changed = {**data, "exchanges": [output, {**exchange, "amount": amount + 1}]}
     outside = audit.document([changed], context)
     blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
     assert not blocked.succeeded and blocked.value is outside
