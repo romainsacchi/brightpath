@@ -2548,6 +2548,21 @@ supplies, separate the combustion step, and check which air releases
 are already included elsewhere in the foreground.
 `Sphera, thermal energy from natural gas, public reference flow <https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?lang=en&uuid=2561c686-875a-44e5-8abe-47ec392d16ff&version=20.26.070>`__.
 
+The 2019 survey rows also show where a gas-only correction would
+leave other combustion emissions missing. The global inventory buys
+6.414 MJ of coal and 0.842 MJ of heavy fuel oil per kg of alumina.
+Oceania buys 3.114 and 0.010 MJ respectively. The archived coal and
+oil exchanges and their native UVEK supply links stop before combustion.
+Applying the IAI's 2021 benchmark factors to the 2019 quantities gives
+about 0.69 kg CO₂ equivalent per kg of alumina for those two fuels
+globally and 0.30 kg in Oceania, separate from gas. Russia and Other
+Europe reports gas as its only thermal fuel. Its gas-only benchmark is
+0.76 kg CO₂ equivalent per kg of alumina. These are screening values.
+The 2021 factors do not establish the 2019 heating-value convention or
+specify how to model the reported air releases.
+`IAI 2019 LCI, product sheets, alumina rows 44, 46 and 47 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
+`IAI bauxite white paper, Table 3 <https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19>`_.
+
 The landfill quantities reconcile for four aircraft retirement inventories.
 The workbook labels the furnishing and equipment aluminium treatment input
 as production. Following it as a treatment demand and including the four

@@ -6640,7 +6640,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.06103173626454002,
-      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground. The global inventory's coal and heavy fuel oil supplies also stop before combustion. The published IAI benchmark factors put their omitted fuel use at about 0.69 kg CO2-equivalent per kg of alumina. The benchmark does not establish the original energy convention.",
       "links": [
         {
           "consumer_id": 4326,
@@ -6663,7 +6663,8 @@
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (Al_Mining_GLO row 48)",
         "https://zenodo.org/records/24278693 (record 4326, publication 6527, exchange 8)",
-        "Read-only comparison to the UVEK 2025 gas-turbine inventory in GLO at the recorded reference fuel energy."
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in GLO at the recorded reference fuel energy.",
+        "https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19 (Table 3, 2021 benchmark factors for gas, oil and coal)."
       ]
     },
     {
@@ -6675,7 +6676,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.1586227603138299,
-      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground. The Oceania inventory's coal and heavy fuel oil supplies also stop before combustion. The published IAI benchmark factors put their omitted fuel use at about 0.30 kg CO2-equivalent per kg of alumina. The benchmark does not establish the original energy convention.",
       "links": [
         {
           "consumer_id": 4335,
@@ -6698,7 +6699,8 @@
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 44)",
         "https://zenodo.org/records/24278693 (record 4335, publication 6536, exchange 7)",
-        "Read-only comparison to the UVEK 2025 gas-turbine inventory in AU at the recorded reference fuel energy."
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in AU at the recorded reference fuel energy.",
+        "https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19 (Table 3, 2021 benchmark factors for gas, oil and coal)."
       ]
     },
     {
@@ -6710,7 +6712,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.3522664847129904,
-      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground.",
+      "basis": "The IAI alumina inventory reports fuel consumption separately from direct carbon dioxide. Its process notes attribute some of the reported nitrogen oxides and sulfur dioxide to fuel combustion. The archive retains both pollutants but has no direct fossil carbon dioxide or natural gas combustion service. A delivered-gas supplier alone omits fuel-use carbon dioxide. A complete gas-turbine inventory can double count the reported air emissions and is not the documented alumina combustion technology. Confirm the gross or net basis of the reported fuel energy and use a gas-only carbon dioxide estimate without adding the pollutants already reported in the foreground. The Russia and Other Europe inventory reports gas as its only thermal fuel. Its IAI gas benchmark is about 0.76 kg CO2-equivalent per kg of alumina. The benchmark does not establish the original energy convention.",
       "links": [
         {
           "consumer_id": 4350,
@@ -6733,7 +6735,8 @@
         "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (report sections 3.1 and 4.2.6–4.2.7; Appendix B, alumina air releases)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE row 14)",
         "https://zenodo.org/records/24278693 (record 4350, publication 6551, exchange 5)",
-        "Read-only comparison to the UVEK 2025 gas-turbine inventory in RoE at the recorded reference fuel energy."
+        "Read-only comparison to the UVEK 2025 gas-turbine inventory in RoE at the recorded reference fuel energy.",
+        "https://international-aluminium.org/wp-content/uploads/2026/01/Bauxite-White-Paper-FINAL.pdf#page=19 (Table 3, 2021 benchmark factors for gas, oil and coal)."
       ]
     },
     {
