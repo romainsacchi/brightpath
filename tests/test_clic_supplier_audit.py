@@ -493,15 +493,18 @@ def test_shift_polymer_production_restores_the_native_waste_services_without_hel
         decision = decisions[rid]
         assert decision["confidence"] == "medium"
         (scope,) = [
-            alt for alt in audit.reviewed_native_alternatives(decision)
+            alt
+            for alt in audit.reviewed_native_alternatives(decision)
             if alt.get("runtime_foreground_codes") == {runtime_code: owner_code}
         ]
         (owner,) = scope["foregrounds"]
-        exchanges.append({
-            **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
-            **scope["exchange_match"],
-            "type": "technosphere",
-        })
+        exchanges.append(
+            {
+                **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+                **scope["exchange_match"],
+                "type": "technosphere",
+            }
+        )
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     production = {**identity, "type": "production", "amount": 1}
     context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
@@ -517,6 +520,80 @@ def test_shift_polymer_production_restores_the_native_waste_services_without_hel
     outsider = audit.document([{**data, "code": "unreviewed"}], context)
     blocked = audit.execute_background_migration(outsider, audit.TARGET, catalog, audit.POLICY)
     assert not blocked.succeeded and blocked.value is outsider
+
+
+@pytest.mark.parametrize("code", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "clic-a6287633982c47f1ae9caefc47486e83"])
+def test_shift_lcd_glass_waste_uses_exact_native_services_without_approving_default_routes(code):
+    from collections import Counter
+    from math import fsum
+
+    owner_code = "1e2bfd8ca8755fa8abdeb44100d2b3ad"
+    groups = {
+        "Disposal, glass, 0% water, to construction waste landfill": (
+            0.0058551,
+            "31ac9406c0c4a96b 783b6a217b6be465 83f75651eb0ac89d 0bc0bfd91c107b89 "
+            "02e192048b8bcd1a 1472e083e5590d89 d10bb437e67418c5 2c2bc6ea684a72c4",
+        ),
+        "Disposal, lead in car shredder residue, 0% water, to municipal incineration": (
+            0.00030324,
+            "577423e05dadca80 27192b984c4bd447",
+        ),
+        "Disposal, municipal solid waste, 22.9% water, to sanitary landfill": (
+            0.0061883,
+            "b9716c15ed0c7163 5b15ccb16041770d 64d27d9b41870b7d b5bf651194b1a5a3 1608634c73b7a914",
+        ),
+    }
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    no_default_sign = None
+    rows = []
+    expected = Counter()
+    for target, (total, ids) in groups.items():
+        amounts = []
+        for rid in ids.split():
+            decision = decisions[f"bp-{rid}"]
+            assert decision["confidence"] == "medium"
+            ((scope, owner),) = [
+                (scope, owner)
+                for scope in audit.reviewed_native_alternatives(decision)
+                for owner in scope["foregrounds"]
+                if owner["code"] == owner_code
+            ]
+            exchange = {
+                **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+                **scope["exchange_match"],
+                "type": "technosphere",
+            }
+            rows.append(exchange)
+            amounts.append(-exchange["amount"])
+            if rid == "02e192048b8bcd1a":
+                no_default_sign = exchange
+        assert fsum(amounts) == pytest.approx(total)
+        expected.update((target, amount) for amount in amounts)
+
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    catalog = audit.PackageCatalogProvider()
+
+    def run(supplier_rows, owner_code=code):
+        source = audit.document([{**identity, "code": owner_code, "exchanges": [production, *supplier_rows]}], context)
+        return source, audit.execute_background_migration(source, audit.TARGET, catalog, audit.POLICY)
+
+    original, result = run(rows)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    linked = converted["exchanges"][1:]
+    assert Counter((e["name"], e["amount"]) for e in linked) == expected
+    assert original.data[0]["exchanges"][1:] == rows
+    for _, blocked in (
+        run([no_default_sign], "unreviewed"),
+        run([{**no_default_sign, "amount": -1}]),
+        run([no_default_sign, dict(no_default_sign)]),
+    ):
+        assert not blocked.succeeded
+        assert any(
+            issue.details.get("disposition") == "unresolved" for issue in blocked.report.issues
+        ), blocked.report.to_json()
 
 
 @pytest.mark.parametrize(

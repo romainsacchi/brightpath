@@ -21606,12 +21606,22 @@ The separate hazardous waste, emulsion-paint proxy and sludge are
 not part of this approval.
 `Original SHIFT6m board process files, garbage output comments <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
 
-The SHIFT6m glass process (4101) uses the same five regional garbage
-shares, but each mass is about 43.61% of its counterpart in the board
-model. Its source comments retain a Swiss location annotation without
-stating incineration. This confirms shared bookkeeping, not a common
-treatment decision. The glass rows stay outside the board approval.
-`Original SHIFT6m process files, LP:Glass and the three board processes <https://doi.org/10.17632/w3gyzc4x5s.1>`_.
+The SHIFT6m LCD glass process (4101) has five ordinary garbage rows
+that use the same regional shares as the board model. The glass
+comments do not specify incineration. The native UVEK LCD glass
+inventory draws on the same EPA model and sends the identical
+6.1883 g of garbage per kilogram of glass to sanitary landfill.
+The eight glass scrap rows total 5.8551 g and go to construction
+waste landfill. The two rows labelled lead in car shredder residue
+total 0.30324 g and go to municipal incineration for that residue.
+BrightPath uses the three native Swiss treatments for the 15 exact
+exchanges and preserves each mass as a positive treatment demand.
+This follows the native glass model's treatment assumptions, not
+verified waste destinations. It does not change the board's
+incineration approval, the positive cullet feed or other waste fractions.
+No helper is needed.
+`Original SHIFT6m process files, LP:Glass and the three board processes <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`UVEK ICT report, Table 8.5-23 waste to treatment <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=299>`_.
 
 The back/front-camera and flexible printed circuit supply inventories
 (4122 and 4123) use the same ribbon-cable manufacturing proxy. The
@@ -23250,9 +23260,9 @@ incineration. The native process uses its own transport and heat-recovery
 assumptions. It treats the same total kilograms as three separate demands.
 The Swiss inert waste output goes to native inert landfill, while the
 rest-of-world inert row keeps its separate reviewed disposal model.
-Do not infer Swiss waste handling from the old descriptions alone.
-The original provider locations for waste glass and mixed municipal waste
-are regional, and their treatment destinations still need separate review.
+The original provider locations for waste glass and mixed municipal
+waste are regional. The scoped conversion instead uses the native
+glass model's treatment assumptions described above.
 
 The 10.611 MJ heat row remains blocked. The author used a natural-gas heat
 value but names a non-gas market, and the historical EPA LCD glass
