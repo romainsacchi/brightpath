@@ -9,14 +9,12 @@ Windows and macOS check package installation, the command line, imports,
 and the Brightway and SimaPro file adapters. Release CI retains the full
 cross-platform and historical checks.
 
-CI builds and installs the wheel before checking the audit cache. Both
-migration audits must previously have passed for the same wheel contents,
-audit programs, baselines, Python, runner image, and installed dependency
-metadata. A miss runs both audits. Use the **fresh_audits** option on a
-manual CI run to re-run the audits regardless of the cache. GitHub limits
-which branches can read each cache, so the first run on a branch can still
-need both audits even when another branch has already run them. Release
-audits always run fresh.
+Routine CI builds and installs the wheel, checks the command line, and verifies
+the packaged migration and catalog files against their own resource manifests.
+It does not run the full wheel audits or compare the package with the reviewed
+audit baselines. Run the **CI** workflow manually in GitHub Actions to run
+both full audits on the selected ref and upload their reports. Release CI
+always runs both audits against the wheel it will publish.
 
 The separate **Archived UVEK reviews** workflow replays changed historical
 tests and their review dependencies. A shared replay or archive change, or
@@ -1097,7 +1095,7 @@ reviewed native baseline contains 80 tasks and 646,386 probes: 162,564
 supported, 483,762 blocked and 60 explicitly omitted with a warning.
 There are no audit errors. Counts repeat source identities across policies,
 directions and exact profiles; they are not a global mapping-coverage score.
-Both CI and publication compare the installed wheel against this baseline and
+Manual CI and publication compare the installed wheel against this baseline and
 upload the full audit report. A resource change during a run aborts it. The legacy
 baseline remains independent, allowing its existing probe outcomes to be
 compared without mixing them with the larger native-route inventory.
@@ -1187,17 +1185,18 @@ prove equivalence. All candidates remain visible in the report.
 Release gate and baseline review
 --------------------------------
 
-Both CI and the release build install the newly built wheel and run the audit
-outside the source checkout. The full JSON is uploaded as the
-``migration-audit`` artifact, including on gate failure. PyPI and Anaconda
-publishing depend on the gated build succeeding.
+Manual CI and the release build run the audits against the newly built wheel
+outside the source checkout. They upload the full JSON reports, including on
+gate failure. PyPI and Anaconda publishing depend on both gates succeeding.
 
 The checked-in ``docs/migration-audit-baseline.json`` records observed coverage
 and fingerprints. Known blocked probes are an explicit backlog, not approved
 conversions or ignored tests. The gate fails on any change to route coverage,
 identities, output fingerprints, error signatures, warnings/losses, collision
-candidates, resource manifests, or policy. Adding/removing targets or supplier
-cases also requires review. Improvements intentionally require review too.
+candidates, or policy. Adding/removing targets or supplier cases also requires
+review. Improvements intentionally require review too. The reports record the
+exact resource digests for reproducibility, but digests changing on their own
+do not require a baseline refresh or fail either gate.
 
 To update the baseline:
 
