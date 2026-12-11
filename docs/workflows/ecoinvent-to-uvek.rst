@@ -19488,9 +19488,28 @@ and no final shipment to the mine. The fuel uses the separate native
 off-road combustion process, which includes its fuel supply, exhaust
 and lubricants but no vehicle manufacture. This keeps diesel combustion
 in one place and leaves the unrelated underground equipment link blocked.
+
+The same split applies to six further equipment exchanges. Ingwersen's
+equipment table identifies a scraper in extraction and pad construction,
+an extraction drill rig, shovel and truck, and a leaching stacker. Their
+recorded hours already reproduce the original study. Use the native lorry
+or excavator manufacture as a mass-scaled proxy, with the reported
+machine life. The separately recorded exploration, extraction and pad
+diesel use the same combustion-only proxy without changing their energy
+amounts. The exploration diamond drill itself is still open. The study
+gives its hours and records bits and fuel separately, but does not identify
+it as the extraction drill or give its mass and service life. Do not
+reuse the extraction drill factor for that exchange.
+
+The original leaching model also confirms a separate purchase of loose
+calcium hydroxide. This uses native loose hydrated lime by kilogram. The
+conversion retains 479.69 kg per kg of gold from leaching, distinct from
+the acid-water quicklime and from hydrated lime for backfill. The Swiss
+plant-gate proxy uses its own production model and excludes finished
+lime delivery.
 `RAWCLIC gold workbook, PR10_Au_PE_OpenPit rows 11 and 61 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `González-Campo et al., Tables 1 and 2 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf>`_,
-`Ingwersen, Appendix B, Mine Vehicle Model and Tables B-1, B-12, B-13, B-20 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
+`Ingwersen, Appendix B, Mine Vehicle Model and Tables B-1–B-6, B-12, B-13, B-20 and B-24 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
 `Swiss road and non-road inventories, excavator manufacture and operation <https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89>`_,
 `Buenaventura, 2005 Form 20-F, China Linda <https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm>`_,
 `Yanacocha mine assessment, China Linda lime <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=139>`_.

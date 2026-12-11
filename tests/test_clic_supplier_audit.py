@@ -5124,6 +5124,52 @@ def test_yanacocha_reclamation_separates_equipment_manufacture_from_diesel():
     assert not audit.execute_background_migration(unrelated, audit.TARGET, provider, audit.POLICY).succeeded
 
 
+def test_yanacocha_extraction_reuses_equipment_supply_without_changing_fuel_energy():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (fuel_review,) = [
+        r for r in proof["background_supplier_corrections"] if r.get("archived_amount") == 29511.07677722897
+    ]
+    (fuel_link,) = fuel_review["links"]
+    assert (fuel_link["consumer_id"], fuel_link["exchange_index"]) == (4539, 34)
+    identity = dict(zip(audit.FIELDS, fuel_link["runtime_owner"]["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    review = audit.load_uvek_quality_review()["decisions"]["bp-7437485a83a2389d"]
+    (truck,) = [
+        alt
+        for alt in audit.reviewed_native_alternatives(review)
+        if alt["exchange_match"]["amount"] == 2.189867888062927
+    ]
+    machine_exchange = {
+        **dict(zip(audit.FIELDS, review["witnesses"]["source"]["identity"], strict=True)),
+        **truck["exchange_match"],
+        "type": "technosphere",
+        "database": "ecoinvent-3.10-cutoff",
+    }
+    fuel_exchange = {
+        **dict(zip(audit.FIELDS, fuel_review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": fuel_review["archived_amount"],
+        "comment": fuel_link["archived_comment"],
+        "database": fuel_link["archived_database"],
+    }
+    owner = {**identity, "code": "rawclic-reviewed-0215", "exchanges": [production, machine_exchange, fuel_exchange]}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([owner], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and document.data == [owner]
+    _, equipment, fuel = result.value.data[0]["exchanges"]
+    assert (equipment["name"], equipment["unit"]) == ("Lorry 40t", "unit")
+    assert equipment["amount"] == pytest.approx(2.189867888062927 * 166866 / 30000 / 16000)
+    assert (fuel["name"], fuel["amount"]) == (
+        "Fuel in building machine, hydraulic digger, average",
+        fuel_exchange["amount"],
+    )
+    unreviewed = {**machine_exchange, "amount": 0.5283316978509914, "comment": "exploration drill"}
+    extra = audit.document([{**owner, "exchanges": [*owner["exchanges"], unreviewed]}], context)
+    assert not audit.execute_background_migration(extra, audit.TARGET, provider, audit.POLICY).succeeded
+
+
 def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     rule_id = "bp-2c31977a8dd582df"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]

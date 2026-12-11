@@ -4184,6 +4184,132 @@
         "Exact UVEK 2025 target inventory and checked use-phase boundary"
       ],
       "corrected_amount": 6705.5482642529905
+    },
+    {
+      "archived_identity": [
+        "market for diesel, burned in building machine",
+        "diesel, burned in building machine",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 591.2643297769903,
+      "basis": "Restore the direct combustion demand for exploration drilling instead of a generic market coupled to equipment. Preserve the recorded megajoules.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Table B-2, separately inventoried oil)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 31)",
+        "https://zenodo.org/records/24278693 (CLIC 4539, publication 6740)",
+        "https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 22,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 31.",
+          "supplier_identity": [
+            "diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for diesel, burned in building machine",
+        "diesel, burned in building machine",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 29511.07677722897,
+      "basis": "Restore the direct combustion demand for open-pit extraction equipment instead of a generic market coupled to equipment. Preserve the recorded megajoules.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Table B-4, separately inventoried oil)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 43)",
+        "https://zenodo.org/records/24278693 (CLIC 4539, publication 6740)",
+        "https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 34,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 43.",
+          "supplier_identity": [
+            "diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for diesel, burned in building machine",
+        "diesel, burned in building machine",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 16997.54598829796,
+      "basis": "Restore the direct combustion demand for leach-pad construction and local material haul instead of a generic market coupled to equipment. Preserve the recorded megajoules.",
+      "evidence": [
+        "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Table B-6, separately inventoried oil)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 54)",
+        "https://zenodo.org/records/24278693 (CLIC 4539, publication 6740)",
+        "https://www.dflca.ch/inventories/Hintergrund/Stolz_et_al_2016-LCI-Road-NonRoad-Transport-Services_v2.0.pdf#page=89"
+      ],
+      "links": [
+        {
+          "consumer_id": 4539,
+          "consumer_publication": 6740,
+          "exchange_index": 45,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0215",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "PE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Au_LCIs_BW_Final_v3.xlsx / PR10_Au_PE_OpenPit / row 54.",
+          "supplier_identity": [
+            "diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ]
+        }
+      ]
     }
   ],
   "foreground_supplier_corrections": [
