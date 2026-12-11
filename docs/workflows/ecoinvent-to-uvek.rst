@@ -33642,6 +33642,21 @@ an approval for the exact archived exchange, not a change to the
 forestry operations reported by the study.
 `Werner forestry inventory, pp. 234–235 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=234>`_.
 
+The same eucalyptus inventory keeps its 0.005907 planting-ready
+seedlings per kilogram of wood. Its helper uses a native European
+forest nursery as the production proxy, a Spanish tap-water input
+as a proxy for nursery watering, and a regional delivery scenario.
+The nursery name mentions 1,000 units, but its inputs are normalized
+per seedling. A same-species study supplies the watering estimate.
+Neither that estimate nor the 50 km delivery is an observation from
+the Galicia nursery. The helper leaves planting and field inputs
+unchanged. Alternative heating, watering and freight assumptions
+changed each of the 16 EF 3.1 indicators by less than 4.9% in the
+matched direct-background screen, not a score for the full inventory.
+`Werner nursery inventory, pp. 243–244 <https://www.dflca.ch/inventories/Hintergrund/Werner_2017-report_wood_KBOB_2016.pdf#page=243>`_,
+`Aldentun data, Table A.J-1 <https://pub.epsilon.slu.se/1038/2/Hagstrom_thesis_Vol_II_Epsilon.pdf#page=93>`_,
+`Morales et al., Table 2 <https://www.sciencedirect.com/science/article/abs/pii/S0959652615002127>`_.
+
 The Shandong sinter inventory (4581) explicitly treats its gypsum
 coproduct as a substitute for mined mineral gypsum. BrightPath keeps the
 archived credit of 0.00491 kg of displaced gypsum per kilogram of sinter.

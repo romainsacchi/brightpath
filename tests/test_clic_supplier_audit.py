@@ -5622,6 +5622,47 @@ def test_eucalyptus_skidding_preserves_the_productive_hour_and_exact_scope():
         ) == ("outside_foreground_scope", rule_id)
 
 
+def test_eucalyptus_seedling_uses_one_nursery_plant_and_keeps_field_operations_separate():
+    rule_id = "bp-3eec0d0114b42e84"
+    recipe_id = "clic-galicia-eucalyptus-nursery-delivered"
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    source = ("market for eucalyptus seedling, for planting", "eucalyptus seedling, for planting", "GLO", "unit")
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    (entry,) = audit.reviewed_recipe_alternatives(decisions[rule_id])
+    assert decisions[rule_id]["confidence"] == "medium"
+    assert entry["recipe_id"] == recipe_id
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    recipe = resource["recipes"][recipe_id]
+    assert recipe["unit"] == "unit"
+    assert [(row["unit"], row["amount"]) for row in recipe["inputs"]] == [
+        ("unit", 1),
+        ("kilogram", 1.08),
+        ("ton kilometer", 0.005),
+    ]
+    assert recipe["inputs"][0]["name"] == "Tree seedling, from unheated greenhouse, 1000 units, at tree nursery"
+    (approved,) = entry["foregrounds"]
+    (runtime_code,) = entry["runtime_foreground_codes"]
+    demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
+    assert demand["amount"] == 0.0059070234508831
+    owner = {
+        **dict(zip(audit.FIELDS, approved["identity"], strict=True)),
+        "code": runtime_code,
+        "exchanges": [demand],
+    }
+    assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=demand) == (
+        "keep",
+        rule_id,
+    )
+    for foreground, exchange in (
+        ({**owner, "code": "unreviewed"}, demand),
+        (owner, {**demand, "amount": demand["amount"] / 1000}),
+    ):
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
+        ) == ("outside_foreground_scope", rule_id)
+
+
 def test_supplier_screen_respects_a_direct_approval_for_a_lossy_market():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
