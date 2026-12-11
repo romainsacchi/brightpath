@@ -8705,58 +8705,6 @@
     },
     {
       "archived_identity": [
-        "market for glucose",
-        "glucose",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The two archived glucose rows combine sorbitol and corn steep liquor. The Premise workbook sums 0.5 and 13.9 on the same dry-feedstock basis. Normalizing the two A300 input rates in Humbird et al. Table 30 reproduces these values. The report lists purchased glucose for enzyme production separately in A400. Do not map the combined amount to pure glucose or to a cellulase recipe. Humbird Appendix B specifies corn steep liquor as 50% water by mass. Table 30 does not establish the concentration of the purchased sorbitol. The public SWEET process files provide a dry-powder sorbitol route and identify the cooling circulation separately from process water. Do not treat that circulation as a measured net withdrawal. Reconstruct the two purchased materials on their reported product mass bases and keep the separate enzyme demand.",
-      "links": [
-        {
-          "consumer_id": 1607,
-          "consumer_publication": 4662,
-          "exchange_index": 8,
-          "runtime_owner": {
-            "code": "02766a437e0d592d4ae19f81633fc989",
-            "identity": [
-              "ethanol production, via fermentation, from forest residues, energy allocation",
-              "ethanol, from forest residues",
-              "RER",
-              "kilogram"
-            ],
-            "source_version": "3.8"
-          },
-          "archived_database": null,
-          "archived_amount": 0.05617759096282674
-        },
-        {
-          "consumer_id": 1608,
-          "consumer_publication": 4663,
-          "exchange_index": 8,
-          "runtime_owner": {
-            "code": "a5df78c5c1e2b064e271237264c504f1",
-            "identity": [
-              "ethanol production, via fermentation, from forest product (non-residual), energy allocation",
-              "ethanol, from forest residues",
-              "RER",
-              "kilogram"
-            ],
-            "source_version": "3.8"
-          },
-          "archived_database": null,
-          "archived_amount": 0.05617759096282674
-        }
-      ],
-      "evidence": [
-        "https://github.com/polca/premise/blob/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx (Cavalett & Cherubini 2022, B23 and B59)",
-        "https://www.energy.gov/sites/prod/files/2014/03/f14/47764.pdf (Humbird et al., Table 30, A300 and A400)",
-        "https://openresearch.surrey.ac.uk/esploro/outputs/dataset/Supporting-program-files-for-Environmental-life/99976966202346 (SWEET public sorbitol and glucose foreground process models, not their background inventories)",
-        "https://zenodo.org/records/24278693 (CLIC records 1607 and 1608)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for nickel smelter slag",
         "nickel smelter slag",
         "RoW",

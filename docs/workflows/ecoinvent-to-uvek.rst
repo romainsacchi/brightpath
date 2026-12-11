@@ -7909,20 +7909,31 @@ purchased enzyme or the forest-residue records' protein-based demand.
 `Morales et al., supplementary Table S.6 <https://zenodo.org/records/4491825>`_,
 `CLIC eucalyptus ethanol inventory and compiler notes <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-eucalyptus/>`_.
 
-The two forest-ethanol inventories still need a cellulase supplier and a
-correction to their shared ``glucose`` row. The workbook adds 0.5 and 13.9
+The two forest-ethanol inventories share a row originally labeled
+``glucose``. The workbook adds 0.5 and 13.9
 kg per tonne of dry biomass in that row. Humbird's Table 30 reports 44
 and 1,158 kg/h of sorbitol and corn steep liquor for Area 300. Dividing
 by dry feedstock throughput reproduces the workbook quantities to their
 published precision. The actual glucose stream is a separate feed to
-on-site enzyme production in Area 400. Humbird's reported protein flow
-also reconstructs the workbook's separate enzyme dose, supporting a
-protein-based supplier review rather than a wet-broth basis. Do not
-use one glucose supplier for the mixed row or charge the Area 400
-feed twice. A correction needs separate sorbitol and corn steep liquor
-supplies on the product bases used by Table 30.
+on-site enzyme production in Area 400. Humbird's protein output supports
+a protein-basis review of the separate enzyme dose, but its hourly flow
+does not independently establish the archived dose.
 `Premise biofuels workbook, Cavalett & Cherubini 2022, B17, B23, B53 and B59 <https://github.com/polca/premise/blob/f02894b4e1ac01a76196f90662e9c91a59dde7b4/premise/data/additional_inventories/lci-biofuels.xlsx>`_,
 `Humbird et al., section 3.4, Table 30 and Appendix D <https://www.energy.gov/sites/prod/files/2014/03/f14/47764.pdf>`_.
+
+The two archived A300 rows now use the sorbitol and corn steep liquor
+blend at medium confidence. The helper preserves the original 0.05618 kg
+total per kg of ethanol, including about 0.00195 kg sorbitol and 0.05423 kg
+corn steep liquor at 50% solids. The wet-milling branch allocates maize
+supply and shared steeping by dry mass and assigns the separate
+evaporator to the liquor. The sorbitol branch represents a commercial
+powder using public glucose-syrup and hydrogenation inputs, not the
+original study's unreported grade. Cooling tower make-up is estimated
+from circulation and blowdown, rather than treated as fresh water demand.
+This approval covers only the two recorded doses and does not resolve the
+separate protein-basis cellulase exchange.
+`SWEET model and companion files <https://doi.org/10.1016/j.jclepro.2025.144985>`_,
+`Wet Corn Milling Energy Guide, Table 5 <https://www.energystar.gov/sites/default/files/buildings/tools/LBNL-52307.pdf#page=22>`_.
 
 Nineteen additional CLIC inventories reuse the delivered European caustic
 soda supply. Fifteen use a historical global market whose regional
