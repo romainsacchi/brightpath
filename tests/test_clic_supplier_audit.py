@@ -3196,6 +3196,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
         (5029, 7230, [6], ["equipment quantity before relinking"]),
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
+        (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),
         (4521, 6722, [3, 6, 13], ["1.73 grams of gold per tonne of ore"] * 3),
@@ -3257,6 +3258,9 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         incoming = -0.000576913932477413 if consumer_id == 5038 else -0.000648002853067047
         other_amount = {**exchanges[0], "amount": incoming}
         assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [other_amount]}], source)
+    if consumer_id == 5023:
+        domestic = {**exchanges[0], "amount": -0.000460992907801418}
+        assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [domestic]}], source)
     if consumer_id == 4781:
         other_amount = {**exchanges[0], "amount": 0.05}
         # A positive calcium chloride purchase coexists with the mislabelled

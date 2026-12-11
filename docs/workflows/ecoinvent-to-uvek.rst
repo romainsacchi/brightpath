@@ -12986,6 +12986,23 @@ larger process-water exchange still needs a treatment match.
 `Qi et al., Jiangxi zinc-concentration flows, Figure 2 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
 `RAWCLIC zinc workbook, PR1_Zn_CN_Jiangxi_Hydro, rows 15, 21 and 24–25 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_.
 
+For the Jiangxi zinc inventory, the process-water treatment load is
+24.78 tonnes per 1.41 tonnes of concentrate. The separate domestic
+stream is 0.65 tonnes, and reported fresh-water intake is 1.09 tonnes.
+Process wastewater is therefore 22.7 times the listed intake. That
+ratio does not establish the recycle rate or the final discharge. A
+lead-zinc concentrator design illustrates why the distinction matters.
+Its water balance includes both mine inflow and clarified water returned
+to flotation. A separate Sichuan design gives a flocculation and
+settling scenario for reused lead-zinc process water. Its modeled
+outlet concentrations describe water returned to the plant, not
+emissions to a river. Keep the Jiangxi process stream open until its
+treatment and water destination can be separated. The approved
+domestic treatment and both recorded volumes are unchanged.
+`Qi et al., Figure 2, mining water flows <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`Chongqing concentrator design, Figure 3.4-4 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202406/P020240607355860749610.pdf#page=101>`_,
+`Leshan concentrator design, Table 3.4-6 <https://www.leshan.gov.cn/lsswszf/hpslgs/3341feef33f04618af77f2e661849880/e2ea4f023ab5411eafb36b88ec5f15db.pdf#page=86>`_.
+
 The Jiangxi lead and zinc concentration inventories (4618 and 5023)
 also reuse the delivered virgin hard-coal granular activated carbon
 helper. The original studies report 24.1 g per 1.50 tonnes of lead
