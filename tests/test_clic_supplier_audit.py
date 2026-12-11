@@ -4682,6 +4682,8 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-capacitor-barium-carbonate",
         "clic-chilean-mined-sodium-nitrate",
         "clic-temco-ferromanganese-slag-stock-handoff",
+        "clic-iai-africa-aluminium-medium-voltage",
+        "clic-iai-gcc-aluminium-medium-voltage",
     ],
 )
 def test_packaged_helper_provenance_rejects_changed_inputs(recipe_id):

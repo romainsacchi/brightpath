@@ -24150,6 +24150,66 @@ def test_ketone_market_and_acetoacetic_acid_cannot_use_incomplete_old_routes():
         assert issues[key].details["disposition"] == "reject" and fragment in issues[key].message
 
 
+@pytest.mark.parametrize(
+    "rule_id,location,generation",
+    [
+        (
+            "bp-06ff506138ca5970",
+            "RME",
+            {("Electricity, natural gas, at power plant", "RME"): 1},
+        ),
+        (
+            "bp-d816b4cff5595437",
+            "RAF",
+            {
+                ("Electricity, hydropower, at reservoir power plant", "BR"): 0.51,
+                ("Electricity, hard coal, at power plant", "IT"): 0.49,
+            },
+        ),
+    ],
+)
+def test_iai_regional_aluminium_power_keeps_the_regional_mix_at_medium_voltage(rule_id, location, generation):
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    options = uvek_quality.reviewed_recipe_alternatives(decision)
+    assert len(options) == 3 and decision["confidence"] == "medium"
+    fields = ("name", "reference product", "location", "unit")
+    owners = []
+    for option in options:
+        scope = option["foregrounds"][0]
+        identity = dict(zip(fields, scope["identity"], strict=True))
+        owners.append(
+            {
+                **identity,
+                "code": scope["code"],
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    {**rule(rule_id)["source"], "type": "technosphere", **option["exchange_match"]},
+                ],
+            }
+        )
+    document = InventoryDocument(data=owners, context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded and document.data == owners
+    *linked, helper = result.value.data
+    assert helper["location"] == location and helper["unit"] == "kilowatt hour"
+    power = {}
+    for exchange in helper["exchanges"]:
+        if exchange["type"] == "technosphere" and exchange["unit"] == "kilowatt hour":
+            power[exchange["name"], exchange["location"]] = exchange["amount"]
+    assert power == pytest.approx({key: share * 1.04 * 1.0123 for key, share in generation.items()})
+    network = {e["name"] for e in helper["exchanges"] if e["type"] == "technosphere" and e["unit"] == "kilometer"}
+    assert network == {
+        "Transmission network, electricity, high voltage",
+        "Transmission network, electricity, medium voltage",
+    }
+    for source, converted in zip(owners, linked, strict=True):
+        link = converted["exchanges"][1]
+        assert link["amount"] == source["exchanges"][1]["amount"] and link["input"][1] == helper["code"]
+    outside = document.replace(data=[{**owners[0], "code": "unreviewed-regional-electricity-use"}])
+    assert not execute_background_migration(outside, TARGET, provider, policy).succeeded
+
+
 def test_chlorosulfonic_acid_keeps_five_distinct_doses_on_one_recipe():
     rid = "bp-1644f1af1931f7ea"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]

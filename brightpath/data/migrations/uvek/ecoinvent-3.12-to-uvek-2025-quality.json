@@ -23292,14 +23292,253 @@
       }
     },
     "bp-06ff506138ca5970": {
-      "disposition": "reject",
-      "family": "region or production boundary for light metal supply",
-      "fingerprint": "b89f95a7bba0e9ce818e8f7a839e8ac58b8778b5dfb9f0265e2eac6117baadba",
-      "reason": "The source electricity market for the aluminium industry is specific to IAI Area, Gulf Cooperation Council. The target links a global aluminium-industry supply, removing the regional generation and grid mix.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 4},"identity": ["market for electricity, medium voltage, aluminium industry","electricity, medium voltage, aluminium industry","IAI Area, Gulf Cooperation Council","kilowatt hour"],"inventory_sha256": "3f89e4ea031450de46d94d6cbdd8161c4d281b4d5f71ab10c0e3486294554c22","metadata_sha256": "8fc946b259dcc9d6088e1f442a8f02b85cf09a454f00fa653127bfb824ca2491","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Electricity, natural gas, at power plant",
+            "Electricity, natural gas, at power plant",
+            "RME",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "33b99645cc741a332c9fb4c37c3f0673ef02c009871250bcb9629e91a556a046",
+          "metadata_sha256": "cf09874cd86d7172ee45b12c99ee962876229c07476edaec89986379078ecd80",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, aluminium industry, at grid","Electricity, medium voltage, aluminium industry, at grid","GLO","kilowatt hour"],"inventory_sha256": "28fd4c99782d8fe6bff1d0bccb3beac48d5363073a8ab74b1d4a8082efa35a0a","metadata_sha256": "bbb43a147ec56e41fd4677255bf0a1d961bd6909c1adfd84a7b8098a301ee6ec","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Transmission network, electricity, high voltage",
+            "Transmission network, electricity, high voltage",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "71b999742f16db4daa124e84e59c4ffab9249516e64bdf0ce8ef70a4f51f1c54",
+          "metadata_sha256": "96107144f4d634910526dba7136235a05ce558d800709861877de21cd3aa0a1f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Sulphur hexafluoride, liquid, at plant",
+            "Sulphur hexafluoride, liquid, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "082f56cf3266712bc2fd9bfa408a09666aabb32f749ce92f5de2eb26c93b3279",
+          "metadata_sha256": "0a4dac59b502598f9844aa6b854583654c14a6c6d50036d8a13a9ce6cee595b7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 11,
+            "production": 1,
+            "technosphere": 25
+          },
+          "identity": [
+            "Transmission network, electricity, medium voltage",
+            "Transmission network, electricity, medium voltage",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "f7b934f9a54c83a9974ba919e17bf5467cfd1cf3fb02c50f18e62ff4a83b3b4f",
+          "metadata_sha256": "567143f2b39f387a7d61054e754bf47ec81ce2c54cd04050fe4bfc76749b5660",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "region or production boundary for light metal supply",
+      "fingerprint": "46db185e2c88810b72d4a211c536311fdd96f82842482822dcfe1f109a345b0d",
+      "reason": "The default global aluminium grid omits the Gulf Cooperation Council industry generation mix and remains disallowed. Use only the independently modelled regional supply for exact approved CLIC foreground exchanges.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 report Tables 2 and 8, industry electricity shares and grid boundary)",
+            "https://www.ega.ae/media/aeofxlvk/ega-2019-sustainability-report.pdf#page=31 (2019 captive gas supply at UAE aluminium sites)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC, exact medium voltage demands)",
+            "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
+            "https://zenodo.org/records/24278693 (CLIC 4355, publication 6556, supplier row 15)"
+          ],
+          "exchange_match": {
+            "amount": 0.022908334829835,
+            "comment": null
+          },
+          "fingerprint": "8da726aa244b5b28d68fe8502d5589f6a8aa8936afd6b359cab10eb6a37d609b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0031",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-d1138db6200e4cde8df339f1a3a95080",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the IAI 2019 Gulf industry mix, reported as 100% gas in Table 2. Table 8 shows 84,347 GWh gas and just 6 GWh oil; the negligible oil share is rounded out. The native Middle East gas power plant represents the technology and regional fuel chain, with its own 38% fleet efficiency and emissions. It is a historical procurement proxy, not a claim about the actual efficiency, cooling, or operation of each Gulf captive plant. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "recipe_id": "clic-iai-gcc-aluminium-medium-voltage"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 report Tables 2 and 8, industry electricity shares and grid boundary)",
+            "https://www.ega.ae/media/aeofxlvk/ega-2019-sustainability-report.pdf#page=31 (2019 captive gas supply at UAE aluminium sites)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC, exact medium voltage demands)",
+            "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
+            "https://zenodo.org/records/24278693 (CLIC 4356, publication 6557, supplier row 44)"
+          ],
+          "exchange_match": {
+            "amount": 15.1260154439735,
+            "comment": null
+          },
+          "fingerprint": "8da726aa244b5b28d68fe8502d5589f6a8aa8936afd6b359cab10eb6a37d609b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0032",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-ce49568c00f648b7b684de8f8ebacd0a",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the IAI 2019 Gulf industry mix, reported as 100% gas in Table 2. Table 8 shows 84,347 GWh gas and just 6 GWh oil; the negligible oil share is rounded out. The native Middle East gas power plant represents the technology and regional fuel chain, with its own 38% fleet efficiency and emissions. It is a historical procurement proxy, not a claim about the actual efficiency, cooling, or operation of each Gulf captive plant. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "recipe_id": "clic-iai-gcc-aluminium-medium-voltage"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 report Tables 2 and 8, industry electricity shares and grid boundary)",
+            "https://www.ega.ae/media/aeofxlvk/ega-2019-sustainability-report.pdf#page=31 (2019 captive gas supply at UAE aluminium sites)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC, exact medium voltage demands)",
+            "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
+            "https://zenodo.org/records/24278693 (CLIC 4357, publication 6558, supplier row 81)"
+          ],
+          "exchange_match": {
+            "amount": 0.07707724700358111,
+            "comment": null
+          },
+          "fingerprint": "8da726aa244b5b28d68fe8502d5589f6a8aa8936afd6b359cab10eb6a37d609b",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0033",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-2b1f3e4a5ecf4ef1b8f462364a8d60b3",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the IAI 2019 Gulf industry mix, reported as 100% gas in Table 2. Table 8 shows 84,347 GWh gas and just 6 GWh oil; the negligible oil share is rounded out. The native Middle East gas power plant represents the technology and regional fuel chain, with its own 38% fleet efficiency and emissions. It is a historical procurement proxy, not a claim about the actual efficiency, cooling, or operation of each Gulf captive plant. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "recipe_id": "clic-iai-gcc-aluminium-medium-voltage"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage, aluminium industry",
+            "electricity, medium voltage, aluminium industry",
+            "IAI Area, Gulf Cooperation Council",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3f89e4ea031450de46d94d6cbdd8161c4d281b4d5f71ab10c0e3486294554c22",
+          "metadata_sha256": "8fc946b259dcc9d6088e1f442a8f02b85cf09a454f00fa653127bfb824ca2491",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, aluminium industry, at grid",
+            "Electricity, medium voltage, aluminium industry, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "28fd4c99782d8fe6bff1d0bccb3beac48d5363073a8ab74b1d4a8082efa35a0a",
+          "metadata_sha256": "bbb43a147ec56e41fd4677255bf0a1d961bd6909c1adfd84a7b8098a301ee6ec",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -590914,14 +591153,275 @@
       }
     },
     "bp-d816b4cff5595437": {
-      "disposition": "reject",
-      "family": "region or production boundary for light metal supply",
-      "fingerprint": "4c3e019f7dbb008f290f6679f4cd05a07634748d544fa0f4f86a436f60c7bfe3",
-      "reason": "The source electricity market for the aluminium industry is specific to IAI Area, Africa. The target links a global aluminium-industry supply, removing the regional generation and grid mix.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 1,"production": 1,"technosphere": 5},"identity": ["market for electricity, medium voltage, aluminium industry","electricity, medium voltage, aluminium industry","IAI Area, Africa","kilowatt hour"],"inventory_sha256": "7951db7190105538f260773223585fcf691fbd3befe34a5e08e556a6bdb9ba16","metadata_sha256": "9e1e21e0f2eaf9db4d2247d32ce27ed7410da3b8af6396b6958444ebb361b066","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 15,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, hydropower, at reservoir power plant",
+            "Electricity, hydropower, at reservoir power plant",
+            "BR",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "a1dbaa319041ed395b26efd045fc09de5ce3d34ffc8b6c4a691caae9818cd52e",
+          "metadata_sha256": "d69987230a416012ac74c678e42145c661b2e2ac166a73db39fde3321b4d66e2",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
         },
-        "target": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 3},"identity": ["Electricity, medium voltage, aluminium industry, at grid","Electricity, medium voltage, aluminium industry, at grid","GLO","kilowatt hour"],"inventory_sha256": "28fd4c99782d8fe6bff1d0bccb3beac48d5363073a8ab74b1d4a8082efa35a0a","metadata_sha256": "bbb43a147ec56e41fd4677255bf0a1d961bd6909c1adfd84a7b8098a301ee6ec","reference_outputs": [[1.0,true]]
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "Electricity, hard coal, at power plant",
+            "Electricity, hard coal, at power plant",
+            "IT",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "c6015c8d1c4014155dd2cb0ac3b4a1127ed9c20daf9a8241b35fa6fa012c5121",
+          "metadata_sha256": "95e09d3b4d51bf79d33075018bd6e7d12e4382f54b6892824e9bd4193acf15ea",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 6,
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Transmission network, electricity, high voltage",
+            "Transmission network, electricity, high voltage",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "71b999742f16db4daa124e84e59c4ffab9249516e64bdf0ce8ef70a4f51f1c54",
+          "metadata_sha256": "96107144f4d634910526dba7136235a05ce558d800709861877de21cd3aa0a1f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Sulphur hexafluoride, liquid, at plant",
+            "Sulphur hexafluoride, liquid, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "082f56cf3266712bc2fd9bfa408a09666aabb32f749ce92f5de2eb26c93b3279",
+          "metadata_sha256": "0a4dac59b502598f9844aa6b854583654c14a6c6d50036d8a13a9ce6cee595b7",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 11,
+            "production": 1,
+            "technosphere": 25
+          },
+          "identity": [
+            "Transmission network, electricity, medium voltage",
+            "Transmission network, electricity, medium voltage",
+            "CH",
+            "kilometer"
+          ],
+          "inventory_sha256": "f7b934f9a54c83a9974ba919e17bf5467cfd1cf3fb02c50f18e62ff4a83b3b4f",
+          "metadata_sha256": "567143f2b39f387a7d61054e754bf47ec81ce2c54cd04050fe4bfc76749b5660",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
+      "family": "region or production boundary for light metal supply",
+      "fingerprint": "709111dde1129c6da1e3fa6e33a7eb8af2b366fc63eb46798a549993ea5a5643",
+      "reason": "The default global aluminium grid omits the Africa industry generation mix and remains disallowed. Use only the independently modelled regional supply for exact approved CLIC foreground exchanges.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 report Tables 2 and 8, industry electricity shares and grid boundary)",
+            "https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34 (Hillside power and Mozal hydro supply via Eskom)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, exact medium voltage demands)",
+            "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
+            "https://zenodo.org/records/24278693 (CLIC 4359, publication 6560, supplier row 15)"
+          ],
+          "exchange_match": {
+            "amount": 0.1719134899269631,
+            "comment": null
+          },
+          "fingerprint": "42bb0c3035e26cdaa35e4ecbada3fdbed72c0bc2b8edf7375f2614c146f81afe",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0035",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-81c92f83bc144c739bfa4c1c3de39cfa",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Use the same Brazilian non-pumped reservoir hydropower and Italian hard-coal generation proxies that the native 2025 South African electricity production mix uses for those technology classes. These represent delivered power from the same generation classes. They do not establish the reservoir methane, water consumption, coal origin, efficiency, or emission controls of the actual African plants. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "recipe_id": "clic-iai-africa-aluminium-medium-voltage"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 report Tables 2 and 8, industry electricity shares and grid boundary)",
+            "https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34 (Hillside power and Mozal hydro supply via Eskom)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, exact medium voltage demands)",
+            "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
+            "https://zenodo.org/records/24278693 (CLIC 4360, publication 6561, supplier row 45)"
+          ],
+          "exchange_match": {
+            "amount": 14.52679258737031,
+            "comment": null
+          },
+          "fingerprint": "42bb0c3035e26cdaa35e4ecbada3fdbed72c0bc2b8edf7375f2614c146f81afe",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0036",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-b49abfbcad56475f913fd24e18323a9d",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Use the same Brazilian non-pumped reservoir hydropower and Italian hard-coal generation proxies that the native 2025 South African electricity production mix uses for those technology classes. These represent delivered power from the same generation classes. They do not establish the reservoir methane, water consumption, coal origin, efficiency, or emission controls of the actual African plants. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "recipe_id": "clic-iai-africa-aluminium-medium-voltage"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 report Tables 2 and 8, industry electricity shares and grid boundary)",
+            "https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34 (Hillside power and Mozal hydro supply via Eskom)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, exact medium voltage demands)",
+            "UVEK 2025 aluminium-industry high- and medium-voltage distribution, and native 2025 generation inventories.",
+            "https://zenodo.org/records/24278693 (CLIC 4361, publication 6562, supplier row 73)"
+          ],
+          "exchange_match": {
+            "amount": 0.05655985989881367,
+            "comment": null
+          },
+          "fingerprint": "42bb0c3035e26cdaa35e4ecbada3fdbed72c0bc2b8edf7375f2614c146f81afe",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0037",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-2f31b79a3152449e9bda8cd85ae639d7",
+              "identity": [
+                "refining of aluminium ingot",
+                "aluminium, ingot",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Use the IAI 2019 African industry mix of 51% hydro and 49% coal from Table 2. The IAI application in Table 8 reports 11,651 GWh hydro, 11,320 GWh coal and just 19 GWh other non-renewable. Use the same Brazilian non-pumped reservoir hydropower and Italian hard-coal generation proxies that the native 2025 South African electricity production mix uses for those technology classes. These represent delivered power from the same generation classes. They do not establish the reservoir methane, water consumption, coal origin, efficiency, or emission controls of the actual African plants. Keep one delivered kilowatt-hour of medium-voltage electricity for the exact RAWCLIC regional aluminium foregrounds. Apply the native UVEK aluminium-industry high- and medium-voltage supply losses in series (1.04 times 1.0123), using its line infrastructure and direct releases for both stages. The losses, lines, and transformer insulation represent the UVEK delivery model, not measurements at a particular smelter. Do not also add a national grid mix or change the reported power demand.",
+          "recipe_id": "clic-iai-africa-aluminium-medium-voltage"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for electricity, medium voltage, aluminium industry",
+            "electricity, medium voltage, aluminium industry",
+            "IAI Area, Africa",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "7951db7190105538f260773223585fcf691fbd3befe34a5e08e556a6bdb9ba16",
+          "metadata_sha256": "9e1e21e0f2eaf9db4d2247d32ce27ed7410da3b8af6396b6958444ebb361b066",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, aluminium industry, at grid",
+            "Electricity, medium voltage, aluminium industry, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "28fd4c99782d8fe6bff1d0bccb3beac48d5363073a8ab74b1d4a8082efa35a0a",
+          "metadata_sha256": "bbb43a147ec56e41fd4677255bf0a1d961bd6909c1adfd84a7b8098a301ee6ec",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

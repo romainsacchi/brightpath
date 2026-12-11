@@ -19801,6 +19801,25 @@ The landfill class cannot be established from the reported mass.
 `International Aluminium Institute, 2019 LCI data v3, Russia and Other Euro E83/E96/E97 and Europe I90 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR5 rows 18, 20–21 and PR4 row 97 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
+The Gulf and African aluminium foregrounds (4355–4357 and 4359–4361)
+use two regional medium-voltage suppliers for anode paste, electrolysis
+and ingot casting. The archived kilowatt-hours stay unchanged. The
+2019 aluminium industry survey reports Gulf power as 100% natural gas
+and African power as 51% hydropower and 49% coal at the published
+percentage precision. The Gulf helper uses native Middle Eastern gas
+power. The African helper uses the Brazilian reservoir hydropower
+and Italian hard-coal generation proxies used for those technologies
+in UVEK's South African production mix. Both helpers use the native
+aluminium industry's high- and medium-voltage network and losses.
+These represent the industry mix and delivered voltage, not actual
+power contracts, plant efficiency or reservoir emissions. Neither
+helper uses ecoinvent coefficients. The generic global grid remains
+blocked for the two regional source markets.
+`International Aluminium Institute, 2019 inventory, Tables 2 and 8 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`__,
+`RAWCLIC aluminium workbook, PR6 and PR7 electricity purchases <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`EGA 2019 sustainability report, energy consumption <https://www.ega.ae/media/aeofxlvk/ega-2019-sustainability-report.pdf#page=31>`_,
+`South32 2019 annual report, Hillside and Mozal supply <https://www.south32.net/docs/default-source/exchange-releases/annual-report-2019.pdf?sfvrsn=8bb8d211_2#page=34>`_.
+
 Eight RAWCLIC regional ingot casting inventories label the International
 Aluminium Institute's alloy-additives input as a generic inorganic
 chemical. The archived positive kilogram amounts reproduce the survey's
