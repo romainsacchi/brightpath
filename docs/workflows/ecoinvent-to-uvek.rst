@@ -22385,6 +22385,41 @@ model-building work but do not yet justify a P507 supplier.
 `Vahidi and Zhao, supplementary Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479717307685-mmc1.docx>`_,
 `Anqing Shuguang retrofit assessment, sections 2.1–2.2 <https://qxb-img-osscache.qixin.com/qianlima/%E3%80%90%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA%E3%80%91%E5%85%B3%E4%BA%8E%E3%80%8A%E5%AE%89%E5%BA%86%E7%82%BC%E5%8C%96%E6%9B%99%E5%85%89%E4%B8%81%E8%BE%9B%E9%86%87%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B825%E4%B8%87%E5%90%A8/%E5%B9%B4%E4%B8%81%E8%BE%9B%E9%86%87%E8%A3%85%E7%BD%AE%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E3%80%8B%E5%8F%97%E7%90%86%E5%85%AC%E7%A4%BA-%E9%99%84%E4%BB%B6_256549846_161759516.pdf#page=42>`_.
 
+Shuguang's stock exchange disclosure separates the octanol feed from
+the butanol and aldehyde coproducts. From 2021 through 2024 it reports
+0.70–0.72 kg of propylene per kg of octanol, versus the theoretical
+minimum of about 0.646 kg. It also reports roughly 1.1–1.2 normal
+cubic metres per kilogram in the internal hydrogen and synthesis-gas
+table. The gases come from coal, and the table does not give their
+split for octanol. Do not count all of that volume as pure hydrogen.
+The EU industry reference reports 1.145 kg of butyraldehyde per kg of
+octanol and treats hydrogenation separately from upstream synthesis
+gas, which is a different boundary.
+
+The Luoyang design gives 9.15 kg of raw process wastewater per kg of
+saleable P507 across three streams. That is a gross treatment load,
+not freshwater consumption or a discharge to a river. The plant pools
+the streams with P204 and TOP wastewater before evaporation, reuses
+some condensate, and sends the remainder to further treatment. Its
+published electricity demand is for the full site. Allocating that
+electricity by main-product mass would assign about 0.99 kWh/kg to
+P507, but the permit does not give a line-level allocation.
+
+A partial UVEK screen using the reported propylene range's midpoint,
+selected plant-gate materials and the two steam operating bases
+gives about 3.70–4.51 kg CO₂e/kg of saleable P507 before adding
+P507-line electricity. The mass-allocation scenario raises that
+range to about 4.41–5.22. The screen assumes 2.5 MJ of useful heat per
+kg of steam and compares Chinese gas and coal heat proxies. It uses
+theoretical CO and hydrogen inputs and does not represent the actual
+coal-derived gas balance, direct releases, shared treatment or
+coproduct burdens. These are scenario scores, not a range for the
+full supplier. Keep Tongxiang's P507 link open pending that gas split
+and treatment allocation.
+`Anhui Shuguang stock exchange disclosure, oxo-alcohol inputs and internal gas supply, pp. 161–163 <https://static.sse.com.cn/stock/disclosure/announcement/c/202508/002047_20250808_VMVP.pdf#page=162>`_,
+`European Commission LVOC reference, section 2.1.2.1.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf#page=48>`_,
+`Luoyang design, Table 3-11 and Figure 3-1 and wastewater Tables 3-30 and 3-31 <https://oss.ly.gov.cn/lyssthjj/upload/File/20231212/6383799548800625199079972.pdf#page=204>`_.
+
 The Chinese steel production and refining inventory retains its three
 separate crushed, washed limestone purchases through the native Swiss quarry.
 Its high-pressure gas uses the native Chinese supply, with the reviewed
