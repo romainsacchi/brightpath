@@ -10767,6 +10767,17 @@ model for both migration branches and preserves the combined 0.039303 kg.
 Neither source market adds a distinct finished-product transport exchange.
 The former ethylene oxide candidate was a different chemical.
 
+The separate liquid propylene oxide purchase keeps its recorded
+0.0060571 kg. UVEK's existing European chlorohydrin plant supplies the
+same material at the plant gate. The archived proxy gives no preferred
+production route, and the source market adds no separate delivery
+exchange. The native plant changes the mix of production technologies
+and the treatment of coproducts. The approval applies only to this
+purchase and leaves the separately recorded emissions unchanged.
+`CLIC methyl viologen inventory, propylene oxide purchase <https://clic.psi.ch/datasets/methyl-viologen-mv-production-negolyte-active-material-for-rfb/versions/1.0.0/>`__,
+`Dow Stade site, propylene oxide production <https://de.dow.com/de-de/standorte/stade.html>`__,
+`Argus, European propylene oxide routes by site <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/sample-reports/argus-propylene-oxide-and-derivatives.pdf#page=10>`__.
+
 A second group reuses the native plants for methylamine, 2-butanol,
 acetaldehyde, acetic anhydride, benzyl chloride, gamma-butyrolactone,
 monochlorobenzene, nitrobenzene, the two named dichlorobenzene isomers,
@@ -11435,6 +11446,38 @@ fuel substitution credit or justify treating those vapours as direct
 emissions. The integrated plant is a benchmark for the Huainan model,
 not a source of missing Huainan utilities.
 `Dongying Herui assessment, section 2.4 and Table 2.7-6 <https://qxb-img-osscache.qixin.com/qianlima/%E4%B8%9C%E8%90%A5%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B47%E6%9C%8820%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E5%85%AC%E7%A4%BA-%E4%B8%9C%E8%90%A5%E5%B8%82%E5%92%8C%E7%91%9E%E5%8C%96%E5%AD%A6%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B88%E4%B8%87%E5%90%A8%E7%94%B5%E6%B1%A0%E6%96%B0%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6--%E5%85%AC%E7%A4%BA%E7%89%88.pdf#page=59>`_.
+
+The newer Fushun Dongke assessment provides an independent material
+balance for the same solvent reaction. For each kilogram of ethyl methyl
+carbonate, the joint line buys 1.198 kg of 99.9% dimethyl carbonate,
+0.599 kg of 99.95% ethanol and 0.00150 kg of catalyst solution. It also
+makes 0.200 kg of diethyl carbonate and sells 0.597 kg of a mixed stream
+that includes 0.418 kg of methanol and 0.178 kg of unreacted dimethyl
+carbonate. Keep the full fresh dimethyl carbonate purchase in this
+plant-gate benchmark. The exported stream is a mixed coproduct, so
+treating it as an internal recycle or giving it a pure methanol credit
+would change the boundary in the assessment.
+
+Allocating by the mass of the three saleable outputs assigns 55.7%
+of the line's burden to ethyl methyl carbonate, compared with 61.9%
+for the Huainan design. On that basis, the two designs use 0.667 and
+0.631 kg of purchased dimethyl carbonate per allocated kilogram of
+ethyl methyl carbonate, respectively. Their allocated ethanol inputs
+are 0.334 and 0.371 kg. These are useful bounds for the material
+comparison under the same allocation convention. They do not establish
+the ethanol production route or the actual coproduct prices.
+
+Fushun's 16 GWh electricity, 384,000 tonnes of steam and 8.4 million
+normal cubic metres of natural gas are project totals, shared with a
+separate ethylene carbonate line and wax production. The report also
+distinguishes on-site gas-fired process boilers from park steam for
+heating. A solvent helper still needs a defensible share of each
+utility and an accounting of purchased steam and on-site generation
+that avoids counting the same heat twice. The site totals therefore
+serve as a check on a future line model. The three BAT4EVER exchanges
+remain blocked with their original amounts.
+`Fushun Dongke joint-line material balance, Table 4.2-11 <https://sthj.fushun.gov.cn/hbj/55b6f63e-1494-4cda-8d28-f53a2318c59b/9b324b31-21f1-4b25-8297-388a4e2ca96c/%E6%8A%9A%E9%A1%BA%E4%B8%9C%E7%A7%91%E6%96%B0%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B816%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A2%B3%E9%85%B8%E9%85%AF%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%8F%8A5%E4%B8%87%E5%90%A8%E5%B9%B4%E7%89%B9%E7%A7%8D%E8%9C%A1%E9%A1%B9%E7%9B%AE.pdf#page=116>`__,
+`Fushun Dongke project energy and heat supply, section 3.7 <https://sthj.fushun.gov.cn/hbj/55b6f63e-1494-4cda-8d28-f53a2318c59b/9b324b31-21f1-4b25-8297-388a4e2ca96c/%E6%8A%9A%E9%A1%BA%E4%B8%9C%E7%A7%91%E6%96%B0%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B816%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A2%B3%E9%85%B8%E9%85%AF%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%8F%8A5%E4%B8%87%E5%90%A8%E5%B9%B4%E7%89%B9%E7%A7%8D%E8%9C%A1%E9%A1%B9%E7%9B%AE.pdf#page=97>`__.
 
 Six electrolyte inventories use the same global dimethyl carbonate
 market (1220, 1257, 1333, 3927, 3929 and 3931). Three BAT4EVER records
@@ -14116,6 +14159,18 @@ product when counted as active acid. The UVEK plants use European sourcing
 and omit finished-product delivery.
 `Oxkem VOS16 technical data sheet <https://www.oxkem.com/wp-content/uploads/2025/04/Vanadium-Electrolyte-TDS-1.6mol.L.pdf>`_,
 `Published CLIC archive, records 1325 and 1384 <https://zenodo.org/records/24278693>`_.
+
+The NMVP precursor's separate isopropyl acetate purchase keeps its
+recorded 0.652862 kg. The helper uses the native European plant, which
+makes the branched ester from isopropanol, and adds 224 km of European
+road freight for the finished solvent. That distance is the 2024 EU
+average for road shipments in Eurostat's broad chemicals and related
+goods category. This is a representative delivery scenario. The
+inventory gives no actual supplier, carrier, or freight distance.
+The native producer already includes incoming feedstock transport.
+The approval applies only to this exact purchase.
+`CLIC NMVP inventory, solvent input <https://clic.psi.ch/datasets/nmvp-production-na4mnvpo43/versions/1.0.0/>`__,
+`Eurostat, road freight by commodity, Tables 1a and 1b <https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Road_freight_transport_by_type_of_goods>`__.
 
 The average wastewater links for the NMVP and Prussian-blue-analogue
 precursors (1325 and 1328) need separate checks. The NMVP foreground lists
@@ -19206,6 +19261,15 @@ and whether it includes water or recirculated liquor.
 `RAWCLIC gold workbook, PR8 rows 18–27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
+
+The same open-pit inventory's kerosene purchase uses the existing
+European UVEK regional-storage supply. It represents the purchased
+petroleum product and includes refining, storage, distribution and
+associated wastewater. The archived mass and separate operations
+stay the same. European sourcing and freight serve as a proxy for
+Colombian supply, and the approval applies only to this exchange.
+`RAWCLIC gold workbook, PR8 open-pit inventory <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__,
+`Ecopetrol, Colombian petroleum product distribution <https://files.ecopetrol.com.co/web/esp/rigs2021/es/05-sobre-la-operacion.html>`__.
 
 For this exact carbon-in-pulp purchase, BrightPath uses one helper for
 delivered steam-activated coconut-shell granules. Philippine producers
@@ -25191,6 +25255,40 @@ balance of the East Hope cathode line. Combining the two requires
 checking the grade, machining yield and packing material boundary.
 `East Hope retrospective, section 3.5.2, Tables 3.5-5 to 3.5-8 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202304/e7cf3d36869847ad9a095b40edbe4270/files/-%E6%96%B0%E7%96%86%E4%B8%9C%E6%96%B9%E5%B8%8C%E6%9C%9B%E7%A2%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A73%E4%B8%87%E5%90%A8%E7%9F%B3%E5%A2%A8%E7%94%B5%E6%9E%81%E9%A1%B9%E7%9B%AE.pdf#page=64>`_,
 `Pandey et al., Figure 2, graphitized block supply <https://www.osti.gov/servlets/purl/3008207#page=7>`_.
+
+The Chenfeng design supplies a joint material balance for 60,000 tonnes
+of graphitized electrodes and 20,000 tonnes of graphitized cathodes.
+At the combined output, the design uses 1.446 kg of raw petroleum coke,
+0.322 kg of pitch and 4.02 MJ of fuel gas per kilogram of finished
+products. This is a mass-allocation benchmark for the shared line.
+The coke is counted before on-site calcination, so an upstream
+calcined-coke inventory would duplicate that step if combined with
+the full line's quantities. The report gives electrical transformer
+capacities, not line electricity consumption. The loss rows close the
+mass balance but include more than direct air emissions. They cannot
+all be assigned to the atmosphere.
+
+The Ningping reports illustrate how much the scope can change. The
+earlier design's 30,000-tonne production mix included 5,000 tonnes of
+cathode blocks. Its material balance starts with calcined petroleum
+coke and graphite scrap. The revised design doubles the cathode share
+to 10,000 tonnes while reducing electrode output. Its electricity
+indicators in Table 4.11-1 apply to the high-power electrodes. Combining
+them with the earlier balance would mix two product portfolios and
+treat electrode electricity as cathode electricity.
+
+The East Hope approval confirms that its retrofit adds pitch impregnation,
+a second bake and a cooling circuit to the existing graphitized cathode
+line. Treated effluent is reused as cooling-system makeup at the
+associated power station. The approval does not quantify the whole
+line's purchased energy and materials. A helper for the eight CLIC
+purchases still needs a cathode-specific material and energy balance,
+or an explicit allocation supported by the individual manufacturing
+stages. Installation and spent-lining treatment remain separate.
+`Chenfeng design, section 3.1.8 and Table 3.2-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202408/b99986fc5f0a49fda50799ae8e81d5c6/files/%E6%96%B0%E7%96%86%E8%BE%B0%E4%B8%B0%E7%A2%B3%E7%B4%A0%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%BB%BF%E8%89%B2%E8%8A%82%E8%83%BD%E4%B8%80%E4%BD%93%E5%8C%96%E8%AF%95%E9%AA%8C%E9%A1%B9%E7%9B%AE.pdf#page=151>`__,
+`Ningping original design, Table 3.3-1 <https://www.pingluo.gov.cn/zzb/gsgg_66625/202204/P020220402366663777417.pdf#page=89>`__,
+`Ningping revised design, Tables 4.3-1 and 4.11-1 <https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202401/P020240118348001603948.pdf#page=97>`__,
+`East Hope cathode retrofit approval, sections 1 and 3 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202503/e3a7bdb0b7df4caf8b35fb6c8c4067a8.shtml>`__.
 
 The Oceania and other-Asia inventories (4337 and 4365) send 92.96 and
 95.07 kg of mixed spent pot lining to landfill per tonne of liquid
@@ -36429,12 +36527,17 @@ amount goes to the cut-off stock. Count these three priority entries
 as resolved by exact foreground corrections, not as new general
 approvals. The RoW slag market still has other unresolved uses.
 
-The packed fireclay refractory remains open. UVEK makes the named
-material with packaging, but omits delivery to the customer. In the
-source-market screen, that delivery accounted for up to 41% of a
-supplier-level indicator, even though the archived purchase is only
-2 g. A generic European plant-gate link would omit that stage. The
-source workbook gives no actual shipping route for the purchase.
+The 2 g packed fireclay refractory purchase uses a two-input helper.
+The workbook records the packed material, and the archive notes that
+the amount comes from European plant data. Use the existing German
+packed refractory and add 200 km of road freight for the finished
+goods, using a European fired-clay brick declaration as the freight
+analogue. The native plant already includes packaging and delivery of
+its raw materials. The helper represents a European supply scenario
+for the documented proxy. The actual Chinese supplier, grade and
+shipping route are unknown.
+`Zhang et al., inventory_chemical row 164 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`__,
+`Kingscourt fired-clay brick declaration, module A4 <https://epdireland.lca-data.com/datasetdetail/process.xhtml?uuid=80a5efba-f2c3-4faa-bc02-b6aadf594989&version=00.03.000>`__.
 
 For the separate 0.05 kg solid input, the CLIC description says
 coke, but the published study workbook names and links petroleum

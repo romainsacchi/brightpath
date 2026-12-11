@@ -18540,16 +18540,47 @@
       }
     },
     "bp-04c4aea3d5973dac": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 10},"identity": ["refractory production, fireclay, packed","refractory, fireclay, packed","DE","kilogram"],"inventory_sha256": "951a1d88a42ccf44b61c8816f375aba0b5166ba6a0977bf61561fd274cfa275f","metadata_sha256": "24bcd07e4083d69df033d79367a839f770d4fef7d7dd4d4161c66bc2fe30886b","reference_outputs": [[1.0,true]],"role": "source"
         },
         {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 102},"identity": ["refractory production, fireclay, packed","refractory, fireclay, packed","RoW","kilogram"],"inventory_sha256": "a8b8c7ef63a74bd6060da51db9b009850837019e1aee52d615e81c8f8c88d5a5","metadata_sha256": "dffab7ba17d93bbcf37180bc33fd5edc5c39f7ad92c6034ca3af671ea98e37cd","reference_outputs": [[1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "industrial-product-delivery",
-      "fingerprint": "7de056c6beae20d9ae9be0e97c3ee912eec20240c1e48edd4653bbb2bc222e91",
-      "reason": "The source market adds freight of packed fireclay refractories to customers. The target supplies packed refractories from manufacturing. It includes the logistics of production inputs and packaging, with no evidence of the separate market delivery leg.",
+      "fingerprint": "e67eac5e7eb90bb3ed3ce6e379c7a0bcbb50241dd8db697ca40e86a8855202b7",
+      "reason": "The factory-gate candidate drops delivery of packed refractories. Only the exact vanadium-bearing pig iron purchase may use the reviewed finished-product delivery scenario.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical row 164, packed fireclay purchase)",
+            "https://zenodo.org/records/24278693 (CLIC record 1414, publication 4479, exchange 27, European source in the purchase note)",
+            "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf (European iron and steel BAT reference, cited in the archive)",
+            "https://epdireland.lca-data.com/datasetdetail/process.xhtml?uuid=80a5efba-f2c3-4faa-bc02-b6aadf594989&version=00.03.002 (Kingscourt fired-clay brick declaration, module A4, 200 km road transport as a comparable goods-delivery scenario)",
+            "Exact UVEK 2025 German packed fireclay plant-gate reference and European fleet-average road freight reference"
+          ],
+          "exchange_match": {
+            "amount": 0.002,
+            "comment": "Average value of measured data from plants in Europe. Source: Remus, R., Aguado-Monsonet, M. A., Roudier, S. & Samcho, L. D. (2013). JRC reference report - Best available techniques (BAT) reference document for iron and steel production. Joint Research Centre - European Commission, Luxemboug."
+          },
+          "fingerprint": "5b07407c2ae8a7466d96fd88072472938665893551eec4b079f057b945674cfe",
+          "foregrounds": [
+            {
+              "code": "c386527019c626050984a9ea37a9bcab",
+              "identity": [
+                "vanadium bearing magnetite production",
+                "vanadium bearing magnetite",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original workbook records 0.002 kg of packed fireclay refractory, and the archived comment identifies the foreground amount as a European industry proxy. Keep the original mass, uncertainty and comment. The two-input helper supplies the packed refractory and a separate European delivery leg. It does not imply that the Chinese process bought European goods or assign a shipping route to that plant.",
+          "recipe_id": "clic-vanadium-pig-iron-delivered-fireclay"
+        }
+      ],
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for refractory, fireclay, packed","refractory, fireclay, packed","GLO","kilogram"],"inventory_sha256": "4bd4a31fa614b0b84e05c7caf6ec18552c5f356db1aef4139ae19b0efc47619a","metadata_sha256": "51412672c086958b073aef5ff0f765c20ca037eef6b1cb76420df0b35e1576f2","reference_outputs": [[1.0,true]]
         },
@@ -210367,10 +210398,59 @@
       }
     },
     "bp-4a1b3d6cfc32b13a": {
-      "disposition": "reject",
-      "family": "refinery fuels",
-      "fingerprint": "1f704c2c7845df5d7f28e59c70ad48a698a65caacf68ed7ccb724c748529e7a5",
-      "reason": "The source supplies fuel to consumers and includes distribution from the producers or imports. The UVEK fuel is a refinery output with upstream crude-oil supply. The proposed link drops the source market’s downstream distribution and supply mix.",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "delivered petroleum kerosene for Colombian open-pit gold inventory",
+      "fingerprint": "38167c47a1748eec7c853cc7fe906b3d08f8d460436173af9552c6c30b4a3630",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit, row 15, positive kerosene purchase)",
+            "https://zenodo.org/records/24278693 (CLIC record 4535, publication 6736, exchange 6)",
+            "https://files.ecopetrol.com.co/web/esp/rigs2021/es/05-sobre-la-operacion.html (Colombian kerosene is sold as a separate petroleum product)",
+            "Exact UVEK 2025 European kerosene at regional storage and positive kilogram reference, already used for the reviewed delivered kerosene mapping bp-94e99d669f988a94"
+          ],
+          "exchange_match": {
+            "amount": 36.472449433843,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0211",
+              "identity": [
+                "mining, concentration, production and refining of gold",
+                "gold, refined",
+                "CO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original workbook buys positive kilograms of petroleum kerosene from the Colombian market. Use the existing native European regional-storage kerosene. It includes refining, storage, distribution and associated wastewater on the same unburned product basis. Preserve the archived kilograms and the separate foreground operations and emissions. European crude sourcing, refining and freight are proxies for Colombian procurement. The approval is limited to this exact purchase.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 2,
+              "production": 1,
+              "technosphere": 13
+            },
+            "identity": [
+              "Kerosene, at regional storage",
+              "Kerosene, at regional storage",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "2d56d41b8634131d5ba7235d28195867223a667b755b6ee0c364aefa07507323",
+            "metadata_sha256": "4a67acf3178412ef1a2a9db504de43bbe09a867349c426729f09ca79acc6e386",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The original factory-gate candidate omits storage and distribution of the finished fuel. Only the documented Colombian open-pit gold purchase uses the European regional-storage proxy.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 16},"identity": ["market for kerosene","kerosene","CO","kilogram"],"inventory_sha256": "bbee81fc1e20779fe571d38cdd90bcf44a0653e1cf39d82fcf59a56fdc25e977","metadata_sha256": "45458acae3ca810488c205f0805cb32b64792d5615037835cac4012d940efe8b","reference_outputs": [[1.0,true]]
         },
@@ -281030,6 +281110,8 @@
       }
     },
     "bp-64a7cdce91ece1be": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 17,"production": 1,"technosphere": 9},"identity": ["propylene oxide production, from isobutene, PO/TBA process","propylene oxide, liquid","RER","kilogram"],"inventory_sha256": "31a03c31622b692a4aff9759635b83c0718ccaf7704dfd1dbb5d764545c5bf54","metadata_sha256": "d58c3b89e71e248310645e05989947ee125914b689b0207e382abf155c721818","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -281042,10 +281124,59 @@
         {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Sodium hydroxide, 50% in H2O, production mix, at plant","Sodium hydroxide, 50% in H2O, production mix, at plant","RER","kilogram"],"inventory_sha256": "46896ae59c5943999fc79d63a91eacd62a6600bf0ffd45b6a52278bb21322703","metadata_sha256": "bf8dad4f561d1e62794bf7ed0de3b9e4d31dc5057614f647d542814d1d4dcf3a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "propylene oxide market routes collapse into one plant process",
-      "fingerprint": "73be26cff4402b06eabdf332a0adc46354247d9b5abc8b2a5e667c52d2cbc7c5",
-      "reason": "The source combines the generic plant route with two separately allocated co-production routes. The native candidate supplies only the chlorohydrin route. The source production mix is not preserved.",
+      "disposition": "keep",
+      "family": "liquid propylene oxide for the methyl viologen proxy",
+      "fingerprint": "c9dd9eae5e1685c45ace4a39b43a782617ff163a0be77d8cabf0f56e5b2590f0",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/methyl-viologen-mv-production-negolyte-active-material-for-rfb/versions/1.0.0/ (separate positive generic liquid propylene oxide purchase)",
+            "https://zenodo.org/records/24278693 (CLIC dataset and publication 1362, exchange 172)",
+            "https://doi.org/10.1039/D4EB00027G (Zhang et al., section 2.3, methyl viologen background proxy)",
+            "https://de.dow.com/de-de/standorte/stade.html (large European site identifies propylene oxide production)",
+            "https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/sample-reports/argus-propylene-oxide-and-derivatives.pdf#page=10 (European capacities identify chlorohydrin production at Stade and other sites and show other routes operate separately)",
+            "Exact ecoinvent 3.12 cutoff market has three production branches and no separate delivery activity; exact native European chlorohydrin plant already reviewed for Pluronic P123"
+          ],
+          "exchange_match": {
+            "amount": 0.0060571,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "ca174ed8046f82fddbfdd432475a73b0",
+              "identity": [
+                "methyl viologen (MV) production, negolyte active material, for RFB",
+                "electroactive material, MV",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The methyl viologen proxy records a separate positive purchase of generic liquid propylene oxide, with no required production technology. The source market has no separate finished-product delivery. Use the existing native European chlorohydrin plant, a documented European production route, at the same positive mass. The single plant changes the source technology mix and the allocation of burdens from co-production. Keep the foreground releases and other inputs unchanged. The approval applies only to the archived purchase.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 14,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Propylene oxide, liquid, at plant",
+              "Propylene oxide, liquid, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "47247df7ee42a50fcbab1beb7d416679ba624f3742386a6e6256b0392a97d083",
+            "metadata_sha256": "d77982660c189e70dd37991bdab03dc294c4a86fe75f2231537b334ee5539c7a",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The original market pools three production routes. A single chlorohydrin plant is admissible only for the exact generic liquid propylene oxide purchase in the methyl viologen proxy.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market for propylene oxide, liquid","propylene oxide, liquid","RER","kilogram"],"inventory_sha256": "9f0f49e1c8ad56d42f6f0ccad7e7dc87172ea81e07db60adaccbd18f4cf1a84b","metadata_sha256": "f6577266de8a68f30162ec52d0d3c383a93fa6b6a8f2eea521eb6efdc3081b85","reference_outputs": [[1.0,true]]
         },
@@ -410020,6 +410151,7 @@
       }
     },
     "bp-9534efee88a51b8c": {
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 13,"production": 1,"technosphere": 7},"identity": ["isopropyl acetate production","isopropyl acetate","RER","kilogram"],"inventory_sha256": "671552c9675f7c675d5b78e08b5804def93019ad9f0b923422187ecdfc6dcd25","metadata_sha256": "1b4d585aca43a13d757732bb511515e62dc25ada3e66b50343a7a3878ff545ff","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -410044,10 +410176,39 @@
         {"exchange_counts": {"biosphere": 56,"production": 1,"technosphere": 10},"identity": ["Transport, freight, rail","Transport, freight, rail","RER","ton kilometer"],"inventory_sha256": "4af095b1c680e50755cc7969de9c7b096ce871af491062204697dd4d3c617400","metadata_sha256": "bf0b92330f5550e4ff8ca6fb8c07a5e36f231d0ece20aeda1672d032024f8d92","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
-      "family": "isopropyl acetate market loses its supplier mix and product delivery",
-      "fingerprint": "2c694215a40a63dba17d20b33cb46660b7595b590ffd385d0ff53eaf66189044",
-      "reason": "The market mixes two source activities and includes delivery of finished solvent. The native inventory models direct isopropanol esterification and only the freight for the factory inputs.",
+      "disposition": "keep",
+      "family": "delivered isopropyl acetate for NMVP",
+      "fingerprint": "3335508820fffecf0fc9657630c0c1c9c342ee9f4a456537ac0ca9897c800011",
+      "reason": "The unqualified target would drop final market delivery. The market also includes a producer using the straight-chain alcohol. Only the documented NMVP solvent purchase is approved, using a native branched-ester producer and a separate regional road delivery scenario. Unreviewed consumers and straight-chain propyl acetate purchases are outside the approval.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/nmvp-production-na4mnvpo43/versions/1.0.0/ (positive isopropyl acetate purchase, distinct from the other alcohols and acids)",
+            "https://zenodo.org/records/24278693 (CLIC record and publication 1325, exchange 11)",
+            "https://webbook.nist.gov/cgi/cbook.cgi?ID=C108214 (NIST, branched isopropyl acetate, CAS 108-21-4)",
+            "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Road_freight_transport_by_type_of_goods (Tables 1a and 1b, EU 2024 NST 2007 group 08: 116.0 billion tonne-kilometres / 519.0 million tonnes, about 224 km)",
+            "Exact UVEK 2025 plant reference and its isopropanol esterification inputs, and European fleet-average road freight reference"
+          ],
+          "exchange_match": {
+            "amount": 0.652862,
+            "comment": null
+          },
+          "fingerprint": "1cf75c51a3f5a710c5490f0cbdd0d2feeae9acb1eb8e0e40f9dda44211db1c9b",
+          "foregrounds": [
+            {
+              "code": "b8df2b3900d96bee949de10df714ac35",
+              "identity": [
+                "NMVP production, Na4MnV(PO4)3",
+                "NMVP",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The archived European NMVP inventory separately purchases isopropyl acetate, identified as the branched solvent, by positive kilogram. Keep the recorded 0.652862 kg. The delivered helper uses the native single plant and public generic road freight. It does not reproduce the source market's production mix, modal shares or documented site-specific logistics.",
+          "recipe_id": "clic-nmvp-delivered-isopropyl-acetate"
+        }
+      ],
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for isopropyl acetate","isopropyl acetate","RER","kilogram"],"inventory_sha256": "07f817c37b9203f133304b25b42283967ca3a35ca0020af016c800a4e66228fe","metadata_sha256": "311d225ecd34bd301ef8b36d744ba7de1785e56aa5f6aabd9bfa83a9ffdb998d","reference_outputs": [[1.0,true]]
         },
