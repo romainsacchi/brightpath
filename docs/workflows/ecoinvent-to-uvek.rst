@@ -22700,9 +22700,21 @@ consistent plant case.
 `Alves, plant balance and emissions, pp. 71–74 and 78–84 <https://iepapp.unimep.br/biblioteca_digital/pdfs/docs/25062015_150318_adilsonrangelalves_ok.pdf>`_,
 `Dufresne and Goyette, Niobec converter section <https://niobium.tech/-/media/NiobiumTech/Attachments-Biblioteca-Tecnica/NT_The-production-of-ferroniobium-at-the-niobec-mine.pdf>`_.
 
-Three Chinese iron sinter inventories (4581, 4587 and 4593) also buy
-charcoal separately from coke. They use the same charcoal supply at
-the plant gate. The two sinter inventories with an external coke market
+Two Chinese iron sinter inventories (4587 and 4593) use the same native
+charcoal supply at the plant gate. Ma et al.'s original Shandong table
+lists anthracite for the corresponding input in record 4581, so the
+charcoal approval no longer covers it. The study lists equal masses of
+anthracite and coke separately. Native anthracite heat is a combustion
+service, not the unburned fuel. The Shandong ferrite row is also blocked.
+Its quantity matches two different ferrous feeds in the original
+table, iron powder and other ferrous materials. Neither is identified
+as magnetic ferrite. The separately reported rich ore powder is not
+represented by the ferrite row. Establish the feed identity, grade
+and full sinter charge before selecting a supplier.
+`Ma et al., supplementary Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
+`RAWCLIC iron workbook, PR3 rows 10–16 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__.
+
+The two sinter inventories with an external coke market
 (4587 and 4593) use the existing European coke supply for the same
 megajoules of unburned coke. The Shandong inventory retains its own
 foreground coke supplier. The two other inventories use the same volume
@@ -23833,10 +23845,9 @@ per megajoule of finished synthetic natural gas. That is a different
 reference from the CARMA syngas. Both entries now stop conversion of
 these three exact foregrounds until their dose and supplier are established.
 This does not change approvals for genuine magnesium or scrap purchases.
-The Shandong steel workbook also
-buys generic magnesium. The underlying study identifies magnesium oxide
-in its supply chain. The steel exchange still needs confirmation of its
-material and mass basis.
+The Shandong steel workbook also buys generic magnesium. The underlying
+table specifies light-burned magnesia balls on a whole-pellet basis,
+not magnesium metal.
 `Published CLIC archive, records 69–71 and 4583 <https://zenodo.org/records/24278693>`_,
 `Jungbluth et al., Bioenergy, section 18.4.8 <https://pubdb.bfe.admin.ch/en/publication/download/2616>`_,
 `Kirnbauer and Hofbauer, Güssing bed material, particle size <https://doi.org/10.1016/j.powtec.2013.04.022>`_,
@@ -23844,20 +23855,21 @@ material and mass basis.
 `ETH wood-to-SNG inventory, Table C-28 <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82>`_,
 `Ma et al., Shandong steel study <https://doi.org/10.1016/j.jenvman.2018.07.027>`_.
 
-The same Shandong inventory (4583) records a separate manganese(III)
-oxide purchase alongside two ferromanganese inputs. BrightPath keeps
-the recorded oxide mass and links it to native UVEK Mn2O3. Both producers
-in the ecoinvent 3.12 global market already match the native roasting
-process at the plant gate. The native model does not supply global
-market freight or reproduce the same regional energy and inputs. A
-16-category screen found that the omitted freight contributes less than
-0.36% to each of the partial steel scores. The supplier change itself
-moves climate change by about -1%, water use by -9% and ionising radiation
-by +30%. These figures compare only matched positive background inputs,
-not full steel footprints. The approval applies only to this recorded
-purchase. It does not confirm the plant's exact commercial grade or
-approve the whole global market. The separate magnesium issue remains.
-`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 69–71 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+Ma et al.'s original Table S2 identifies several other Shandong steel
+inputs (4583). Per 0.61 tonnes of billet, the published masses of
+4.21 kg silicomanganese and 5.21 kg precipitator dust balls match the
+workbook rows labeled manganese oxide and heavy machinery. The earlier
+approvals for those two exact rows no longer apply. Keep the two
+separately specified ferromanganese inputs. The 2.50 kg of light-burned
+magnesia balls, 0.14 kg of electrode and 0.22 kg of protective slag also
+match archived amounts, but the workbook labels them magnesium metal,
+metal-electrolysis anode and blast-furnace slag. Do not use those labels
+to select a supplier. Confirm the pellet composition and forming,
+electrode grade, protective-slag formulation and whether the dust
+balls are an internal return. The audit and runtime retain the amounts
+and flag the seven affected exchanges across sintering and refining.
+`Ma et al., supplementary Table S2 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 65 and 69–77 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
 `CLIC, refining of steel in Shandong <https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/>`_.
 
 The Crofer-type interconnect alloy reuses commodity metallurgical silicon

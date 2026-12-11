@@ -13834,7 +13834,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-7380dfd0ac332f4f", 2, "Oil boiler 10kW", 3),
         ("bp-07216020d01485c5", 2, "Oil storage 3000l", 3),
         ("bp-a1c34b995d6289b2", -2, "Treatment, condensate from light oil boiler, to wastewater treatment, class 2", 3),
-        ("bp-c58e827fcace3923", 2, "Charcoal, at plant", 16),
+        ("bp-c58e827fcace3923", 2, "Charcoal, at plant", 15),
         ("bp-e63089df7d6cc779", 2, "Battery cell, LFP", 1),
         ("bp-2164b416522ac0c4", 2, "Battery cell, NMC-622", 3),
         ("bp-6a0e80fdc427b9f6", 2, "Battery cell, LFP", 3),
@@ -13844,7 +13844,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-5943576bea71c0de", 2, "Dolomite, at plant", 12),
         ("bp-7690fca0a61ae5f3", 2, "Explosives, tovex, at plant", 43),
         ("bp-381f641564b9d39c", 2, "Explosives, tovex, at plant", 1),
-        ("bp-158077bc2cebae56", 2, "Industrial machine, heavy, unspecified, at plant", 8),
+        ("bp-158077bc2cebae56", 2, "Industrial machine, heavy, unspecified, at plant", 7),
         ("bp-482cd181e255915e", 2, "Industrial machine, heavy, unspecified, at plant", 3),
         ("bp-1cec8621edcd6a08", 2, "Conveyor belt, at plant", 9),
         ("bp-7b1c0c0d29a465ee", 2, "Electricity, hydropower, at run-of-river power plant", 5),
@@ -17931,7 +17931,8 @@ def test_scoped_supplies_use_native_links_and_preserve_reference_sign(
 def test_original_study_proxy_is_restored_only_for_the_reviewed_exchange(rule_id, archived_amount, target_amount):
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     (alternative,) = [
-        item for item in uvek_quality.reviewed_native_alternatives(decision)
+        item
+        for item in uvek_quality.reviewed_native_alternatives(decision)
         if item["exchange_match"]["amount"] == archived_amount
     ]
     (scope,) = alternative["foregrounds"]
@@ -23323,42 +23324,18 @@ def test_scoped_global_ethyl_acetate_purchases_keep_each_solvent_dose(version, s
     )
 
 
-def test_shandong_manganese_oxide_uses_native_mn2o3_without_changing_the_dose():
+def test_shandong_silicomanganese_does_not_leave_an_unscoped_oxide_approval():
     key = "bp-853511a523eb9ea1"
-    (scope,) = uvek_quality.load_uvek_quality_review()["decisions"][key]["foregrounds"]
-    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
-    original = foreground().replace(
-        context=InventoryContext(
-            FormatProfile("brightway_excel"),
-            BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE),
-        ),
-        data=[
-            {
-                **identity,
-                "code": scope["code"],
-                "exchanges": [
-                    {**identity, "type": "production", "amount": 1},
-                    {**rule(key)["source"], "type": "technosphere", "amount": 0.0069},
-                ],
-            }
-        ],
-    )
-    catalog = PackageCatalogProvider()
-    before = deepcopy(original.data)
-    converted = execute_background_migration(
-        original, TARGET, catalog, MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
-    )
-    assert converted.succeeded, [(issue.code, issue.message) for issue in converted.report.issues]
-    _, purchase = converted.value.data[0]["exchanges"]
-    assert purchase["name"] == purchase["reference product"] == "Manganese oxide (Mn2O3), at plant"
-    assert (purchase["location"], purchase["unit"], purchase["amount"]) == ("CN", "kilogram", 0.0069)
-    assert original.data == before
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
+    assert decision["disposition"] == "reject"
+    assert "silicomanganese" in decision["reason"]
+    assert "foregrounds" not in decision
 
-    other_buyer = original.replace(data=[{**before[0], "code": "different-manganese-oxide-purchase"}])
-    blocked = execute_background_migration(other_buyer, TARGET, catalog, MigrationPolicy.permissive())
-    assert not blocked.succeeded and blocked.value is other_buyer and not blocked.report.changes
+    document = foreground({**rule(key)["source"], "type": "technosphere", "amount": 0.0069})
+    blocked = execute_background_migration(document, TARGET, PackageCatalogProvider(), MigrationPolicy.permissive())
+    assert not blocked.succeeded and blocked.value is document and not blocked.report.changes
     assert any(
-        issue.details.get("rule_id") == key and issue.details.get("disposition") == "outside_foreground_scope"
+        issue.details.get("rule_id") == key and issue.details.get("disposition") == "reject"
         for issue in blocked.report.issues
     )
 

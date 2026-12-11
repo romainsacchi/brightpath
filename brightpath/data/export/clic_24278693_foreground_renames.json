@@ -4645,6 +4645,246 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for ferrite",
+        "ferrite",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S1 has two separate 0.22 t ferrous inputs, Iron powder and Other ferrous materials, per 1.30 t sinter. The archived ferrite row matches either mass. It does not establish a manganese-zinc ferrite input or distinguish the two possible feedstocks. The 0.80 t rich ore powder is a separate line. Confirm the source row, origin and grade before supplying the iron-bearing material.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S1)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 10)",
+        "https://zenodo.org/records/24278693 (CLIC 4581, publication 6782, exchange 1)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4581,
+          "consumer_publication": 6782,
+          "exchange_index": 1,
+          "archived_amount": 0.1692307692307692,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0257",
+            "identity": [
+              "iron sinter production, in shandong, china",
+              "iron sinter",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for charcoal",
+        "charcoal",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S1 lists 0.04 t of anthracite followed by 0.04 t of coke per 1.30 t of sinter. The workbook keeps the coke as a separate foreground exchange but uses charcoal for the first equal-mass row. The intended purchase is unburned anthracite, not woody charcoal or a heat service. Preserve both masses, and require an anthracite supply by kilogram.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S1)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 15)",
+        "https://zenodo.org/records/24278693 (CLIC 4581, publication 6782, exchange 6)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4581,
+          "consumer_publication": 6782,
+          "exchange_index": 6,
+          "archived_amount": 0.03076923076923077,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0257",
+            "identity": [
+              "iron sinter production, in shandong, china",
+              "iron sinter",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for industrial machine, heavy, unspecified",
+        "industrial machine, heavy, unspecified",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The 5.21 kg entry is precipitator dust ball in Ma et al. Table S2, not heavy equipment. The source does not establish whether the dust is an internal return or purchased, its composition or the pressing supply. Do not add new machinery or assume an avoided-waste credit.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 65)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 4)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 4,
+          "archived_amount": 0.008540983606557377,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for manganese(III) oxide",
+        "manganese(III) oxide",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S2 gives 4.21 kg of silicomanganese per 0.61 t billet. The two preceding ferromanganese masses also match independently. The archived manganese(III) oxide row is on the same mass basis but represents a different material. Require a silicomanganese alloy supply and do not change either ferromanganese input.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 71)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 10)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 10,
+          "archived_amount": 0.006901639344262295,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for magnesium",
+        "magnesium",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S2 gives 2.50 kg of light-burned magnesia balls per 0.61 t billet, not magnesium metal. The dose is the whole pellet mass, not contained magnesium or pure MgO. Chinese specifications confirm that these pellets are pressed MgO-bearing materials with varied composition. Verify a finished-ball model or a documented caustic-magnesia forming proxy.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 73)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 12)",
+        "https://patents.google.com/patent/CN1035017C/en (light-burned magnesia pellet example)",
+        "https://m.mysteel.com/a/24052810/78D7354AD6C9DA9E_abc.html (2024 Tianjin steelmaking procurement specification)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 12,
+          "archived_amount": 0.004098360655737705,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for anode, for metal electrolysis",
+        "anode, for metal electrolysis",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S2 gives 0.14 kg of electrode per 0.61 t billet but does not identify its material or type. An anode for metal electrolysis is not verified as the steelmaking electrode. Keep the mass and confirm grade and use before relinking.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 74)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 13)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 13,
+          "archived_amount": 0.0002295081967213115,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for blast furnace slag",
+        "blast furnace slag",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S2 gives 0.22 kg of protective slag as a steelmaking input per 0.61 t billet. The study treats blast-furnace slag separately upstream. Confirm the grade and origin of the protective slag before treating it as the blast-furnace coproduct.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 77)",
+        "https://zenodo.org/records/24278693 (CLIC 4583, publication 6784, exchange 16)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4583,
+          "consumer_publication": 6784,
+          "exchange_index": 16,
+          "archived_amount": 0.000360655737704918,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0259",
+            "identity": [
+              "refining of steel in shandong, china",
+              "steel",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for sulfur dioxide, liquid",
         "sulfur dioxide, liquid",
         "RoW",

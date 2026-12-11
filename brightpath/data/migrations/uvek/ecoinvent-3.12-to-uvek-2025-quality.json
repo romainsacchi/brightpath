@@ -3134,7 +3134,6 @@
       }
     },
     "bp-853511a523eb9ea1": {
-      "confidence": "medium",
       "dependency_witnesses": [
         {
           "exchange_counts": {
@@ -3265,21 +3264,10 @@
           "role": "source"
         }
       ],
-      "disposition": "keep",
+      "disposition": "reject",
       "family": "Scoped manganese(III) oxide purchase in Shandong steel",
       "fingerprint": "dde04122dfd1bbd6c7196b8a1551e416370fb102b7dc80e2cf54d030b98d65ab",
-      "foregrounds": [
-        {
-          "code": "rawclic-reviewed-0259",
-          "identity": [
-            "refining of steel in shandong, china",
-            "steel",
-            "CN-SD",
-            "kilogram"
-          ]
-        }
-      ],
-      "reason": "The archived Shandong steel workbook row 71 buys manganese(III) oxide by compound mass, separately from the two ferromanganese inputs. Keep that authored chemical and quantity, not an inferred manganese ore, manganese dioxide or alloy. No plant assay or particular commercial grade is confirmed. Both regional producers feeding the exact global 3.12 cut-off market already have verified plant-gate correspondences to the same native Mn2O3 produced by roasting concentrate. The native model is CN-labelled, patent-based and has different regional energy and upstream inputs. It omits the global market delivery. The omitted freight is less than 0.36% of each of the 16 screened Shandong positive-input scores. The native substitution changes those partial scores by about -1.2% for climate change, -8.9% for water use and +30% for ionising radiation. These are sensitivity results for matched positive background inputs, not a comparison of complete steel footprints or proof of impact equivalence. Approve use of the native material only for this archived Shandong foreground, without an assumed freight helper. No other manganese exchanges or supplier approvals change. Evidence: https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong rows 69–71) | https://clic.psi.ch/datasets/refining-of-steel-in-shandong-china/versions/1.0.0/ (CLIC 4583) | Exact local ecoinvent 3.12 cut-off market and both producers, exact UVEK 2025 Mn2O3 producer, and a read-only 16-category EF 3.1 positive-background-input screen.",
+      "reason": "The only reviewed row has been traced to silicomanganese in Ma et al., Table S2. The native manganese(III) oxide does not supply that alloy. No generic approval is established.",
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -64745,8 +64733,6 @@
         {"code": "rawclic-reviewed-0354","identity": ["magnesium production and refining","magnesium, refined","BR","kilogram"]
         },
         {"code": "rawclic-reviewed-0251","identity": ["mining and concentration of iron ore concentrate, in brazil","iron ore concentrate","BR","kilogram"]
-        },
-        {"code": "rawclic-reviewed-0259","identity": ["refining of steel in shandong, china","steel","CN-SD","kilogram"]
         },
         {"code": "rawclic-reviewed-0410","identity": ["concentration of nickel concentrate","nickel concentrate","GLO","kilogram"]
         },
@@ -536767,8 +536753,6 @@
         {"code": "rawclic-reviewed-0113","identity": ["mining, concentration, production and refining of ferrochromium through closed furnace smelting","ferrochromium","GLO","kilogram"]
         },
         {"code": "rawclic-reviewed-0116","identity": ["mining, concentration, production and refining of ferrochromium through closed furnace smelting with preheating","ferrochromium","GLO","kilogram"]
-        },
-        {"code": "rawclic-reviewed-0257","identity": ["iron sinter production, in shandong, china","iron sinter","CN-SD","kilogram"]
         },
         {"code": "rawclic-reviewed-0263","identity": ["iron production, sinter","iron sinter","CN","kilogram"]
         },
