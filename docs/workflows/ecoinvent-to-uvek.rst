@@ -1163,6 +1163,27 @@ issue and retains the archived quantities.
 `BAT4EVER workbook, sheet 3.Anode materials, rows 213–214 <https://zenodo.org/records/12724732>`_,
 `Li et al., supporting information, tables S9 and S10 <https://doi.org/10.1021/es4037786>`_.
 
+Table S10 specifies five kilograms of 325-mesh silicon powder, reported
+as 99.99% pure, per kilogram of nanowire. A
+possible replacement for the upstream powder stage uses the UVEK
+modified-Siemens silicon plant and separate milling to the specified
+mesh. The plant provides chemically purified silicon, not the finished
+powder. Ordinary metallurgical-grade silicon and milled silica do not
+meet the reported specification. If a powder helper is approved, it
+must replace both the 6.25 kg of silica and the 350.2 kWh attributed to
+powder production, while retaining the separate 75 MJ of nanowire
+production electricity. Approving only the material would count the
+powder-production energy twice. In a partial UVEK-only comparison, the
+European and Chinese modified-Siemens candidates scored about 146 and
+260 kg CO₂-equivalent respectively for the five kilograms of silicon,
+before milling. The original silica-and-electricity proxy scored about
+112 kg CO₂-equivalent. The comparison does not include the downstream
+nanowire process. The production route and location therefore need
+review even if the powder milling electricity is small. The exact powder
+finishing inventory and paired replacement have not been verified.
+`Li et al., Tables S9 and S10 <https://doi.org/10.1021/es4037786.s002>`_,
+`Jungbluth et al., silicon purification, sections 5.2–5.4 <https://treeze.ch/fileadmin/user_upload/downloads/PublicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=43>`_.
+
 The nanowire inventory reuses the European UVEK hydrogen peroxide
 supply. The study gives the peroxide dose on a 100% active-mass basis
 and the BAT4EVER workbook carries the same mass into its supplier for
@@ -26485,6 +26506,31 @@ abatement and wastewater or recovery before it can replace both proxy
 rows together. The independent 3.7 kg active nitric acid purchase in
 row 221 is outside that replacement.
 `Guangdong Jinding assessment, Tables 4.2-1, 4.2-2 and 4.2-19 and sections 4.1.9 and 4.4.1 <https://gdee.gd.gov.cn/attachment/0/361/361333/2954300.pdf>`_.
+
+The Changde design is a stronger source for the silver nitrate helper.
+Silver nitrate is its only saleable product, so the site's electricity
+does not need to be split between different products. Normalizing by the
+3,024 tonnes per year in the production table gives 0.635 kg of silver,
+0.483 kg of active nitric acid and 1.61 kWh of electricity per kilogram
+of product. The electricity includes onsite electric heating and effluent
+treatment. The design reports releases after air treatment, and sends
+pretreated water to a separate municipal plant. Do not add another
+onsite evaporator or count the municipal inlet as a direct release.
+`Changde silver nitrate assessment, sections 3.1 and 3.4 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf#page=33>`_.
+
+The largest waste stream is 0.119 kg of hazardous evaporation residue
+per kilogram of product. The report does not specify its dry mass or
+receiving facility. A separate Chinese acceptance report records waste
+salts of the same classification entering reinforced-concrete landfill
+cells with leachate collection. It does not identify the destination of
+the Changde waste. Four UVEK treatment scenarios changed each screened
+EF 3.1 result by less than 0.6% relative to the matched production inputs.
+That screen did not account for silver released by this particular
+residue. It does not justify treating it as ordinary potash tailings,
+incinerating it, or assuming zero releases from a deep salt mine. The
+paired silver and nitric-acid proxy rows remain blocked.
+`Changde assessment, Tables 3.4-8 and 3.4-10 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf#page=48>`_,
+`Guazhou rigid-landfill acceptance report, sections 3.2 and 4.1 and Table 9.1-1 <https://www.lzjhhp.com/Public/euploads/file/20220711/20220711110816_25107.pdf#page=102>`_.
 
 The same silicon nanowire inventory reuses native US corn ethanol
 for its recorded cleaning solvent. The lab study reports a 96% wash.
