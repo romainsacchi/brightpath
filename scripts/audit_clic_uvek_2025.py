@@ -92,6 +92,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-silver-nitrate-analytical-grade": "1535e301f3305496f52a99698034f0220232b2c4fe35805e80ce0d664f4a7228",
     "clic-shielded-surface-mount-power-inductor": "403faf1a986af6dff3a58b172dc6209f1ae198cef8d1c5dd63a17c107e101d9c",
     "clic-delivered-clay-for-brazilian-steel": "2840dc84a8cff42a2fcc62c109c7488d97944ef11c251d0640f7fd8f850f6961",
     "clic-delivered-basalt-for-brazilian-steel": "9627a60ff7712deeb96948324bad9cec301e3be72a5445502fa192c0a1d36aac",
@@ -1135,6 +1136,10 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                     f"exchange {link['exchange_index']}."
                 )
     reviewed = verified_foreground_supplier_intent_findings(latest, proof, key="background_supplier_corrections")
+    for rid, combinations in verified_foreground_supplier_intent_findings(
+        latest, proof, key="background_supplier_combinations"
+    ).items():
+        reviewed.setdefault(rid, []).extend(combinations)
     revised = dict(latest)
     for rid, corrections in reviewed.items():
         row = latest[rid]
@@ -1203,6 +1208,22 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
                     f"Invalid background supplier correction for CLIC publication {row['id']}, exchange {position}."
                 )
             positions.add(position)
+            if companion := correction.get("companion"):
+                companion_position = companion["exchange_index"]
+                if (
+                    companion_position in positions
+                    or companion_position not in runtime_edits
+                    or runtime_edits[companion_position][0] is not None
+                    or runtime_edits[companion_position][2] != runtime_edits[position][2]
+                    or not 0 <= companion_position < len(exchanges)
+                    or _identity(exchanges[companion_position]) != tuple(companion["archived_identity"])
+                ):
+                    raise ValueError(f"Invalid supplier combination for CLIC publication {row['id']}, exchange {position}.")
+                positions.add(companion_position)
+                # Keep the archived position for the census and remove the zero demand before migration.
+                exchanges[companion_position] = {**exchanges[companion_position], "amount": 0}
+                if not inactive_zero_demand(exchanges[companion_position]):
+                    raise ValueError(f"Invalid inactive companion for CLIC publication {row['id']}, exchange {position}.")
             exchanges[position] = (
                 runtime_edits[position][0]
                 if "runtime_owner" in correction

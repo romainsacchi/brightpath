@@ -27650,10 +27650,9 @@ keeps the recorded mass, process water, separate freight and emissions.
 The two EPR service packages retain the archived bookkeeping basis.
 The native ammonia-oxidation model has different energy and emissions
 assumptions. For silicon nanowires, the BAT4EVER workbook's row 221 buys
-nitric acid on the same active-mass basis. Only that exact purchase reuses
-the native plant. Row 223 instead uses the same database label as part of
-a silver nitrate proxy, based on molecular mass. It remains blocked, and
-the separate silver entry is not changed.
+nitric acid on the same active-mass basis. That exact purchase reuses the
+native plant. BrightPath combines the two proxy rows for silver nitrate
+into the single purchase described below.
 `Published CLIC archive, records 342, 1362, 2246, 2247, 2977 and 3914 <https://zenodo.org/records/24278693>`_.
 `BAT4EVER workbook, 3.Anode materials rows 221–223 <https://zenodo.org/records/12724733>`_.
 
@@ -27665,7 +27664,7 @@ conversion keeps the reported compound mass. The study describes a
 water-based bath but does not state the HF concentration for that row.
 This approval does not validate the laboratory dose or estimate dilution
 water. The UVEK reference ends at the plant gate and omits final delivery.
-It does not change the silver nitrate proxy or waste treatment.
+The etching reagent and silver nitrate purchase are treated separately.
 `Li et al., silicon nanowire preparation and Table S10 <https://doi.org/10.1021/es4037786.s002>`_,
 `BAT4EVER workbook, 3.Anode materials row 220 <https://zenodo.org/records/12724732>`_.
 
@@ -27701,8 +27700,7 @@ the Changde waste. Four UVEK treatment scenarios changed each screened
 EF 3.1 result by less than 0.6% relative to the matched production inputs.
 That screen did not account for silver released by this particular
 residue. It does not justify treating it as ordinary potash tailings,
-incinerating it, or assuming zero releases from a deep salt mine. The
-paired silver and nitric-acid proxy rows remain blocked.
+incinerating it, or assuming zero releases from a deep salt mine.
 `Changde assessment, Tables 3.4-8 and 3.4-10 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf#page=48>`_,
 `Guazhou rigid-landfill acceptance report, sections 3.2 and 4.1 and Table 9.1-1 <https://www.lzjhhp.com/Public/euploads/file/20220711/20220711110816_25107.pdf#page=102>`_.
 
@@ -27720,13 +27718,27 @@ precipitation solids rather than in dried residues.
 
 Heraeus's 2024 waste plan lists surface landfill for solid waste salt
 under the same waste code and incineration for liquid evaporator waste.
-That supports a landfill scenario for the salt-rich stream, while
-leaving the Changde destination and the separate filter-residue route
-unresolved. The audit and Premise now apply the same review to both
-exact silver nitrate proxy rows and leave the independent acid purchase
-outside that review.
+The Jiyuan plant separately sends its silver-bearing filter and
+precipitation solids to the Yuguang smelter for metal recovery. The
+medium-confidence BrightPath helper uses native landfill operations and
+infrastructure for the salt-rich residue and minor sludge. It treats the
+silver-bearing filter solids as a handoff to recovery, with downstream
+processing assigned to the recovered material. No recovery credit is
+claimed. The model uses the Changde design inputs, treated nitrogen oxide
+emissions and a municipal wastewater treatment proxy. It represents a
+factory-gate supplier, with site-specific landfill leaching and waste
+haul distances unspecified. A separate sensitivity treating all reported
+process inlet nitrogen as released nitrate raises marine eutrophication
+by about 8% for the screened production inputs.
+
+The audit and Premise replace the exact pair together with 1.2275 kg
+of analytical-grade silver nitrate. The separate 3.7 kg active nitric
+acid purchase stays unchanged. A missing, changed or duplicated proxy
+cannot trigger the paired replacement. The unrelated silicon powder
+supply remains open.
 `Changde design, Tables 3.1-4 to 3.1-6 and 3.4-7 to 3.4-11 <https://cdjkq.changde.gov.cn/group1/M00/03/1D/ClADFGYCO7aARWxOAEWz41iPZO4370.pdf>`_,
 `Jiyuan silver balance, Table 3-26 <https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=68>`_,
+`Jiyuan filter solids and metal recovery, Table 3-59 <https://www.ygzn.com.cn/UploadFiles/User/2021/10/28/20211028025526538.pdf#page=107>`_,
 `Heraeus China, 2024 waste-management plan, rows 1 and 25 <https://www.heraeus-precious-metals.com/dam/jcr%3Ac9c03bb1-42bf-42c6-b779-df93f22f3cb8/%E8%B4%BA%E5%88%A9%E6%B0%8F%E8%B4%B5%E9%87%91%E5%B1%9E%E6%8A%80%E6%9C%AF%EF%BC%88%E4%B8%AD%E5%9B%BD%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%202024%E5%B9%B4%20%E5%8D%B1%E5%BA%9F%E4%BA%A7%E7%94%9F%E3%80%81%E5%A4%84%E7%90%86%E5%8F%8A%E5%82%A8%E5%AD%98%E8%AE%BE%E6%96%BD%E5%85%AC%E7%A4%BA%E4%BF%A1%E6%81%AF.pdf#page=13>`_.
 
 The same silicon nanowire inventory reuses native US corn ethanol
