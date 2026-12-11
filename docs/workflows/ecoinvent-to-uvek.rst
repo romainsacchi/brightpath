@@ -2344,6 +2344,34 @@ so that the correction does not double count them.
 `International Aluminium Institute 2019 survey, natural gas row 46, and LCI report sections 3.1 and 4.2.6–4.2.7 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `Standard natural-gas CO2 factor on a net-energy basis, Annex VI <https://www.legislation.gov.uk/eur/2018/2066/adopted>`_.
 
+Published comparisons use different conventions for the IAI gas
+figures. The North American example in the Resources for the Future
+analysis reproduces the IAI worksheet's 4.102 MJ/kg of alumina. It
+applies about 0.0504 kg CO₂/MJ, consistent with a gross-energy
+combustion factor. This shows how that analysis interpreted the
+worksheet, not how the IAI reporters measured the fuel. The 2019
+Australian refinery compilation reports 6.99 MJ/kg of gas for the
+national sector. A 90% gross-to-net conversion gives 6.29 MJ/kg,
+close to the IAI Oceania worksheet's 6.44 MJ/kg. However, the
+Australian compilation and IAI worksheet report different production
+totals and substantially different purchased electricity and other
+fuel intensities. The comparison cannot distinguish a heating-value
+conversion from a change in reporting scope.
+`Resources for the Future, alumina example, section 3 <https://www.rff.org/documents/3531/WP_22-16_M7.pdf#page=10>`__,
+`US EPA, stationary combustion factors on a gross basis, Table 1 <https://www.epa.gov/system/files/documents/2024-02/ghg-emission-factors-hub-2024.pdf>`__,
+`ARENA and Alcoa, Australian refinery tables 1 and 3 <https://arena.gov.au/assets/2022/11/mvr-retrofit-commercialisation-study.pdf#page=13>`__.
+
+The survey's published impact model uses regional thermal generation,
+not simply delivered gas. A public Sphera thermal-gas dataset also
+expresses its reference in net megajoules. This supports testing a
+net-energy convention, but the IAI report does not identify the exact
+regional gas datasets or any conversion applied to the survey values.
+Do not use Swiss useful heat as a drop-in replacement for measured
+regional fuel input. A future model should retain the regional gas
+supplies, separate the combustion step, and check which air releases
+are already included elsewhere in the foreground.
+`Sphera, thermal energy from natural gas, public reference flow <https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?lang=en&uuid=2561c686-875a-44e5-8abe-47ec392d16ff&version=20.26.070>`__.
+
 The landfill quantities reconcile for four aircraft retirement inventories.
 The workbook labels the furnishing and equipment aluminium treatment input
 as production. Following it as a treatment demand and including the four
