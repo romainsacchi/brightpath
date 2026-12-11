@@ -6597,44 +6597,44 @@ coal-based isobutanol, and regional electricity differs for white
 phosphorus. The source market's final delivery contributes less than
 5% of either supplier's score in every screened EF 3.1 category.
 Production differences are material, particularly for freshwater
-ecotoxicity and ionising radiation. The separate ``butane`` row
-represents isobutane in the underlying reaction. UVEK's mixed refinery
-propane/butane supply does not establish the required isomer. The
-conversion keeps that purchase blocked and adds no helper.
+ecotoxicity and ionising radiation. For the separate ``butane`` row,
+the original reaction sequence starts with normal butane. Isobutane
+is an intermediate made in the model, not the purchased feedstock.
+The reported 0.46665 kg of normal butane stays unchanged. Neither the
+native refinery propane/butane blend nor the native coproduct from
+butene hydration establishes an isolated normal-butane supply.
+The conversion keeps that purchase blocked and adds no helper.
 `Abdelbaky et al., supplement S3 and Table D.1 <https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx>`_,
 `BAT4EVER workbook, sheet 0.Ni, rows 93–95 <https://zenodo.org/records/12724733>`_.
 
 The JRC R600a production proxy does represent isobutane, despite using
 the name isobutene in parts of the text. Its reaction and output table
-specify the saturated compound. The proxy depends on a defined
-n-butane feed and uses default utilities and release estimates. It does
-not establish how to obtain a pure feed or output from the native
-propane/butane mix. Do not use it as a verified supplier for this
-purchase without a compatible feed and a better production inventory.
+specify the saturated compound. The proxy consumes normal butane and
+produces isobutane, so it does not supply the normal-butane input
+needed here. It would also repeat the isomerisation already represented
+in the foreground.
 `JRC household appliances study, Box 9 <https://eplca.jrc.ec.europa.eu/uploads/Consumer_BoP_appliances.pdf#page=99>`_.
 
 The published natural-gas-liquids fractionation model gives a separate
 starting point. In Bosman et al.'s conventional design, the final column
 feeds on mixed C4 hydrocarbons and separates a 97 mol% isobutane stream
-from a 95 mol% normal-butane stream. Dividing the column duties by the
+from a 95 mol% normal-butane stream. Normal butane is the relevant
+product for this case. A current European specification gives
+98.5% normal butane by mass for chemical feed. These two grades are
+not equivalent. Dividing the column duties by the
 nominal combined C4 product mass gives about 1.15 MJ of reboiler heat
 and 1.13 MJ of heat rejected per kg of combined product. This is a
-mass-allocated check on the last separation step, not a full isobutane
+mass-allocated check on the last separation step, not a full normal-butane
 inventory. The heat rejected is not a cooling-electricity input.
-An industrial delivery specification gives 96% isobutane by liquid
-volume, while refrigerant-grade suppliers advertise tighter mass
-specifications. This supports checking the separated stream as an
-industrial feed candidate, not assuming that mole and liquid-volume
-percentages are identical or that Cyanex production uses refrigerant grade.
 UVEK's petroleum refinery model gives a combined propane/butane output
 without the mixed C4 feed composition in that design. The separate
 helium-extraction coproduct supplies mixed natural gas liquids, not
-isolated isobutane, and would need the earlier separation steps. NETL
+isolated normal butane, and would need the earlier separation steps. NETL
 provides a public basis for upstream NGL allocation but not for
 assigning this final column to a specific native feed. No recipe is
 approved from the final-column figures alone.
 `Bosman et al., conventional fractionation, Figure 3 <https://pure.tudelft.nl/ws/portalfiles/portal/186667193/1-s2.0-S0360544224009599-main.pdf#page=4>`_,
-`Enterprise industrial isobutane delivery specification, Chapter 368 <https://www.cmegroup.com/rulebook/NYMEX/3/368.pdf#page=1>`_,
+`Evonik, normal butane chemical feedstock specification <https://products.evonik.com/assets/88/90/N_BUTANE_EN_EN_Asset_2228890.pdf>`_,
 `NETL U.S. natural-gas lifecycle model, coproduct allocation <https://netl.doe.gov/projects/files/LifeCycleAnalysisofNaturalGasExtractionandPowerGenerationUS2020EmissionsProfile_121724.pdf#page=84>`_,
 `Jungbluth et al., refinery inventory and products <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=78>`_.
 
@@ -11016,10 +11016,13 @@ The conversion reviews the two solvent rows separately despite their
 identical archived supplier names and masses. The exact dimethyl
 carbonate row in each variant can reuse the reviewed plant-gate
 dimethyl carbonate helper. The second row does not inherit that
-approval, and ethyl methyl carbonate remains open. A changed,
-unlabelled or duplicated row cannot use this exchange-specific
-approval. The inherited formulation balance is still a separate
-question.
+approval, and ethyl methyl carbonate remains open. The high scenario's
+source row 178 lacks the proxy comment, but it occupies the same slot
+as the explicitly labelled rows 69 and 128 in the other two scenarios.
+The product name and the four formulation quantities are the same.
+Do not count the unlabelled row as a second dimethyl carbonate purchase.
+The inherited formulation balance is still a separate question.
+`BAT4EVER electrolyte workbook, 6.Electrolyte rows 67–71, 126–130 and 176–180 <https://zenodo.org/records/12724733>`_,
 `Chordia et al., supplementary Tables S2-5 and S7-5 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf>`_.
 
 The Fushun plant assessment provides a candidate route for battery-grade
@@ -11061,6 +11064,23 @@ basis. Do not change their solvent masses.
 `Huainan Shineway assessment, Tables 3.2-6, 3.3-3 and 2.3-2 <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=104>`_,
 `Battery-grade ethyl methyl carbonate utility examples, Table 1 <https://patents.google.com/patent/EP4053100A1/en>`_.
 
+The Huainan combined-energy figure corresponds to 15.37 MJ per kg of
+electronic-grade EMC before coproduct allocation, if interpreted using
+the standard-coal heat equivalent. Phase one reports 73.17 GWh for the
+whole site, shared with separate ethylene carbonate and electrolyte
+lines. Even assigning all that electricity to the 50,000 t EMC line
+could account for only 5.27 MJ/kg, leaving about 10.10 MJ/kg to other
+energy carriers on that basis. The operator names a coal power plant as
+the site steam supplier. This check does not identify the EMC line's
+actual electricity or steam demand. A second producer reports 3.31–4.53
+kg of steam per kg of combined subsidiary output. Its electricity figures
+are group-wide and cannot be paired with that steam as a metered EMC
+inventory. Do not treat either disclosure as a measured utility split
+or the lower patent scenarios as a measurement of the Huainan plant.
+`Huainan assessment, sections 3.1.3 and 2.3.2 and site utility table <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`_,
+`China standard GB/T 2589-2020, standard-coal conversion <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
+`Haike disclosure, per-product energy section <https://pdf.dfcfw.com/pdf/H2_AN202203281555540548_1.pdf#page=156>`_.
+
 Six electrolyte inventories use the same global dimethyl carbonate
 market (1220, 1257, 1333, 3927, 3929 and 3931). Three BAT4EVER records
 use it twice, giving nine exchanges in the family. UVEK 2025 has Chinese
@@ -11088,11 +11108,60 @@ for the ethylene carbonate route.
 `Chinese Academy of Sciences, Jiangsu demonstration <https://ilct.ipe.ac.cn/sysdt/201812/t20181226_10078.html>`_,
 `Tai'an plant assessment, sections 2.3.8 and 2.3.11 <https://sthjj.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=5f9d23084efb40a084196c71e027c68a.pdf>`_.
 
-The dichlorosulfonimide route B workbook calculates the phosphorus
-pentachloride amount with the molar mass of its separate chlorosulfonic
-acid input. The phosphorus pentachloride link needs the intended dose
-confirmed. The audit keeps the published amounts in these reviews.
-`BAT4EVER workbook, 6.Electrolyte rows 67–74, 126–133 and 176–183 and 0.Precursors rows 232–236 <https://zenodo.org/records/12724733>`_.
+For dichlorosulfonimide synthesis route B (CLIC 3829), the workbook gives
+phosphorus pentachloride a molar mass of 208.22 g/mol but uses the separate
+chlorosulfonic acid value of 116.52 g/mol in its amount formula. BrightPath
+corrects only that factor, from 0.56146 to 1.00332 kg per kg of product, and
+maps the corrected purchase to the native Chinese plant-gate supplier.
+This medium-confidence link covers the exact exchange, not other purchases
+from the global market. The supplier does not model final delivery. The
+separate hazardous-waste estimate uses the same erroneous quantity and
+does not establish a waste mass or treatment. It stays blocked rather than
+being recalculated as the difference. Chlorosulfonic acid is unchanged.
+`BAT4EVER workbook, 0.Precursors rows 232–237 <https://zenodo.org/records/12724733>`_,
+`Chen et al., Table 3, sulfamic-acid route <https://jxhg.ijournals.cn/jxhg/article/html/202409290747>`_.
+
+Sulfamic acid is a separate unresolved purchase in CLIC 3829 and 3830.
+Both workbook rows record 0.46788 kg per kilogram of product. No exact
+UVEK supplier exists, but the Hengyang expansion assessment gives a
+plant balance for sulfamic acid. Per kg of product it reports about
+0.361 kg of urea, 2.954 kg of 20% oleum and 1.542 kg of fresh process
+water, excluding recirculating mother liquor. The urea purchase is
+equivalent to 0.166 kg of nitrogen on the UVEK urea reference basis.
+The gross oleum purchase corresponds to 0.591 kg of sulfur trioxide
+and 2.363 kg of sulfuric acid in the mixture. The native liquid sulfur
+trioxide reference already consumes sulfuric acid upstream. Do not add
+another input for that conversion.
+
+The same Hengyang balance yields 3.500 kg of dilute acid per kg of
+sulfamic acid, containing about 1.925 kg of sulfuric acid. The design
+earmarks about 90% of the dilute acid for magnesium sulfate and about
+10% for sale. The reported 0.261 kg of collected reaction CO₂ per kg
+of product is not an air emission total. The design lists 0.035 kg/kg
+for the hydrotalcite line. Subtracting that transfer leaves 0.226 kg/kg
+as a design estimate if the remainder is vented, not a measured release.
+The assessment estimates 63 mg of stack acid mist, 36 mg of fugitive
+line acid mist and 20 mg of stack dust per kg of sulfamic acid at design
+output. Older operating data from the same company report 0.227 to
+0.384 kWh/kg of electricity. This is a useful range, not a meter reading
+for the new line. The Laizhou project reports 23,200 tonnes of steam
+for its combined sulfamic acid and magnesium sulfate site. Giving the
+sulfamic acid line all that steam would be an upper scenario at design
+output, not a product estimate.
+
+The main remaining choices for a helper are how to assign the burden
+of the dilute acid coproduct and how to represent heat and its supply.
+Do not charge the entire oleum input to sulfamic acid while omitting the
+dilute acid, or credit the entire dilute stream as market-grade acid.
+In a materials-only UVEK screen, crediting even just the active acid
+as if it replaced fresh acid reduces the gross score by 26% for climate
+change, 52% for acidification and 34% for freshwater ecotoxicity. The
+screen excludes heat, electricity and direct releases. It shows why the
+coproduct assumption matters, not that the full credit is warranted.
+The plant balance is not yet approved as a supplier inventory.
+`Hengyang assessment, Tables 4.1-2d, 4.1-3 and 4.2-2, and section 4.3.1.5 <https://www.hengyang.gov.cn/DFS/network/gsgg/i3102766/169509113066115rt8g.pdf#page=90>`_,
+`Hunan Hengguang stock exchange response, product electricity use <https://pdf.dfcfw.com/pdf/H2_AN202011241432354578_1.pdf#page=106>`_,
+`Yantai Laizhou project approval and linked assessment, Table 2.2-11 <https://www.yantai.gov.cn/art/2024/8/26/art_43294_3209496.html>`_.
 
 The N-vinylpyrrolidone inventory uses native acetylene at regional storage.
 The polyvinylpyrrolidone and peroxydisulfuric acid inventories retain their
@@ -11921,10 +11990,22 @@ liquid sulfur dioxide purchases and separately modelled releases. They
 use the same plant-gate proxy. Their workbooks leave the supplier and
 route unspecified. In the read-only screen, omitted market delivery was
 below 5% of the impacts of electricity and sulfuric acid alone in each
-of 16 EF 3.1 categories for each inventory. The two copper-smelting
-credits still require a review of the recovery or credit they represent.
+of 16 EF 3.1 categories for each inventory.
 `BAT4EVER inventory workbook, 0.Ni rows 143 and 395 and 6.Electrolyte row 90 <https://zenodo.org/records/12724732>`_,
 `RAWCLIC nickel workbook, PR11_NiSO4_World row 204 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+
+The two Chilean copper exchanges (3862 and 3863) are not purchases or
+credits for liquid sulfur dioxide. Kuipers et al. identify the first as
+sulfuric acid gas from drying and roasting and the second as sulfur
+dioxide gas from smelting and conversion. Their IDs and quantities
+match the BAT4EVER workbook. The original inventory sends both gases to
+the same acid plant, which produces liquid sulfuric acid and records a
+separate sulfur dioxide release to air. BrightPath blocks the two
+liquid-market links without changing their quantities or adding any
+emissions. A replacement needs to represent both gas treatment and the
+acid output so it does not credit or count either twice.
+`Kuipers et al., Supplement S2, rows 59, 79 and 92–96 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`BAT4EVER inventory workbook, 0.Cu rows 82 and 108 <https://zenodo.org/records/12724733>`_.
 
 The sodium disulphite, coated graphite, Li–S electrolyte and six ammonia
 inventories reuse the existing delivered liquid nitrogen model. The
@@ -17753,6 +17834,16 @@ component uses.
 `UVEK ICT inventories, Tables 8.4-31, 8.4-51 and 8.5-23 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_,
 `Swiss energy office, German borosilicate glass tubing <https://www.aramis.admin.ch/Default?DocumentID=63911&Load=true>`_,
 `European PMMA beads inventory <https://data.europa.eu/data/datasets/jrc-eplca-67116372-6605-4c48-a973-e0445b81dd29>`_.
+
+The SHIFT6m assembly (4090) records a 40 mg flash lens cover. The
+original file does not name the polymer or supplier. The CLIC release
+explicitly uses bulk PMMA as its material proxy. BrightPath preserves
+that proxy and mass with native European PMMA beads at the factory gate.
+This is a scoped match for the published resin input, not a claim about
+the handset's actual lens or a model of lens moulding and delivery.
+The general rest-of-world market is not approved for PMMA sheet.
+`SHIFT6m final assembly, original exchange 39 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`Mobile flash optics, PMMA as an example resin <https://patents.google.com/patent/US20160091777A1/en>`_.
 
 The separate SHIFT6m display assembly (4051) records one kilogram of
 bulk aluminium oxide per display. The original openLCA file also gives
@@ -24436,7 +24527,7 @@ steam. The Shandong coke inventory (4584) has a steam entry about 145 times
 the steam demand in the two other published Chinese coke recipes.
 It remains open pending confirmation of its unit and reference basis.
 `RAWCLIC aluminium, iron and lithium workbooks <https://zenodo.org/records/15075067>`_,
-`Yang et al., Figure 1 <https://doi.org/10.1016/S1003-6326(19)65086-7>`_,
+`Yang et al., Figure 1 <https://doi.org/10.1016/S1003-6326(19)65086-7>`__,
 `Shandong steel pilot, Energy Input Sheet <https://escholarship.org/content/qt3sd1d6j7/qt3sd1d6j7_noSplash_879ce5645f1a10d7982cc61e17852fb2.pdf>`_,
 `Zhangjiagang plant plan, Table 2.2-4 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`_.
 
@@ -32756,7 +32847,7 @@ supplier, a packaging type or an exact application grade. This is
 natural calcium sulfate dihydrate, not calcined plaster. The helper's
 climate score ranges from 0.031 to 0.116 kg CO₂-eq per kilogram of gypsum
 when varying road delivery from 150 to 600 km.
-`CLIC eucalyptus inventory <https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/>`_,
+`CLIC eucalyptus inventory <https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/>`__,
 `Spanish natural gypsum, product declaration <https://www.environdec.com/library/epd9685>`_,
 `Portuguese agricultural gypsum product sheet <https://www.biocal.pt/wp-content/uploads/2024/11/Biocal-Gypsum_v2024-en.pdf>`_.
 

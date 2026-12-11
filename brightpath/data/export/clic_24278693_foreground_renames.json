@@ -3,6 +3,48 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for phosphorus pentachloride",
+        "phosphorus pentachloride",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "corrected_amount": 1.00331987628866,
+      "basis": "BAT4EVER row 235 explicitly specifies phosphorus pentachloride, gives 208.22 g/mol and ties its molar charge to one product equivalent. Its amount formula incorrectly uses the 116.52 g/mol of the separate chlorosulfonic acid row. Correct only that molar-mass factor, retaining the worksheet rounding and divisor. This is a foreground formula correction, not a measured reagent dose.",
+      "links": [
+        {
+          "consumer_id": 3829,
+          "consumer_publication": 6030,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "4ca387301b6c5dbe8dcb2938aeab4dad",
+            "identity": [
+              "dichlorosulfonimide production, synthesis route B",
+              "dichlorosulfonimide",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.5614582268041238,
+          "archived_comment": "Source 0.Precursors!A235; published amount 0.561458226804 kilogram. Published formula: =4.674*116.52/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "supplier_identity": [
+            "market for phosphorus pentachloride",
+            "phosphorus pentachloride",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Precursors, rows 232–236)",
+        "https://zenodo.org/records/24278693 (CLIC record 3829)",
+        "https://jxhg.ijournals.cn/jxhg/article/html/202409290747 (Table 3, sulfamic acid route)"
+      ]
+    },
+    {
+      "archived_identity": [
         "treatment of sulfidic tailings, generic, tailings impoundment",
         "sulfidic tailings, generic",
         "GLO",
@@ -4603,6 +4645,76 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for sulfur dioxide, liquid",
+        "sulfur dioxide, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The published Kuipers inventory identifies W4093 as sulfuric acid gas from drying and roasting and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link.",
+      "links": [
+        {
+          "consumer_id": 3862,
+          "consumer_publication": 6063,
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "9b8bf1fd5bdd5f09ba4f01001ae2a0a5",
+            "identity": [
+              "sulfide ore drying and roasting",
+              "pre treated copper concentrate from sulfide copper ore (pyrometallurgy)",
+              "CL",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -0.199,
+          "archived_comment": "Source 0.Cu!A82; published amount -0.199 kilogram. Source comment: [W4093] Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., Supplement S2, rows 59, 92, 94 and 96)",
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Cu row 82)",
+        "https://zenodo.org/records/24278693 (CLIC record 3862, publication 6063)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfur dioxide, liquid",
+        "sulfur dioxide, liquid",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The published Kuipers inventory identifies W4094 as sulfur dioxide gas from smelting and conversion and sends this same flow to the shared sulphur dioxide treatment facility. The BAT4EVER negative exchange preserves that gas mass but links to a market for saleable liquid sulfur dioxide. Do not use a liquid sulfur dioxide purchase or credit as a treatment service. The original acid plant makes liquid sulfuric acid and models a separate sulfur dioxide release. The treatment demand and downstream acid accounting need to be represented together before approving the link.",
+      "links": [
+        {
+          "consumer_id": 3863,
+          "consumer_publication": 6064,
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "7b6bb7b798d45cd2b8110d4d4586d6c6",
+            "identity": [
+              "sulfide ore smelting and conversion",
+              "blister copper from sulfide copper ore (pyrometallurgy)",
+              "CL",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -0.415,
+          "archived_comment": "Source 0.Cu!A108; published amount -0.415 kilogram. Source comment: [W4094] Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx (Kuipers et al., Supplement S2, rows 79, 93, 94 and 96)",
+        "https://zenodo.org/records/12724733 (BAT4EVER, 0.Cu row 108)",
+        "https://zenodo.org/records/24278693 (CLIC record 3863, publication 6064)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for selenium",
         "selenium",
         "GLO",
@@ -8671,7 +8783,7 @@
       ],
       "archived_amount": 0.46665,
       "archived_amount_sign": 1,
-      "basis": "The BAT4EVER and CLIC input names say butane. The original Cyanex 272 LCI identifies isobutane as the reactant combined with isobutene. An unspecified butane or propane/butane mix does not verify the required isomer. No chemically defined UVEK isobutane supply was found. Keep the link open and retain the reported mass separately from isobutanol.",
+      "basis": "Abdelbaky et al. trace the butane purchase to normal butane entering isomerization. Isobutane is the modelled intermediate that then reacts with isobutene, not the purchased input in Table D.1. The native propane/butane blend and the allocated butanes coproduct from butene hydration do not specify normal-butane purity or a compatible separation route. Keep the link open and retain the reported mass separately from isobutanol and the modelled conversion operations.",
       "links": [
         {
           "consumer_id": 3879,
@@ -8691,9 +8803,11 @@
         }
       ],
       "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx (Abdelbaky et al., Supplement S3, Cyanex 272 precursor discussion and Table D.1)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx (Abdelbaky et al., Supplement S3, normal butane isomerization equation and Table D.1)",
         "https://zenodo.org/records/12724733 (0.Ni row 93)",
-        "https://zenodo.org/records/24278693 (CLIC record 3879, publication 6080)"
+        "https://zenodo.org/records/24278693 (CLIC record 3879, publication 6080)",
+        "https://products.evonik.com/assets/88/90/N_BUTANE_EN_EN_Asset_2228890.pdf (European chemical-feedstock normal butane product specification)",
+        "Exact UVEK 2025 reference inspection for the propane/butane refinery blend and butane coproduct"
       ]
     },
     {
@@ -13377,18 +13491,17 @@
     },
     {
       "archived_identity": [
-        "market for phosphorus pentachloride",
-        "phosphorus pentachloride",
-        "GLO",
+        "market for hazardous waste, for incineration",
+        "hazardous waste, for incineration",
+        "Europe without Switzerland",
         "kilogram"
       ],
-      "archived_amount_sign": 1,
-      "basis": "The BAT4EVER synthesis route B labels this exchange phosphorus pentachloride and gives its molar mass as 208.22 g/mol. The amount formula instead uses 116.52 g/mol, which is the workbook's molar mass for the separate chlorosulfonic acid exchange. Confirm the intended molar charge and mass before approving the phosphorus pentachloride link for this foreground.",
+      "archived_amount_sign": -1,
+      "basis": "BAT4EVER route B row 237 estimates hazardous waste by subtracting a rounded assumed output from three rounded reagent purchases, including the erroneous phosphorus pentachloride mass. The calculation neither identifies the resulting waste streams nor establishes a receiving treatment or valid waste mass. Confirm the waste balance and treatment separately. Do not recalculate this exchange as the difference after correcting the reagent.",
       "links": [
         {
           "consumer_id": 3829,
           "consumer_publication": 6030,
-          "exchange_index": 2,
           "runtime_owner": {
             "code": "4ca387301b6c5dbe8dcb2938aeab4dad",
             "identity": [
@@ -13400,7 +13513,9 @@
             "source_version": "3.12"
           },
           "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 0.5614582268041238
+          "exchange_index": 4,
+          "archived_amount": -1.121,
+          "archived_comment": "Source 0.Precursors!A237; published amount -1.121 kilogram. Published formula: =-(0.468+0.561+1.123-1.031). Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
         }
       ],
       "evidence": [

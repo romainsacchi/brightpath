@@ -142,42 +142,57 @@ def test_archive_audit_counts_the_two_clic_solvent_exchanges_separately(tmp_path
     rule_id = "bp-30a490e8e65d619a"
     resource = audit.load_uvek_technosphere_resource()
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
-    alternative = decision["recipe_alternative"][0]
-    (owner,) = alternative["foregrounds"]
-    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     mapping = next(rule for rule in resource["replace"] if rule["id"] == rule_id)
-    dimethyl = {**mapping["source"], **alternative["exchange_match"], "type": "technosphere"}
-    row = {
-        "id": 1,
-        "dataset_id": 1,
-        "name": identity["name"],
-        "status": "published",
-        "semantic_version": "1.0.0",
-        "background_family": "ecoinvent",
-        "background_version": "3.12",
-        "background_system_model": "cutoff",
-        "biosphere_family": "ecoinvent",
-        "biosphere_version": "3.10",
-        "inventory_snapshot": {
-            **identity,
-            "code": owner["code"],
-            "exchanges": [
-                {**identity, "type": "production", "amount": 1},
-                dimethyl,
-                {**dimethyl, "comment": "Proxy for ethyl methyl carbonate"},
-            ],
-        },
+    cases = {
+        3927: ("df91137111495bdba9ca1632887f8e85", 68, True),
+        3929: ("16e2247e39f454fdb00c0eef492b41d3", 127, True),
+        3931: ("d1d79e65ebd45b219235bc5cf48d92cf", 177, False),
     }
-    archive = ({1: {"slug": "electrolyte"}}, {1: row}, [row], set(), "test-archive")
+    records = {}
+    for record_id, (code, workbook_row, labelled) in cases.items():
+        (alternative,) = [a for a in decision["recipe_alternative"] if a["foregrounds"][0]["code"] == code]
+        (owner,) = alternative["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        dimethyl = {**mapping["source"], **alternative["exchange_match"], "type": "technosphere"}
+        assert dimethyl["amount"] == 0.375
+        assert dimethyl["comment"].startswith(f"Source 6.Electrolyte!A{workbook_row};")
+        other_comment = dimethyl["comment"].replace(f"A{workbook_row};", f"A{workbook_row + 1};", 1)
+        if labelled:
+            other_comment = other_comment.replace(
+                "Mapping disposition:", "Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition:", 1
+            )
+        records[record_id] = {
+            "id": record_id,
+            "dataset_id": record_id,
+            "name": identity["name"],
+            "status": "published",
+            "semantic_version": "1.0.0",
+            "background_family": "ecoinvent",
+            "background_version": "3.12",
+            "background_system_model": "cutoff",
+            "biosphere_family": "ecoinvent",
+            "biosphere_version": "3.10",
+            "inventory_snapshot": {
+                **identity,
+                "code": code,
+                "exchanges": [
+                    {**identity, "type": "production", "amount": 1},
+                    dimethyl,
+                    {**dimethyl, "comment": other_comment},
+                ],
+            },
+        }
+    archive = ({rid: {"slug": f"electrolyte-{rid}"} for rid in records}, records, list(records.values()), set(), "test")
     monkeypatch.setattr(audit, "read_archive", lambda _: archive)
     output = tmp_path / "audit.json"
 
     audit.main(tmp_path, "3.12", True, output)
 
     result = json.loads(output.read_text())
-    record = result["datasets"]["1"]
-    assert record["direct_findings"] == {"keep": 1, audit.OUTSIDE_FOREGROUND_SCOPE: 1}
-    assert not record["dependency_coverage"]["passed"]
+    for record_id in records:
+        record = result["datasets"][str(record_id)]
+        assert record["direct_findings"] == {"keep": 1, audit.OUTSIDE_FOREGROUND_SCOPE: 1}
+        assert not record["dependency_coverage"]["passed"]
 
 
 def test_chinese_copper_pac_does_not_use_generic_inorganic_approval():
@@ -2541,6 +2556,93 @@ def test_beryllium_ore_haul_counts_the_full_payload_in_runtime():
     assert not prepare_clic_foregrounds([dataset], source)
 
 
+def test_shift_flash_lens_retains_only_the_recorded_pmma_feedstock_proxy():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-aa27b1bff5ad6733"]
+    assert decision["confidence"] == "medium"
+    assert decision["alternatives_only"] is True
+    (review,) = audit.reviewed_native_alternatives(decision)
+    (owner,) = review["foregrounds"]
+    assert owner["code"] == "52a24d7bff44529885997561e9cedc5f"
+    match = review["exchange_match"]
+    assert match["amount"] == 4e-05
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **match,
+        "type": "technosphere",
+    }
+    foreground = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+
+    def convert(dataset):
+        return audit.execute_background_migration(
+            audit.document([dataset], context), audit.TARGET, provider, audit.POLICY
+        )
+
+    result = convert(foreground)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    assert converted["exchanges"][1]["name"] == "Polymethyl methacrylate, beads, at plant"
+    assert converted["exchanges"][1]["amount"] == 4e-05
+    assert not convert({**foreground, "code": "other-owner"}).succeeded
+    assert not convert(
+        {**foreground, "exchanges": [production, {**purchase, "comment": "Different PMMA purchase"}]}
+    ).succeeded
+
+
+def test_route_b_corrects_only_the_pentachloride_and_leaves_the_waste_blocked():
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (purchase,) = [
+        review for review in proof["background_supplier_corrections"] if review["links"][0]["consumer_id"] == 3829
+    ]
+    (waste,) = [review for review in proof["open_supplier_intent_reviews"] if review["links"][0]["consumer_id"] == 3829]
+    link = purchase["links"][0]
+    assert (link["consumer_publication"], link["exchange_index"]) == (6030, 2)
+    assert waste["links"][0]["exchange_index"] == 4
+    owner = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    reference = {**identity, "type": "production", "amount": 1}
+    demands = []
+    for review in (purchase, waste):
+        record = review["links"][0]
+        demands.append(
+            {
+                **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+                "type": "technosphere",
+                "database": record["archived_database"],
+                "amount": record["archived_amount"],
+                "comment": record["archived_comment"],
+            }
+        )
+    reagent, disposal = demands
+    foreground = {**identity, "code": owner["code"], "exchanges": [reference, reagent]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    original = audit.document([foreground], context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    resolved = converted["exchanges"][1]
+    assert resolved["name"] == "Phosphorous pentachloride, at plant"
+    assert resolved["location"] == "CN"
+    assert resolved["amount"] == pytest.approx(4.674 * 208.22 / 1000 / 0.97)
+    assert original.data[0]["exchanges"][1] == reagent
+    assert reagent["amount"] == pytest.approx(4.674 * 116.52 / 1000 / 0.97)
+    wrong_owner = {**foreground, "code": "other-owner"}
+    assert not audit.execute_background_migration(
+        audit.document([wrong_owner], context), audit.TARGET, provider, audit.POLICY
+    ).succeeded
+    with_waste = {**foreground, "exchanges": [reference, reagent, disposal]}
+    (issue,) = reviewed_clic_exchange_blockers([with_waste], context.technosphere)
+    assert issue.path == "datasets[0].exchanges[2]"
+    assert issue.code == "migration.clic_supplier_intent_unresolved"
+    assert disposal["amount"] == -1.121
+
+
 def test_titania_sulfuric_acid_correction_preserves_the_two_water_purchases():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_clic_exchange_blockers
 
@@ -3041,6 +3143,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "reclamation is included per kilogram",
             ],
         ),
+        (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
+        (3863, 6064, [13], ["sulfur dioxide gas from smelting and conversion"]),
+        (3879, 6080, [1], ["normal butane entering isomerization"]),
         (3913, 6114, [1], ["proxy for an organometallic reagent"]),
         (3881, 6082, [12], ["this favors waste treatment over purchased slag"]),
         (
