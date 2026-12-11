@@ -1970,8 +1970,9 @@ def test_mixed_pot_lining_landfill_preserves_the_whole_waste_mass(
     recipe_id = "clic-mixed-spent-pot-lining-landfill"
     resource = audit.load_uvek_technosphere_resource()
     d = audit.load_uvek_quality_review()["decisions"][rid]
-    assert d["alternatives_only"] and len(d["recipe_alternative"]) == (6 if location == "RoW" else 2)
-    (alternative,) = [x for x in d["recipe_alternative"] if workbook_row in x["exchange_match"]["comment"]]
+    landfill_reviews = [x for x in d["recipe_alternative"] if x["recipe_id"] == recipe_id]
+    assert d["alternatives_only"] and len(landfill_reviews) == (6 if location == "RoW" else 2)
+    (alternative,) = [x for x in landfill_reviews if workbook_row in x["exchange_match"]["comment"]]
     (owner,) = alternative["foregrounds"]
     assert alternative["recipe_id"] == recipe_id
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
@@ -2042,7 +2043,8 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         for row in proof["open_supplier_intent_reviews"]
         if "fraction of spent pot lining for external recycling" in row["basis"]
     ]
-    assert sum(len(row["links"]) for row in groups) == 14
+    assert sum(len(row["links"]) for row in groups) == 12
+    assert not any(link["consumer_id"] == 4337 for row in groups for link in row["links"])
     must_flag = [(row, link) for row in groups for link in row["links"] if link["consumer_id"] == 4365]
     assert {link["exchange_index"] for _, link in must_flag} == {8, 9}
     owner = must_flag[0][1]["runtime_owner"]
@@ -2066,6 +2068,47 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         "datasets[0].exchanges[0]",
         "datasets[0].exchanges[1]",
     }
+
+
+def test_tomago_recycling_keeps_the_two_waste_masses_separate_from_landfill():
+    from scripts.review_clic_supplier_endpoints import reviewed_tomago_lining_recycling
+
+    resource = audit.load_uvek_technosphere_resource()
+    reviewed = audit.load_uvek_quality_review()["decisions"]
+    definitions = reviewed_tomago_lining_recycling()
+    recipe_id = "clic-au-spent-pot-lining-recycling-pretreatment"
+    purchases = []
+    for rid, amount in (("bp-67f8423a34757c5d", -0.001810717108540672), ("bp-cd0d149812e04170", -0.007478439928593084)):
+        (alternative,) = [r for r in reviewed[rid]["recipe_alternative"] if r["recipe_id"] == recipe_id]
+        (owner,) = alternative["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        assert reviewed[rid]["alternatives_only"] and owner["code"] == "rawclic-reviewed-0013"
+        assert resource["recipes"][recipe_id] == definitions[rid, 4337]["recipe"]
+        purchases.append(
+            {
+                **dict(zip(audit.FIELDS, reviewed[rid]["witnesses"]["source"]["identity"], strict=True)),
+                "type": "technosphere",
+                "amount": amount,
+                "comment": alternative["exchange_match"]["comment"],
+            }
+        )
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    foreground = {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}]}
+    provider = audit.PackageCatalogProvider()
+    original = audit.document([{**foreground, "exchanges": foreground["exchanges"] + purchases}], context)
+    migrated = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert migrated.succeeded, migrated.report.to_json()
+    converted, helper = migrated.value.data
+    assert [x["amount"] for x in converted["exchanges"][1:]] == [-x["amount"] for x in purchases]
+    assert {x["input"][1] for x in converted["exchanges"][1:]} == {helper["code"]}
+    assert audit.generated_helper_provenance(migrated, audit.reviewed_helper_provenance(resource)) == {
+        recipe_id: "uvek_or_public"
+    }
+    assert not any("landfill" in x["name"].lower() for x in helper["exchanges"])
+    assert [x["amount"] for x in helper["exchanges"] if x["name"] == "Carbon dioxide, fossil"] == [0.08]
+    assert original.data[0]["exchanges"][1:] == purchases
+    unreviewed = original.replace(data=[{**original.data[0], "code": "other-smelter"}])
+    assert not audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY).succeeded
 
 
 def test_genesis_membrane_quantity_findings_are_pinned_to_the_2050_fuel_cell():

@@ -27002,6 +27002,91 @@ def _reviewed_graphite_delivered_box():
     }
 
 
+def reviewed_tomago_lining_recycling():
+    """Use one independently measured treatment proxy for the two Australian recycling cuts."""
+    reason = (
+        "The Oceania survey reports this separate cut for external recycling rather than landfill. "
+        "Use Regain's documented Australian treatment through production of a recyclable kiln feed, "
+        "without charging downstream cement making or claiming an avoided product. Tomago operates "
+        "on the smelter site under a separate operator, so its on-site vehicles are included but no "
+        "unverified cross-country shipment is assigned. The operator measured first-cut processing; "
+        "the public report describes the same process with small material and fuel differences for "
+        "the second cut, so shared coefficients are a screening proxy, not separate measurements. "
+        "Purchased Australian water represents the gross process make-up, without a credit for "
+        "recovered stormwater. Reported stack CO2 includes combustion and is counted once."
+    )
+    sources = [
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ "
+        "(Oceania electrolysis external recycling, rows 77–78)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA rows 105–106)",
+        "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?"
+        "AttachRef=MP06_0050-MOD-2%2120190829T061303.872+GMT#page=149 "
+        "(NSW public environmental assessment, operating utilities in Table 36 and material balance in Appendix B)",
+        "https://www.regainmaterials.com/regain-operations (Tomago on-site operation and recycling)",
+        "https://zenodo.org/records/24278693 (CLIC record 4337)",
+    ]
+    # Appendix B uses a 100-tonne dry input basis. Table 36 reports electricity and
+    # mobile diesel for existing 20 kt/y operations; the thermal input is from Appendix B.
+    inputs = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Natural gas, high pressure, at consumer", "AU", "megajoule", 3_429 * 35 / 100_000),
+            ("Electricity, medium voltage, at grid", "AU", "kilowatt hour", 320_000 / 20_000_000),
+            (
+                "Diesel, burned in building machine, with particle filter",
+                "GLO",
+                "megajoule",
+                40_000 * 35.8 / 20_000_000,
+            ),
+            ("Tap water, water balance according to MoeK 2013, at user", "AU", "kilogram", 45_000 / 100_000),
+        )
+    ]
+    inputs += [
+        {
+            "name": name,
+            "type": "biosphere",
+            "unit": "kilogram",
+            "categories": ["air", "non-urban air or from high stacks"],
+            "amount": kg_per_batch / 100_000,
+        }
+        for name, kg_per_batch in (
+            ("Carbon dioxide, fossil", 8_000),
+            ("Carbon monoxide, fossil", 1.056),
+            ("Cyanide", 0.003),
+            ("Particulate Matter, < 2.5 um", 0.053),  # conservative size proxy for measured total particulate
+            ("NMVOC, non-methane volatile organic compounds", 0.032),
+            ("Hydrocarbons, aromatic", 0.003),
+            ("Nitrogen oxides", 0.091),
+            ("Sulfur dioxide", 0.053),
+            ("Hydrogen fluoride", 0.017 * 20 / 19),  # measured fluoride as F
+        )
+    ]
+    inputs.append(
+        {
+            "name": "Water",
+            "type": "biosphere",
+            "categories": ["air"],
+            "unit": "cubic meter",
+            "amount": (45 - 8) / 100_000,  # exclude combustion water and humidity in the cooling air
+        }
+    )
+    review = {
+        "recipe_id": "clic-au-spent-pot-lining-recycling-pretreatment",
+        "reason": reason,
+        "evidence": sources,
+        "recipe": {
+            "name": "Treatment of spent aluminium pot lining for recycling, Tomago proxy, at plant",
+            "reference product": "Spent aluminium pot lining recycling treatment",
+            "location": "AU",
+            "unit": "kilogram",
+            "inputs": inputs,
+            "rationale": reason,
+            "evidence": sources,
+        },
+    }
+    return {(rule, 4337): review for rule in ("bp-67f8423a34757c5d", "bp-cd0d149812e04170")}
+
+
 def reviewed_clic_recipe_alternatives():
     """Return recipes that have a narrower scope than an existing supplier mapping."""
 
@@ -27383,6 +27468,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_myanmar_rail_grid(),
         **reviewed_turkmenistan_rail_grid(),
         **reviewed_dprk_rail_grid(),
+        **reviewed_tomago_lining_recycling(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

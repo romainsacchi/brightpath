@@ -291206,12 +291206,152 @@
       }
     },
     "bp-67f8423a34757c5d": {
-      "dependency_witnesses": [{"exchange_counts":{"biosphere":45,"production":1,"technosphere":68},"identity":["treatment of spent pot liner from Al electrolysis, carbon fraction, residual material landfill","spent pot liner from Al electrolysis, carbon fraction","RoW","kilogram"],"inventory_sha256":"0f13295f7fc55b490a75ca0cbf94403d19810a71ddebec2597aea522d5a10f32","metadata_sha256":"02c00d4efc48a55c3f0af021f75fbd2d83a3ced82187bf050f3c3762321cfbc5","reference_outputs":[[-1.0,true]],"role":"source"},{"exchange_counts":{"biosphere":12,"production":1,"technosphere":2},"identity":["xx Disposal, dross from Al electrolysis, 0% water, to residual material landfill","xx Disposal, dross from Al electrolysis, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256":"bf31fbb9fed730d5c804314dfa2560b85b0d636049b766c04659db65fabe3885","metadata_sha256":"941709de086fd858f8bdb383b3705015045a8e2622eafbefed2fbea961e8ee88","reference_outputs":[[1.0,true]],"role":"target"},{"exchange_counts":{"biosphere":27,"production":1,"technosphere":6},"identity":["xx Disposal, carbon SPL, Al elec.lysis, 0% water, to residual material landfill","xx Disposal, carbon SPL, Al elec.lysis, 0% water, to residual material landfill","CH","kilogram"],"inventory_sha256":"d85e86303baa1d51d2f6743bf0a4c60ed1450daaa1425eef73353ab0a87a6ca7","metadata_sha256":"db262473770badb0cc0130150aebacb3fb7149ba46eb2d33d3d79f7322259d17","reference_outputs":[[1.0,true]],"role":"target"}],
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "dependency_witnesses": [
+        {
+          "exchange_counts": {
+            "biosphere": 45,
+            "production": 1,
+            "technosphere": 68
+          },
+          "identity": [
+            "treatment of spent pot liner from Al electrolysis, carbon fraction, residual material landfill",
+            "spent pot liner from Al electrolysis, carbon fraction",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "0f13295f7fc55b490a75ca0cbf94403d19810a71ddebec2597aea522d5a10f32",
+          "metadata_sha256": "02c00d4efc48a55c3f0af021f75fbd2d83a3ced82187bf050f3c3762321cfbc5",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ],
+          "role": "source"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 12,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "xx Disposal, dross from Al electrolysis, 0% water, to residual material landfill",
+            "xx Disposal, dross from Al electrolysis, 0% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "bf31fbb9fed730d5c804314dfa2560b85b0d636049b766c04659db65fabe3885",
+          "metadata_sha256": "941709de086fd858f8bdb383b3705015045a8e2622eafbefed2fbea961e8ee88",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        },
+        {
+          "exchange_counts": {
+            "biosphere": 27,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "xx Disposal, carbon SPL, Al elec.lysis, 0% water, to residual material landfill",
+            "xx Disposal, carbon SPL, Al elec.lysis, 0% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "d85e86303baa1d51d2f6743bf0a4c60ed1450daaa1425eef73353ab0a87a6ca7",
+          "metadata_sha256": "db262473770badb0cc0130150aebacb3fb7149ba46eb2d33d3d79f7322259d17",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "target"
+        }
+      ],
+      "disposition": "keep",
       "family": "helper changes residue chemistry or moisture",
-      "fingerprint": "29284757851e9077158c9195fae3529b8c5eb0146de098a2f957175f2d950798",
-      "reason": "The existing market recipe hauls first-cut spent pot liner but landfills aluminium dross. Dross is a different waste. The verified native first-cut treatment is an at-facility service and its freight supplies cement, not waste hauling. Do not use it alone for this market. No verified replacement for the separate collection leg based on public or UVEK quantities has been found. Evidence: https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf (separation of carbon first cut from refractory second cut) | Exact signed source inventory, native treatment and supply-boundary witnesses.",
-      "witnesses": {"source":{"exchange_counts":{"production":1,"technosphere":4},"identity":["market for spent pot liner from Al electrolysis, carbon fraction","spent pot liner from Al electrolysis, carbon fraction","RoW","kilogram"],"inventory_sha256":"fc53a69b37f03f8c1e9bb1a5ed00dc5b602bf6fdbc94a8dd2be9e753a916a917","metadata_sha256":"92da348f66605d7b941f7ef35ed6b703e7c2ffc14e9bb5f1d08896b5f551f647","reference_outputs":[[-1.0,true]]}}
+      "fingerprint": "ca062d57376513aaabee86cce2d54ca544d0837f9e5e6292da2c4614e3fe85b6",
+      "reason": "The legacy market incorrectly links the carbon cut to dross landfill. The verified native carbon treatment is an at-facility landfill service without the collection leg and remains unapproved for generic market use. The on-site recycling alternative is limited to the exact Oceania recycling exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania electrolysis external recycling, rows 77–78)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA rows 105–106)",
+            "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP06_0050-MOD-2%2120190829T061303.872+GMT#page=149 (NSW public environmental assessment, operating utilities in Table 36 and material balance in Appendix B)",
+            "https://www.regainmaterials.com/regain-operations (Tomago on-site operation and recycling)",
+            "https://zenodo.org/records/24278693 (CLIC record 4337)"
+          ],
+          "exchange_match": {
+            "amount": -0.001810717108540672,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 105."
+          },
+          "fingerprint": "49ddf2edaab1f0f7837382512be452c72e83591cd72fa028b34ea2aaa972e6e5",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0013",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "AU",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Model the separate carbon cut from IAI row 77. The Oceania survey reports this separate cut for external recycling rather than landfill. Use Regain's documented Australian treatment through production of a recyclable kiln feed, without charging downstream cement making or claiming an avoided product. Tomago operates on the smelter site under a separate operator, so its on-site vehicles are included but no unverified cross-country shipment is assigned. The operator measured first-cut processing; the public report describes the same process with small material and fuel differences for the second cut, so shared coefficients are a screening proxy, not separate measurements. Purchased Australian water represents the gross process make-up, without a credit for recovered stormwater. Reported stack CO2 includes combustion and is counted once.",
+          "recipe_id": "clic-au-spent-pot-lining-recycling-pretreatment"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for spent pot liner from Al electrolysis, carbon fraction",
+            "spent pot liner from Al electrolysis, carbon fraction",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "fc53a69b37f03f8c1e9bb1a5ed00dc5b602bf6fdbc94a8dd2be9e753a916a917",
+          "metadata_sha256": "92da348f66605d7b941f7ef35ed6b703e7c2ffc14e9bb5f1d08896b5f551f647",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 27,
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "xx Disposal, carbon SPL, Al elec.lysis, 0% water, to residual material landfill",
+            "xx Disposal, carbon SPL, Al elec.lysis, 0% water, to residual material landfill",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "d85e86303baa1d51d2f6743bf0a4c60ed1450daaa1425eef73353ab0a87a6ca7",
+          "metadata_sha256": "db262473770badb0cc0130150aebacb3fb7149ba46eb2d33d3d79f7322259d17",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
+      }
     },
     "bp-67f8bfc5ca22a902": {
       "dependency_witnesses": [
@@ -556011,6 +556151,33 @@
           ],
           "reason": "The Africa survey reports this exact mass as unsplit spent pot lining for landfill, not the separate refractory or carbon cuts sent to recycling. Reuse the independent IAI 55/45 split, native dry stabilisation and residual landfill for each cut, and one 50 km road collection scenario. Neither regional composition nor haul is measured. Preserve waste mass and apply only to this reported landfill exchange.",
           "recipe_id": "clic-mixed-spent-pot-lining-landfill"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Oceania electrolysis external recycling, rows 77–78)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA rows 105–106)",
+            "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP06_0050-MOD-2%2120190829T061303.872+GMT#page=149 (NSW public environmental assessment, operating utilities in Table 36 and material balance in Appendix B)",
+            "https://www.regainmaterials.com/regain-operations (Tomago on-site operation and recycling)",
+            "https://zenodo.org/records/24278693 (CLIC record 4337)"
+          ],
+          "exchange_match": {
+            "amount": -0.007478439928593084,
+            "comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 106."
+          },
+          "fingerprint": "48abe52b9f1adc22073b284118d0148da9193c235a77430001dc5804de58ad92",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0013",
+              "identity": [
+                "refining of liquid aluminium, electrolytic",
+                "aluminium, liquid",
+                "AU",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Model the separate refractory cut from IAI row 78. The Oceania survey reports this separate cut for external recycling rather than landfill. Use Regain's documented Australian treatment through production of a recyclable kiln feed, without charging downstream cement making or claiming an avoided product. Tomago operates on the smelter site under a separate operator, so its on-site vehicles are included but no unverified cross-country shipment is assigned. The operator measured first-cut processing; the public report describes the same process with small material and fuel differences for the second cut, so shared coefficients are a screening proxy, not separate measurements. Purchased Australian water represents the gross process make-up, without a credit for recovered stormwater. Reported stack CO2 includes combustion and is counted once.",
+          "recipe_id": "clic-au-spent-pot-lining-recycling-pretreatment"
         }
       ],
       "witnesses": {

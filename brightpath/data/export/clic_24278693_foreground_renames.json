@@ -5693,23 +5693,6 @@
           }
         },
         {
-          "consumer_id": 4337,
-          "consumer_publication": 6538,
-          "exchange_index": 9,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.001810717108540672,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0013",
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
           "consumer_id": 4342,
           "consumer_publication": 6543,
           "exchange_index": 8,
@@ -5829,23 +5812,6 @@
               "refining of liquid aluminium, electrolytic",
               "aluminium, liquid",
               "IAI Area, South America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4337,
-          "consumer_publication": 6538,
-          "exchange_index": 10,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.007478439928593084,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0013",
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "AU",
               "kilogram"
             ],
             "source_version": "3.10"

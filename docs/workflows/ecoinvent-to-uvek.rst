@@ -23692,13 +23692,19 @@ refractory treatments and differences in the landfill assumptions.
 `NALCO smelter, reported cut fractions <https://icsoba.org/assets/files/publications/2022/Shorts/AL26S%20-%20Recycling%20Possibilities%20of%20Spent%20Potlining%20Carbon%20Material%20Generated%20from%20NALCOs%20Smelter.pdf#page=1>`_,
 `FOEN residual landfill models <https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf>`_.
 
-In seven regions, the two separately reported spent lining cuts for
-external recycling also point to landfill processes or markets in
-RAWCLIC. The audit and runtime flag all fourteen exact exchanges. They
-do not redirect them to the mixed landfill helper or infer a recovery
-credit. Carbon and refractory can have different destinations and
-pretreatment steps. A recycling supply or handoff needs to distinguish
-those roles. This does not change the other waste-carbon rows.
+The Oceania electrolysis inventory (4337) reports two separate pot
+lining cuts for external recycling. Both now use a single Australian
+treatment helper based on the published operating data for Regain at
+Tomago. The helper ends at usable kiln feed and does not claim a credit
+for replacing fuel or raw materials. The measurements describe the
+carbon cut and serve as a proxy for the refractory cut. The two waste
+masses stay separate. This does not change the third exchange for
+mixed lining sent to landfill.
+
+The twelve external-recycling exchanges in the other six regions still
+need evidence for their own recycling routes. They remain blocked
+instead of using the Australian route or the mixed landfill helper.
+`NSW planning assessment, Appendix B and Table 36 <https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP06_0050-MOD-2%2120190829T061303.872+GMT#page=149>`__,
 `IAI regional product sheets, rows 75, 77 and 78 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1 through PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.
 
