@@ -29599,18 +29599,27 @@ crude market only for its trace rest-of-world purchase. Both models cover
 crude extraction and long-distance delivery. The origins and distances
 differ, but the substitution changes the positive-input screening scores by
 less than 0.001 percent in all 16 EF 3.1 indicators. The amount and the separate
-China and Japan links are unchanged, and the exception does not cover the
-larger purchases in the titanium inventory. The amount in the source workbook
-has not been independently confirmed.
+China and Japan links are unchanged. The amount in the source workbook has
+not been independently confirmed.
 
 For Chinese titanium sponge (CLIC 4974), Gao et al. report crude oil and
-petroleum coke separately. The same global crude proxy changes the screened
-climate score by less than 0.5 percent, but shifts freshwater ecotoxicity by
-about 9 percent and water use by about 8 percent. The native Chinese market
-shifts freshwater ecotoxicity by about 29 percent. These are comparisons for
-the 13 matched positive direct background inputs, not full life-cycle scores.
-Neither proxy establishes the missing rest-of-world supply for this inventory.
-`Gao et al., titanium sponge inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_.
+petroleum coke separately. Three archived crude purchases match their
+table, at 0.0162, 0.569 and 0.851 kg per kilogram of sponge. BrightPath
+uses the existing global delivered-crude model for the rest-of-world
+portion of each purchase after the normal version migration. It
+preserves the combined purchased masses and the other regional branches.
+The model includes crude extraction and long-distance freight, not
+refined diesel, petroleum coke, or a combustion service. Argonne's
+later summary puts the energy in a diesel row. That does not establish
+what fuel the plants actually bought. The global mix uses its own
+producing regions and delivery distances. It changes the screened
+climate score by about −0.4%, freshwater ecotoxicity by +9% and water
+use by +8%. The Chinese UVEK
+mix shifts freshwater ecotoxicity by about +29%. These screens cover
+13 positive direct background inputs, not full life-cycle scores.
+No helper is needed for the crude supply.
+`Gao et al., titanium sponge inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Argonne National Laboratory, titanium production, Table 19 <https://publications.anl.gov/anlpubs/2022/12/178670.pdf#page=47>`_.
 
 The aluminium waste link remains blocked. Lai et al.'s source-selection table
 identifies Zhang et al. (2016) as the source for this recycling route. The

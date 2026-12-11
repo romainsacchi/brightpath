@@ -522,6 +522,43 @@ def test_shift_polymer_production_restores_the_native_waste_services_without_hel
     assert not blocked.succeeded and blocked.value is outsider
 
 
+def test_titanium_sponge_crude_reuses_the_native_supply_for_exact_row_amounts():
+    from math import fsum
+
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-8634ad4588d66882"]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    code = "rawclic-reviewed-0650"
+    scopes = [
+        (scope, owner)
+        for scope in audit.reviewed_native_alternatives(decision)
+        for owner in scope["foregrounds"]
+        if owner["code"] == code
+    ]
+    assert len(scopes) == 3
+    original_supplier = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    rows = [{**original_supplier, **scope["exchange_match"], "type": "technosphere"} for scope, _ in scopes]
+    assert fsum(row["amount"] for row in rows) == pytest.approx(0.8875209217387308)
+    fg = dict(zip(audit.FIELDS, scopes[0][1]["identity"], strict=True))
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+
+    def migrate(owner, exchanges):
+        record = {**fg, "code": owner, "exchanges": [{**fg, "type": "production", "amount": 1}, *exchanges]}
+        return audit.execute_background_migration(
+            audit.document([record], context), audit.TARGET, provider, audit.POLICY
+        )
+
+    result = migrate(code, rows)
+    assert result.succeeded, result.report.to_json()
+    converted = result.value.data[0]["exchanges"][1:]
+    assert [row["amount"] for row in converted] == [row["amount"] for row in rows]
+    assert {(row["name"], row["location"]) for row in converted} == {
+        ("Crude oil, market mix, at long distance transport", "GLO")
+    }
+    assert not migrate("unreviewed", rows).succeeded
+    assert not migrate(code, [{**rows[0], "amount": 1}]).succeeded
+
+
 def test_shift_lcd_glass_nongas_heat_keeps_the_recorded_useful_energy():
     decision = audit.load_uvek_quality_review()["decisions"]["bp-4458360e03e22566"]
     code, alias = "1e2bfd8ca8755fa8abdeb44100d2b3ad", "clic-a6287633982c47f1ae9caefc47486e83"
