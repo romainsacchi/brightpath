@@ -23262,6 +23262,22 @@ less than 0.018%. The separate larger butyl purchase remains blocked.
 `Tao et al., Fankou ore inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2019.117833>`_,
 `Fankou mine operator, two different sodium collectors <https://patents.google.com/patent/CN101823023A/zh>`_.
 
+The Jiangxi lead concentrate inventory (4618) also reuses this helper.
+Yang et al. report 10 g of an unspecified xanthate per 1.50 tonnes of
+concentrate, which matches the published workbook's sodium ethyl
+xanthate proxy. Chinese lead flotation documents ethyl xanthate use,
+and the Yanshan plant in Jiangxi makes the sodium ethyl salt. These
+are evidence for the proxy, not for the actual supplier or grade.
+The conversion keeps the positive active-equivalent amount and reuses
+the existing South African production and freight scenario. The
+separate Jiangxi zinc inventory remains open for its unspecified
+collector. The comparator distinguishes ethyl xanthate in lead
+flotation from butyl xanthate in the zinc circuit.
+`Yang et al., lead concentrate, Figure 1 <https://link.springer.com/article/10.1007/s11367-018-01578-3/figures/1>`_,
+`RAWCLIC lead workbook, PR1_Pb_CN_Jiangxi row 12 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Lead and zinc flotation collector comparison, p. 52 <https://hj.chncgri.cn/cn/article/pdf/preview/8d7effc5-4e03-470e-9e40-d66f0fe68a3f.pdf#page=5>`_,
+`Jiangxi Yanshan assessment, Table 2.1-1 <https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271077115428.pdf#page=25>`_.
+
 Fankou's later purchasing notice specifies a first-grade powder under
 YS/T 269-2008. That narrows the representative form, but does not
 certify the assay of the dose reported by Tao et al. Ji'an's design gives

@@ -3709,6 +3709,56 @@ def test_fankou_flotation_reuses_the_ethyl_supplier_but_not_for_butyl():
         )
 
 
+def test_jiangxi_lead_retains_the_xanthate_proxy_without_approving_the_zinc_row():
+    rule_id = "bp-6046387e041ea5c2"
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    (scope,) = [
+        row
+        for row in audit.reviewed_recipe_alternatives(decision)
+        if row["foregrounds"][0]["code"] == "rawclic-reviewed-0294"
+    ]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    amount = 0.01 / 1500
+    exchange = {**dict(zip(audit.FIELDS, source, strict=True)), "amount": amount, "type": "technosphere"}
+    assert scope["exchange_match"]["amount"] == amount
+    if scope["exchange_match"]["comment"] is not None:
+        exchange["comment"] = scope["exchange_match"]["comment"]
+    profile = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    data = {**identity, "code": owner["code"], "exchanges": [{**identity, "type": "production", "amount": 1}, exchange]}
+    original = audit.document([data], profile)
+    result = audit.execute_background_migration(
+        original, audit.TARGET, audit.PackageCatalogProvider(), audit.MigrationPolicy.permissive()
+    )
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    (helper,) = [row for row in helpers if row["brightpath_conversion"]["recipe_id"] == scope["recipe_id"]]
+    assert scope["recipe_id"] == "clic-liquid-sodium-ethyl-xanthate-za"
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert converted["exchanges"][1]["amount"] == amount
+    assert original.data == [data]
+    resource = audit.load_uvek_technosphere_resource()
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
+    zinc = {
+        **data,
+        "code": "rawclic-reviewed-0699",
+        "name": "mining and concentration of zinc concentrate in jiangxi, china",
+        "reference product": "zinc concentrate",
+        "location": "CN-JX",
+    }
+    zinc_exchange = {**exchange, "amount": 0.4 / 1410}
+    assert audit.screen_uvek_supplier(
+        resource,
+        candidates,
+        decisions,
+        set(),
+        foreground={**zinc, "exchanges": [zinc_exchange]},
+        exchange=zinc_exchange,
+    ) == ("outside_foreground_scope", rule_id)
+
+
 def test_pangang_coal_approval_covers_only_the_sintering_purchase():
     rule_id = "bp-0d8a6f1f99941aa5"
     decisions = audit.load_uvek_quality_review()["decisions"]
