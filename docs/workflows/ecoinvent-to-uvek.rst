@@ -6597,44 +6597,44 @@ coal-based isobutanol, and regional electricity differs for white
 phosphorus. The source market's final delivery contributes less than
 5% of either supplier's score in every screened EF 3.1 category.
 Production differences are material, particularly for freshwater
-ecotoxicity and ionising radiation. The separate ``butane`` row
-represents isobutane in the underlying reaction. UVEK's mixed refinery
-propane/butane supply does not establish the required isomer. The
-conversion keeps that purchase blocked and adds no helper.
+ecotoxicity and ionising radiation. For the separate ``butane`` row,
+the original reaction sequence starts with normal butane. Isobutane
+is an intermediate made in the model, not the purchased feedstock.
+The reported 0.46665 kg of normal butane stays unchanged. Neither the
+native refinery propane/butane blend nor the native coproduct from
+butene hydration establishes an isolated normal-butane supply.
+The conversion keeps that purchase blocked and adds no helper.
 `Abdelbaky et al., supplement S3 and Table D.1 <https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx>`_,
 `BAT4EVER workbook, sheet 0.Ni, rows 93–95 <https://zenodo.org/records/12724733>`_.
 
 The JRC R600a production proxy does represent isobutane, despite using
 the name isobutene in parts of the text. Its reaction and output table
-specify the saturated compound. The proxy depends on a defined
-n-butane feed and uses default utilities and release estimates. It does
-not establish how to obtain a pure feed or output from the native
-propane/butane mix. Do not use it as a verified supplier for this
-purchase without a compatible feed and a better production inventory.
+specify the saturated compound. The proxy consumes normal butane and
+produces isobutane, so it does not supply the normal-butane input
+needed here. It would also repeat the isomerisation already represented
+in the foreground.
 `JRC household appliances study, Box 9 <https://eplca.jrc.ec.europa.eu/uploads/Consumer_BoP_appliances.pdf#page=99>`_.
 
 The published natural-gas-liquids fractionation model gives a separate
 starting point. In Bosman et al.'s conventional design, the final column
 feeds on mixed C4 hydrocarbons and separates a 97 mol% isobutane stream
-from a 95 mol% normal-butane stream. Dividing the column duties by the
+from a 95 mol% normal-butane stream. Normal butane is the relevant
+product for this case. A current European specification gives
+98.5% normal butane by mass for chemical feed. These two grades are
+not equivalent. Dividing the column duties by the
 nominal combined C4 product mass gives about 1.15 MJ of reboiler heat
 and 1.13 MJ of heat rejected per kg of combined product. This is a
-mass-allocated check on the last separation step, not a full isobutane
+mass-allocated check on the last separation step, not a full normal-butane
 inventory. The heat rejected is not a cooling-electricity input.
-An industrial delivery specification gives 96% isobutane by liquid
-volume, while refrigerant-grade suppliers advertise tighter mass
-specifications. This supports checking the separated stream as an
-industrial feed candidate, not assuming that mole and liquid-volume
-percentages are identical or that Cyanex production uses refrigerant grade.
 UVEK's petroleum refinery model gives a combined propane/butane output
 without the mixed C4 feed composition in that design. The separate
 helium-extraction coproduct supplies mixed natural gas liquids, not
-isolated isobutane, and would need the earlier separation steps. NETL
+isolated normal butane, and would need the earlier separation steps. NETL
 provides a public basis for upstream NGL allocation but not for
 assigning this final column to a specific native feed. No recipe is
 approved from the final-column figures alone.
 `Bosman et al., conventional fractionation, Figure 3 <https://pure.tudelft.nl/ws/portalfiles/portal/186667193/1-s2.0-S0360544224009599-main.pdf#page=4>`_,
-`Enterprise industrial isobutane delivery specification, Chapter 368 <https://www.cmegroup.com/rulebook/NYMEX/3/368.pdf#page=1>`_,
+`Evonik, normal butane chemical feedstock specification <https://products.evonik.com/assets/88/90/N_BUTANE_EN_EN_Asset_2228890.pdf>`_,
 `NETL U.S. natural-gas lifecycle model, coproduct allocation <https://netl.doe.gov/projects/files/LifeCycleAnalysisofNaturalGasExtractionandPowerGenerationUS2020EmissionsProfile_121724.pdf#page=84>`_,
 `Jungbluth et al., refinery inventory and products <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=78>`_.
 
