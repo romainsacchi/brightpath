@@ -9265,39 +9265,6 @@
     },
     {
       "archived_identity": [
-        "market for heat, district or industrial, other than natural gas",
-        "heat, district or industrial, other than natural gas",
-        "RoW",
-        "megajoule"
-      ],
-      "archived_amount": 10.611,
-      "archived_amount_sign": 1,
-      "basis": "The author file calls the non-gas heat entry a proxy and says a natural-gas heat value was used for lack of combustion information. It does not establish whether natural gas describes the reference energy demand or the intended fuel and emissions. Replacing the market with native gas-fired useful heat changes the screened particulate matter formation score by about 60% and ozone depletion by about 45% relative to matched positive background demands. Confirm the intended useful-heat supplier and combustion boundary before approving this exact exchange. Keep the recorded 10.611 MJ.",
-      "evidence": [
-        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 43)",
-        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 33)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4101,
-          "consumer_publication": 6302,
-          "exchange_index": 33,
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_owner": {
-            "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
-            "identity": [
-              "glass supply",
-              "glass",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for copper carbonate",
         "copper carbonate",
         "GLO",
@@ -9305,10 +9272,12 @@
       ],
       "archived_amount": 0.058753,
       "archived_amount_sign": 1,
-      "basis": "The SHIFT6m author file explicitly uses copper carbonate as a proxy for strontium carbonate. A copper supply does not provide the strontium constituent. The estimate uses CRT glass composition without a confirmed carbonate or oxide mass basis. Verify the original glass recipe and a strontium carbonate supply before changing the exact exchange. Keep the original amount.",
+      "basis": "The SHIFT6m author file explicitly uses copper carbonate as a proxy for strontium carbonate. The strontium dose follows the same scaling as the barium, potassium and sodium carbonates and zircon sand in the EPA LCD glass recipe. This supports 0.058753 kg of strontium carbonate, not contained strontium or strontium oxide. The published RAWCLIC carbonate market depends on a process whose sodium sulfide substitution credit has no approved supplier. Keep this exact exchange blocked pending a compatible strontium carbonate supply; do not substitute copper carbonate or remove the coproduct credit.",
       "evidence": [
         "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP:Glass original exchange index 62)",
-        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 47)"
+        "https://zenodo.org/records/24278693 (CLIC 4101, publication 6302, exchange index 47)",
+        "https://19january2017snapshot.epa.gov/sites/production/files/2015-04/documents/ch2.pdf#page=119 (EPA Table 2-56, LCD glass carbonate and zircon sand masses)",
+        "https://zenodo.org/records/15075067/files/Sr_LCIs_BW_Final_v1.xlsx (RAWCLIC strontium carbonate production and its sodium sulfide substitution credit)"
       ],
       "links": [
         {
@@ -17230,6 +17199,41 @@
         "https://www.kfn.ch/en/lime/ground-limestone/ (Netstal ground, uncalcined limestone)",
         "https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf (example dry ground commercial grade, not an assay of the archived purchase)",
         "https://uat-oneminewebsite.azurewebsites.net/documents/metallurgical-uses-fluxes-for-metallurgy (ground mineral carbonate and use of limestone in nonferrous processing)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for heat, district or industrial, other than natural gas",
+        "heat, district or industrial, other than natural gas",
+        "RoW",
+        "megajoule"
+      ],
+      "archived_amount": 10.611,
+      "archived_amount_sign": 1,
+      "basis": "The SHIFT6m LCD glass model has two distinct positive heat demands: 10.611 MJ non-gas heat and 10 MJ gas heat. The native UVEK LCD glass model with the same EPA lineage uses the equivalent pair of industrial heat services. Its 8.223 MJ oil-fired and 7.75 MJ gas-fired demands recover about 10.611 and 10 MJ, respectively, before UVEK's documented 22.5% efficiency update. This independently identifies the non-gas row as the corresponding furnace-gate useful heat service. Preserve 10.611 MJ and the separate gas and electricity inputs. Use the native light-fuel-oil furnace as the non-gas heat proxy used by the native model, not as evidence that the SHIFT6m supplier actually burned light fuel oil. The underlying EPA study reports mainly LPG; the author used a natural-gas heat value for the proxy but did not identify actual site fuel or emissions. This choice replaces the geographically broader heat market with a specific European industrial furnace, and therefore does not preserve its fuel mix, distribution or emissions. No quantity or efficiency scaling is applied to the foreground. A read-only EF 3.1 substitution screen of the positive background inputs shifts climate change by -1.35%, particulate matter formation by -58.76%, and ozone depletion by +40.16%. The screen changes just this heat demand and does not include foreground releases, waste treatment or upstream CLIC records.",
+      "evidence": [
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (LP:Glass, original gas and non-gas rows and their comments)",
+        "https://zenodo.org/records/24278693 (CLIC record 4101, publication 6302, exact non-gas exchange 33)",
+        "https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=297 (section 8.5.12 and Table 8.5-23, efficiency update and two separately identified useful heat services)",
+        "https://19january2017snapshot.epa.gov/sites/production/files/2015-04/documents/ch2.pdf#page=154 (original EPA LCD glass, discussion of LPG dominance and Table 2-58)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4101,
+          "consumer_publication": 6302,
+          "exchange_index": 33,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_owner": {
+            "code": "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+            "identity": [
+              "glass supply",
+              "glass",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
       ]
     }
   ],

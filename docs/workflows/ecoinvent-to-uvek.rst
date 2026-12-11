@@ -23229,7 +23229,11 @@ purchases, restore the named barium carbonate with the existing helper
 and use native dry soda ash without a hydration correction. Both keep
 their recorded kilograms. The shifts were below 5.5% and 5.9%,
 respectively, in the matched positive-input screen. No new helper is
-needed. The strontium carbonate link still needs its own supplier.
+needed. The 58.753 g strontium carbonate dose follows the same scaling;
+the mass is carbonate, not strontium oxide or contained strontium. The
+published RAWCLIC carbonate supplier still depends on an unresolved
+sodium sulfide substitution credit. BrightPath therefore leaves this
+exchange blocked rather than supply copper carbonate or omit the credit.
 
 The two oxide purchases also reuse existing native suppliers without
 changing their amounts. The old chromium oxide flakes market supplies
@@ -23264,13 +23268,22 @@ The original provider locations for waste glass and mixed municipal
 waste are regional. The scoped conversion instead uses the native
 glass model's treatment assumptions described above.
 
-The 10.611 MJ heat row remains blocked. The author used a natural-gas heat
-value but names a non-gas market, and the historical EPA LCD glass
-model uses mostly LPG. This does not establish the SHIFT6m fuel or
-combustion boundary. Replacing the archived link with gas-fired useful
-heat would lower the screened positive-input particulate matter score
-by about 60% and raise ozone depletion by about 45%.
+The two original heat demands are 10.611 MJ of non-gas heat and 10 MJ
+of gas heat per kilogram of glass. The native UVEK LCD glass model uses
+8.223 MJ of oil-fired heat and 7.75 MJ of gas heat. Reversing its documented
+22.5% efficiency update recovers both original amounts to within 0.001 MJ.
+BrightPath uses the native European oil-fired furnace as the non-gas
+industrial heat proxy for this exact row. It preserves 10.611 MJ and
+leaves the separate gas and electricity inputs unchanged. This is the
+native model's choice, not evidence that the actual glass plant burned
+light fuel oil. The historical EPA study reports mainly LPG. The UVEK
+furnace does not represent the original market's mix or delivery.
+In the read-only screen of positive background inputs, this substitution
+changes climate by about −1.4%, particulate matter formation by −59%
+and ozone depletion by +40%. The screen excludes foreground emissions,
+waste treatment and upstream CLIC records. No helper is needed.
 `SHIFT6m original inventory, LP:Glass <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`UVEK ICT report, section 8.5.12 and Table 8.5-23 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf#page=297>`_,
 `U.S. EPA desktop display inventories, Tables 2-56 and 2-58 <https://www.epa.gov/sites/default/files/2014-01/documents/computer_display_lca.pdf#page=185>`_.
 
 Ten further inventories reuse recovered elemental sulfur for 12 purchases,

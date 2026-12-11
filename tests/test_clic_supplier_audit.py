@@ -522,6 +522,49 @@ def test_shift_polymer_production_restores_the_native_waste_services_without_hel
     assert not blocked.succeeded and blocked.value is outsider
 
 
+def test_shift_lcd_glass_nongas_heat_keeps_the_recorded_useful_energy():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-4458360e03e22566"]
+    code, alias = "1e2bfd8ca8755fa8abdeb44100d2b3ad", "clic-a6287633982c47f1ae9caefc47486e83"
+    (scope,) = [
+        s
+        for s in audit.reviewed_native_alternatives(decision)
+        if s.get("runtime_foreground_codes", {}).get(alias) == code
+    ]
+    assert decision["confidence"] == "medium"
+    (owner,) = scope["foregrounds"]
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    fg = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**fg, "type": "production", "amount": 1}
+    heat = {**source, **scope["exchange_match"], "type": "technosphere"}
+    assert heat["amount"] == 10.611
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (note,) = [
+        n
+        for n in proof["reviewed_supplier_intent_notes"]
+        if any(link["consumer_id"] == 4101 and link["exchange_index"] == 33 for link in n["links"])
+    ]
+    assert note["archived_amount"] == heat["amount"]
+    assert tuple(note["archived_identity"]) == tuple(decision["witnesses"]["source"]["identity"])
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+
+    def migrate(owner_code, exchange):
+        original = audit.document([{**fg, "code": owner_code, "exchanges": [production, exchange]}], context)
+        return audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+
+    for owner_code in (code, alias):
+        result = migrate(owner_code, heat)
+        assert result.succeeded, result.report.to_json()
+        actual = result.value.data[0]["exchanges"][1]
+        assert (actual["name"], actual["location"], actual["amount"]) == (
+            "Heat, light fuel oil, at industrial furnace 1MW",
+            "RER",
+            10.611,
+        )
+    assert not migrate(alias, {**heat, "amount": 8.223}).succeeded
+    assert not migrate("unreviewed", heat).succeeded
+
+
 @pytest.mark.parametrize("code", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "clic-a6287633982c47f1ae9caefc47486e83"])
 def test_shift_lcd_glass_waste_uses_exact_native_services_without_approving_default_routes(code):
     from collections import Counter
@@ -3646,12 +3689,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3971, 6172, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
         (3972, 6173, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
         (3973, 6174, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
-        (
-            4101,
-            6302,
-            [33, 47],
-            ["natural-gas heat value", "strontium carbonate"],
-        ),
+        (4101, 6302, [47], ["strontium carbonate"]),
         (4242, 6443, [209], ["strontium oxide powder"]),
         (4370, 6571, [3], ["magnesium fluoride"]),
         (4373, 6574, [2, 3], ["anode binder", "supply of recovered material"]),
