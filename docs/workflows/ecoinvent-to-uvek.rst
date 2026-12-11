@@ -1187,8 +1187,9 @@ finishing inventory and paired replacement have not been verified.
 The Kaihua powder-plant design separates 200–325-mesh commercial powder
 at 99% purity from a high-purity jet-milled stream at 1–10 micrometres.
 It therefore does not certify the grade and size together. The high-purity
-line buys silicon blocks at 99.9–99.999% purity and mills them under
-nitrogen. On the nominal annual basis, 508 tonnes of purchased silicon
+line buys silicon blocks at 99.9–99.999% purity. Its design specifies
+nitrogen in line A and a compressor-fed jet mill in lines B and C.
+On the nominal annual basis, 508 tonnes of purchased silicon
 and 500 tonnes of product give about 1.016 kg of silicon feed per kg of
 powder. Captured fines that enter the product are not a second waste
 stream. The design tables estimate about 5.2 g of combined stack and
@@ -1207,6 +1208,30 @@ material actually used. Keep the study's stated purity for the review.
 `Kaihua permit, sections 2.2 and 2.3 and Table 4-3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=29>`_,
 `Aldrich materials catalogue, silicon powder <https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/marketing/global/documents/322/482/material-matters-v8-n4.pdf#page=14>`_,
 `Fisher high-purity silicon powder catalogue <https://www.fishersci.com/us/en/browse/90347103/silicon-si>`_.
+
+An independent 2015 study also reported buying 99.99% 325-mesh powder
+from Aldrich. It gives a distributor address in Germany and no production
+site. Two equipment catalogues list 85 kW for the QLM10 and DQW10 size
+classes named in the Kaihua design and a product specification of 97%
+passing a size between 2 and 45 micrometres. The permit gives a combined
+throughput of 38 kg/hour for lines B and C at 1–10 micrometres. At that
+throughput, one or two 85 kW nameplate loads give scenarios of 2.24 and
+4.47 kWh/kg. The permit gives no measured power for the two lines. The
+catalogues also give no measured rate for silicon at 325 mesh.
+
+For the five-kilogram powder demand, the European UVEK modified-Siemens
+scenario gives 149–156 kg CO₂ equivalent from zero to two nameplate loads.
+Most of the climate score comes from purified silicon production. For
+particulate matter the finding is different. Assigning all of the permit's
+unsized dust to particles below 2.5 micrometres, with stack and fugitive
+releases scored separately, increases the EF 3.1 particulate matter
+score about fourfold in the European scenario. This is a sensitivity to
+the unknown airborne size distribution. Approving a finishing recipe
+requires a defensible split of the dust or comparable emissions data.
+`Surface Characteristics and Catalytic Activity of Copper Deposited Porous Silicon Powder, section 3.1 <https://pmc.ncbi.nlm.nih.gov/articles/PMC5456440/>`_,
+`Kaihua permit, equipment schedule and process description <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2681/site/attach/0/b9e59f4d5f1a4ef0b2a21647499f1878.pdf#page=28>`_,
+`Shanghai Youwei QLM10 equipment catalogue <https://uv-powder.com/product/air-jet-miling/>`_,
+`Shandong Depeng DQW10 equipment schedule <https://www.21food.cn/productshow/5456835.html>`_.
 
 In a UVEK-only screen, the US fluidised-bed and modified-Siemens
 candidates give about 155–158 and 143–146 kg CO₂ equivalent,
@@ -2191,7 +2216,30 @@ and cyclone classification. Neither the Swiss mine nor its regional
 storage mixes establish these operations. The same review rejects the
 standalone Brazilian, Indian and RoW riverbed candidates and the
 Brazilian wet open-pit candidate. The Brazilian customer delivery is
-separate from these extraction stages. No sand purchase is removed.
+separate from these extraction stages.
+
+The exact Brazilian steel purchase uses one medium-confidence helper
+for delivered hydraulic sand. It retains the published 0.644 g per
+kilogram of steel. The helper represents the historical Brazilian mix
+of 70% riverbed and 30% pit extraction. The river branch includes
+field-observed dredge and vessel fuel, shore screening, and loading.
+The wet pit branch uses the Cachoeira dredge rating and output to
+estimate fuel. Its finishing electricity and lubricant use a comparable
+Jundiaí sand operation. The helper accounts for net water loss, wet-pit
+land occupation and a 70 km road delivery from the river study. UVEK
+supplies combustion, electricity and freight. The mine and delivery
+models are regional proxies. The helper has no site-specific estimates
+for equipment construction, sediment releases, river habitat impacts
+or restoration. The screened supplier climate score is 0.022 kg
+CO₂-equivalent per kilogram of sand. Varying fuel and delivery together
+gives 0.012–0.029 kg, or about 0.008–0.019 g per kilogram of steel at
+the archived dose. The standalone sand producers and other uses of the
+Brazilian market retain their previous restrictions.
+`Brazilian mineral survey, ANEPAC, slide 8 <https://www.senado.gov.br/comissoes/cae/ap/AP_20070910_ANEPAC_Mineracao.pdf#page=8>`_,
+`Souza, river sand field inventory, sections 4.1–4.2 and Tables 8–11 <https://repositorio.ufscar.br/server/api/core/bitstreams/5a3e79ae-c090-49d6-980b-4df3a1a26dd0/content>`_,
+`Cachoeira wet-pit assessment, sections 7 and 11–14 <https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/qkE7s5y0H1VpDsVlyt6cIE55FvMsiGia.pdf#page=11>`_,
+`Ocharán and Lima, measured Jundiaí sand operation, Table 1 <https://www.cetem.gov.br/antigo/livros/item/download/2832_4f8e4f14ca6461982aa933c6e3acc5c3#page=57>`_.
+
 The workbook also records a uranium ore purchase, but the source documentation
 does not establish what it represents in this process. The conversion
 blocks that exact exchange without deleting it or turning it into an
@@ -19818,6 +19866,38 @@ interchangeable market helper. The four purchases stay blocked.
 `RAWCLIC gold workbook, PR10 row 19 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `ecoinvent public process description <https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/5295>`_,
 `Genesis Energy, refinery sulfur recovery route <https://www.genesisenergy.com/index.php/operations/sulfur-services-tdc/sodium-hydrosulfide-nahs>`_.
+
+Two product-specific balances provide checks on a recovered-gas helper.
+Hubei Runchi reports 1,237.45 tonnes of solution at a minimum 36% NaHS.
+The stated caustic input can supply at most about 446 tonnes of active
+NaHS, close to the nominal 445 tonnes. The separate sulfur balance assigns
+289 tonnes of sulfur to the product. At the nominal assay, about 29 tonnes
+of that sulfur remain unexplained even after allowing the specified maximum
+sodium sulfide impurity. The same unit treats several refinery sour-water
+and gas streams. Its 8,292 tonnes per year of stripper effluent go to
+the on-site treatment plant. The report gives the combined flow without
+the portion attributable to the saleable NaHS. The Jiangxi Tianbin
+assessment reports enough feed for at most 29.0% active NaHS in the stated
+solution output, below the specified minimum of 32%. Neither annual
+balance establishes a reliable product denominator for a recovered-gas
+helper.
+
+The Leuna producer documents both liquid grades and 70–72% flakes. Its
+water permit lists a separate steam-condensate stream limited to 2 m³ per
+hour and 48 m³ per day. The limit does not establish actual discharge,
+net water use or heat per kilogram of product. In a separate UVEK-only
+screen, native hydrogen sulfide and caustic give about 0.57 kg CO₂
+equivalent per kilogram of active NaHS. A single-effect evaporation
+scenario from 36% liquor to 70% flakes raises this to 0.80 kg. That
+scenario covers the latent heat of evaporating about 1.35 kg of water
+per active kilogram. Plant heat recovery, actual releases and product
+delivery are outside the calculation. This quantifies the finishing
+difference without selecting the refinery burdens, saleable grade or
+suppliers for the four CLIC purchases.
+`Hubei Runchi assessment, Tables 3.2-2(4), 4.1-8 and 4.2-4 <https://www.tianmen.gov.cn/zwgk/zdlyxxgk/hjbh/hpgzcy/202411/P020241113538277840796.pdf#page=103>`_,
+`Jiangxi Tianbin assessment, section 2.4.1.7 and material balance <https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271543130488.pdf#page=43>`_,
+`Quadrimex product forms and production stages <https://www.quadrimex.com/wp-content/uploads/2018/03/NaHS-1.pdf>`_,
+`Leuna water permit, section 29 <https://lvwa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/LVWA/LVwA/Dokumente/4_landwirtschaftumwelt/405/405c/Bescheide_zur_Ver%C3%B6ffentlichung/infraleuna/infraleuna_120.pdf#page=13>`_.
 
 The US ammonium paratungstate inventory has two separate wastewater
 quantity issues. The first copies the deionized wash-water mass in
