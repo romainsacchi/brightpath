@@ -17648,7 +17648,7 @@ def test_eucalyptus_vinyl_acetate_keeps_the_full_purchase_and_only_adds_delivery
     assert set(rule_ids) <= {issue.details.get("rule_id") for issue in blocked.report.issues}
 
 
-def test_gansu_and_shandong_lime_keep_their_distinct_purchases():
+def test_gansu_shandong_and_vanadium_lime_keep_their_distinct_purchases():
     rule_id = "bp-aaad45c466e08242"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     fields = ("name", "reference product", "location", "unit")
@@ -17663,6 +17663,7 @@ def test_gansu_and_shandong_lime_keep_their_distinct_purchases():
         "rawclic-reviewed-0397": [0.02571 * 2.2895107642362387, 0.05537 * 2.2895107642362387],
         "rawclic-reviewed-0398": [0.02571 * 1.7455213323427807, 0.05537 * 1.7455213323427807],
         "rawclic-reviewed-0259": [0.004049180327868853, 0.03278688524590164],
+        "rawclic-reviewed-0682": [1.20, 1.61],
     }
     datasets = []
     for code, expected_amounts in routes.items():

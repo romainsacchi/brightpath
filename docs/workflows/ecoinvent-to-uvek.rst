@@ -19833,8 +19833,20 @@ the actual nitrate grade, supplier or freight to Anhui.
 `Lead refining process description <https://www.ncbi.nlm.nih.gov/books/NBK321296/>`_,
 `SQM industrial nitrate production and uses <https://www.sec.gov/Archives/edgar/data/909037/000090903725000020/sqm-20241231.htm>`_.
 
-The Chinese sub-molten-salt vanadium pentoxide process (5006) is not
-covered. Its workbook lists 0.95 kg of unsorted iron scrap as a purchase.
+The Chinese sub-molten-salt vanadium pentoxide process (5006) has two
+separate lime purchases, 1.61 and 1.20 kg per kg of product. The
+underlying study lists both as lime and separately lists limestone in
+another process. The Chengde industrial report identifies calcium oxide
+for silica removal and shows that the plant slakes dry industrial lime
+for the vanadate work-up. Its total lime per tonne of slag is within
+1% of the two published doses combined. Reuse native packed quicklime
+at the plant gate for the two exact purchases, preserving their masses
+and comments. The Swiss dataset does not describe the actual Chinese
+supplier or delivery. No helper or extra slaking water is added.
+`Chengde industrial assessment, Table 3.1-4 and Section 3.1.6.5 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102>`_.
+
+The iron scrap exchange in the same process is not covered.
+The workbook lists 0.95 kg of unsorted iron scrap as a purchase.
 The underlying study reports that quantity as recovered iron slag
 leaving pretreatment, while the workbook supplies vanadium slag
 separately. Keep the scrap row unchanged and blocked until its recovery
