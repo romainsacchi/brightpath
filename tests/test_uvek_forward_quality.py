@@ -9926,6 +9926,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         reviewed_mauritius_rail_grid,
         reviewed_mongolia_rail_grid,
         reviewed_mozambique_zimbabwe_rail_grids,
+        reviewed_myanmar_rail_grid,
         reviewed_namibia_botswana_rail_grids,
         reviewed_nepal_rail_grid,
         reviewed_niger_rail_grid,
@@ -9943,6 +9944,7 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
         **reviewed_rail_grid_pairs(),
         **reviewed_cyprus_rail_grid(),
         **reviewed_kenya_rail_grid(),
+        **reviewed_myanmar_rail_grid(),
         **reviewed_brunei_rail_grid(),
         **reviewed_cambodia_rail_grid(),
         **reviewed_cameroon_rail_grid(),
@@ -10043,6 +10045,18 @@ def test_rail_country_grid_pairs_share_generation_but_keep_voltage():
             assert water["Water, salt, ocean", ("natural resource", "in water")] == water["Water", ("water", "ocean")]
             assert water["Water, lake", ("natural resource", "in water")] > 0.05
             assert water["Water, well, in ground", ("natural resource", "in water")] > 0
+        elif recipe["location"] == "MM":
+            inputs = {x["name"]: x for x in recipe["inputs"]}
+            gas = inputs["Natural gas, at production offshore"]
+            thermal_scale = 1 / (1 - 0.045) / ((21_538.84 - 1_678) * (1 - 182 / 21_538.84))
+            assert gas["location"] == "TH"
+            assert gas["amount"] * 36 == pytest.approx(131_698 * thermal_scale)
+            assert inputs["Magnesium oxide, at plant"]["amount"] > 0
+            assert inputs["Methane, non-fossil"]["amount"] > 0
+            assert inputs["Water, lake"]["amount"] == pytest.approx(
+                1.343 * thermal_scale * (9_069.93 - 1_678) * 59 / 3_550
+            )
+            assert not any("liquefied" in name for name in inputs)
         elif recipe["location"] == "KE":
             inputs = {x["name"]: x for x in recipe["inputs"]}
             assert inputs["Electricity, high voltage, at grid"]["location"] == "ET"

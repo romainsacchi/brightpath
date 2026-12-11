@@ -29765,6 +29765,14 @@ archived rail purchases are approved, at medium confidence.
 `World Bank, Hirgigo capacity <https://documents1.worldbank.org/curated/en/482731468752060927/pdf/PID0P057929.pdf#page=2>`__,
 `World Bank, seawater design and outfall <https://documents1.worldbank.org/curated/en/451431468038053663/pdf/E1500v130EA0P01ort0Box327362B01pub1.pdf#page=102>`__.
 
+The two Myanmar rail exchanges use the 2022/23 generation mix, excluding
+power produced for export and imports into separate border systems.
+The helper uses local gas fuel statistics, the Tigyit lignite plant and
+the Yeywa hydropower plant as references. Cooling water and reservoir
+evaporation are estimates. The larger losses in the electricity accounts
+are not treated as physical losses on the grid. Both approvals apply
+only to the archived purchases and preserve their kilowatt-hours.
+
 The two Kenyan rail exchanges use the 2022 grid mix. The model includes
 measured steam gases from the Olkaria flash plants and uses a separate
 emissions estimate for binary geothermal. It includes imports from

@@ -19006,6 +19006,8 @@ def reviewed_clic_endpoints():
         ("bp-b68f333b0eb9e6d6", "medium", "GLO"),
         ("bp-9a996e41f1861c27", "high", "CH"),
         ("bp-f40025fb554339ca", "medium", "CH"),
+        ("bp-71ea53455d3d2040", "high", "CH"),
+        ("bp-4ad69c2f62e90f0c", "medium", "GLO"),
         ("bp-bb31ec3fed7580a8", "high", "CH"),
         ("bp-2da44aa49b59c390", "medium", "GLO"),
         ("bp-41832ce0dd992809", "high", "CH"),
@@ -23462,6 +23464,110 @@ def reviewed_eritrea_rail_grid():
     )
 
 
+def reviewed_myanmar_rail_grid():
+    """Use Myanmar power statistics, removing dedicated hydro exports from the domestic rail grid."""
+    # Union yearbook 2022/23, which supplies the UN's 2022 generation totals. All output is GWh.
+    coal, diesel, hydro, gas, solar = 705.34, 100.98, 9_069.93, 11_468.18, 194.41
+    # The 1,678 GWh of exports principally went to Yunnan from dedicated hydro. Station
+    # own use in the UN table is allocated proportionally. Border-town imports are outside scope.
+    hydro -= 1_678
+    sent_out = fsum((coal, diesel, hydro, gas, solar)) * (1 - 182 / 21_538.84)
+    high = 1 / (1 - 0.045)
+    # Physical losses only: the later MOEE split is a scenario for 2022/23.
+    medium = (1 / (1 - 0.08)) ** (log(1.01519091598406) / log(1.01519091598406 * 1.08913377604687))
+    scale = high / sent_out
+    # Match UN gas fuel to the same yearbook output; use local Tigyit for coal instead
+    # of applying the UN's wider hard-coal input classification to the domestic plant.
+    gas_mj = scale * 131_698
+    gas_m3 = gas_mj / 36
+    coal_kg = scale * coal * 640 / 600
+    coal_mj = coal_kg * 21
+    coal_s = coal_kg * 0.0093
+    diesel_mj = scale * diesel * 3.6 / 0.35
+    # Yeywa is a local reservoir proxy, not an estimate for each impoundment.
+    area = scale * hydro * 59 / 3_550
+    evap = area * 1.343
+    # Aung et al.: Yeywa flux (mg C/m²/day), and total kg CO2e/MWh. Split the
+    # reported CO2e between methane and biogenic CO2 for this screening model.
+    dam_ch4 = area * 12.8e-6 * 365 * (16 / 12)
+    dam_co2 = scale * hydro * 0.01662 - 28 * dam_ch4
+    # One half of gas output uses Myingyan's wet tower rates, the rest uses
+    # the dry Thaton case. Apply generic wet tower water rates only to coal.
+    gas_wet_kwh = scale * gas * 0.5
+    gas_withdraw, gas_return = (gas_wet_kwh * rate / 225_000 for rate in (405, 0.02 * 3_600))
+    coal_withdraw, coal_evap = (scale * coal * gal * 3.785411784e-6 for gal in (1_203, 826))
+    generation = [
+        {**_native(name, region, unit), "type": "technosphere", "amount": amount}
+        for name, region, unit, amount in (
+            ("Natural gas, at production offshore", "TH", "cubic meter", gas_m3),
+            ("Transport, natural gas, onshore pipeline, long distance", "TH", "ton kilometer", gas_m3 * 0.00075 * 300),
+            ("Gas combined cycle power plant, 400MWe", "RER", "unit", scale * gas / (400_000 * 150_000)),
+            ("Lignite, at mine", "RER", "kilogram", coal_kg),
+            ("Magnesium oxide, at plant", "RER", "kilogram", coal_s * 0.9 * 40.3 / 32.06),
+            ("Diesel, burned in diesel-electric generating set", "GLO", "megajoule", diesel_mj),
+            ("Diesel-electric generating set production 10MW", "RER", "unit", scale * diesel / (10_000 * 150_000)),
+            ("Portland cement, strength class Z 42.5, at plant", "CH", "kilogram", scale * hydro * 0.288e-3),
+            ("Steel, low-alloyed, at plant", "RER", "kilogram", scale * hydro * 0.0138e-3),
+            ("Electricity, production mix photovoltaic, at plant", "TH", "kilowatt hour", scale * solar),
+        )
+    ]
+    air = ["air", "non-urban air or from high stacks"]
+    generation += _rail_gas_stack(gas_mj)
+    generation += [
+        {"name": name, "type": "biosphere", "categories": categories, "unit": unit, "amount": amount}
+        for name, categories, unit, amount in (
+            ("Carbon dioxide, fossil", air, "kilogram", coal_mj * 0.101),
+            ("Sulfur dioxide", air, "kilogram", 2 * coal_s * 0.1),
+            ("Nitrogen oxides", air, "kilogram", coal_mj * 7e-5),
+            ("Particulate Matter, < 2.5 um", air, "kilogram", coal_mj * 1e-5),
+            ("Carbon dioxide, from soil or biomass stock", air, "kilogram", dam_co2),
+            ("Methane, non-fossil", air, "kilogram", dam_ch4),
+            ("Water, lake", ["natural resource", "in water"], "cubic meter", evap),
+            ("Water, river", ["natural resource", "in water"], "cubic meter", gas_withdraw + coal_withdraw),
+            ("Water", ["water", "surface water"], "cubic meter", gas_return + coal_withdraw - coal_evap),
+            ("Water", ["air"], "cubic meter", evap + gas_withdraw - gas_return + coal_evap),
+            ("Occupation, lake, artificial", ["natural resource", "land"], "square meter-year", area),
+            ("Heat, waste", air, "megajoule", gas_mj + coal_mj - 3.6 * scale * (gas + coal)),
+        )
+    ]
+    return _rail_grid_alternatives(
+        "MM",
+        "Myanmar",
+        ("bp-71ea53455d3d2040", "bp-4ad69c2f62e90f0c"),
+        generation,
+        high,
+        medium,
+        "Use the Myanmar yearbook's 2022/23 generation, which underlies the UN's 2022 totals. "
+        "Remove dedicated hydro exports and allocate reported plant use proportionally. Exclude imports into "
+        "separate border systems. The small diesel category may retain some isolated generation. Use the UN gas "
+        "fuel total and a Gulf of Thailand offshore supply and pipeline proxy for Myanmar domestic gas, not "
+        "imported LNG. Use Tigyit lignite, its reported fuel intensity and sulfur content, and explicitly model "
+        "MgO scrubbing. Lignite mining, removal efficiency and stack factors are proxies. Use the Myingyan wet "
+        "tower and Thaton dry-cooled designs as scenarios, and the wet-tower reference for Tigyit. Use the local "
+        "Yeywa reservoir's area, modeled gas releases and main construction materials, with adjacent gross "
+        "evaporation as a water scenario rather than a national water balance. The later ministry breakdown "
+        "estimates physical delivery losses only; the larger accounting losses are not dissipated as heat.",
+        [
+            "https://www.csostat.gov.mm/FileUpload/cso/FileDownload/MSYB%202024%20-%20Part-2.pdf#page=158 (table 11.08)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pmq.pdf#page=17 (UN station use and gas fuel)",
+            "https://thedocs.worldbank.org/en/doc/6bd0c527c8469333b119d88cc0b8b410-0070062023/original/"
+            "In-The-Dark-Power-Sector-Challenges-in-Myanmar-August2023.pdf#page=19 (LNG closure and electricity trades)",
+            "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/42dd0026-21ff-4833-8314-83d26b5048fb#page=50 "
+            "(border distribution)",
+            "https://www.gem.wiki/Tigyit_power_station (coal intensity)",
+            "https://data.opendevelopmentmekong.net/dataset/bc2d6f31-9aeb-443c-9f44-56c97d0bb3d2/resource/"
+            "6918cc97-30bb-4d33-b7a9-4efb6dbf142b/download/pg1-411-from-eia-report-for-ti-gyit-coal-fired-power-plant.pdf"
+            "#page=122 (Tigyit fuel and controls)",
+            "https://disclosures.ifc.org/project-detail/ESRS/36627/myingyan (wet tower water)",
+            "https://documents1.worldbank.org/curated/en/312411468059719921/pdf/"
+            "E42450v10REVIS000PUBLIC00Box379823B.pdf#page=35 (Thaton dry plant)",
+            "https://doi.org/10.1007/s11367-020-01795-9 (Yeywa local construction and modeled biogenic gas only)",
+            "https://www.ecd.gov.mm/wp-content/uploads/2020/05/Middle-Yeywa-EIA-report.pdf#page=123 (evaporation)",
+            "https://www.moi.gov.mm/moi%3Aeng/news/21058 (technical loss split)",
+        ],
+    )
+
+
 def reviewed_kenya_rail_grid():
     """Represent the Kenyan interconnected grid, including Olkaria flash and binary generation."""
     # KNBS calendar-year supply in GWh. Separately reported KPLC fiscal-year off-grid oil
@@ -27049,6 +27155,7 @@ def reviewed_clic_recipe_alternatives():
         **reviewed_yemen_rail_grid(),
         **reviewed_syria_rail_grid(),
         **reviewed_kenya_rail_grid(),
+        **reviewed_myanmar_rail_grid(),
         **reviewed_sri_lanka_rail_grid(),
         **reviewed_angola_rail_grid(),
         **reviewed_benin_togo_rail_grids(),

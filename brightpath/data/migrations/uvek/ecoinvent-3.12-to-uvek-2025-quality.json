@@ -210800,13 +210800,92 @@
       }
     },
     "bp-4ad69c2f62e90f0c": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "national medium-voltage grid is not a global average",
-      "fingerprint": "527dbafc715f50c4ca4d9c15d865682aef4f1bf9a3702ec2cb15230f8378b49e",
-      "reason": "The source supplies the MM medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand).",
+      "fingerprint": "e48aaa405d70c40fcb4a3962b68ffdb7f42be024419a74f883d8f088ac35a0d4",
+      "reason": "The source supplies the MM medium-voltage market with the local high-to-medium-voltage transformer and country high-voltage market. The native candidate supplies medium voltage from a global electricity mix covering six world regions. Its transformation and network are already included and cannot restore the country generation and import boundary. Both references are positive kilowatt-hours, but a common voltage and unit do not make the local traction supply interchangeable with world electricity. Reject the default country-to-world mapping. This does not approve a regional composite for CLIC 2681 or alter the published country weights. Evidence: exact ecoinvent 3.12 cut-off and UVEK 2025 grid chains; https://support.ecoinvent.org/ecoinvent-version-3.12 (electricity); https://clic.psi.ch/datasets/transport-freight-train-electric-6/ (country-weighted traction demand). The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.csostat.gov.mm/FileUpload/cso/FileDownload/MSYB%202024%20-%20Part-2.pdf#page=158 (table 11.08)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pmq.pdf#page=17 (UN station use and gas fuel)",
+            "https://thedocs.worldbank.org/en/doc/6bd0c527c8469333b119d88cc0b8b410-0070062023/original/In-The-Dark-Power-Sector-Challenges-in-Myanmar-August2023.pdf#page=19 (LNG closure and electricity trades)",
+            "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/42dd0026-21ff-4833-8314-83d26b5048fb#page=50 (border distribution)",
+            "https://www.gem.wiki/Tigyit_power_station (coal intensity)",
+            "https://data.opendevelopmentmekong.net/dataset/bc2d6f31-9aeb-443c-9f44-56c97d0bb3d2/resource/6918cc97-30bb-4d33-b7a9-4efb6dbf142b/download/pg1-411-from-eia-report-for-ti-gyit-coal-fired-power-plant.pdf#page=122 (Tigyit fuel and controls)",
+            "https://disclosures.ifc.org/project-detail/ESRS/36627/myingyan (wet tower water)",
+            "https://documents1.worldbank.org/curated/en/312411468059719921/pdf/E42450v10REVIS000PUBLIC00Box379823B.pdf#page=35 (Thaton dry plant)",
+            "https://doi.org/10.1007/s11367-020-01795-9 (Yeywa local construction and modeled biogenic gas only)",
+            "https://www.ecd.gov.mm/wp-content/uploads/2020/05/Middle-Yeywa-EIA-report.pdf#page=123 (evaporation)",
+            "https://www.moi.gov.mm/moi%3Aeng/news/21058 (technical loss split)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.891109867296728e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "85bc8bb6a84653e74cfb5f068d6011e8e1547416e59c603c07be3f9962c0046e",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the Myanmar yearbook's 2022/23 generation, which underlies the UN's 2022 totals. Remove dedicated hydro exports and allocate reported plant use proportionally. Exclude imports into separate border systems. The small diesel category may retain some isolated generation. Use the UN gas fuel total and a Gulf of Thailand offshore supply and pipeline proxy for Myanmar domestic gas, not imported LNG. Use Tigyit lignite, its reported fuel intensity and sulfur content, and explicitly model MgO scrubbing. Lignite mining, removal efficiency and stack factors are proxies. Use the Myingyan wet tower and Thaton dry-cooled designs as scenarios, and the wet-tower reference for Tigyit. Use the local Yeywa reservoir's area, modeled gas releases and main construction materials, with adjacent gross evaporation as a water scenario rather than a national water balance. The later ministry breakdown estimates physical delivery losses only; the larger accounting losses are not dissipated as heat. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-mm-rail-grid-2022-medium-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"identity":["market for electricity, medium voltage","electricity, medium voltage","MM","kilowatt hour"],"inventory_sha256":"bc2452dc30431d00440f8a6878e4e6258ab08305c477d4e06be5083e404cd585","metadata_sha256":"ccdb656ab0eed2e7d9357479a72e7a3817deb87cec244060765bb89e59171afd","exchange_counts":{"production":1,"technosphere":4,"biosphere":1},"reference_outputs":[[1.0,true]]},
-        "target": {"identity":["Electricity, medium voltage, at grid","Electricity, medium voltage, at grid","GLO","kilowatt hour"],"inventory_sha256":"3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7","metadata_sha256":"857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef","exchange_counts":{"biosphere":3,"production":1,"technosphere":3},"reference_outputs":[[1.0,true]]}
+        "source": {
+          "exchange_counts": {
+            "biosphere": 1,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "MM",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "bc2452dc30431d00440f8a6878e4e6258ab08305c477d4e06be5083e404cd585",
+          "metadata_sha256": "ccdb656ab0eed2e7d9357479a72e7a3817deb87cec244060765bb89e59171afd",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 3,
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Electricity, medium voltage, at grid",
+            "Electricity, medium voltage, at grid",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "3e84871942f1fecbfdc9e2548c8db28e688fd33b6c6f7db1f6c4f2abec2a6ce7",
+          "metadata_sha256": "857616342fe196acecdff387a38366b355d49f3a5be4b858238a4e5b78a2adef",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        }
       }
     },
     "bp-4ad9eefda0660d73": {
@@ -318402,14 +318481,91 @@
       }
     },
     "bp-71ea53455d3d2040": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "electricity geography",
-      "fingerprint": "a48c21e369f224b0541b92bd092614cce6d2326f1db3dbeeb790dddacacf7de2",
-      "reason": "The source supplies the MM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary.",
+      "fingerprint": "866857f9785936c5dd83d6728b4a730f2f0b36a5c5cec64da55b88ccedf04806",
+      "reason": "The source supplies the MM consumption mix and its grid. The candidate uses the CH mix and grid. Equal voltage and kilowatt-hour units do not preserve the country generation, trade or loss boundary. The generic substitute remains blocked. A separate national helper applies only to the exact reviewed rail exchange.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://www.csostat.gov.mm/FileUpload/cso/FileDownload/MSYB%202024%20-%20Part-2.pdf#page=158 (table 11.08)",
+            "https://unstats.un.org/unsd/energystats/pubs/eprofiles/2022/pmq.pdf#page=17 (UN station use and gas fuel)",
+            "https://thedocs.worldbank.org/en/doc/6bd0c527c8469333b119d88cc0b8b410-0070062023/original/In-The-Dark-Power-Sector-Challenges-in-Myanmar-August2023.pdf#page=19 (LNG closure and electricity trades)",
+            "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/42dd0026-21ff-4833-8314-83d26b5048fb#page=50 (border distribution)",
+            "https://www.gem.wiki/Tigyit_power_station (coal intensity)",
+            "https://data.opendevelopmentmekong.net/dataset/bc2d6f31-9aeb-443c-9f44-56c97d0bb3d2/resource/6918cc97-30bb-4d33-b7a9-4efb6dbf142b/download/pg1-411-from-eia-report-for-ti-gyit-coal-fired-power-plant.pdf#page=122 (Tigyit fuel and controls)",
+            "https://disclosures.ifc.org/project-detail/ESRS/36627/myingyan (wet tower water)",
+            "https://documents1.worldbank.org/curated/en/312411468059719921/pdf/E42450v10REVIS000PUBLIC00Box379823B.pdf#page=35 (Thaton dry plant)",
+            "https://doi.org/10.1007/s11367-020-01795-9 (Yeywa local construction and modeled biogenic gas only)",
+            "https://www.ecd.gov.mm/wp-content/uploads/2020/05/Middle-Yeywa-EIA-report.pdf#page=123 (evaporation)",
+            "https://www.moi.gov.mm/moi%3Aeng/news/21058 (technical loss split)",
+            "Exact UVEK 2025 generation references and native voltage delivery templates",
+            "https://zenodo.org/records/24278693 (CLIC record 2681, country-specific electric freight inputs)"
+          ],
+          "exchange_match": {
+            "amount": 1.236136258747627e-05,
+            "comment": "The primary energy consumption (used for the traction/transport of the freight train) is calculated using the final energy for the given region and type of train (electric, diesel, or hydrogen) in EJ/yr, divided by the energy service variable for the given region and type of train in bn tkm/yr, for the year 2020, taken from the REMIND model for the SSP2-Base scenario.\nFor the RoW dataset, the output variables from REMIND were for all locations with a lci dataset were substracted from the World dataset. This represents the RoW dataset. The electricity usage per region is determined by multiplying the total RoW electricity per tkm consumption with the shares electricity of the regions contained in the RoW ecoinvent dataset."
+          },
+          "fingerprint": "1d92fd3ae75349bd755c49d757e350f20f099961b75d462a9f5e004be15fb876",
+          "foregrounds": [
+            {
+              "code": "3ce865bd17fbc490ca89e95afccebd9a",
+              "identity": [
+                "transport, freight train, electric",
+                "transport, freight train",
+                "RoW",
+                "ton kilometer"
+              ]
+            }
+          ],
+          "reason": "Use the Myanmar yearbook's 2022/23 generation, which underlies the UN's 2022 totals. Remove dedicated hydro exports and allocate reported plant use proportionally. Exclude imports into separate border systems. The small diesel category may retain some isolated generation. Use the UN gas fuel total and a Gulf of Thailand offshore supply and pipeline proxy for Myanmar domestic gas, not imported LNG. Use Tigyit lignite, its reported fuel intensity and sulfur content, and explicitly model MgO scrubbing. Lignite mining, removal efficiency and stack factors are proxies. Use the Myingyan wet tower and Thaton dry-cooled designs as scenarios, and the wet-tower reference for Tigyit. Use the local Yeywa reservoir's area, modeled gas releases and main construction materials, with adjacent gross evaporation as a water scenario rather than a national water balance. The later ministry breakdown estimates physical delivery losses only; the larger accounting losses are not dissipated as heat. Preserve the archived country, voltage and delivered kilowatt-hours.",
+          "recipe_id": "clic-mm-rail-grid-2022-high-voltage"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 10},"identity": ["market for electricity, high voltage","electricity, high voltage","MM","kilowatt hour"],"inventory_sha256": "1a4af655ae93aaad073017010c5392806f348ab3f81bea718b51d7a36fab2cb9","metadata_sha256": "371593cf2dd0faee4a3f30339938b8bb1cc954b7e6937a41a089df9f2188cf36","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 10
+          },
+          "identity": [
+            "market for electricity, high voltage",
+            "electricity, high voltage",
+            "MM",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "1a4af655ae93aaad073017010c5392806f348ab3f81bea718b51d7a36fab2cb9",
+          "metadata_sha256": "371593cf2dd0faee4a3f30339938b8bb1cc954b7e6937a41a089df9f2188cf36",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 4,"production": 1,"technosphere": 2},"identity": ["Electricity, high voltage, at grid","Electricity, high voltage, at grid","CH","kilowatt hour"],"inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f","metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 4,
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "Electricity, high voltage, at grid",
+            "Electricity, high voltage, at grid",
+            "CH",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "431a690052dedb6a6c87e6240384cf4f74a654d860887ded6b5a044b0f89677f",
+          "metadata_sha256": "843a885ebc42c042beed627e76cb5645c11f828e7403a4aa820174c26f56c764",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
