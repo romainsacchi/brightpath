@@ -3,6 +3,50 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for diesel, burned in diesel-electric generating set, 18.5kW",
+        "diesel, burned in diesel-electric generating set, 18.5kW",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount": 0.064253763,
+      "archived_amount_sign": 1,
+      "corrected_amount": 0.0312547,
+      "basis": "The Kırka planning report gives 0.508 kg of open-pit diesel per tonne of run-of-mine ore in Table 3.10. The lower survey value equals this figure times 0.85, although the primary table labels it in kilograms. The study's calculation h gives 1.4375 tonnes of ore per tonne of concentrate. Multiplying by the separate 2.3 tonnes of concentrate per tonne of borax pentahydrate gives the 3.306 value in Table S2. Use the mine-report fuel mass and concentrate denominator, with 42.8 MJ per kg on the mobile machinery inventory's net heating value basis. Reuse the reviewed Swiss-average mobile non-road diesel service. The fleet, historical emission controls and diesel sourcing are proxies. The separate concentrator demand and other mining exchanges retain their archived values.",
+      "evidence": [
+        "https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48 (Kırka planning report, Table 3.10)",
+        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Table S2 calculations h and n)",
+        "https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88 (Table 6.4, net heating value and mobile machine boundary)",
+        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal row 10)",
+        "https://zenodo.org/records/24278693 (CLIC record 4405, publication 6606)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4405,
+          "consumer_publication": 6606,
+          "exchange_index": 1,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0081",
+            "identity": [
+              "mining and concentration of tincal concentrate",
+              "tincal concentrate",
+              "TR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): B_LCIs_BW_Final_v1.xlsx / PR2_BoraxPenta_TR_Tincal / row 10.",
+          "supplier_identity": [
+            "market for diesel, burned in building machine",
+            "diesel, burned in building machine",
+            "GLO",
+            "megajoule"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for chemical, organic",
         "chemical, organic",
         "GLO",
@@ -9442,41 +9486,6 @@
           },
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": -0.007281396547648239
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for diesel, burned in diesel-electric generating set, 18.5kW",
-        "diesel, burned in diesel-electric generating set, 18.5kW",
-        "GLO",
-        "megajoule"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The operating report identifies this as open-pit diesel rather than a stationary generator. The archived energy uses the 3.306 tonne ore ratio in Table S2, but the same supplement and the cited site capacities imply 1.4375 tonnes of raw ore per tonne of concentrate. The operating report also quotes 0.508 kg of diesel, while Table S2 reports 0.4318 kg on its mining basis. The archive quantity is retained. Confirm the ore denominator and original fuel unit before applying the mobile machinery approval to this purchase.",
-      "evidence": [
-        "https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip (Türkbay et al., Table S2 and footnotes g–i)",
-        "https://api.maden.org.tr/uploads/portal/resimler/ekler/ba54c23d97bf132_ek.pdf#page=47 (Turkish planning report, section 3 and Table 3.10, Kırka)",
-        "https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx (PR2_BoraxPenta_TR_Tincal row 10)",
-        "https://zenodo.org/records/24278693 (CLIC publication 6606)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4405,
-          "consumer_publication": 6606,
-          "exchange_index": 1,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0081",
-            "identity": [
-              "mining and concentration of tincal concentrate",
-              "tincal concentrate",
-              "TR",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.064253763
         }
       ]
     },

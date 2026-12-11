@@ -3869,6 +3869,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4406,
         4409,
         4434,
+        4447,
         4455,
         4505,
         4539,
@@ -3890,7 +3891,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 156
+    assert len(reviews) == 159
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4429,7 +4430,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4951, 7152, [3], ["displaced supplier or mix"]),
         (4976, 7177, [10], ["outgoing mineral-separation wastewater"]),
         (4977, 7178, [10], ["outgoing mineral-separation wastewater"]),
-        (4405, 6606, [1, 13, 14], ["open-pit diesel", "boron-bearing residues", "mineral concentrator sludge"]),
+        (4405, 6606, [13, 14], ["boron-bearing residues", "mineral concentrator sludge"]),
         (
             4496,
             6697,

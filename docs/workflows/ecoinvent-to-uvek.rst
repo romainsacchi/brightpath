@@ -21511,12 +21511,21 @@ mobile machinery service instead of a stationary generator. It
 keeps the recorded fuel energy. The newer UVEK machine mix is
 a proxy, and the separate concentrator diesel is unchanged.
 
-The Kırka mining diesel has a similar mobile role but an unresolved
-quantity. The study uses 3.306 tonnes of ore per tonne of concentrate
-in its table and 1.4375 in its calculation notes. The latter follows
-the cited annual mine and concentrate figures. The planning report
-also reports a different diesel quantity from the study table.
-The archive is left unchanged pending reconciliation.
+The Kırka mining diesel now uses the same mobile machinery service.
+The planning report gives 0.508 kg of open-pit diesel per tonne of ore.
+The study's smaller figure equals 0.508 multiplied by 0.85, although
+the report gives a mass directly. The study's annual ore and concentrate
+figures give 1.4375 tonnes of ore per tonne of concentrate. Applying the
+separate borax refining factor of 2.3 gives 3.306 tonnes of ore per tonne
+of borax pentahydrate. This explains the larger ratio in Table S2.
+For the concentrator's one-kilogram output, the corrected mining fuel is
+0.03125 MJ on the native service's 42.8 MJ/kg net heating value basis.
+The conversion keeps the separate concentrator diesel and the other
+exchanges at their archived amounts. The mobile model represents a Swiss
+average fleet and does not identify the historical Kırka equipment.
+`Kırka planning report, Table 3.10 <https://www.sbb.gov.tr/wp-content/uploads/2022/08/Sekizinci-Bes-Yillik-Kalkinma-Plani-Madencilik-OIK-Raporu-EndustriyelHammaddelerAltKomisyonu-KimyaSanayii-Cilt2-Calisma-GrubuRaporu.pdf#page=48>`__,
+`Türkbay et al., Table S2 and calculations h and n <https://mdpi-res.com/d_attachment/sustainability/sustainability-14-01787/article_deploy/sustainability-14-01787-s001.zip>`__,
+`Stolz et al., Table 6.4, non-road transport inventory <https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/544-LCI-Road-NonRoad-Transport-Services-v2.0.pdf#page=88>`_.
 
 The Kırka concentrator's small sludge entry is not sewage.
 The study reports the boron-bearing mineral sludge by mass.
