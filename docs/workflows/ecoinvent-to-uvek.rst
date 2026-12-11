@@ -24090,6 +24090,56 @@ inside the alloy furnace.
 `TEMCO furnace trials, Table 2 and paste selection <https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf#page=3>`_,
 `European Commission non-ferrous metals BREF, Figure 8.7 and accompanying text <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=847>`_.
 
+The Norwegian Fiskaa plant is a closer production analogue than a baked
+anode inventory. It imports washed anthracite and finished coal-tar pitch,
+electrically calcines the anthracite, then mixes and casts the unbaked
+paste. Calciner exhaust is flared, while the warm pitch and casting lines
+have separate dust and aromatic-emission controls. Historical agency
+records confirm that Bell Bay imported ready-made paste from Norway, but
+do not establish that Fiskaa supplied the two archived purchases.
+`Norwegian Institute for Water Research, Fiskaa process description, Appendix A <https://niva.brage.unit.no/niva-xmlui/bitstream/handle/11250/212862/5042_200dpi.pdf?isAllowed=y&sequence=2#page=87>`_,
+`Tasmanian Department of Mines, 1988–89 annual report <https://www.mrt.tas.gov.au/mrtdoc/dominfo/download/AR1988_89/AR1988_89.pdf#page=28>`_.
+
+A published industrial calciner provides a screening basis for 1.263 kg
+of raw anthracite as fed and 1.053 kWh of electricity per kg of calcined product
+(1,200 kg feed, 950 kg product and 1,000 kW at steady operation). Applying
+the Bell Bay 75% recipe to that analogue gives 0.947 kg of anthracite as fed
+and 0.789 kWh of calcining electricity per kg of paste before mixing and
+delivery. These are not measured Norwegian amounts. The gas composition
+in the study was sampled before discharge and is not a post-flare
+emission inventory for Fiskaa. The Norwegian regulator also found that
+the plant could not substantiate its historical hourly carbon dioxide
+and nitrogen oxide factors. Do not treat these as verified emissions
+per kg or use the observed feed mass loss as a carbon loss.
+`Quintão et al., industrial calciner data, section 2.1 <https://doi.org/10.3389/fceng.2025.1695423>`_,
+`Norwegian regulator, Fiskaa inspection, observation 2 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=2011&companyID=6262&documentID=16441&documentType=K&epslanguage=no#page=3>`_.
+
+For the separate coal-tar binder stage, Danish reporting for the Nyborg
+tar refinery pairs air emissions with total saleable tar-product output.
+The 2022–2024 figures give a pooled screening intensity of 0.119 g of
+sulfur dioxide per kg of total tar products. This is a site-average
+check, not a pitch-only measurement. Local records confirm that the
+refinery also processes petroleum tar and sends chemically contaminated
+process water through onsite pretreatment before municipal treatment.
+Cooling water is handled separately. The existing raw coke-plant tar
+and a generic wastewater link would therefore not cover the binder
+boundary on their own. Keep the two paste exchanges blocked until the
+binder and calcining release inventories are reconciled with those
+process boundaries.
+`Danish Centre for Environment and Energy, tables 4.3.10 and 4.3.12 <https://dce.au.dk/fileadmin/dce.au.dk/Udgivelser/Videnskabelige_rapporter_700-800/SR704.pdf#page=371>`_,
+`Nyborg municipal review, sections 5–7 <https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf>`_.
+
+The public graphite study's workbook does not independently fill this
+gap. Its pitch sheet reuses the Oak Ridge feed and fuel balance and
+combines upstream coke manufacture, electricity, fuel and process
+emissions. Its mass-allocation formula also uses total coke-oven output
+as the denominator, rather than the outputs of the tar refinery. The
+Oak Ridge process-emission table it cites is based on a different
+coal-liquefaction route. Do not import either set of emissions into a
+conventional coke-tar binder helper.
+`Graphite study LCI workbook, sheet G1b <https://zenodo.org/records/21980586>`_,
+`Oak Ridge report, section 2.12 and Table 17 <https://info.ornl.gov/sites/publications/Files/Pub151996.pdf#page=40>`_.
+
 Both furnace electricity rows were recorded too low. The source gives
 2.4 MWh per tonne of ferromanganese and 4.0 MWh per tonne of
 silicomanganese, so their exact furnace exchanges use 2.4 and 4.0 kWh
