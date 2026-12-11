@@ -7082,6 +7082,31 @@ contain about 0.619 kg of nitrogen. The supplier inventory therefore
 needs a checked nitrogen balance. Adding customer freight would not
 address this gap. No correction to that emission has been assumed.
 
+Public design tables give an independent starting point for a helper.
+The Solapur Unit IV proposal needs 0.643 kg of dimethylamine per kg
+of dimethylformamide if the listed recycle is reused. The design
+calls for 2.96 tonnes of dimethylamine per hour and the co-located
+methylamines plant is designed for 2.90. A second proposed line needs
+another 1.32 tonnes per hour. At simultaneous design output, about a
+third of their combined demand requires another supply. The company
+reports methylamines production at Unit IV and dimethylformamide
+production at Unit III. A single operating inventory cannot be
+inferred from the Unit IV proposal.
+
+The Unit IV permit calls for treatment and reuse of process water.
+The site-wide treatment volume does not establish the energy use,
+nitrogen fate or residues for this product. An independent commercial
+process description gives 0.63 kg of dimethylamine and 1.3 kg of steam
+per kg of product. Its 100 L of cooling water per kg describes cooling
+service and does not quantify fresh makeup or consumption. A helper
+still needs a consistent source for the precursor, utilities and
+nitrogen treatment. The public figures are screening inputs.
+`Balaji Unit IV methylamines design, page 16 <https://forestsclearance.nic.in/writereaddata/Addinfo/0_0_91121121912171AdditionalAttachment.pdf#page=16>`_,
+`Balaji Unit IV expansion, dimethylacetamide and dimethylformamide balances <https://environmentclearance.nic.in/writereaddata/Online/TOR/27_Aug_2021_18032154787558658AA.pdf#page=37>`_,
+`Unit IV environmental clearance, paragraphs 11 to 14 <https://environmentclearance.nic.in/writereaddata/Form-1A/EC/_ECL_6557F1-EC_LETTER_FINAL.pdf#page=5>`_,
+`Balaji annual report, manufacturing sites and products <https://balajiamines.com/ar2026/manufacturing-infrastructure.html>`_,
+`Kvaerner commercial dimethylformamide process <https://fenix.tecnico.ulisboa.pt/downloadFile/1689468335700324/Petrochemical%20Processes%202001.pdf#page=41>`_.
+
 The chloromethylated polysulfone inventory (1375) lists a 2.0229 kg
 purchase of dimethyldichlorosilane and a separate trimethylchlorosilane
 release. The published experiment at degree 1.95 uses
