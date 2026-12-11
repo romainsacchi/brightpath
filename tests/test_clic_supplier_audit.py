@@ -465,6 +465,60 @@ def test_polymer_production_waste_does_not_reuse_the_airport_municipal_waste_hel
         ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
 
 
+@pytest.mark.parametrize(
+    "owner_code, runtime_code, amounts",
+    [
+        (
+            "e2b59af309d55d91acaa1854ec54b3c9",
+            "clic-c1636c78eb184d64b640cf1554f15529",
+            [0.0087472, 2.5939e-05, 2.848e-06, 2.1206e-05],
+        ),
+        (
+            "5bdd5ac7a35e540c8d7aae1d4e885fcb",
+            "clic-50de38ccd6df464c9a52756cbe5ab1ce",
+            [0.052559, 2.9457e-05, 2.6228e-06, 1.7601e-05],
+        ),
+    ],
+)
+def test_shift_polymer_production_restores_the_native_waste_services_without_helpers(owner_code, runtime_code, amounts):
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    names = (
+        "Disposal, municipal solid waste, 22.9% water, to municipal incineration",
+        "Disposal, plastics, mixture, 15.3% water, to municipal incineration",
+        "Disposal, wood untreated, 20% water, to municipal incineration",
+        "Disposal, facilities, chemical production",
+    )
+    exchanges = []
+    for rid in ("bp-b5bf651194b1a5a3", "bp-0943610ce782d86b", "bp-390fc51873e2e091", "bp-6e8c46ce1d2d37a9"):
+        decision = decisions[rid]
+        assert decision["confidence"] == "medium"
+        (scope,) = [
+            alt for alt in audit.reviewed_native_alternatives(decision)
+            if alt.get("runtime_foreground_codes") == {runtime_code: owner_code}
+        ]
+        (owner,) = scope["foregrounds"]
+        exchanges.append({
+            **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+            **scope["exchange_match"],
+            "type": "technosphere",
+        })
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    catalog = audit.PackageCatalogProvider()
+    for code in (owner_code, runtime_code):
+        data = {**identity, "code": code, "exchanges": [production, *exchanges]}
+        original = audit.document([data], context)
+        result = audit.execute_background_migration(original, audit.TARGET, catalog, audit.POLICY)
+        assert result.succeeded, result.report.to_json()
+        assert original.data == [data]
+        (converted,) = result.value.data
+        assert [(e["name"], e["amount"]) for e in converted["exchanges"][1:]] == list(zip(names, amounts, strict=True))
+    outsider = audit.document([{**data, "code": "unreviewed"}], context)
+    blocked = audit.execute_background_migration(outsider, audit.TARGET, catalog, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outsider
+
+
 def test_tributyl_phosphate_reuses_the_reviewed_pcl3_reagent_supply():
     rule_id = "bp-b1ea2caff41bb098"
     resource = audit.load_uvek_technosphere_resource()

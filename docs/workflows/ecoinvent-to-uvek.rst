@@ -17692,12 +17692,21 @@ dependencies.
 `Doka, municipal waste collection, section 5 and table 5.1 <https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf>`_,
 `Doka, matching municipal waste treatment inventories <https://www.doka.ch/InventoryGuidanceWasteOutputDoka2023.pdf>`_.
 
-The same supplier rule appears in the polycarbonate and PMMA production
-inventories (records 4125 and 4126), but the airport approval does not cover
-them. Its treatment shares and collection distance describe wet airport waste.
-The production records do not establish a matching wet-mass basis, waste
-composition or collection route. Keep both links blocked until their original
-production workbooks verify those details.
+The SHIFT6m polycarbonate and PMMA sheet inventories (4125 and 4126) do
+not use the airport waste helper. Their four separate waste quantities
+match the corresponding native European polymer-production inventories
+exactly. BrightPath restores those production inventories' treatment
+links for municipal solid waste, mixed plastic and untreated wood at
+their respective incinerator gates, and for chemical-plant
+decommissioning. The plant-disposal service includes its own freight
+and material-specific treatment assumptions. All eight quantities are
+preserved as positive service demands. The conversion adds no building
+demolition to the incineration links, no second collection leg and no
+new helper. Other production and disposal exchanges stay separate.
+This restores the documented proxy, not a claim about the phone
+supplier's actual waste practices.
+`Original SHIFT6m polycarbonate and PMMA inventories <https://doi.org/10.17632/w3gyzc4x5s.1>`_,
+`UVEK 2025 release and database information <https://esu-services.ch/bafu2025/>`_.
 
 The three aluminium inventories also specify Swiss certified renewable
 electricity at medium voltage. UVEK supplies certified electricity at the
