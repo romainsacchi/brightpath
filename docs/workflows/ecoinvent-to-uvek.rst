@@ -24505,7 +24505,7 @@ steam. The Shandong coke inventory (4584) has a steam entry about 145 times
 the steam demand in the two other published Chinese coke recipes.
 It remains open pending confirmation of its unit and reference basis.
 `RAWCLIC aluminium, iron and lithium workbooks <https://zenodo.org/records/15075067>`_,
-`Yang et al., Figure 1 <https://doi.org/10.1016/S1003-6326(19)65086-7>`_,
+`Yang et al., Figure 1 <https://doi.org/10.1016/S1003-6326(19)65086-7>`__,
 `Shandong steel pilot, Energy Input Sheet <https://escholarship.org/content/qt3sd1d6j7/qt3sd1d6j7_noSplash_879ce5645f1a10d7982cc61e17852fb2.pdf>`_,
 `Zhangjiagang plant plan, Table 2.2-4 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`_.
 
@@ -32825,7 +32825,7 @@ supplier, a packaging type or an exact application grade. This is
 natural calcium sulfate dihydrate, not calcined plaster. The helper's
 climate score ranges from 0.031 to 0.116 kg CO₂-eq per kilogram of gypsum
 when varying road delivery from 150 to 600 km.
-`CLIC eucalyptus inventory <https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/>`_,
+`CLIC eucalyptus inventory <https://clic.psi.ch/datasets/farming-and-supply-of-eucalyptus/versions/1.0.0/>`__,
 `Spanish natural gypsum, product declaration <https://www.environdec.com/library/epd9685>`_,
 `Portuguese agricultural gypsum product sheet <https://www.biocal.pt/wp-content/uploads/2024/11/Biocal-Gypsum_v2024-en.pdf>`_.
 
