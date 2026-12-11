@@ -19844,6 +19844,38 @@ interchangeable market helper. The four purchases stay blocked.
 `ecoinvent public process description <https://ecoquery.ecoinvent.org/3.10/EN15804/dataset/5295>`_,
 `Genesis Energy, refinery sulfur recovery route <https://www.genesisenergy.com/index.php/operations/sulfur-services-tdc/sodium-hydrosulfide-nahs>`_.
 
+Two product-specific balances provide checks on a recovered-gas helper.
+Hubei Runchi reports 1,237.45 tonnes of solution at a minimum 36% NaHS.
+The stated caustic input can supply at most about 446 tonnes of active
+NaHS, close to the nominal 445 tonnes. The separate sulfur balance assigns
+289 tonnes of sulfur to the product. At the nominal assay, about 29 tonnes
+of that sulfur remain unexplained even after allowing the specified maximum
+sodium sulfide impurity. The same unit treats several refinery sour-water
+and gas streams. Its 8,292 tonnes per year of stripper effluent go to
+the on-site treatment plant. The report gives the combined flow without
+the portion attributable to the saleable NaHS. The Jiangxi Tianbin
+assessment reports enough feed for at most 29.0% active NaHS in the stated
+solution output, below the specified minimum of 32%. Neither annual
+balance establishes a reliable product denominator for a recovered-gas
+helper.
+
+The Leuna producer documents both liquid grades and 70–72% flakes. Its
+water permit lists a separate steam-condensate stream limited to 2 m³ per
+hour and 48 m³ per day. The limit does not establish actual discharge,
+net water use or heat per kilogram of product. In a separate UVEK-only
+screen, native hydrogen sulfide and caustic give about 0.57 kg CO₂
+equivalent per kilogram of active NaHS. A single-effect evaporation
+scenario from 36% liquor to 70% flakes raises this to 0.80 kg. That
+scenario covers the latent heat of evaporating about 1.35 kg of water
+per active kilogram. Plant heat recovery, actual releases and product
+delivery are outside the calculation. This quantifies the finishing
+difference without selecting the refinery burdens, saleable grade or
+suppliers for the four CLIC purchases.
+`Hubei Runchi assessment, Tables 3.2-2(4), 4.1-8 and 4.2-4 <https://www.tianmen.gov.cn/zwgk/zdlyxxgk/hjbh/hpgzcy/202411/P020241113538277840796.pdf#page=103>`_,
+`Jiangxi Tianbin assessment, section 2.4.1.7 and material balance <https://www.soultnuts.com/uploads/ueditor/file/20260205/1770271543130488.pdf#page=43>`_,
+`Quadrimex product forms and production stages <https://www.quadrimex.com/wp-content/uploads/2018/03/NaHS-1.pdf>`_,
+`Leuna water permit, section 29 <https://lvwa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/LVWA/LVwA/Dokumente/4_landwirtschaftumwelt/405/405c/Bescheide_zur_Ver%C3%B6ffentlichung/infraleuna/infraleuna_120.pdf#page=13>`_.
+
 The US ammonium paratungstate inventory has two separate wastewater
 quantity issues. The first copies the deionized wash-water mass in
 kilograms into a treatment demand in cubic metres without changing the
