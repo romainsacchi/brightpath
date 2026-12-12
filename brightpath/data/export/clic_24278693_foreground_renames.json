@@ -10015,10 +10015,12 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Chinese coke worksheet credits kilograms of sulfur as displaced production. A relevant Pangang design sends gas-treatment sulfur to paste and mixed salts in one phase and to sulfuric acid in the other. The source worksheet does not establish whether its quantity is elemental sulfur available to displace recovered refinery sulfur, or another sulfur-bearing stream. Confirm the marketed product and mass basis. Preserve the two other credits and the separate positive acid purchase.",
+      "basis": "The Chinese coke worksheet credits kilograms of sulfur as displaced production. A relevant Pangang design sends gas-treatment sulfur to paste and mixed salts in one phase and to sulfuric acid in the other. Tang et al. Table 3 reports a similar mix of coke coproducts without specifying the sulfur grade. A Baosteel assessment labels recovered material containing 80% sulfur as sulfur. The worksheet does not establish whether its mass can displace saleable refinery sulfur. Confirm the marketed product and mass basis. Preserve the two other credits and the separate positive acid purchase.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR4_CrudeSteel_CN, row 128)",
-        "https://sthjt.sc.gov.cn/sthjt/c103939/2020/5/11/566e32368aad47439da04c09a71d5532/files/4c51cd9aee694384bc1fe9277cafa1fc.pdf (Pangang design, Tables 3.2-10 and 3.2-11, sulfur balance)"
+        "https://doi.org/10.1016/j.jclepro.2020.123191 (Tang et al., Table 3, coke coproducts)",
+        "https://sthjt.sc.gov.cn/sthjt/c103939/2020/5/11/566e32368aad47439da04c09a71d5532/files/4c51cd9aee694384bc1fe9277cafa1fc.pdf (Pangang design, Tables 3.2-10 and 3.2-11, sulfur balance)",
+        "https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202112/b4836ecd4dcc4504a5a6342f84db2177/files/%E5%AE%9D%E9%92%A2%E9%9B%86%E5%9B%A2%E6%96%B0%E7%96%86%E5%85%AB%E4%B8%80%E9%92%A2%E9%93%81%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%8D%97%E7%96%86%E9%92%A2%E9%93%81%E5%9F%BA%E5%9C%B0%E7%84%A6%E5%8C%96%E5%B7%A5%E7%A8%8B%20%E5%90%8E%E8%AF%84%E4%BB%B7%20%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=41 (Baosteel post-assessment, Table 2.3-3)"
       ],
       "links": [
         {
@@ -10035,6 +10037,9 @@
             ],
             "source_version": "3.10"
           },
+          "runtime_code_aliases": [
+            "clic-bd10a48da9344c8980f5d669b72b9411"
+          ],
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": -0.001578466395281216,
           "archived_comment": "B11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR4_CrudeSteel_CN / row 128."
@@ -10049,9 +10054,10 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Chinese coke worksheet credits kilograms of benzene as displaced production. The Pangang design reports about 12.05 kg of crude benzol per tonne of coke, close to the archived 11.69 kg per tonne, but crude benzol is a mixture and not a pure-benzene equivalent. The similar quantity does not establish the same plant or an assay. Confirm the product grade, whether upgrading is within the modeled boundary, and the basis of the substitution before using the pure benzene supply.",
+      "basis": "The Chinese coke worksheet credits kilograms of benzene as displaced production. The Pangang design reports about 12.05 kg of crude benzol per tonne of coke, close to the archived 11.69 kg per tonne, but crude benzol is a mixture and not a pure-benzene equivalent. Tang et al. Table 3 reports crude benzene and a similar ratio of benzene, tar and sulfur. Neither comparison establishes the plant identity, benzene assay or whether refining falls within the foreground boundary. Verify a comparable crude-benzol product or a supported yield and refining adjustment before using pure benzene.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR4_CrudeSteel_CN, row 129)",
+        "https://doi.org/10.1016/j.jclepro.2020.123191 (Tang et al., Table 3, coke coproducts)",
         "https://sthjt.sc.gov.cn/sthjt/c103939/2020/5/11/566e32368aad47439da04c09a71d5532/files/4c51cd9aee694384bc1fe9277cafa1fc.pdf (Pangang design, Tables 3.2-13 and 3.2-14, crude benzol)",
         "https://www.baofeng.gov.cn/upload/files/2025/6/%E6%B2%B3%E5%8D%97%E5%B9%B3%E7%85%A4%E7%A5%9E%E9%A9%AC%E4%BA%AC%E5%AE%9D%E5%8C%96%E5%B7%A5%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%20110%20%E4%B8%87%E5%90%A8%E5%B9%B4%E7%84%A6%E5%8C%96%E6%94%B9%E6%89%A9%E5%BB%BA%E9%A1%B9%E7%9B%AE%E7%85%A4%E7%82%AD%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88.pdf#page=13 (YB/T 5022-2016, crude-benzol composition specifies combined aromatics, not benzene purity)"
       ],
@@ -10070,6 +10076,9 @@
             ],
             "source_version": "3.10"
           },
+          "runtime_code_aliases": [
+            "clic-bd10a48da9344c8980f5d669b72b9411"
+          ],
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": -0.01168618980366093,
           "archived_comment": "B11: source negative credit retained; displaced-product equivalence and quality remain subject to review. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR4_CrudeSteel_CN / row 129."

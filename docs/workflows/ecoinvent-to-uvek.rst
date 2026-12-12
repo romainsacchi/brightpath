@@ -23531,13 +23531,20 @@ the same recovered product at the plant gate. The mapping retains the
 negative kilograms. UVEK uses its own allocation and plant data, and the
 credit excludes the original market's delivery assumptions. The Chinese
 coke inventory's benzene and sulfur credits still need evidence of product
-quality. Commercial coke ovens can produce crude benzol and sulfur at
-different grades, so the workbook labels alone leave the displaced-product
-basis open for those two exchanges. The synthetic graphite inventory
+quality. A related Chinese furnace study reports a similar ratio of the
+three coproducts and explicitly identifies crude benzene. Its reported
+coke output does not reproduce the archived amounts exactly. The
+Baosteel post-assessment reports a recovered stream with 80% sulfur.
+Neither source identifies the exact refinery-grade product displaced by
+the archived credits. Keep both credits blocked at their published
+amounts pending evidence of the recovered grades and the intended
+substitution. The synthetic graphite inventory
 (4559) labels a purchase coal tar, and the corresponding graphite coating
 step uses coal-tar pitch. The coke-plant tar reference ends before pitch
 production. The graphite link still needs a finished pitch supply.
 `RAWCLIC iron workbook, PR4_CrudeSteel_CN rows 128–130 and PR6_Steel_IT row 109 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Tang et al., Table 3, Chinese coke coproducts <https://doi.org/10.1016/j.jclepro.2020.123191>`_,
+`Baosteel Xinjiang coke plant post-assessment, Table 2.3-3 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202112/b4836ecd4dcc4504a5a6342f84db2177/files/%E5%AE%9D%E9%92%A2%E9%9B%86%E5%9B%A2%E6%96%B0%E7%96%86%E5%85%AB%E4%B8%80%E9%92%A2%E9%93%81%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%8D%97%E7%96%86%E9%92%A2%E9%93%81%E5%9F%BA%E5%9C%B0%E7%84%A6%E5%8C%96%E5%B7%A5%E7%A8%8B%20%E5%90%8E%E8%AF%84%E4%BB%B7%20%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=41>`_,
 `Radó-Fóty et al., coke oven gas cooling and tar recovery <https://link.springer.com/article/10.1007/s11367-025-02455-6>`_,
 `Graphite coating material in the Carrère-based process, Figure 1 and supplementary Table S3 <https://doi.org/10.1039/D5VA00171D>`_,
 `China Ministry of Ecology and Environment, coke-oven gas recovery products <https://www.mee.gov.cn/ywgz/fgbz/bz/bzjd/202501/t20250120_1100962.shtml>`_.
