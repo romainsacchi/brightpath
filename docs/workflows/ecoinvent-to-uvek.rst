@@ -28559,6 +28559,22 @@ membrane rows also require the grams-to-kilograms correction.
 `Weber et al., Nafion synthesis, supporting information Table S2 <https://doi.org/10.1021/acs.est.8b02073>`_.
 `GENESIS PEMFC engineering workbooks, Manufacturing Table 6.1 <https://zenodo.org/records/8155003>`_.
 
+Both PTFE recipes combine the purchase of chlorodifluoromethane
+with three air releases in one exchange. The 2040 workbook gives
+3.612 kg of purchased HCFC-22, with separate releases of 184.38 g
+HCFC-22, 0.023 g CFC-11 and 1.636 g CFC-12 per fuel-cell plant unit.
+Correcting the 2050 membrane branch gives 1.505 kg of purchased
+HCFC-22 and separate releases of 76.82 g, 0.00956 g and 0.682 g,
+respectively. The conversion applies these splits and maps only the
+purchase to native European HCFC-22 production, at medium confidence.
+The native model ends at the factory gate and the workbooks give no
+supplier-specific delivery route. The four fluorocarbon quantities
+are tracked separately in each inventory. The unresolved refrigerant row would
+become 2.431 kg of monomer and 13.97 g of HFC-134a emitted in 2040,
+and 0.654 kg of monomer and 5.82 g emitted in 2050.
+`GENESIS engineering and assembled fuel-cell workbooks, 2040 and 2050 Manufacturing and PEMFC sheets <https://zenodo.org/records/8155003>`_,
+`GENESIS assembled 2050 PEMFC workbook <https://zenodo.org/records/8250228>`_.
+
 For four verified 2050 ionomer reagents, BrightPath corrects the
 membrane contribution from grams to kilograms and keeps both
 catalyst-layer contributions unchanged. Hexafluoroethane goes from
@@ -28994,6 +29010,39 @@ gate, but does not represent that specific residue treatment. It does
 not apply to purchases of unsorted scrap or tinplate, or to the reversed waste exchange
 in the remelting record above.
 `UVEK iron and steel inventory, Tables 37–38 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=73>`_.
+
+The hazardous waste exchange in European clean-scrap remelting (4382)
+matches the 1.3 kg per tonne sent to landfill in the 2015 column of
+Table 8-2. The table gives separate quantities for recycling and
+non-hazardous landfill. It gives no deposit type or waste composition.
+The existing UVEK underground-deposit treatment is for dry waste
+at the deposit gate. This record needs evidence of the landfill type
+and any pretreatment before a UVEK supplier can be approved.
+
+The African anode-paste inventory (4359) uses the same underground
+deposit market for 2.880 kg per tonne. That mass is the hazardous
+portion of 3.458 kg per tonne of other industrial waste for landfill.
+The workbook also sends the full 3.458 kg to an inert-waste market.
+The two amounts should be reviewed together. A split would leave
+0.578 kg per tonne of other industrial waste, whose eligibility for
+inert landfill still needs evidence. The separately reported
+0.340 kg per tonne of scrubber sludge is a different exchange.
+
+The Yangtze refining intermediate appears in both the zinc and indium
+workbooks (4427 and 4565). Row 94 in each records 7.243 g of unspecified
+hazardous waste per kilogram of intermediate, separately from 708 g
+of zinc slag in row 93. Review the two copies together. A study of the
+same refinery technology reports water-quenched kiln slag, recycled
+filter dust and separate residues from flue gas treatment. Their fate
+depends on the treatment configuration. The workbook does not identify
+which of those streams accounts for the 7.243 g. Keep this exchange
+open until the residue and its destination are identified.
+`European Aluminium, Table 8-2, remelting waste <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=76>`_,
+`IAI 2019 inventory, Africa sheet, anode-paste rows 92, 96 and 97 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
+`RAWCLIC aluminium workbook, PR7 row 22 and PR12 row 31 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`RAWCLIC zinc workbook, PR2 rows 93 and 94 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
+`RAWCLIC indium workbook, PR2 rows 93 and 94 <https://zenodo.org/records/15075067/files/In_LCIs_BW_Final_v1.xlsx>`_,
+`NRDC zinc smelter study, sections 2.1 and 3.3.4.2 <https://www.nrdc.cn/Public/uploads/2019-07-18/5d302a273b47a.pdf>`_.
 
 The Swiss native 100 kW light-fuel-oil boiler supplies useful heat
 on the recorded megajoule basis. The distribution model uses an oil boiler
@@ -32181,6 +32230,71 @@ substance nor documents whether it is included in a broader category.
 The narrower foreground approvals are unchanged.
 `NOAA monomer registry entry <https://cameochemicals.noaa.gov/report?key=CH1580>`_,
 `NIST polymer registry entry <https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE>`_.
+
+For the monomer needed by the aircraft fuel-cell inventories (4283 and
+4301), the Fujian Sannong plant reports both actual production and
+feedstock purchases for 2019–2022. The four annual balances give
+1.883–1.909 kg of chlorodifluoromethane and 29–38 g of active sodium
+hydroxide per kilogram of monomer. The reported dilute hydrochloric
+acid contains 0.408–0.593 kg of active acid per kilogram of monomer.
+That is below the 0.729 kg released by the ideal reaction. The figures
+describe recovered acid, so a helper cannot assume all acid is sold
+or enter the difference as an air emission. The Zhejiang Juhua design
+calls for 1.760 kg of chlorodifluoromethane per kilogram of monomer
+and keeps the monomer on site for polymerisation and other products.
+These sources support the material and the monomer production boundary.
+The Feiyuan assessment gives a separate balance for the TFE unit,
+including 1.824 kg of chlorodifluoromethane and 2.287 kg of process
+steam per kilogram of monomer. It distinguishes acid recovery, an
+onsite incinerator and wastewater pretreatment. The gas and fluorinated
+residue sent to the incinerator are treatment inputs, not stack
+releases. The table leaves the wastewater quantity blank, and the
+listed inputs differ from its printed total by two tonnes per year.
+The Feiyuan balance is a candidate basis for a standalone monomer
+helper if the compression and refrigeration power, incinerator
+burdens and wastewater can be assigned to the same production basis.
+The reported Sannong reagent balance still needs matching utilities,
+the waste and release balance, and a decision on how to account for
+the recovered acid. Do not include polymerisation or fold the separate
+PTFE-stage releases in the aircraft workbooks into a monomer purchase.
+`Fujian Sannong, environmental assessment, Table 2.1-3 <https://oss.fjhb.org/202408/01/153229/4731/02%E4%B8%89%E5%86%9C%E6%B0%9F%E7%B2%BE%E7%BB%86%E5%8C%96%E5%AD%A6%E5%93%81%E4%BA%8C%E6%9C%9F%E6%8A%80%E6%94%B9%EF%BC%88%E6%8A%A5%E6%89%B9%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%8901.pdf#page=56>`_,
+`Zhejiang Juhua, environmental assessment, Table 9.5-1 <https://www.zjshjkj.com/uploadfile/upfiles/202006081040195edda513ab0b3.pdf#page=192>`_,
+`Zibo Feiyuan, environmental assessment, Figure 3.3-1 and Tables 3.3-4 and 3.3-5 <https://epb.zibo.gov.cn/uploads/soft/170412/22-1F41210515I30.pdf#page=98>`_.
+
+The Dongyue design gives a separate monomer-unit balance. Per kilogram
+of monomer, it specifies 1.801 kg of HCFC-22, 5.88 kg of steam and
+0.260 cubic metres of natural gas for the steam superheaters. It also
+reports 0.128 litres of wash water for treatment and 54.37 g of liquid
+residues for incineration. The post-membrane gas stream includes a
+downstream polymer unit, so its full mass cannot be assigned to monomer
+production. The design reports 0.695 kg of active hydrochloric acid for
+sale and 0.0139 kg of hexafluoropropylene for internal use. Their shares
+of the production impacts still need review. Reported circulating
+cooling water is a service flow. The electricity bill covers the
+whole integrated project.
+
+In a partial UVEK-only screen of the Dongyue materials, steam and fuel,
+the climate score is 87.66 kg CO₂-equivalent per kilogram of monomer.
+Applying the 1.81–2.37 kWh/kg electricity range from the Dutch combined
+monomer plant gives 88.96–89.36 kg. Freshwater ecotoxicity in the same
+screen goes from 115.0 to 118.8–120.0 CTUe. The electricity range is
+a sensitivity, with Chinese grid electricity and European UVEK
+steam and chemical supplies used as proxies. The native HCFC-22 feed
+alone contributes 85.39 kg CO₂-equivalent, including 50.85 kg from
+its direct HFC-23 release. The Dutch study estimates 0.33–0.48 g of
+HFC-23 released at the HCFC-22 still per kilogram of HCFC-22
+produced, compared with 1.93 g/kg in the UVEK feedstock inventory.
+The Dutch study separately tracks HFC-23 transferred to the monomer
+plant. Its estimate for a single process stage cannot replace the
+complete UVEK release. For Dongyue, UNEP reports 4,244.93 tonnes of
+HFC-23 formed in 2018 and 4,244.88 tonnes incinerated. Subtracting
+those totals does not measure the incinerator's stack release or the
+facility's fugitive emissions. The screen excludes waste treatment and
+allocation to the recovered products. The helper remains open pending
+review of those stages and the feedstock emission assumptions.
+`Dongyue environmental assessment, Figure 3-6 and Tables 3-5, 3-8, 3-11, 3-19 to 3-21 and 3-51 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf#page=94>`_,
+`PBL and TNO, Dordrecht chemical cluster, Figure 2 and Tables 4 and 5 <https://publications.tno.nl/publication/34638336/yLRT2Q/rodriguez-2021-decarbonisation.pdf#page=21>`_,
+`UNEP Technology and Economic Assessment Panel, September 2023, Table 3.4 <https://ozone.unep.org/system/files/documents/TEAP-MCTOC-response-to-decision%20XXXIV7-report-september2023.pdf#page=30>`_.
 
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named

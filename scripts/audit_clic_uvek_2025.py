@@ -37,7 +37,7 @@ from brightpath.background.uvek_quality import (
     reviewed_recipe_alternatives,
     supplier_review,
 )
-from brightpath.background.validation import validate_background_links
+from brightpath.background.validation import _biosphere_identity, validate_background_links
 from brightpath.core.context import TechnosphereProfile
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.migrations.resources import load_uvek_technosphere_resource
@@ -1188,12 +1188,20 @@ def apply_reviewed_background_suppliers(latest, proof, provider):
             original = tuple(correction["archived_identity"])
             if "supplier_split" in correction:
                 edit = runtime_edits.get(position)
+                biosphere = provider.load_biosphere(source_context(row).biosphere).identities
                 if (
                     position in positions
                     or original not in catalog
                     or not edit
                     or not isinstance(edit[0], tuple)
-                    or any(_identity(item) not in catalog for item in edit[0])
+                    or any(
+                        (
+                            _biosphere_identity(item) not in biosphere
+                            if item["type"] == "biosphere"
+                            else _identity(item) not in catalog
+                        )
+                        for item in edit[0]
+                    )
                 ):
                     raise ValueError(f"Invalid supplier split for CLIC publication {row['id']}, exchange {position}.")
                 positions.add(position)

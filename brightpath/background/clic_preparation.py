@@ -216,7 +216,8 @@ def _reviewed_elementary_release(dataset, exchange, review, link):
     return replacement
 
 
-def _reviewed_supplier_split(exchange, targets):
+def _reviewed_supplier_split(exchange, targets, archived_amounts):
+    """Separate a combined purchase, checking the original components before scaling."""
     if (
         len(targets) < 2
         or exchange["amount"] <= 0
@@ -224,26 +225,49 @@ def _reviewed_supplier_split(exchange, targets):
         or exchange.get("uncertainty type", 0) not in (0, 1)
     ):
         return None
+    amounts = [amount for _, amount in targets]
+    if archived_amounts is None:
+        archived_amounts = amounts
+    if (
+        len(archived_amounts) != len(targets)
+        or not all(type(amount) in (int, float) and isfinite(amount) and amount > 0 for amount in archived_amounts)
+        or not isclose(sum(archived_amounts), exchange["amount"], rel_tol=1e-12)
+    ):
+        return None
     replacements = []
     seen = set()
-    for target, amount in targets:
-        identity = tuple(target)
+    for (target, amount), archived_amount in zip(targets, archived_amounts, strict=True):
         if (
-            len(identity) != len(TECHNOSPHERE_FIELDS)
-            or not all(isinstance(field, str) and field for field in identity)
-            or identity[-1] != exchange["unit"]
-            or identity in seen
-            or type(amount) not in (int, float)
+            type(amount) not in (int, float)
             or not isfinite(amount)
-            or amount <= 0
+            or not 0 < amount <= archived_amount
+            or not target
+            or target[-1] != exchange["unit"]
         ):
             return None
+        if len(target) == len(TECHNOSPHERE_FIELDS) and all(isinstance(field, str) and field for field in target):
+            identity = tuple(target)
+            replacement = {**exchange, **dict(zip(TECHNOSPHERE_FIELDS, identity, strict=True)), "product": identity[1]}
+        elif len(target) == 3 and isinstance(target[0], str) and target[0] and target[1] == ["air"]:
+            name, categories, unit = target
+            identity = name, tuple(categories), unit
+            replacement = {
+                "name": name,
+                "categories": identity[1],
+                "unit": unit,
+                "type": "biosphere",
+                "database": "biosphere",
+            }
+        else:
+            return None
+        if identity in seen:
+            return None
         seen.add(identity)
-        replacement = {**exchange, **dict(zip(TECHNOSPHERE_FIELDS, identity, strict=True)), "product": identity[1]}
-        scale_exchange(replacement, amount / exchange["amount"])
+        if replacement["type"] == "technosphere":
+            scale_exchange(replacement, amount / exchange["amount"])
         replacement["amount"] = amount
         replacements.append(replacement)
-    if not isclose(sum(item["amount"] for item in replacements), exchange["amount"], rel_tol=1e-12):
+    if replacements[0]["type"] != "technosphere":
         return None
     return tuple(replacements)
 
@@ -305,7 +329,11 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
             ):
                 continue
         if split is not None:
-            if target is None and elementary is None and (replacements := _reviewed_supplier_split(exchange, split)):
+            if (
+                target is None
+                and elementary is None
+                and (replacements := _reviewed_supplier_split(exchange, split, link.get("archived_split_amounts")))
+            ):
                 edits[position] = (replacements, review, link)
             continue
         if review.get("restore_treatment_route") is True and not (
@@ -386,7 +414,10 @@ def prepare_clic_foregrounds(data, source):
                 exchanges.append(replacement)
             after = None
             if isinstance(replacement, tuple):
-                after = tuple(_technosphere_identity(item) for item in replacement)
+                after = tuple(
+                    _biosphere_identity(item) if item["type"] == "biosphere" else _technosphere_identity(item)
+                    for item in replacement
+                )
             elif replacement is not None:
                 after = (
                     _biosphere_identity(replacement)
