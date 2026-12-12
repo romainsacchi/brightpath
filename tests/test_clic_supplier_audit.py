@@ -2562,8 +2562,12 @@ def test_calcium_roasting_exhaust_is_not_a_refinery_flare_demand():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    (review,) = [row for row in proof["open_supplier_intent_reviews"] if "particulates in the exhaust" in row["basis"]]
-    (link,) = review["links"]
+    ((review, link),) = [
+        (review, link)
+        for review in proof["open_supplier_intent_reviews"]
+        for link in review["links"]
+        if link["consumer_id"] == 5003 and review["archived_identity"][0] == "market for waste refinery gas"
+    ]
     assert (link["consumer_id"], link["consumer_publication"], link["exchange_index"]) == (5003, 7204, 14)
     owner = link["runtime_owner"]
     exchange = {
@@ -4486,6 +4490,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
         (5029, 7230, [6], ["equipment quantity before relinking"]),
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
+        (5003, 7204, [13, 14], ["reused in leaching and residue washing", "reference gas conditions"]),
         (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
         (4625, 6826, [1, 13], ["lump anthracite", "same mass as inert waste"]),
@@ -4564,12 +4569,13 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4591, 4625}:
+    if consumer_id in {4194, 4276, 4591, 4625, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
             4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
+            5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
         }[consumer_id]
         runtime = {**data[0], "code": alias}
         assert len(reviewed_clic_exchange_blockers([runtime], source)) == 2

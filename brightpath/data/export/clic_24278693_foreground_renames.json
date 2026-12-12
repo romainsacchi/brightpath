@@ -8823,25 +8823,28 @@
     },
     {
       "archived_identity": [
-        "market for waste refinery gas",
-        "waste refinery gas",
-        "GLO",
-        "megajoule"
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "The calcium-roasting study lists waste gas as a separate process output after gas fuel and wastewater. Its pollution assessment describes particulates in the exhaust, not refinery gas sent to a flare. The workbook assigns a fuel-energy quantity to this exhaust without documenting a fuel composition or heating value. Do not send it to a refinery flare or infer avoided energy. Preserve the recorded quantity for source review and identify the exhaust treatment and emission basis separately from the gas fuel.",
+      "basis": "The calcium-roasting study lists 18 kg of final-stage wastewater per kilogram of vanadium pentoxide. The workbook records 0.018 cubic metres on a nominal water-density basis. The Xichang assessment identifies lime neutralisation and fibre-bundle filtration for the vanadium stream. Wang's field study shows treated water reused in leaching and residue washing and reports 18.58 g/L ammonium in a recirculating sample. Model the actual reuse and treatment, including chemical use and residue fate, before replacing this exchange. The sample describes internal water and is not a direct release or a municipal treatment load.",
       "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Zhang et al., Tables S3 and S8, calcium-roasting process)",
-        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR1_V2O5_CN_CaRoasting, rows 21–23)",
-        "https://zenodo.org/records/24278693 (CLIC publication 7204)"
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR1_V2O5_CN_CaRoasting, row 22)",
+        "https://zenodo.org/records/24278693 (CLIC record 5003, publication 7204)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Tables S3 and S8)",
+        "https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2017.02.015 (Figure 1 and Table 2, internal reuse and field sample)",
+        "https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82 (Table 2.7.2-1, treatment train)"
       ],
       "links": [
         {
           "consumer_id": 5003,
           "consumer_publication": 7204,
-          "exchange_index": 14,
+          "exchange_index": 13,
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -1019.3145,
+          "archived_amount": -0.018,
+          "archived_comment": null,
           "runtime_owner": {
             "code": "rawclic-reviewed-0679",
             "identity": [
@@ -8851,7 +8854,49 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "runtime_code_aliases": [
+            "clic-97d66fba461a422d8e7cd0e5ef9009d8"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for waste refinery gas",
+        "waste refinery gas",
+        "GLO",
+        "megajoule"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The calcium-roasting study lists waste gas separately from fuel and assesses particles in this exhaust. Its particulate score is consistent with the numerical exhaust quantity of 20.5 multiplied by the concentration difference of 75 mg/m3, following Eq. S3. This calculation does not establish the reference gas conditions or whether the quantity is in mass or volume units. The workbook instead records 1,019.3145 MJ without a documented heating value. Pangang's annual report describes dry filtration across the Xichang plant, with several oxide and alloy outlets. It does not give flow or removal data for the archived exhaust. Keep the exhaust separate from gas fuel and establish the gas flow and control service before mapping.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR1_V2O5_CN_CaRoasting, row 23)",
+        "https://zenodo.org/records/24278693 (CLIC record 5003, publication 7204)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Tables S3 and S8 and Eq. S3)",
+        "https://www.pgvt.cn/oss/pgvt/2025-06-11/userfiles/2024%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A_1749623193843.pdf#page=51 (Xichang vanadium plant, aggregate outlets and treatment)"
+      ],
+      "links": [
+        {
+          "consumer_id": 5003,
+          "consumer_publication": 7204,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -1019.3145,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0679",
+            "identity": [
+              "vanadium pentoxide production, through calcium roasting in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-97d66fba461a422d8e7cd0e5ef9009d8"
+          ]
         }
       ]
     },

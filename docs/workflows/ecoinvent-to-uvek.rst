@@ -12966,12 +12966,15 @@ are not measured treated-outlet concentrations. Do not use them as
 direct emissions. Keep the volume and the separate tailings and
 off-gas exchanges. Xichang documents lime neutralisation and fibre-bundle
 filtration for acidic vanadium production wastewater containing manganese
-and ammonium. The pretreated water enters the site's industrial wastewater
-system and the treated water is reused. A treatment model still needs the
-reagent and utility use for the vanadium stream and the fate of its
-nitrogen, metals and residues. The assessment reports plant-wide water
-quality and operating volumes, which cannot supply that stream balance.
+and ammonium. The plant field study documents reuse in leaching and residue
+washing and measured 18.58 g/L of ammonium in one sample of recycled water.
+Its lime test gives reagent masses without a treated-volume basis for
+those tests. The site assessment also describes a shared wastewater system.
+A treatment model still needs the vanadium stream's chemical and energy
+use and the fate of its residues. Both BrightPath and the archive audit
+flag the exact exchange for this review.
 `Zhang et al., supporting Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`Wang, Xichang recycled water, Figure 1 and Tables 2–3 <https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2017.02.015>`_,
 `Xichang environmental assessment, section 2.7.2 and Table 2.7.2-1 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82>`_.
 
 The separate calcium-roasting waste-gas row also needs a foreground
@@ -12979,12 +12982,15 @@ correction before mapping. Table S3 distinguishes process exhaust from
 the gas fuel, and Table S8 reports particulate concentration in that
 exhaust. Neither describes refinery gas or an energy content. The
 workbook's negative 1,019.3145 MJ would instead request combustion of
-refinery waste gas. BrightPath now flags this exact row during both
-the archive audit and migration. It keeps the quantity, the fuel
-purchase and the wastewater exchange unchanged. Establish the exhaust
-volume or mass basis and the actual particle-control service before
-creating a treatment link.
-`Zhang et al., Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+refinery waste gas. The reported particulate score is reproduced to
+rounding by multiplying the exhaust table quantity of 20.5 by the
+concentration difference of 75 mg/m³. The score does not establish the
+gas reference conditions. Pangang reports dry filtration across the
+site's oxide and alloy outlets together. The specific exhaust volume,
+particle removal and abatement inputs are still needed. BrightPath flags
+the exchange during both the archive audit and migration.
+`Zhang et al., Equation S3 and Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`Pangang annual report, Xichang air emissions <https://www.pgvt.cn/oss/pgvt/2025-06-11/userfiles/2024%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A_1749623193843.pdf#page=51>`_,
 `RAWCLIC vanadium workbook, PR1_V2O5_CN_CaRoasting, rows 21–23 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_.
 
 The allocated Pangang crude-steel inventory (5010) uses the same
