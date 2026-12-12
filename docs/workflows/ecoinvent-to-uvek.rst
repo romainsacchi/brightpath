@@ -25471,13 +25471,23 @@ silicomanganese slag that the archive labels as sent to landfill.
 `RAWCLIC manganese workbook, PR2 row 25 and PR3 row 15 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
 
 The silicomanganese landfill row remains separate and blocked. The
-original study reports the residue mass, but its inventory table does
-not identify a landfill. The later Bell Bay management plan describes
-stockpiling and controlled reuse of silicomanganese slag. It does not
-establish the disposal split for the study period. Do not assume that
-all of that residue went to landfill or apply the ferromanganese
-stock helper to it.
+original study reports 1.049 kg of residue per kilogram of alloy and
+does not name a landfill. Bell Bay's FY20 and FY21 registers list
+slag under on-site stockpiles and list landfill waste separately. The
+registers both label the stockpile date as June 2020 but report 1.65
+and 1.87 million tonnes of slag, excluding separately listed jigging
+tailings. The difference exceeds either year's slag output. It cannot
+be used to infer annual withdrawals or a reuse rate. The reuse plan
+describes breaking, moving and stockpiling the cooled material.
+A model needs those operations, the stockpile's releases and a defined
+point at which the later reuse or disposal begins. The 11% manganese
+oxide content corresponds to about 85 g of manganese per kilogram of
+slag. This is a solid composition, so it cannot quantify emissions or
+justify a generic inert-landfill proxy. Keep the recorded residue mass
+and the separate ferromanganese slag input.
 `Bell Bay silicomanganese slag reuse plan, site history and reuse options <https://epa.tas.gov.au/Documents/TEMCO%20Slag%20Re-Use%20EMP%2015%20Oct%202021.PDF>`_.
+`Bell Bay FY20 and FY21 waste registers, Table 8 in both reports <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=23>`_.
+`Bell Bay closure plan, section 9.1.7 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=30>`_.
 
 The two furnace exchanges labelled as pitch remain blocked. They
 represent unbaked Söderberg electrode paste, not just its binder. TEMCO's

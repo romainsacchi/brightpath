@@ -9683,9 +9683,11 @@
       ],
       "archived_amount": -1.049,
       "archived_amount_sign": -1,
-      "basis": "The source reports the mass of outgoing silicomanganese slag, not EAF steel slag or a measured landfill split. The Bell Bay operator describes distinct slag and jigging tailings, onsite stockpiling and controlled reuse, with manganese relevant to receiving-site classification. The separately reported ferromanganese slag input is a different stream. Preserve the outgoing mass and sign, and establish the corresponding disposal or reuse split and receiving treatment before mapping. Do not infer emissions from reuse test concentrations.",
+      "basis": "The source reports the mass of outgoing silicomanganese slag. The Bell Bay FY20 and FY21 environmental reports record that slag under on-site stockpiles, separately from jigging tailings and from waste sent to landfill. The tables label different inventories with the same stockpile date, so their difference cannot establish a disposal or reuse share. The reuse plan also reports manganese concentrations above its local landfill screening threshold. Preserve the outgoing mass and sign, and establish a stockpile service with supported handling and release data and a defined downstream boundary. Do not substitute EAF steel slag, the separate ferromanganese slag feed, or generic inert disposal.",
       "evidence": [
         "https://www.sciencedirect.com/science/article/pii/S0959652612004179 (Haque and Norgate, Tables 4 and 5, separate Tasmanian sinter and furnace demand)",
+        "https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=23 (FY20 and FY21 Table 8, PDF pages 23 and 78, slag stockpiles and landfill reported separately)",
+        "https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=30 (2019 stockpile survey and operating description)",
         "https://epa.tas.gov.au/Documents/TEMCO%20Slag%20Re-Use%20EMP%2015%20Oct%202021.PDF#page=8 (sections 6 and 8, slag and tailings, environmental controls)",
         "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR3_SiMn_AU_Tasmania row 26)"
       ],
@@ -9696,6 +9698,7 @@
           "exchange_index": 17,
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_comment": null,
+          "runtime_code_aliases": ["clic-6184846d83ad4f6fa31c23554186283e"],
           "runtime_owner": {
             "code": "rawclic-reviewed-0363",
             "identity": [
