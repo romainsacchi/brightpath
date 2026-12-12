@@ -32296,6 +32296,58 @@ review of those stages and the feedstock emission assumptions.
 `PBL and TNO, Dordrecht chemical cluster, Figure 2 and Tables 4 and 5 <https://publications.tno.nl/publication/34638336/yLRT2Q/rodriguez-2021-decarbonisation.pdf#page=21>`_,
 `UNEP Technology and Economic Assessment Panel, September 2023, Table 3.4 <https://ozone.unep.org/system/files/documents/TEAP-MCTOC-response-to-decision%20XXXIV7-report-september2023.pdf#page=30>`_.
 
+The coproduct choice is a small sensitivity at the reported prices.
+Using the Dongyue affiliate's 2022–2024 purchase prices for TFE and
+hexafluoropropylene, and the nearby Feiyuan assessment's range for
+dilute hydrochloric acid, an economic allocation assigns 97.1–98.2%
+of the joint impacts to TFE. These prices approximate the value of
+the Dongyue design's outputs. The plant's actual transfer prices
+and acid sales are unverified.
+`Dongyue Future Hydrogen Energy Materials, prospectus, section on raw-material procurement <https://static.sse.com.cn/stock/disclosure/announcement/c/202506/002090_20250627_S12Z.pdf#page=166>`_,
+`Zibo Feiyuan, environmental assessment, coproduct acid market <https://epb.zibo.gov.cn/uploads/soft/170412/22-1F41210515I30.pdf#page=5>`_.
+
+The TFE-specific liquids account for about 51% of the shared
+incinerator inputs by mass. Assigning all of the mixed gas stream
+to TFE would raise that share to 64%. Applying these two shares to
+the incinerator's reported operating totals gives 0.018–0.023
+cubic metres of support gas and 0.72–0.91 g of fly ash per kilogram
+of TFE. This is a sensitivity for shared operation. A release
+estimate for hydrogen fluoride needs the fluorine in each waste
+stream, and the triple-effect evaporation and centralized treatment
+of monomer wash water still need coverage.
+`Dongyue monomer environmental assessment, Tables 3-51, 3-55 and 3-56 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf>`_.
+
+The main unresolved choice is the upstream HCFC-22 inventory. A
+separate Dongyue upgrade assessment gives 0.535 kg of hydrogen
+fluoride, 1.416 kg of trichloromethane, 0.48 kWh of electricity
+and 1.00 kg of steam per kilogram of HCFC-22. Using UVEK suppliers,
+its reported materials and utilities give a partial score of
+7.47 kg CO₂-equivalent per kilogram of HCFC-22, before direct
+releases, waste treatment and coproduct allocation. The full
+native UVEK supplier scores 47.42 kg. In the monomer screen
+with the lower electricity estimate, switching to the upgrade
+inputs gives about 17 or 22 kg CO₂-equivalent per kilogram of
+TFE if 0.01% or 1% of an assumed 20.5 g/kg of generated HFC-23
+reaches air. Applying the native UVEK direct HFC-23 rate to
+the same partial inventory raises the result to 68 kg. These
+are sensitivity cases. Dongyue's 2015 verification supports at
+least 99.99% destruction of the gas that entered the operating
+incinerator, and documents its fuel use. It does not establish
+how much HFC-23 reached air across the whole facility. The
+candidate stays unapproved pending that evidence or an explicitly
+scoped choice of representative feedstock.
+`Dongyue HCFC-22 upgrade assessment, Tables 2.5-2, 2.5-8 and 2.5-20 and section 2.5.7 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=9376148e53294e9facfb91169b5350c7.pdf>`_,
+`Dongyue 2015 HFC-23 destruction verification, Tables 23–25 <https://www.dongyuechem.com/UploadFiles/News/2017/11/59604c1b-224a-43d4-80ed-df219c4d575c.pdf#page=22>`_.
+
+HFC-23 can also be released during conversion of HCFC-22 to
+monomer. The published sensitivity range of 0.04–0.15% of feedstock
+would add 10.5–39.4 kg CO₂-equivalent per kilogram of TFE at the
+Dongyue feed rate. It describes an industry range rather than a
+plant measurement. The same study found that atmospheric estimates
+for eastern China exceed China's reported releases, so the plant
+screen needs a defensible basis for releases at both stages.
+`Adam et al., 2024, regional emissions and inventory methods <https://pmc.ncbi.nlm.nih.gov/articles/PMC11663144/#Sec9>`_.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
