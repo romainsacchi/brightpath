@@ -15825,14 +15825,15 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Aitik study reports a separate waste oil mass. The operator's later site report identifies oil recovery or reuse under R9. It does not establish the historical receiving facility, whether the archived waste had the same destination, or the treatment chain. Confirm the collection and recovery route for the study's reference period.",
+      "basis": "The primary Aitik inventory distinguishes spent oil from oily water, contaminated soil and filters. Dividing its separate waste-oil mass by its concentrate output reproduces the archived dose. Boliden reports sending the site's separately collected waste oil for R9 oil recovery in 2022. This supports a recovery boundary, but does not establish the historical receiver, transport, or where recyclable oil left the mine's treatment boundary. Keep the archived mass. The Swiss hazardous-waste incinerator used for other foregrounds does not recover oil.",
       "links": [
         {
           "consumer_id": 4504,
           "consumer_publication": 6705,
           "exchange_index": 16,
+          "runtime_code_aliases": ["rawclic-reviewed-0180"],
           "runtime_owner": {
-            "code": "rawclic-reviewed-0180",
+            "code": "clic-e6793592efae4a06a27a9414828bad73",
             "identity": [
               "mining and concentration of copper concentrate",
               "copper concentrate",
@@ -15842,12 +15843,14 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.001754488948024079
+          "archived_amount": -0.001754488948024079,
+          "archived_comment": null
         }
       ],
       "evidence": [
-        "https://doi.org/10.1007/s11367-021-02018-5 (Supplement SM-A, row 29)",
-        "https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf (Boliden Aitik, section 14.2)"
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A rows 6 and 28–32, waste oil and concentrate output)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro row 25)",
+        "https://visitgallivare.se/download/18.6c8035df1965c8cd2656b225/1745825031820/Bilaga%208.%20Milj%C3%B6rapport%202022.pdf#page=50 (Aitik environmental report, section 14.2, recovery operation R9)"
       ]
     },
     {
@@ -15864,8 +15867,9 @@
           "consumer_id": 4504,
           "consumer_publication": 6705,
           "exchange_index": 17,
+          "runtime_code_aliases": ["rawclic-reviewed-0180"],
           "runtime_owner": {
-            "code": "rawclic-reviewed-0180",
+            "code": "clic-e6793592efae4a06a27a9414828bad73",
             "identity": [
               "mining and concentration of copper concentrate",
               "copper concentrate",
@@ -15875,7 +15879,8 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -6.329856966756014e-05
+          "archived_amount": -6.329856966756014e-05,
+          "archived_comment": null
         }
       ],
       "evidence": [

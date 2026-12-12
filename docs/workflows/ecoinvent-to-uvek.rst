@@ -20527,6 +20527,29 @@ and a compatible supply.
 `RAWCLIC copper workbook, PR13_Cu_SE_Pyro rows 9–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Boliden Aitik environmental report, section 8.1.3 <https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf>`_.
 
+The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
+kilogram of concentrate to external treatment. The primary inventory
+records oily water, filters and contaminated soil separately. Boliden
+reports sending 553 tonnes of oil for R9 recovery in 2022. Keep the
+archived dose and require an oil recovery service for this exchange.
+The Swiss incinerator used elsewhere does not recover oil. The site
+report does not identify the historical receiver or where the mine's
+treatment responsibility ended. A Scandinavian shipment approval
+identifies Kalundborg as one regional recovery option. It does not
+document an Aitik shipment. The refinery reports a base-oil yield of
+60–65%. The JRC solvent-extraction inventory gives ranges of 0.01–0.1 kWh
+of electricity and 0.1–1 kWh of purchased heat per kilogram of used oil.
+It also includes chemicals, wastewater and hazardous residues. These ranges
+can bound a recovery model. They do not establish the plant's mass balance
+or the portion of treatment to assign to the mine, so the link stays open.
+The runtime applies the existing used-oil and sludge holds to the published
+activity code as well as the code used in the archive audit.
+`Sanjuan-Delmás et al., SM-A rows 6 and 28–32 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
+`Boliden Aitik environmental report, section 14.2 <https://visitgallivare.se/download/18.6c8035df1965c8cd2656b225/1745825031820/Bilaga%208.%20Milj%C3%B6rapport%202022.pdf#page=50>`_,
+`Nordic waste shipment notification NO 502034 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=0&companyID=28092&documentID=865341&documentType=T&epslanguage=en#page=1>`_,
+`Danish Industry, Kalundborg regeneration case <https://www.danskindustri.dk/politik-og-analyser/di-mener/miljoenergi/cirkular-okonomi/cirkularitetcases/avista-genraffinering-af-spildolie-til-ny-smoreolie2/>`_,
+`JRC waste oil management, Table A1-1, solvent extraction <https://www.eeuropa.org/uploads/2/9/5/2/29520055/jrc133752_01.pdf#page=87>`_.
+
 The rest-of-world primary sodium chloride powder and brine producers
 can use their corresponding native European plant-gate suppliers.
 Their source models share the same electricity and heat totals with

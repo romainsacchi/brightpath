@@ -4522,6 +4522,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [8, 9, 10, 11, 12],
             ["PA-14 F 30%", "Bulab 7099", "five-product flocculant blend", "Magnafloc LT 7990", "cassava starch"],
         ),
+        (4504, 6705, [7, 16, 17], ["no NaCl concentration", "R9 oil recovery", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
         (4576, 6777, [13], ["upstream energy input"]),
         (
@@ -4650,10 +4651,11 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4511, 4537, 4591, 4597, 4625, 4727, 5003}:
+    if consumer_id in {4194, 4276, 4504, 4511, 4537, 4591, 4597, 4625, 4727, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
+            4504: "rawclic-reviewed-0180",
             4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
             4537: "clic-1db805fcd1be4336a0b3bf918858255d",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
@@ -4664,15 +4666,18 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         }[consumer_id]
         runtime = {**data[0], "code": alias}
         alias_exchanges = [
-            exchange
+            (exchange, link)
             for exchange, (_, _, link) in zip(exchanges, rows, strict=True)
             if alias in link.get("runtime_code_aliases", ())
         ]
         assert len(alias_exchanges) == (1 if consumer_id == 4537 else len(rows))
         assert len(reviewed_clic_exchange_blockers([runtime], source)) == len(alias_exchanges)
-        for exchange in alias_exchanges:
-            for changed in ({**exchange, "amount": exchange["amount"] / 2}, {**exchange, "comment": "Revised basis"}):
-                assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [changed]}], source)
+        for exchange, link in alias_exchanges:
+            changed_amount = {**exchange, "amount": exchange["amount"] / 2}
+            assert not reviewed_clic_exchange_blockers([{**runtime, "exchanges": [changed_amount]}], source)
+            if "archived_comment" in link:
+                changed_comment = {**exchange, "comment": "Revised basis"}
+                assert not reviewed_clic_exchange_blockers([{**runtime, "exchanges": [changed_comment]}], source)
     if consumer_id == 4591:
         for exchange in exchanges:
             assert exchange["amount"] < 0
