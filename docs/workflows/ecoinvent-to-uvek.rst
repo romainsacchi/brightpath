@@ -13206,12 +13206,24 @@ the other indicators changes by less than 1%. This comparison excludes
 direct emissions and the other wastes.
 
 Bai et al. give 160 kg of industrial hazardous waste per tonne of anode
-plate without a waste composition or treatment assigned to that row.
-The Zhejiang permit distinguishes external slag recovery from baghouse
-dust, most of which returns to the furnace. In 2021 the plant sent
-3 tonnes of surplus dust to a licensed handler and did not specify
-the handler's final treatment. This comparison cannot identify the
-archived waste or substantiate its underground-disposal link.
+plate. Their methods describe hazardous-waste incineration as a
+background service distinct from domestic landfill and mineral-residue
+stacking. Their primary-route table uses the same waste category with
+the Chinese process-based database. A separate study by the same
+research team documents that database's industrial hazardous-waste
+incineration inventory. BrightPath uses Swiss hazardous-waste
+incineration for the exact anode-plate demand at medium confidence.
+The native model starts at the plant gate and assumes 25% water.
+It preserves the waste mass and converts the sign once.
+
+The actual waste composition and receiver remain unknown. The
+Zhejiang permit distinguishes external slag recovery from baghouse
+dust, most of which returns to the furnace. The permit does not
+determine whether either stream accounts for the 160 kg recorded
+by Bai et al. The mapping follows the treatment class in the study's
+methods and keeps the separate municipal waste and wastewater.
+`Bai et al., methods, Table 1 and Section 4.3 <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`Zhang et al., Chinese process-based background services <https://doi.org/10.1016/j.jenvman.2019.110062>`_,
 `Bai et al., primary nickel inventories, including Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
 `RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Zhejiang nickel-scrap plant assessment, Tables 3.1-14, 3.1-16, 4.3-1 and 4.3-6 and Figure 3.1-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3024/site/attach/0/b8cf8aa5b40f476bb8cb4d7c98fc7184.pdf>`_.

@@ -6577,11 +6577,15 @@ def test_titanium_pigment_freight_preserves_the_original_tonne_kilometres(code, 
 
 
 @pytest.mark.parametrize(
-    "code, amount",
-    [("rawclic-reviewed-0643", -4.94e-6), ("rawclic-reviewed-0646", -0.00014)],
-    ids=["sulfate-route", "chloride-route"],
+    "code, amount, target",
+    [
+        ("rawclic-reviewed-0643", -4.94e-6, "Disposal, hazardous waste, 0% water, to underground deposit"),
+        ("rawclic-reviewed-0646", -0.00014, "Disposal, hazardous waste, 0% water, to underground deposit"),
+        ("rawclic-reviewed-0407", -0.16, "Disposal, hazardous waste, 25% water, to hazardous waste incineration"),
+    ],
+    ids=["titanium-sulfate", "titanium-chloride", "nickel-anode-plate"],
 )
-def test_titanium_pigment_underground_waste_preserves_the_disposal_service(code, amount):
+def test_reviewed_hazardous_waste_uses_the_intended_disposal_service(code, amount, target):
     rule_id = "bp-aa056a9baa1ba455"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium"
@@ -6605,7 +6609,7 @@ def test_titanium_pigment_underground_waste_preserves_the_disposal_service(code,
     (converted,) = result.value.data
     assert len(converted["exchanges"]) == 2
     treatment = converted["exchanges"][1]
-    assert treatment["name"] == "Disposal, hazardous waste, 0% water, to underground deposit"
+    assert treatment["name"] == target
     assert treatment["amount"] == -amount
     assert document.data[0]["exchanges"][1] == waste
 
