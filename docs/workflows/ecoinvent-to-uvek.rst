@@ -15259,6 +15259,22 @@ loss or add a second full resin-production process upstream of the binder.
 `US EPA, 2024 Augusta inspection report, Sulfone Process observations <https://www.epa.gov/system/files/documents/2024-11/solvay-inspection-report.pdf>`_,
 `Solvay, Augusta DCDPS expansion <https://www.solvay.com/en/press-release/solvay-expands-its-us-based-sulfone-polymers-business>`_.
 
+The US EPA's 1988 production and feed totals imply about 0.79 kg of
+monochlorobenzene per kilogram of sulfone monomer. This is close to
+the theoretical minimum of 0.78 kg. A more recent laboratory
+example charges 1.70 kg per kilogram of isolated product. That is a
+gross charge and does not establish fresh material demand or an air
+release. UVEK has separate plant-gate supplies for monochlorobenzene
+and sulfur trioxide. A published example for a different oxidation
+route gives 0.465 MJ of steam per kilogram of monomer for one solvent
+recovery operation. It excludes the rest of the plant's utilities.
+These sources provide checks on a future helper. The monomer still
+needs a single consistent production balance, including solvent
+makeup, plant utilities and treatment of process residues.
+`US EPA, chlorobenzene source assessment, sections 5.4.1–5.4.2 <https://www.epa.gov/sites/default/files/2020-11/documents/chlorbnz.pdf#page=62>`_,
+`Chinese patent CN116715611B, example 1 <https://patents.google.com/patent/CN116715611B/zh>`_,
+`US patent application US20220289674, example 2 <https://patents.justia.com/patent/20220289674>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
