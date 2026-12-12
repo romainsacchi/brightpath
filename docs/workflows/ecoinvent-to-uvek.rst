@@ -21429,7 +21429,19 @@ oxide flux separately, but does not establish commercial litharge
 grade, mass purity, or whether the material was purchased or recovered
 on-site. Do not introduce external production into all six allocations
 until that boundary is established.
+
+The original workbook describes the flux as a primary-copper input and
+uses a German lead-metal proxy in its GaBi model. The ecoinvent model
+uses a generic inorganic chemical. Neither model identifies the original
+supply route. A same-site industrial trial confirms that the slag-fuming
+plant collects a mixed zinc and lead oxide. The trial does not trace
+that material to the flux input. All six RAWCLIC allocations give the
+flux-to-iron-sulfate ratio as 0.004132 kg/kg, while the source workbook
+lists these inputs under different allocation headings. These matches
+identify the archived rows. They leave the oxide supply boundary open
+and give no basis to rescale the recorded masses.
 `Sanjuan-Delmás et al., SM-B row 65 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`Lotfian et al., industrial trial, section 2.2.1 and Figure 4 <https://doi.org/10.3390/app9204224>`_,
 `EU chemical sector reference, sections 7.6.3.1–7.6.3.2 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf#page=459>`_,
 `CLIC 3806, lead oxide production for power modules <https://clic.psi.ch/datasets/lead-oxide-production-for-power-modules/>`_,
 `Rönnskär permit history, section 2.1.3 <https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf#page=73>`_,

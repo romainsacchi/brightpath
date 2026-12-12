@@ -12520,7 +12520,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The original Rönnskär smelter inventory calls this an input of lead oxide flux. The RAWCLIC workbook uses the generic inorganic basket instead. The original model used a primary-lead proxy, which does not establish the oxide grade or its manufacture. Keep this blocked until an oxide supply and basis can be verified.",
+      "basis": "The original Rönnskär smelter inventory identifies lead oxide flux as a primary-copper input. Its GaBi model uses German lead metal and its ecoinvent model uses a generic chemical. Neither proxy establishes the oxide grade or supply route. An industrial trial at the same smelter documents recovery of mixed zinc and lead oxides from slag, but does not trace the flux to that stream. The RAWCLIC amounts follow a common allocation pattern across all six products. Keep the published amounts and confirm whether the flux was purchased or recovered onsite before selecting an oxide supplier.",
       "links": [
         {
           "consumer_id": 4505,
@@ -12627,7 +12627,8 @@
       ],
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-B, row 65)",
-        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, row 80)",
+        "https://zenodo.org/records/15075067 (same Rönnskär suppliers in all six RAWCLIC metal workbooks, rows 80 and 85)",
+        "https://doi.org/10.3390/app9204224 (same-site industrial trial, section 2.2.1 and Figure 4, recovery of mixed zinc and lead oxides)",
         "https://zenodo.org/records/24278693 (six Rönnskär CLIC records and exact published exchange masses)"
       ]
     },
