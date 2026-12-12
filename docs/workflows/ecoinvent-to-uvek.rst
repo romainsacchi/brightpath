@@ -20470,9 +20470,9 @@ The Gansu nickel leaching and electrowinning inventory (4722) uses the same
 archived surfactant label for sodium dodecyl sulfate. The reproduced
 production inventory names the compound, and its dose matches the
 workbook on the same scaling as the acid, carbonate and other reagents.
-The audit restores the sodium alkyl sulfate class and uses native European
-fatty alcohol sulfate as a production proxy. The native mix uses several
-feedstocks and ends at the plant gate. The primary inventory gives no
+Both the audit and Premise restore the sodium alkyl sulfate class and
+use native European fatty alcohol sulfate as a production proxy. The
+native mix uses several feedstocks and ends at the plant gate. The primary inventory gives no
 solution concentration. The separate unspecified extractant reuses
 native generic organic chemical production. The naphtha purchase reuses
 native European naphtha at regional storage, which includes distribution.

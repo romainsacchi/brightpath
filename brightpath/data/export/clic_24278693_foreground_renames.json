@@ -4307,7 +4307,21 @@
           "consumer_id": 4722,
           "consumer_publication": 6923,
           "exchange_index": 44,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0398",
+            "identity": [
+              "nickel production, in gansu, china, through lem",
+              "nickel, class 1",
+              "CN-GS",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
           "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "Source stage: Ni_LCIs_BW_Final_v2.xlsx / PR7_Ni_CN_LEM / activity row 97; previous merged Inventory row 9936. Contribution per 1 kg nickel, class 1: original amount 0.0004580446049410134 x existing route multiplier 1 = 0.0004580446049410134. Source pedigree retained.",
+          "runtime_code_aliases": [
+            "clic-991238aee608402aacbbf38bd8146ef5"
+          ],
           "supplier_identity": [
             "market for alkyl sulphate (C12-14)",
             "alkyl sulphate (C12-14)",
