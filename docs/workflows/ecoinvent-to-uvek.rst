@@ -15310,6 +15310,22 @@ makeup, plant utilities and treatment of process residues.
 `Chinese patent CN116715611B, example 1 <https://patents.google.com/patent/CN116715611B/zh>`_,
 `US patent application US20220289674, example 2 <https://patents.justia.com/patent/20220289674>`_.
 
+The Shandong Kaisheng assessment for a later project reproduces the
+monomer line's design releases. At its design capacity of 1,000 tonnes
+per year, the reported figures correspond to 0.708 g of chlorobenzene
+to air, approximately 9.4 litres of wastewater sent for treatment
+and 0.194 kg of hazardous waste sent off-site per kg of monomer.
+The report gives the organic loading before and after municipal
+treatment. Those figures describe the same effluent at different
+points, so they cannot both be counted as releases to a river. It
+gives neither the hazardous-waste composition nor its final treatment.
+Its boiler, cooling and power figures describe shared equipment.
+The report also identifies recovered hydrochloric acid as a coproduct
+without giving its yield. The figures can now constrain a Shandong
+monomer scenario, once the fresh inputs, utilities and coproduct
+allocation are known. The binder mapping remains open.
+`Shandong Kaisheng environmental assessment, section 2.4.7, Tables 2-62 and 2-63 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_659ba6ba0a4ce58929e76426_bfc6e2ee826a31a993f8993d9be85e14.pdf#page=66>`_.
+
 The dry EW1100 membrane engineering reference (3648) records a
 nominal average wastewater service for its chemical workup. UVEK's
 Swiss class 3 average sewage model supplies the same generic service
