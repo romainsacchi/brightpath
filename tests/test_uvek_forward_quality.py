@@ -12803,7 +12803,7 @@ def test_waste_graphs_with_licensed_releases_do_not_generate_helpers(rule_id):
 def test_retired_waste_graph_runs_only_the_independently_reviewed_native_alternative(rule_id):
     supplier = rule(rule_id)["source"]
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    alternative = decision["native_alternative"]
+    alternative = uvek_quality.reviewed_native_alternatives(decision)[0]
     owner = alternative["foregrounds"][0]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     exchange = {**supplier, "type": "technosphere", "amount": -3}
@@ -17670,6 +17670,8 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-cbe67b9871248db6", "3.12", 1, id="genesis-2040-pem-battery-electronics"),
         pytest.param("bp-70c0f1e1bcc8e6a1", "3.12", 1, id="genesis-2040-turbine-battery-casing-residue"),
         pytest.param("bp-70c0f1e1bcc8e6a1", "3.12", 2, id="genesis-2040-pem-battery-casing-residue"),
+        pytest.param("bp-70c0f1e1bcc8e6a1", "3.12", 3, id="genesis-2050-pem-battery-casing-and-compressor"),
+        pytest.param("bp-70c0f1e1bcc8e6a1", "3.12", 4, id="genesis-2050-sofc-battery-casing-and-compressor"),
         pytest.param("bp-5df95a4dc7805fe3", "3.10", 0, id="zhangjiagang-active-peroxide"),
     ],
 )

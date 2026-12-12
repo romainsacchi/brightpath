@@ -2708,6 +2708,15 @@ native inventories use their own operating and residue assumptions.
 `Thonemann et al., GENESIS 2040 GT-bat and PEMFC-bat base workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2040>`_,
 `Published CLIC archive, records 4275 and 4282 <https://zenodo.org/records/24278693>`_.
 
+The 2050 PEM and solid-oxide fuel-cell powerplants (4299 and 4313)
+use the same landfill proxy for their lithium–air pack's casing and
+compressor residues. The two streams total 30.27634 kg per pack.
+The respective pack multipliers reproduce 201.84227 and 204.53350 kg
+in the archive. Both exchanges reuse the Swiss landfill and retain
+the separate metal recovery and electronics treatment.
+`Thonemann et al., GENESIS 2050 PEMFC-bat and SOFC-bat base workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2050>`_,
+`Published CLIC archive, records 4299 and 4313 <https://zenodo.org/records/24278693>`_.
+
 The three fuel-cell aircraft retirements reuse the European electronics
 treatment and Swedish copper-converter proxy for their documented waste
 streams. They also use the native German dry hazardous-waste deposit for
