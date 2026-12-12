@@ -4552,6 +4552,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4951, 7152, [3], ["displaced supplier or mix"]),
         (4976, 7177, [10], ["outgoing mineral-separation wastewater"]),
         (4977, 7178, [10], ["outgoing mineral-separation wastewater"]),
+        (4982, 7183, [4], ["reported direct discharge"]),
+        (4983, 7184, [21], ["Confirm that final route and waste acceptance"]),
         (4405, 6606, [13, 14], ["boron-bearing residues", "mineral concentrator sludge"]),
         (
             4496,

@@ -21710,7 +21710,7 @@ treatment output stay open. The reconstruction labels the smaller
 quantity as sewage sludge. Both need a confirmed receiving boundary and
 the volume and direct water releases remain unchanged.
 `Zhang et al., manganese inventory reproduced in NRC Canada Table 32 <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
-`Abdelbaky, Appendix A.1, Table C.1 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183>`_.
+`Abdelbaky, Appendix A.1, Table C.1, wastewater exchanges <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183>`_.
 
 An elemental selenium helper would omit oxidation and finishing. A
 public peroxide-route example gives a product yield and a selenium
@@ -37398,6 +37398,31 @@ varying the concentration assumption. This does not include foreground
 emissions or wastes. It does not change the separate ammonium-salt link.
 `RAWCLIC tungsten workbook, PR1_WC_CN row 57 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
 `Furberg et al., Table S18, Chinese hydrometallurgy <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
+
+Table S18 reports 0.096 m³ of wastewater treatment per kilogram of
+powder for the combined Chinese ammonium paratungstate and powder
+production stages (4983). BrightPath routes that volume to the UVEK
+class 2 treatment service. The Swiss proxy uses its own influent and
+sludge assumptions. Site-specific removal of metals and reagents is
+unspecified. The separate 0.81 kg hazardous residue stays open pending
+evidence for the workbook's choice of underground disposal. The mining
+inventory (4982) also stays open. Its wastewater row scales to about
+0.255 m³ per kilogram of powder, close to the reported direct discharge
+of 250 kg of water. The source gives a separate 0.096 m³ treatment load.
+Keep the two mining streams distinct until their receiving routes and
+the workbook's volume can be checked.
+`Furberg et al., Table S18, Chinese mining and powder production <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
+`RAWCLIC tungsten workbook, PR1_WC_CN rows 13 and 65–68 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
+The Chinese and North American CLIC powder inventories (4984 and 4989)
+cover ore concentration and subsequent powder production. Both still
+depend on foregrounds with unresolved inputs. The separately published
+US refining step (4988) converts, but it covers only the final stage.
+The manganese inventory (4682) purchases powder. Its reported dose is
+1.3 g per tonne of manganese metal. A replacement for that purchase
+needs a complete powder supply, including the upstream tungsten stages.
+`NRC Canada, Table 32, manganese extraction <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
+`Published CLIC archive, records 4682, 4984, 4988 and 4989 <https://zenodo.org/records/24278693>`_.
 
 The Colombian 3.12 tap-water market now uses a focused helper. The
 native Colombian UVEK water inventory already includes treatment,

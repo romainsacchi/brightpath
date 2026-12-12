@@ -6826,6 +6826,80 @@
   ],
   "open_supplier_intent_reviews": [
     {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The Chinese mining source reports a 0.096 cubic metre treatment load and separately lists 250 kg of direct water discharge per kilogram of powder. Scaling the workbook treatment row by its concentrate demand gives about 0.255 cubic metres per kilogram of powder. Its amount is closer to the reported direct discharge on a water-density basis. The workbook does not establish which stream it represents. Confirm the discharge and treatment volumes before choosing a receiving service.",
+      "links": [
+        {
+          "consumer_id": 4982,
+          "consumer_publication": 7183,
+          "exchange_index": 4,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.1355531914893617,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0658",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-484dd0215b47427b8fc03cd8fbdb9b28"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28 (Furberg et al., Table S18)",
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 13)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for underground deposit",
+        "hazardous waste, for underground deposit",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Table S18 confirms a combined hazardous-waste output from APT and powder production at this mass. It does not identify its composition, conditioning or final disposal. The workbook assigns underground deposit as a proxy. Confirm that final route and waste acceptance before approving the native deposit.",
+      "links": [
+        {
+          "consumer_id": 4983,
+          "consumer_publication": 7184,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.81,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0659",
+            "identity": [
+              "tungsten carbide production and refining, powder",
+              "tungsten carbide powder",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-0ff69e911ff8418fa6a8aab0c2b1df06"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=29 (Furberg et al., Table S18)",
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 68)"
+      ]
+    },
+    {
       "basis": "The published source table identifies this row as a secondary sedimentation outlet. The table reports an output from an existing settling step. Confirm whether it receives polishing or goes to final discharge and match the separately reported water releases.",
       "evidence": [
         "https://doi.org/10.1016/j.jclepro.2019.119951 (Zhang et al., electrolytic manganese inventory)",
