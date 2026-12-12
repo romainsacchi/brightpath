@@ -7356,6 +7356,123 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for anode slime from electrorefining of copper, anode",
+        "anode slime from electrorefining of copper, anode",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "These already allocated inputs feed a route recovering gold, selenium, silver and copper telluride. The parallel public process supports a raw slime feed and the workbook scaling for silver, selenium and telluride, with an unresolved difference in the gold output basis. UVEK has a global primary copper anode slime, but its resource-accounting flows do not specify the composition of the delivered slime. Confirm the native supplier grade and the applicable recovery balance before linking these exact purchases. Preserve the archived allocated amounts and the separate contained-tellurium conversion.",
+      "links": [
+        {
+          "consumer_id": 4542,
+          "consumer_publication": 6743,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 451.4027022642958,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0218",
+            "identity": [
+              "gold production, through copper anode slime processing",
+              "gold, refined",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-ea511ed22132437a919225dad7bd19ed"
+          ]
+        },
+        {
+          "consumer_id": 4926,
+          "consumer_publication": 7127,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.2342724501396617,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0602",
+            "identity": [
+              "selenium production, copper, in china",
+              "selenium, refined",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-5748cb92d7a342c291e0ff0470edeeb9"
+          ]
+        },
+        {
+          "consumer_id": 4941,
+          "consumer_publication": 7142,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 5.857944267573322,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0617",
+            "identity": [
+              "silver production, through copper anode slime processing, in china",
+              "silver, refined",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-2a5bbcb2b52f48feb3584d2e2d51c12a"
+          ]
+        },
+        {
+          "consumer_id": 4957,
+          "consumer_publication": 7158,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.5863783647840938,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0633",
+            "identity": [
+              "tellurium production, from copper anode slime processing, in china",
+              "copper telluride",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-a92c85662a29415b81d2b2d9e7ad0438"
+          ]
+        },
+        {
+          "consumer_id": 4958,
+          "consumer_publication": 7159,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.8781889146570558,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0634",
+            "identity": [
+              "tellurium supply, from copper anode slime processing, in china, per kilogram of contained tellurium",
+              "tellurium, contained in copper telluride",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-29ba41cbc1c54047ab83e6d722939cbd"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067 (RAWCLIC gold, selenium, silver and tellurium workbooks)",
+        "https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde@01.01.001/exchanges (unallocated input and recovered outputs)",
+        "https://doi.org/10.1016/j.resconrec.2023.106875 (underlying Chinese copper waste recovery study)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for waste mineral oil",
         "waste mineral oil",
         "Europe without Switzerland",

@@ -4763,6 +4763,11 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4925, 7126, [10], ["Confirm the exact stage"]),
         (4940, 7141, [10], ["Confirm the exact stage"]),
         (4956, 7157, [10], ["Confirm the exact stage"]),
+        (4542, 6743, [2], ["Confirm the native supplier grade"]),
+        (4926, 7127, [2], ["Confirm the native supplier grade"]),
+        (4941, 7142, [2], ["Confirm the native supplier grade"]),
+        (4957, 7158, [2], ["Confirm the native supplier grade"]),
+        (4958, 7159, [2], ["Confirm the native supplier grade"]),
         (4501, 6702, [13], ["factor-of-1,000 discrepancy"]),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
         (

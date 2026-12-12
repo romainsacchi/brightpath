@@ -25989,6 +25989,23 @@ No helper can recover the missing assay from those accounting terms.
 `Paschalidou et al., section 2.1, raw anode slime <https://doi.org/10.3390/su18126273>`_,
 `Chinese tellurium CLIC record, 16 November 2026 screening <https://clic.psi.ch/datasets/tellurium-production-from-copper-anode-slime-processing-in-china/>`_.
 
+The public TianGong recovery process reports 37.9 kg silver, 45.53 kg
+selenium and 22.98 kg copper telluride per tonne of raw slime. On the
+workbook's contained-tellurium basis, the last output includes about
+15.34 kg tellurium. These recovered amounts help screen a proposed
+feed grade. Multiply each output by the corresponding allocated slime
+input per kilogram of product and divide by the tonne of slime. The
+resulting shares round to the workbook's 22.2%, 1.1% and 1.3% for
+silver, selenium and copper telluride. The reported 1.6 kg gold instead
+implies 72.2%, compared with 75.4% in the workbook. A gold output of
+about 1.67 kg would reconcile the stated share and give coproduct
+ratios consistent with the rounded figures in the workbook comment.
+This is an inferred reconciliation. The archived amounts remain in
+place while the gold basis and grade of the UVEK feed are confirmed.
+`TianGong copper anode slime recovery, batch inputs and outputs <https://www.tiangong.earth/en/process/a99caf49-b8a6-4203-aaf6-1593a591dfde@01.01.001/exchanges>`_,
+`Zhang et al., life cycle assessment of copper waste recovery <https://doi.org/10.1016/j.resconrec.2023.106875>`_,
+`RAWCLIC author workbooks, rows 6 and 33, and tellurium row 45 <https://zenodo.org/records/15075067>`_.
+
 The Swedish and rest-of-world markets for anode slime from electronic
 scrap are a separate case. Each passes through one kilogram from a
 single secondary copper refinery, with no freight or losses. They now
