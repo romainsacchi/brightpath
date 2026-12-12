@@ -11318,9 +11318,16 @@ display precision. The earlier published inventory identifies
 iron(II) chloride as a separate input from iron(III) chloride.
 Keep the iron(II) supply blocked pending a source for that substance.
 The earlier inventory also confirms 2.997 litres of average
-wastewater and lists inert waste. It does not establish which
-treatment best represents the wastewater or explain the two municipal
-waste streams in the current record.
+wastewater. BrightPath preserves that volume and uses the native
+Swiss class 3 sewer and treatment model for the generic service.
+Per cubic metre, its EF 3.1 climate score is about 8% lower, its
+freshwater ecotoxicity score 33% lower and its water-use score 59%
+higher than the European market. The source does not document the
+effluent composition or a site-specific treatment route. Its
+0.05068 kg inert-waste mass is half the first municipal waste mass in
+CLIC. It has no corresponding entry for the second 1.4227 kg stream.
+Both CLIC solid-waste exchanges stay blocked pending confirmation of
+their amounts and treatment routes.
 `CLIC NaPBA inventory, exchange scores <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`__,
 `Peters et al., NaPBA foreground inventory <https://zenodo.org/records/4742246>`__.
 
