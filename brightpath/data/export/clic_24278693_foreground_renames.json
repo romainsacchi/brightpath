@@ -7452,6 +7452,240 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "Europe without Switzerland",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The two largest wastewater rows total 44.125 litres per deposited cell. The study identifies deposition as a substantial cooling-water user. This volume alone does not establish which discharges the workbook represents. The same foreground separately links the recorded conditioned and used cooling-water exchanges, and that conditioned-water inventory already includes municipal wastewater treatment at its own boundary. Preserve both archived volumes pending evidence of their stream origins, destinations and whether they overlap the existing cooling service.",
+      "links": [
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 4,
+          "archived_database": null,
+          "archived_amount": -0.009813338257178996,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        },
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 13,
+          "archived_database": null,
+          "archived_amount": -0.03431166154683522,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite rows 338, 347 and 364–365)",
+        "https://zenodo.org/records/24278693 (record and publication 343)",
+        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=9 (Roffeis et al., perovskite manufacturing water and cooling)",
+        "https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5c1f14935 (CHEOPS D3.2, Table 2, earlier Oxford PV scenario)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "Europe without Switzerland",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The three smaller market rows total 0.102 litres per deposited cell. They appear in the workbook alongside precursor materials, steam and separate direct treatment rows, without a stream description, water balance or receiving operation. The earlier Oxford PV pilot identifies separate solvent-containing and lead-bearing liquids but does not assign those liquids to the deposition rows in this model. Preserve the three quantities and obtain the stream identities before choosing a treatment.",
+      "links": [
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 14,
+          "archived_database": null,
+          "archived_amount": -2.679377063195435e-05,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        },
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 19,
+          "archived_database": null,
+          "archived_amount": -2.685896278889332e-05,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        },
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 25,
+          "archived_database": null,
+          "archived_amount": -4.835267968503105e-05,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite rows 348–359)",
+        "https://zenodo.org/records/24278693 (record and publication 343)",
+        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=9 (Roffeis et al., perovskite manufacturing water and cooling)",
+        "https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5c1f14935 (CHEOPS D3.2, Table 2, earlier Oxford PV scenario)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "treatment of wastewater, average, wastewater treatment",
+        "wastewater, average",
+        "Europe without Switzerland",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The four direct treatment rows total 0.0839 millilitres per deposited cell at the printed scale. Their formulas divide by 1,000 before dividing by annual output, unlike the nearby market rows. The workbook gives neither the original numerator units nor a stream description or pretreatment basis. The published study distinguishes in-house treatment and municipal treatment without identifying these exact discharges. Preserve all four amounts until the units and receiving service are verified.",
+      "links": [
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 9,
+          "archived_database": null,
+          "archived_amount": -2.026356216724892e-09,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        },
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 12,
+          "archived_database": null,
+          "archived_amount": -2.7686141551105016e-08,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        },
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 18,
+          "archived_database": null,
+          "archived_amount": -2.4737817626937895e-08,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        },
+        {
+          "consumer_id": 343,
+          "consumer_publication": 343,
+          "exchange_index": 23,
+          "archived_database": null,
+          "archived_amount": -2.9406871146454715e-08,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+            "identity": [
+              "perovskite cell deposition",
+              "deposited perovskite cell",
+              "DE",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite rows 343, 346, 352 and 357)",
+        "https://zenodo.org/records/24278693 (record and publication 343)",
+        "https://www.helmholtz-berlin.de/pubbin/oai_publication?ID=108040&VT=1#page=9 (Roffeis et al., perovskite manufacturing water and cooling)",
+        "https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5c1f14935 (CHEOPS D3.2, Table 2, earlier Oxford PV scenario)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for basic oxygen furnace slag",
         "basic oxygen furnace slag",
         "RER",

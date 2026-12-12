@@ -19498,6 +19498,30 @@ their recorded amounts.
 `Alberola-Borràs, methylammonium iodide inventory, Table S20 <https://tesisenred.net/bitstream/handle/10803/673031/2021_Tesis_Alberola%20Borras_Jaume%20Adria.pdf?isAllowed=y&sequence=1#page=135>`_,
 `Hydrogen iodide production using gaseous hydrogen and iodine <https://patents.google.com/patent/WO2020247346A1/en>`_.
 
+The deposition inventory (343) has nine separate wastewater exchanges
+under two generic European suppliers. Rows 338 and 347 total 44.125
+litres per deposited cell, about 99.8% of the nine rows by volume.
+Applying the study's 73.3 wafer inputs per module as a scale check
+gives about 3.23 m³ per module. That is on the scale of its reported
+3.6 m³ of module-level cooling-water input. The two figures describe
+different flows. The workbook also records 10.32 litres of conditioned
+cooling water and 2.58 litres of used cooling water per deposited cell.
+Its conditioned-water supplier already includes municipal treatment at
+its own boundary. The two large wastewater rows need a documented origin
+and destination before adding any further treatment.
+
+The other three market rows total 0.102 litres per cell. The four direct
+treatment rows total 0.0839 millilitres per cell and have an extra
+division by 1,000 in their formulas. The source units of those numerators
+are unspecified. The earlier Oxford PV pilot report lists separate
+halogen-free solvent, halogenated solvent and lead-bearing solvent
+streams for external handling. Its factory-wide quantities do not trace
+the liquids in this deposition inventory. The CLIC audit and Premise
+flag all nine exact exchanges and preserve the archived volumes.
+`Premise perovskite workbook, PV-perovskite rows 338–365 and cooling-water activity X05 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`Roffeis et al., Table 2 and section 3.2 <https://d-nb.info/1265567972/34#page=8>`_,
+`CHEOPS final LCA, Table 2, Oxford PV pilot template <https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5c1f14935>`_.
+
 The three indium tin oxide sputtering stages (340, 341 and 346) use
 the European nanoscale powder for sputtering targets. The zinc oxide
 stage (345) uses the native generic powder. These links preserve the
