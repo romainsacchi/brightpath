@@ -11522,8 +11522,14 @@ higher than the European market. The source does not document the
 effluent composition or a site-specific treatment route. Its
 0.05068 kg inert-waste mass is half the first municipal waste mass in
 CLIC. It has no corresponding entry for the second 1.4227 kg stream.
-Both CLIC solid-waste exchanges stay blocked pending confirmation of
-their amounts and treatment routes.
+The three recorded chloride inputs could yield at most 0.810 kg of
+sodium chloride per kilogram of active material if all their chloride
+ended up in that one stream. The larger waste entry could include
+water or other solids, or the inventory could omit a chloride input.
+The audit and conversion report the iron(II) chloride and the two
+solid-waste rows individually. Their quantities stay as published
+while the ferrous supply grade and the waste composition and treatment
+are checked.
 `CLIC NaPBA inventory, exchange scores <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`__,
 `Peters et al., NaPBA foreground inventory <https://zenodo.org/records/4742246>`__.
 

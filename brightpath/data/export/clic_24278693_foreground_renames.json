@@ -7452,6 +7452,114 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for iron(II) chloride",
+        "iron(II) chloride",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The predecessor inventory confirms a separate iron(II) chloride purchase at the same mass as the CLIC version. The UVEK scores displayed for this CLIC row reproduce iron(III) chloride. Preserve the demand while establishing the required ferrous grade and finding a comparable supply route.",
+      "links": [
+        {
+          "consumer_id": 1328,
+          "consumer_publication": 1328,
+          "exchange_index": 6,
+          "archived_database": "ei_3.9.1_cutoff",
+          "archived_amount": 0.46508,
+          "runtime_owner": {
+            "source_version": "3.9",
+            "code": "ee6ad80382795f49fab0469e9737df4e",
+            "identity": [
+              "NaPBA active material production, for SIB battery",
+              "NaPBA active material",
+              "RER",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7eb719752b5544fe9f342a9c91adee71"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/ (published version 1328)",
+        "https://zenodo.org/records/4742246 (Peters et al., NaPBA precursor process bc8e61e6-9000-4bc3-924a-db72ded453e2)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for municipal solid waste",
+        "municipal solid waste",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The predecessor inventory describes 0.05068 kg of inert waste for disposal, approximately half the archived mass. Confirm the reason for the mass change and the waste classification and treatment before replacing the service. Preserve the archived amount.",
+      "links": [
+        {
+          "consumer_id": 1328,
+          "consumer_publication": 1328,
+          "exchange_index": 14,
+          "archived_database": "ei_3.9.1_cutoff",
+          "archived_amount": -0.101359403065677,
+          "runtime_owner": {
+            "source_version": "3.9",
+            "code": "ee6ad80382795f49fab0469e9737df4e",
+            "identity": [
+              "NaPBA active material production, for SIB battery",
+              "NaPBA active material",
+              "RER",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7eb719752b5544fe9f342a9c91adee71"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/ (published version 1328)",
+        "https://zenodo.org/records/4742246 (Peters et al., NaPBA precursor process bc8e61e6-9000-4bc3-924a-db72ded453e2)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for municipal solid waste",
+        "municipal solid waste",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The predecessor inventory has no corresponding stream. The archived hydrochloric acid and both iron chloride purchases supply at most 0.810 kg of sodium chloride equivalent per kilogram of cathode material, even if all their chloride ends up in this one stream. Confirm whether the 1.4227 kg is wet or mixed residue or whether a chloride input is missing. Preserve the recorded mass and verify the receiving treatment.",
+      "links": [
+        {
+          "consumer_id": 1328,
+          "consumer_publication": 1328,
+          "exchange_index": 15,
+          "archived_database": "ei_3.9.1_cutoff",
+          "archived_amount": -1.4227,
+          "runtime_owner": {
+            "source_version": "3.9",
+            "code": "ee6ad80382795f49fab0469e9737df4e",
+            "identity": [
+              "NaPBA active material production, for SIB battery",
+              "NaPBA active material",
+              "RER",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-7eb719752b5544fe9f342a9c91adee71"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/ (published version 1328)",
+        "https://zenodo.org/records/4742246 (Peters et al., NaPBA precursor process bc8e61e6-9000-4bc3-924a-db72ded453e2)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "Europe without Switzerland",
