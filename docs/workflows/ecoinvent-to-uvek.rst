@@ -17919,6 +17919,30 @@ inventory to avoid counting grid emissions twice. It also needs the
 active concentration or solution basis for the sodium hydroxide charge.
 `Gao et al., titanium sponge inventory, Table 2 and section 3.1 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_.
 
+The two titanium commodities inventories (4978 and 4979) now link their
+Kroll sponge purchases to one medium-confidence helper. It uses the
+already reviewed natural-rutile supply through chlorination, reduction,
+vacuum separation and internal magnesium and chlorine recovery. It uses
+20 kWh of Japanese electricity per kilogram of sponge. It ends at the
+sponge gate, before the ingot model's remelting step. The archived source
+uses a China-derived rest-of-world model. The proxy uses Australian
+rutile, a Japanese electricity supply and Swiss treatment of the
+modelled chloride-rich residues. Sponge-specific water, minor releases
+and consumables remain unquantified in the proxy. In the read-only EF 3.1
+screen, one kilogram of sponge scores 15.2 kg CO₂e with the helper and
+43.3 kg CO₂e with the original background supply. The water-use
+and non-renewable energy scores also fall. These differences affect
+comparisons based on the two titanium commodities inventories.
+
+The source sponge already uses tetrachloride upstream. The workbook's
+extra row buys 0.198 kg of tetrachloride alongside 0.05 kg of sponge in
+both records. The sponge supplier already accounts for almost exactly
+that tetrachloride amount per 0.05 kg. The separate exchange remains open
+while its role is checked. BrightPath keeps the archived quantities and
+the separate mineral-separation wastewater links.
+`RAWCLIC titanium workbook, PR4_Ilmenite&Rutile_RoW rows 109 and 112 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Toho Kroll plant, section 3.1 and Table 2 <https://doi.org/10.2473/shigentosozai1953.97.1122_854>`_.
+
 The Chinese titanium sponge inventory (4974) reuses the existing
 UVEK refinery coke and the finished graphite electrode helper. The workbook buys
 coke separately for high-titania slag production and chlorination,

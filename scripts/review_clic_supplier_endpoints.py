@@ -20656,6 +20656,12 @@ def reviewed_priority_materials():
     titanium = _reviewed_rutile_titanium_ingot()
     return {
         rule_identifier("ecoinvent-3.x-to-uvek-2025-technosphere", titanium["new_source"]): titanium,
+        "bp-8234ce1d9d219725": _reviewed_rutile_titanium_sponge(),
+        "bp-46b6ec54a7ac68a6": {
+            "replace_base_target": True,
+            "target": _native("Titanium dioxide at plant, sulphate process, at plant", "RER", "kilogram"),
+            "factor": 1,
+        },
         "bp-cfcab3636e7a220d": _reviewed_mined_solar_salt(),
         "bp-eaef795b21447963": _reviewed_retired_solar_salt(),
     }
@@ -21149,6 +21155,78 @@ def _reviewed_nmc811_cell_market():
     return review
 
 
+def _rutile_titanium_sponge_inputs(sponge_mass, additional_electricity=0):
+    """Build the common chlorination, reduction and recovery inventory on a sponge mass basis."""
+    rutile_per_sponge = (79.866 / 47.867) / (0.95 * 0.943)
+    materials = [
+        {**_native(name, location, unit), "type": "technosphere", "amount": amount}
+        for name, location, unit, amount in (
+            ("Rutile, 95% titanium dioxide, at plant", "AU", "kilogram", rutile_per_sponge * sponge_mass),
+            ("Electricity, medium voltage, at grid", "JP", "kilowatt hour", 20 * sponge_mass + additional_electricity),
+            ("Petroleum coke, at refinery", "RER", "kilogram", 0.33 * sponge_mass),
+            ("Chlorine, gaseous, membrane cell, at plant", "RER", "kilogram", 0.47 * sponge_mass),
+            ("Magnesium, at plant", "RER", "kilogram", 0.010 * sponge_mass),
+            (
+                "xx Disposal, residue from TiO2 prod. Cl, 56% water, to residual material landfill",
+                "CH",
+                "kilogram",
+                (0.33 / 0.44) * sponge_mass,
+            ),
+        )
+    ]
+    emissions = [
+        {"name": name, "type": "biosphere", "categories": ["air"], "unit": "kilogram", "amount": amount * sponge_mass}
+        for name, amount in (("Carbon dioxide, fossil", 0.75), ("Carbon monoxide, fossil", 0.27))
+    ]
+    return materials, emissions
+
+
+def _reviewed_rutile_titanium_sponge():
+    """Use the sponge stage of the reviewed natural-rutile process before remelting."""
+    reason = (
+        "The two titanium commodities inventories request positive kilograms of Kroll titanium sponge. "
+        "Use the existing public natural-rutile scenario through vacuum separation and internal magnesium "
+        "and chlorine recovery. Keep the raw material, net chemical makeup, 20 kWh of Japanese electricity, "
+        "chlorinator carbon emissions and modelled residue treatment per kilogram of sponge. The reported "
+        "carbon balance is before gas treatment. The proxy stops before ingot remelting. It uses Australian "
+        "natural rutile for the Japanese scenario and Swiss treatment for the modelled chloride-rich solids. "
+        "The source is a China-derived rest-of-world process. Its actual supply mix, minor stack releases and "
+        "sponge-specific consumables and water are not represented by this proxy. The source sponge includes "
+        "upstream tetrachloride. The foreground lists a separate tetrachloride exchange that needs its own review."
+    )
+    evidence = [
+        "https://zenodo.org/records/24278693 (CLIC 4978 and 4979, positive kilograms of Kroll sponge)",
+        "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR4_Ilmenite&Rutile_RoW rows 109 and 112)",
+        "https://doi.org/10.2473/shigentosozai1953.97.1122_854 (Toho, section 3.1 and Table 2)",
+        "https://circular-industries.net/download/2531/ (NIMS, pp. 37–39)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000PPMU.TXT (EPA, section 7.2.2, dry residue rate)",
+        "https://www.doka.ch/07_ResidualSlagLandfillsDoka2023.pdf (section 7, chloride-process residue proxy)",
+    ]
+    materials, emissions = _rutile_titanium_sponge_inputs(1)
+    return {
+        "new_source": {
+            "name": "titanium sponge production, from titanium tetrachloride",
+            "reference product": "titanium sponge",
+            "location": "RoW",
+            "unit": "kilogram",
+        },
+        "replace_in_place": True,
+        "target": {"recipe_ref": "clic-natural-rutile-titanium-sponge"},
+        "factor": 1,
+        "reason": reason,
+        "evidence": evidence,
+        "recipe": {
+            "name": "Titanium sponge, natural rutile Kroll route, at plant",
+            "reference product": "titanium sponge",
+            "location": "JP",
+            "unit": "kilogram",
+            "inputs": materials + emissions,
+            "rationale": reason,
+            "evidence": evidence,
+        },
+    }
+
+
 def _reviewed_rutile_titanium_ingot():
     """Represent bulk titanium with a public natural-rutile Kroll and remelting scenario."""
     reason = (
@@ -21172,37 +21250,16 @@ def _reviewed_rutile_titanium_ingot():
         "https://stacks.cdc.gov/view/cdc/206198/cdc_206198_DS1.pdf#page=155 (Bureau of Mines, Table 57)",
         "https://bjgx.baoji.gov.cn/zzzb/tzgg/202506/P020250619641784541793.pdf (Baoji, Tables 2-2 to 2-10)",
     ]
-    sponge_per_ingot = 1.017
-    rutile_per_sponge = (79.866 / 47.867) / (0.95 * 0.943)
+    sponge_materials, sponge_emissions = _rutile_titanium_sponge_inputs(1.017, additional_electricity=3.70)
     inputs = [
         {**_native(name, location, unit), "type": "technosphere", "amount": amount}
         for name, location, unit, amount in (
-            ("Rutile, 95% titanium dioxide, at plant", "AU", "kilogram", rutile_per_sponge * sponge_per_ingot),
-            ("Electricity, medium voltage, at grid", "JP", "kilowatt hour", 20 * sponge_per_ingot + 3.70),
-            ("Petroleum coke, at refinery", "RER", "kilogram", 0.33 * sponge_per_ingot),
-            ("Chlorine, gaseous, membrane cell, at plant", "RER", "kilogram", 0.47 * sponge_per_ingot),
-            ("Magnesium, at plant", "RER", "kilogram", 0.010 * sponge_per_ingot),
-            (
-                "xx Disposal, residue from TiO2 prod. Cl, 56% water, to residual material landfill",
-                "CH",
-                "kilogram",
-                (0.33 / 0.44) * sponge_per_ingot,
-            ),
             ("Argon, liquid, at plant", "RER", "kilogram", 0.000217),
             ("Tap water, at user", "RER", "kilogram", 4.06),
             ("Treatment, sewage, to wastewater treatment, class 2", "CH", "cubic meter", 0.00054),
         )
     ]
-    inputs.extend(
-        {
-            "name": name,
-            "type": "biosphere",
-            "categories": ["air"],
-            "unit": "kilogram",
-            "amount": amount * sponge_per_ingot,
-        }
-        for name, amount in (("Carbon dioxide, fossil", 0.75), ("Carbon monoxide, fossil", 0.27))
-    )
+    inputs = sponge_materials + inputs + sponge_emissions
     return {
         "new_source": {
             "name": "market for titanium",
