@@ -8619,6 +8619,37 @@ def test_bat4ever_indonesian_nickel_sulfate_preserves_water_and_solvent_waste(
     assert not rejected.succeeded and rejected.value is changed
 
 
+def test_colombian_gold_nitrate_uses_the_reviewed_nitrogen_mass():
+    rule_id = "bp-fefbd2522e1f8865"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    (code,) = approval["runtime_foreground_codes"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    amount = 692.9765392430171
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    dataset = {**identity, "code": code, "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    nitrate = converted["exchanges"][1]
+    assert nitrate["name"] == "Ammonium nitrate, as N, at regional storehouse"
+    assert nitrate["amount"] == pytest.approx(amount * 0.345)
+    assert original.data == [dataset]
+
+    for row in (
+        {**dataset, "code": "unreviewed-nitrate-use"},
+        {**dataset, "exchanges": [production, {**purchase, "amount": 2}]},
+    ):
+        unreviewed = original.replace(data=[row])
+        blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is unreviewed
+
+
 def test_graphite_ore_nitrate_maps_product_mass_to_nitrogen_mass():
     rule_id = "bp-472bde018c06b135"
     (owner,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
@@ -14899,16 +14930,29 @@ def test_clic_mdea_uses_public_solvent_recipe_only_for_reviewed_capture():
     )
 
 
-def test_alluvial_vegetation_handoff_preserves_mass_without_offsite_treatment():
+@pytest.mark.parametrize(
+    ("code", "archived_amount"),
+    [
+        ("rawclic-reviewed-0211", -68.80618120143433),
+        ("clic-46fdb4c1893e4f2ca38dcadd33f591e5", -68.80618120143433),
+        ("rawclic-reviewed-0213", -19.35114827065559),
+        ("clic-1db805fcd1be4336a0b3bf918858255d", -19.35114827065559),
+    ],
+)
+def test_gold_vegetation_handoff_preserves_mass_without_offsite_treatment(code, archived_amount):
     rule_id = "bp-d350370c737fa2ab"
-    (owner,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+    (owner,) = [
+        foreground
+        for foreground in uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+        if foreground["code"] == code
+    ]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     row = {
         **identity,
         "code": owner["code"],
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": -2},
+            {**rule(rule_id)["source"], "type": "technosphere", "amount": archived_amount},
         ],
     }
     source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
@@ -14921,8 +14965,8 @@ def test_alluvial_vegetation_handoff_preserves_mass_without_offsite_treatment():
     assert stock["brightpath_conversion"]["zero_burden"]
     assert [(edge["type"], edge["amount"]) for edge in stock["exchanges"]] == [("production", 1)]
     supply = parent["exchanges"][1]
-    assert (supply["amount"], supply["unit"], supply["input"][1]) == (2, "kilogram", stock["code"])
-    assert document.data == [row] and row["exchanges"][1]["amount"] == -2
+    assert (supply["amount"], supply["unit"], supply["input"][1]) == (-archived_amount, "kilogram", stock["code"])
+    assert document.data == [row] and row["exchanges"][1]["amount"] == archived_amount
 
     other = document.replace(data=[{**row, "code": "unreviewed-vegetation"}])
     rejected = execute_background_migration(other, TARGET, catalog, policy)
@@ -20024,7 +20068,7 @@ def test_rawclic_mapochs_restores_the_published_kiln_residue_treatment():
     assert not rejected.succeeded and rejected.value is other and not rejected.report.changes
 
 
-@pytest.mark.parametrize(("version", "expected_count"), [("3.10", 12), ("3.12", 4)])
+@pytest.mark.parametrize(("version", "expected_count"), [("3.10", 26), ("3.12", 4)])
 def test_clic_grid_uses_local_voltage_and_preserves_exact_purchase(version, expected_count):
     rule_id = "bp-45c9f9c3254ce0de"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
@@ -21564,7 +21608,20 @@ def test_ronnskar_polyacrylamide_maps_only_the_twelve_reviewed_purchases():
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium"
     alternatives = uvek_quality.reviewed_recipe_alternatives(decision)
-    approvals = [a for a in alternatives if a["recipe_id"] == "clic-tailings-polyacrylamide-powder"]
+    ronnskar_codes = {
+        "rawclic-reviewed-0181",
+        "rawclic-reviewed-0308",
+        "rawclic-reviewed-0599",
+        "rawclic-reviewed-0620",
+        "rawclic-reviewed-0635",
+        "rawclic-reviewed-0708",
+    }
+    approvals = [
+        alternative
+        for alternative in alternatives
+        if alternative["recipe_id"] == "clic-tailings-polyacrylamide-powder"
+        and alternative["foregrounds"][0]["code"] in ronnskar_codes
+    ]
     assert len(approvals) == 12
     fields = ("name", "reference product", "location", "unit")
     by_owner = {}

@@ -178,13 +178,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "a generic inorganic chemical basket. PAC likely refers to a polyaluminium chloride coagulant here. "
         "Confirm the abbreviation, grade and reference concentration before mapping it."
     ),
-    **dict.fromkeys(
-        ((rule, 4501) for rule in ("bp-aaad45c466e08242", "bp-6046387e041ea5c2", "bp-ba1de44d9cf37e65")),
-        "The Australian copper workbook puts the source's ore-basis flotation quantities on a concentrate "
-        "output. Norgate and Haque Table 2 gives 16.2 tonnes of ore per tonne of concentrate; SERENE rounds "
-        "that to 16. Keep this foreground quantity issue separate from supplier approval. The published "
-        "lime and xanthate labels also do not establish the exact commercial grades.",
-    ),
     ("bp-6046387e041ea5c2", 4521): (
         "Chen et al. Table 1 specifies xanthate without a salt, chain length or commercial grade. "
         "The mass reconciles with the archived proxy, but does not establish a sodium ethyl xanthate purchase."
@@ -200,8 +193,8 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "to that dose or treat either recorded mass as a measured commercial solution grade.",
     ),
     ("bp-6046387e041ea5c2", 4535): (
-        "Cano-Londoño et al. Table 1 identifies a potassium xanthate, not a sodium ethyl product. "
-        "The South African liquid helper is not an approved replacement for the original collector."
+        "Cano-Londoño's thesis Table 3-5 identifies potassium amyl xanthate and gives a different annual dose "
+        "than the process table. Verify the purchased grade and amount against a potassium amyl supply."
     ),
     ("bp-6046387e041ea5c2", 4986): (
         "Furberg et al. Table 4 identifies the separate amyl xanthate collector for the Canadian tungsten process. "

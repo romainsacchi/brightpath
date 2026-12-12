@@ -4427,21 +4427,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4925, 7126, [10], ["Confirm the exact stage"]),
         (4940, 7141, [10], ["Confirm the exact stage"]),
         (4956, 7157, [10], ["Confirm the exact stage"]),
-        (
-            4501,
-            6702,
-            [5, 6, 7, 8, 9, 10, 11, 13],
-            [
-                "ventilation electricity",
-                "dewatering electricity",
-                "crushing and grinding electricity",
-                "concentration electricity",
-                "grade used for pH control",
-                "for this collector",
-                "for this depressant",
-                "factor-of-1,000 discrepancy",
-            ],
-        ),
+        (4501, 6702, [13], ["factor-of-1,000 discrepancy"]),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
         (
             4539,
@@ -5206,6 +5192,91 @@ def test_perovskite_and_yanacocha_separate_purchases_survive_the_hub_route(rule_
     outside = audit.document([{**sample, "code": "unreviewed-supplier-use"}], context)
     blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
     assert not blocked.succeeded and blocked.value is outside
+
+
+def test_gold_flocculants_reuse_the_dry_polymer_and_keep_each_dose():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-656e502f8a1766b9"]
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    expected = {
+        "clic-46fdb4c1893e4f2ca38dcadd33f591e5": [16.08926492755344],
+        "clic-fa6db6a4da1d4aa394ff05a8c4101025": [9.61456282282866, 3.128382697232753],
+    }
+    owners = {}
+    for scope in audit.reviewed_recipe_alternatives(decision):
+        for code in scope.get("runtime_foreground_codes", {}).keys() & expected.keys():
+            (owner,) = scope["foregrounds"]
+            identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+            if code not in owners:
+                production = {**identity, "type": "production", "amount": 1}
+                owners[code] = {**identity, "code": code, "exchanges": [production]}
+            owners[code]["exchanges"].append({**source, "type": "technosphere", **scope["exchange_match"]})
+    assert owners.keys() == expected.keys()
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document(list(owners.values()), context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    (helper,) = [
+        d
+        for d in result.value.data
+        if d.get("brightpath_conversion", {}).get("recipe_id") == "clic-tailings-polyacrylamide-powder"
+    ]
+    for dataset in result.value.data:
+        if dataset["code"] in expected:
+            purchases = [e for e in dataset["exchanges"] if e["type"] == "technosphere"]
+            assert [e["amount"] for e in purchases] == expected[dataset["code"]]
+            assert all(e["input"][1] == helper["code"] for e in purchases)
+
+    owner = next(iter(owners.values()))
+    unreviewed = audit.document([{**owner, "code": "unreviewed"}], context)
+    blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is unreviewed
+
+
+def test_australian_copper_restores_only_the_reviewed_ore_basis_purchases():
+    from brightpath.background.clic_preparation import reviewed_exchange_edits
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    expected = {5: 0.1296, 6: 0.06156, 7: 0.2997, 8: 0.1215, 9: 0.022032, 10: 0.0033048, 11: 0.0022032}
+    purchases = {}
+    for review in proof["background_supplier_corrections"]:
+        for link in review["links"]:
+            if link["consumer_id"] != 4501 or link["exchange_index"] not in expected:
+                continue
+            identity = dict(zip(audit.FIELDS, link["runtime_owner"]["identity"], strict=True))
+            purchases[link["exchange_index"]] = {
+                **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+                "type": "technosphere",
+                "database": link["archived_database"],
+                "amount": review["archived_amount"],
+                "comment": link["archived_comment"],
+            }
+    assert purchases.keys() == expected.keys()
+    production = {**identity, "type": "production", "amount": 1}
+    exchanges = [production, *(purchases[position] for position in expected)]
+    owner = {**identity, "code": "clic-d7b29f7b211140c78dfa2fd92e02ce1f", "exchanges": exchanges}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([owner], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    assert document.data == [owner]
+    (converted,) = [d for d in result.value.data if d["code"] == owner["code"]]
+    (xanthate,) = [
+        d
+        for d in result.value.data
+        if d.get("brightpath_conversion", {}).get("recipe_id") == "clic-liquid-sodium-ethyl-xanthate-za"
+    ]
+    linked = [e for e in converted["exchanges"] if e["type"] == "technosphere"]
+    assert [e["amount"] for e in linked] == pytest.approx(list(expected.values()))
+    assert [(e["name"], e["location"]) for e in linked[:5]] == [
+        ("Electricity, medium voltage, at grid", "AU"),
+    ] * 4 + [("Quicklime, milled, loose, at plant", "CH")]
+    assert linked[5]["input"][1] == xanthate["code"]
+    assert (linked[6]["name"], linked[6]["location"]) == ("Sodium cyanide, at plant", "RER")
+    assert not reviewed_exchange_edits({**owner, "code": "unreviewed"}, context.technosphere)
+    duplicate = {**owner, "exchanges": [*exchanges, dict(purchases[11])]}
+    assert set(reviewed_exchange_edits(duplicate, context.technosphere)) == {1, 2, 3, 4, 5, 6}
 
 
 def test_yanacocha_lime_restores_distinct_water_treatment_and_reclamation_purchases():

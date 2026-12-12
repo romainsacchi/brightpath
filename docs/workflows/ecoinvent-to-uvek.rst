@@ -13502,8 +13502,12 @@ need confirmation before the BAT4EVER treatment link can pass.
 The Australian copper concentrate workbook records 0.037 kg of tailings
 per kilogram of concentrate. The cited study gives 37 tonnes per tonne
 of concentrate. The conversion to kilograms per kilogram leaves that
-ratio at 37. Confirm the factor-of-1,000 discrepancy and the moisture
-basis before choosing a treatment quantity.
+ratio at 37. The study lists only 16.2 kg of ore per kilogram of
+concentrate, so 37 kg cannot represent dry residues from that ore.
+If it is wet slurry, over half of its mass would have to be liquid.
+The study does not state that moisture basis or how the material is
+split between ponds and backfill. The conversion keeps the exchange
+blocked.
 
 The Siasteragi copper workbook and its source both account for 190 kg
 of ore sludge per kilogram of cathode. The source reports heap leaching
@@ -19609,46 +19613,95 @@ quarrying, kiln, milling and packaging and ends at the plant gate.
 `Chinese secondary steel refining, lime additions <https://patents.google.com/patent/CN117512262B/en>`_,
 `NLMK metallurgical lime production <https://www.nlmk.com/en/media-center/press-releases/nlmk-expands-capacity-and-efficiency-of-auxiliary-material-production/>`_.
 
-The Australian copper concentrate workbook (4501) uses the same three
-flotation doses as SERENE for lime, sodium ethyl xanthate and sodium
-cyanide after converting tonnes to kilograms. SERENE gives the doses
-per tonne of ore, while the CLIC inventory supplies copper concentrate.
-SERENE reports 16 tonnes of ore per tonne of concentrate, and the
-original study gives 16.2. The original copper grades and recovery
-independently reproduce about 16.2. The workbook did not apply that
-conversion to the three doses. Treat this as a CLIC quantity issue,
-separate from supplier mapping, and do not change the published amounts
-during conversion. The lime grade and the assumed xanthate grade also
-need confirmation.
-The four electricity purchases have the same basis problem. They
-sum to 0.0378 kWh per archived kilogram of concentrate, but their
-ventilation, dewatering, crushing and concentration values in Table 2
-sum to 37.8 kWh per tonne of ore. Applying the stated 16.2 tonnes
-of ore per tonne of concentrate would give 0.61236 kWh per kilogram
-of concentrate for those four operations alone. The study's total
-includes an additional auxiliary load. Do not copy the approved
-Australian grid match for the other mines into this inventory or
-change its published quantities during migration.
-`RAWCLIC copper workbook, PR11_Cu_AU rows 18–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
+The Australian copper concentrate workbook (4501) copied rates per
+tonne of ore onto an output of copper concentrate. The source study
+reports 16.2 tonnes of ore per tonne of concentrate, consistent with
+its reported grades and recovery. SERENE rounds that ratio to 16.
+BrightPath applies 16.2 to the exact recorded lime, xanthate,
+sodium cyanide and four electricity exchanges during conversion. The
+archive stays intact.
+
+The flotation model assumes 0.136 kg of sodium cyanide per tonne of
+ore. This gives 0.0022032 kg per kg of concentrate. Use the reviewed
+UVEK European sodium cyanide plant. Its boundary ends at the factory
+gate and excludes finished delivery to Australia. The assumed dose
+does not establish the actual mine's consumption.
+
+The four electricity purchases for ventilation, dewatering, crushing
+and grinding, and concentration become 0.1296, 0.06156, 0.2997 and
+0.1215 kWh per kg of concentrate. They stay separate and use the native
+Australian medium-voltage grid, whose generation mix differs from the
+historical mix. The overall figure in the study includes additional
+auxiliary electricity outside these four rows.
+
+The modeled lime dose is 0.022032 kg per kg of concentrate. Reuse loose
+milled quicklime at the Swiss factory gate. The Australian Minyari
+concentrator design documents bulk quicklime delivered for flotation
+pH control and slaked on site. This supports bulk dry quicklime as a
+medium-confidence proxy for the unspecified grade in 4501. Australian
+guidance also describes purchased hydrated lime as an option. The
+proxy covers quicklime production and milling. It excludes delivery
+and slaking at the mine.
+`Minyari scoping study, section 3.8.12 <https://4333pgmxcjqn-u1329.pressidiumcdn.com/wp-content/uploads/2024/10/241024053547_24-10-24-AntipaMediaRelease-MDP-ScopingStudyUpdate.pdf#page=130>`_,
+`Orica flotation guidebook, pH modifiers <https://www.ausimm.com/globalassets/insights-and-resources/minerals-processing-toolbox/omc_flotation_guidebook.pdf#page=20>`_,
+
+The xanthate dose is 0.0033048 kg of active collector per kg of
+concentrate. The original study assumes a generic xanthate and RAWCLIC
+models it as the sodium ethyl salt. Contemporary Australian government
+reports identify that salt in copper flotation and document commercial
+supply as a liquid near 40% active. Reuse the existing delivered liquid
+helper on the same active mass basis. The helper represents South
+African production and road delivery. It does not identify the actual
+formulation, supply route or collector used at an Australian mine.
+Its boundary ends at delivery, before dilution and use.
+`Australian copper emissions manual, Appendix A <https://www.dcceew.gov.au/sites/default/files/documents/fcopper.pdf#page=79>`_,
+`Australian sodium ethyl xanthate assessment, sections 5.1–5.2 <https://www.industrialchemicals.gov.au/sites/default/files/PEC5S-Sodium-ethyl-xanthate.pdf#page=21>`_,
+`RAWCLIC copper workbook, PR11_Cu_AU rows 14–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `SERENE public report, p. 29 <https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf>`_,
 `Norgate and Haque, Table 2 and note f <https://doi.org/10.1016/j.jclepro.2009.09.020>`_.
 
-The Colombian open-pit gold inventory (4535) records one unspecified
-organic flotation agent and two quicklime purchases for leaching and
-detoxification. The original table specifies CaO for both doses. The
-conversion keeps the three kilograms-based quantities, using the existing
-organic chemical basket and Swiss packed quicklime. Both use their own
-plant-gate production and omit finished-product delivery. The source table
+The Colombian open-pit gold inventory (4535) uses a generic organic
+exchange for the frother. Cano-Londoño's thesis identifies methyl
+isobutyl carbinol at the reported mass. The existing conversion uses
+an organic chemical basket as an approximation, pending a verified
+supply for the named frother. The two lime purchases for leaching and
+detoxification specify CaO. They keep their recorded amounts with Swiss
+packed quicklime. These supplier models end at the factory gate. The source table
 also identifies gold adsorption with separate elution and carbon
 regeneration. That application needs suitably hard granules with verified
 gold loading. The activated-lignite filter proxy remains outside this use.
-The source lists a potassium xanthate while the workbook selects sodium
-ethyl xanthate. The combined inorganic chemical quantity for elution and
-regeneration needs confirmation of the share of fresh purchased reagents
-and whether it includes water or recirculated liquor.
+The thesis identifies the collector as potassium amyl xanthate.
+The workbook selects sodium ethyl xanthate. The reported annual
+collector masses disagree across the thesis tables, and the
+potassium amyl supply remains open. The thesis separately lists
+991 tonnes of hydrochloric acid per year. The published process
+table groups 991,000 tonnes of inorganic chemicals under elution
+and carbon regeneration. Confirm the contents of the larger quantity
+and the acid concentration before assigning a supplier.
 `RAWCLIC gold workbook, PR8 rows 18–27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
+
+The Colombian inventory keeps its 16.089 kg of polyacrylamide
+per kilogram of gold for tailings settling. The thesis identifies
+Magnafloc 155, which the manufacturer describes as a dry anionic
+powder. The existing helper represents anionic powder manufacturing
+at the factory gate. The conversion keeps the published dose and
+separate tailings treatment. The proxy omits finished delivery and
+uses independent manufacturing data for a representative powder.
+`Cano-Londoño, Table 3-5, named inputs <https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=189>`_,
+`BASF Magnafloc 155 supplier sheet <https://www.der.wa.gov.au/images/W6705_SDS.pdf#page=2>`_.
+
+The open-pit gold model records an industrial ammonium nitrate
+purchase and a separate fuel purchase. Reuse the European UVEK
+ammonium nitrate storehouse as an upstream supply proxy. It measures
+kilograms of nitrogen, so BrightPath uses 34.5% nitrogen as a
+representative product specification for this exchange. The European
+supply has its own distribution and finishing assumptions. The
+separate fuel and the rest of the foreground inventory keep their
+own entries.
+`Cano-Londoño, mining inventory notes <https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=62>`_,
+`CF Industries, commercial ammonium nitrate grades <https://www.cfindustries.com/products/ammonium-nitrate>`_.
 
 The same open-pit inventory's kerosene purchase uses the existing
 European UVEK regional-storage supply. It represents the purchased
@@ -19754,18 +19807,20 @@ buys chlorine today rather than a different disinfectant.
 `RAWCLIC gold workbook, PR10 rows 17 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__.
 
 The same Peruvian gold inventory keeps two separate polyacrylamide
-demands, one for acid-water treatment and one for conventional
-process-water treatment. Their mass ratio is 3.0733, which matches
-Ingwersen's original tables (922 and 300 tonnes), not the 922 and
-489 tonnes in the later summary. Do not combine the exchanges or
-adopt the later conventional-treatment amount. The original study
-uses an assumed dose and cites pulp-mill jar tests, which tested both
-anionic and cationic grades. Those tests do not identify a commercial
-product used at Yanacocha. The existing dry anionic tailings helper
-therefore does not cover either treatment exchange.
+demands, 9.6146 kg for acid-water treatment and 3.1284 kg for
+conventional excess process-water treatment per kilogram of gold. Their
+ratio matches Ingwersen's original balance. Later Yanacocha documents
+identify Superfloc A-110 in both treatment lines, and the supplier
+describes it as a dry anionic polyacrylamide. Reuse the existing powder
+helper on both recorded masses. The later documents support the grade
+choice without establishing the original formulation or supplier.
+The helper ends at the factory gate. The site's existing treatment
+exchanges retain the dilution and water-treatment boundary.
+`Yanacocha assessment, pp. 9-292–293 <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=197>`_,
+`Villalobos and Grau, Yanacocha conventional excess-water treatment, Figure 5 <https://repositorio.upn.edu.pe/backend/api/core/bitstreams/9eef556a-fc8b-469a-8a18-0a29aa84a43b/content#page=26>`_,
+`Kemira Superfloc A-110 product sheet, sections 3 and 9 <https://files.dep.state.pa.us/water/wastewater%20management/EDMRPortalFiles/Chemical_Additives/MSDS/1969.pdf#page=2>`_,
 `Ingwersen dissertation, Tables B-10 and B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
 `González-Campo et al., Table 1 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3>`__,
-`Wong et al., polyacrylamide tests for paper-mill effluent <https://doi.org/10.1016/j.jhazmat.2005.11.076>`_,
 `RAWCLIC gold workbook, PR10 rows 13 and 20 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
 The Peruvian gold workbook (4539) labels three process-water inputs
@@ -19971,9 +20026,6 @@ exchanges are unaffected. The tungsten workbook
 preserves the separate flotation input on its concentrate basis.
 The BAT4EVER inventory keeps its separate cyanide release to surface
 water. The approved supplier representation ends at the factory gate.
-The Australian copper concentrate case (4501) stays blocked
-because the workbook applies a dose per tonne of ore to a tonne of
-concentrate. This is a foreground quantity issue.
 `Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_,
 `Furberg et al., section 3.1.2 and Table 4 <https://doi.org/10.1016/j.jclepro.2018.10.272>`_,
 `BAT4EVER source workbook, sheet 0.Cu row 46 <https://zenodo.org/records/12724732>`_.
@@ -20016,12 +20068,16 @@ conversion. The other fuels and foreground releases are unchanged.
 `Cano-Londoño et al., Table 1, propane and gold-output rows <https://repository.tudelft.nl/file/File_d7154064-d8a4-4464-84e4-315e935d1ff1?preview=1#page=8>`_,
 `World Bank WITS, Colombian imports by origin for hydrated borax in 2019 <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2019/tradeflow/Imports/partner/ALL/product/284019>`_.
 
-The mine stores cleared vegetation for later land restoration. The
-archived exchange sends this material to a generic biowaste market,
-but the study describes a stock transfer at the mine. The reviewed
-replacement preserves the kilograms and adds no off-site treatment,
-transport or credit. It does not estimate impacts from clearing,
-decomposition or eventual restoration.
+The Colombian alluvial and open-pit mines retain cleared vegetation
+for land restoration. The archived biowaste rows represent the vegetation
+reported separately from overburden and tailings. Both inventories reuse
+the same on-site stock transfer for the recorded biomass. The
+conversion preserves about 19.35 kg for alluvial gold and 68.81 kg for
+open-pit gold, per kilogram of refined gold. The transfer carries no
+off-site treatment, transport or credit. It covers the point at which
+the mine sets aside the stock. Clearing, storage emissions and later
+restoration are outside that exchange.
+`Cano-Londoño et al., open-pit and alluvial land preparation, sections 2.1–2.2 <https://www.mdpi.com/1996-1073/18/13/3247>`_.
 
 The wet sediment remains blocked. The reported stream leaving the
 alluvial processing operation is 98.7% water and is settled on site
