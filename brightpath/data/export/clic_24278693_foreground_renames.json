@@ -6846,6 +6846,31 @@
   ],
   "open_supplier_intent_reviews": [
     {
+      "archived_identity": ["market for waste wood, untreated", "waste wood, untreated", "RoW", "kilogram"],
+      "archived_amount_sign": -1,
+      "basis": "The source reports about 46 kg of wood waste and only 0.0018 cubic metres of purchased wood per kg of tungsten carbide. The two RAWCLIC rows imply about 26 tonnes of discarded wood per cubic metre of wood purchased on the same concentrate basis. Finished particleboard and solid timber densities cannot close that balance. Confirm what generates the waste, whether it is untreated, and its mass basis and receiving route before converting this demand. Keep the separate purchased wood volume.",
+      "evidence": [
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27 (Furberg et al., Table S18, wood input and wood waste output)",
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN, particleboard and waste wood)",
+        "https://zenodo.org/records/24278693 (record 4982, publication 7183)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4982,
+          "consumer_publication": 7183,
+          "exchange_index": 17,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -24.57446808510638,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0658",
+            "identity": ["mining and concentration of tungsten, concentrate", "tungsten concentrate", "CN", "kilogram"],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": ["clic-484dd0215b47427b8fc03cd8fbdb9b28"]
+        }
+      ]
+    },
+    {
       "archived_identity": [
         "vanadium-titanomagnetite mine operation and beneficiation",
         "iron ore concentrate",

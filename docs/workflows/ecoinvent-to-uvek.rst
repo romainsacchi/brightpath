@@ -37504,6 +37504,29 @@ the workbook's volume can be checked.
 `Furberg et al., Table S18, Chinese mining and powder production <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
 `RAWCLIC tungsten workbook, PR1_WC_CN rows 13 and 65–68 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
 
+The same tungsten mining inventory buys 0.0009415 m³ of wood per
+kilogram of concentrate. The source describes the input as wood.
+RAWCLIC uses uncoated virgin-wood particleboard. A published study of
+Brazilian mills gives a plant-gate inventory for a comparable board
+made with plantation eucalyptus. Per cubic metre of board it reports
+about 1.45 m³ of logs, 72 kg of dry urea-formaldehyde resin and 141 kWh
+of electricity. Its resin and fuel mix differ from the European UVEK
+average board, which also uses sawmill residues. UVEK has matching
+references for the resin, paraffin and Brazilian electricity. The
+native eucalyptus supply is Thai wood delivered to the forest road.
+A plant-gate helper still needs a supported log haul and a consistent
+account of the mill's wood residues and emissions.
+
+The separate 24.57 kg of discarded wood is equivalent to about 26
+tonnes per cubic metre of purchased wood. The same discrepancy exists
+in the published tungsten carbide inventory. This need not be waste
+from the recorded wood purchase. The new scope check keeps that exact
+waste exchange open pending confirmation of its origin and treatment.
+It preserves the purchase volume and the separate waste amount.
+`Furberg et al., Table S18, wood input and waste output <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,
+`Brazilian particleboard inventory, Table 3 <https://sites.usp.br/constrambi/wp-content/uploads/sites/98/2016/03/Non-conventional-Building-Materials_ebook.pdf#page=165>`_,
+`RAWCLIC tungsten workbook, PR1_WC_CN, particleboard and waste wood <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
 The Chinese and North American CLIC powder inventories (4984 and 4989)
 cover ore concentration and subsequent powder production. Both still
 depend on foregrounds with unresolved inputs. The separately published
