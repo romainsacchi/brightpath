@@ -3187,27 +3187,27 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
 
 
 @pytest.mark.parametrize(
-    "consumer_id, version, corrected",
+    "consumer_id, version, corrected, supplier",
     [
-        (4065, "3.12", False),
-        (74, "3.6", False),
-        (69, "3.6", False),
-        (70, "3.6", False),
-        (71, "3.6", False),
-        (72, "3.6", False),
-        (1316, "3.9", False),
-        (1316, "3.9", True),
-        (1396, "3.9", True),
-        (1412, "3.9", False),
-        (1318, "3.9", True),
-        (4382, "3.10", True),
-        (4392, "3.10", True),
-        (4401, "3.10", False),
-        (4405, "3.10", False),
-        (4447, "3.10", False),
-        (4447, "3.10", True),
-        (4970, "3.10", True),
-        (3825, "3.12", False),
+        (4065, "3.12", False, None),
+        (74, "3.6", False, None),
+        (69, "3.6", False, None),
+        (70, "3.6", False, None),
+        (71, "3.6", False, None),
+        (72, "3.6", False, None),
+        (1316, "3.9", False, None),
+        (1316, "3.9", True, None),
+        (1396, "3.9", True, None),
+        (1412, "3.9", False, None),
+        (1318, "3.9", True, None),
+        (4382, "3.10", True, None),
+        (4392, "3.10", True, None),
+        (4401, "3.10", False, None),
+        (4405, "3.10", False, None),
+        (4447, "3.10", False, None),
+        (4447, "3.10", True, "market for transport, pipeline, long distance, natural gas"),
+        (4970, "3.10", True, None),
+        (3825, "3.12", False, None),
     ],
     ids=[
         "shift-battery",
@@ -3232,13 +3232,14 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
     ],
 )
 def test_background_supplier_correction_preserves_the_archive_and_requires_the_exact_catalog(
-    consumer_id, version, corrected
+    consumer_id, version, corrected, supplier
 ):
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [
         item
         for item in proof["background_supplier_corrections"]
         if ("corrected_amount" in item) == corrected
+        and (supplier is None or item["archived_identity"][0] == supplier)
         and any(link["consumer_id"] == consumer_id for link in item["links"])
     ]
     proof = {"background_supplier_corrections": [review]}
@@ -6599,7 +6600,7 @@ def test_shandong_softened_water_reuses_the_exact_water_service_only_for_reviewe
         )
 
 
-def test_perovskite_pecvd_hydrogen_approval_distinguishes_gas_and_liquid_rows():
+def test_perovskite_pecvd_hydrogen_approval_uses_the_reviewed_gas_doses():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds
 
     rule_id = "bp-cf83bb724223e5b7"
@@ -6618,29 +6619,28 @@ def test_perovskite_pecvd_hydrogen_approval_distinguishes_gas_and_liquid_rows():
     gas = {**dict(zip(audit.FIELDS, source, strict=True)), **scope["exchange_match"], "type": "technosphere"}
     assert gas["amount"] == 7.95093770152251e-07 and gas["comment"] == "0.08988 kg/m3"
     assert scope["target_witness"]["identity"][0] == "Hydrogen, cracking, APME, at plant"
-    liquid_rows = [
-        {**gas, "amount": 1.3166496634337839e-06, "comment": "Hydrogen, liquid not available at EI3.10"},
-        {**gas, "amount": 0.010540941429458568, "comment": "0.07078 kg/liter"},
-    ]
+    workbook_gas = {**gas, "amount": 1.3166496634337839e-06, "comment": "Hydrogen, liquid not available at EI3.10"}
+    density_proxy = {**gas, "amount": 0.010540941429458568, "comment": "0.07078 kg/liter"}
     owner = {
         **dict(zip(audit.FIELDS, reviewed_owner["identity"], strict=True)),
         "code": reviewed_owner["code"],
-        "exchanges": [gas, *liquid_rows],
+        "exchanges": [gas, workbook_gas, density_proxy],
     }
     args = resource, candidates, decisions, set()
     assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=gas) == ("keep", rule_id)
-    for exchange in liquid_rows:
-        assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=exchange) == (
-            "outside_foreground_scope",
-            rule_id,
-        )
+    assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=workbook_gas) == ("keep", rule_id)
+    assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=density_proxy) == (
+        "outside_foreground_scope",
+        rule_id,
+    )
     (change,) = prepare_clic_foregrounds([owner], audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"))
     assert change.details["consumer_publication"] == 4288
-    original_gas, unresolved, corrected = owner["exchanges"]
-    assert original_gas == gas and unresolved == liquid_rows[0]
+    original_gas, original_workbook_gas, corrected = owner["exchanges"]
+    assert original_gas == gas and original_workbook_gas == workbook_gas
     assert corrected["amount"] == pytest.approx(1.3385417005930153e-05)
     assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=corrected) == ("keep", rule_id)
-    assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=unresolved) == (
+    different_amount = {**workbook_gas, "amount": workbook_gas["amount"] * 2}
+    assert audit.screen_uvek_supplier(*args, foreground=owner, exchange=different_amount) == (
         "outside_foreground_scope",
         rule_id,
     )
