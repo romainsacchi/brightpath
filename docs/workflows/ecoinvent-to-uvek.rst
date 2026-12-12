@@ -31542,10 +31542,24 @@ et al. matches the scrap and electricity amounts, but leaves the 0.18 kg
 scrap-to-ingot mass gap unassigned. It does not identify the 0.21 kg waste
 or its destination. Neither the filling-station nor the Shandong domestic
 garbage approval establishes a treatment for this remelting residue.
+
+The International Aluminium Institute's surveys separate first skimmings,
+off-grade metal and subsequent aluminium recovery. One Chinese refiner
+reports 0.12 kg of first skimmings and 0.008 kg of off-grade metal per
+kilogram of product. A Chinese environment ministry briefing gives
+0.08–0.09 kg of dross per kilogram of recycled liquid aluminium as an
+industry average. These comparisons leave 0.09–0.13 kg of the workbook's
+0.21 kg unassigned if their dross masses are applied. They also show
+why dross before metal recovery and the ash left after recovery need
+separate treatment models. The studies do not establish how much of
+either material is present in this inventory. The waste link stays open
+until its components and receiving routes can be identified.
 `Lai et al., supplementary workbook, LCI_Review&Analysis_Details row 70 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
 `RAWCLIC aluminium workbook <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Zhang et al., Environmental footprint of aluminum production in China <https://www.sciencedirect.com/science/article/abs/pii/S0959652616304255>`_,
-`TianGong secondary aluminium inventory, underlying source and exchanges <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=8f37eec7-2a0c-4743-ad99-589055c5f7e3&version=00.01.005>`_.
+`TianGong secondary aluminium inventory, underlying source and exchanges <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=8f37eec7-2a0c-4743-ad99-589055c5f7e3&version=00.01.005>`_,
+`International Aluminium Institute, section 7.2 and Figure 7-3 <https://international-aluminium.org/wp-content/uploads/2024/04/Global-Impacts-of-Aluminium-Flows-from-End-of-life-Buildings-in-China.pdf#page=52>`_,
+`Chinese environment ministry, dross and ash definitions and generation rates <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202605/W020260506599474825135.pdf#page=5>`_.
 
 Reviewed European and rest-of-world refinery links preserve the
 kilograms of conventional diesel, kerosene, heating oil, naphtha, refinery
@@ -31976,6 +31990,20 @@ shift. The difference is not primarily a change in freight.
 The UVEK report explains that its chromium VI update uses a value
 from modelling steel slag. That is not a measurement of the coating
 inventory's furnace dust.
+
+An EF 3.1 sensitivity replaces the two native chromium VI releases
+with the report's stated 1 mg/kg split. The carcinogenic increase
+falls from about 167% to 54%, while the non-carcinogenic increase
+stays at about 151%. This uses the same 0.0147 kg treatment demand
+and matched background inputs. The Swiss inventory releases about
+398 mg arsenic to surface water per kg of wet dust, equivalent to
+470 mg per kg of dry dust. The U.S. Bureau of Mines measured 31–75 mg
+of total arsenic per kg in ten dust samples. Even a sensitivity that
+sends all of that arsenic to surface water gives a much smaller
+non-carcinogenic shift of about 9–24%. These assays describe different
+dusts and total arsenic content. They do not give release factors for
+the archived waste. Resolving the chromium revision alone would
+therefore leave a separate arsenic question.
 Laboratory studies of furnace dust itself show that the binder, pH,
 and leaching test affect the measured release. They do not establish
 the waste treatment, long-term release or receiving water compartment
@@ -31988,7 +32016,8 @@ use remains blocked pending evidence for the treatment proxy.
 `Wulf et al., Table S3 <https://doi.org/10.1016/j.jclepro.2018.07.180>`_,
 `Blume et al., Table S2-3 <https://doi.org/10.1111/jiec.13328>`_,
 `RAWCLIC vanadium workbook, Mapochs sheet row 126 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
-`FOEN steel and iron inventory, Tables 40, 42 and 46 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_.
+`FOEN steel and iron inventory, Tables 40, 42 and 46 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_,
+`U.S. Bureau of Mines, Table 12, arsenic in electric furnace dust <https://stacks.cdc.gov/view/cdc/201756/cdc_201756_DS1.pdf>`_.
 
 The Chaparral steelworks provides a field example of why a measured
 leachate concentration is not a direct emission factor. At its closed
