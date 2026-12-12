@@ -28758,9 +28758,12 @@ shown in CLIC version 1.0.1. The separate storage service already
 receives the full modeled captured stream. Switching the cell reference
 or flipping the sign would also credit some or all of the same stream
 for sale. Review the storage recipe without the spurious purchase and
-confirm the revised capture and electricity quantities together. Both
-published exchanges retain their holds while these foreground issues
-are open.
+confirm the revised capture and electricity quantities together. BrightPath
+omits the spurious purchase only for CLIC record 1549, version 1.0.1,
+when the archived storage service is also present at its recorded amount.
+The conversion preserves the quantities for storage, venting and power.
+The separate reuse credit in record 1546 remains blocked pending a
+consistent carbon balance and evidence for the displaced supply.
 `Published CLIC archive, records 1543, 1546 and 1549 <https://zenodo.org/records/24278693>`_,
 `CLIC corn ethanol with carbon capture and reuse <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-with-carbon-capture-and-reuse-system-expansion/>`_,
 `CLIC corn ethanol with carbon capture and storage <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-with-carbon-capture-and-storage-system-expansion/>`_,

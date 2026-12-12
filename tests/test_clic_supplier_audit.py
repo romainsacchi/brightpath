@@ -3864,6 +3864,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         1411,
         1412,
         1414,
+        1549,
         1568,
         1569,
         1695,
@@ -3896,6 +3897,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4434,
         4447,
         4455,
+        4501,
         4505,
         4539,
         4579,
@@ -3916,7 +3918,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 163
+    assert len(reviews) == 171
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -3933,9 +3935,35 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
             "code": owner["code"],
             "exchanges": [exchange],
         }
+        required_exchanges = []
+        if required := link.get("remove_spurious_purchase_when_present"):
+            assert not prepare_clic_foregrounds([dataset], source)
+            storage = {
+                **dict(zip(audit.FIELDS, required["archived_identity"], strict=True)),
+                "type": "technosphere",
+                "amount": required["archived_amount"],
+                "comment": required["archived_comment"],
+            }
+            for changed_purchase in (
+                {**exchange, "amount": -exchange["amount"]},
+                {**exchange, "formula": "mass"},
+                {**exchange, "uncertainty type": 2},
+            ):
+                changed = {**dataset, "exchanges": [changed_purchase, storage]}
+                assert not prepare_clic_foregrounds([changed], source)
+            changed = {**dataset, "exchanges": [exchange, {**storage, "amount": storage["amount"] / 2}]}
+            assert not prepare_clic_foregrounds([changed], source)
+            changed = {**dataset, "exchanges": [exchange, {**storage, "input": ("__clic__", "wrong-owner")}]}
+            assert not prepare_clic_foregrounds([changed], source)
+            linked_storage = {**storage, "input": tuple(required["archived_input_aliases"][0])}
+            linked = {**dataset, "exchanges": [exchange, linked_storage]}
+            assert prepare_clic_foregrounds([linked], source)
+            assert linked["exchanges"] == [linked_storage]
+            required_exchanges = [storage]
+            dataset["exchanges"] = [exchange, *required_exchanges]
         other = {**dataset, "code": "another-dataset"}
-        changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}]}
-        ambiguous = {**dataset, "exchanges": [exchange, exchange.copy()]}
+        changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}, *required_exchanges]}
+        ambiguous = {**dataset, "exchanges": [exchange, exchange.copy(), *required_exchanges]}
         assert not prepare_clic_foregrounds([other, changed, ambiguous], source)
         if review.get("restore_treatment_route"):
             wrong_sign = {**dataset, "exchanges": [{**exchange, "amount": -exchange["amount"]}]}
@@ -3969,7 +3997,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         elif split := link.get("supplier_split"):
             assert [(list(audit._identity(e)), e["amount"]) for e in dataset["exchanges"]] == [tuple(x) for x in split]
         else:
-            assert dataset["exchanges"] == []
+            assert dataset["exchanges"] == required_exchanges
         assert not prepare_clic_foregrounds([dataset], source)
 
 
@@ -4408,12 +4436,16 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4447,
             6648,
-            [7, 20, 21, 22, 30],
+            [7, 13, 14, 20, 21, 22, 26, 28, 30],
             [
                 "28% solution",
+                "Equal amounts do not distinguish the two rows",
+                "Equal amounts do not distinguish the two rows",
                 "land transformation",
                 "butyl xanthate",
                 "butylamine aerofloat",
+                "N902 formulation",
+                "verified P507 supply",
                 "municipal solid waste deposition",
             ],
         ),
@@ -4437,6 +4469,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 (5032, 7233),
             ]
         ],
+        (1546, 4602, [13], ["carbon retained in distillers grains and corn oil"]),
         (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
         (

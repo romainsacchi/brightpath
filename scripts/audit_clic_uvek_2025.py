@@ -1130,29 +1130,44 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
 
 def apply_reviewed_background_suppliers(latest, proof, provider):
     """Restore evidenced suppliers and releases in a copy of the pinned archive."""
+    revised = dict(latest)
     for review in proof.get("inactive_background_supplier_reviews", ()):
         for link in review["links"]:
-            row = latest[link["consumer_id"]]
-            edits = reviewed_exchange_edits(migration_snapshot(row), source_context(row).technosphere, proof=proof)
-            edit = edits.get(link["exchange_index"])
+            rid, position = link["consumer_id"], link["exchange_index"]
+            row = latest[rid]
+            snapshot = migration_snapshot(row)
+            edits = reviewed_exchange_edits(snapshot, source_context(row).technosphere, proof=proof)
+            edit = edits.get(position)
             if row["id"] != link["consumer_publication"] or edit is None or edit[0] is not None:
                 raise ValueError(
                     f"Invalid inactive supplier review for CLIC publication {row['id']}, "
                     f"exchange {link['exchange_index']}."
                 )
+            if link.get("remove_spurious_purchase_when_present"):
+                current = revised[rid]
+                exchanges = list(current["inventory_snapshot"]["exchanges"])
+                # Preserve archived exchange positions in the census. The dry run drops fixed zeros.
+                exchanges[position] = {**exchanges[position], "amount": 0}
+                revised[rid] = {
+                    **current,
+                    "inventory_snapshot": {**current["inventory_snapshot"], "exchanges": exchanges},
+                    "reviewed_inactive_background_suppliers": [
+                        *current.get("reviewed_inactive_background_suppliers", ()),
+                        {**link, "basis": review["basis"], "evidence": review["evidence"]},
+                    ],
+                }
     reviewed = verified_foreground_supplier_intent_findings(latest, proof, key="background_supplier_corrections")
     for rid, combinations in verified_foreground_supplier_intent_findings(
         latest, proof, key="background_supplier_combinations"
     ).items():
         reviewed.setdefault(rid, []).extend(combinations)
-    revised = dict(latest)
     for rid, corrections in reviewed.items():
-        row = latest[rid]
+        row = revised[rid]
         snapshot = row["inventory_snapshot"]
         exchanges = list(snapshot["exchanges"])
         source = source_context(row).technosphere
         catalog = provider.load_technosphere(source).identities
-        runtime_edits = reviewed_exchange_edits(migration_snapshot(row), source, proof=proof)
+        runtime_edits = reviewed_exchange_edits(migration_snapshot(latest[rid]), source, proof=proof)
         positions = set()
         extra = []
         for correction in corrections:
@@ -2069,6 +2084,8 @@ def main(
                 details["foreground_quantity_finding"] = quantity_finding
             if supplier_findings:
                 details["foreground_supplier_intent_findings"] = supplier_findings
+            if "reviewed_inactive_background_suppliers" in row:
+                details["reviewed_inactive_background_suppliers"] = row["reviewed_inactive_background_suppliers"]
             snapshot = migration_snapshot(row)
             if rid in inactive_exchanges:
                 inactive = inactive_exchanges[rid]
