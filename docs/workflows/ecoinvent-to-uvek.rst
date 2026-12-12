@@ -20853,6 +20853,20 @@ and a compatible supply.
 `RAWCLIC copper workbook, PR13_Cu_SE_Pyro rows 9–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Boliden Aitik environmental report, section 8.1.3 <https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf>`_.
 
+The 2016 Aitik permit describes spreading road salt for dust control
+without specifying its composition. Boliden's 2018 dust assessment names
+magnesium chloride brine for the planned neighbouring Liikavaara mine
+and documents salting at Aitik without naming the salt used there. The
+2015 Aitik inventory lists 0.873 kg of brine separately from 20.935 kg of
+solid road salt on its 4,559 kg concentrate basis. The study assigns
+a sodium chloride proxy but gives neither a chemical assay nor a salt
+concentration. The mine-specific evidence leaves both questions open.
+Swedish guidance for sodium chloride deicing would give a concentration
+for a different application. Keep the wet amount pending the historical
+purchase specification.
+`Aitik mine permit, 2016, dust-control measures <https://www.domstol.se/globalassets/filer/domstol/markochmiljooverdomstolen/avgoranden/2016/m-10031-14.pdf#page=83>`_,
+`Boliden dust assessment, sections 2 and 5.2 <https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17>`_.
+
 The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
 kilogram of concentrate to external treatment. The primary inventory
 records oily water, filters and contaminated soil separately. Boliden
