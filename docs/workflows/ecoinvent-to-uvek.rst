@@ -28700,11 +28700,10 @@ hypochlorite input per plant exactly. With only the membrane scaling
 corrected, that input would be about 1.509 kg on the same published
 hypochlorite basis. Catalyst-layer PFSA and other PTFE uses must keep
 their original quantities, so dividing the final inventory by 1,000
-would also be wrong. The audit flags this as a foreground correction
-upstream of the supplier decision. The recipe uses the same active
-chemical basis as the 2040 model, but the recorded 2050 dose is
-incorrect. No quantities are changed by this finding, and this
-purchase stays outside the supplier approval.
+would also change those separate uses. BrightPath applies the exact
+foreground correction in both the archive audit and Premise. The
+corrected active dose uses the native European 15% hypochlorite
+solution, with the active-to-solution conversion applied once.
 `GENESIS engineering inventory, 2050 fuel-cell workbook, Manufacturing Table 6 <https://zenodo.org/records/8155003>`_,
 `GENESIS assembled inventories, 2050 PEMFC cells Q175–Q176 and 2040 cells Q178–Q179 <https://zenodo.org/records/8250228>`_,
 `Published 2050 CLIC inventory, record 4301 <https://zenodo.org/records/24278693>`_.
@@ -28714,8 +28713,12 @@ PTFE reinforcement model to Swiss municipal incineration. The older
 published process inventory identifies this exact treatment and lists
 hazardous sludge separately. BrightPath restores the municipal treatment
 at the recorded wet mass. This does not model disposal of PTFE polymer.
-The 2050 version stays blocked for this waste because its membrane
-scaling error also changes the combined waste quantity.
+The 2050 version (4301) now uses the same treatment after correcting the
+membrane portion of the waste from 19.013 grams to 0.019 grams. The
+gas-diffusion layer contributes a separate 0.995 grams, which stays as
+recorded. The native plant receives about 1.014 grams of wet waste per
+fuel cell plant, with the sign converted once. The separate hazardous
+sludge and fluorochemical exchanges need their own review.
 `Jungbluth et al., PTFE inventory Table 15.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=192>`_,
 `GENESIS 2040 and 2050 PEMFC workbooks, rows 195 and 192 respectively <https://doi.org/10.1016/j.jclepro.2023.140314>`_.
 
