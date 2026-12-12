@@ -2376,13 +2376,18 @@ the climate and water-use scores by about 0.2% each and no screened
 indicator by more than 1.2%. No helper is needed.
 `RAWCLIC nickel workbook, PR11 row 110 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
-The cathode residue (3890) instead credits avoided gravel. Its
-cited source does not establish the recovered aggregate or what it
-displaces, so the credit stays blocked. The positive purchase in
-Yanacocha (4539) has a separate quarry-gate approval. It does not
-use the Swiss delivery mix because the mine models the haul separately.
+The BAT4EVER cathode-residue workbook (3890) credits 0.119246 kg of
+avoided crushed gravel. The same author's recycling model sends slag
+to concrete aggregate after lithium recovery. Umicore also documents
+using slag from lithium-ion battery smelting to replace gravel in
+concrete. Keep the recorded negative mass and use the Swiss delivered
+crushed-gravel supplier for the avoided virgin aggregate. The actual
+receiving site, aggregate grade and displacement ratio are unmeasured.
+The positive purchase in Yanacocha (4539) has a separate quarry-gate
+approval because the mine models the haul separately.
 `CLIC cathode residues, exchange A146 <https://clic.psi.ch/datasets/precursor-and-active-material-residues-production-recyclable/versions/1.0.0/>`_,
-`Chordia et al., supporting Tables S5-22 and S7-23 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf>`_,
+`Lavigne Philippot, end-of-life model, Figure 3-10 <https://cris.vub.be/ws/files/120679291/LavignePhilippot_Maeva_thesis.pdf>`_,
+`Umicore, battery recycling patent, Example 1 <https://patents.google.com/patent/EP1589121B1>`_,
 `Ingwersen, Appendix B, Table B-6 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
 `RAWCLIC gold workbook, PR10 rows 52–54 and 60 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
@@ -37489,6 +37494,18 @@ with finished-product freight outside the boundary. The approval is
 specific to the two recorded exchanges.
 `BAT4EVER workbook, 1.Cathode materials B142 and B145 through B147, and 0.Precursors B358 <https://zenodo.org/records/12724733>`_,
 `Lavigne Philippot, recycling model and acid recovery, Tables 3-3 and 4-6 and section 4.1.5 <https://cris.vub.be/ws/files/120679291/LavignePhilippot_Maeva_thesis.pdf>`_.
+
+The same residue inventory credits 1.462947 kg of nickel sulfate.
+The author's recycling table identifies nickel sulfate as an output,
+with nickel hydroxide named earlier in the refining description.
+The original market measures the salt on an anhydrous basis, so the
+recorded credit corresponds to about 0.555 kg of nickel. The existing
+dry-equivalent helper represents the primary sulfate displaced at the
+factory gate. The underlying residue assay and the recovered product's
+grade are unreported. The approval covers the recorded credit only.
+`BAT4EVER workbook, 1.Cathode materials A148 and B148 <https://zenodo.org/records/12724733>`_,
+`Lavigne Philippot, recovered nickel sulfate, Table 4-6 <https://cris.vub.be/ws/files/120679291/LavignePhilippot_Maeva_thesis.pdf>`_,
+`Published assessment of the ecoinvent nickel sulfate reference <https://www.nature.com/articles/s44296-025-00059-7>`_.
 
 The first Francini leaching step (4009) establishes the basis for a
 future citric acid supplier. The reported 172.91 g makes 0.300 L of

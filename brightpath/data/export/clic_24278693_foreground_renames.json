@@ -10283,40 +10283,6 @@
     },
     {
       "archived_identity": [
-        "market for gravel, crushed",
-        "gravel, crushed",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "archived_amount": -0.119246147928394,
-      "basis": "The BAT4EVER cathode-residue inventory records a credit against virgin crushed gravel. The cited collection inventory does not document manufacture of aggregate, its grade, the receiving use, or the displacement ratio. Preserve this signed credit in the source. It is not a purchase, and the delivered gravel approval does not establish an avoided material for this process.",
-      "evidence": [
-        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 1.Cathode materials, row 146)",
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf (Chordia et al., supporting Tables S5-22 and S7-23)"
-      ],
-      "links": [
-        {
-          "consumer_id": 3890,
-          "consumer_publication": 6091,
-          "exchange_index": 7,
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_comment": "Source 1.Cathode materials!A146; published amount -0.119246147928 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
-          "runtime_owner": {
-            "code": "781287c6a8145a38a260581eb8dde595",
-            "identity": [
-              "precursor and active material residues production, recyclable",
-              "precursor and active material residues, recyclable",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "treatment of wastewater, average, wastewater treatment",
         "wastewater, average",
         "Europe without Switzerland",
@@ -19248,6 +19214,44 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for gravel, crushed",
+        "gravel, crushed",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.119246147928394,
+      "basis": "The BAT4EVER workbook credits 0.119246147928394 kg of crushed gravel. The same author’s published pyro-hydrometallurgical model uses the final slag after lithium recovery as aggregate in concrete. Umicore documents concrete using battery-smelter slag as a gravel substitute. Keep the modeled negative mass and use the existing Swiss delivered crushed gravel for the virgin aggregate avoided by this exact exchange. The Swiss freight mix represents market supply. Actual receiving site, material grade and displacement ratio are unmeasured for these residues.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 1.Cathode materials A146–B146, explicit signed crushed-gravel substitution)",
+        "https://cris.vub.be/ws/files/120679291/LavignePhilippot_Maeva_thesis.pdf (section 3.1 and Figure 3-10, slag after lithium recovery is a concrete aggregate credit)",
+        "https://patents.google.com/patent/EP1589121B1 (Umicore Example 1, lithium-ion smelter slag tested in concrete)",
+        "https://patents.google.com/patent/WO2011141297A1 (description, gravel substitution and distinction from fine-aggregate applications)",
+        "https://zenodo.org/records/24278693 (CLIC 3890, publication 6091 and the archived negative gravel exchange)"
+      ],
+      "links": [
+        {
+          "consumer_id": 3890,
+          "consumer_publication": 6091,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 1.Cathode materials!A146; published amount -0.119246147928 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "781287c6a8145a38a260581eb8dde595",
+            "identity": [
+              "precursor and active material residues production, recyclable",
+              "precursor and active material residues, recyclable",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_amount": -0.119246147928394
+        }
+      ]
+    },
     {
       "archived_identity": [
         "treatment of waste paperboard, municipal incineration FAE",
