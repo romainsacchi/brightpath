@@ -1526,16 +1526,19 @@ def test_selected_audit_closes_over_active_foreground_links(monkeypatch):
     assert selected == {rid: latest[rid] for rid in (1, 2, 3)}
 
 
-@pytest.mark.parametrize("kind", ["market", "product_correction", "producer", "regional_producer", "exact_producer"])
+@pytest.mark.parametrize(
+    "kind", ["market", "product_correction", "producer", "regional_producer", "exact_producer", "substitution"]
+)
 def test_reviewed_foreground_supplier_preserves_the_exchange_and_pins_both_publications(kind):
     source_identity = ("market for an oxide", "oxide", "GLO", "kilogram")
     target_identity = ("market for an oxide, 2023 supply mix", *source_identity[1:])
     corrects_product = kind == "product_correction"
+    reviewed_producer = kind in {"producer", "regional_producer", "exact_producer", "substitution"}
     if corrects_product:
         target_identity = ("production of another oxide", "another oxide", "CN", "kilogram")
-    if kind in {"producer", "regional_producer"}:
+    if kind in {"producer", "regional_producer", "substitution"}:
         source_identity = ("market for an oxide", "oxide", "RoW", "kilogram")
-        producer_region = "CN" if kind == "regional_producer" else "GLO"
+        producer_region = "CN" if kind in {"regional_producer", "substitution"} else "GLO"
         target_identity = ("production of the oxide", "oxide", producer_region, "kilogram")
     if kind == "exact_producer":
         source_identity = target_identity = ("methanol production, coal gasification", "methanol", "RoW", "kilogram")
@@ -1579,8 +1582,16 @@ def test_reviewed_foreground_supplier_preserves_the_exchange_and_pins_both_publi
     if corrects_product:
         section = "foreground_supplier_corrections"
         link["archived_database"] = demand["database"] = "ecoinvent-3.9-cutoff"
+    if kind == "substitution":
+        demand.update(amount=-2.5, database="ecoinvent-3.9-cutoff", comment="Recovered oxide credit")
+        link.update(
+            archived_amount=demand["amount"],
+            archived_database=demand["database"],
+            archived_comment=demand["comment"],
+            substitution_credit=True,
+        )
     review = {"basis": "Reviewed purchase", "evidence": ["Public inventory"], "links": [link]}
-    if kind in {"producer", "regional_producer", "exact_producer"}:
+    if reviewed_producer:
         review["use_published_producer"] = True
     proof = {section: [review]}
     catalog = {source_identity}
@@ -1602,12 +1613,16 @@ def test_reviewed_foreground_supplier_preserves_the_exchange_and_pins_both_publi
             audit.apply_reviewed_foreground_suppliers({1: wrong_region, 2: supplier}, proof, provider)
         with pytest.raises(ValueError, match="Reviewed foreground binding disagrees"):
             audit.apply_reviewed_foreground_suppliers(latest, {"foreground_market_reviews": [review]}, provider)
-    if kind in {"producer", "regional_producer", "exact_producer"}:
+    if reviewed_producer:
         with pytest.raises(ValueError, match="Reviewed foreground binding disagrees"):
             audit.apply_reviewed_foreground_suppliers(
                 latest, {section: [{**review, "use_published_producer": False}]}, provider
             )
         inaccurate.append(("supplier_identity", ["production of the oxide", "another oxide", "GLO", "kilogram"]))
+    if kind == "substitution":
+        inaccurate.extend(
+            [("substitution_credit", False), ("archived_comment", "Different credit"), ("archived_amount", 2.5)]
+        )
     for field, incorrect in inaccurate:
         changed = {section: [{**review, "links": [{**link, field: incorrect}]}]}
         with pytest.raises(ValueError, match="Reviewed foreground binding disagrees"):

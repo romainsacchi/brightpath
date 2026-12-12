@@ -6034,6 +6034,48 @@
   ],
   "foreground_market_reviews": [
     {
+      "basis": "BAT4EVER 11.EoL uses a negative cobalt sulfate production credit. Applying 98% recovery to the pilot cell cobalt content and the workbook anhydrous CoSO4 molar mass reproduces the archive amount. Use the published Chinese battery-precursor production from Congolese cobalt hydroxide, using the economic-allocation variant already used for the CLIC NMC811 hydroxide inventory. Its one-kilogram reference is dry sulfate equivalent. It includes refining inputs, waste treatment and upstream transport, and ends at the producer gate. It is a representative displaced primary supply. The model does not verify the actual purchaser, grade of the recovered salt or marginal production route. Retain the negative kilograms and the other five recovered-material credits.",
+      "evidence": [
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 9.Cell EU B8, Recycling model B32/B54/B58 and 11.EoL B23)",
+        "https://clic.psi.ch/datasets/cobalt-sulfate-production-from-copper-mining-economic-allocation/versions/1.0.0/ (dry sulfate equivalent from cobalt hydroxide, economic allocation)",
+        "https://clic.psi.ch/datasets/nmc811-hydroxide/versions/1.0.0/ (existing use as a battery precursor)",
+        "https://greet.anl.gov/files/update_cobalt (Dai et al., cobalt sulfate refining, Tables 10 and 11)",
+        "https://zenodo.org/records/24278693 (record 3970, publication 6171, exchange 11; record and publication 1826)"
+      ],
+      "use_published_producer": true,
+      "verified_reference_grade": true,
+      "premise_runtime": true,
+      "links": [
+        {
+          "consumer_id": 3970,
+          "consumer_publication": 6171,
+          "exchange_index": 11,
+          "archived_identity": [
+            "market for cobalt sulfate",
+            "cobalt sulfate",
+            "RoW",
+            "kilogram"
+          ],
+          "archived_amount": -0.03888760859058412,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 11.EoL!A23; published amount -0.0388876085906 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "substitution_credit": true,
+          "supplier_id": 1826,
+          "supplier_publication": 1826,
+          "supplier_key": [
+            "cobalt",
+            "c7211634415396cabc5a64cf6ea656f2"
+          ],
+          "supplier_identity": [
+            "cobalt sulfate production, from copper mining, economic allocation",
+            "cobalt sulfate",
+            "CN",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
       "basis": "The A100 workbook specifies European antimony(III) oxide for all four purchases. Its calculated amount column already converts the entered grams to kilograms, with no additional manufacturing loss. The archive retains the oxide masses but links elemental antimony. Reuse the published European diantimony trioxide market, reported as one kilogram of delivered oxide, with historical oxidation and freight assumptions. Keep the four positive compound masses and separate component rows. This is not an approval for elemental antimony purchases or evidence for a present-day Taiwanese supplier mix.",
       "evidence": [
         "https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm (UPR rows 661, 693, 724 and 757, columns G–O)",

@@ -137,6 +137,21 @@ def matches_reviewed_clic_producer(archived, target):
     )
 
 
+def matches_reviewed_clic_supplier_amount(exchange, link):
+    """Match a purchase or an explicitly reviewed, same-product substitution credit."""
+    amount = exchange.get("amount")
+    if type(amount) not in (int, float) or not isfinite(amount) or amount != link["archived_amount"]:
+        return False
+    if link.get("substitution_credit") is not True:
+        return amount > 0
+    return (
+        amount < 0
+        and link["archived_identity"][1] == link["supplier_identity"][1]
+        and exchange.get("database") == link["archived_database"]
+        and exchange.get("comment") == link["archived_comment"]
+    )
+
+
 def _matching_archived_exchanges(dataset, review, link, *, allow_reversed_sign=False):
     identity = tuple(review["archived_identity"])
     amount = link["archived_amount"] if "archived_amount" in link else review["archived_amount"]

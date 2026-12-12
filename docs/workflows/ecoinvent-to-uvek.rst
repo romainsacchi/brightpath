@@ -38995,9 +38995,18 @@ sulfate uses the reductive-oxide recipe. Each keeps the negative
 dry-equivalent kilograms specified by the workbook. These are primary
 production proxies for the workbook's credits, with their own supply
 and refining assumptions. There is no verified receiving plant or
-measured grade for the recovered salts. The cobalt sulfate credit
-stays open. The native cobalt sulfate model uses elemental cobalt
-and does not represent the sulfate refining route being displaced.
+measured grade for the recovered salts.
+
+The cobalt sulfate credit uses the published CLIC battery-precursor
+inventory already used by the NMC811 hydroxide model. It represents
+Chinese refining from Congolese cobalt hydroxide, with economic
+allocation at the copper mine. Its reference is one dry-equivalent
+kilogram of cobalt sulfate. The conversion keeps the negative
+0.03888761 kg credit and prepares the producer's dependencies in UVEK.
+It represents one primary route at the producer gate and leaves
+the actual displaced supplier and recovered grade unverified.
+The baseline, low and high end-of-life cases still need separate
+suppliers for their spent-cell landfill and incineration exchanges.
 `BAT4EVER workbook, 6.Electrolyte rows 93–100, 11.EoL rows 22–27 and Recycling model rows 4–10 <https://zenodo.org/records/12724733>`_,
 `Ivanichenko, LiTFSI inventory Table 9 <https://digilib.k.utb.cz/bitstream/handle/10563/55208/ivanichenko_2024_dp.pdf?sequence=-1#page=46>`_,
 `Larrabide et al., LiTFSI background <https://doi.org/10.1002/aesr.202200079>`_,

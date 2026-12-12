@@ -22,6 +22,7 @@ from brightpath.background.clic_preparation import (
     CLIC_FOREGROUND_REVIEWS,
     inactive_zero_demand,
     matches_reviewed_clic_producer,
+    matches_reviewed_clic_supplier_amount,
     reviewed_exchange_edits,
 )
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
@@ -1061,7 +1062,7 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
 
 
 def apply_reviewed_foreground_suppliers(latest, proof, provider):
-    """Bind reviewed background purchases to exact published CLIC suppliers."""
+    """Bind reviewed background exchanges to exact published CLIC suppliers."""
     revised = dict(latest)
     positions = set()
     reviews = [(review, False) for review in proof.get("foreground_market_reviews", ())]
@@ -1104,9 +1105,7 @@ def apply_reviewed_foreground_suppliers(latest, proof, provider):
                 or not product_matches_review
                 or demand.get("input")
                 or demand["type"] != "technosphere"
-                or not isfinite(demand["amount"])
-                or demand["amount"] != link["archived_amount"]
-                or demand["amount"] <= 0
+                or not matches_reviewed_clic_supplier_amount(demand, link)
                 or _identity(market) != target
                 or target[3] != "kilogram"
                 or (key is not None and (key != archived_key or not all(key)))
