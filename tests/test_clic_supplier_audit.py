@@ -5821,19 +5821,18 @@ def test_fankou_flotation_keeps_ethyl_and_butyl_suppliers_separate():
         ) == ("outside_foreground_scope", rule_id)
 
 
-def test_jiangxi_lead_retains_the_xanthate_proxy_without_approving_the_zinc_row():
+@pytest.mark.parametrize(
+    "code,amount",
+    [("rawclic-reviewed-0294", 0.01 / 1500), ("rawclic-reviewed-0187", 0.0006183787969285395)],
+)
+def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(code, amount):
     rule_id = "bp-6046387e041ea5c2"
     decisions = audit.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
-    (scope,) = [
-        row
-        for row in audit.reviewed_recipe_alternatives(decision)
-        if row["foregrounds"][0]["code"] == "rawclic-reviewed-0294"
-    ]
+    (scope,) = [row for row in audit.reviewed_recipe_alternatives(decision) if row["foregrounds"][0]["code"] == code]
     (owner,) = scope["foregrounds"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     source = tuple(decision["witnesses"]["source"]["identity"])
-    amount = 0.01 / 1500
     exchange = {**dict(zip(audit.FIELDS, source, strict=True)), "amount": amount, "type": "technosphere"}
     assert scope["exchange_match"]["amount"] == amount
     if scope["exchange_match"]["comment"] is not None:

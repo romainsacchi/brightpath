@@ -24042,6 +24042,24 @@ agent are still open.
 `Zhang et al., supplementary Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx>`_,
 `RAWCLIC copper workbook, PR16_Cu_CN_Pyro rows 11–19 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
 
+The same Anhui copper concentrate inventory (4511) uses the existing
+sodium ethyl xanthate helper for its flotation collector. Zhang et al.
+report a generic xanthate. The RAWCLIC workbook selects the sodium ethyl
+salt, and the Dongguashan example documents ethyl xanthate in Anhui
+chalcopyrite flotation. A separate Chinese example identifies the
+sodium salt. The medium-confidence approval retains the published
+0.618 g per kg of concentrate on the workbook's active-equivalent basis.
+The helper represents manufacture and delivery as a South African
+liquid supply. The actual supplier, purchased form and salt remain unknown.
+The archived xanthate, caustic soda, hydrated lime and foaming-agent
+amounts all use about 20.7% of the amounts in Table S1 on its stated
+concentrate basis. The reason for this common scaling merits a separate
+CLIC review.
+`Zhang et al., Table S1 and functional unit <https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx>`_,
+`RAWCLIC copper workbook, PR16_Cu_CN_Pyro row 14 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
+`Dongguashan copper flotation, Example 1 <https://patentimages.storage.googleapis.com/f1/fe/85/5327c451664040/CN106170343B.pdf#page=5>`_,
+`Chinese chalcopyrite flotation, experimental materials <https://www.sciencedirect.com/science/article/pii/S0927775724015206>`_.
+
 The Shenmei industrial PAC assessment reports a liquid coagulant and
 separates the material balance from the drinking-water grade. The
 industrial recipe uses bauxite and calcium aluminate. Its batch material
