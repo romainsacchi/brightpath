@@ -21451,6 +21451,23 @@ the actual nitrate grade, supplier or freight to Anhui.
 `Lead refining process description <https://www.ncbi.nlm.nih.gov/books/NBK321296/>`_,
 `SQM industrial nitrate production and uses <https://www.sec.gov/Archives/edgar/data/909037/000090903725000020/sqm-20241231.htm>`_.
 
+The Anhui inventory retains its purchase of 0.88 grams of beneficiated
+phosphate rock per kilogram of lead. A helper uses 0.32 kg of contained
+P₂O₅ per kilogram of rock, rounded from two published Hubei concentrate
+grades, with the native US wet-beneficiation inventory. The helper adds
+one tonne-kilometre of native European dry-cargo barge transport per
+kilogram of rock. This represents the approximately 1,000 km phosphate
+shipping corridor from Yichang to Tongling. The actual mine, grade and
+last road leg for the lead inventory are unspecified. The route models
+delivery to a receiving terminal and excludes any road transfer. In the
+supplier-only EF 3.1 comparison, the helper gives 56% of the original
+market's climate score and 55% of its water-use score. The mining model
+and transport assumptions can affect results.
+`RAWCLIC lead workbook, PR3_Pb_CN_Anhui_Recycling row 20 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Hubei phosphate beneficiation, concentrate composition <https://doi.org/10.3390/min6020038>`_,
+`Dayukou mine project, concentrate specification <https://documents1.worldbank.org/curated/en/431831468015606974/pdf/multi0page.pdf#page=69>`_,
+`Tongling procurement and Yangtze shipping, p. 7 <https://pdf.dfcfw.com/pdf/H3_AS201202240003265393_1.pdf#page=7>`_.
+
 The Chinese sub-molten-salt vanadium pentoxide process (5006) has two
 separate lime purchases, 1.61 and 1.20 kg per kg of product. The
 underlying study lists both as lime and separately lists limestone in
