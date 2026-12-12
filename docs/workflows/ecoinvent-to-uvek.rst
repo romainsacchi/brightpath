@@ -18061,6 +18061,22 @@ or sponge scores.
 `Huang et al., titanium-slag furnace energy and electrode consumption, Table 2 <https://www.e3s-conferences.org/articles/e3sconf/pdf/2024/90/e3sconf_icemee2024_01014.pdf#page=4>`_,
 `Huang et al., consumable graphite electrodes in Chinese titanium-slag smelting <https://www.techscience.com/fdmp/v18n4/47295/html>`_.
 
+The titanium commodities inventories (4978 and 4979) specify separate
+sulfate-route and chloride-route pigment inputs. The sulfate exchange
+now uses the native UVEK sulfate-only plant-gate pigment. BrightPath
+keeps 0.8265 kg in record 4978 and 1.379108960453863 kg in the existing
+contained-titanium version of record 4979. Both supplier inventories
+represent European production. The native model aggregates upstream
+inputs and emissions, so its plant assumptions cannot be checked
+individually. Per kilogram of sulfate pigment, the EF 3.1 screen gives
+5.07 kg CO₂e for UVEK and 5.82 kg CO₂e for ecoinvent. The water-use
+score differs much more because the datasets report different amounts
+of water emitted to air. The mapping preserves the production route
+and use of the pigment. It leaves the separate sponge, tetrachloride
+and ore-processing exchanges for their own reviews.
+`RAWCLIC titanium workbook, PR4_Ilmenite&Rutile_RoW, rows 109–112 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`German Environment Agency, titanium dioxide production routes <https://iir.umweltbundesamt.de/2025/sector/ippu/chemical_industry/titanium_dioxide_production/start>`_.
+
 The chloride route buys 0.0075 kg of sodium chloride. The archived
 supplier's name says brine, but both the 3.10 and 3.12 references
 count only the salt contained in that brine. The existing native

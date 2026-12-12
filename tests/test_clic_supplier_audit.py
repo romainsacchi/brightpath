@@ -6742,6 +6742,43 @@ def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
         ) == ("outside_foreground_scope", rule_id)
 
 
+def test_titanium_commodities_use_only_the_reviewed_sulfate_pigment_supply():
+    rule_id = "bp-46b6ec54a7ac68a6"
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    assert decision["confidence"] == "medium"
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    scopes = decision["native_alternative"]
+    assert [scope["exchange_match"]["amount"] for scope in scopes] == [0.8265, 1.379108960453863]
+    assert decision["alternatives_only"] is True
+    for scope in scopes:
+        target = "Titanium dioxide at plant, sulphate process, at plant"
+        assert scope["target_witness"]["identity"] == [target, target, "RER", "kilogram"]
+        (owner,) = scope["foregrounds"]
+        exchange = {
+            **dict(zip(audit.FIELDS, source, strict=True)),
+            **scope["exchange_match"],
+            "type": "technosphere",
+        }
+        activity = {
+            **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+            "code": owner["code"],
+            "exchanges": [exchange],
+        }
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=activity, exchange=exchange
+        ) == ("keep", rule_id)
+        outside = {**exchange, "amount": -exchange["amount"]}
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=activity, exchange=outside
+        ) == ("outside_foreground_scope", rule_id)
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground={**activity, "code": "unreviewed"}, exchange=exchange
+        ) == ("outside_foreground_scope", rule_id)
+
+
 def test_supplier_screen_respects_a_direct_approval_for_a_lossy_market():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
