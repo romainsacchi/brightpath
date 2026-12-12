@@ -20511,11 +20511,22 @@ not represent independently measured US or rest-of-world production.
 
 The Australian gold and silver inventories (4543 and 4942) and the
 South African gold inventory (4545) use the lime quantities in Andrae
-et al.'s regional production balances after economic allocation. The
-two Australian purchases therefore share the same source and lime-grade
-question. Both regional tables give lime by mass without specifying the
-grade, hydration state, or packaging. Confirm the lime form in the
-underlying Stewart and Petrie balances before approving a UVEK supplier.
+et al.'s regional production balances after economic allocation. Records
+from Western Australia document quicklime sales to gold producers near
+the study period. The South African market report and Mogale gold plant
+case support the same reagent. Gold plants commonly buy dry quicklime
+and slake it on site. BrightPath reuses native Swiss bulk quicklime at
+the plant gate, preserving the three recorded quantities. The historical
+tables give no supplier, grade, packaging or haul, so the mapping has
+medium confidence. The UVEK supplier covers calcination and milling.
+Mine-side slaking and delivery stay outside the proxy.
+Compared with the migrated limestone, this substitution increases the
+screened climate score of the matched positive background inputs by
+1.2% for the Australian inventories and 1.5% for South African gold.
+Switching from bulk to bagged quicklime changes the climate score by
+less than 0.01 percentage points on the same basis. These comparisons
+exclude direct releases and co-product credits.
+
 The Australian gold and silver inventories separately use the native
 Australian medium-voltage market for their electricity. Table S4
 specifies average Australian electricity, and the two allocated
@@ -20523,7 +20534,11 @@ electricity amounts reconcile to its 1.3 TWh joint total. The
 conversion preserves the allocation and each purchase. The native
 network and generation mix differ from the historical mix.
 `Andrae et al., supporting Tables S4 and S5 <https://doi.org/10.1021/es0709829.s001>`_,
-`RAWCLIC gold and silver workbooks, PR12_Au_AU row 13, PR2_Ag_AU row 13 and PR13_Au_ZA row 14 <https://zenodo.org/records/15075067>`_.
+`RAWCLIC gold and silver workbooks, PR12_Au_AU row 13, PR2_Ag_AU row 13 and PR13_Au_ZA row 14 <https://zenodo.org/records/15075067>`_,
+`Australian Competition and Consumer Commission, 2001 quicklime market <https://www.accc.gov.au/media-release/accc-not-to-intervene-in-proposed-acquisition-by-cockburn-cement-of-certain-westlime-assets>`_,
+`South African lime market, Table 2 <https://www.dmre.gov.za/LinkClick.aspx?fileticket=YqZfpm-OvZs%3D&portalid=0#page=18>`_,
+`Mogale gold processing plant case study <https://us.rs-online.com/mkt/pb/opto22/casestudies/1921_Case_Study_Mogale_Gold.pdf#page=4>`_,
+`Du Plessis et al., lime in gold processing, section 4 <https://doi.org/10.1016/j.mineng.2021.107231>`_.
 
 The same three workbooks select the global iron pellet market. At the
 archived doses, the ratio of the iron input to the lime input matches

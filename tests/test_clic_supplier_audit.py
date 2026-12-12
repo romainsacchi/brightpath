@@ -1356,7 +1356,7 @@ def test_clic_cyanide_approvals_only_cover_verified_purchases():
     ) == ("outside_foreground_scope", rule_id)
 
 
-def test_clic_andrae_mercury_scope_does_not_approve_iron_or_lime():
+def test_clic_andrae_scopes_keep_mercury_and_quicklime_but_defer_iron():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
     index = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)
@@ -1370,10 +1370,17 @@ def test_clic_andrae_mercury_scope_does_not_approve_iron_or_lime():
     scoped = {owner["code"]: owner for owner in decision["foregrounds"] if owner["code"] in amounts}
     assert scoped.keys() == amounts.keys() and decision["confidence"] == "medium"
     assert decision["witnesses"]["target"]["identity"][0] == "Mercury, liquid, at plant"
+    lime_decision = decisions[lime]
+    lime_reviews = {
+        review["foregrounds"][0]["code"]: review
+        for review in audit.reviewed_native_alternatives(lime_decision)
+        if review["foregrounds"][0]["code"] in amounts
+    }
+    assert lime_reviews.keys() == amounts.keys() and lime_decision["confidence"] == "medium"
     for code, scope in scoped.items():
         owner = {**dict(zip(audit.FIELDS, scope["identity"], strict=True)), "code": code}
         for (rule_id, outcome), amount in zip(
-            ((mercury, "keep"), (iron, "outside_foreground_scope"), (lime, "outside_foreground_scope")),
+            ((mercury, "keep"), (iron, "outside_foreground_scope"), (lime, "keep")),
             amounts[code],
             strict=True,
         ):
@@ -1383,6 +1390,16 @@ def test_clic_andrae_mercury_scope_does_not_approve_iron_or_lime():
                 resource, index[source], decisions, set(), foreground={**owner, "exchanges": [demand]}, exchange=demand
             )
             assert result == (outcome, rule_id)
+        assert lime_reviews[code]["target_witness"]["identity"] == [
+            "Quicklime, milled, loose, at plant",
+            "Quicklime, milled, loose, at plant",
+            "CH",
+            "kilogram",
+        ]
+        for invalid in ({**demand, "amount": -amount}, {**demand, "amount": amount * 2}):
+            assert audit.screen_uvek_supplier(
+                resource, index[source], decisions, set(), foreground={**owner, "exchanges": [invalid]}, exchange=invalid
+            ) == ("outside_foreground_scope", lime)
 
 
 def test_clic_south_china_lead_keeps_the_acid_purchase_but_not_the_credit():
