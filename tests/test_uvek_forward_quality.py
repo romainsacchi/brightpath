@@ -17666,6 +17666,10 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-6e3f61d03dd09ea6", "3.10", 9, id="perovskite-spent-solvent-treatment"),
         pytest.param("bp-cc620f28c2eab956", "3.12", 4, id="perovskite-first-generic-organic-chemical"),
         pytest.param("bp-cc620f28c2eab956", "3.12", 5, id="perovskite-second-generic-organic-chemical"),
+        pytest.param("bp-cbe67b9871248db6", "3.12", 0, id="genesis-2040-turbine-battery-electronics"),
+        pytest.param("bp-cbe67b9871248db6", "3.12", 1, id="genesis-2040-pem-battery-electronics"),
+        pytest.param("bp-70c0f1e1bcc8e6a1", "3.12", 1, id="genesis-2040-turbine-battery-casing-residue"),
+        pytest.param("bp-70c0f1e1bcc8e6a1", "3.12", 2, id="genesis-2040-pem-battery-casing-residue"),
         pytest.param("bp-5df95a4dc7805fe3", "3.10", 0, id="zhangjiagang-active-peroxide"),
     ],
 )

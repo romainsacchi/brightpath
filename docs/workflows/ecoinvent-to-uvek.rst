@@ -2693,6 +2693,21 @@ its permanent-magnet treatment.
 `Thonemann et al., GENESIS workbooks, airframe and powerplant retirement <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0>`_,
 `UVEK steel inventories, Table 12 and section 6.1 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_.
 
+The 2040 gas-turbine and PEM fuel-cell powerplants (4275 and 4282) use
+the same lithium–sulfur pack retirement recipe. The workbooks send
+26.862984 kg of battery-management units and 6.715746 kg of other
+components per pack to European control-unit scrap treatment. They
+send 12.65871141 kg of casing residue per pack to their secondary
+metallurgy slag landfill proxy. Each powerplant's documented pack
+multiplier reproduces both archived masses. BrightPath reuses the
+native European control-unit treatment and Swiss steel-waste landfill
+for these four exact exchanges. It preserves their masses, converts
+each negative waste exchange to a positive treatment demand, and
+retains the separate metal-recovery and active-material routes. The
+native inventories use their own operating and residue assumptions.
+`Thonemann et al., GENESIS 2040 GT-bat and PEMFC-bat base workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2040>`_,
+`Published CLIC archive, records 4275 and 4282 <https://zenodo.org/records/24278693>`_.
+
 The three fuel-cell aircraft retirements reuse the European electronics
 treatment and Swedish copper-converter proxy for their documented waste
 streams. They also use the native German dry hazardous-waste deposit for
