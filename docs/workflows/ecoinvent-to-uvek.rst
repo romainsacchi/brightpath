@@ -27893,6 +27893,20 @@ boundary. A Spanish grid mix does not supply the specified generation service.
 `CLIC 110 MW tower inventory <https://clic.psi.ch/datasets/electricity-production-at-110-mw-concentrating-solar-power-plant-with-thermal-energy-storage/>`_,
 `Gasa et al., Tables 1 and 3 <https://doi.org/10.1016/j.est.2022.105219>`__.
 
+The published solar-hydrogen record requests 54 kWh from the Spanish
+20 MW solar tower per kilogram of hydrogen. The CLIC page labels the
+supplier used for its displayed UVEK scores as the Spanish high-voltage
+grid. All 16 displayed exchange scores match 54 kWh of that native
+grid, including 10.81 kg CO₂-equivalent and 7.74 m³ world equivalent
+of water use. The exchange comment refers to offshore wind in Denmark.
+The dataset description and supplier identity specify solar-tower
+power, and the separate CLIC offshore-wind scenario has the same
+comment. The current Premise preparation stops at the solar-tower
+exchange during the ecoinvent 3.12 to UVEK 2025 step. Keep the
+electricity quantity and preserve the solar-tower scenario.
+`CLIC solar-tower hydrogen, version 1.0.1, electricity exchange and UVEK score details <https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-concentrated-solar-electricity/versions/1.0.1/>`_,
+`CLIC offshore-wind hydrogen, electricity exchange <https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-offshore-wind-electricity/>`_.
+
 The exact Spanish ecoinvent record is an extrapolation of Telsnig's
 air-cooled, 20 MW Upington tower, not a model of Spain's Gemasolar or
 PS20 plants. Its construction keeps the South African design. The
@@ -27948,6 +27962,22 @@ from the much smaller effect of the longer haul.
 `NREL Gemasolar case study, Tables 1 and 3 <https://sam.nlr.gov/images/web_page_files/sam_case_csp_salt_tower_gemasolar_2013-1-15.pdf>`_,
 `Almería air-cooled tower design <https://doi.org/10.1016/j.energy.2015.03.041>`_,
 `Telsnig, section 3.2.3 and Table 4-4 <https://elib.uni-stuttgart.de/server/api/core/bitstreams/6329ede0-62fa-4173-917a-ab9ed48e2269/content#page=154>`_.
+
+An independent Spanish 17 MW design gives 1.67 MJ of gas and
+0.103 kWh of purchased electricity per kWh generated. With UVEK
+suppliers, those two operating inputs alone give 0.152 kg
+CO₂-equivalent per kWh, or 8.18 kg per kilogram of hydrogen at
+the recorded demand. The Spanish design uses 16 hours of storage
+and a ternary salt mixture. This is a backup-energy sensitivity
+on its reported generation basis. A separate German Environment
+Agency study gives 4,480 full-load hours and a 25-year design
+life for a generic 100 MW tower with a solar multiple of two,
+compared with 5,944 hours and an assumed 30 years in the Upington
+screen. Its workbook points to the Thermvolt inventory for
+construction. Neither study establishes the backup load or
+net Spanish export for the specific 20 MW scenario.
+`Lechón et al., Spanish solar-thermal plants, Table 3 <https://doi.org/10.1115/1.2888754>`_,
+`German Environment Agency, SYSEET annex, pp. 80–82 and electricity-generation workbook <https://www.umweltbundesamt.de/en/publikationen/system-comparison-of-storable-energy-carriers-from>`_.
 
 The EF 3.1 water-use screen also identifies two inherited background
 issues. Roughly 61% of the candidate score comes from generic steel
