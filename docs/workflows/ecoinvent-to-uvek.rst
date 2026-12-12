@@ -2498,6 +2498,21 @@ supply models. The solvent approval does not clear either airframe.
 `Masetti Placci et al., sections 6.1–6.2 and Table 2 <https://doi.org/10.1007/s40684-025-00776-3>`_,
 `GENESIS assembled airframe workbooks, rows 44 and 59–65 <https://zenodo.org/records/8250228>`_.
 
+Both assembled airframes book 35,748.56 kg of Ureol. The workbook
+applies the two tooling lifetimes separately. The source study describes
+the board master making the carbon-fibre mould, which then makes the
+parts. Its reference part is a roughly 1 kg automotive fender. If each
+master use makes one mould and each mould makes 150 parts, the master
+burden would be shared across both lifetimes. Applying that interpretation
+to the same workbook scale gives about 238 kg of board per airframe.
+Using the two main reactants in the UVEK screen below, the climate
+contribution would drop from about 106 tonnes to 0.70 tonnes per
+airframe. These are partial board-supply scores. The aircraft workbook
+does not specify this tooling schedule, so the sensitivity leaves the
+recorded mass open for confirmation alongside the supplier choice.
+`Forcellese et al., sections 2 and 3.1 and Table 1 <https://popups.uliege.be/esaform21/index.php?id=2542>`_,
+`GENESIS assembled airframe workbooks, Airframe rows 44, 63 and 64 <https://zenodo.org/records/8250228>`_.
+
 For the Ureol master, the generic UVEK rigid foam is also not a direct
 match. It models a pentane-blown foam with 61.6% isocyanate input per
 kilogram of output. Sanyo's published example 2 is a cast machining
@@ -2506,11 +2521,17 @@ commercial polyurethane master boards. Its polyol and isocyanate each
 make up about 37% of the formulation. Together those two inputs score
 2.95 kg CO₂e per kilogram of board in UVEK, before the other roughly
 26% of constituents and manufacturing. The complete native rigid and
-flexible foam scores are 4.35 and 4.88 kg CO₂e/kg respectively. This
-partial comparison does not establish the final board score. The
-additive inventory, curing utilities and milling boundary are still
-open. It uses no ecoinvent inventory inputs.
+flexible foam scores are 4.35 and 4.88 kg CO₂e/kg respectively. Sanyo
+also identifies roughly 12% hollow polymer microspheres, 10%
+polyethylene glycol dioleate, 3% molecular sieve, 1% silicone
+stabilizer and a trace catalyst. The microsphere grade uses a
+calcium-carbonate-coated polymer shell. Bulk calcium carbonate alone
+cannot supply it. The casting example cures at 80 °C for two hours,
+with no energy per kilogram reported. The additive supply, industrial
+curing energy and milling remain open. The screen uses public recipe
+masses and UVEK suppliers.
 `Sanyo, DE19782051B4, Table 1 example 2 <https://patentimages.storage.googleapis.com/49/11/17/8d47e36b5a3c4b/DE19782051B4.pdf#page=15>`_,
+`MFL-80GCA microsphere description, JP2001131423A <https://patents.google.com/patent/JP2001131423A/en>`_,
 `Huntsman, RenShape BM 5460 technical data <https://www.freemansupply.com/datasheets/RenShapePolyToolingBoards/5460.pdf>`_.
 
 The 2050 conventional turboprop has a foreground question and a supplier

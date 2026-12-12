@@ -14286,7 +14286,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 35748.5618,
-      "basis": "The author cites an autoclave study where the Ureol polyurethane board is machined into a master for the carbon-fibre mould. The archived amount reproduces the study’s 100 kg master divided by 10 cycles and scaled by the assembled workbook. The archived flexible flame-retardant foam is not the same product. Keep the already allocated board mass. A machining-grade board manufacturing inventory is still needed.",
+      "basis": "The autoclave study describes a Ureol polyurethane board master used to make a carbon-fibre mould. The assembled workbook uses the same 35748.5618 kg for both airframes. It scales the 100 kg master over 10 uses separately from the 150 uses of each mould. The study models one approximately 1 kg automotive fender. If each master use makes one mould and each mould delivers 150 comparable parts, the master burden would be shared across both lifetimes and the archived board demand would fall to about 238 kg. This is a sensitivity. The aircraft scenario does not document that tooling schedule or a measured board quantity. Confirm the intended reuse and manufacturing scope with the inventory owner before changing the amount. A machining-grade board supply is also needed.",
       "links": [
         {
           "consumer_id": 4296,
@@ -14302,7 +14302,10 @@
               "unit"
             ],
             "source_version": "3.12"
-          }
+          },
+          "runtime_code_aliases": [
+            "clic-2d6f46f4dd9a4e6e8b4cd293cb74edc1"
+          ]
         }
       ],
       "evidence": [
@@ -14310,7 +14313,9 @@
         "https://zenodo.org/records/8250228 (GENESIS assembled 2050 PEMFC-bat workbook, Airframe rows 44 and 62–64)",
         "https://zenodo.org/records/24278693 (CLIC 4296, publication 6497, exchange 10)",
         "https://popups.uliege.be/esaform21/pdf.php?id=2542#page=5 (Forcellese et al., Table 1, separate Ureol master mass and cycle count)",
-        "https://bm-chemie.com/?ind=1740409495046&wpdmdl=7918#page=2 (Ureol tooling, modelling and mould-making boards)"
+        "https://bm-chemie.com/?ind=1740409495046&wpdmdl=7918#page=2 (Ureol tooling, modelling and mould-making boards)",
+        "https://popups.uliege.be/esaform21/index.php?id=2542 (Forcellese et al., sections 2 and 3.1, stages of tooling reuse and approximately 1 kg fender)",
+        "https://patentimages.storage.googleapis.com/49/11/17/8d47e36b5a3c4b/DE19782051B4.pdf#page=15 (Sanyo, independent machining-board formulation, Table 1 example 2)"
       ]
     },
     {
@@ -14356,7 +14361,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 35748.5618,
-      "basis": "The author cites an autoclave study where the Ureol polyurethane board is machined into a master for the carbon-fibre mould. The archived amount reproduces the study’s 100 kg master divided by 10 cycles and scaled by the assembled workbook. The archived flexible flame-retardant foam is not the same product. Keep the already allocated board mass. A machining-grade board manufacturing inventory is still needed.",
+      "basis": "The autoclave study describes a Ureol polyurethane board master used to make a carbon-fibre mould. The assembled workbook uses the same 35748.5618 kg for both airframes. It scales the 100 kg master over 10 uses separately from the 150 uses of each mould. The study models one approximately 1 kg automotive fender. If each master use makes one mould and each mould delivers 150 comparable parts, the master burden would be shared across both lifetimes and the archived board demand would fall to about 238 kg. This is a sensitivity. The aircraft scenario does not document that tooling schedule or a measured board quantity. Confirm the intended reuse and manufacturing scope with the inventory owner before changing the amount. A machining-grade board supply is also needed.",
       "links": [
         {
           "consumer_id": 4309,
@@ -14372,7 +14377,10 @@
               "unit"
             ],
             "source_version": "3.12"
-          }
+          },
+          "runtime_code_aliases": [
+            "clic-44c34364d353422da0c5c5673466bb1d"
+          ]
         }
       ],
       "evidence": [
@@ -14380,7 +14388,9 @@
         "https://zenodo.org/records/8250228 (GENESIS assembled 2050 SOFC-bat workbook, Airframe rows 44 and 62–64)",
         "https://zenodo.org/records/24278693 (CLIC 4309, publication 6510, exchange 10)",
         "https://popups.uliege.be/esaform21/pdf.php?id=2542#page=5 (Forcellese et al., Table 1, separate Ureol master mass and cycle count)",
-        "https://bm-chemie.com/?ind=1740409495046&wpdmdl=7918#page=2 (Ureol tooling, modelling and mould-making boards)"
+        "https://bm-chemie.com/?ind=1740409495046&wpdmdl=7918#page=2 (Ureol tooling, modelling and mould-making boards)",
+        "https://popups.uliege.be/esaform21/index.php?id=2542 (Forcellese et al., sections 2 and 3.1, stages of tooling reuse and approximately 1 kg fender)",
+        "https://patentimages.storage.googleapis.com/49/11/17/8d47e36b5a3c4b/DE19782051B4.pdf#page=15 (Sanyo, independent machining-board formulation, Table 1 example 2)"
       ]
     },
     {
