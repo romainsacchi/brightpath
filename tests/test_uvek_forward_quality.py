@@ -4452,7 +4452,6 @@ def test_palm_kernel_meal_producers_use_solid_meal_but_crop_markets_fail_closed(
         "bp-f1b44442332b9d13": "reject",  # Flax shives
         "bp-c91a8f6500aaecb3": "reject",  # Hemp hurds
         "bp-a2c340794abfd5c8": "reject",  # Dew-retted hemp stem production
-        "bp-0f9ee5b4b2da23d7": "reject",  # Former GENESIS-specific flax proxy
     }
     doc = foreground(*({**rule(key)["source"], "type": "technosphere", "amount": 2.25} for key in blocked))
     original = deepcopy(doc.data)
@@ -14424,6 +14423,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ),
         ("bp-ca080a54d1c79f8d", 2, "Polyethylene terephthalate, granulate, amorphous, at plant", 22),
         ("bp-18d0fd79bfe6791b", 2, "Tetrafluoroethylene, at plant", 12),
+        ("bp-0f9ee5b4b2da23d7", 2, "Flax straw scutching, long fibers", 2),
         ("bp-b1f751c6264edb23", 2, "Water, ultrapure, at plant", 28),
         ("bp-a5b388c79ed5bcac", 2, "Water, ultrapure, at plant", 7),
         ("bp-e1c5c137f358792d", 2, "ABS granulate, delivered to a European factory", 8),

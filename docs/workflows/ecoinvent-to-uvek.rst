@@ -17016,12 +17016,24 @@ still block all seven airframes. Two of the seven have additional gaps.
 The two 2050 hydrogen-hybrid airframes list four further material
 purchases in the same biofibre-composite recipe. The native nylon 66,
 amorphous PET granulate and tetrafluoroethylene approvals are unchanged.
-The former French long-flax proxy for the fourth purchase is withdrawn.
-Both flax inventories supply unspun reinforcement, and yarn production
-belongs to a later stage. The earlier matched-input comparison changed
-climate by about -1%, land use by -5% and water use by -39% for the
-airframes, but it did not validate the native cultivation data. BrightPath
-keeps the archived fibre quantity and leaves that exchange blocked.
+The fourth purchase uses the French long scutched flax supplier at
+medium confidence. It supplies unspun fibre at the plant gate. BrightPath
+preserves about 3,964 kg of fibre in each airframe and keeps resin and
+composite manufacturing separate. The native supplier uses its own
+cultivation and co-product allocation and excludes delivery of
+the finished fibre.
+
+The official UVEK 2025 version 2 openLCA database records 3.8135482 m²·yr
+of intensive non-irrigated crop occupation per kilogram of long fibre.
+The same exchange is present in the UVEK 2026 ecoSpold reimport. The
+local 2025 Brightway copy used for the earlier review omitted it.
+The earlier footprint comparison used that incomplete copy and should
+be rerun on an intact release. The scoped mapping uses the native
+supplier directly so the official land occupation is counted once.
+The approval covers CLIC 4296 and 4309.
+Database of the Swiss Federal Administration, BAFU:2025, Federal Office
+for the Environment, 2025. `UVEK 2025 version 2 openLCA distribution <https://www.openlca.org/bafu-2025-version-2-is-available-on-nexus/>`_.
+
 The engineering workbooks identify the remaining composite inputs.
 The carbon-fibre row combines structural material and a reusable mould.
 The polyurethane line represents a Ureol tooling board, not the
@@ -17039,16 +17051,10 @@ hurds, loose straw and palm kernel meal are rejected. They would omit
 finished-product delivery, and some also change or leave unclear the
 material's moisture and handling basis. Delivery alone accounts for
 about 59% of the flax shives climate score. The native flax straw
-reference states 15% moisture instead of the source's 10%. The French
-flax and hemp farm inventories describe straw and seed output from one
-hectare each. Recombining the coproducts accounts for only about 23 and
-32 square metre-years, respectively, even when counting all positive
-area-time flows. A hectare occupied for 100 days would be about 2,740
-square metre-years. The workbook already carries the small values.
-The aggregate does not establish the missing farm occupation, how it
-should be split across scutching coproducts, or the retting basis for
-hemp straw. The affected native producer and market proxies stay
-blocked without a guessed correction.
+reference states 15% moisture instead of the source's 10%. The hemp
+supplies still need a check of field occupation and retting against the
+official inventory. The scoped long-flax approval does not cover these
+delivered markets or other fibre grades.
 `Alliance scutching stages and resulting products <https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023>`_,
 `Alliance, flax growing cycle <https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger>`_,
 `ecobau, Bâti-Tech background documentation <https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond>`_.
