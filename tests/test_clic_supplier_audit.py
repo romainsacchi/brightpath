@@ -1231,6 +1231,7 @@ def test_clic_cyanide_approvals_only_cover_verified_purchases():
     approvals = audit.reviewed_native_alternatives(decision)
     assert sorted(review["foregrounds"][0]["code"] for review in approvals) == [
         "b75c68f56d28513588b9a6ff88d2ae51",
+        "rawclic-reviewed-0177",
         "rawclic-reviewed-0197",
         "rawclic-reviewed-0211",
         "rawclic-reviewed-0211",
@@ -1244,28 +1245,18 @@ def test_clic_cyanide_approvals_only_cover_verified_purchases():
         purchase = {**dict(zip(audit.FIELDS, source, strict=True)), **review["exchange_match"], "type": "technosphere"}
         assert purchase["amount"] > 0
         credit = {**purchase, "amount": -purchase["amount"]}
+        different_purchase = {**purchase, "amount": 2 * purchase["amount"]}
         owner = {**dict(zip(audit.FIELDS, scope["identity"], strict=True)), "code": scope["code"]}
         for foreground, exchange, outcome in (
             ({**owner, "exchanges": [purchase, credit]}, purchase, "keep"),
             ({**owner, "exchanges": [purchase, credit]}, credit, "outside_foreground_scope"),
+            ({**owner, "exchanges": [different_purchase]}, different_purchase, "outside_foreground_scope"),
             ({**owner, "exchanges": [purchase, purchase]}, purchase, "outside_foreground_scope"),
             ({**owner, "code": "unreviewed", "exchanges": [purchase]}, purchase, "outside_foreground_scope"),
         ):
             assert audit.screen_uvek_supplier(
                 resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
             ) == (outcome, rule_id)
-
-    australian = {
-        "code": "rawclic-reviewed-0177",
-        "name": "mining and concentration of copper concentrate, in australia",
-        "reference product": "copper concentrate",
-        "location": "AU",
-        "unit": "kilogram",
-        "exchanges": [],
-    }
-    assert audit.screen_uvek_supplier(
-        resource, candidates, decisions, set(), foreground=australian, exchange=purchase
-    ) == ("outside_foreground_scope", rule_id)
 
 
 def test_clic_andrae_mercury_scope_does_not_approve_iron_or_lime():
@@ -3877,6 +3868,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4434,
         4447,
         4455,
+        4501,
         4505,
         4539,
         4579,
@@ -3897,7 +3889,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 163
+    assert len(reviews) == 170
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4496,6 +4488,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
         (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
+        (4625, 6826, [1, 13], ["lump anthracite", "same mass as inert waste"]),
         (4581, 6782, [1, 6], ["two separate 0.22 t ferrous inputs", "unburned anthracite"]),
         (
             4583,
@@ -4571,10 +4564,12 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276}:
+    if consumer_id in {4194, 4276, 4591, 4625}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
+            4591: "clic-bd10a48da9344c8980f5d669b72b9411",
+            4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
         }[consumer_id]
         runtime = {**data[0], "code": alias}
         assert len(reviewed_clic_exchange_blockers([runtime], source)) == 2

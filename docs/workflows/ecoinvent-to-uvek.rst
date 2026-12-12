@@ -21451,6 +21451,23 @@ the actual nitrate grade, supplier or freight to Anhui.
 `Lead refining process description <https://www.ncbi.nlm.nih.gov/books/NBK321296/>`_,
 `SQM industrial nitrate production and uses <https://www.sec.gov/Archives/edgar/data/909037/000090903725000020/sqm-20241231.htm>`_.
 
+The Anhui inventory retains its purchase of 0.88 grams of beneficiated
+phosphate rock per kilogram of lead. A helper uses 0.32 kg of contained
+P₂O₅ per kilogram of rock, rounded from two published Hubei concentrate
+grades, with the native US wet-beneficiation inventory. The helper adds
+one tonne-kilometre of native European dry-cargo barge transport per
+kilogram of rock. This represents the approximately 1,000 km phosphate
+shipping corridor from Yichang to Tongling. The actual mine, grade and
+last road leg for the lead inventory are unspecified. The route models
+delivery to a receiving terminal and excludes any road transfer. In the
+supplier-only EF 3.1 comparison, the helper gives 56% of the original
+market's climate score and 55% of its water-use score. The mining model
+and transport assumptions can affect results.
+`RAWCLIC lead workbook, PR3_Pb_CN_Anhui_Recycling row 20 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Hubei phosphate beneficiation, concentrate composition <https://doi.org/10.3390/min6020038>`_,
+`Dayukou mine project, concentrate specification <https://documents1.worldbank.org/curated/en/431831468015606974/pdf/multi0page.pdf#page=69>`_,
+`Tongling procurement and Yangtze shipping, p. 7 <https://pdf.dfcfw.com/pdf/H3_AS201202240003265393_1.pdf#page=7>`_.
+
 The Chinese sub-molten-salt vanadium pentoxide process (5006) has two
 separate lime purchases, 1.61 and 1.20 kg per kg of product. The
 underlying study lists both as lime and separately lists limestone in
@@ -23531,13 +23548,20 @@ the same recovered product at the plant gate. The mapping retains the
 negative kilograms. UVEK uses its own allocation and plant data, and the
 credit excludes the original market's delivery assumptions. The Chinese
 coke inventory's benzene and sulfur credits still need evidence of product
-quality. Commercial coke ovens can produce crude benzol and sulfur at
-different grades, so the workbook labels alone leave the displaced-product
-basis open for those two exchanges. The synthetic graphite inventory
+quality. A related Chinese furnace study reports a similar ratio of the
+three coproducts and explicitly identifies crude benzene. Its reported
+coke output does not reproduce the archived amounts exactly. The
+Baosteel post-assessment reports a recovered stream with 80% sulfur.
+Neither source identifies the exact refinery-grade product displaced by
+the archived credits. Keep both credits blocked at their published
+amounts pending evidence of the recovered grades and the intended
+substitution. The synthetic graphite inventory
 (4559) labels a purchase coal tar, and the corresponding graphite coating
 step uses coal-tar pitch. The coke-plant tar reference ends before pitch
 production. The graphite link still needs a finished pitch supply.
 `RAWCLIC iron workbook, PR4_CrudeSteel_CN rows 128–130 and PR6_Steel_IT row 109 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Tang et al., Table 3, Chinese coke coproducts <https://doi.org/10.1016/j.jclepro.2020.123191>`_,
+`Baosteel Xinjiang coke plant post-assessment, Table 2.3-3 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202112/b4836ecd4dcc4504a5a6342f84db2177/files/%E5%AE%9D%E9%92%A2%E9%9B%86%E5%9B%A2%E6%96%B0%E7%96%86%E5%85%AB%E4%B8%80%E9%92%A2%E9%93%81%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%8D%97%E7%96%86%E9%92%A2%E9%93%81%E5%9F%BA%E5%9C%B0%E7%84%A6%E5%8C%96%E5%B7%A5%E7%A8%8B%20%E5%90%8E%E8%AF%84%E4%BB%B7%20%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=41>`_,
 `Radó-Fóty et al., coke oven gas cooling and tar recovery <https://link.springer.com/article/10.1007/s11367-025-02455-6>`_,
 `Graphite coating material in the Carrère-based process, Figure 1 and supplementary Table S3 <https://doi.org/10.1039/D5VA00171D>`_,
 `China Ministry of Ecology and Environment, coke-oven gas recovery products <https://www.mee.gov.cn/ywgz/fgbz/bz/bzjd/202501/t20250120_1100962.shtml>`_.
@@ -23853,6 +23877,25 @@ assume an ordinary heating fuel for this link.
 `RAWCLIC lead workbook, PR3_Pb_CN_Anhui_Recycling rows 10–16 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `Hong et al., lead refining in China <https://doi.org/10.1007/s11367-016-1209-3>`_,
 `Life-cycle inventory of secondary lead alloy from batteries, Table 1 <https://html.rhhz.net/hjkxxb/html/20170926002.htm>`_.
+
+Anhui Huabo documents solid coal for both heat and reduction in a
+lead-paste furnace, alongside a configuration that also uses gas.
+The Chizhou assessment distinguishes the lump anthracite for its
+side-blown furnace from the coal for its fuming furnace. Their reported
+dry carbon contents are 75.8% and 50.7%, respectively. The archived
+coal row identifies neither a furnace nor the purchased grade.
+
+The same workbook lists 5.01 g per kg of lead for underground hazardous
+waste disposal and a separate 5.01 g for inert disposal. It identifies
+neither waste stream. The Chizhou assessment lists metal-bearing
+residues that return to a furnace and neutralisation residue sent to a
+licensed contractor. It gives no basis for assigning either archived
+row to salt-mine disposal. BrightPath and Premise flag only the exact
+coal and hazardous-waste exchanges and retain their original amounts.
+`Anhui Huabo, lead-paste furnace description and Example 1 <https://patents.google.com/patent/CN107083488A/zh>`_,
+`Chizhou assessment, coal composition in Tables 3.3-6 and 3.3-8 <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=244>`_,
+`Chizhou assessment, waste routes <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=459>`_,
+`RAWCLIC lead workbook, PR3_Pb_CN_Anhui_Recycling rows 22–25 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_.
 
 The separate Chinese coal production inventory (4590) has two open background
 links. The iron workbook gives a positive hard-coal purchase and a negative

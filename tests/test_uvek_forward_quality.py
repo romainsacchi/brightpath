@@ -8650,6 +8650,42 @@ def test_colombian_gold_nitrate_uses_the_reviewed_nitrogen_mass():
         assert not blocked.succeeded and blocked.value is unreviewed
 
 
+def test_anhui_phosphate_rock_preserves_the_rock_mass_and_barge_delivery():
+    rule_id = "bp-4f780d67a51a7b21"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    (code,) = approval["runtime_foreground_codes"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.00088}
+    dataset = {**identity, "code": code, "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    foreground, helper = result.value.data
+    converted = foreground["exchanges"][1]
+    assert converted["amount"] == purchase["amount"] and converted["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-anhui-phosphate-rock-yangtze"
+    inputs = [(e["name"], e["unit"], e["amount"]) for e in helper["exchanges"] if e["type"] == "technosphere"]
+    assert inputs == [
+        ("Phosphate rock, as P2O5, beneficiated, wet, at plant", "kilogram", 0.32),
+        ("Transport, barge", "ton kilometer", 1),
+    ]
+    assert original.data == [dataset]
+
+    for row in (
+        {**dataset, "code": "other-phosphate-buyer"},
+        {**dataset, "exchanges": [production, {**purchase, "amount": 0.001}]},
+    ):
+        unreviewed = original.replace(data=[row])
+        blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is unreviewed
+
+
 def test_graphite_ore_nitrate_maps_product_mass_to_nitrogen_mass():
     rule_id = "bp-472bde018c06b135"
     (owner,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]

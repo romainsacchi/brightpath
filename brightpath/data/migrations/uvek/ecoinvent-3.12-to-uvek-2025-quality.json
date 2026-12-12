@@ -225280,10 +225280,44 @@
       }
     },
     "bp-4f780d67a51a7b21": {
-      "disposition": "reject",
-      "family": "beneficiated rock mass mapped to phosphorus content",
-      "fingerprint": "35d8ba319418a56662e735529031520ee82ad712d68ca313b8fbd2d63ac82114",
-      "reason": "The source supplies a kilogram of beneficiated phosphate rock including delivery. The UVEK ref reports phosphorus content as P2O5 at the beneficiation plant. A one-to-one mass mapping changes the reporting basis and the delivery boundary.",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "Anhui beneficiated phosphate rock by delivered product mass",
+      "fingerprint": "fc67dd69f0d244fde45cd7439985283a8a946b0c5ea563b93faa5615261299ea",
+      "reason": "Only the reviewed Anhui purchase has a scoped replacement. The default rule changes the rock mass basis and drops freight.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR3_Pb_CN_Anhui_Recycling, row 20)",
+          "https://zenodo.org/records/24278693 (CLIC record 4625, publication 6826, exchange 11)",
+          "https://doi.org/10.3390/min6020038 (Hubei phosphate beneficiation, 30.41% P2O5 concentrate)",
+          "https://documents1.worldbank.org/curated/en/431831468015606974/pdf/multi0page.pdf#page=69 (Dayukou beneficiation, 33% P2O5 concentrate)",
+          "https://static.sse.com.cn/stock/disclosure/announcement/c/202304/600470_20230428_OHRG.pdf#page=40 (Anhui phosphate sourcing from Yichang and Guizhou)",
+          "https://pdf.dfcfw.com/pdf/H3_AS201202240003265393_1.pdf#page=7 (Tongling procurement study, approximately 1000 km of Yangtze shipping)",
+          "Exact UVEK 2025 phosphate rock and dry-cargo barge reference outputs"
+        ],
+        "exchange_match": {
+          "amount": 0.00088,
+          "comment": null
+        },
+        "fingerprint": "fce37b8ba1901dd8e4316f272454b8181181882737681896ddd07cd74b5ce1bc",
+        "foregrounds": [
+          {
+            "code": "rawclic-reviewed-0301",
+            "identity": [
+              "lead production and refining, from scrap recycling in anhui, china",
+              "lead, refined",
+              "CN-AH",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "The Anhui secondary lead workbook buys 0.00088 kg of beneficiated phosphate rock per kilogram of refined lead. The helper retains the rock mass and uses 0.32 kg P2O5 per kg of product as a representative contained-phosphate basis, rounded from two published Hubei concentrate grades. The US wet-beneficiation model proxies mining and beneficiation. Add 1000 km of barge freight using a documented phosphate supply corridor from Yichang to Tongling. The European dry-cargo barge models the freight service. The mine, grade and route used by the lead plant are unknown. The helper ends at the receiving terminal and excludes any road transfer or packaging.",
+        "recipe_id": "clic-anhui-phosphate-rock-yangtze",
+        "runtime_foreground_codes": {
+          "clic-c4720fc09bbc450a9b6e963cbfbb99fa": "rawclic-reviewed-0301"
+        }
+      },
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 10},"identity": ["market for phosphate rock, beneficiated","phosphate rock, beneficiated","RoW","kilogram"],"inventory_sha256": "442a78aaaec7f41772679bf6883d65835db03ebe0eb6c4d6a3ed85c8fbd3eaad","metadata_sha256": "d562e8ede07d97d10963fd7fbec38d747995f13ac61c5a097c824b335f5599f9","reference_outputs": [[1.0,true]]
         },
