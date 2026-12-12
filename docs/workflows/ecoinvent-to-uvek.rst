@@ -35878,9 +35878,8 @@ goes to a petrochemical wastewater plant. The filing does not report
 the final dibutyl phthalate concentration. A partial UVEK-only
 calculation, varying the allocation of shared utilities, gives
 2.67–2.77 kg CO₂-eq per kilogram before delivery, direct releases
-and explicit modelling of the shared water recovery. This is
-evidence for the main production inputs, not a complete treatment
-inventory. No supplier or quantity is changed for the plasticizer.
+and explicit modelling of the shared water recovery. The Shandong
+case corroborates the main production inputs.
 `Published CLIC SOFC plasticizer notes <https://clic.psi.ch/datasets/solid-oxide-fuel-cell-plant-production-for-solid-oxide-fuel-cell-system-regional-aircraft-solid-oxide-fuel-cell-and-battery-hybrid-2050-technology/versions/1.0.0/>`_,
 `Dibutyl phthalate plant-gate inventory, section 2.2.2 and Table S6 <https://www.rsc.org/suppdata/d5/gc/d5gc01960e/d5gc01960e1.pdf#page=36>`_,
 `Keshari Unipolypro plant filing, DBP/DIBP material balance <https://environmentclearance.nic.in/writereaddata/Online/TOR/17_Sep_2021_18390050745464026Form1andAnnexure.pdf#page=30>`_,
@@ -35903,19 +35902,29 @@ steam supplier. The facility describes steam recovery from its
 incinerators. Hongbo's two reported steam totals correspond to
 0.85–1.01 kg of purchased steam per kilogram of plasticizer. Using the
 reported heat released gives 0.30–0.35 MJ/kg. The full inlet steam
-enthalpy would overstate the heat used in the line. A UVEK-only screen
-with the recycled-heat and gas-heat proxies gives 2.65–2.67 kg CO₂e
-per kilogram for the represented materials and utilities. It uses
-site-wide electricity and water allocated by product mass, and an
-ordinary sewage treatment proxy. The screen excludes line-specific
-pretreatment, direct releases and finished delivery. The exact ocean
-dibutyl-phthalate flow exists in the UVEK 2025 route's biosphere. The
-current native UVEK 2026 catalog and bridge have no corresponding
-flow. The 2.742 kg CLIC purchase (4314) stays open while the helper's
-treatment and emission model are reviewed.
+enthalpy would overstate the heat used in the line.
+
+The UVEK 2025 helper uses Hongbo's 2023 raw-material purchases and
+allocates shared electricity, water and waste treatment by product
+mass. Native waste heat represents the purchased steam and the
+reported annual ocean release is assigned entirely to the plasticizer
+line. The helper includes shared sludge and filter-residue treatment.
+It uses a coagulant proxy and the reported annual discharge instead of
+a domestic sewage treatment model. Pretreatment media, plant capital
+and actual finished delivery are outside the model. An EF 3.1
+comparison adds 1,000 km of truck delivery or extra electricity for
+high-COD treatment. At the recorded purchase these increments are
+at most 0.15% of the electricity purchase alone across the sixteen
+screened indicators. The truck distance and extra energy are
+sensitivity tests. The UVEK 2025 approval applies to the exact
+2.742 kg purchase in CLIC 4314. The exact ocean dibutyl-phthalate
+flow is available in the ecoinvent 3.10 biosphere used by Premise
+with UVEK 2026. A separate migration to the native UVEK 2026
+biosphere still requires a matching flow.
 `Hongbo current operation, Tables 3.1-6, 3.4-2, 3.4-9 and 4.1-17 <https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=48>`_,
 `Hongbo earlier design, Tables 3.4-3 to 3.4-8 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/07208e5096084d8f80b16b27a49e1c5e.pdf#page=96>`_,
-`Wenzhou steam supplier, waste heat boiler description <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/ef2fdc4c61654ab1aaa68ea11537ed70.pdf#page=149>`_.
+`Wenzhou steam supplier, waste heat boiler description <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/ef2fdc4c61654ab1aaa68ea11537ed70.pdf#page=149>`_,
+`Plasticizer wastewater treatment, energy sensitivity <https://www.sciencedirect.com/science/article/abs/pii/S2213343725050158>`_.
 
 The citric-acid market cannot use recovered sulfuric acid as its
 supplier. A published inventory for calcium-based citric-acid

@@ -126702,14 +126702,87 @@
       }
     },
     "bp-2a434912d19a84ef": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "a022f7f4f874e303414e6cb0a67ed1825a0054145ab7b3f4e0819a65ee9e73f0",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "documented dibutyl phthalate plasticizer purchase",
+      "fingerprint": "70ecce69aaba0f13c8d592a7d3f78301d172be1c78a111d46b7d7405bff81f99",
+      "reason": "A generic organic chemical cannot represent the delivered dioctyl adipate market. The separate GENESIS approval restores its documented dibutyl phthalate ingredient.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (record 4314, publication 6515, exchange 5)",
+            "https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=48 (Tables 3.1-6 and 3.1-4, operating purchases and purchased steam)",
+            "https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=59 (Tables 3.4-8 and 3.4-9, solvent residues and treated discharges)",
+            "https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=83 (Tables 4.1-15 to 4.1-18, shared utilities, heat and waste recovery)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/07208e5096084d8f80b16b27a49e1c5e.pdf#page=96 (Tables 3.4-3 to 3.4-8, independent process balance within the older design)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/ef2fdc4c61654ab1aaa68ea11537ed70.pdf#page=149 (supplier's hazardous-waste heat recovery)",
+            "https://www.rheinbraun-brennstoff.de/en/products-for-industry-and-the-environment/hokr-activated-lignite/wastewater-treatment/ (powdered activated lignite for organic-compound adsorption from liquid streams)",
+            "Official UVEK 2025 production, electricity, waste incineration, water and heat provider identities"
+          ],
+          "exchange_match": {
+            "amount": 2.742,
+            "comment": "Input to solid oxide fuel cell anode and electrolyte manufacture. Dibutyl phthalate plasticizer represented by dioctyl adipate on an equal-mass basis. The source used polyvinylbutyral foil as its proxy. This is an approximate material substitution to consider in sensitivity analysis."
+          },
+          "fingerprint": "51638d34d09290d75c911ed3b3fd68db2b22a8f6f30a4995f0a50bd92b981f07",
+          "foregrounds": [
+            {
+              "code": "b3f415b4d0c0089b80affd961202a4dc",
+              "identity": [
+                "solid oxide fuel cell plant production, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+                "solid oxide fuel cell plant, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Use the documented dibutyl phthalate plasticizer in the 2050 GENESIS SOFC plant instead of its successive polyvinylbutyral and dioctyl adipate proxies. Preserve the exact 2.742 kg purchase. The Hongbo-based helper represents 2023 bulk material production and onsite treatment, with native UVEK utilities. The approval reflects an unspecified finished material supplier, without finished delivery. The facility's shared wastewater operation, Europe-based material inputs and waste heat are proxies.",
+          "recipe_id": "clic-hongbo-dibutyl-phthalate",
+          "runtime_foreground_codes": {
+            "clic-dacdadd82e9945378cf2a5b2fa3d90f9": "b3f415b4d0c0089b80affd961202a4dc"
+          }
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for dioctyl adipate","dioctyl adipate","GLO","kilogram"],"inventory_sha256": "483add56065d0c855bce25c847619e5951044f748bf363afe148fc4e713652e9","metadata_sha256": "177ff889ff66a7cfc2aac0b78dd855532b227be341eb31b04b964e996463e4fc","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for dioctyl adipate",
+            "dioctyl adipate",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "483add56065d0c855bce25c847619e5951044f748bf363afe148fc4e713652e9",
+          "metadata_sha256": "177ff889ff66a7cfc2aac0b78dd855532b227be341eb31b04b964e996463e4fc",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals organic, at plant","Chemicals organic, at plant","GLO","kilogram"],"inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc","metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Chemicals organic, at plant",
+            "Chemicals organic, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc",
+          "metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
