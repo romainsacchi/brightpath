@@ -23573,6 +23573,25 @@ coproduct identity and allocation before choosing replacements.
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 ``UVEK 2025 Hard coal coke, at plant (GLO)``.
 
+The separate Shandong blast furnace (4582) buys 0.13158 kg of
+unburned coal per kilogram of molten iron. This reproduces
+Ma et al.'s 0.10 tonnes of coal per 0.76 tonnes of iron. The table
+lists coke, furnace gas and sinter alongside it. Shandong furnaces
+use injected coal, and a regional example documents a blend of
+bituminous coal and anthracite. The study gives no blend for this
+purchase. Reuse the existing Chinese UVEK supply for generic
+procurement by mass. Its steam-coal mix models preparation and
+delivery with its own grades, mines and import shares. Keep the
+recorded coal and coke amounts and the furnace's emissions. In the
+11 matched positive background inputs, the substitution changes
+climate by 0.17%, water use by 2.1% and particulate matter formation
+by 14.5%. This approval applies to the blast-furnace coal purchase
+alone.
+`Ma et al., supplementary Table S1, blast-furnace column <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 39 and 40 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Shandong provincial record, blast-furnace ironmaking <https://shandong-chorography.org/database/g0/section/64/article/21/>`_,
+`Shandong Jinan example, injected coal blend <https://www.lmlq.com/line_case/case89.html>`_.
+
 Five Chinese graphite and borate inventories use hard coal for heat. The
 approved UVEK supply includes Chinese production, imports, freight, handling
 and losses. It preserves the coal demand and the combustion already modelled
