@@ -17298,6 +17298,24 @@ workbooks do not establish the fibre architecture, resin system or forming
 route, or whether the separate utilities already cover forming. Verify the
 component material and processing before choosing either existing helper.
 
+The two 2050 fuel-cell hybrid powerplants (4299 and 4313) combine the
+same 155.27 kg for the propellers and 405.65 kg for the electric-motor
+nacelles in one archived purchase. The propeller worksheet uses this
+material for the composite part of its ASC-II proxy. The nacelle worksheet
+models carbon-fibre composite separately from the aluminium. Both
+worksheets already account for composite scrap and factory utilities.
+Commercial nacelles use carbon-epoxy prepreg, which supports evaluating
+the existing prepreg helper for the nacelle share. Hartzell describes
+an infused blade with carbon and aramid reinforcement and a foam core.
+The combined exchange remains outside the helper approval while the
+propeller material balance and the processing boundary are unresolved.
+The storage-system exchange is a different purchase, supported by
+its own engineering bill of materials.
+`GENESIS 2050 assembled workbooks, PP processes rows 14–15, 78–93 and 111–124 <https://doi.org/10.5281/zenodo.8250228>`_,
+`GENESIS engineering workbooks, Tables C2 and E1 <https://doi.org/10.5281/zenodo.8155003>`_,
+`Hexcel, engines and nacelles <https://www.hexcel.com/industries/commercial-aerospace/>`_,
+`Hartzell, propeller materials and manufacturing <https://hartzellprop.com/composite-propellers-why-make-the-switch/>`_.
+
 Eight GENESIS inventories use bottle-grade PET granulate as a material
 proxy in laminated busbars and fuel-cell subgaskets. The positive
 kilograms reconcile to the charging-station, power-electronics and PEMFC
