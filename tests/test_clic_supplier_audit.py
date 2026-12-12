@@ -4718,12 +4718,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4583,
             6784,
-            [4, 10, 13, 16],
+            [4, 10, 13, 16, 27],
             [
                 "precipitator dust ball",
                 "silicomanganese",
                 "steelmaking electrode",
                 "protective slag",
+                "turbid circulating water",
             ],
         ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),
