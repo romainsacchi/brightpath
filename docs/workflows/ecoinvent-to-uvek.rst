@@ -2223,8 +2223,29 @@ recycling input while calling it the remaining 20%. Keep the two exact
 aggregate exchanges blocked until the separate core, steel, aluminium
 and electronics residue masses and receiving treatments are reconciled.
 Do not treat the positive leaf as a recycling credit.
+
+The separate 36,149.76 kg incineration demand is the starting quantity
+in the formula for that 19,159.37 kg leaf. The archive therefore
+contains both a core treatment and its modelled residue. The exact UVEK
+municipal steel incinerator already includes slag treatment, at 0.551 kg
+per kilogram of steel. Using it at the recorded dose includes about
+19.9 tonnes of municipal slag treatment per charger. Linking the
+additional core-derived leaf to the stabilized steel slag landfill
+would count residue treatment from the same stream again.
+
+The core material bill gives 72,612 kg of electrical steel per station.
+The retirement worksheets do not explain why only 36,149.76 kg enters
+the core treatment. The other three landfill leaves sum to 1,272.78 kg
+for the 2040 charger and 1,859.05 kg for the 2050 charger. These totals
+still include the structural steel residue with the inconsistent
+recovery formula. The Dutch transformer recycling study supports a
+dismantling and metal-recovery scenario, but does not give the receiving
+routes for these chargers. The runtime and audit now flag the exact
+incineration demand along with the combined landfill exchange. Both
+require a reconciled retirement inventory.
 `Published CLIC archive, records 4277 and 4306 <https://zenodo.org/records/24278693>`_,
 `GENESIS medium-term GT-battery and long-term PEM fuel cell charging station workbooks <https://zenodo.org/records/8250228>`_,
+`CIGRE, transformer retirement and measured recovery routes, section 2.2 <https://cse.cigre.org/cse-n042/life-cycle-assessment-of-power-transformers-at-the-end-of-life-stage.html>`_,
 `CIGRE, kraft pulp in electrical insulating paper <https://www.cigre.org/article/gb/publications/reference-papers/changes-of-new-unused-insulating-kraft-paper-properties-during-drying---impact-on-degree-of-polymerization>`_,
 `Boliden Rönnskär, electronics recycling <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
 

@@ -4562,9 +4562,19 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4013, 6214, [19], ["spent carbon reactivation service"]),
         (4014, 6215, [13], ["spent carbon reactivation service"]),
         (4015, 6216, [13], ["spent carbon reactivation service"]),
-        (4277, 6478, [57, 93], ["solid thermoplastic polyurethane", "aggregate takes absolute values"]),
+        (
+            4277,
+            6478,
+            [57, 93, 99],
+            ["solid thermoplastic polyurethane", "aggregate takes absolute values", "already includes municipal slag"],
+        ),
         (4296, 6497, [2, 10], ["carbon-fibre mould", "Ureol polyurethane board"]),
-        (4306, 6507, [57, 93], ["solid thermoplastic polyurethane", "aggregate takes absolute values"]),
+        (
+            4306,
+            6507,
+            [57, 93, 99],
+            ["solid thermoplastic polyurethane", "aggregate takes absolute values", "already includes municipal slag"],
+        ),
         (4309, 6510, [2, 10], ["carbon-fibre mould", "Ureol polyurethane board"]),
         (4314, 6515, [7, 8], ["alumina-silica insulation", "glycine market purchase transport only"]),
         (

@@ -7314,6 +7314,66 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "treatment of waste steel, municipal incineration",
+        "waste steel",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The original charger retirement sheets send 36149.76 kg of transformer core material to municipal incineration under the ferrite proxy and use that same demand to calculate the separate 19159.3728 kg slag leaf. The engineering bills identify 72612 kg of steel cores in each charger and do not explain the lower retirement mass. The native incineration service already includes municipal slag treatment. The industrial recovery examples do not establish these chargers' end-of-life split. Reconcile the retired core mass and choose one documented treatment boundary before assigning a supplier.",
+      "links": [
+        {
+          "consumer_id": 4277,
+          "consumer_publication": 6478,
+          "exchange_index": 99,
+          "archived_amount": -36149.76,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Waste treatment associated with ferrite treatment. Negative sign follows the waste supplier\u2019s convention, without implying a recycling credit.",
+          "runtime_owner": {
+            "code": "222e1ebf817d07b31831580b5f3deaeb",
+            "identity": [
+              "charging station production, for regional aircraft, 2040 technology",
+              "charging station, for regional aircraft, 2040 technology",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-55c7d87ed3d7465fb06ee75108e48323"
+          ]
+        },
+        {
+          "consumer_id": 4306,
+          "consumer_publication": 6507,
+          "exchange_index": 99,
+          "archived_amount": -36149.76,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Waste treatment associated with ferrite treatment. Negative sign follows the waste supplier\u2019s convention, without implying a recycling credit.",
+          "runtime_owner": {
+            "code": "51ff087c9da2c44e53a4ffec3a69dcab",
+            "identity": [
+              "charging station production, for regional aircraft, 2050 technology",
+              "charging station, for regional aircraft, 2050 technology",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-bcd7bd8f9c9d4a81879af13a22fed214"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8155003 (charging-station engineering sheets, Manufacturing rows 230 and 276)",
+        "https://zenodo.org/records/8250228 (medium-term rest and long-term rests_b_charging_station, rows 41\u201344)",
+        "https://zenodo.org/records/24278693 (CLIC records 4277 and 4306, exchanges 93 and 99)",
+        "https://cse.cigre.org/cse-n042/life-cycle-assessment-of-power-transformers-at-the-end-of-life-stage.html (section 2.2, dismantling and metal-recovery comparison)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for ammonium sulfate",
         "ammonium sulfate",
         "RER",
