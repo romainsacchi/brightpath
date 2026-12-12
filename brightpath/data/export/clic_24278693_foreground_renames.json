@@ -6826,6 +6826,84 @@
   ],
   "open_supplier_intent_reviews": [
     {
+      "basis": "The published source table identifies this row as a secondary sedimentation outlet. The table reports an output from an existing settling step. Confirm whether it receives polishing or goes to final discharge and match the separately reported water releases.",
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2019.119951 (Zhang et al., electrolytic manganese inventory)",
+        "https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84 (NRC Canada, Table 32, three separate rows)",
+        "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1 Table C.1, generic wastewater service and separate releases)",
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN rows 25–27)"
+      ],
+      "archived_identity": [
+        "treatment of wastewater, average, wastewater treatment",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 4682,
+          "consumer_publication": 6883,
+          "exchange_index": 17,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00016874,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Mn_LCIs_BW_Final_v1.xlsx / PR1_Mn_CN / row 26.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0358",
+            "identity": [
+              "mining, concentration, production and refining of manganese, metal",
+              "manganese, metal",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-a4743ce2eace448497e0fae939daae05"
+          ]
+        }
+      ]
+    },
+    {
+      "basis": "The published source table identifies this row as a sewage treatment outlet. Abdelbaky's reconstruction instead specifies a sewage sludge row at this amount. Confirm whether the foreground represents effluent or sludge and determine the receiving service and unit.",
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2019.119951 (Zhang et al., electrolytic manganese inventory)",
+        "https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84 (NRC Canada, Table 32, three separate rows)",
+        "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183 (Abdelbaky, Appendix A.1 Table C.1, generic wastewater service and separate releases)",
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN rows 25–27)"
+      ],
+      "archived_identity": [
+        "treatment of wastewater, average, wastewater treatment",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "links": [
+        {
+          "consumer_id": 4682,
+          "consumer_publication": 6883,
+          "exchange_index": 18,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -2e-05,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Mn_LCIs_BW_Final_v1.xlsx / PR1_Mn_CN / row 27.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0358",
+            "identity": [
+              "mining, concentration, production and refining of manganese, metal",
+              "manganese, metal",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-a4743ce2eace448497e0fae939daae05"
+          ]
+        }
+      ]
+    },
+    {
       "basis": "The workbook specifies Kroll reduction and sponge finishing with tetrachloride already supplied by a separate row. The full sponge model includes tetrachloride from ore, chlorination and chemical recovery. Use a reduction-and-finishing boundary, and account for shared recovery and returned chlorine once. Preserve the recorded sponge mass.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR4_Ilmenite&Rutile_RoW, B88 and rows 92–98 and 109–115)",

@@ -4536,6 +4536,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4684, 6885, [14], ["whole unbaked electrode paste"]),
+        (
+            4682,
+            6883,
+            [9, 11, 17, 18],
+            ["selenium dioxide", "potassium dichromate", "secondary sedimentation outlet", "sewage treatment outlet"],
+        ),
         (4687, 6888, [15, 17], ["whole unbaked electrode paste", "outgoing silicomanganese slag"]),
         (4727, 6928, [7], ["Calcium–silicon is a tapped and finished alloy"]),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),

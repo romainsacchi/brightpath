@@ -21683,9 +21683,10 @@ production of actual ammonium thiocyanate is unaffected.
 `RAWCLIC copper workbook, PR3_Cu_CN_Recycling_Scrap row 25 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `TianGong NGL secondary copper inventory <https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges>`_.
 
-The Chinese manganese inventory (4682) has three separate supplier
-mismatches. The published inventory uses 0.00057 kg of potassium
-dichromate and 0.00110 kg of selenium dioxide per kilogram of manganese.
+The Chinese manganese inventory (4682) has separate reagent and
+waste-treatment supplier mismatches. The published inventory uses
+0.00057 kg of potassium dichromate and 0.00110 kg of selenium dioxide
+per kilogram of manganese.
 RAWCLIC keeps those amounts but links them to sodium dichromate and
 elemental selenium. Those two purchases stay blocked. The archive also
 links 4.10 kg of off-site non-sulfidic tailings to a sulfidic impoundment.
@@ -21696,6 +21697,20 @@ not model a particular facility or a separate haul. The 2.34 kg
 tailings entry is unchanged.
 `Abdelbaky, Appendix A.1, Table C.1 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=182>`_,
 `RAWCLIC manganese workbook, PR1_Mn_CN rows 18, 20, 28 and 29 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
+
+The manganese inventory also lists three wastewater exchanges under the
+same treatment supplier. The source table separates the treatment load
+from outputs of secondary settling and sewage treatment. BrightPath uses
+the existing UVEK class 2 average wastewater service for the 0.00026137 m³
+treatment load per kilogram of manganese and keeps the recorded volume.
+The Swiss service represents the generic treatment used in the published
+reconstruction, with its own influent and sludge assumptions. The
+0.00016874 m³ secondary-settling output and the 0.000020 m³ sewage
+treatment output stay open. The reconstruction labels the smaller
+quantity as sewage sludge. Both need a confirmed receiving boundary and
+the volume and direct water releases remain unchanged.
+`Zhang et al., manganese inventory reproduced in NRC Canada Table 32 <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
+`Abdelbaky, Appendix A.1, Table C.1 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183>`_.
 
 An elemental selenium helper would omit oxidation and finishing. A
 public peroxide-route example gives a product yield and a selenium
