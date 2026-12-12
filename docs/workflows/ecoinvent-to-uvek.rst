@@ -35886,6 +35886,37 @@ inventory. No supplier or quantity is changed for the plasticizer.
 `Keshari Unipolypro plant filing, DBP/DIBP material balance <https://environmentclearance.nic.in/writereaddata/Online/TOR/17_Sep_2021_18390050745464026Form1andAnnexure.pdf#page=30>`_,
 `Shandong Lanfan environmental assessment, Figure 3.10-2 and section 3.11.2 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=7b8fe2677621452199574458e88871cc.pdf>`_.
 
+The later Hongbo assessment reports operating data for the same
+plasticizer. Its 2023 purchases were 0.541 kg of phthalic anhydride and
+0.546 kg of fresh butanol per kilogram of dibutyl phthalate, close to
+the Shandong design. The plant also reports the separately purchased
+sulfuric acid, soda, activated carbon and filter aid. Its on-site
+wastewater plant treats the combined streams and sends treated water to
+the sea. An outlet sample was below 0.0001 mg/L of dibutyl phthalate.
+The site's annual discharge table gives 2 kg across the plant on a
+different reporting basis. Keep the sample and the annual figure
+separate. The older expansion design's 138 mg/L is untreated process
+wastewater. It describes a treatment load before pollutant removal.
+
+Hongbo identifies a neighbouring hazardous-waste facility as its
+steam supplier. The facility describes steam recovery from its
+incinerators. Hongbo's two reported steam totals correspond to
+0.85–1.01 kg of purchased steam per kilogram of plasticizer. Using the
+reported heat released gives 0.30–0.35 MJ/kg. The full inlet steam
+enthalpy would overstate the heat used in the line. A UVEK-only screen
+with the recycled-heat and gas-heat proxies gives 2.65–2.67 kg CO₂e
+per kilogram for the represented materials and utilities. It uses
+site-wide electricity and water allocated by product mass, and an
+ordinary sewage treatment proxy. The screen excludes line-specific
+pretreatment, direct releases and finished delivery. The exact ocean
+dibutyl-phthalate flow exists in the UVEK 2025 route's biosphere. The
+current native UVEK 2026 catalog and bridge have no corresponding
+flow. The 2.742 kg CLIC purchase (4314) stays open while the helper's
+treatment and emission model are reviewed.
+`Hongbo current operation, Tables 3.1-6, 3.4-2, 3.4-9 and 4.1-17 <https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=48>`_,
+`Hongbo earlier design, Tables 3.4-3 to 3.4-8 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/07208e5096084d8f80b16b27a49e1c5e.pdf#page=96>`_,
+`Wenzhou steam supplier, waste heat boiler description <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/ef2fdc4c61654ab1aaa68ea11537ed70.pdf#page=149>`_.
+
 The citric-acid market cannot use recovered sulfuric acid as its
 supplier. A published inventory for calcium-based citric-acid
 recovery reports 37 kg of sulfuric acid and 1,250 kg of calcium
