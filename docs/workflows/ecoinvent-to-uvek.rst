@@ -26284,6 +26284,26 @@ waste-treatment inputs.
 `China environmental technology centre, Qinghai process and coproducts <https://www.ceett.org.cn/nowastecity/jscg/589802647334981.shtml>`__,
 `Qinghai Western Magnesium 2020 carbon audit, Tables 2-26, 2-41 and 2-63 <https://www.westmininggroup.com/tzgg/xxgk/202106/P020231108798391121096.pdf#page=27>`__.
 
+The Zhejiang purchasing table specifies bagged solid magnesium
+hydroxide at 99%. The line calculation uses 99.5%, equivalent to
+777.1 kg of active hydroxide in the 781 kg batch input. The report
+estimates about 16 mg of hydrogen fluoride released to air per
+kilogram of saleable fluoride after the two-stage scrubber, using the
+batch load and the stated 95% removal. The centrifuge liquor still
+needs a treatment inventory. The hydrogen fluoride and centrifuge
+liquor quantities in the material balance describe loads entering treatment.
+
+An independent seawater hydroxide model gives a reference for the
+precipitation step. It omits the seawater return and does not specify
+the hydroxide product grade or drying. The electricity is an allowance
+for auxiliary machinery. Historical EPA plant documentation identifies
+the spent seawater, removed carbonate sludge and washing as separate
+streams. The seawater model therefore cannot supply a complete
+inventory for the bagged solid in the Zhejiang design.
+`Zhejiang Xinhuan assessment, Tables 4.3-1, 5.3-3, 5.3-4 and 5.3-8 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=73>`__,
+`Synthetic talc assessment, supporting information Table S-2 <https://doi.org/10.1021/acssuschemeng.1c05120>`__,
+`US EPA refractory magnesia study, section 3.12.1 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100XGMU.TXT>`__.
+
 A Chinese patent describes commercial oxide- and carbonate-based
 magnesium fluoride routes as sources of aluminium-electrolysis additive.
 The oxide route could use the existing UVEK magnesia supply. It still
