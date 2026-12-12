@@ -17557,7 +17557,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         ("bp-14c85826881a6371", "3.12", 1),
         ("bp-168324086066bce9", "3.12", 0),
         ("bp-6fb26c0289134e9b", "3.12", 0),
-        pytest.param("bp-d7d358d48a007a28", "3.12", 16, id="bat4ever-caustic-solution-to-active-mass"),
+        pytest.param("bp-d7d358d48a007a28", "3.12", 15, id="bat4ever-caustic-solution-to-active-mass"),
         pytest.param("bp-15cba0ab8cf2223b", "3.10", 0, id="taranto-blast-furnace-coal"),
         pytest.param("bp-dfd19ab20aef043f", "3.12", 0, id="kerosene-corrected-station-sludge"),
         pytest.param("bp-1f54d92b26da6fa2", "3.12", 2, id="rawclic-and-bat4ever-packed-hydrated-lime"),
@@ -17717,7 +17717,7 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         assert (exchange["name"], exchange["location"], exchange["unit"]) == ("Hard coal supply mix", "IT", "kilogram")
     expected_mass_fraction = {
         ("bp-7532c17fac15ff33", 6): 0.96,
-        ("bp-d7d358d48a007a28", 16): 0.32,
+        ("bp-d7d358d48a007a28", 15): 0.32,
         ("bp-63feb1a58a3e75b7", 0): 0.54,
         ("bp-737435bee6abb0c8", 0): 0.212,
     }.get((rule_id, alternative_index))
