@@ -505,12 +505,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ("bp-64d27d9b41870b7d", 4731): (
         "Table S6 gives municipal solid waste mass without identifying landfill or incineration."
     ),
-    **dict.fromkeys(
-        (("bp-64d27d9b41870b7d", rid) for rid in (4629, 5029)),
-        "The paired lead and zinc inventories record municipal waste separately for mining and smelting. "
-        "The source market combines several treatments. Confirm the receiving route for each row before "
-        "reusing the Swiss sanitary landfill approval.",
-    ),
     ("bp-ab66d17baa663f1c", 4678): (
         "The Bolzano study gives 0.70 kg of ferrosilicon per kg of magnesium. Even at complete silicon utilization, "
         "the reported dose needs at least 82.5% silicon if it is the sole reductant. Confirm the alloy grade and basis."

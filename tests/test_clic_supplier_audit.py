@@ -5810,6 +5810,42 @@ def test_tungsten_particleboard_helper_preserves_the_reviewed_purchase():
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_lead_and_zinc_municipal_waste_preserves_each_treatment_mass():
+    rule_id = "bp-64d27d9b41870b7d"
+    recipe_id = "clic-chinese-municipal-waste-treatment-with-collection"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    alternatives = audit.reviewed_recipe_alternatives(decision)
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    resource = audit.load_uvek_technosphere_resource()
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    datasets = {}
+    for alternative in alternatives:
+        (owner,) = alternative["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        dataset = datasets.setdefault(owner["code"], {**identity, "code": owner["code"], "exchanges": [production]})
+        dataset["exchanges"].append({**source, **alternative["exchange_match"], "type": "technosphere"})
+
+    original = audit.document(list(datasets.values()), context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    lead, zinc, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for converted, amounts in (
+        (lead, (0.0003374286478005773, 0.0007620259562361307)),
+        (zinc, (0.0004021357251806187, 0.0009529333274891799)),
+    ):
+        uses = converted["exchanges"][1:]
+        assert tuple(e["amount"] for e in uses) == amounts
+        assert all(audit._identity(e) == audit._identity(helper) for e in uses)
+
+    unreviewed = audit.document([{**next(iter(datasets.values())), "code": "unreviewed"}], context)
+    blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is unreviewed
+
+
 def test_lead_and_zinc_share_a_scoped_conveyor_freight_helper():
     rule_id = "bp-c7efdf310ddc612a"
     recipe_id = "clic-chinese-mine-conveyor-freight"

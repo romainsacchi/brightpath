@@ -3884,28 +3884,39 @@ mass. The model assumes dry waste. Actual conditioning, moisture,
 local acceptance and collection are unspecified.
 
 The two inventories share a municipal waste row in mining and
-concentration, split between lead and zinc by the existing coproduct
-allocation. Each also has a separate municipal waste row in smelting
-and refining. In the source workbooks these are rows 19 and 84. The
-workbooks identify the waste only by its market label. Jia et al.'s
-supplement distinguishes the two stages and reports air and water
-emissions, but does not provide municipal solid waste composition,
-collection or disposal routes for either stage. Do not use the
-separate hazardous waste row to infer treatment for these four exchanges.
+concentration, split by the existing coproduct allocation. Each also
+has a separate municipal waste row in smelting and refining. Chinese
+lead-zinc mine and smelter assessments document collection of staff
+refuse by local sanitation services, with industrial and hazardous
+waste handled separately. The source workbooks give no facility or
+composition. One helper supplies formal municipal collection and
+treatment for these four exchanges at medium confidence.
 
-A direct link to the Swiss sanitary landfill would replace the mixed
-ecoinvent treatment market with a single route. Even a generic China
-proxy needs a year or a period assumption. Sanitary landfill fell from
-about 82% to 52% of formally treated urban municipal waste from 2008 to
-2018, the period covered by Jia et al. Incineration rose from about 15%
-to 45%. These national figures are not treatment records for the mines
-or smelters. Leave the four exchanges open rather than assume a single
-route or reuse a landfill approval from another study.
+The helper pools national urban tonnages over the study's 2008–2018
+period. It sends 68.1% of each kilogram to sanitary landfill and 31.9%
+to incineration. The two routes absorb the remaining 2.5% of reported
+formal treatments. Their tonnage-weighted collection distance is
+30.1 km, using the two distances published for Guangzhou. The Swiss
+UVEK treatment models use their own waste moisture, emissions and
+residue handling. County and urban treatment mixes can differ, and the
+actual receiving facilities are unknown. BrightPath keeps each
+allocated waste mass and reverses the sign once to express a positive
+treatment demand. The approval is limited to the four published
+municipal waste exchanges.
+
+Using the same UVEK suppliers and haul distances, the 2018 urban and
+county treatment mixes give 0.61 and 0.64 kg CO₂-equivalent per
+kilogram of waste, compared with 0.62 for the pooled mix. EF 3.1
+land-use scores shift by about 13% in either direction. These results
+cover the waste service only.
 `RAWCLIC lead workbook, PR5 rows 11 and 13 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC lead workbook, PR5 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC zinc workbook, PR3 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
 `Jia et al., supporting information, section S.2 and Tables S2–S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622047928-mmc1.docx>`_,
-`Chinese Ministry of Commerce, urban municipal waste statistics <https://picpolicy.mofcom.gov.cn/file/20220314/7031647225343930.pdf#page=5>`_.
+`Chinese Ministry of Commerce, urban and county municipal waste statistics, Tables 3.1 and 3.3 <https://picpolicy.mofcom.gov.cn/file/20220314/7031647225343930.pdf#page=5>`_,
+`Guangzhou collection distances, section 3.2.3 <https://doi.org/10.3390/systems13010012>`_,
+`Shaanxi lead-zinc mine, staff refuse <https://sthjt.shaanxi.gov.cn/sy/gs/202205/P020241011608086177528.pdf#page=120>`_,
+`Chifeng zinc smelter, municipal collection <https://sthjj.chifeng.gov.cn/ywgz/hjyxpjhpwgl/hjyxpjgl/202411/t20241120_2470616.html>`_.
 
 The lead and zinc inventories (4629 and 5029) share one conveyor
 freight input from mining and concentration. One helper supplies it at
