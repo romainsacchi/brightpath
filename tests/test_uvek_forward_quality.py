@@ -6576,27 +6576,46 @@ def test_titanium_pigment_freight_preserves_the_original_tonne_kilometres(code, 
     assert not execute_background_migration(changed_document, TARGET, provider, policy).succeeded
 
 
+_HAZARDOUS_INCINERATOR = "Disposal, hazardous waste, 25% water, to hazardous waste incineration"
+
+
 @pytest.mark.parametrize(
     "code, amount, target",
     [
         ("rawclic-reviewed-0643", -4.94e-6, "Disposal, hazardous waste, 0% water, to underground deposit"),
         ("rawclic-reviewed-0646", -0.00014, "Disposal, hazardous waste, 0% water, to underground deposit"),
-        ("rawclic-reviewed-0407", -0.16, "Disposal, hazardous waste, 25% water, to hazardous waste incineration"),
+        ("rawclic-reviewed-0407", -0.16, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0397", -0.002312405871878601, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0397", -0.02145271586089356, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0397", -0.07491279220580972, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0398", -0.001762976545666209, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0398", -0.01635553488405186, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0398", -0.0003094895979331171, _HAZARDOUS_INCINERATOR),
     ],
-    ids=["titanium-sulfate", "titanium-chloride", "nickel-anode-plate"],
+    ids=[
+        "titanium-sulfate",
+        "titanium-chloride",
+        "nickel-anode-plate",
+        "gfem-mining",
+        "gfem-matte",
+        "gfem-refining",
+        "lem-mining",
+        "lem-matte",
+        "lem-refining",
+    ],
 )
 def test_reviewed_hazardous_waste_uses_the_intended_disposal_service(code, amount, target):
     rule_id = "bp-aa056a9baa1ba455"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium"
-    (owner,) = [
-        owner
+    ((owner, exchange_match),) = [
+        (owner, alternative["exchange_match"])
         for alternative in uvek_quality.reviewed_native_alternatives(decision)
         for owner in alternative["foregrounds"]
-        if owner["code"] == code
+        if owner["code"] == code and alternative.get("exchange_match", {}).get("amount") == amount
     ]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    waste = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    waste = {**rule(rule_id)["source"], "type": "technosphere", **exchange_match}
     dataset = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, waste]}
     source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
     context = InventoryContext(FormatProfile("brightway_excel"), source)

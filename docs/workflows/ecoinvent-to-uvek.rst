@@ -13228,6 +13228,19 @@ methods and keeps the separate municipal waste and wastewater.
 `RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Zhejiang nickel-scrap plant assessment, Tables 3.1-14, 3.1-16, 4.3-1 and 4.3-6 and Figure 3.1-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3024/site/attach/0/b8cf8aa5b40f476bb8cb4d7c98fc7184.pdf>`_.
 
+The two primary Gansu routes (4721 and 4722) also use Swiss
+hazardous-waste incineration for their separate mining, matte and
+refining exchanges. Table S1 lists 1.01 kg and 9.37 kg of industrial
+hazardous waste per tonne of high-nickel matte for the first two
+stages. Table 1 reports 57.26 kg and 0.25 kg per tonne for the two
+refining routes and identifies the Chinese process-based treatment
+inventory. BrightPath keeps the six quantities on the archived
+class-1 nickel basis. The approval excludes the separate tailings,
+smelting slag, municipal waste and wastewater streams.
+`Bai et al., Table 1 and system boundary <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`Bai et al., supporting Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
+`RAWCLIC nickel workbook, PR6 rows 30, 74, 121 and PR7 rows 30, 74, 118 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
+
 The Gansu GFEM and LEM nickel inventories (4721 and 4722) each
 carry two distinct packed-lime purchases. Bai et al. report one in
 beneficiation and the other in matte production. The TianGong
