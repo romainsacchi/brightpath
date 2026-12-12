@@ -26618,6 +26618,18 @@ The Weber mapping is unchanged.
 `Guangzhou waste haul, Table A5 <https://doi.org/10.3390/su12166683>`_,
 `Inert landfill model, section 3.8 <https://www.doka.ch/05_InertLandfillsDoka2020.pdf>`_.
 
+The vanadium pellet inventory (1411) records 0.00009996 kg of discarded
+steel per kilogram of pellets. Its source gives no actual receiving
+facility. The Shandong steel refining inventory (4583) records workplace
+scrap separately from purchased steel scrap and scrap for sale. Its
+workplace row reproduces Ma et al.'s 9.93 kg per 610 kg of billet. Both
+archived disposal markets send over 99% of the steel to inert landfill
+and include freight. Reuse the existing landfill and haul helper for
+these two rows. It retains their mass as a positive treatment demand.
+The minor incineration share is represented by the dominant landfill.
+`CLIC vanadium pellet inventory, scrap steel exchange <https://clic.psi.ch/datasets/vanadium-pentoxide-bearing-iron-pellet-production/versions/1.0.0/>`_,
+`Ma et al., Table S2, workplace waste and scrap for sale <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_.
+
 The Mapochs magnetite inventory uses the stationary building inputs
 from the native surface-mine model. The original inventory separately
 accounts for heavy machinery, conveyor, land and rehabilitation. The
@@ -37825,6 +37837,15 @@ to 0.00699 kBq U-235 equivalent. The scores reflect the different
 heat inventories and are sensitive to the equipment approximation.
 `CLIC magnetite inventory, surplus gas and heat credit <https://clic.psi.ch/datasets/vanadium-bearing-magnetite-production/versions/1.0.0/>`_,
 `FOEN solid fossil fuels report, Figure 2.1 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25>`_.
+
+The joint vanadium and steel inventory (1406) records −0.0199 MJ of
+blast-furnace gas per reference unit. In both ecoinvent 3.9 and 3.12
+cut-off, the exact market passes through allocated gas with no other
+active inputs or releases. BrightPath reuses its existing input-free
+stock to preserve the signed gas quantity. The exchange carries no
+combustion burden or avoided-heat credit. The separately documented
+heat credit in the hot-metal foreground has its own supplier review.
+`CLIC joint vanadium and steel inventory <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/>`_.
 
 The three legacy score-gap entries for solid coke in the US and RoW
 and the US blast-furnace slag market come from those same exchanges.
