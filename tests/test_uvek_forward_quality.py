@@ -19755,6 +19755,51 @@ def test_titanium_and_silicon_purchases_share_the_finished_electrode_recipe():
     assert not execute_background_migration(document.replace(data=[changed]), TARGET, provider, policy).succeeded
 
 
+def test_silicon_coal_tar_and_treatment_preserve_the_reviewed_quantities():
+    code = "rawclic-reviewed-0605"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    cases = (
+        ("bp-0d8a6f1f99941aa5", 2.142857142857143, "Hard coal supply mix", 2.142857142857143),
+        ("bp-0281677fb9d20241", 0.03428571428571429, "Tar, at coke plant", 0.03428571428571429),
+        ("bp-0281677fb9d20241", 0.5642857142857144, "Tar, at coke plant", 0.5642857142857144),
+        ("bp-3c10f9aaee8ffe42", -0.00217735, "Treatment, sewage, to wastewater treatment, class 1", 0.00217735),
+    )
+    exchanges = []
+    for rule_id, amount, _, _ in cases:
+        (review,) = [
+            alternative
+            for alternative in uvek_quality.reviewed_native_alternatives(decisions[rule_id])
+            if alternative["foregrounds"][0]["code"] == code and alternative["exchange_match"]["amount"] == amount
+        ]
+        identity = dict(zip(("name", "reference product", "location", "unit"), review["foregrounds"][0]["identity"]))
+        exchanges.append(
+            {
+                **rule(rule_id)["source"],
+                "type": "technosphere",
+                "amount": amount,
+                "comment": review["exchange_match"]["comment"],
+            }
+        )
+
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": code, "exchanges": [production, *exchanges]}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (silicon,) = result.value.data
+    assert [(exchange["name"], exchange["amount"]) for exchange in silicon["exchanges"][1:]] == [
+        (name, amount) for _, _, name, amount in cases
+    ]
+
+    mislabeled_tar = {**exchanges[1], "comment": exchanges[2]["comment"]}
+    changed = document.replace(data=[{**dataset, "exchanges": [production, mislabeled_tar]}])
+    assert not execute_background_migration(changed, TARGET, provider, policy).succeeded
+
+
 def test_aircraft_furnishing_foam_preserves_quantity_and_retardant_fraction():
     rule_id = "bp-e6ada59b622034d7"
     owners = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]

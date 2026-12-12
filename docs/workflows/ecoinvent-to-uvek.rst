@@ -24387,19 +24387,26 @@ formation by 55.9% across matched positive background inputs.
 The ferronickel workbook (4723) has one 1.2 kg coal purchase and a separate
 coke input. Industrial descriptions identify anthracite as a reductant
 in ferronickel production. The workbook does not distinguish reductant
-coal from any coal used as fuel. The metallurgical silicon workbook (4929) records
-2.14286 kg of coal alongside other carbon materials in an electrically
-heated reduction furnace. Published silicon studies distinguish reductant
-coal from fuel coal by ash and reactivity. Neither workbook confirms the
-grade and supply needed for a replacement. Keep the original masses and
-separate coke inputs. Using a fuel combustion inventory would add a process
-that these exchanges do not request.
+coal from any coal used as fuel. Its grade and source remain open.
+
+The metallurgical silicon workbook (4929) records 2.14286 kg of coal
+alongside other carbon materials in an electric reduction furnace. A
+Chinese industrial-silicon assessment documents a separate washed-coal
+charge. UVEK's Chinese mine inventory includes average preparation and
+coal washing. It reproduces the published CLIC screening for this coal
+input at the mine gate. BrightPath uses the delivered Chinese hard-coal
+mix to preserve the boundary of the original prepared coal market. The
+UVEK mix uses predominantly domestic steam coal. The specific low-ash
+grade, moisture and shipping route are uncertain. The mapping keeps the
+mass and adds no combustion at the silicon plant.
 `CLIC Chinese blast-furnace inventory and modelling notes <https://clic.psi.ch/datasets/vanadium-bearing-magnetite-production/versions/1.0.0/>`_,
 `European iron and steel reference, Table 6.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf>`_,
 `RAWCLIC ferronickel workbook, PR8 row 11 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Nickel Institute, laterite smelting and reduction <https://nickelinstitute.org/en/blog/2024/august/nickel-industry-part-2-processing-nickel-laterites-and-smelting>`_,
 `RAWCLIC silicon workbook, PR1 rows 31–40 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
-`Technical comparison of power coal and silicon reductant <https://www.sciencedirect.com/science/article/abs/pii/S001623612401891X>`_.
+`Technical comparison of power coal and silicon reductant <https://www.sciencedirect.com/science/article/abs/pii/S001623612401891X>`_,
+`ecoinvent, definition of prepared hard coal and its market <https://support.ecoinvent.org/fuels>`_,
+`FOEN solid-fuel inventory, Chinese mining and supply <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=22>`_.
 
 The same test does not support applying the supplier across other
 unreviewed coal uses. In the Chinese coal-production inventory (4590),
@@ -24737,6 +24744,30 @@ contributes over half the target water-use score. This is not a
 measure of water consumption at the Chinese furnace.
 `RAWCLIC silicon workbook, PR1 row 33 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
 `Thünen Institute, fresh chip moisture and haul scenario <https://literatur.thuenen.de/digbib_extern/bitv/dn050060.pdf#page=25>`_.
+
+Three other exchanges in the same furnace have medium-confidence
+approvals. The two purchases of generic coal tar, 0.03429 and 0.56429 kg
+per kilogram of silicon, use the native global coke-plant tar. A Chinese
+silicon reductant design uses crude coal tar as a binder. Its example
+uses 8 kg of tar per 100 kg of dry solids, so the larger archived dose
+alone would require about 7.05 kg of dry solids per kilogram of silicon
+at that ratio. The larger dose and its intended use remain questions
+for the CLIC source review. Both amounts and row identities are
+preserved. The supplier ends at the coke plant and excludes market
+transport and any processing into pitch.
+
+The separate 2.17735 litres of average wastewater per kilogram of silicon
+use Swiss UVEK class 1 treatment. The public CLIC scores for both tar
+rows and the wastewater row reproduce the 16 EF 3.1 indicators of these
+UVEK suppliers within display rounding. The treatment volume is preserved
+and the reference-flow sign is converted once. A comparable Chinese plant
+recirculates process water and sends its separate pretreated sewage to a
+wastewater plant. The actual CLIC stream and receiving plant are unknown.
+Direct water emissions stay separate from the treatment exchange.
+
+`CLIC silicon, supplier impact contributions <https://clic.psi.ch/datasets/metallurgical-grade-silicon-production-and-refining/versions/1.0.0/>`_,
+`RAWCLIC silicon workbook, PR1 rows 39–41 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
+`Chinese industrial-silicon reductant, first worked example <https://patents.google.com/patent/CN102557034B/en>`_.
 
 The Tesla Model S pack inventory (3984) uses delivered linerboard for
 the 0.08966 kg of cardboard per kWh in Glans et al.'s model. The helper
