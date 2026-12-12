@@ -14901,7 +14901,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Figure 2 identifies the purchase as anthracene oil. Its mass per kilogram of coke and coke dust matches the archived light fuel oil entry. Taranto used this oil to absorb residual naphthalene from coke-oven gas and regenerated it on site. The original line stopped in 2013. The Nyborg permit documents light and heavy anthracene oils as primary coal-tar distillates and distinguishes them from both finished creosote and naphthalene-plant wash oil. It reports combined oil output and measurements of fugitive releases from tar distillation. A supplier model still needs evidence of the compatible cut and a common production basis for the distillation fuel mix, electricity and wastewater treatment. Native light fuel oil represents petroleum fuel, and native wood-preservative creosote has no documented tar-distillation stage.",
+      "basis": "Figure 2 identifies anthracene oil at the recorded dose. Taranto used it to absorb residual naphthalene from coke-oven gas and regenerated it onsite. The original line stopped in 2013. The equipment reference and Nyborg permit identify anthracene oil as a primary coal-tar distillate, separate from finished creosote and later wash oil workup. JICA Table 2.14 gives 0.193 kg of combined steam per kg of tar for the large Otto design, not two steam inputs of 0.193 kg. The two Otto energy cases and Nyborg's pooled yield give a UVEK-only material and utility screen of 1.10–1.15 kg CO₂-equivalent per kg of distillate. The screen uses a general treatment proxy for the reported water volume and leaves out cut-specific air and wastewater releases and final freight. The pooled measurements cannot establish these releases for the purchased solvent. Keep the exact exchange open for a grade-matched distillate model.",
       "links": [
         {
           "consumer_id": 4600,
@@ -14929,7 +14929,9 @@
         "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf (coke oven gas treatment and tar distillation products)",
         "https://dma.mst.dk/vis-sag/download/498fb85c-904b-4527-af03-360af7c72e2c#page=109 (Nyborg permit, annual product quantities; PDF page 115, stage-specific air measurements; PDF page 231, baseline report product flow diagram)",
         "https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf#page=8 (tar dewatering and separate wastewater routes)",
-        "Exact UVEK 2025 European light fuel oil and creosote supplier identities"
+        "Exact UVEK 2025 European light fuel oil and creosote supplier identities",
+        "https://d2zo35mdb530wx.cloudfront.net/_binary/UCPthyssenkruppUhde/bfca4e71-ab2a-46f0-94af-cd291b55b257/tkis_coke_plant_technologies.pdf#page=24 (primary tar refining and product cuts)",
+        "https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74 (Table 2.14, original steam row layout)"
       ]
     },
     {

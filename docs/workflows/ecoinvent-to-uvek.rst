@@ -24060,10 +24060,14 @@ wash-oil grade is still needed.
 `NGA port distances, Publication 151 <https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf>`_,
 `European Commission iron and steel reference, tar distillation products <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf#page=144>`_.
 
-The JICA engineering review reports fuel, electricity and separate
-heating and ejector steam for two coal-tar distillation designs. The
-fuel demand is 0.33–0.84 MJ per kilogram of tar across the two Otto
-designs. The Haixing assessment separately lists two anthracene-oil
+The JICA engineering review reports 0.33–0.84 MJ of furnace fuel
+and 0.0069–0.021 kWh of electricity per kilogram of tar for two Otto
+designs. The smaller design uses 0.065 kg of ejector steam and
+0.175 kg of heating steam per kilogram. The large Otto design uses
+0.193 kg of steam in total, and the Koppers column gives 0.125 kg
+in total. Each of those two values spans both steam rows in the
+original table. Reading both rows separately would double the
+steam demand in those designs. The Haixing assessment separately lists two anthracene-oil
 cuts, wash oil, pitch and other products. Its existing operation
 reports about 45 kWh of electricity, 87 m³ of coke-oven gas and
 137 kg of steam per tonne of tar. These totals cover the whole
@@ -24096,6 +24100,20 @@ off-site industrial treatment for some streams. A helper still needs a
 compatible absorber grade and the quantities of distillation fuel,
 electricity and wastewater treatment on a common production basis. The
 Nyborg figures give a measured comparison for screening those quantities.
+
+The equipment manufacturer's flowsheet places anthracene oil at the
+primary distillation outlet. A UVEK-only screen combines the two Otto
+energy designs with Nyborg's pooled yield and a generic wastewater
+treatment placeholder. It gives 1.10–1.15 kg CO₂-equivalent per
+kilogram of the modeled distillate, or 0.420–0.440 g per kilogram
+of coke at the recorded dose. Raw tar accounts for 89–93% of
+the screened climate score. The two cases use natural-gas
+combustion as a furnace proxy. They exclude cut-specific air and
+water releases and final transport. The pooled yield and generic
+treatment cannot establish those releases for the purchased solvent.
+Keep the exact anthracene oil exchange open.
+`thyssenkrupp Uhde, tar refining, section 17 <https://d2zo35mdb530wx.cloudfront.net/_binary/UCPthyssenkruppUhde/bfca4e71-ab2a-46f0-94af-cd291b55b257/tkis_coke_plant_technologies.pdf#page=24>`_,
+`JICA, original layout of Table 2.14 <https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74>`_.
 `Danish EPA, 2017 Nyborg permit, technical report pp. 9–17 and baseline report section 2.1 <https://dma.mst.dk/vis-sag/download/498fb85c-904b-4527-af03-360af7c72e2c#page=107>`_,
 `Nyborg Municipality, 2026 wastewater review, sections 6d–6e <https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf#page=8>`_.
 
