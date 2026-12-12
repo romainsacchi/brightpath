@@ -14404,6 +14404,20 @@ The cassava share stays open.
 `Western Paraná starch wastewater measurements, Table 3 <https://www.scielo.br/j/eagri/a/tSx78N44396NXjVxJHgvJdd/?lang=en>`_,
 `Survey of 18 starch mills, sections 3.4 and 4 <https://periodicos.unicesumar.edu.br/index.php/rama/article/download/11908/7764#page=8>`_.
 
+The Toledo plant reports 800 m³ of wastewater per day for 160 tonnes
+of roots. That is equivalent to 20 litres per kilogram of starch at
+the separate mill model's 25% extraction yield. Its onsite pilot removed
+67–88% of chemical oxygen demand, depending on residence time. The
+volume supports the scale of the wastewater inventory. The pilot
+results do not establish final discharge or nutrient fate at a
+full-scale mill. A Goiás facility reports much lower electricity and
+water per kilogram of roots. Its common output combines starch and
+flour, so its utilities and 60% joint yield cannot be assigned to
+standalone starch without dividing the operations and outputs.
+`Kuczman, Toledo plant throughput and onsite pilot <https://tede.unioeste.br/bitstream/tede/2889/1/Tese%20Osvaldo.pdf#page=10>`_,
+`Kuczman et al., pilot treatment performance <https://doi.org/10.1590/S0100-69162014000600021>`_,
+`Lin et al., section 2.3 and Appendix A, joint starch and flour output <https://discovery.ucl.ac.uk/id/eprint/10125456/7/Lin%20et%20al%202021%20UCL%20Discovery.pdf#page=20>`_.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately
@@ -26445,6 +26459,33 @@ inventory for the bagged solid in the Zhejiang design.
 `Zhejiang Xinhuan assessment, Tables 4.3-1, 5.3-3, 5.3-4 and 5.3-8 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=73>`__,
 `Synthetic talc assessment, supporting information Table S-2 <https://doi.org/10.1021/acssuschemeng.1c05120>`__,
 `US EPA refractory magnesia study, section 3.12.1 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100XGMU.TXT>`__.
+
+The Trapani pilot recovered 98.7% of the magnesium from real saltworks
+brine and obtained 98.65% magnesium hydroxide by dry mass. This is close
+to Zhejiang's purchasing grade. The demonstrated grade and separate
+scale-up estimates are different types of evidence. The scale-up model
+uses 1.14 kWh per kilogram of hydroxide in an industrial design and
+3.83 kWh in the optimized pilot case, with caustic and acid generated
+onsite. Its product leaves as filter cake. At 65% cake moisture, drying
+would remove about 1.86 kg of water per kilogram of solids, with a
+latent heat load of about 4.2 MJ before heat recovery or dryer losses.
+The scale-up electricity is therefore insufficient to represent the
+bagged hydroxide supply by itself.
+
+Using the two power estimates with native Italian grid electricity
+and Zhejiang's documented acid demand gives a partial climate screen
+of 1.70–2.52 kg CO₂-equivalent per kilogram of saleable fluoride.
+At the CLIC dose this is about 4.8–7.0 g per kilogram of aluminium.
+The estimate excludes dry finishing and the unquantified waste
+treatment and shared burdens. Zhejiang's centrifuge balance implies
+about 0.20–0.41 g of fluorine entering pretreatment per kilogram
+of product, depending on whether its acid row denotes solution or
+active mass. A compatible treated-water and residue balance is
+still needed before approving a supplier.
+`Miciletta et al., real Trapani feed, Table 2 <https://www.cetjournal.it/cet/25/119/002.pdf#page=4>`_,
+`Scelfo et al., drum filter and scale-up, sections 2.2.5 and 4 <https://discovery.ucl.ac.uk/id/eprint/10220169/1/Final_manuscript.pdf#page=43>`_,
+`Scelfo, filter cake water content, p. 51 <https://iris.unipa.it/retrieve/9e06197f-6817-4488-8544-7cc023febbe0/TESI%20Giuseppe%20Scelfo.pdf#page=51>`_,
+`Zhejiang Xinhuan, magnesium fluoride material balance, Table 5.3-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=75>`_.
 
 A Chinese patent describes commercial oxide- and carbonate-based
 magnesium fluoride routes as sources of aluminium-electrolysis additive.

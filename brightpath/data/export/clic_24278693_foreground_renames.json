@@ -12700,7 +12700,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Yang section 3 names magnesium fluoride as the electrolysis additive. The TianGong reconstruction reports the same additive dose as the workbook exchange labelled magnesium sulfate. Preserve the amount and keep the exchange blocked until a verified magnesium fluoride supplier on the appropriate compound basis is available. Zhejiang Xinhuan specifies solid magnesium hydroxide with 99% in the purchasing table and 99.5% in the line balance. The public seawater hydroxide model does not establish that grade or its finishing and return-water inventory. Zhejiang identifies fluoride downstream of air treatment, but shared wastewater treatment and utilities still need a line-specific basis. The general magnesium sulfate approval is not applicable.",
+      "basis": "Yang section 3 names magnesium fluoride as the electrolysis additive. The TianGong reconstruction reports the same additive dose as the workbook exchange labelled magnesium sulfate. Preserve the amount and keep the exchange blocked until a verified magnesium fluoride supplier on the appropriate compound basis is available. Zhejiang Xinhuan specifies solid magnesium hydroxide with 99% in the purchasing table and 99.5% in the line balance. A Trapani saltworks pilot measured 98.65% magnesium hydroxide by dry mass from a real brine. The related scale-up estimates stop at filter cake. Matching the dry purchased grade needs finishing data. The Zhejiang centrifuge balance describes fluorine entering treatment. It gives neither the release from the shared plant nor its share of the treatment burdens.",
       "links": [
         {
           "consumer_id": 4370,
@@ -12726,6 +12726,8 @@
         "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=a9d48d92-9954-4e9f-bedd-87540cf3b111&version=00.01.005 (inputs, magnesium fluoride dose)",
         "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3614/site/attach/0/b3376c31db8c4cff8b15619536c62f33.pdf#page=73 (Zhejiang, tables 4.3-1 and 5.3-3 to 5.3-9)",
         "https://doi.org/10.1021/acssuschemeng.1c05120 (supporting information, table S-2, seawater hydroxide approximation)",
+        "https://www.cetjournal.it/cet/25/119/002.pdf#page=4 (Miciletta et al., Table 2, real saltworks brine)",
+        "https://discovery.ucl.ac.uk/id/eprint/10220169/1/Final_manuscript.pdf#page=43 (Scelfo et al., scale-up estimates and recovered filter cake boundary)",
         "https://zenodo.org/records/24278693 (CLIC publication 6571)"
       ]
     },
