@@ -93,6 +93,21 @@ def reviewed_clic_market_links():
     ) + tuple({**link, "use_published_producer": True} for link in _runtime_supplier_corrections(proof))
 
 
+def reviewed_clic_background_links():
+    """Return exact CLIC archive links reserved for background migration."""
+    proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())
+    return tuple(
+        {
+            **link,
+            "retain_background": True,
+            "archived_identity": review["archived_identity"],
+            "archived_database": review["archived_database"],
+        }
+        for review in proof.get("retain_background_reviews", ())
+        for link in review["links"]
+    )
+
+
 @lru_cache(maxsize=1)
 def _reviewed_producer_pairs():
     proof = json.loads(CLIC_FOREGROUND_REVIEWS.read_bytes())

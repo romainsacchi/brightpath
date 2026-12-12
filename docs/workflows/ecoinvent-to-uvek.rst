@@ -13259,11 +13259,26 @@ That supports screening a local pentahydrate supply, but the plant
 study uses it in a different operation. Neither source establishes the
 hydration basis of the dose carried in the nickel workbook. One
 kilogram of pentahydrate contains about 0.64 kg of anhydrous salt
-equivalent, so the distinction matters. The two mining exchanges
-remain open. A helper would need an evidenced production and finishing
-route as well as the correct mass basis.
+equivalent.
 `Jinchuan company technical history, flotation activator discussion <https://www.gsdfszw.org.cn/zhy/jcszxynj/jcysjsgskjz/201708/P020171130562024348568.pdf#page=93>`_,
 `Jinchuan industrial grade copper sulfate, reagent supplier table <https://enfijournals.enfi.com.cn/zgysyj/article/pdf/20230219#page=2>`_.
+
+Bai et al. report 10.87 kg of copper sulfate for beneficiation per
+tonne of high nickel matte. The two RAWCLIC workbooks scale this
+purchase to 0.024887 and 0.018974 kg per kilogram of refined nickel
+in CLIC records 4721 and 4722. A Gansu mining prospectus documents
+Jinchuan as a supplier for flotation. The Luoba tender specifies
+Jinchuan-branded industrial copper sulfate at 98% or above, and
+Jinchuan's assessment gives the industrial grade on the pentahydrate
+basis. This supports reusing the existing Tongling pentahydrate helper
+as a representative supply for these two purchases. The conversion
+retains both published masses. Tongling uses refined copper, while
+Jinchuan recovers copper from industrial intermediates. The historical
+supplier and assay for the nickel inventory are unspecified.
+`Bai et al., Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
+`Jinhui prospectus, flotation reagent supply <https://static.cninfo.com.cn/finalpage/2022-02-10/1212333175.PDF#page=199>`_,
+`Luoba flotation reagent tender <https://www.bidcenter.com.cn/newscontent-454128683-1.html>`_,
+`Jinchuan assessment, industrial pentahydrate specification <https://admin.jnmc.com/ueditor/php/upload/file/20230707/1688721669629688.pdf#page=72>`_.
 
 Jinchuan's own technical assessment distinguishes the older industrial
 copper sulfate line from its planned upgrade. The line makes copper
@@ -17359,12 +17374,53 @@ does not give this split or the fate of its manganese. The graphite
 link remains open until the waste boundary can be represented.
 `Changshan assessment, Figure 2-1 and Table 2-9 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2167/site/attach/0/a31ce7703b4047109357cd7b3c346841.pdf#page=39>`_.
 
+Deng's potassium permanganate input contains about 2.96 kg of manganese
+per kilogram of graphene oxide. This is the manganese entering the
+process, before treatment and recovery. The Leizhou plant design
+documents acid recovery and crystallisation of wet manganese sulfate.
+Its material balance covers a wet graphene oxide slurry and gives
+combined wastewater tonnage. The plant figures establish a recovery
+route, but leave the dry product and the split of manganese among
+product, recovered salt and wastewater unverified for the cathode.
+`Deng et al., supplementary graphite oxidation inventory <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
+`Leizhou assessment, acid recovery and Table 3.2-18 <https://www.zhanjiang.gov.cn/attachment/0/178/178421/1713882.pdf#page=125>`_.
+
 For polyvinylpyrrolidone, the donor describes preparation of a
 hydroxyethyl pyrrolidone intermediate and then polymerisation. The
 intermediate is not the vinyl monomer. Commercial routes add a distinct
 dehydration and purification step. Neither the emulsion PVC mapping nor
 the published intermediate inventory covers that missing stage.
 `Commercial vinylpyrrolidone route, US6982337B1 <https://patents.google.com/patent/US6982337B1/en>`_.
+
+The BAT4EVER inventories for the dry polymer and its monomer (CLIC 3908
+and 3909) both pass the UVEK 2025 archive replay and Premise's UVEK 2026
+conversion. They model the acetylene
+route and give the polymer a molecular weight of 40,000. Deng's inventory
+reports the polymer mass and describes its use as a surfactant, without
+specifying molecular weight. The BAT4EVER workbook also cites 0.7 normal
+cubic metres for nitrogen and calculates 0.0000001249 kg per kg of
+product in both records. The cited table gives 0.7 MJ for electricity
+and 0.06 normal cubic metres for best-case nitrogen, equivalent to about
+0.075 kg at 0 °C and one atmosphere. The same workbook describes aqueous
+polymerisation but gives no process-water input or drying balance.
+Keep the cathode purchase open until the production and finishing
+inputs are supported. The archived 60.6659571 kg purchase remains intact.
+`BAT4EVER workbook, 3.Anode materials, rows 76–106 <https://doi.org/10.5281/zenodo.12724732>`_,
+`Haaf et al., acetylene route and aqueous polymerisation <https://doi.org/10.1295/polymj.17.143>`_,
+`Geisler et al., Table 2, utility estimates <https://www.lcaforum.ch/Portals/0/DF_Archive/DF27/Wernet_paperGeisler.pdf#page=6>`_.
+
+Three CLIC records (1207, 1250 and 1279) expose the same management-system
+market. The long-term lithium-sulfur and lithium-air packs explicitly
+name the ecoinvent market and carry no CLIC supplier key. With the
+reviewed exchange identities and masses, Premise leaves those purchases
+for background migration. The approved UVEK management-system mapping
+preserves 91.6 and 45.932 kg, respectively. Full preparation still
+encounters the graphene oxide issue for the lithium-sulfur pack.
+The lithium-air pack passes the complete BrightPath UVEK 2025 replay
+and Premise preparation with the installed UVEK 2026 database. Premise
+links the 225.3825 kg of aluminium collector foil to the native
+supplier and prepares the pack's 44 exchanges and five generated
+helpers.
 
 The liquid-chlorine row pools
 two separate workbook entries. Deng et al. use active hydrochloric
@@ -37462,6 +37518,44 @@ Keep the two mining streams distinct until their receiving routes and
 the workbook's volume can be checked.
 `Furberg et al., Table S18, Chinese mining and powder production <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
 `RAWCLIC tungsten workbook, PR1_WC_CN rows 13 and 65–68 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
+The same tungsten mining inventory buys 0.0009415 m³ of wood per
+kilogram of concentrate. The source describes the input as wood.
+RAWCLIC uses uncoated virgin-wood particleboard. A published study of
+Brazilian mills gives a plant-gate inventory for a comparable board
+made with plantation eucalyptus. Per cubic metre of board it reports
+about 1.45 m³ of logs, 72 kg of dry urea-formaldehyde resin and 141 kWh
+of electricity. Its resin and fuel mix differ from the European UVEK
+average board, which also uses sawmill residues. UVEK has matching
+references for the resin, paraffin and Brazilian electricity. The
+plant-gate helper uses the published road freight and mill emissions,
+with the entire production burden assigned to the board. Surplus bark
+and chips leave for reuse, with no displacement credit. The helper uses
+native Thai harvesting inputs with the Brazilian plantation yield and
+dry-mass carbon uptake. It makes no claim about the mine's actual
+suppliers or the type of wood named in the earlier study.
+
+The helper keeps the native Brazilian generation mix and grid losses.
+Its direct reservoir branch uses 25 litres of water evaporation per
+kWh, as documented in the source report and present in the UVEK 2026
+reimport. UVEK 2025 recorded 25 cubic metres for that same branch. The
+helper represents the documented quantity in both releases. In the
+supplier-only EF 3.1 comparison, the helper scores about 27% lower
+for climate change and land use and 25% higher for water use than
+the original supplier. The archived purchase volume stays unchanged.
+The approval applies to the exact wood purchase in CLIC 4982.
+`González-García et al., Table 1 and section 2.1.2 <https://doi.org/10.1016/j.resconrec.2019.104434>`_,
+`Flury and Frischknecht, Brazilian reservoir evaporation, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`_.
+
+The separate 24.57 kg of discarded wood is equivalent to about 26
+tonnes per cubic metre of purchased wood. The same discrepancy exists
+in the published tungsten carbide inventory. This need not be waste
+from the recorded wood purchase. The new scope check keeps that exact
+waste exchange open pending confirmation of its origin and treatment.
+It preserves the purchase volume and the separate waste amount.
+`Furberg et al., Table S18, wood input and waste output <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,
+`Brazilian particleboard inventory, Table 3 <https://sites.usp.br/constrambi/wp-content/uploads/sites/98/2016/03/Non-conventional-Building-Materials_ebook.pdf#page=165>`_,
+`RAWCLIC tungsten workbook, PR1_WC_CN, particleboard and waste wood <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
 
 The Chinese and North American CLIC powder inventories (4984 and 4989)
 cover ore concentration and subsequent powder production. Both still

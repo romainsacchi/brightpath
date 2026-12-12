@@ -4584,7 +4584,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4951, 7152, [3], ["displaced supplier or mix"]),
         (4976, 7177, [10], ["outgoing mineral-separation wastewater"]),
         (4977, 7178, [10], ["outgoing mineral-separation wastewater"]),
-        (4982, 7183, [4, 6], ["reported direct discharge", "Neither identifies the iron as agglomerated iron ore"]),
+        (
+            4982,
+            7183,
+            [4, 6, 17],
+            ["reported direct discharge", "Neither identifies the iron as agglomerated iron ore", "26 tonnes"],
+        ),
         (4983, 7184, [6, 21], ["reagent as ammonium sulfide", "Confirm that final route and waste acceptance"]),
         (4405, 6606, [13, 14], ["boron-bearing residues", "mineral concentrator sludge"]),
         (
@@ -5790,6 +5795,30 @@ def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_tungsten_particleboard_helper_preserves_the_reviewed_purchase():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-4de392911b94b1ac"]
+    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    purchase = {**source, "type": "technosphere", "amount": 0.0009414893617021277}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    original = audit.document([dataset], context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and original.data == [dataset]
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == scope["recipe_id"]
+    assert audit._identity(converted["exchanges"][1]) == audit._identity(helper)
+    assert converted["exchanges"][1]["amount"] == purchase["amount"]
+    altered = {**dataset, "exchanges": [production, {**purchase, "amount": purchase["amount"] * 2}]}
+    outside = audit.document([altered], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_genesis_thiosulfate_helper_preserves_the_dry_purchase_only():
     decision = audit.load_uvek_quality_review()["decisions"]["bp-5484396eb5e79c5d"]
     (scope,) = audit.reviewed_recipe_alternatives(decision)
@@ -6777,7 +6806,15 @@ def test_eucalyptus_fertiliser_nutrient_supplies_share_compound_operations_once(
     assert spanish_finishing_power == pytest.approx(0.034 * residual_compound_tonnes)
 
 
-def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
+@pytest.mark.parametrize(
+    "source_code, amount",
+    [
+        ("0e684d21ca2e9dd6bce55b840f507acd", 1.38393120849261e-05),
+        ("rawclic-reviewed-0397", 0.02488698200724792),
+        ("rawclic-reviewed-0398", 0.01897381688256603),
+    ],
+)
+def test_reviewed_copper_purchases_reuse_the_existing_pentahydrate_recipe(source_code, amount):
     rule_id = "bp-2fe923231e331f54"
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
@@ -6788,10 +6825,10 @@ def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
     (entry,) = [
         row
         for row in audit.reviewed_recipe_alternatives(decision)
-        if row["foregrounds"][0]["identity"][0] == "farming and supply of eucalyptus"
+        if row["foregrounds"][0]["code"] == source_code
     ]
     assert entry["recipe_id"] == "clic-guangdong-copper-sulfate-pentahydrate"
-    assert entry["exchange_match"]["amount"] == 1.38393120849261e-05
+    assert entry["exchange_match"]["amount"] == amount
     (approved,) = entry["foregrounds"]
     (runtime_code,) = entry["runtime_foreground_codes"]
     demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
