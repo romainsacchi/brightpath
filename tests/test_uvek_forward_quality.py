@@ -5424,8 +5424,38 @@ def test_bof_landfill_inconsistent_chromium_blocks_direct_and_market_links():
     assert original.data == before
     blocked = [issue for issue in result.report.issues if issue.code == "migration.uvek_supplier_quality_blocked"]
     assert {issue.details["rule_id"] for issue in blocked} == set(ids)
-    assert {issue.details["disposition"] for issue in blocked} == {"reject"}
+    expected = dict.fromkeys(ids, "reject")
+    expected["bp-f06cc703900ba298"] = "outside_foreground_scope"
+    assert {issue.details["rule_id"]: issue.details["disposition"] for issue in blocked} == expected
     assert all("additional 240 mg per kg to surface water" in issue.message for issue in blocked)
+
+
+def test_mapochs_bof_helper_preserves_waste_mass_and_uses_documented_chromium_balance():
+    rid = "bp-f06cc703900ba298"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (option,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    scope = option["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    waste = {**rule(rid)["source"], "type": "technosphere", **option["exchange_match"]}
+    owner = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, waste],
+    }
+    doc = InventoryDocument(data=[owner], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded and doc.data == [owner]
+    converted, helper = result.value.data
+    link = converted["exchanges"][1]
+    assert link["input"][1] == helper["code"] and link["amount"] == -waste["amount"]
+    assert helper["brightpath_conversion"]["recipe_id"] == option["recipe_id"]
+    chromium = sorted((tuple(e["categories"]), e["amount"]) for e in helper["exchanges"] if e["name"] == "Chromium VI")
+    assert chromium == [(("water", "ground-"), 5e-7), (("water", "surface water"), 5e-7)]
+    (cement,) = [e for e in helper["exchanges"] if e["name"] == "Cement, unspecified, at plant"]
+    assert cement["amount"] == 0.4 and cement["uncertainty type"] == 2
+    different = doc.replace(data=[{**owner, "exchanges": [owner["exchanges"][0], {**waste, "amount": -1}]}])
+    assert not execute_background_migration(different, TARGET, provider, policy).succeeded
 
 
 def test_controlled_wood_cogeneration_selects_allocated_plant_gate_heat():
@@ -6335,7 +6365,7 @@ def test_clic_copper_refining_reuses_separate_lime_and_ferrous_sulfate_suppliers
     assert not refused.succeeded and refused.value is other and not refused.report.changes
 
 
-def test_clic_cyanex_reuses_the_two_named_precursors_and_leaves_butane_blocked():
+def test_clic_cyanex_preserves_the_three_reviewed_precursor_purchases():
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
     alcohol, phosphorus, butane = "bp-5ae1c7528389a5e1", "bp-548c151eafe8725b", "bp-82568298dcb8c4d3"
     (owner,) = decisions[alcohol]["foregrounds"]
@@ -6355,8 +6385,23 @@ def test_clic_cyanex_reuses_the_two_named_precursors_and_leaves_butane_blocked()
         ("Isobutanol, at plant", 0.595133),
         ("Phosphorus, white, liquid, at plant", 0.149674),
     ]
-    demand = {**rule(butane)["source"], "type": "technosphere", "amount": 0.46665}
-    for inventory, rule_id in [(probe(*inputs, demand), butane), (probe(*inputs, code="unreviewed-cyanex"), alcohol)]:
+    (option,) = uvek_quality.reviewed_recipe_alternatives(decisions[butane])
+    demand = {**rule(butane)["source"], "type": "technosphere", **option["exchange_match"]}
+    assert owner in option["foregrounds"]
+    result = execute_background_migration(probe(*inputs, demand), TARGET, provider, policy)
+    assert result.succeeded
+    precursor, helper = result.value.data
+    linked = precursor["exchanges"][3]
+    assert linked["amount"] == 0.46665 and linked["input"][1] == helper["code"]
+    assert helper["brightpath_conversion"]["recipe_id"] == option["recipe_id"]
+    steps = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert steps["Propane, butane, at refinery"] == 1
+    assert steps["Heat, unspecific, in chemical plant"] == pytest.approx(10.24 / 7.08 + 0.325 * 2.12 * 3600 / 7060)
+    for inventory, rule_id in [
+        (probe({**demand, "amount": 0.5}), butane),
+        (probe(demand, code="unreviewed-cyanex"), butane),
+        (probe(*inputs, code="unreviewed-cyanex"), alcohol),
+    ]:
         refused = execute_background_migration(inventory, TARGET, provider, policy)
         assert not refused.succeeded and refused.value is inventory and not refused.report.changes
         assert any(i.details.get("rule_id") == rule_id and i.severity.value == "error" for i in refused.report.issues)
@@ -9545,7 +9590,7 @@ def test_gas_cogeneration_preserves_busbar_electricity_and_blocks_electricity_on
         pytest.param("bp-434f170fb4106a3a", "reject", id="eaf-dust-landfill-chromium-balance"),
         pytest.param("bp-121a07b9bf0b887a", "outside_foreground_scope", id="canadian-rolling-sludge-helper-scope"),
         pytest.param("bp-0c8337f4e655b1fc", "outside_foreground_scope", id="row-rolling-sludge-helper-scope"),
-        pytest.param("bp-f06cc703900ba298", "reject", id="mapochs-bof-landfill-chromium-balance"),
+        pytest.param("bp-f06cc703900ba298", "outside_foreground_scope", id="mapochs-bof-landfill-chromium-balance"),
         pytest.param("bp-7ec4c65942aab8ac", "reject", id="coffee-beans-to-green-beans"),
         pytest.param("bp-873a146cd1f1cff2", "reject", id="geothermal-well-design"),
         pytest.param("bp-4628371ce4d1d61f", "reject", id="steel-market-drops-recovery-routing"),
@@ -24542,6 +24587,40 @@ def test_sulfamic_acid_reuses_one_delivered_helper_for_the_two_reviewed_purchase
     outside = doc.replace(data=[{**owners[0], "code": "not-reviewed"}])
     blocked = execute_background_migration(outside, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is outside
+
+
+def test_thionyl_chloride_helper_requires_the_reviewed_route_c_purchase():
+    rid = "bp-e0c3caab8bda5d9b"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
+    (option,) = uvek_quality.reviewed_recipe_alternatives(decision)
+    scope = option["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), scope["identity"], strict=True))
+    exchange = {**rule(rid)["source"], "type": "technosphere", **option["exchange_match"]}
+    owner = {
+        **identity,
+        "code": scope["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, exchange],
+    }
+    doc = InventoryDocument(data=[owner], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded
+    (linked,) = [row["exchanges"][1] for row in result.value.data if row["code"] == owner["code"]]
+    (helper,) = [
+        row for row in result.value.data if row.get("brightpath_conversion", {}).get("recipe_id") == option["recipe_id"]
+    ]
+    assert linked["input"][1] == helper["code"]
+    assert linked["amount"] == exchange["amount"] == 0.5732636907216496
+    inputs = {edge["name"]: edge["amount"] for edge in helper["exchanges"] if edge["type"] == "technosphere"}
+    share = 40000 / (40000 + 687.7 * 0.20 + 11174 * 0.25)
+    assert inputs["Sodium hydroxide, 50% in H2O, membrane cell, at plant"] == pytest.approx(
+        5912.2 * 0.32 / 40000 * share
+    )
+    assert inputs["Heat, hard coal, at cogen, allocation exergy"] == pytest.approx(0.88 * 2.08)
+    changed = {**exchange, "amount": 0.5}
+    for other in ({**owner, "code": "other"}, {**owner, "exchanges": [owner["exchanges"][0], changed]}):
+        outside = doc.replace(data=[other])
+        assert not execute_background_migration(outside, TARGET, provider, policy).succeeded
 
 
 def test_smr_keeps_operational_decommissioning_and_spent_fuel_waste_separate():

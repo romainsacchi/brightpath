@@ -6935,8 +6935,7 @@ the original reaction sequence starts with normal butane. Isobutane
 is an intermediate made in the model, not the purchased feedstock.
 The reported 0.46665 kg of normal butane stays unchanged. Neither the
 native refinery propane/butane blend nor the native coproduct from
-butene hydration establishes an isolated normal-butane supply.
-The conversion keeps that purchase blocked and adds no helper.
+butene hydration directly supplies isolated normal butane.
 `Abdelbaky et al., supplement S3 and Table D.1 <https://ars.els-cdn.com/content/image/1-s2.0-S2772390923000392-mmc3.docx>`_,
 `BAT4EVER workbook, sheet 0.Ni, rows 93–95 <https://zenodo.org/records/12724733>`_.
 
@@ -6961,15 +6960,31 @@ mass-allocated check on the last separation step, not a full normal-butane
 inventory. The heat rejected is not a cooling-electricity input.
 UVEK's petroleum refinery model gives a combined propane/butane output
 without the mixed C4 feed composition in that design. The separate
-helium-extraction coproduct supplies mixed natural gas liquids, not
-isolated normal butane, and would need the earlier separation steps. NETL
-provides a public basis for upstream NGL allocation but not for
-assigning this final column to a specific native feed. No recipe is
-approved from the final-column figures alone.
+helium-extraction coproduct supplies mixed natural gas liquids and
+would need the earlier separation steps. NETL provides a public basis
+for upstream NGL allocation.
 `Bosman et al., conventional fractionation, Figure 3 <https://pure.tudelft.nl/ws/portalfiles/portal/186667193/1-s2.0-S0360544224009599-main.pdf#page=4>`_,
 `Evonik, normal butane chemical feedstock specification <https://products.evonik.com/assets/88/90/N_BUTANE_EN_EN_Asset_2228890.pdf>`_,
 `NETL U.S. natural-gas lifecycle model, coproduct allocation <https://netl.doe.gov/projects/files/LifeCycleAnalysisofNaturalGasExtractionandPowerGenerationUS2020EmissionsProfile_121724.pdf#page=84>`_,
 `Jungbluth et al., refinery inventory and products <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2018-LCI%20for%20oil%20refinery%20processing%20and%20products.pdf#page=78>`_.
+
+The exact Cyanex 272 purchase uses a medium-confidence refinery
+helper. It keeps the 0.46665 kg purchased per kilogram of extractant
+and uses the European refinery LPG inventory for the upstream feed.
+The helper includes depropanization and the final split between
+normal and iso-butane. A Finnish operating column produced a 98.1%
+normal-butane stream. A simulation based on that column estimates
+the heat needed for a 99.5% binary-mixture case. Shared refinery feed
+and column work are assigned by product mass. The helper models
+cooling-water makeup and bleed treatment, and adds 150 km of road
+delivery. The distance and cooling-tower conditions are scenarios.
+The actual feed assay and trace impurities are unknown. This is a
+regional refinery proxy. Varying the separation energy, cooling water
+and delivery distance gives a helper score of 1.20–1.36 kg
+CO₂-equivalent per kilogram.
+`Klemola and Ilme, measured industrial column <https://doi.org/10.1080/00986440108912837>`_,
+`Kelloway, high-purity distillation simulation, section 4.4.1 <https://conservancy.umn.edu/server/api/core/bitstreams/42a9b404-88df-4d42-a521-d9c27fd870e6/content#page=93>`_,
+`Lee et al., conventional utility loads, Table D2 <https://mdpi-res.com/d_attachment/energies/energies-12-00852/article_deploy/energies-12-00852-s001.pdf>`_.
 
 Both ammonia catalyst recipes select European loose milled limestone
 under its legacy lime name. The underlying source workbook identifies
@@ -11872,6 +11887,26 @@ held fixed. This is a model sensitivity, not a measured supplier score.
 `Yantai Laizhou assessment, steam section <https://www.yantai.gov.cn/module/download/downfile.jsp?classid=0&filename=da581b6c0d1e4f939e27cddc92e429d0.pdf#page=126>`_,
 `Hengguang selling price history <https://stock.tianyancha.com/Announcement/eastmoney/830b49708ae4673b5acea2a538ccc992.pdf#page=219>`_,
 `Published dilute-acid recovery valuation <https://static.cninfo.com.cn/finalpage/2022-06-23/1213806093.PDF#page=56>`_.
+
+BAT4EVER's dichlorosulfonimide route C (3830) keeps its 0.573264 kg
+purchase of thionyl chloride per kilogram of product. The scoped
+helper uses the Jiangxi Lee & Man commissioning balance for materials,
+scrubbing, controlled air releases and spent catalyst. It assigns 93.2%
+of shared burdens to thionyl chloride by dry product mass, including
+the active content of the recovered acid and sulfite in the allocation.
+It uses Xinlong's reported electricity and steam per tonne of thionyl
+chloride, with native Chinese grid power and cogeneration heat.
+Road distances are 100 km scenarios for trucked inputs and finished
+product delivery. The native upstream suppliers and waste treatment
+are proxies. Additional cooling-water makeup and the packaging format
+are unspecified. The approval covers the exact workbook row. A
+sensitivity that assigns all shared burdens to thionyl chloride, uses
+the higher electricity figure and doubles the freight distances raises
+the helper's climate score from 0.84 to 0.92 kg CO₂-equivalent per kg
+and its water-use score by about 14%.
+`BAT4EVER workbook, 0.Precursors row 259 <https://zenodo.org/records/12724733>`_,
+`Jiangxi Lee & Man commissioning report, Tables 3-4, 3-5 and 7-11 <https://www.leemanchemical.com/tcc/gsxx/html/download/2017121803.pdf#page=20>`_,
+`Xinlong stock exchange response, thionyl chloride utilities <https://pdf.dfcfw.com/pdf/H2_AN202508121726152310_1.pdf#page=165>`_.
 
 The N-vinylpyrrolidone inventory uses native acetylene at regional storage.
 The polyvinylpyrrolidone and peroxydisulfuric acid inventories retain their
@@ -31436,11 +31471,10 @@ UVEK 2025 inventory both contain the two documented releases, plus an
 unexplained additional river release of about 240 mg per kilogram of
 waste. That extra row accounts for over 98% of the landfill's screened
 EF 3.1 carcinogenic toxicity. It cannot be explained by the documented
-split between river and groundwater. Withdraw the two former European
-approvals and reject the four open Indian and rest-of-world links to
-that disposal model. This is a background inventory inconsistency,
-not a conversion or import error. BrightPath does not remove, reclassify,
-or offset the release.
+split between river and groundwater. The original native disposal
+model remains blocked for the two former European approvals and
+the four Indian and rest-of-world links. This inconsistency comes
+from the published background inventory.
 `Life Cycle Inventories of Steel and Iron Processes, sections 6.1 and 6.4 <https://www.bafu.admin.ch/dam/bafu/en/dokumente/wirtschaft-konsum/externe-studien-berichte/life-cycle-inventories-of-steel-and-iron-processes.pdf.download.pdf/Life_Cycle_Inventories_of_Steel_and_Iron_Processes_2021.pdf>`__
 
 The hot-rolling helper still retains the actual native rolling process
@@ -31477,17 +31511,24 @@ the dust link blocked until a compatible treatment can be supported.
 `Wulf et al., supplementary Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx>`__,
 `DECHEMA, independent transcription of the same coating inventory, Table 4 <https://dechema.de/Forschung/Studien%2Bund%2BPositionspapiere/2025%2B16%2BRessourcenverf%C3%BCgbarkeit%2Bf%C3%BCr%2BTHG_neutrales%2BFliegen/_/Raw%20Material%20Demand%20and%20Availability%20for%20Net-Zero%20Aviation.pdf#page=45>`_.
 
-The Mapochs vanadium slag inventory (5017) uses the same approach for
-the dry oxygen-furnace waste in the original soft-blowing balance.
-The workbook treats that residue separately from useful vanadium slag,
-inert waste and electric arc furnace dust. The candidate retains the scaled mass.
-The Swiss landfill is a treatment proxy, not evidence of the site's
-actual waste composition or disposal route.
-
-The Mapochs market remains blocked in the CLIC audit and Premise.
-Retaining lognormal uncertainty on the lorry exchanges would address
-one information-loss finding, but would not resolve the landfill's
-unexplained chromium release. No helper or UVEK exchange is changed.
+The Mapochs vanadium slag inventory (5017) uses a scoped helper for
+the dry oxygen-furnace waste in the soft-blowing balance. It preserves
+the recorded 0.00700079 kg of waste and supplies cement solidification,
+landfill operation and their associated releases. The additional river
+release matches the old disposal model. The helper follows the Swiss
+report's updated assumption of 1 mg of chromium VI per kilogram of
+waste, split equally between surface water and long-term groundwater.
+It retains the other native landfill exchanges and adds a 5 km local
+collection scenario. South African inspection records identify a BOF
+slag disposal site. Its haul, waste composition and containment are
+unspecified for this CLIC exchange. The Swiss helper represents the
+treatment modeled by the study. In a treatment-only EF 3.1 screen,
+the helper's carcinogenic toxicity score is about 98% lower than
+the uncorrected native landfill's score. Climate change shifts by
+less than 1%.
+`Swiss steel inventory, section 6.1 and Tables 39–40 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=74>`_,
+`South African inspection report, Highveld BOF site <https://www.dffe.gov.za/sites/default/files/reports/necer2016.pdf#page=65>`_,
+`Blume et al., supplementary Table S2-3 <https://doi.org/10.1111/jiec.13328>`_.
 
 For Mapochs, the direct Swiss landfill candidates were also screened against
 the exact ecoinvent markets. In the matched technosphere demands, substituting
@@ -31498,8 +31539,8 @@ water. For the BOF waste, the candidate raised the screened cancer toxicity
 score to about seven times the source result and raised freshwater ecotoxicity
 by about 50%, driven by chromium to surface water and aluminium to groundwater.
 The separate collection freight accounted for less than 0.6% of each screened
-foreground indicator. These comparisons omit direct foreground emissions and
-are not full impact results. The BOF disposal proxy is rejected. The EAF
+foreground indicator. These comparisons used the native landfill before
+the helper correction and omit direct foreground emissions. The EAF
 dust treatment remains a separate blocker.
 
 The zinc-coating study records 1 kg of light soda ash per kilogram of
