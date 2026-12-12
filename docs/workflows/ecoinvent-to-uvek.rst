@@ -8278,9 +8278,9 @@ authorize its use as a precursor for vanadium phosphate (1410). The
 latter workbook names diammonium hydrogen phosphate and gives 0.13206 kg,
 the mass of one mole of the pure salt. It selects a Chinese supplier,
 although the archived exchange links to the European market. The
-18-46-0 helper supplies fertiliser by commercial product mass, not a
-mole of pure precursor. Keep the archived dose and leave this separate
-link open for a suitable chemical-grade supply.
+18-46-0 helper supplies fertiliser by commercial product mass. The
+vanadium precursor uses a separate chemical-grade helper and keeps its
+0.13206 kg purchase.
 `FAO, commercial diammonium phosphate specification <https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/plantnutrition/fertspecs/en/>`_,
 `Canadian Fuel LCA model, paired nutrient accounting <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_,
 `Zhang et al., inventory_chemical row 64 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
@@ -8304,17 +8304,22 @@ withdrawal. Project electricity is reported jointly across three
 products. Recovered heat from sulphuric acid production normally supplies
 the steam, with gas equipment used as backup.
 
-A UVEK-only sensitivity screen gave 1.60 kg CO₂-eq per kilogram for the
-two reactants alone and 1.68–1.83 with the design condensate return
-used to estimate heat supplied by a fossil proxy and shared electricity either
-allocated by product mass or assigned entirely to this line. These are
-screening cases, not a complete inventory or a bound on actual
-production. Keep record 1410 unresolved until the higher-grade acid
-burden, recovered-steam allocation and phosphate-bearing discharges
-are represented. Neither the fertiliser helper nor the reactants-only
-estimate substitutes for the finished reagent.
+The medium-confidence helper represents a kilogram of crystallised
+salt from active phosphoric acid and anhydrous ammonia, with the acid
+polishing step estimated from Wengfu's process. It uses design heat,
+power and demineralised water per kilogram of combined plant output.
+Chinese natural-gas heat represents the steam supply and assigns a
+burden to steam normally recovered from acid production. The helper
+includes the line's reported ammonia, fluoride and dust releases.
+The plant reuses most scrubber wastewater. The documented discharge
+when the fertiliser plant is shut uses a wastewater-treatment proxy
+for the final treatment service. Site-specific lime and sludge for
+the upstream phosphate removal, finished delivery and packaging are
+outside the model. The native acid supply and the reagent dose take
+an active-mass basis.
 `Hubei Xingfa process and assay, Table 4 <https://patentimages.storage.googleapis.com/47/73/d7/f7441d36e3a870/CN111498821A.pdf#page=9>`_,
 `Dazhou environmental report, Sections 3.5 and 4.2 and Table 4.2.4-6 <https://sthjj.dazhou.gov.cn/uploadfile/13/Attachment/2968acbb67.pdf>`_,
+`Wengfu patent on acid polishing <https://patents.google.com/patent/CN111003697A/zh>`_,
 `Weidun plant account of low-pressure steam recovery <https://m.fx361.com/news/2022/0401/14936403.html>`_.
 
 The two eucalyptus ethanol variants also use the native loose

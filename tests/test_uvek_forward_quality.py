@@ -7457,9 +7457,12 @@ def test_diammonium_phosphate_uses_both_native_nutrient_shares_once():
     rule_id = "bp-1a584938c62a256a"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium" and decision["alternatives_only"]
-    approvals = uvek_quality.reviewed_recipe_alternatives(decision)
+    approvals = [
+        approval
+        for approval in uvek_quality.reviewed_recipe_alternatives(decision)
+        if approval["recipe_id"] == "clic-diammonium-phosphate-product-rer"
+    ]
     assert len(approvals) == 4
-    assert {a["recipe_id"] for a in approvals} == {"clic-diammonium-phosphate-product-rer"}
     data = []
     for approval in approvals:
         (owner,) = approval["foregrounds"]
@@ -7494,6 +7497,40 @@ def test_diammonium_phosphate_uses_both_native_nutrient_shares_once():
     blocked = execute_background_migration(source, TARGET, provider, policy)
     assert not blocked.succeeded and blocked.value is source and not blocked.report.changes
     assert any(i.details.get("disposition") == "outside_foreground_scope" for i in blocked.report.issues)
+
+
+def test_diammonium_phosphate_precursor_uses_reagent_grade_at_the_archived_dose():
+    rule_id = "bp-1a584938c62a256a"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        item
+        for item in uvek_quality.reviewed_recipe_alternatives(decision)
+        if item["recipe_id"] == "clic-dazhou-reagent-diammonium-hydrogen-phosphate"
+    ]
+    owner = approval["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": 0.13206}
+    dataset = {
+        **identity,
+        "code": owner["code"],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+    }
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    foreground, helper = result.value.data
+    link = foreground["exchanges"][1]
+    assert link["amount"] == 0.13206 and link["input"][1] == helper["code"]
+    assert helper["reference product"] == "diammonium hydrogen phosphate, reagent grade"
+    assert not any("as N," in item["name"] or "as P2O5," in item["name"] for item in helper["exchanges"])
+    changed = {**dataset, "exchanges": [dataset["exchanges"][0], {**purchase, "amount": 0.133}]}
+    blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
+    assert not blocked.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
 def test_thermochemical_assembly_bricks_keep_delivered_mass_across_the_hub_split():

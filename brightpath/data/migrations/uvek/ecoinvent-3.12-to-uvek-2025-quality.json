@@ -81363,7 +81363,7 @@
       "disposition": "keep",
       "family": "formulated fertiliser versus nutrient mass",
       "fingerprint": "6239fcda28fb129131a24f0c279914745ba5ad9ba6e85bbe7999006475a717fb",
-      "reason": "The ecoinvent reference is one kilogram of the named fertiliser product. The UVEK reference is one kilogram of its stated nutrient basis. The archived link does not convert the product mass to nutrient content, and the average blends also change formulation. Only the four reviewed ethanol purchases may use the separate product-mass helper. The carbon-coated vanadium phosphate precursor remains outside that scope.",
+      "reason": "The ecoinvent reference is one kilogram of the named fertiliser product. The UVEK reference is one kilogram of its stated nutrient basis. The archived link does not convert the product mass to nutrient content, and the average blends also change formulation. Only the four reviewed ethanol purchases may use the separate product-mass helper. The exact carbon-coated vanadium phosphate exchange uses the separate reagent-grade helper.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -81468,6 +81468,43 @@
           ],
           "reason": "The reviewed lignocellulosic ethanol inventories buy the same named diammonium phosphate by kilogram of product. Recombine the two UVEK nutrient views of the same European 18-46-0 production and delivery system. Use 0.18 kg as N and 0.46 kg as P2O5 per kilogram of product. These links carry complementary allocated burdens, not two separate fertiliser purchases. Keep the archived product mass. The native regional storehouse replaces the source delivery mix. This does not establish food-grade purity or authorize the use of fertiliser-grade material as a precursor to vanadium phosphate.",
           "recipe_id": "clic-diammonium-phosphate-product-rer"
+        },
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (inventory_chemical row 64, reagent and mole-equivalent quantity)",
+            "https://patentimages.storage.googleapis.com/47/73/d7/f7441d36e3a870/CN111498821A.pdf#page=9 (Xingfa Table 4, assay of crystallized diammonium hydrogen phosphate from purified wet-process acid)",
+            "https://sthjj.dazhou.gov.cn/uploadfile/13/Attachment/2968acbb67.pdf (Wengfu Dazhou, sections 3.5 and 4.2.1 and Tables 4.2.3-1, 4.2.3-4 and 4.2.4-6, plant design and DAP line emissions)",
+            "https://patents.google.com/patent/CN111003697A/zh (Wengfu Dazhou purified wet-process acid polishing, claims 2 and 4 and paragraph 52)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf (AP-42 Appendix B.2 Category 4, generic uncontrolled phosphate-dryer particle sizes)",
+            "https://webbook.nist.gov/chemistry/fluid/ (water saturation enthalpies near 152 degrees C)"
+          ],
+          "exchange_match": {
+            "amount": 0.13206,
+            "comment": null
+          },
+          "fingerprint": "aed53e055b225e477e4aa527d56243ba5c16b121085cfa2bc07839b1d543c4c6",
+          "foregrounds": [
+            {
+              "code": "248cd418649758a9ed910a5e9181453a",
+              "identity": [
+                "vanadium phospate production, VPO4, carbon coated",
+                "vanadium phosphate, carbon coated",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-f0bb881af9914f81b6fc0aa2f2cf1370",
+              "identity": [
+                "vanadium phospate production, VPO4, carbon coated",
+                "vanadium phosphate, carbon coated",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original vanadium phosphate workbook buys one mole-equivalent of diammonium hydrogen phosphate as a chemical reagent. Preserve the archived 0.13206 kg and supply one kilogram of crystallised salt on a pure-compound basis. Use stoichiometric active phosphoric acid and anhydrous ammonia with recovery of mother liquor and an allowance for the ammonia in the Dazhou scrubber inlet. Native European 85% purified wet-process acid and liquid ammonia represent upstream supply. Additional peroxide and sensible heat represent Wengfu's higher-grade acid polishing. The plant-gate design estimates Chinese electricity, low-pressure steam and demineralised water per kilogram from the combined product capacities. Chinese natural-gas cogeneration proxies steam including a burden for the normally recovered heat. The documented scrubber stream is reused during fertiliser operation; the discharge in the 110-day shutdown scenario receives a native wastewater-service proxy after the plant's phosphate pretreatment. This proxy does not reproduce the onsite lime demand, coagulants, sludge or nutrient concentrations. No fertiliser or recovered-heat credit is added. Include line ammonia and fluoride to air, with fluoride expressed as hydrogen fluoride, and use a generic phosphate dust size distribution for fugitive releases. The post-baghouse stack dust is conservatively counted as fine. The case does not model measured utility use, final delivery, packaging or a supplier-specific trace-metal assay. The separate fertiliser approvals continue to supply commercial fertilizer only.",
+          "recipe_id": "clic-dazhou-reagent-diammonium-hydrogen-phosphate"
         }
       ],
       "witnesses": {
