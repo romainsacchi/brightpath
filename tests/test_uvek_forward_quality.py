@@ -23934,10 +23934,18 @@ def test_chile_copper_coal_reuses_delivery_across_the_version_split():
     assert not blocked.succeeded and blocked.value is other
 
 
-def test_xinjiang_cobalt_coal_reuses_one_supply_after_the_version_split():
+@pytest.mark.parametrize(
+    ("owner_code", "target_name", "target_location", "amount"),
+    [
+        ("rawclic-reviewed-0123", "Hard coal supply mix", "CN", 2.65),
+        ("rawclic-reviewed-0411", "Hard coal, at regional storage", "US", 0.01028671875),
+    ],
+)
+def test_reviewed_coal_purchases_reuse_one_supply_after_the_version_split(
+    owner_code, target_name, target_location, amount
+):
     rule_ids = ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]
-    owner_code = "rawclic-reviewed-0123"
     purchases = []
     for rule_id in rule_ids:
         assert decisions[rule_id]["confidence"] == "medium"
@@ -23962,9 +23970,9 @@ def test_xinjiang_cobalt_coal_reuses_one_supply_after_the_version_split():
     assert result.succeeded, result.report.to_json()
     (converted,) = result.value.data
     linked = converted["exchanges"][1:]
-    assert sum(e["amount"] for e in linked) == pytest.approx(2.65)
+    assert sum(e["amount"] for e in linked) == pytest.approx(amount)
     assert {tuple(e[field] for field in fields) for e in linked} == {
-        ("Hard coal supply mix", "Hard coal supply mix", "CN", "kilogram")
+        (target_name, target_name, target_location, "kilogram")
     }
     unrelated = source.replace(data=[{**dataset, "code": "unreviewed-cobalt-supply"}])
     blocked = execute_background_migration(unrelated, TARGET, provider, policy)

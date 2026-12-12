@@ -21691,6 +21691,19 @@ positive background inputs is under 1% at 100 km and under 2% across
 are not changed by this approval.
 `RAWCLIC nickel workbook, PR11_NiSO4_World row 115 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
+The same world matte inventory buys 10.2867 g of hard coal per kilogram
+of matte, also 0.25% below the Canadian workbook's dose. The ecoinvent
+version upgrade splits the original purchase across three markets.
+BrightPath reuses the US regional storage model for all three shares
+with the original total mass. The model represents North American
+procurement on the shared inventory basis. The mine and grade remain
+unspecified. Petroleum coke, coal coke, heat and direct releases stay
+separate. The largest change among the 16 screened positive-input
+scores was a 0.89% decrease in freshwater eutrophication.
+`RAWCLIC nickel workbook, PR11_NiSO4_World rows 97, 99 and 101 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`BAT4EVER workbook, 0.Ni row 220 <https://zenodo.org/records/12724733>`_,
+`UVEK solid fuels, regional coal storage <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25>`_.
+
 The Brazilian Bolzano magnesium inventory (4678) buys 0.18 kg of
 unsorted scrap and sends 5.26 kg of inert waste to landfill per
 kilogram of magnesium. The study gives those masses for elemental
