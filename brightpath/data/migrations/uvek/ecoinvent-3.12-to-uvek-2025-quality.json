@@ -80594,7 +80594,7 @@
       "disposition": "keep",
       "family": "chemical product",
       "fingerprint": "29f65522e1c723bb60dbfe2da5e12d981c0129f5268e8d55ab24f043d250991c",
-      "reason": "The base paper dispersant cannot supply pitch. Only the six exact aluminium paste purchases are approved here. The two Tasmania furnace inventories buy full unbaked electrode paste. The Chinese titanium binding agent lacks a material specification. Those three recorded purchases remain outside this approval.",
+      "reason": "The paper dispersant cannot supply pitch. The six reviewed aluminium paste purchases use modified coal-tar binder. The exact Chinese titanium slag purchase uses medium-temperature coal-tar pitch. The two Tasmanian furnaces buy complete unbaked electrode paste and remain outside this approval.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -80859,6 +80859,52 @@
           ],
           "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
           "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.1016/j.jclepro.2017.09.240 (Gao et al., Table 2 and section 2.1.1, titania slag smelting)",
+            "https://publications.anl.gov/anlpubs/2022/12/178670.pdf#page=47 (Table 19, pitch separate from petroleum coke)",
+            "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR3_TiSponge_CN row 38)",
+            "https://patentimages.storage.googleapis.com/pdfs/d03f128fe9c092d10b4a/CN202792920U.pdf#page=3 (medium-temperature coal pitch in traditional Chinese electric furnace slag practice)",
+            "https://patents.google.com/patent/CN104911344A/zh (Table 3 and examples, 81.5 C coal pitch for Chinese ilmenite briquetting)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=123 (Table 2-31, commercial product grade)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=128 (section 2.2.7 and Table 2-48, operating hours and shared electricity)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=144 (Figures 2-10 to 2-12 and Table 2-60, expansion material and utility balances)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=165 (Tables 2-74 to 2-77, controlled and fugitive emissions)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=173 (Table 2-78 and section 2.6.2, wastewater handling and reuse)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=393 (section 6.2, process wastewater treatment and reuse)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, coke-oven gas combustion)",
+            "https://www.sciencedirect.com/science/article/pii/S0959652623028949 (electricity proxy for coking wastewater water-recovery treatment)",
+            "https://www.sciencedirect.com/science/article/pii/S2214714424007694 (electricity proxy for dilute cooling water treatment and reuse)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (representative regional road, rail and barge freight)"
+          ],
+          "exchange_match": {
+            "amount": 0.279,
+            "comment": "Source stage: Ti_LCIs_BW_Final_v2.xlsx / PR3_TiSponge_CN / activity row 38; previous merged Inventory row 15049. Contribution per 1 kg titanium sponge: original amount 0.279 x existing route multiplier 1 = 0.279. Source pedigree retained."
+          },
+          "fingerprint": "3095d30116378f875ddbb96158c0883de73cbc53840d81c94d9cef3f5844061f",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0650",
+              "identity": [
+                "titanium sponge production, through kroll process from ilmenite ore mining, in china",
+                "titanium sponge",
+                "CN",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-3aa9ae91b004493fabfd4d612ab6dcda",
+              "identity": [
+                "titanium sponge production, through kroll process from ilmenite ore mining, in china",
+                "titanium sponge",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply unmodified medium-temperature coal-tar pitch for the exact CLIC titanium sponge purchase at the slag preparation stage. The archived source specifies pitch separately from petroleum coke. Chinese ilmenite briquetting documentation specifies medium-temperature coal pitch with an 81.5 C example. Bohai produces the corresponding commercial grade at 80 to 90 C. The plant is a representative supplier. Preserve the 0.279 kg purchase and leave coke, briquetting, smelting and downstream stages with the foreground. Model the mass balance in Figure 2-10, using 12,740 tonnes of wash oil in the figure to close the balance. Share pretreatment and distillation burdens across their coproducts by mass, including the medium-temperature pitch diverted to modification. Exclude the modification reactors' gas and direct steam. Use the design's coke-oven-gas energy and IPCC combustion factors, and allocate the controlled stack releases by their corresponding uncontrolled loads. Include fugitive releases as allocated shared estimates when the report groups stages. Steam, electricity and freight use representative supplies. Count circulation-water makeup and the energy to treat process and cooling water for reuse. The hydraulic design is used to size treatment. Its reported flow differs from the annual mass balance. Treatment reagents and sludge yields are not metered here. Distillation residue and used heat-transfer oil stay in on-site recovery and carry no avoided-product credit. The design does not identify the buying furnace or its actual transport routes.",
+          "recipe_id": "clic-medium-temperature-coal-tar-pitch"
         }
       ],
       "witnesses": {

@@ -7573,10 +7573,13 @@ def test_anode_pastes_share_delivered_binder_and_preserve_exact_masses():
     recipe_id = "clic-coal-tar-pitch-aluminium-anode-binder"
     data = []
     for rule_id, expected_scopes in zip(rule_ids, (6, 2, 1), strict=True):
-        approvals = uvek_quality.reviewed_recipe_alternatives(decisions[rule_id])
+        approvals = [
+            entry
+            for entry in uvek_quality.reviewed_recipe_alternatives(decisions[rule_id])
+            if entry["recipe_id"] == recipe_id
+        ]
         assert len(approvals) == expected_scopes
         for approval in approvals:
-            assert approval["recipe_id"] == recipe_id
             owner = approval["foregrounds"][0]
             identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
             production = {**identity, "type": "production", "amount": 1}
@@ -7601,6 +7604,39 @@ def test_anode_pastes_share_delivered_binder_and_preserve_exact_masses():
     item = data[0]
     production, binder = item["exchanges"]
     changed = {**item, "exchanges": [production, {**binder, "amount": 0.2}]}
+    blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
+    assert not blocked.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_titanium_sponge_pitch_matches_the_archived_purchase():
+    rule_id = "bp-1a0b418e54436bb6"
+    recipe_id = "clic-medium-temperature-coal-tar-pitch"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        entry for entry in uvek_quality.reviewed_recipe_alternatives(decision) if entry["recipe_id"] == recipe_id
+    ]
+    owner = approval["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    foreground = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = BackgroundContext(
+        TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BiosphereProfile("ecoinvent", "3.10")
+    )
+    doc = InventoryDocument(data=[foreground], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    link = converted["exchanges"][1]
+    assert link["amount"] == 0.279
+    assert link["input"][1] == helper["code"]
+    assert helper["reference product"] == "medium-temperature coal-tar pitch"
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    changed = {**foreground, "exchanges": [production, {**purchase, "comment": "different purchase"}]}
     blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
     assert not blocked.succeeded
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)

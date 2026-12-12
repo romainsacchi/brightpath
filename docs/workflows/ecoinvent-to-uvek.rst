@@ -26119,6 +26119,22 @@ tar and delivered pitch. The design does not identify the individual
 foregrounds' suppliers.
 `Xinhe coal-tar distillation assessment, Tables 4.1-1 and 4.3-1 to 4.3-3, Figures 4-3-2 and 4-3-3 and section 4.4.1.1 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf>`_.
 
+The Chinese titanium sponge inventory (4974) buys 0.279 kg of pitch for
+titania slag production and lists petroleum coke separately. Chinese
+furnace references specify medium-temperature coal-tar pitch for making
+ilmenite briquettes, with a tested softening point of 81.5 °C. A Henan
+plant makes the corresponding 80–90 °C grade. The helper uses its
+distillation balance and leaves briquetting and smelting in the
+foreground. It shares distillation burdens by coproduct mass before
+the separate pitch-modification stage. It uses the material-flow
+diagram's 12,740 tonnes of wash oil to reconcile the mass balance.
+Steam, water treatment energy and freight use representative supplies.
+The design sends treated water to cooling-water reuse. Approval
+covers only the archived purchase at its recorded amount and comment.
+`Gao et al., titanium sponge inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Chinese ilmenite briquetting examples, CN104911344A, Table 3 <https://patents.google.com/patent/CN104911344A/zh>`_,
+`Bohai plant assessment, Tables 2-31 and 2-60 and Figures 2-10 to 2-12 <https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=144>`_.
+
 The separate Zhanjiang design documents the finishing stage. It takes
 1.535 kg of soft coal-tar pitch per kilogram of finished pitch and
 also outputs 0.4605 kg of anthracene oil and 0.0745 kg of flash oil.
