@@ -10439,9 +10439,10 @@ proportions.
 The original SHIFT6m battery model points to the Chinese ecoinvent 3.8
 Li-ion cell. The packaged version migration identifies that supplier as
 a lithium manganese oxide cell. The CLIC adaptation recorded NMC622
-as a proxy. The audit restores the original cell chemistry on its
-recorded mass and uses the native Chinese lithium manganese oxide cell
-at the factory gate. This restores the source model's supplier choice
+as a proxy. The audit and Premise use the native Chinese lithium
+manganese oxide cell at the factory gate for the exact recorded
+0.9259 kg purchase. Premise skips the separate fixed-zero cadmium
+reference. This restores the source model's supplier choice
 and leaves the phone's measured cell chemistry unspecified. The same
 review links the recorded three-conductor cable by metre and the
 populated lead-containing board by kilogram. The lead-free board

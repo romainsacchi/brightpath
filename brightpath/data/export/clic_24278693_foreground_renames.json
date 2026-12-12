@@ -4493,6 +4493,13 @@
           "consumer_id": 4065,
           "consumer_publication": 6266,
           "exchange_index": 10,
+          "archived_comment": "Mapping disposition: proxy. Source provider: battery cell production, Li-ion | battery cell, Li-ion | CN; target ecoinvent 3.12: battery cell production, Li-ion, NMC622 | battery cell, Li-ion, NMC622 | CN.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "8e6b49b81a115dfa9deda87c8ef96d12",
+            "identity": ["battery supply", "battery", "GLO", "kilogram"]
+          },
+          "runtime_code_aliases": ["clic-c71d5ae7702f4fb6bb86f9130e51844d"],
           "supplier_identity": [
             "battery cell production, Li-ion, LiMn2O4",
             "battery cell, Li-ion, LiMn2O4",
@@ -23069,6 +23076,27 @@
     }
   ],
   "inactive_background_supplier_reviews": [
+    {
+      "archived_identity": ["market for cadmium, semiconductor-grade", "cadmium, semiconductor-grade", "GLO", "kilogram"],
+      "archived_amount": 0,
+      "basis": "The published SHIFT6m battery inventory records a fixed zero demand for the cadmium supplier, with no formula or uncertainty. Skip only that inactive reference during UVEK preparation.",
+      "evidence": ["https://zenodo.org/records/24278693 (SHIFT6m battery, record 4065, exchange 11)"],
+      "links": [
+        {
+          "consumer_id": 4065,
+          "consumer_publication": 6266,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: exact. Source provider: market for cadmium, semiconductor-grade | cadmium, semiconductor-grade | GLO; target ecoinvent 3.12: market for cadmium, semiconductor-grade | cadmium, semiconductor-grade | GLO.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "8e6b49b81a115dfa9deda87c8ef96d12",
+            "identity": ["battery supply", "battery", "GLO", "kilogram"]
+          },
+          "runtime_code_aliases": ["clic-c71d5ae7702f4fb6bb86f9130e51844d"]
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for lithium",
