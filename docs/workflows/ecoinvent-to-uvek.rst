@@ -32579,6 +32579,30 @@ and upstream HCFC-22 production.
 `Chemours, Dordrecht 2025 emissions, Table 2 <https://www.chemours.com/en/-/media/files/corporate/dordrecht/2026/ontwikkeling-van-emissiereductie-chemours-versie-2026_final.pdf#page=1>`_,
 `Dordrecht plant emissions study, section 3.1 and Appendix 9.2 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/Geanonimiseerd_CHEMOURS_2018_PROJECT_REPORT_SEC_DEFINITIEF_89.pdf#page=51>`_.
 
+The Dordrecht water permit distinguishes alkaline and acidic process
+water. Both outlets discharge directly into the Beneden Merwede. They
+collect water from the HCFC-22 and monomer units. The operator reports
+139,249 m³ discharged through the two outlets in 2023. The permit
+assessment assigns their shared annual loads about 598 tonnes of
+chloride, 43.5 tonnes of fluoride and 39.1 kg of zinc. These are
+assessment loads for shared outlets. The 2023 water volumes do not
+date the permit loads or identify each unit's contribution.
+
+A UVEK-only screen uses the midpoint estimate of 15,000 tonnes of
+combined monomer output. Materials and utilities give about 79 kg
+CO₂-equivalent and 103 CTUe per kilogram of mixed monomers. The
+reported monomer-still HFC-23 estimate adds about 1.95 kg
+CO₂-equivalent. Assigning the entire shared permit loads to the
+monomer unit would add 12.1 CTUe, about 12% of the screened
+freshwater ecotoxicity, almost all from chloride. That assignment is
+a sensitivity for the three reported pollutants. A supplier model
+still needs to divide the outfall loads between upstream HCFC-22 and
+monomer production, account for other releases, and allocate the
+combined inputs to the individual monomers and recovered outputs.
+`Rijkswaterstaat, Dordrecht water permit, printed pp. 24–25 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/RWS-2022.11353_DCMR_%28coordinatie%29_ontw._besluit_en_maatwerk_Chemours_RWSZ2018-00006445_%283%29.pdf#page=25>`_,
+`Dordrecht permit assessment, Table 4.3 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/Geanonimiseerd_3549379_1641815020938_bijlxxvi_imm_toets_chemours_v1_75.pdf#page=16>`_,
+`Dordrecht outlet monitoring, Table 4.1 <https://www.chemours.com/en/-/media/files/corporate/dordrecht/2025/bijlage-i-toelichting-jaarvrachten-pfas-en-mogelijke-emissiereducties.pdf#page=12>`_.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
