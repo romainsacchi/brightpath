@@ -23,6 +23,175 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for chlorodifluoromethane",
+        "chlorodifluoromethane",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 3.797724822563515,
+      "archived_amount_sign": 1,
+      "basis": "Re-expand the eight PTFE workbook leaves into purchased chlorodifluoromethane and three separate air releases: HCFC-22, CFC-11 and CFC-12. The engineering workbook identifies these releases by substance and does not specify an air subcompartment. Preserve all four quantities. The only remaining product demand at this position is purchased HCFC-22.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2040 medium-term PEMFC engineering workbook, Manufacturing rows 360 and 385–387, and assembled PEMFC workbook)",
+        "https://zenodo.org/records/24278693 (CLIC record 4283, publication 6484, exchange 9)",
+        "https://zenodo.org/records/8155003 (GENESIS engineering Manufacturing sheet, feedstock and reported PTFE air releases)",
+        "https://www.usitc.gov/publications/701_731/pub4801.pdf#page=60 (HCFC-22 chemical feedstock and integrated fluoropolymer production)",
+        "Exact native UVEK 2025 Dutch chlorodifluoromethane production inventory and exact air-flow references."
+      ],
+      "links": [
+        {
+          "consumer_id": 4283,
+          "consumer_publication": 6484,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to polytetrafluoroethylene manufacture.",
+          "runtime_owner": {
+            "code": "91c001abef324560dbcef691fcd40243",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-b7bff880ddb543d7b53f923f759da7c6"
+          ],
+          "supplier_split": [
+            [
+              [
+                "market for chlorodifluoromethane",
+                "chlorodifluoromethane",
+                "RoW",
+                "kilogram"
+              ],
+              3.611689870013166
+            ],
+            [
+              [
+                "Chlorodifluoromethane",
+                [
+                  "air"
+                ],
+                "kilogram"
+              ],
+              0.18437577015978812
+            ],
+            [
+              [
+                "Trichlorofluoromethane",
+                [
+                  "air"
+                ],
+                "kilogram"
+              ],
+              2.2947200831575365e-05
+            ],
+            [
+              [
+                "Dichlorodifluoromethane",
+                [
+                  "air"
+                ],
+                "kilogram"
+              ],
+              0.0016362351897297215
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chlorodifluoromethane",
+        "chlorodifluoromethane",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 31.21401399832074,
+      "archived_amount_sign": 1,
+      "basis": "Re-expand the eight PTFE workbook leaves into purchased chlorodifluoromethane and three separate air releases: HCFC-22, CFC-11 and CFC-12. The engineering workbook identifies these releases by substance and does not specify an air subcompartment. Convert the membrane contribution from grams to kilograms and preserve the gas-diffusion-layer contribution. The only remaining product demand at this position is purchased HCFC-22.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2050 PEM fuel cell engineering workbook, Manufacturing Table 6, G321:H322)",
+        "https://zenodo.org/records/8250228 (assembled 2050 PEMFC workbook, PEMFC rows 13, 25, 51, 77, 94, 134–140, 161 and 175–176; compare 2040 rows 178–179)",
+        "https://zenodo.org/records/24278693 (CLIC 4301, publication 6502; compare CLIC 4283)",
+        "https://zenodo.org/records/8155003 (GENESIS engineering Manufacturing sheet, feedstock and reported PTFE air releases)",
+        "https://www.usitc.gov/publications/701_731/pub4801.pdf#page=60 (HCFC-22 chemical feedstock and integrated fluoropolymer production)",
+        "Exact native UVEK 2025 Dutch chlorodifluoromethane production inventory and exact air-flow references."
+      ],
+      "links": [
+        {
+          "consumer_id": 4301,
+          "consumer_publication": 6502,
+          "exchange_index": 9,
+          "runtime_owner": {
+            "code": "e44813e536690c160df55a65826ad820",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "runtime_code_aliases": [
+            "clic-d7cec933589d4b3cbe05b478e555eaa2"
+          ],
+          "archived_comment": "Input to polytetrafluoroethylene manufacture.",
+          "supplier_split": [
+            [
+              [
+                "market for chlorodifluoromethane",
+                "chlorodifluoromethane",
+                "RoW",
+                "kilogram"
+              ],
+              1.5048707791721523
+            ],
+            [
+              [
+                "Chlorodifluoromethane",
+                [
+                  "air"
+                ],
+                "kilogram"
+              ],
+              0.07682323756657837
+            ],
+            [
+              [
+                "Trichlorofluoromethane",
+                [
+                  "air"
+                ],
+                "kilogram"
+              ],
+              9.561333679823066e-06
+            ],
+            [
+              [
+                "Dichlorodifluoromethane",
+                [
+                  "air"
+                ],
+                "kilogram"
+              ],
+              0.0006817646623873838
+            ]
+          ],
+          "archived_split_amounts": [
+            29.684967560152586,
+            1.5154093936785074,
+            0.00018860614748163245,
+            0.013448438342168573
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for iron scrap, unsorted",
         "iron scrap, unsorted",
         "GLO",
@@ -6986,43 +7155,6 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
-        "market for chlorodifluoromethane",
-        "chlorodifluoromethane",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount": 3.797724822563515,
-      "archived_amount_sign": 1,
-      "basis": "The 2040 PTFE precursor row combines 3.611689870013166 kg of purchased HCFC-22 with 0.18437577015978812 kg of HCFC-22, 0.000022947200831575365 kg of CFC-11 and 0.0016362351897297215 kg of CFC-12 emitted to air. The original Manufacturing sheet puts the latter three amounts under emissions. Restore the purchased feed and the three elementary flows separately before approving a supplier. The archived total reproduces the eight workbook leaves.",
-      "evidence": [
-        "https://zenodo.org/records/8155003 (2040 medium-term PEMFC engineering workbook, Manufacturing rows 360 and 385–387, and assembled PEMFC workbook)",
-        "https://zenodo.org/records/24278693 (CLIC record 4283, publication 6484, exchange 9)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4283,
-          "consumer_publication": 6484,
-          "exchange_index": 9,
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_comment": "Input to polytetrafluoroethylene manufacture.",
-          "runtime_owner": {
-            "code": "91c001abef324560dbcef691fcd40243",
-            "identity": [
-              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
-              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "runtime_code_aliases": [
-            "clic-b7bff880ddb543d7b53f923f759da7c6"
-          ]
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",
@@ -13056,43 +13188,6 @@
             "source_version": "3.10"
           }
         }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for chlorodifluoromethane",
-        "chlorodifluoromethane",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount": 31.21401399832074,
-      "archived_amount_sign": 1,
-      "basis": "The GENESIS 2050 engineering workbook gives 0.0125 g PTFE per membrane. The assembled workbook treats this as kilograms. Its combined chlorodifluoromethane exchange also includes direct PTFE manufacturing emissions, including CFC-11 and CFC-12, folded into the precursor purchase. Re-expand the membrane branch and separate the purchased chlorodifluoromethane from the emissions before choosing a supplier. The diffusion-layer PTFE quantities are unaffected.",
-      "links": [
-        {
-          "consumer_id": 4301,
-          "consumer_publication": 6502,
-          "exchange_index": 9,
-          "runtime_owner": {
-            "code": "e44813e536690c160df55a65826ad820",
-            "identity": [
-              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "runtime_code_aliases": [
-            "clic-d7cec933589d4b3cbe05b478e555eaa2"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/8155003 (2050 PEM fuel cell engineering workbook, Manufacturing Table 6, G321:H322)",
-        "https://zenodo.org/records/8250228 (assembled 2050 PEMFC workbook, PEMFC rows 13, 25, 51, 77, 94, 134–140, 161 and 175–176; compare 2040 rows 178–179)",
-        "https://zenodo.org/records/24278693 (CLIC 4301, publication 6502; compare CLIC 4283)"
       ]
     },
     {

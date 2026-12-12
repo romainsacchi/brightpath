@@ -28559,18 +28559,19 @@ membrane rows also require the grams-to-kilograms correction.
 `Weber et al., Nafion synthesis, supporting information Table S2 <https://doi.org/10.1021/acs.est.8b02073>`_.
 `GENESIS PEMFC engineering workbooks, Manufacturing Table 6.1 <https://zenodo.org/records/8155003>`_.
 
-Both PTFE recipes also combine the purchase of chlorodifluoromethane
+Both PTFE recipes combine the purchase of chlorodifluoromethane
 with three air releases in one exchange. The 2040 workbook gives
 3.612 kg of purchased HCFC-22, with separate releases of 184.38 g
 HCFC-22, 0.023 g CFC-11 and 1.636 g CFC-12 per fuel-cell plant unit.
-BrightPath flags the 2040 purchase for the same review as the 2050
-one. Correcting the 2050 membrane branch gives 1.505 kg of purchased
+Correcting the 2050 membrane branch gives 1.505 kg of purchased
 HCFC-22 and separate releases of 76.82 g, 0.00956 g and 0.682 g,
-respectively. The separate collapsed refrigerant row would likewise
+respectively. The conversion applies these splits and maps only the
+purchase to native European HCFC-22 production, at medium confidence.
+The native model ends at the factory gate and the workbooks give no
+supplier-specific delivery route. The four fluorocarbon quantities
+are tracked separately in each inventory. The unresolved refrigerant row would
 become 2.431 kg of monomer and 13.97 g of HFC-134a emitted in 2040,
-and 0.654 kg of monomer and 5.82 g emitted in 2050. These quantities
-come from the workbooks. They identify what the conversion must split
-and do not establish the upstream suppliers.
+and 0.654 kg of monomer and 5.82 g emitted in 2050.
 `GENESIS engineering and assembled fuel-cell workbooks, 2040 and 2050 Manufacturing and PEMFC sheets <https://zenodo.org/records/8155003>`_,
 `GENESIS assembled 2050 PEMFC workbook <https://zenodo.org/records/8250228>`_.
 

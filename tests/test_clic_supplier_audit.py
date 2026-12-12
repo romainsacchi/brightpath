@@ -150,7 +150,8 @@ def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
     exclusions = audit.CLIC_24278693_REUSE_EXCLUSIONS
     dust = exclusions[("bp-434f170fb4106a3a", 2041)]
     assert "archived 3.7 market" in dust and "migrated 3.12 market" in dust
-    assert "Chromium VI and arsenic" in dust
+    assert "chromium VI revision lowers" in dust
+    assert "independently supported arsenic release" in dust
     gas = (
         ("bp-e5c0f91e3ad85dad", 4326),
         ("bp-d072bb271c449f54", 4335),
@@ -1319,6 +1320,7 @@ def test_clic_cyanide_approvals_only_cover_verified_purchases():
     approvals = audit.reviewed_native_alternatives(decision)
     assert sorted(review["foregrounds"][0]["code"] for review in approvals) == [
         "b75c68f56d28513588b9a6ff88d2ae51",
+        "rawclic-reviewed-0177",
         "rawclic-reviewed-0197",
         "rawclic-reviewed-0211",
         "rawclic-reviewed-0211",
@@ -1332,28 +1334,18 @@ def test_clic_cyanide_approvals_only_cover_verified_purchases():
         purchase = {**dict(zip(audit.FIELDS, source, strict=True)), **review["exchange_match"], "type": "technosphere"}
         assert purchase["amount"] > 0
         credit = {**purchase, "amount": -purchase["amount"]}
+        different_purchase = {**purchase, "amount": 2 * purchase["amount"]}
         owner = {**dict(zip(audit.FIELDS, scope["identity"], strict=True)), "code": scope["code"]}
         for foreground, exchange, outcome in (
             ({**owner, "exchanges": [purchase, credit]}, purchase, "keep"),
             ({**owner, "exchanges": [purchase, credit]}, credit, "outside_foreground_scope"),
+            ({**owner, "exchanges": [different_purchase]}, different_purchase, "outside_foreground_scope"),
             ({**owner, "exchanges": [purchase, purchase]}, purchase, "outside_foreground_scope"),
             ({**owner, "code": "unreviewed", "exchanges": [purchase]}, purchase, "outside_foreground_scope"),
         ):
             assert audit.screen_uvek_supplier(
                 resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
             ) == (outcome, rule_id)
-
-    australian = {
-        "code": "rawclic-reviewed-0177",
-        "name": "mining and concentration of copper concentrate, in australia",
-        "reference product": "copper concentrate",
-        "location": "AU",
-        "unit": "kilogram",
-        "exchanges": [],
-    }
-    assert audit.screen_uvek_supplier(
-        resource, candidates, decisions, set(), foreground=australian, exchange=purchase
-    ) == ("outside_foreground_scope", rule_id)
 
 
 def test_clic_andrae_scopes_keep_mercury_and_quicklime_but_defer_iron():
@@ -2994,34 +2986,58 @@ def test_vanadium_oxygen_does_not_replace_the_separate_compressed_air_purchase()
         assert not audit.execute_background_migration(altered, audit.TARGET, catalog, audit.POLICY).succeeded
 
 
-def test_genesis_membrane_quantity_findings_are_pinned_to_the_2050_fuel_cell():
+@pytest.mark.parametrize(
+    "consumer_id,publication,purchase,emitted",
+    [(4283, 6484, 3.611689870013166, 0.18437577015978812), (4301, 6502, 1.5048707791721523, 0.07682323756657837)],
+)
+def test_genesis_hcfc22_purchase_is_separate_from_ptfe_air_releases(consumer_id, publication, purchase, emitted):
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    reviews = [
-        review
-        for review in proof["open_supplier_intent_reviews"]
-        if any(link["consumer_id"] == 4301 and link["exchange_index"] == 9 for link in review["links"])
+    (review,) = [
+        row
+        for row in proof["background_supplier_corrections"]
+        if any(link["consumer_id"] == consumer_id and link["exchange_index"] == 9 for link in row["links"])
     ]
-    assert len(reviews) == 1
-    exchanges = [{} for _ in range(46)]
-    for review in reviews:
-        (link,) = review["links"]
-        assert (link["consumer_id"], link["consumer_publication"]) == (4301, 6502)
-        exchanges[link["exchange_index"]] = {
-            **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
-            "type": "technosphere",
-            "amount": review["archived_amount"],
-        }
-    latest = {
-        4301: {"id": 6502, "inventory_snapshot": {"exchanges": exchanges}},
-        4283: {"id": 6484, "inventory_snapshot": {"exchanges": deepcopy(exchanges)}},
+    (link,) = review["links"]
+    assert link["consumer_publication"] == publication
+    owner = link["runtime_owner"]
+    old_exchange = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "type": "technosphere",
+        "amount": review["archived_amount"],
+        "comment": link["archived_comment"],
+        "database": link["archived_database"],
     }
-    scope = {"open_supplier_intent_reviews": reviews}
-    findings = audit.verified_foreground_supplier_intent_findings(latest, scope)
-    assert set(findings) == {4301}
-    assert {finding["exchange_index"] for finding in findings[4301]} == {9}
-    exchanges[9]["amount"] = 1.5089940959678643
-    with pytest.raises(ValueError, match="publication 6502, exchange 9"):
-        audit.verified_foreground_supplier_intent_findings(latest, scope)
+    exchanges = [{}] * 9 + [old_exchange]
+    snapshot = {
+        **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+        "code": owner["code"],
+        "exchanges": exchanges,
+    }
+    archive = {
+        consumer_id: {
+            "id": publication,
+            "background_family": "ecoinvent",
+            "background_version": "3.12",
+            "background_system_model": "cutoff",
+            "biosphere_family": "ecoinvent",
+            "biosphere_version": "3.12",
+            "inventory_snapshot": snapshot,
+        }
+    }
+    scope = {"background_supplier_corrections": [review]}
+    provider = audit.PackageCatalogProvider()
+    revised = audit.apply_reviewed_background_suppliers(archive, scope, provider)[consumer_id]["inventory_snapshot"]
+    linked, hcfc22, cfc11, cfc12 = revised["exchanges"][9:]
+    assert linked["type"] == "technosphere" and linked["amount"] == purchase
+    assert hcfc22["amount"] == emitted
+    assert [(item["name"], item["type"], tuple(item["categories"])) for item in (hcfc22, cfc11, cfc12)] == [
+        (name, "biosphere", ("air",))
+        for name in ("Chlorodifluoromethane", "Trichlorofluoromethane", "Dichlorodifluoromethane")
+    ]
+    assert exchanges[9]["amount"] == review["archived_amount"]
+    exchanges[9] = {**old_exchange, "amount": old_exchange["amount"] / 2}
+    with pytest.raises(ValueError, match=f"publication {publication}, exchange 9"):
+        audit.apply_reviewed_background_suppliers(archive, scope, provider)
 
 
 def test_bat4ever_nanowires_keep_the_reported_hydrogen_fluoride_purchase():
@@ -3071,7 +3087,7 @@ def test_genesis_2050_pfsa_reagents_correct_only_the_membrane_share():
         (review, link)
         for review in proof["background_supplier_corrections"]
         for link in review["links"]
-        if link["consumer_id"] == 4301
+        if link["consumer_id"] == 4301 and "corrected_amount" in review
     ]
     assert {link["exchange_index"] for _, link in reviews} == {19, 43, 45, 47}
     by_name = {review["archived_identity"][0]: review for review, _ in reviews}
@@ -3416,7 +3432,11 @@ def test_genesis_chlorine_split_uses_the_same_plant_gate_suppliers_in_audit_and_
     from brightpath.background.clic_preparation import prepare_clic_foregrounds, reviewed_exchange_edits
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    (review,) = [r for r in proof["background_supplier_corrections"] if r["links"][0].get("supplier_split")]
+    (review,) = [
+        r
+        for r in proof["background_supplier_corrections"]
+        if r["archived_identity"][0] == "market for chlorine, liquid" and r["links"][0].get("supplier_split")
+    ]
     (link,) = review["links"]
     owner = link["runtime_owner"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
@@ -3973,6 +3993,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4196,
         4242,
         4276,
+        4283,
         4301,
         4382,
         4392,
@@ -4007,7 +4028,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 176
+    assert len(reviews) == 178
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4091,7 +4112,22 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
                 assert change.details["corrected_amount"] == expected_amount
             assert replacement["comment"] == exchange["comment"]
         elif split := link.get("supplier_split"):
-            assert [(list(audit._identity(e)), e["amount"]) for e in dataset["exchanges"]] == [tuple(x) for x in split]
+            if "archived_split_amounts" in link:
+                changed_link = {**link, "archived_split_amounts": [1] * len(split)}
+                invalid = {**review, "links": [changed_link]}
+                original = {**dataset, "exchanges": [exchange]}
+                assert not reviewed_exchange_edits(
+                    original, source, proof={"background_supplier_corrections": [invalid]}
+                )
+            assert len(dataset["exchanges"]) == len(split)
+            for exchange, (target, amount) in zip(dataset["exchanges"], split, strict=True):
+                assert exchange["amount"] == amount
+                if len(target) == 3:
+                    assert exchange["type"] == "biosphere" and exchange["database"] == "biosphere"
+                    assert [exchange["name"], list(exchange["categories"]), exchange["unit"]] == target
+                    assert "reference product" not in exchange and "location" not in exchange
+                else:
+                    assert exchange["type"] == "technosphere" and list(audit._identity(exchange)) == target
         else:
             assert dataset["exchanges"] == required_exchanges
         assert not prepare_clic_foregrounds([dataset], source)
@@ -4732,13 +4768,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4543, 6744, [1, 2], ["zero economic allocation", "only as iron"]),
         (4545, 6746, [1, 2], ["zero economic allocation", "only as iron"]),
         (4942, 7143, [1, 2], ["zero economic allocation", "does not identify the iron form"]),
-        (4283, 6484, [9, 49], ["puts the latter three amounts under emissions", "not in the purchased feedstock"]),
-        (
-            4301,
-            6502,
-            [9, 49],
-            ["direct PTFE manufacturing emissions", "not in the purchased feedstock"],
-        ),
+        (4283, 6484, [49], ["not in the purchased feedstock"]),
+        (4301, 6502, [49], ["not in the purchased feedstock"]),
         (4428, 6629, [5], ["235.32 tonnes"]),
     ],
 )
@@ -5205,7 +5236,7 @@ def test_copper_refining_named_reagents_cannot_use_the_generic_organic_approval(
                 "rawclic-reviewed-0411",
             ],
         ),
-        ("bp-b735e6a7fd3c5bb9", ["rawclic-reviewed-0215", "rawclic-reviewed-0215"]),
+        ("bp-b735e6a7fd3c5bb9", ["0a3c3472a30bea10f3a4f697d16f0e3e", "rawclic-reviewed-0215", "rawclic-reviewed-0215"]),
         (
             "bp-90d9ae3ee389f465",
             ["99273e6494d6536686efba3c7d57c734", "c89e7f8a766d1fec87a635bd8cdcd7af", "rawclic-reviewed-0643"],
@@ -5221,7 +5252,16 @@ def test_copper_refining_named_reagents_cannot_use_the_generic_organic_approval(
             ],
         ),
         ("bp-6266394c5017e628", ["1e2bfd8ca8755fa8abdeb44100d2b3ad"]),
-        ("bp-48df3f130afafd5c", ["1e2bfd8ca8755fa8abdeb44100d2b3ad", "rawclic-reviewed-0411", "rawclic-reviewed-0412"]),
+        (
+            "bp-48df3f130afafd5c",
+            [
+                "0a3c3472a30bea10f3a4f697d16f0e3e",
+                "0a3c3472a30bea10f3a4f697d16f0e3e",
+                "1e2bfd8ca8755fa8abdeb44100d2b3ad",
+                "rawclic-reviewed-0411",
+                "rawclic-reviewed-0412",
+            ],
+        ),
         (
             "bp-9de0ca70214f2aa1",
             [
