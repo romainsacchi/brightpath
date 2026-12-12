@@ -150032,10 +150032,104 @@
       }
     },
     "bp-3369375e29c19826": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "missing market delivery",
-      "fingerprint": "0d8e8072ee2ff549b9784022c8c8b561a3a4611c51c32c8d3cf75f1f3605feb0",
-      "reason": "The exact source delivers a named naphthalene sulfonic acid, including finished-product freight. Neither the generic organic chemical average nor the already neutralized sodium salt supplies that acid. UVEK 2025 lacks a direct acid or naphthalene supplier but its native Tar, at coke plant can supply the upstream feedstock. The Odisha plant design gives a mixed-product material and utility balance with a naphthalene output, and the EU risk assessment gives naphthalene air and treated water release ranges for the upstream stage. The US EPA identifies commercial acid production, but no public balance was found for utilities and treated releases per kilogram of isolated acid. Gujarat Polysol describes a condensed dispersant, not the acid inventory. Keep the link rejected pending acid-specific energy, waste and release evidence and a defensible delivery assumption. Evidence: https://clic.psi.ch/datasets/sodium-naphthalenesulfonate-production/ | https://www.greentribunal.gov.in/sites/default/files/news_updates/1762923599.pdf#page=118 (Table 3.4 and sections 3.7–3.8) | https://www.ser.nl/api/Mfiles/DownloadFirstDocument?Id=07409f32-d20b-445c-8447-993ce2d7845b (sections 2.1.1 and 3.1.1.1) | https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100VGDR.TXT (section 3.1.3.6) | https://environmentclearance.nic.in/writereaddata/Online/TOR/10_Jan_2017_1851173807570QVBGPrefeasiblilityReportGPCPL.pdf#page=14. Follow-up: Jiulong Table 4.2-2 raw liquor would more than double the caustic needed for the exact sodium-salt foreground because it contains excess sulfuric acid; do not use the raw liquor or move neutralisation into the helper. Melt crystallisation can yield a separate high-purity acid, with UVEK sulfur trioxide as acid-loop makeup. The reported examples lack isolated yield, complete utilities and losses; the available 95 percent tar-derived naphthalene process still needs polishing to the 99 percent feed basis. Evidence: https://patents.google.com/patent/CN112961034A/zh (Examples 1–2); https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3084/site/attach/0/396911c9b26640809b200b69cc98f8a0.pdf#page=101 (Jiulong Table 4.2-2).",
+      "fingerprint": "c1c38b21f013913d672ddca7f49b1ef30a89fd048b688028e502510b42b5ea13",
+      "reason": "The generic organic chemical average does not supply the named acid or its delivery. Only the two exact published reagent exchanges may use the reviewed acid recipe.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Precursors rows 461 to 467)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11_NiSO4_World row 194)",
+            "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3616/documentation (purchased active acid and delivered boundary only)",
+            "https://pubchem.ncbi.nlm.nih.gov/compound/8420 (CAS 120-18-3, pure 2-isomer)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Xinhe production balance, water and fuel split in Tables 4.3-2 to 4.3-3 and Figures 4-3-2 to 4-3-3)",
+            "https://pingluo.gov.cn/xxgk/zdlyxxgk/hjbh/hjyxpj/201906/W020190626610581841559.pdf#page=57 (Pingluo technical-grade feed and staged naphthalene crystallisation)",
+            "https://patents.google.com/patent/CN101372466B/zh (Example 5, beta-isomer yield and gross acid-stage feed)",
+            "https://patentimages.storage.googleapis.com/95/3d/5e/f6f94d9c922e37/CN112961034B.pdf#page=8 (acid melt finishing and separation from mother liquor, independent of synthesis yield)",
+            "https://journal.hep.com.cn/transtju/EN/10.1007/s12209-016-2714-y (separation behavior of the 2-isomer acid and salt)",
+            "https://www.dora.lib4ri.ch/eawag/islandora/object/eawag%3A17353/datastream/PDF/Geisler-2004-Production_of_fine_and_speciality_chemicals-%28published_version%29.pdf#page=6 (Table 2, efficient batch utilities and nitrogen)",
+            "https://webbook.nist.gov/cgi/cbook.cgi?ID=C91203&Mask=E (naphthalene heating and melting duties, engineering basis)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3084/site/attach/0/396911c9b26640809b200b69cc98f8a0.pdf#page=117 (Jiulong Table 4.2-7, sulfonation release proxy)",
+            "https://www.ser.nl/api/Mfiles/DownloadFirstDocument?Id=07409f32-d20b-445c-8447-993ce2d7845b#page=35 (naphthalene release benchmarks)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (within-region default lorry and rail freight component distances)"
+          ],
+          "exchange_match": {
+            "amount": 0.904526105464338,
+            "comment": "Source 0.Precursors!A462; published amount 0.904526105464 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "0fbae297e688ce0a4d020e04d7e58d1a5a503f35f8c470145f55dcbec7deb2d2",
+          "foregrounds": [
+            {
+              "code": "28c54ebd9c7c58f1a2d568153d9971be",
+              "identity": [
+                "sodium naphthalenesulfonate production",
+                "sodium naphthalenesulfonate",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-6d933366d86b4229969728b04a787531",
+              "identity": [
+                "sodium naphthalenesulfonate production",
+                "sodium naphthalenesulfonate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply one active kilogram of the exact 2-isomer. The BAT4EVER sodium-salt recipe buys the acid before its own neutralisation, and the RAWCLIC nickel-sulfate record books the same named purchase. A Chinese coal-tar distillation design supplies industrial naphthalene. Share common tar and utilities by saleable product mass and account for the two naphthalene heaters separately. Exclude the dedicated pitch heater from the shared fuel. Add staged polishing from 95% to 99% on a contained-naphthalene basis. Model the published sulfur trioxide route and its reported 91% yield, with a conservative 97% product recovery through finishing. Charge gross reagent quantities without taking credit for the reported internal recovery. Residual mineral acid is neutralised with lime and the mineral solid uses a native gypsum landfill service. The separated organic purge goes to hazardous incineration. Polishing and waste quantities are engineering estimates. Acid heat, electricity and nitrogen use a published benchmark for efficient batch chemical production. The Jiulong release factors proxy the acid step and the European risk assessment supplies the tar-stage naphthalene releases. The wastewater treatment and disposal models represent their service only. A regional truck, rail and barge scenario adds delivery of the assayed acid. The geography, waste balance, utilities, and freight are representative assumptions. The active acid excludes naphthol production and sodium-salt neutralisation, and the two reviewed quantities stay as published.",
+          "recipe_id": "clic-naphthalene-2-sulfonic-acid-delivered"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Precursors rows 461 to 467)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11_NiSO4_World row 194)",
+            "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3616/documentation (purchased active acid and delivered boundary only)",
+            "https://pubchem.ncbi.nlm.nih.gov/compound/8420 (CAS 120-18-3, pure 2-isomer)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Xinhe production balance, water and fuel split in Tables 4.3-2 to 4.3-3 and Figures 4-3-2 to 4-3-3)",
+            "https://pingluo.gov.cn/xxgk/zdlyxxgk/hjbh/hjyxpj/201906/W020190626610581841559.pdf#page=57 (Pingluo technical-grade feed and staged naphthalene crystallisation)",
+            "https://patents.google.com/patent/CN101372466B/zh (Example 5, beta-isomer yield and gross acid-stage feed)",
+            "https://patentimages.storage.googleapis.com/95/3d/5e/f6f94d9c922e37/CN112961034B.pdf#page=8 (acid melt finishing and separation from mother liquor, independent of synthesis yield)",
+            "https://journal.hep.com.cn/transtju/EN/10.1007/s12209-016-2714-y (separation behavior of the 2-isomer acid and salt)",
+            "https://www.dora.lib4ri.ch/eawag/islandora/object/eawag%3A17353/datastream/PDF/Geisler-2004-Production_of_fine_and_speciality_chemicals-%28published_version%29.pdf#page=6 (Table 2, efficient batch utilities and nitrogen)",
+            "https://webbook.nist.gov/cgi/cbook.cgi?ID=C91203&Mask=E (naphthalene heating and melting duties, engineering basis)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3084/site/attach/0/396911c9b26640809b200b69cc98f8a0.pdf#page=117 (Jiulong Table 4.2-7, sulfonation release proxy)",
+            "https://www.ser.nl/api/Mfiles/DownloadFirstDocument?Id=07409f32-d20b-445c-8447-993ce2d7845b#page=35 (naphthalene release benchmarks)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (within-region default lorry and rail freight component distances)"
+          ],
+          "exchange_match": {
+            "amount": 6.398690860743138e-05,
+            "comment": null
+          },
+          "fingerprint": "0fbae297e688ce0a4d020e04d7e58d1a5a503f35f8c470145f55dcbec7deb2d2",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0412",
+              "identity": [
+                "nickel sulfate production, multiproduct hydrometallurgical route",
+                "nickel sulfate",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-06a9048589af4c5698654d1c9d19e97b",
+              "identity": [
+                "nickel sulfate production, multiproduct hydrometallurgical route",
+                "nickel sulfate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply one active kilogram of the exact 2-isomer. The BAT4EVER sodium-salt recipe buys the acid before its own neutralisation, and the RAWCLIC nickel-sulfate record books the same named purchase. A Chinese coal-tar distillation design supplies industrial naphthalene. Share common tar and utilities by saleable product mass and account for the two naphthalene heaters separately. Exclude the dedicated pitch heater from the shared fuel. Add staged polishing from 95% to 99% on a contained-naphthalene basis. Model the published sulfur trioxide route and its reported 91% yield, with a conservative 97% product recovery through finishing. Charge gross reagent quantities without taking credit for the reported internal recovery. Residual mineral acid is neutralised with lime and the mineral solid uses a native gypsum landfill service. The separated organic purge goes to hazardous incineration. Polishing and waste quantities are engineering estimates. Acid heat, electricity and nitrogen use a published benchmark for efficient batch chemical production. The Jiulong release factors proxy the acid step and the European risk assessment supplies the tar-stage naphthalene releases. The wastewater treatment and disposal models represent their service only. A regional truck, rail and barge scenario adds delivery of the assayed acid. The geography, waste balance, utilities, and freight are representative assumptions. The active acid excludes naphthol production and sodium-salt neutralisation, and the two reviewed quantities stay as published.",
+          "recipe_id": "clic-naphthalene-2-sulfonic-acid-delivered"
+        }
+      ],
       "witnesses": {
         "source": {
           "exchange_counts": {

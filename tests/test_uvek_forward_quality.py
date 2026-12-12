@@ -7533,6 +7533,40 @@ def test_diammonium_phosphate_precursor_uses_reagent_grade_at_the_archived_dose(
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+@pytest.mark.parametrize(("version", "amount"), [("3.12", 0.904526105464338), ("3.10", 6.398690860743138e-05)])
+def test_naphthalene_acid_matches_the_exact_archived_purchase(version, amount):
+    rule_id = "bp-3369375e29c19826"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        entry
+        for entry in uvek_quality.reviewed_recipe_alternatives(decision)
+        if entry["exchange_match"]["amount"] == amount
+    ]
+    owner = approval["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    production = {**identity, "type": "production", "amount": 1}
+    foreground = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = BackgroundContext(
+        TechnosphereProfile("ecoinvent", version, "cutoff"), BiosphereProfile("ecoinvent", version)
+    )
+    doc = InventoryDocument(data=[foreground], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    converted, helper = result.value.data
+    link = converted["exchanges"][1]
+    assert link["amount"] == amount and link["input"][1] == helper["code"]
+    assert helper["reference product"] == "naphthalene sulfonic acid"
+    assert helper["brightpath_conversion"]["recipe_id"] == "clic-naphthalene-2-sulfonic-acid-delivered"
+    changed = {**foreground, "exchanges": [production, {**purchase, "amount": amount * 2}]}
+    blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
+    assert not blocked.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_genesis_fuel_pumps_share_casting_without_buying_more_steel():
     rule_id = "bp-c28b1efc879d27f1"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
