@@ -31223,6 +31223,21 @@ and waste gypsum treatment remain separate.
 `Wood gasification inventory, Table C-28 <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=82>`_,
 `IEA Bioenergy Task 33, analysis and classification of gasification residues <https://task33.ieabioenergy.com/wp-content/uploads/sites/33/2022/07/Annex-2-analytics.pdf>`_.
 
+The same wood-to-gas inventory records two trace catalyst disposal
+exchanges. Felder describes a methanation catalyst made of equal masses
+of nickel and aluminium oxide, with 98% recycling assumed for each.
+The future plant table lists 9.97 nanograms of disposal per constituent
+per MJ. Scaling from the projected 65% conversion efficiency to the
+earlier 56% efficiency gives about 11.6 nanograms, consistent with both
+archived amounts. That calculation checks the scale and leaves the
+archived amounts intact. It does not establish a receiving facility
+or whether the two constituents are discarded together. The workbook
+uses municipal treatment of scrap aluminium and copper as proxies.
+The native nickel-based catalyst inventory supplies fresh material and
+has no spent-catalyst treatment. Both waste links remain open.
+`Felder, wood-to-gas process and Table C-28 <https://www.research-collection.ethz.ch/bitstream/handle/20.500.11850/150260/eth-30096-02.pdf#page=81>`_,
+`CLIC wood-to-gas inventory, record 72 <https://zenodo.org/records/24278693>`_.
+
 The German steel refining inventory (4604) also reuses the native
 German low-voltage grid, the reviewed delivered European cast iron
 supply, and the native Swiss class 3 wastewater treatment. The workbook
