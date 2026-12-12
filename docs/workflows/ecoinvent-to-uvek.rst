@@ -983,6 +983,22 @@ to 3,837 and 2,859. Among the 1,872 still open, 978 pass their own checks
 and are waiting on a foreground dependency. The other 894 have an issue
 in their own exchanges.
 
+The archive-wide replay at ``87a9f63d`` verified 4,492 of 4,731
+inventories individually and 3,837 with their dependencies. The same
+inventories passed as at ``35997545``. Six additional supplier exchanges
+passed in the four GENESIS hybrid powerplants. Each of those powerplants
+still has at least one other open exchange.
+
+All 66 archived uses of the nine listed regional gas-turbine combustion
+suppliers also passed Premise preparation against the local UVEK 2026
+background. The archived natural-gas supply and transport inventories
+link to their published CLIC combustion inventories in the same
+regions and retain the heat quantities in megajoules. The gas
+combustion and the heavy fuel oil supply remain separate on the
+six freight ship routes that report the same numeric amount for both.
+These links cover the archived uses and depend on the matching
+CLIC combustion inventories.
+
 Earlier targeted installed-wheel runs verified the lorry cabin, two battery electrolyte
 inventories, LFP cathode paste, battery-free bicycle maintenance, LTO
 electrode material, LTO anode paste and a lithium manganese oxide pack.
