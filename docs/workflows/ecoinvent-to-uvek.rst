@@ -24708,6 +24708,22 @@ links. Other supplier gaps remain in the three inventories.
 `RAWCLIC silicon workbook, PR1 rows 32–43 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
 `Babich et al., wood-charcoal tests for blast-furnace injection <https://www.jstage.jst.go.jp/article/isijinternational/50/1/50_1_81/_article>`_.
 
+The same silicon furnace buys 40.7 g per kilogram of silicon under a
+lithium-ion battery-anode label, separate from its bulk graphite and
+carbon charges. A Chinese industrial-silicon assessment lists finished
+graphite electrodes separately from the reductants. A published
+electrode design gives below 50 kg per tonne of industrial silicon
+for one graphite grade, consistent with the quantity in the workbook.
+BrightPath uses the existing furnace-electrode helper for this exact
+purchase at medium confidence. It keeps the mass and uses the Indian
+factory-gate manufacturing proxy, with its own binder, energy and
+release assumptions. The study's precise electrode grade and supplier
+remain unverified. The finished battery anode still supplies the
+separately reviewed cell inventory.
+`RAWCLIC silicon workbook, PR1 rows 22 and 32–40 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
+`Hoshine, environmental assessment, Table 4.2-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202106/ddb74bcdae6a4178948beb7e1bcb0216/files/%E5%85%AC%E7%A4%BA%E7%A8%BF%E2%80%94%E2%80%94%E6%96%B0%E7%96%86%E4%B8%9C%E9%83%A8%E5%90%88%E7%9B%9B%E7%A1%85%E4%B8%9A%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%85%A4%E7%94%B5%E7%A1%85%E4%B8%80%E4%BD%93%E5%8C%96%E9%A1%B9%E7%9B%AE%E4%BA%8C%E6%9C%9F%E5%B9%B4%E4%BA%A740%E4%B8%87%E5%90%A8%E5%B7%A5%E4%B8%9A%E7%A1%85%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%8A%A5%E5%91%8A%E4%B9%A66.2.pdf#page=88>`_,
+`Chinese graphite electrode design, Table 4 <https://patents.google.com/patent/CN110615680A/en>`_.
+
 The Chinese metallurgical-silicon inventory (4929) also keeps its 0.329 kg
 of wet wood chips measured as dry mass. The helper uses the native mixed
 forest and sawmill chip supply and models 70 km of bulk truck delivery.

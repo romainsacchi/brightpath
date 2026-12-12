@@ -14390,7 +14390,7 @@ def test_clic_direct_matches_preserve_quantity_basis(rule_id, amount, supplier, 
         ("bp-946c9502a894e8b3", 2, "Copper, primary, at refinery", 2),
         ("bp-4b0a37360c755ca6", 2, "Bitumen sealing, at plant", 4),
         ("bp-a04e605696e65e2c", 2, "Refractory, basic, packed, at plant", 17),
-        ("bp-7546b19438a70c79", 2, "Graphite, at plant", 23),
+        ("bp-7546b19438a70c79", 2, "Graphite, at plant", 22),
         ("bp-5afb2df291009287", 2, "Cryolite, at plant", 1),
         ("bp-1f80296f3951d1fb", 2, "Aluminium fluoride, at plant", 9),
         ("bp-f23821c38567da88", 2, "Paraffin, at plant", 7),
@@ -19702,19 +19702,24 @@ def test_class1_nickel_restores_merchant_hydrogen_and_keeps_the_original_mass():
     assert not execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy).succeeded
 
 
-def test_titanium_graphite_purchases_share_the_finished_electrode_recipe():
-    rule_id = "bp-7546b19438a70c79"
+def test_titanium_and_silicon_purchases_share_the_finished_electrode_recipe():
     recipe_id = "clic-araxa-furnace-graphite-electrode"
-    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
-    purchases = {"rawclic-reviewed-0646": 0.00885, "rawclic-reviewed-0650": 0.0669}
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    purchases = {
+        "rawclic-reviewed-0646": ("bp-7546b19438a70c79", 0.00885),
+        "rawclic-reviewed-0650": ("bp-7546b19438a70c79", 0.0669),
+        "rawclic-reviewed-0605": ("bp-a45f636175b4b6da", 0.04071428571428572),
+    }
     datasets = []
-    for alternative in uvek_quality.reviewed_recipe_alternatives(decision):
+    for code, (rule_id, amount) in purchases.items():
+        (alternative,) = [
+            entry
+            for entry in uvek_quality.reviewed_recipe_alternatives(decisions[rule_id])
+            if entry["foregrounds"][0]["code"] == code
+        ]
         owner = alternative["foregrounds"][0]
-        if owner["code"] not in purchases:
-            continue
         assert alternative["recipe_id"] == recipe_id
         identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-        amount = purchases[owner["code"]]
         assert alternative["exchange_match"]["amount"] == amount
         dataset = {
             **identity,
@@ -19731,22 +19736,22 @@ def test_titanium_graphite_purchases_share_the_finished_electrode_recipe():
         }
         datasets.append(dataset)
 
-    assert {x["code"] for x in datasets} == purchases.keys()
+    before = deepcopy(datasets)
     source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
     document = InventoryDocument(data=datasets, context=InventoryContext(FormatProfile("brightway_excel"), source))
     provider = PackageCatalogProvider()
     policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
     result = execute_background_migration(document, TARGET, provider, policy)
     assert result.succeeded, result.report.to_json()
-    first, second, helper = result.value.data
+    *parents, helper = result.value.data
     assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
-    for parent in (first, second):
-        assert parent["exchanges"][1]["amount"] == purchases[parent["code"]]
+    for parent in parents:
+        assert parent["exchanges"][1]["amount"] == purchases[parent["code"]][1]
         assert parent["exchanges"][1]["input"][1] == helper["code"]
-    assert all(x["exchanges"][1]["name"] == "market for graphite" for x in document.data)
+    assert document.data == before
 
-    production, purchase = datasets[1]["exchanges"]
-    changed = {**datasets[1], "exchanges": [production, {**purchase, "amount": purchase["amount"] * 2}]}
+    production, purchase = datasets[-1]["exchanges"]
+    changed = {**datasets[-1], "exchanges": [production, {**purchase, "amount": purchase["amount"] * 2}]}
     assert not execute_background_migration(document.replace(data=[changed]), TARGET, provider, policy).succeeded
 
 
@@ -21284,7 +21289,7 @@ def test_turkish_steel_preserves_the_two_reviewed_alloy_and_graphite_purchases()
     graphite_decision = uvek_quality.load_uvek_quality_review()["decisions"][graphite_id]
     (graphite_scope,) = [
         entry
-        for entry in uvek_quality.reviewed_native_alternatives(graphite_decision)
+        for entry in uvek_quality.reviewed_recipe_alternatives(graphite_decision)
         if entry["foregrounds"] == [owner]
     ]
     assert graphite_decision["confidence"] == "medium" and graphite_scope["exchange_match"]["amount"] == 0.000818
@@ -21298,10 +21303,12 @@ def test_turkish_steel_preserves_the_two_reviewed_alloy_and_graphite_purchases()
     provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
     result = execute_background_migration(doc, TARGET, provider, policy)
     assert result.succeeded, result.report.to_json()
-    exchange, converted_graphite = result.value.data[0]["exchanges"][1:]
+    steel, electrode = result.value.data
+    exchange, converted_graphite = steel["exchanges"][1:]
     assert exchange["name"] == "Ferromanganese, high-coal, 74.5% Mn, at regional storage"
     assert exchange["location"] == "RER" and exchange["amount"] == purchase["amount"]
-    assert converted_graphite["name"] == "Graphite, at plant" and converted_graphite["amount"] == graphite["amount"]
+    assert electrode["brightpath_conversion"]["recipe_id"] == "clic-araxa-furnace-graphite-electrode"
+    assert converted_graphite["input"][1] == electrode["code"] and converted_graphite["amount"] == graphite["amount"]
     other = doc.replace(data=[{**dataset, "code": "unreviewed-steel-use"}])
     rejected = execute_background_migration(other, TARGET, provider, policy)
     assert not rejected.succeeded and rejected.value is other
