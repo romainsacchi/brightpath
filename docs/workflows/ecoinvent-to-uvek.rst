@@ -2282,6 +2282,37 @@ electricity purchase.
 `Brazilian construction materials inventories, Sand chapter <https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20>`_,
 `Lai et al., supporting information, ProductionRoutes_Details, row 55 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
 
+The Brazilian crude-steel inventory (4576) records 1.1 kg of hard coal
+per kilogram of steel and gives no separate coke purchase or coal grade.
+The 2017 Aço Brasil survey reports 372 kg of coke and 150 kg of injected
+coal per tonne of pig iron. At the published example's 1.2 kg of coal per
+kilogram of coke, that gives about 596 kg of coal per tonne of pig iron.
+The example mill gives 542 kg on the same basis. The archived denominator
+is crude steel. Neither comparison justifies changing its mass or
+assigning the full purchase to steam coal. Confirm whether the original
+quantity covers coking coal, injection coal or additional operations.
+The three markets created by the version upgrade come from that one row.
+
+A read-only check used native hard-coal mines, one-way ocean distances
+to Sepetiba, export rail and a storage and inland-delivery sensitivity.
+The industry estimate for 2017 gives approximately 45% US and 40%
+Australian metallurgical imports. The separate customs chart includes
+other grades as well, so it only provides a broader sensitivity.
+The tested delivered mixes gave 0.25–0.32 kg CO₂e for the 1.1 kg purchase,
+compared with 0.33 for the migrated source markets. Using Brazil's
+national grid for the yard also exposed a known UVEK issue. The grid's
+reservoir evaporation flow accounts for about 2.70 m³ world equivalent
+per purchase. Treating its recorded amount as litres instead of cubic
+metres in a sensitivity calculation brings the delivered scenarios to
+0.063–0.107 m³ world equivalent, compared with 0.038 for the migrated
+source markets. The calculation leaves UVEK unchanged. The original coal
+purchase remains blocked.
+`Aço Brasil, 2018 yearbook, Table 28 <https://www.acobrasil.org.br/site/wp-content/uploads/2019/08/Anuario_AcoBrasil_2018.pdf#page=75>`_,
+`Brazilian mill comparison, section 3.5 <https://www.scielo.br/j/remi/a/pzp7kjsGs3bfrP6RTMMkqXp/?lang=en>`_,
+`Commodity Insights, Brazil, section 4.8 <https://minerals.org.au/wp-content/uploads/2023/01/181012-Commodity-Insights-Met-Coal-Report.pdf#page=29>`_,
+`Brazilian National Confederation of Industry, Figure 33 and footnote 23 <https://static.portaldaindustria.com.br/media/filer_public/ec/68/ec68d99e-1551-4360-84dc-180b5e0aba98/27_-_insumos_energeticos.pdf#page=62>`_,
+`Flury and Frischknecht, reservoir evaporation units, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`_.
+
 Crushed gravel and sand are separate reviews. The native Swiss
 crushed-gravel producer is suitable for the existing links based on
 the Swiss joint gravel-and-sand quarry model. It does not represent

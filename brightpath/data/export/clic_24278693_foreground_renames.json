@@ -11946,6 +11946,45 @@
     },
     {
       "archived_identity": [
+        "market for hard coal",
+        "hard coal",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 1.1,
+      "archived_amount_sign": 1,
+      "basis": "The Brazilian crude-steel workbook records one 1.1 kg hard-coal purchase per kg of steel. Brazilian mill data distinguish coal for coking from coal for direct injection, while the source row gives neither a grade nor a split. National import shares provide procurement scenarios but cannot establish the original fuel mix. Confirm what the 1.1 kg covers before selecting a delivered coal supply. Preserve the purchase amount and the separate foreground releases.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR1_CrudeSteel_BR row 56)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx (ProductionRoutes_Details row 55)",
+        "https://doi.org/10.1016/j.jclepro.2020.122239 (cited steel production study)",
+        "https://www.acobrasil.org.br/site/wp-content/uploads/2019/08/Anuario_AcoBrasil_2018.pdf#page=75 (Table 28, coke and direct injection national rates)",
+        "https://www.scielo.br/j/remi/a/pzp7kjsGs3bfrP6RTMMkqXp/?lang=en (section 3.5, representative Brazilian mill and coking conversion factor)",
+        "https://minerals.org.au/wp-content/uploads/2023/01/181012-Commodity-Insights-Met-Coal-Report.pdf#page=29 (section 4.8, Brazilian metallurgical imports)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4576,
+          "consumer_publication": 6777,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": ["clic-73356017615d45a59bc0be371d7312d4"],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0252",
+            "identity": [
+              "steel production and refining, in brazil",
+              "steel",
+              "BR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for uranium ore, as U",
         "uranium ore, as U",
         "GLO",
