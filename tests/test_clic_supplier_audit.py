@@ -6151,36 +6151,39 @@ def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(co
     ) == ("outside_foreground_scope", rule_id)
 
 
-def test_pangang_coal_approval_covers_only_the_sintering_purchase():
+def test_pangang_coal_approval_keeps_the_sinter_and_blast_furnace_purchases_separate():
     rule_id = "bp-0d8a6f1f99941aa5"
     decisions = audit.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
     resource = audit.load_uvek_technosphere_resource()
     source = tuple(decision["witnesses"]["source"]["identity"])
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
-    (scope,) = [
-        entry
+    scopes = {
+        entry["exchange_match"]["amount"]: entry
         for entry in audit.reviewed_native_alternatives(decision)
         if entry["foregrounds"][0]["code"] == "rawclic-reviewed-0686"
-    ]
-    (approved,) = scope["foregrounds"]
-    sinter_coal = {**dict(zip(audit.FIELDS, source, strict=True)), **scope["exchange_match"], "type": "technosphere"}
-    assert sinter_coal["amount"] == 0.0131015521610226 and "row 30." in sinter_coal["comment"]
-    other_coal = {
-        **sinter_coal,
-        "amount": 0.030437949465002,
-        "comment": sinter_coal["comment"].replace("row 30.", "row 39."),
     }
+    assert set(scopes) == {0.0131015521610226, 0.030437949465002}
+    sinter_scope = scopes[0.0131015521610226]
+    furnace_scope = scopes[0.030437949465002]
+    (approved,) = sinter_scope["foregrounds"]
+    assert furnace_scope["foregrounds"] == [approved]
+    coal = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere"}
+    sinter_coal = {**coal, **sinter_scope["exchange_match"]}
+    furnace_coal = {**coal, **furnace_scope["exchange_match"]}
+    assert "row 30." in sinter_coal["comment"] and "row 39." in furnace_coal["comment"]
     owner = {
         **dict(zip(audit.FIELDS, approved["identity"], strict=True)),
         "code": approved["code"],
-        "exchanges": [sinter_coal, other_coal],
+        "exchanges": [sinter_coal, furnace_coal],
     }
+    for purchase in owner["exchanges"]:
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=owner, exchange=purchase
+        ) == ("keep", rule_id)
+    wrong_stage = {**furnace_coal, "comment": sinter_coal["comment"]}
     assert audit.screen_uvek_supplier(
-        resource, candidates, decisions, set(), foreground=owner, exchange=sinter_coal
-    ) == ("keep", rule_id)
-    assert audit.screen_uvek_supplier(
-        resource, candidates, decisions, set(), foreground=owner, exchange=other_coal
+        resource, candidates, decisions, set(), foreground={**owner, "exchanges": [wrong_stage]}, exchange=wrong_stage
     ) == ("outside_foreground_scope", rule_id)
 
 
