@@ -17359,6 +17359,17 @@ does not give this split or the fate of its manganese. The graphite
 link remains open until the waste boundary can be represented.
 `Changshan assessment, Figure 2-1 and Table 2-9 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2167/site/attach/0/a31ce7703b4047109357cd7b3c346841.pdf#page=39>`_.
 
+Deng's potassium permanganate input contains about 2.96 kg of manganese
+per kilogram of graphene oxide. This is the manganese entering the
+process, before treatment and recovery. The Leizhou plant design
+documents acid recovery and crystallisation of wet manganese sulfate.
+Its material balance covers a wet graphene oxide slurry and gives
+combined wastewater tonnage. The plant figures establish a recovery
+route, but leave the dry product and the split of manganese among
+product, recovered salt and wastewater unverified for the cathode.
+`Deng et al., supplementary graphite oxidation inventory <https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx>`_,
+`Leizhou assessment, acid recovery and Table 3.2-18 <https://www.zhanjiang.gov.cn/attachment/0/178/178421/1713882.pdf#page=125>`_.
+
 For polyvinylpyrrolidone, the donor describes preparation of a
 hydroxyethyl pyrrolidone intermediate and then polymerisation. The
 intermediate is not the vinyl monomer. Commercial routes add a distinct
@@ -17389,8 +17400,12 @@ name the ecoinvent market and carry no CLIC supplier key. With the
 reviewed exchange identities and masses, Premise leaves those purchases
 for background migration. The approved UVEK management-system mapping
 preserves 91.6 and 45.932 kg, respectively. Full preparation still
-encounters the graphene oxide issue for the lithium-sulfur pack and a
-missing aluminium collector foil supplier for the lithium-air pack.
+encounters the graphene oxide issue for the lithium-sulfur pack.
+The lithium-air pack passes the complete BrightPath UVEK 2025 replay
+and Premise preparation with the installed UVEK 2026 database. Premise
+links the 225.3825 kg of aluminium collector foil to the native
+supplier and prepares the pack's 44 exchanges and five generated
+helpers.
 
 The liquid-chlorine row pools
 two separate workbook entries. Deng et al. use active hydrochloric
