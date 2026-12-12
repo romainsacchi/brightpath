@@ -1352,6 +1352,22 @@ separate fuels and direct emissions from the foreground.
 `TianGong transcription, natural gas purchase <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
 `IPCC, Table 1.2, net calorific values <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>`__.
 
+The same Xinjiang inventory buys 2.65 kg of hard coal per kilogram of
+cobalt sulfate. The TianGong reconstruction records the same mass. The
+published scenario comparison does not list this purchase separately.
+The ecoinvent version upgrade splits the one archived purchase into
+Japanese, Korean and rest-of-world suppliers. BrightPath maps all three
+shares to the native Chinese hard-coal supply mix and preserves the
+total mass. This supplies unburned coal. The mine and grade remain
+unspecified, and the native model uses national sourcing and freight.
+In the matched positive-input EF 3.1 screen, the substitution lowered
+climate change by 0.14%, water use by 0.47% and freshwater eutrophication
+by 37%. The screen excludes direct releases, waste and foreground links.
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
+`TianGong baseline, hard coal input <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
+`Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
+`UVEK solid fuels, Chinese supply mix <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=59>`_.
+
 Two other Xinjiang exchanges also need foreground clarification.
 The ammonia dose agrees with Zhang et al.'s rounded material balance,
 but TianGong identifies that same mass as 28% ammonia solution. Treating
@@ -2265,6 +2281,37 @@ electricity purchase.
 `ANFACER, Brazilian ceramic tile inventory, p. 26 <https://assets-global.website-files.com/60c391baead50a6c731a3193/63725f14c22b2539faace93c_ACV%20EN.pdf#page=26>`_,
 `Brazilian construction materials inventories, Sand chapter <https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20>`_,
 `Lai et al., supporting information, ProductionRoutes_Details, row 55 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
+
+The Brazilian crude-steel inventory (4576) records 1.1 kg of hard coal
+per kilogram of steel and gives no separate coke purchase or coal grade.
+The 2017 Aço Brasil survey reports 372 kg of coke and 150 kg of injected
+coal per tonne of pig iron. At the published example's 1.2 kg of coal per
+kilogram of coke, that gives about 596 kg of coal per tonne of pig iron.
+The example mill gives 542 kg on the same basis. The archived denominator
+is crude steel. Neither comparison justifies changing its mass or
+assigning the full purchase to steam coal. Confirm whether the original
+quantity covers coking coal, injection coal or additional operations.
+The three markets created by the version upgrade come from that one row.
+
+A read-only check used native hard-coal mines, one-way ocean distances
+to Sepetiba, export rail and a storage and inland-delivery sensitivity.
+The industry estimate for 2017 gives approximately 45% US and 40%
+Australian metallurgical imports. The separate customs chart includes
+other grades as well, so it only provides a broader sensitivity.
+The tested delivered mixes gave 0.25–0.32 kg CO₂e for the 1.1 kg purchase,
+compared with 0.33 for the migrated source markets. Using Brazil's
+national grid for the yard also exposed a known UVEK issue. The grid's
+reservoir evaporation flow accounts for about 2.70 m³ world equivalent
+per purchase. Treating its recorded amount as litres instead of cubic
+metres in a sensitivity calculation brings the delivered scenarios to
+0.063–0.107 m³ world equivalent, compared with 0.038 for the migrated
+source markets. The calculation leaves UVEK unchanged. The original coal
+purchase remains blocked.
+`Aço Brasil, 2018 yearbook, Table 28 <https://www.acobrasil.org.br/site/wp-content/uploads/2019/08/Anuario_AcoBrasil_2018.pdf#page=75>`_,
+`Brazilian mill comparison, section 3.5 <https://www.scielo.br/j/remi/a/pzp7kjsGs3bfrP6RTMMkqXp/?lang=en>`_,
+`Commodity Insights, Brazil, section 4.8 <https://minerals.org.au/wp-content/uploads/2023/01/181012-Commodity-Insights-Met-Coal-Report.pdf#page=29>`_,
+`Brazilian National Confederation of Industry, Figure 33 and footnote 23 <https://static.portaldaindustria.com.br/media/filer_public/ec/68/ec68d99e-1551-4360-84dc-180b5e0aba98/27_-_insumos_energeticos.pdf#page=62>`_,
+`Flury and Frischknecht, reservoir evaporation units, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`_.
 
 Crushed gravel and sand are separate reviews. The native Swiss
 crushed-gravel producer is suitable for the existing links based on
@@ -11574,6 +11621,39 @@ consistent cobalt feed, dry finishing and treated liquor can be linked.
 `Aromaa-Stubb et al., supplementary Figure S3 and Table S3 <https://static-content.springer.com/esm/art:10.1007%2Fs40831-024-00897-0/MediaObjects/40831_2024_897_MOESM1_ESM.pdf>`_,
 `Hanrui cobalt recovery patent, Tables 2 and 3 <https://patentimages.storage.googleapis.com/63/88/1f/45f7c491af8c96/CN109881010B.pdf#page=6>`_,
 `BAT4EVER cobalt chloride workbook <https://zenodo.org/records/12724732>`_.
+
+Arvidsson et al. give a process-level reconstruction for the same
+Congolese crude hydroxide feed. Their corrected sulfate inventory uses
+1.1 kg of crude hydroxide per kilogram of anhydrous sulfate equivalent.
+At the carbonate's cobalt content, that gives about 1.43 kg of crude
+hydroxide per kilogram of dry carbonate. The study's 46 kg of ore per
+kilogram of crude hydroxide is already economically allocated. Its
+equal split between two tailings treatments is an assumption. The
+2014–2015 Tenke production totals imply about 38–39 kg of allocated
+mill feed per kilogram of crude hydroxide using the study's prices
+and 35% cobalt basis. This is a separate throughput comparison.
+
+The mine design sends residue from leaching, washing and lime
+neutralisation to one lined impoundment. It returns recovered water
+to the plant and collects seepage in a sump. The 2017 report gives
+a roughly 250-hectare stage-four footprint and a 1.5 mm HDPE liner.
+The stated 54 million cubic metres includes water, so the figure
+cannot give liner use per dry tonne without a solids storage basis.
+The containment design also cannot establish a zero long-term release.
+
+In a UVEK-only sensitivity, the two generic off-site models give
+about 9–49 EF 3.1 land-use points per kilogram of carbonate when the
+study's assumed tailings quantity is assigned to either model. The
+models differ in land occupation and leaching, and neither describes
+the documented Tenke facility. The public Sphera crude-hydroxide
+inventory provides a benchmark and its licence limits reuse to the
+licensee's organisation. Use the mine evidence to develop the upstream
+residue model. The original carbonate purchase remains blocked.
+`Arvidsson et al., section 2.4 and Tables S4–S6 <https://doi.org/10.1007/s11367-022-02084-3>`_,
+`Arvidsson et al., correction to Table S6 <https://doi.org/10.1007/s11367-023-02206-5>`_,
+`Lundin Mining, Tenke 2014–2015 operating statistics <https://www.lundinmining.com/_resources/financials/2015_af.pdf#page=28>`_,
+`Tenke competent person's report, sections 10.3.2 and 10.3.6 <https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0329/ltn20170329745.pdf>`_,
+`Sphera crude cobalt hydroxide inventory, publication and ownership <https://lca-data.cobaltinstitute.org/datasetdetail/process.xhtml?lang=en&uuid=121e9553-953f-4e7d-9bb8-46b34a1531a3&version=00.00.001>`_.
 
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
@@ -21675,6 +21755,19 @@ positive background inputs is under 1% at 100 km and under 2% across
 are not changed by this approval.
 `RAWCLIC nickel workbook, PR11_NiSO4_World row 115 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
+The same world matte inventory buys 10.2867 g of hard coal per kilogram
+of matte, also 0.25% below the Canadian workbook's dose. The ecoinvent
+version upgrade splits the original purchase across three markets.
+BrightPath reuses the US regional storage model for all three shares
+with the original total mass. The model represents North American
+procurement on the shared inventory basis. The mine and grade remain
+unspecified. Petroleum coke, coal coke, heat and direct releases stay
+separate. The largest change among the 16 screened positive-input
+scores was a 0.89% decrease in freshwater eutrophication.
+`RAWCLIC nickel workbook, PR11_NiSO4_World rows 97, 99 and 101 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`BAT4EVER workbook, 0.Ni row 220 <https://zenodo.org/records/12724733>`_,
+`UVEK solid fuels, regional coal storage <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25>`_.
+
 The Brazilian Bolzano magnesium inventory (4678) buys 0.18 kg of
 unsorted scrap and sends 5.26 kg of inert waste to landfill per
 kilogram of magnesium. The study gives those masses for elemental
@@ -25691,6 +25784,24 @@ and the separate ferromanganese slag input.
 `Bell Bay silicomanganese slag reuse plan, site history and reuse options <https://epa.tas.gov.au/Documents/TEMCO%20Slag%20Re-Use%20EMP%2015%20Oct%202021.PDF>`_.
 `Bell Bay FY20 and FY21 waste registers, Table 8 in both reports <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=23>`_.
 `Bell Bay closure plan, section 9.1.7 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=30>`_.
+
+The west-side slag stockpiles have no documented link to the monitored
+wetland outlet. The closure plan uses groundwater monitoring to assess
+risks to waters down-gradient of the west side. The outlet mixes
+stormwater from other areas with treated sewage. The groundwater records
+include concentrations near the stockpiles but lack the attributable flow
+needed to calculate kilograms of manganese released per year. Barrel-test
+results also depend on whether the slag drains freely or remains saturated.
+A nearby soil survey identified wind-blown slag dust as a likely source
+of manganese in topsoil. Bell Bay's highest dust fallout in FY21 was
+measured near the slag haul road at a station also influenced by a
+scrap yard. Estimating the annual stockpile release requires attributing
+the dust to its sources or modeling emissions from the piles.
+`Bell Bay closure plan, section 13.1 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=46>`_,
+`Bell Bay groundwater monitoring, Appendix B <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=40>`_,
+`Bell Bay slag barrel tests, section 6 <https://epa.tas.gov.au/Documents/TEMCO%20Slag%20Re-Use%20EMP%2015%20Oct%202021.PDF#page=8>`_,
+`Bell Bay FY21 dust fallout, section 4.4 <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=69>`_,
+`Tasman Geotechnics soil survey, section 5.2 <https://epa.tas.gov.au/Documents/Midway%20Tasmania%20Pty%20Ltd%2C%20New%20Woodchip%20Processing%20Facility%2C%20Bell%20Bay%20-%20Appendices%20E-L.PDF#page=68>`_.
 
 The two Bell Bay furnace exchanges labelled as pitch buy unbaked
 Söderberg electrode paste. They use one helper at their recorded doses

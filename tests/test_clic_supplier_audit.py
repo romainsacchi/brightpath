@@ -4641,7 +4641,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4504, 6705, [7, 16, 17], ["no NaCl concentration", "R9 oil recovery", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
-        (4576, 6777, [13], ["upstream energy input"]),
+        (4576, 6777, [3, 13], ["coal for direct injection", "upstream energy input"]),
         (
             4584,
             6785,
