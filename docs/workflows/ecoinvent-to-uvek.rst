@@ -19555,6 +19555,21 @@ map any uncured glue.
 `ÖKOBAUDAT, elastomer joint tape, technology description <https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?lang=en&uuid=83cf5d3d-0567-4493-894f-df30ff71e375&version=20.19.120>`_.
 `Published CLIC archive, records 347 and 350 <https://zenodo.org/records/24278693>`_.
 
+The contact-formation workbook keeps about 39.86 mg of aluminium waste
+per cell as a separate manufacturing loss. The European part of the
+migrated supply uses municipal incineration throughout. It now uses the
+native Swiss dry-aluminium treatment with the same waste mass. The
+native service leaves out external waste collection. At the recorded
+dose, either model for this European part contributes less than 0.05%
+of the recorded German electricity input in each screened EF 3.1
+indicator. The rest-of-world part also includes landfill. In the
+supplier comparison, that landfill contributes about 80% of the
+freshwater ecotoxicity score despite its small waste share. It still
+needs a comparable treatment mix and collection model. The approval
+covers only the European share of this manufacturing loss.
+`Premise perovskite workbook, PV-perovskite rows 437, 456 and 463 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`CLIC contact-formation inventory <https://clic.psi.ch/datasets/perovskite-cell-contact-formation/versions/1.0.0/>`_.
+
 Module assembly records 5.17 g of a positive copper intermediate and
 5.17 g of negative raw electronics scrap per square metre. The
 positive link now uses the native Swedish blister-copper converter for
