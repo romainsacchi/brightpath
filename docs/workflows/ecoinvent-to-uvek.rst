@@ -21542,6 +21542,20 @@ and the boundary of the on-site lime kilns.
 `ILVA steelmaking flux specifications, GEN-1 p. 8 <https://va.mite.gov.it/File/Documento/260544#page=8>`_,
 `Renzulli et al., Figures 3 and 5 <https://doi.org/10.3390/su8080719>`_.
 
+The operator's 2006 and 2007 steelworks slag assays give 44.16–45.51%
+calcium oxide and 9.11–9.97% magnesium oxide. Applying each year's
+composition to the study's 146.672 kg of slag per tonne of steel
+gives 79.4–80.1 kg of the two oxides in the slag. That is 9.2–9.9 kg
+more than the entire published flux charge would supply even if the
+charge consisted of pure oxides. The permits also list dolomitic lime
+and fine limestone in separate steelworks bins, but their capacities
+do not give the charged amounts. The study and the assays need a
+common period and a balance of calcium and magnesium from other feeds,
+recycled material and refractories before the slag can constrain a
+flux recipe. Keep the archived charge outside both native approvals.
+`ILVA steelworks slag assays, ATM-4 pp. 3–4 <https://va.mite.gov.it/File/Documento/260561#page=3>`_,
+`ILVA steelworks material storage, B.13 entries 55–58 <https://va.mite.gov.it/File/Documento/260186>`_.
+
 In the Taranto pig iron inventory (4598), the amount recorded as refinery
 sludge matches the blast furnace's dust and sludge output. The study
 reports the same 34,925 tonnes entering sintering and models internal
