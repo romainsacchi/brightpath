@@ -37472,14 +37472,23 @@ this foreground. This is a scoped exception, not a general market link.
 `GENESIS assembled SOFC workbook, row 154 <https://zenodo.org/records/8250228>`_,
 `NIST anhydrous citric acid reference <https://webbook.nist.gov/cgi/cbook.cgi?ID=C77929&Mask=1>`_.
 
-The BAT4EVER recyclable cathode-residue inventory (3890) also has a
-positive citric acid row, calculated as a difference of two amounts. The
-workbook cites Chordia et al., whose corresponding residue process only
-models collection and delivery by rail and lorry. It does not explain the
-acid or its mass basis. Keep the acid link open while the additional
-treatment steps and the acid calculation are confirmed.
-`BAT4EVER workbook, 1.Cathode materials rows 128–149 <https://zenodo.org/records/12724733>`_,
-`Chordia et al., supporting Tables S5-22 and S7-23 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf>`_.
+The BAT4EVER recyclable cathode-residue inventory (3890) nets
+0.702 kg of recovered citric acid against a gross charge of
+0.779459 kg. This matches the same author's 90% acid recovery
+assumption. The published 1:3 acid-to-lithium molar ratio, 10% acid
+excess and 70% lithium recovery imply 0.28615 kg of recovered lithium
+carbonate on an anhydrous citric acid basis. This matches the
+workbook's 0.286 kg recovery term. The workbook nets this against a
+separate 0.039621 kg lithium carbonate purchase. The workbook's
+lithium cobalt oxide recipe and its recovered quantity independently
+imply a purchase of 0.039627 kg. The route keeps the
+0.077459 kg acid purchase and the negative 0.246379 kg carbonate
+credit. It reuses the European plant-gate citric acid helper and the
+native Chilean brine carbonate supply. Both are representative supplies
+with finished-product freight outside the boundary. The approval is
+specific to the two recorded exchanges.
+`BAT4EVER workbook, 1.Cathode materials B142 and B145 through B147, and 0.Precursors B358 <https://zenodo.org/records/12724733>`_,
+`Lavigne Philippot, recycling model and acid recovery, Tables 3-3 and 4-6 and section 4.1.5 <https://cris.vub.be/ws/files/120679291/LavignePhilippot_Maeva_thesis.pdf>`_.
 
 The first Francini leaching step (4009) establishes the basis for a
 future citric acid supplier. The reported 172.91 g makes 0.300 L of
