@@ -25086,6 +25086,20 @@ mass and adds no combustion at the silicon plant.
 `ecoinvent, definition of prepared hard coal and its market <https://support.ecoinvent.org/fuels>`_,
 `FOEN solid-fuel inventory, Chinese mining and supply <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=22>`_.
 
+The Chinese chloride-route titanium dioxide inventory (4970) uses the
+native delivered Chinese hard-coal mix for its 0.601 kg purchase per
+kilogram of pigment. The workbook lists petroleum coke separately.
+A published industry inventory distinguishes coal energy from petroleum
+coke used in reduction. The UVEK supply covers national mining,
+preparation and delivery. The plant's coal grade and use by process
+stage are unknown. The conversion keeps the coal mass, other fuels and
+recorded foreground releases. In the matched positive-input EF 3.1
+comparison, the substitution lowers climate change by 0.39%, water
+use by 4.7% and particulate matter formation by 26%. That comparison
+excludes wastes, direct releases and unmatched inputs.
+`RAWCLIC titanium workbook, PR2_TiO2_CN_ChlorideRoute, rows 10–14 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Published chloride-route titanium inventory, section 3.2 <https://www.sciencedirect.com/science/article/pii/S0959652626019293/pdf#page=9>`_.
+
 The same test does not support applying the supplier across other
 unreviewed coal uses. In the Chinese coal-production inventory (4590),
 it changes the partial water-use result by about 50% and particulate
