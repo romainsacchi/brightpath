@@ -27012,10 +27012,25 @@ Chinese crude-lead inventory (4621) also has a small positive acid
 purchase. That exact exchange uses native European liquid acid at the
 factory gate and keeps its reported active-acid mass. In the EF 3.1
 screen, the change is below 0.001% of the matched positive-input score
-in each of the 16 indicators. This does not establish which acid the
-separate negative co-product credit displaces. That credit and the
-sodium silver thiosulfate input still block conversion.
-`RAWCLIC lead workbook, PR2_Pb_CN_South, rows 10, 16 and 18 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+in each of the 16 indicators. The workbook calls the first smelting
+feed sodium silver thiosulfate, a horticultural chemical. Gao et al.
+show lead concentrate and other lead-bearing material entering the
+furnace. Purchased crude lead enters later at refining and has its own
+workbook row. The workbook's final lead inventory separately charges
+1.05 kg of Jiangxi concentrate and scales the smelting step by 0.29119
+per kilogram of refined lead. Check which feed the smelting row
+covered before adding another concentrate purchase.
+
+Gao et al. show the off-gas used to produce sulfuric acid. The workbook
+credits 2.725 kg of acid per kg of crude lead. On an active-acid basis
+that would contain about 0.891 kg of sulfur, more than the full 0.792 kg
+assigned to the unresolved feed row. The total sulfur input, recovered
+acid grade and displaced product still need review. The two exact
+exchanges remain open in the audit and runtime. The separately recorded,
+positive acid purchase retains its approved supplier.
+`RAWCLIC lead workbook, PR2_Pb_CN_South, rows 10, 16, 18 and 69–73 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Gao et al., Figure 1, furnace feed and acid recovery <https://ars.els-cdn.com/content/image/1-s2.0-S0959652623019546-gr1.jpg>`_,
+`Gao et al., Figure 2, primary and purchased lead flows <https://ars.els-cdn.com/content/image/1-s2.0-S0959652623019546-gr2.jpg>`_,
 `Published CLIC archive, record 4621 <https://zenodo.org/records/24278693>`_.
 
 Twenty-four additional chemical, battery and nickel inventories use
