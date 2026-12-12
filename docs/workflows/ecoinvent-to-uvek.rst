@@ -24116,12 +24116,18 @@ coal purchases and their own review decisions.
 `Pangang injection-coal trials <https://jproeng.ipe.ac.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=1636>`_,
 `FOEN solid-fuel inventory, Chinese coal supply <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=59>`_.
 
-Three other records use the same Chinese hard-coal label, but the steam-coal
-approval does not carry over. The Chinese vanadium-bearing magnetite record
-(1414) actually represents blast-furnace hot metal. Its coal row cites the
-European iron and steel reference, which lists coal in the tuyère-injection
-section, separately from coke and stove fuels. This identifies the likely
-role of the modelled purchase, not its grade or a measured Chinese blend.
+The vanadium-bearing magnetite record (1414) represents blast-furnace
+hot metal. Its coal dose comes from a model that uses European furnace
+data. The cited reference lists coal for tuyère injection separately
+from coke and stove fuels. Pangang confirms the same use for its
+vanadium ironmaking, with the powder ground on site. BrightPath uses
+the existing delivered Chinese coal mapping for the exact purchase
+of 0.12778 kg per kilogram of hot metal. The mapping keeps the generic
+purchase and the recorded amount. The UVEK steam-coal mix has its own
+grades, sources and transport assumptions. The partial EF 3.1 screen
+changes climate by 1.0%, water use by 34.2% and particulate matter
+formation by 55.9% across matched positive background inputs.
+`Pangang measured injection coal and furnace operation, Tables 2–4 <https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2024.05.017>`_.
 
 The ferronickel workbook (4723) has one 1.2 kg coal purchase and a separate
 coke input. Industrial descriptions identify anthracite as a reductant
