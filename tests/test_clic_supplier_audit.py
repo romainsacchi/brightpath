@@ -4340,6 +4340,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
         (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1373, 4465, [8], ["combined alkalization stream"]),
+        (1411, 4477, [42], ["common mining, dressing and titanium-slag smelting system"]),
+        (1412, 4478, [39], ["common mining, dressing and titanium-slag smelting system"]),
         (3649, 5762, [4], ["clean unfilled PTFE forming and cutting rejects"]),
         (3997, 6198, [6], ["end-of-life reactivation"]),
         (3854, 6055, [9], ["saline mother liquor"]),
@@ -4355,7 +4357,18 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4306, 6507, [57, 93], ["solid thermoplastic polyurethane", "aggregate takes absolute values"]),
         (4309, 6510, [2, 10], ["carbon-fibre mould", "Ureol polyurethane board"]),
         (4314, 6515, [7, 8], ["alumina-silica insulation", "glycine market purchase transport only"]),
-        (4331, 6532, [5, 8, 9, 15], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
+        (
+            4330,
+            6531,
+            [8, 11, 12, 13],
+            ["IAI row 79", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
+        ),
+        (
+            4331,
+            6532,
+            [5, 8, 9, 10, 15],
+            ["cathode carbon", "carbon fraction", "refractory fraction", "IAI row 79", "scrubber sludge"],
+        ),
         (
             4332,
             6533,
@@ -4369,7 +4382,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "hazardous subtotal",
             ],
         ),
-        (4342, 6543, [5, 8, 9, 15], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
+        (4336, 6537, [10], ["IAI row 93"]),
+        (
+            4342,
+            6543,
+            [5, 8, 9, 10, 15, 16],
+            ["cathode carbon", "carbon fraction", "refractory fraction", "IAI row 79", "scrubber sludge", "IAI row 93"],
+        ),
         (
             4343,
             6544,
@@ -4384,7 +4403,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "hazardous subtotal",
             ],
         ),
-        (4346, 6547, [14, 16, 17], ["scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"]),
+        (
+            4346,
+            6547,
+            [10, 14, 15, 16, 17],
+            ["IAI row 79", "scrubber sludge", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
+        ),
         (4326, 6527, [8, 12], ["omits fuel-use carbon dioxide", "external recycling"]),
         (
             4335,
@@ -4400,13 +4424,15 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4347,
             6548,
-            [6, 9, 10, 14, 16],
+            [6, 9, 10, 11, 14, 16, 17],
             [
                 "cathode carbon",
                 "carbon fraction",
                 "refractory fraction",
+                "IAI row 79",
                 "waste alumina from electrolysis",
                 "scrubber sludge",
+                "IAI row 93",
             ],
         ),
         (
@@ -4422,8 +4448,18 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (4352, 6553, [3, 6, 7, 11], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
-        (4356, 6557, [5, 8, 9, 14], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
-        (4359, 6560, [11, 12, 13], ["scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"]),
+        (
+            4356,
+            6557,
+            [5, 8, 9, 14, 15],
+            ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge", "IAI row 93"],
+        ),
+        (
+            4359,
+            6560,
+            [7, 11, 12, 13],
+            ["IAI row 79", "scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"],
+        ),
         (4369, 6570, [2], ["spent carbide slag"]),
         (4382, 6583, [11, 14], ["dross recycling", "non-aluminium metal scrap"]),
         (4406, 6607, [4, 5], ["This is not domestic sewage", "boron-bearing residues"]),
@@ -4517,6 +4553,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [8, 9, 10, 11, 12],
             ["PA-14 F 30%", "Bulab 7099", "five-product flocculant blend", "Magnafloc LT 7990", "cassava starch"],
         ),
+        (4504, 6705, [7, 16, 17], ["no NaCl concentration", "R9 oil recovery", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
         (4576, 6777, [13], ["upstream energy input"]),
         (
@@ -4547,6 +4584,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4951, 7152, [3], ["displaced supplier or mix"]),
         (4976, 7177, [10], ["outgoing mineral-separation wastewater"]),
         (4977, 7178, [10], ["outgoing mineral-separation wastewater"]),
+        (4982, 7183, [4, 6], ["reported direct discharge", "Neither identifies the iron as agglomerated iron ore"]),
+        (4983, 7184, [6, 21], ["reagent as ammonium sulfide", "Confirm that final route and waste acceptance"]),
         (4405, 6606, [13, 14], ["boron-bearing residues", "mineral concentrator sludge"]),
         (
             4496,
@@ -4643,10 +4682,11 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4511, 4537, 4591, 4597, 4625, 4727, 5003}:
+    if consumer_id in {4194, 4276, 4504, 4511, 4537, 4591, 4597, 4625, 4727, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
+            4504: "rawclic-reviewed-0180",
             4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
             4537: "clic-1db805fcd1be4336a0b3bf918858255d",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
@@ -4657,15 +4697,18 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
         }[consumer_id]
         runtime = {**data[0], "code": alias}
         alias_exchanges = [
-            exchange
+            (exchange, link)
             for exchange, (_, _, link) in zip(exchanges, rows, strict=True)
             if alias in link.get("runtime_code_aliases", ())
         ]
         assert len(alias_exchanges) == (1 if consumer_id == 4537 else len(rows))
         assert len(reviewed_clic_exchange_blockers([runtime], source)) == len(alias_exchanges)
-        for exchange in alias_exchanges:
-            for changed in ({**exchange, "amount": exchange["amount"] / 2}, {**exchange, "comment": "Revised basis"}):
-                assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [changed]}], source)
+        for exchange, link in alias_exchanges:
+            changed_amount = {**exchange, "amount": exchange["amount"] / 2}
+            assert not reviewed_clic_exchange_blockers([{**runtime, "exchanges": [changed_amount]}], source)
+            if "archived_comment" in link:
+                changed_comment = {**exchange, "comment": "Revised basis"}
+                assert not reviewed_clic_exchange_blockers([{**runtime, "exchanges": [changed_comment]}], source)
     if consumer_id == 4591:
         for exchange in exchanges:
             assert exchange["amount"] < 0

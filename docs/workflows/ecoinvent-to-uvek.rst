@@ -20527,6 +20527,29 @@ and a compatible supply.
 `RAWCLIC copper workbook, PR13_Cu_SE_Pyro rows 9–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Boliden Aitik environmental report, section 8.1.3 <https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf>`_.
 
+The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
+kilogram of concentrate to external treatment. The primary inventory
+records oily water, filters and contaminated soil separately. Boliden
+reports sending 553 tonnes of oil for R9 recovery in 2022. Keep the
+archived dose and require an oil recovery service for this exchange.
+The Swiss incinerator used elsewhere does not recover oil. The site
+report does not identify the historical receiver or where the mine's
+treatment responsibility ended. A Scandinavian shipment approval
+identifies Kalundborg as one regional recovery option. It does not
+document an Aitik shipment. The refinery reports a base-oil yield of
+60–65%. The JRC solvent-extraction inventory gives ranges of 0.01–0.1 kWh
+of electricity and 0.1–1 kWh of purchased heat per kilogram of used oil.
+It also includes chemicals, wastewater and hazardous residues. These ranges
+can bound a recovery model. They do not establish the plant's mass balance
+or the portion of treatment to assign to the mine, so the link stays open.
+The runtime applies the existing used-oil and sludge holds to the published
+activity code as well as the code used in the archive audit.
+`Sanjuan-Delmás et al., SM-A rows 6 and 28–32 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
+`Boliden Aitik environmental report, section 14.2 <https://visitgallivare.se/download/18.6c8035df1965c8cd2656b225/1745825031820/Bilaga%208.%20Milj%C3%B6rapport%202022.pdf#page=50>`_,
+`Nordic waste shipment notification NO 502034 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=0&companyID=28092&documentID=865341&documentType=T&epslanguage=en#page=1>`_,
+`Danish Industry, Kalundborg regeneration case <https://www.danskindustri.dk/politik-og-analyser/di-mener/miljoenergi/cirkular-okonomi/cirkularitetcases/avista-genraffinering-af-spildolie-til-ny-smoreolie2/>`_,
+`JRC waste oil management, Table A1-1, solvent extraction <https://www.eeuropa.org/uploads/2/9/5/2/29520055/jrc133752_01.pdf#page=87>`_.
+
 The rest-of-world primary sodium chloride powder and brine producers
 can use their corresponding native European plant-gate suppliers.
 Their source models share the same electricity and heat totals with
@@ -25448,13 +25471,23 @@ silicomanganese slag that the archive labels as sent to landfill.
 `RAWCLIC manganese workbook, PR2 row 25 and PR3 row 15 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
 
 The silicomanganese landfill row remains separate and blocked. The
-original study reports the residue mass, but its inventory table does
-not identify a landfill. The later Bell Bay management plan describes
-stockpiling and controlled reuse of silicomanganese slag. It does not
-establish the disposal split for the study period. Do not assume that
-all of that residue went to landfill or apply the ferromanganese
-stock helper to it.
+original study reports 1.049 kg of residue per kilogram of alloy and
+does not name a landfill. Bell Bay's FY20 and FY21 registers list
+slag under on-site stockpiles and list landfill waste separately. The
+registers both label the stockpile date as June 2020 but report 1.65
+and 1.87 million tonnes of slag, excluding separately listed jigging
+tailings. The difference exceeds either year's slag output. It cannot
+be used to infer annual withdrawals or a reuse rate. The reuse plan
+describes breaking, moving and stockpiling the cooled material.
+A model needs those operations, the stockpile's releases and a defined
+point at which the later reuse or disposal begins. The 11% manganese
+oxide content corresponds to about 85 g of manganese per kilogram of
+slag. This is a solid composition, so it cannot quantify emissions or
+justify a generic inert-landfill proxy. Keep the recorded residue mass
+and the separate ferromanganese slag input.
 `Bell Bay silicomanganese slag reuse plan, site history and reuse options <https://epa.tas.gov.au/Documents/TEMCO%20Slag%20Re-Use%20EMP%2015%20Oct%202021.PDF>`_.
+`Bell Bay FY20 and FY21 waste registers, Table 8 in both reports <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=23>`_.
+`Bell Bay closure plan, section 9.1.7 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=30>`_.
 
 The two furnace exchanges labelled as pitch remain blocked. They
 represent unbaked Söderberg electrode paste, not just its binder. TEMCO's
@@ -26175,6 +26208,22 @@ under electrolysis. The label on the paste waste therefore leaves its
 treatment unresolved.
 `RAWCLIC aluminium workbook, refractory purchases in PR1–PR4 and PR6–PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `International Aluminium Institute regional product sheets, refractory material row <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_.
+
+The exact masses identify 27 more refractory exchanges in 18 regional
+inventories. Thirteen match the survey row for external recycling and
+fourteen match the row for landfill excluding spent pot lining. These
+amounts come from the anode, electrolysis and casting columns. BrightPath
+keeps each recorded mass and tells the audit and Premise which treatment
+still needs a supplier. The actual spent pot lining approvals remain
+separate. For example, the Australian anode inventory (4336) sends
+21.15 kg per tonne of anode to landfill. Tomago documents a separate
+route that reuses tested flue-wall bricks as road-base material. Its
+exemption excludes floor brick and specified contaminated batches. This
+demonstrates a possible recycling route for a defined waste stream. The
+regional landfill row gives no batch assay or landfill class.
+`IAI 2019 regional product sheets, rows 75–79 and 85–93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`Tomago environmental report, Table 9.2 and note 4 <https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80>`_,
+`NSW refractory brick exemption, section 1.2 <https://resources.reglii.com/NSWGG.2019.12.6.G166.pdf#page=122>`_.
 
 The electric storage heater (1842) explicitly specifies that German
 refractory for its storage core. Its source also names Swiss expanded
@@ -37399,6 +37448,31 @@ emissions or wastes. It does not change the separate ammonium-salt link.
 `RAWCLIC tungsten workbook, PR1_WC_CN row 57 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
 `Furberg et al., Table S18, Chinese hydrometallurgy <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
 
+Table S18 reports 0.096 m³ of wastewater treatment per kilogram of
+powder for the combined Chinese ammonium paratungstate and powder
+production stages (4983). BrightPath routes that volume to the UVEK
+class 2 treatment service. The Swiss proxy uses its own influent and
+sludge assumptions. Site-specific removal of metals and reagents is
+unspecified. The separate 0.81 kg hazardous residue stays open pending
+evidence for the workbook's choice of underground disposal. The mining
+inventory (4982) also stays open. Its wastewater row scales to about
+0.255 m³ per kilogram of powder, close to the reported direct discharge
+of 250 kg of water. The source gives a separate 0.096 m³ treatment load.
+Keep the two mining streams distinct until their receiving routes and
+the workbook's volume can be checked.
+`Furberg et al., Table S18, Chinese mining and powder production <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
+`RAWCLIC tungsten workbook, PR1_WC_CN rows 13 and 65–68 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
+The Chinese and North American CLIC powder inventories (4984 and 4989)
+cover ore concentration and subsequent powder production. Both still
+depend on foregrounds with unresolved inputs. The separately published
+US refining step (4988) converts, but it covers only the final stage.
+The manganese inventory (4682) purchases powder. Its reported dose is
+1.3 g per tonne of manganese metal. A replacement for that purchase
+needs a complete powder supply, including the upstream tungsten stages.
+`NRC Canada, Table 32, manganese extraction <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
+`Published CLIC archive, records 4682, 4984, 4988 and 4989 <https://zenodo.org/records/24278693>`_.
+
 The Colombian 3.12 tap-water market now uses a focused helper. The
 native Colombian UVEK water inventory already includes treatment,
 pumping and delivery. Its electricity exchange points to Peru. The
@@ -37580,6 +37654,27 @@ generic landfill or source coefficients from ecoinvent.
 `Pangang, successor tailings facility acceptance notice <https://www.yanshougs.com/content/95188.html>`_,
 `Pangang ironworks environmental plan, Table 2-1 <https://www.pzhsteel.com.cn/Uploads/Huanjing/f730aa62bda24a229448ae0965f87a1d.pdf#page=37>`_,
 `Majiatian tailings monitoring and metal-mobility study <https://www.sciencedirect.com/science/article/pii/S0048969723036914>`_.
+
+The separately published Pangang concentrate inventory (5009) converts
+to UVEK 2025. It stops at ore concentration. Zhang's pellet and sinter
+workbook purchases, 0.9847 and 0.7066 kg per kilogram of product,
+point to a supplier that allocates burdens from ore mining and dressing
+together with titanium-slag smelting. The exact iron concentrate record
+includes smelting inputs such as pitch and petroleum coke. Reusing 5009
+would drop the allocated smelting stage and carry over a concentrate
+inventory with no explicit titanium coproduct allocation or grade.
+
+Gao's Table 1 distinguishes the main iron concentrate from the
+secondary iron concentrate recovered during titanium processing. Its
+ore-mining and first-separation electricity totals give about 0.088 kWh
+per kilogram of main iron concentrate before allocation to the other
+outputs. That value is a check on stage boundaries. It cannot be added
+to the separately allocated Liao inventory or used to quantify the full
+source supply. Both CLIC purchases stay open at their published masses.
+`Zhang et al., supporting workbook, inventory_chemical rows 188 and 243 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`Gao et al., Table 1 and Figure 2, concentrate and middlings <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Ecoinvent joint mine and slag operation documentation <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/24890>`_,
+`RAWCLIC vanadium workbook, PR3_V2O5_CN_PanSteel rows 9–19 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_.
 
 The same check rejects the proposed whole-market links for whey
 digestion, concrete, hard and soft fibreboard, medium-density board
