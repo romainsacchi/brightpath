@@ -8554,6 +8554,20 @@ vanadium precursor uses a separate chemical-grade helper and keeps its
 `Canadian Fuel LCA model, paired nutrient accounting <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_,
 `Zhang et al., inventory_chemical row 64 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
 
+The same workbook computes the VPO₄ and NVPF solid waste from the
+difference between feed and reported output. In the first step (1410),
+the solids are about 23.74 g per batch after accounting for the listed
+gases. The workbook labels this mass inert. At the stated yield and
+on a pure VPO₄ basis, about 2.55 g of vanadium entering the batch
+is outside the product. The second step (1323) records 9.92 g of
+solid waste, about 5% of the combined coated phosphate and sodium
+fluoride charges. Neither calculation provides an assay or specifies
+where the residual vanadium and fluoride go. The audit and Premise
+now report the two exact treatment gaps and retain the recorded masses.
+`Zhang et al., inventory_chemical rows 63–95 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`CLIC carbon-coated vanadium phosphate inventory <https://clic.psi.ch/datasets/vanadium-phospate-production-vpo4-carbon-coated/versions/1.0.0/>`_,
+`CLIC NVPF inventory <https://clic.psi.ch/datasets/nvpf-active-material-production-for-sib-battery/versions/1.0.0/>`_.
+
 A Chinese crystallization process demonstrates that purified wet-process
 acid and ammonia can yield diammonium hydrogen phosphate with a reported
 assay of 99.6–100.2%. The one-mole balance needs 0.742 kg of active
@@ -29421,9 +29435,21 @@ The six Rönnskär allocations use the same archived waste-market label
 for a different stream. The original smelter inventory lists mixed
 discarded batteries, including lead batteries, under waste outputs. The
 workbook gives no sorting proportions or receiving facility. Those
-links need evidence for the mixed battery treatment.
+links need evidence for the mixed battery treatment. The native mixed
+service covers lithium-ion and nickel-metal hydride batteries. In
+Statistics Sweden's reported 2015 collection data, lead batteries
+account for about 91% of all reported tonnes and 10% of reported
+portable tonnes. The statistics do not identify what the smelter
+discarded. Boliden's 2015 report describes automotive lead-battery
+recovery at Bergsöe and electronic scrap processing at Rönnskär. The
+native secondary lead inventory counts kilograms of refined lead, so
+it cannot take the mixed waste mass directly. Both conversion paths
+now report this gap for the six exact waste rows and preserve their
+recorded masses.
 `Sanjuan-Delmás et al., supplementary sheet SM-B, row 35 <https://doi.org/10.1007/s11367-021-02018-5>`_,
-`RAWCLIC metal workbooks, Rönnskär route row 106 <https://zenodo.org/records/15075067>`_.
+`RAWCLIC metal workbooks, Rönnskär route row 106 <https://zenodo.org/records/15075067>`_,
+`Statistics Sweden, 2015 collected tonnes by battery type <https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__MI__MI0309/MI0309T03/>`_,
+`Boliden 2015 annual report, Bergsöe and Rönnskär material routes <https://investors.boliden.com/sites/boliden-ir/files/pr/201603091670-1.pdf#page=51>`_.
 
 The NMC955 cell (1292) uses the existing European polypropylene and
 HDPE granulate supplies for its casing and separator resin purchases.

@@ -7452,6 +7452,216 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for used Li-ion battery",
+        "used Li-ion battery",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The original Rönnskär study identifies mixed discarded batteries including lead batteries. The native mixed treatment covers lithium-ion and nickel-metal hydride only. In Statistics Sweden's 2015 reported collection data, lead accounts for about 91% across all battery categories and 10% among portable batteries. Neither denominator identifies the smelter's mix. Boliden describes Bergsöe's automotive lead-battery recovery separately from Rönnskär's electronic scrap processing. Preserve the published masses and confirm the battery mix and receiving treatment before applying a supplier.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 46,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -2.161209654813247e-08,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-ee44fcd5fc2047e8ae2b35007d079a2d"
+          ]
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 46,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -6.483976000266661e-09,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-421f177bc1104e53961d6cbce49ac0f0"
+          ]
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 46,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -8.45004668444417e-08,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-feb0cfd8329a43b8b027e6cf499b93b6"
+          ]
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 46,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -2.112920341523608e-06,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-22928b9fd6a64d49ba76576d37bc98ac"
+          ]
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 46,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -6.097362555486573e-08,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-92fa96430eb9402fac3311c7ceba61b5"
+          ]
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 46,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -8.34756471944682e-09,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-5447c0ea76ce4780be1d30d9bab51ed2"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (Sanjuan-Delmás et al., SM-B row 35)",
+        "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__MI__MI0309/MI0309T03/ (collected tonnes, 2015, reported numeric categories)",
+        "https://investors.boliden.com/sites/boliden-ir/files/pr/201603091670-1.pdf#page=51 (material routes between Bergsöe and Rönnskär)",
+        "https://zenodo.org/records/24278693 (six exact allocated Rönnskär records, exchange 46)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for municipal solid waste",
+        "municipal solid waste",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The source labels this balance residual inert waste. Its mass equals the difference between the three solid feed masses and the reported coated phosphate, water vapour, ammonia and carbon monoxide. Under the stated 95% yield and a pure vanadium phosphate basis, about 2.55 grams of vanadium per recorded batch are outside the product. The worksheet gives no residue assay, leachability or disposal route. Preserve the recorded mass and verify the vanadium-bearing residue and its treatment before selecting a landfill.",
+      "links": [
+        {
+          "consumer_id": 1410,
+          "consumer_publication": 1410,
+          "exchange_index": 14,
+          "archived_database": null,
+          "archived_amount": -0.023742571,
+          "runtime_owner": {
+            "source_version": "3.9",
+            "code": "248cd418649758a9ed910a5e9181453a",
+            "identity": [
+              "vanadium phospate production, VPO4, carbon coated",
+              "vanadium phosphate, carbon coated",
+              "RER",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-f0bb881af9914f81b6fc0aa2f2cf1370"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical rows 63–80)",
+        "https://clic.psi.ch/datasets/vanadium-phospate-production-vpo4-carbon-coated/versions/1.0.0/ (exact publication 1410)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market group for municipal solid waste",
+        "municipal solid waste",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The source calls this solid waste. Its amount is exactly the combined coated phosphate and sodium fluoride feed minus the cathode output, corresponding to the assumed 5% yield loss. This mass balance does not identify a residue assay. The retained solids can contain vanadium or fluoride, and the separate cooling-water input and discharge do not explain their fate. Preserve the recorded waste mass and establish the residue and receiving treatment before applying a municipal waste proxy.",
+      "links": [
+        {
+          "consumer_id": 1323,
+          "consumer_publication": 1323,
+          "exchange_index": 9,
+          "archived_database": "ei_3.9.1_cutoff",
+          "archived_amount": -0.00992256949999998,
+          "runtime_owner": {
+            "source_version": "3.9",
+            "code": "2922524daf8b24308676d36855f9a681",
+            "identity": [
+              "NVPF active material production, for SIB battery",
+              "NVPF active material",
+              "RER",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-3d8bf3b7dd6d40bb92f5c4bed0e31e59"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical rows 84–95)",
+        "https://clic.psi.ch/datasets/nvpf-active-material-production-for-sib-battery/versions/1.0.0/ (exact publication 1323)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for electric arc furnace dust",
         "electric arc furnace dust",
         "RER",
