@@ -32625,6 +32625,21 @@ Generic delivered styrene markets are a separate case and still need their
 delivery accounted for.
 `Plastindustrien LCA database report, legacy styrene profile <https://lca-net.com/files/Plastindustrien_LCAreport_20121008.pdf#page=46>`_.
 
+The 2022 European styrene eco-profile estimates a 60:40 split between
+ethylbenzene dehydrogenation and joint propylene oxide production for
+its plant-gate mix. The primary data used to validate the model cover
+about 37% of European production in 2018. The split is a benchmark for
+European production. It does not describe the delivered market or
+establish the route weights inside the older UVEK aggregate.
+A separate Dutch export study identifies road, rail, barge and sea
+deliveries. Its 29 destinations account for about 70% of Dutch exports
+in the study period of 2010–2012. The study estimates shipments using
+export statistics and capacity, and covers Dutch origins only.
+A representative European delivered supplier still needs freight
+weights and distances that cover the broader supply area.
+`European styrene eco-profile and independent review statement <https://www.styrenics.info/wp-content/uploads/2022/12/220217_Eco-profile_Styrene_final-including-review-statement.pdf>`_,
+`TU Eindhoven, European styrene logistics case study, chapter 5 <https://pure.tue.nl/ws/portalfiles/portal/46932122/758923-1.pdf>`_.
+
 Nine more liquid-feed steam crackers supply the same plant-gate ethylene
 by kilogram. Their source inventories use predominantly naphtha, and the
 native European model describes a naphtha-and-condensate industry mix.
@@ -38946,6 +38961,30 @@ neither gas demand uses a solid-coke mapping and the complete slag
 amount goes to the cut-off stock. Count these three priority entries
 as resolved by exact foreground corrections, not as new general
 approvals. The RoW slag market still has other unresolved uses.
+
+Six more entries on the priority list have verified CLIC supplier
+links. Premise resolves the holmium oxide purchase to the published
+2023 CLIC market at the original mass. Its production chain still
+stops at the Fujian sludge exchange. Replaying the other exchanges
+through Premise's migration step gives the following results:
+
+* In the gold and vanadium records, the ammonium nitrate label leads
+  to two different reviewed suppliers. The gold inventory uses
+  UVEK ammonium nitrate at 34.5% nitrogen. The vanadium record uses
+  the equivalent nitrogen mass from ammonium sulfate.
+* The four ecoinvent 3.9 scrap steel exchanges preserve their masses.
+  The two battery cases pass scrap to the cut-off stock. The vanadium
+  cases use the separately reviewed waste treatment routes.
+* The Xinjiang pipeline label resolves to 3.41328 MJ of delivered
+  high-pressure gas. The 5 kW inverter's 2.91 kg of packaging
+  cardboard goes to Swiss municipal incineration.
+* The four CARMA zinc concentrate exchanges resolve to zinc oxide
+  at their original masses.
+
+The replay isolates those verified exchanges where the full
+preparation stops on other inputs. The supplier checks and the
+full-inventory conversion checks have separate results.
+`Published CLIC archive, version 24278693 <https://zenodo.org/records/24278693>`_.
 
 The 2 g packed fireclay refractory purchase uses a two-input helper.
 The workbook records the packed material, and the archive notes that
