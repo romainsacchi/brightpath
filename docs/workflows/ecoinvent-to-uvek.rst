@@ -23858,6 +23858,18 @@ and losses. The correction leaves coke, electricity and direct
 emissions unchanged. Coke production still needs its quantity and
 blend reviewed separately. That row continues to block this inventory
 and the dependent advanced high-strength steel inventory.
+
+Row 33's 0.98917 kg of coal per kilogram of steel is the 1,187 kg
+standard-coal equivalent in the coke-production box divided by the
+natural-gas conversion factor and by 1,000. Using the table's coal
+factor instead gives 1.662 kg of coal per kilogram of steel. The
+same box lists 402 kg standard-coal equivalent of coke, corresponding
+to 0.414 kg of coke per kilogram of steel. If that coke is the output
+of the listed coal, the implied yield is about 25% by mass. Ma et al.'s
+separate Shandong inventory reports 75%. The comparison raises a
+question about the original coking quantity or its reference basis.
+Confirm the coal and coke balance behind Figure A2 before reusing the
+Shandong coking-coal supply for this row.
 `RAWCLIC steel workbook, PR2_SteelAHSS_CN, rows 29–46 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC route supplement, ProductionRoutes_Details row 63 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `He et al., Table A1 and Figure A2 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx>`_,
