@@ -107,6 +107,45 @@ def test_archive_migration_uses_published_code_only_when_the_snapshot_has_no_cod
     assert snapshot["code"] == "original-import-code"
 
 
+def test_shandong_scrap_corrections_keep_purchase_sale_and_disposal_distinct():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    reviews = {
+        link["exchange_index"]: (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 4583 and link["exchange_index"] in {2, 33}
+    }
+    purchase, sale = (reviews[index][1] for index in (2, 33))
+    owner = purchase["runtime_owner"]
+    assert sale["runtime_owner"] == owner
+    archived = dict(zip(audit.FIELDS, reviews[2][0]["archived_identity"], strict=True))
+    purchase_amount = 0.06557377049180328
+    sale_amount = -0.147540983606557
+    base = {**archived, "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
+    charge = {**base, "amount": purchase_amount, "comment": purchase["archived_comment"]}
+    output = {**base, "amount": sale_amount, "comment": sale["archived_comment"]}
+    disposal = {**base, "amount": -0.01627868852459016}
+    different_purchase = {**charge, "comment": "Unreviewed use"}
+    record = {
+        **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+        "code": owner["code"],
+        "exchanges": [charge, disposal, output, different_purchase],
+    }
+    source = audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff")
+    changes = prepare_clic_foregrounds([record], source)
+
+    assert [change.path for change in changes] == ["datasets[0].exchanges[0]", "datasets[0].exchanges[2]"]
+    assert [(edge["name"], edge["amount"]) for edge in record["exchanges"]] == [
+        ("market for iron scrap, sorted, pressed", purchase_amount),
+        ("market for scrap steel", disposal["amount"]),
+        ("iron scrap, unsorted, Recycled Content cut-off", sale_amount),
+        ("market for scrap steel", purchase_amount),
+    ]
+    assert record["exchanges"][1] == disposal and record["exchanges"][3] == different_purchase
+
+
 def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
     exclusions = audit.CLIC_24278693_REUSE_EXCLUSIONS
     dust = exclusions[("bp-434f170fb4106a3a", 2041)]

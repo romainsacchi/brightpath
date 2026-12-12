@@ -26630,6 +26630,26 @@ The minor incineration share is represented by the dominant landfill.
 `CLIC vanadium pellet inventory, scrap steel exchange <https://clic.psi.ch/datasets/vanadium-pentoxide-bearing-iron-pellet-production/versions/1.0.0/>`_,
 `Ma et al., Table S2, workplace waste and scrap for sale <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_.
 
+Two exact supplier corrections restore the other uses of steel scrap in
+the Shandong refining inventory. The raw material charge of 40 kg per
+610 kg of billet uses native European prepared iron scrap. The proxy
+includes collection and preparation to the scrap-yard gate. The study
+does not give the supplier, grade or final delivery distance. The 90 kg
+of scrap for sale leaves the plant as a signed material handoff. It uses
+the existing input-free scrap stock with no avoided production credit.
+The original masses, the separate prepared scrap input and the workplace
+waste treatment are preserved.
+`RAWCLIC Shandong steel, PR3 rows 63, 86, 91 and 94 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+The Chinese tungsten concentrate inventory (4982) reports about 34 kg
+of waste iron per kg of concentrate. This reconciles to the reported
+64 kg per kg of tungsten carbide when converted to the workbook's
+concentrate basis. The source lists waste iron separately from gangue
+and gives neither its composition nor its treatment. This exchange
+still needs evidence for the applicable treatment.
+`Furberg et al., Table S18, original Chinese inventory comparison <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
+`RAWCLIC tungsten inventory, PR1 row 27 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
 The Mapochs magnetite inventory uses the stationary building inputs
 from the native surface-mine model. The original inventory separately
 accounts for heavy machinery, conveyor, land and rehabilitation. The
