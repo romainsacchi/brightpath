@@ -2992,15 +2992,22 @@ def test_vanadium_oxygen_does_not_replace_the_separate_compressed_air_purchase()
 
 
 @pytest.mark.parametrize(
-    "consumer_id,publication,purchase,emitted",
-    [(4283, 6484, 3.611689870013166, 0.18437577015978812), (4301, 6502, 1.5048707791721523, 0.07682323756657837)],
+    "consumer_id,publication,position,purchase,emitted",
+    [
+        (4283, 6484, 9, 3.611689870013166, 0.18437577015978812),
+        (4301, 6502, 9, 1.5048707791721523, 0.07682323756657837),
+        (4283, 6484, 49, 2.4309048569023526, 0.013967861375741526),
+        (4301, 6502, 49, 0.6538974415860337, 0.005819942239892302),
+    ],
 )
-def test_genesis_hcfc22_purchase_is_separate_from_ptfe_air_releases(consumer_id, publication, purchase, emitted):
+def test_genesis_fluorochemical_purchases_are_separate_from_air_releases(
+    consumer_id, publication, position, purchase, emitted
+):
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [
         row
         for row in proof["background_supplier_corrections"]
-        if any(link["consumer_id"] == consumer_id and link["exchange_index"] == 9 for link in row["links"])
+        if any(link["consumer_id"] == consumer_id and link["exchange_index"] == position for link in row["links"])
     ]
     (link,) = review["links"]
     assert link["consumer_publication"] == publication
@@ -3012,7 +3019,7 @@ def test_genesis_hcfc22_purchase_is_separate_from_ptfe_air_releases(consumer_id,
         "comment": link["archived_comment"],
         "database": link["archived_database"],
     }
-    exchanges = [{}] * 9 + [old_exchange]
+    exchanges = [{}] * position + [old_exchange]
     snapshot = {
         **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
         "code": owner["code"],
@@ -3032,16 +3039,21 @@ def test_genesis_hcfc22_purchase_is_separate_from_ptfe_air_releases(consumer_id,
     scope = {"background_supplier_corrections": [review]}
     provider = audit.PackageCatalogProvider()
     revised = audit.apply_reviewed_background_suppliers(archive, scope, provider)[consumer_id]["inventory_snapshot"]
-    linked, hcfc22, cfc11, cfc12 = revised["exchanges"][9:]
+    linked, *releases = revised["exchanges"][position:]
     assert linked["type"] == "technosphere" and linked["amount"] == purchase
-    assert hcfc22["amount"] == emitted
-    assert [(item["name"], item["type"], tuple(item["categories"])) for item in (hcfc22, cfc11, cfc12)] == [
-        (name, "biosphere", ("air",))
-        for name in ("Chlorodifluoromethane", "Trichlorofluoromethane", "Dichlorodifluoromethane")
+    assert releases[0]["amount"] == emitted
+    if position == 9:
+        assert linked["name"] == "market for chlorodifluoromethane"
+        expected_releases = ("Chlorodifluoromethane", "Trichlorofluoromethane", "Dichlorodifluoromethane")
+    else:
+        assert linked["name"] == "market for tetrafluoroethylene"
+        expected_releases = ("1,1,1,2-Tetrafluoroethane",)
+    assert [(item["name"], item["type"], tuple(item["categories"])) for item in releases] == [
+        (name, "biosphere", ("air",)) for name in expected_releases
     ]
-    assert exchanges[9]["amount"] == review["archived_amount"]
-    exchanges[9] = {**old_exchange, "amount": old_exchange["amount"] / 2}
-    with pytest.raises(ValueError, match=f"publication {publication}, exchange 9"):
+    assert exchanges[position]["amount"] == review["archived_amount"]
+    exchanges[position] = {**old_exchange, "amount": old_exchange["amount"] / 2}
+    with pytest.raises(ValueError, match=f"publication {publication}, exchange {position}"):
         audit.apply_reviewed_background_suppliers(archive, scope, provider)
 
 
@@ -3092,7 +3104,7 @@ def test_genesis_2050_pfsa_reagents_correct_only_the_membrane_share():
         (review, link)
         for review in proof["background_supplier_corrections"]
         for link in review["links"]
-        if link["consumer_id"] == 4301 and "corrected_amount" in review
+        if link["consumer_id"] == 4301 and "corrected_amount" in review and review["archived_amount"] > 0
     ]
     assert {link["exchange_index"] for _, link in reviews} == {19, 43, 45, 47}
     by_name = {review["archived_identity"][0]: review for review, _ in reviews}
@@ -4037,7 +4049,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 179
+    assert len(reviews) == 184
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4788,8 +4800,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4543, 6744, [1, 2], ["zero economic allocation", "only as iron"]),
         (4545, 6746, [1, 2], ["zero economic allocation", "only as iron"]),
         (4942, 7143, [1, 2], ["zero economic allocation", "does not identify the iron form"]),
-        (4283, 6484, [49], ["not in the purchased feedstock"]),
-        (4301, 6502, [49], ["not in the purchased feedstock"]),
         (4428, 6629, [5], ["235.32 tonnes"]),
     ],
 )

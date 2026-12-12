@@ -13504,6 +13504,34 @@ plant's inputs or sludge quantities to the matte wastewater in Table S1.
 `Jinchuan central reuse treatment, section 9.2.2.3 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=346>`_,
 `Chinese environment ministry, smelter acceptance report <https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201405/t20140515_275076.htm>`_.
 
+The same two inventories record 248.75 tonnes of mining and beneficiation
+wastewater per tonne of high nickel matte, about 3.15 times the water
+consumption reported for that stage. The Jinchuan mine plan documents
+dewatering and settlement, reuse for backfill and dust control, and a
+remaining flow to the group's treatment network. It separately records
+recirculation of concentrator cooling water and recovered tailings
+water. The published total does not allocate water between these paths.
+Using the total as municipal treatment demand would assume it all
+travels through a sewer and leaves the plant after treatment.
+
+For refining, Bai et al. name the Chinese Process-based Life Cycle
+Inventory Database as the treatment source and list direct water
+emissions separately. The public description of that database traces its
+wastewater references to two sewage-sludge management studies. It lacks
+an identified treatment inventory for either nickel route. Jinchuan's
+plant assessment routes acid and nickel-bearing wastewater separately
+from general production and domestic water. Class 2 black-chrome
+effluent in UVEK is treated in a Swiss municipal plant with sewer
+infrastructure. It cannot represent Jinchuan's separate heavy-metal
+precipitation as a single substitute for the entire refining volume.
+The recorded water volumes stay open pending the original treatment
+inventory or stage-specific data for the shares treated, recycled or
+released and for the handling of the resulting sludge.
+`Jinchuan mine plan, printed pp. 42–43 <https://zrzy.gansu.gov.cn/zrzy/c116317/202101/1608151/files/bd5d8de4715f43768c737601df10b97b.pdf#page=45>`_,
+`Bai et al., Section 2.1 and Table 1 <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`Zhang et al., Chinese background database description, section S3 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479719317803-mmc1.docx>`_,
+`Jinchuan refinery treatment, sections 9.2.2.2–9.2.2.3 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=345>`_.
+
 The Chinese Pidgeon and Brazilian Bolzano magnesium inventories (4675
 and 4678) both use calcium fluoride to prepare their reduction charge.
 The original studies give the same masses as the workbook's calcium
@@ -20825,6 +20853,20 @@ and a compatible supply.
 `RAWCLIC copper workbook, PR13_Cu_SE_Pyro rows 9–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `Boliden Aitik environmental report, section 8.1.3 <https://gallivare.se/download/18.68b4e40194d8699db679e48/1739173484733/Bilaga%209.%20Milj%C3%B6rapport%202022.pdf>`_.
 
+The 2016 Aitik permit describes spreading road salt for dust control
+without specifying its composition. Boliden's 2018 dust assessment names
+magnesium chloride brine for the planned neighbouring Liikavaara mine
+and documents salting at Aitik without naming the salt used there. The
+2015 Aitik inventory lists 0.873 kg of brine separately from 20.935 kg of
+solid road salt on its 4,559 kg concentrate basis. The study assigns
+a sodium chloride proxy but gives neither a chemical assay nor a salt
+concentration. The mine-specific evidence leaves both questions open.
+Swedish guidance for sodium chloride deicing would give a concentration
+for a different application. Keep the wet amount pending the historical
+purchase specification.
+`Aitik mine permit, 2016, dust-control measures <https://www.domstol.se/globalassets/filer/domstol/markochmiljooverdomstolen/avgoranden/2016/m-10031-14.pdf#page=83>`_,
+`Boliden dust assessment, sections 2 and 5.2 <https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17>`_.
+
 The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
 kilogram of concentrate to external treatment. The primary inventory
 records oily water, filters and contaminated soil separately. Boliden
@@ -23830,6 +23872,18 @@ and losses. The correction leaves coke, electricity and direct
 emissions unchanged. Coke production still needs its quantity and
 blend reviewed separately. That row continues to block this inventory
 and the dependent advanced high-strength steel inventory.
+
+Row 33's 0.98917 kg of coal per kilogram of steel is the 1,187 kg
+standard-coal equivalent in the coke-production box divided by the
+natural-gas conversion factor and by 1,000. Using the table's coal
+factor instead gives 1.662 kg of coal per kilogram of steel. The
+same box lists 402 kg standard-coal equivalent of coke, corresponding
+to 0.414 kg of coke per kilogram of steel. If that coke is the output
+of the listed coal, the implied yield is about 25% by mass. Ma et al.'s
+separate Shandong inventory reports 75%. The comparison raises a
+question about the original coking quantity or its reference basis.
+Confirm the coal and coke balance behind Figure A2 before reusing the
+Shandong coking-coal supply for this row.
 `RAWCLIC steel workbook, PR2_SteelAHSS_CN, rows 29–46 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC route supplement, ProductionRoutes_Details row 63 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `He et al., Table A1 and Figure A2 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344919304033-mmc1.docx>`_,
@@ -28646,11 +28700,10 @@ hypochlorite input per plant exactly. With only the membrane scaling
 corrected, that input would be about 1.509 kg on the same published
 hypochlorite basis. Catalyst-layer PFSA and other PTFE uses must keep
 their original quantities, so dividing the final inventory by 1,000
-would also be wrong. The audit flags this as a foreground correction
-upstream of the supplier decision. The recipe uses the same active
-chemical basis as the 2040 model, but the recorded 2050 dose is
-incorrect. No quantities are changed by this finding, and this
-purchase stays outside the supplier approval.
+would also change those separate uses. BrightPath applies the exact
+foreground correction in both the archive audit and Premise. The
+corrected active dose uses the native European 15% hypochlorite
+solution, with the active-to-solution conversion applied once.
 `GENESIS engineering inventory, 2050 fuel-cell workbook, Manufacturing Table 6 <https://zenodo.org/records/8155003>`_,
 `GENESIS assembled inventories, 2050 PEMFC cells Q175–Q176 and 2040 cells Q178–Q179 <https://zenodo.org/records/8250228>`_,
 `Published 2050 CLIC inventory, record 4301 <https://zenodo.org/records/24278693>`_.
@@ -28660,8 +28713,12 @@ PTFE reinforcement model to Swiss municipal incineration. The older
 published process inventory identifies this exact treatment and lists
 hazardous sludge separately. BrightPath restores the municipal treatment
 at the recorded wet mass. This does not model disposal of PTFE polymer.
-The 2050 version stays blocked for this waste because its membrane
-scaling error also changes the combined waste quantity.
+The 2050 version (4301) now uses the same treatment after correcting the
+membrane portion of the waste from 19.013 grams to 0.019 grams. The
+gas-diffusion layer contributes a separate 0.995 grams, which stays as
+recorded. The native plant receives about 1.014 grams of wet waste per
+fuel cell plant, with the sign converted once. The separate hazardous
+sludge and fluorochemical exchanges need their own review.
 `Jungbluth et al., PTFE inventory Table 15.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=192>`_,
 `GENESIS 2040 and 2050 PEMFC workbooks, rows 195 and 192 respectively <https://doi.org/10.1016/j.jclepro.2023.140314>`_.
 
@@ -28693,13 +28750,18 @@ cooling-water makeup are not quantified.
 `Flatau et al., forming and ancillary energy <https://www.eeg.tuwien.ac.at/conference/iaee2017/files/paper/462_Flatau_fullpaper_2017-07-01_11-23.pdf#page=7>`_,
 `Alcas standalone thermoforming and trim preparation <https://www.agroengineering.org/jae/article/download/2148/1515#page=8>`_.
 
-The refrigerant link in those two inventories remains blocked. The
-assembled workbook combines five rows under one purchase. The Nafion
-process underlying three of them calls for tetrafluoroethylene monomer,
-not tetrafluoroethane refrigerant. The engineering workbook puts the
-other two rows under PTFE manufacturing emissions. These require an
-elementary release rather than a refrigerant supply. The 2050
-membrane rows also require the grams-to-kilograms correction.
+BrightPath separates the five combined workbook rows in the 2040 and
+2050 aircraft fuel-cell inventories. The three Nafion precursor rows
+become a purchase of tetrafluoroethylene monomer. The two PTFE
+manufacturing rows become a direct HFC-134a release to air. The 2050
+correction converts only the membrane contribution from grams to
+kilograms. The 2040 inventory requires 2.431 kg of monomer and releases
+13.97 g of HFC-134a. The 2050 inventory requires 0.654 kg of monomer and
+releases 5.82 g. The archive audit and Premise apply the same split.
+The monomer purchase remains blocked pending a UVEK supplier.
+The published records also explicitly set the additional PFSA rail
+delivery to zero. Premise now omits those two inactive supplier
+references during preparation.
 `Weber et al., Nafion synthesis, supporting information Table S2 <https://doi.org/10.1021/acs.est.8b02073>`_.
 `GENESIS PEMFC engineering workbooks, Manufacturing Table 6.1 <https://zenodo.org/records/8155003>`_.
 
@@ -28713,9 +28775,7 @@ respectively. The conversion applies these splits and maps only the
 purchase to native European HCFC-22 production, at medium confidence.
 The native model ends at the factory gate and the workbooks give no
 supplier-specific delivery route. The four fluorocarbon quantities
-are tracked separately in each inventory. The unresolved refrigerant row would
-become 2.431 kg of monomer and 13.97 g of HFC-134a emitted in 2040,
-and 0.654 kg of monomer and 5.82 g emitted in 2050.
+are tracked separately in each inventory.
 `GENESIS engineering and assembled fuel-cell workbooks, 2040 and 2050 Manufacturing and PEMFC sheets <https://zenodo.org/records/8155003>`_,
 `GENESIS assembled 2050 PEMFC workbook <https://zenodo.org/records/8250228>`_.
 
@@ -28726,8 +28786,7 @@ catalyst-layer contributions unchanged. Hexafluoroethane goes from
 the original study's proxy for hexafluoropropene. The correction also
 restores the doses of dense soda ash, active sodium hypochlorite and
 sulfur trioxide. UVEK supplies the corrected hypochlorite dose as a
-15% solution. These corrections do not change the unresolved
-chlorodifluoromethane and combined refrigerant inputs.
+15% solution. The fluorochemical splits above use independent source rows.
 Both aircraft cases reuse the native rigid polyurethane foam for
 stack enclosure insulation. The 2040 case also reuses the native
 4 kW screw air compressor already approved for the 2050 air system.
@@ -32367,13 +32426,18 @@ plant-gate links, not claims about either regional supply chain.
 
 The tetrafluoroethylene reference is rejected for general use. Its
 name says monomer, but its registry number identifies PTFE, and the
-emissions documentation does not resolve that conflict. In the
+emissions documentation does not resolve that conflict. The native
+inventory's precursor and its two waste treatment inputs also match
+the PTFE production inventory in Jungbluth et al., Table 15.8. The
+existing approval for a foreground that explicitly uses it as a PTFE
+proxy does not cover the aircraft's separate monomer purchase. In the
 trichloroethylene case the chemical identity agrees, but the native
 aggregate neither identifies the modeled manufacturing release of that
 substance nor documents whether it is included in a broader category.
 The narrower foreground approvals are unchanged.
 `NOAA monomer registry entry <https://cameochemicals.noaa.gov/report?key=CH1580>`_,
 `NIST polymer registry entry <https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE>`_.
+`Jungbluth et al., PTFE production, Table 15.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=192>`_.
 
 For the monomer needed by the aircraft fuel-cell inventories (4283 and
 4301), the Fujian Sannong plant reports both actual production and
@@ -32491,6 +32555,53 @@ plant measurement. The same study found that atmospheric estimates
 for eastern China exceed China's reported releases, so the plant
 screen needs a defensible basis for releases at both stages.
 `Adam et al., 2024, regional emissions and inventory methods <https://pmc.ncbi.nlm.nih.gov/articles/PMC11663144/#Sec9>`_.
+
+The Dordrecht site offers a separate check on the monomer-stage
+utilities. PBL and TNO assign 111 TJ of electricity, 87 TJ of natural
+gas and 91 TJ of steam to the combined monomer unit. Dividing by
+their estimated 13,000–17,000 tonnes of TFE and HFP gives 1.81–2.37
+kWh, 5.12–6.69 MJ of gas and 5.35–7.00 MJ of steam per kilogram of
+combined output. The report accounts for HCFC-22 production and
+polymer finishing in separate rows. These are useful checks on the
+energy boundary. The Dutch permit gives a TFE nameplate capacity of
+20,000 tonnes per year, while Chemours reports 5,428 kg of TFE air
+releases across its site in 2025. The plant's emissions study identifies
+sources in both monomer and polymer operations, so the site total and
+permitted capacity cannot establish an emission per kilogram of TFE.
+PBL and TNO separately estimate 1.8–2.2 tonnes of HFC-23 released
+annually at the monomer still, equivalent to 0.106–0.169 g per kilogram
+of combined monomer output. The diagram distinguishes this release
+from gas sent to the thermal converter. The still estimate cannot stand
+in for the combined emissions from the monomer unit, destruction system
+and upstream HCFC-22 production.
+`PBL and TNO, Dordrecht chemical cluster, Figure 3 and Tables 7–8 <https://publications.tno.nl/publication/34638336/yLRT2Q/rodriguez-2021-decarbonisation.pdf#page=16>`_,
+`Rijkswaterstaat, Dordrecht permit, printed p. 16 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/RWS-2022.11353_DCMR_%28coordinatie%29_ontw._besluit_en_maatwerk_Chemours_RWSZ2018-00006445_%283%29.pdf#page=17>`_,
+`Chemours, Dordrecht 2025 emissions, Table 2 <https://www.chemours.com/en/-/media/files/corporate/dordrecht/2026/ontwikkeling-van-emissiereductie-chemours-versie-2026_final.pdf#page=1>`_,
+`Dordrecht plant emissions study, section 3.1 and Appendix 9.2 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/Geanonimiseerd_CHEMOURS_2018_PROJECT_REPORT_SEC_DEFINITIEF_89.pdf#page=51>`_.
+
+The Dordrecht water permit distinguishes alkaline and acidic process
+water. Both outlets discharge directly into the Beneden Merwede. They
+collect water from the HCFC-22 and monomer units. The operator reports
+139,249 m³ discharged through the two outlets in 2023. The permit
+assessment assigns their shared annual loads about 598 tonnes of
+chloride, 43.5 tonnes of fluoride and 39.1 kg of zinc. These are
+assessment loads for shared outlets. The 2023 water volumes do not
+date the permit loads or identify each unit's contribution.
+
+A UVEK-only screen uses the midpoint estimate of 15,000 tonnes of
+combined monomer output. Materials and utilities give about 79 kg
+CO₂-equivalent and 103 CTUe per kilogram of mixed monomers. The
+reported monomer-still HFC-23 estimate adds about 1.95 kg
+CO₂-equivalent. Assigning the entire shared permit loads to the
+monomer unit would add 12.1 CTUe, about 12% of the screened
+freshwater ecotoxicity, almost all from chloride. That assignment is
+a sensitivity for the three reported pollutants. A supplier model
+still needs to divide the outfall loads between upstream HCFC-22 and
+monomer production, account for other releases, and allocate the
+combined inputs to the individual monomers and recovered outputs.
+`Rijkswaterstaat, Dordrecht water permit, printed pp. 24–25 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/RWS-2022.11353_DCMR_%28coordinatie%29_ontw._besluit_en_maatwerk_Chemours_RWSZ2018-00006445_%283%29.pdf#page=25>`_,
+`Dordrecht permit assessment, Table 4.3 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/Geanonimiseerd_3549379_1641815020938_bijlxxvi_imm_toets_chemours_v1_75.pdf#page=16>`_,
+`Dordrecht outlet monitoring, Table 4.1 <https://www.chemours.com/en/-/media/files/corporate/dordrecht/2025/bijlage-i-toelichting-jaarvrachten-pfas-en-mogelijke-emissiereducties.pdf#page=12>`_.
 
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named

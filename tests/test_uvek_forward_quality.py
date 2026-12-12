@@ -17600,6 +17600,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-3c10f9aaee8ffe42", "3.12", 21, id="genesis-2050-nanotube-wastewater"),
         pytest.param("bp-3c10f9aaee8ffe42", "3.12", 23, id="genesis-sofc-manufacturing-wastewater"),
         pytest.param("bp-b5bf651194b1a5a3", "3.12", 4, id="genesis-pem-2040-ptfe-municipal-waste"),
+        pytest.param("bp-b5bf651194b1a5a3", "3.12", 8, id="genesis-pem-2050-ptfe-municipal-waste"),
         pytest.param("bp-550e76dacfbee109", "3.12", 0, id="genesis-pem-2040-filter-resin"),
         pytest.param("bp-550e76dacfbee109", "3.12", 1, id="genesis-pem-2050-filter-resin"),
         pytest.param("bp-8634ad4588d66882", "3.12", 0, id="rawclic-chinese-secondary-aluminium-trace-crude"),
@@ -17685,6 +17686,8 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
     demand = {**rule(rule_id)["source"], "type": "technosphere", "amount": 2.5 * source_output}
     match = alternative.get("exchange_match", {})
     demand.update(match)
+    if (rule_id, alternative_index) == ("bp-b5bf651194b1a5a3", 8):
+        demand.update(amount=-0.02000865216761666, database="ecoinvent-3.12-cutoff")
     dataset = {
         **identity,
         "code": owner["code"],
@@ -17719,6 +17722,9 @@ def test_scoped_native_alternative_requires_the_reviewed_foreground(rule_id, ver
         assert exchange["name"] == "Treatment, sewage, to wastewater treatment, class 3"
     elif (rule_id, alternative_index) == ("bp-b5bf651194b1a5a3", 4):
         assert exchange["amount"] == pytest.approx(0.002434398696914951)
+        assert exchange["name"] == "Disposal, municipal solid waste, 22.9% water, to municipal incineration"
+    elif (rule_id, alternative_index) == ("bp-b5bf651194b1a5a3", 8):
+        assert exchange["amount"] == pytest.approx(0.0010143327903812296)
         assert exchange["name"] == "Disposal, municipal solid waste, 22.9% water, to municipal incineration"
     elif rule_id == "bp-550e76dacfbee109":
         assert exchange["amount"] == pytest.approx(16.842105263157894 / 2**alternative_index)
