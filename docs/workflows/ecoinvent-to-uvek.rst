@@ -15847,6 +15847,29 @@ basis.
 `China's flotation pine oil standard YS/T 32-2011 <https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F1ED12BB19E05397BE0A0AB44A>`__,
 `Fujian Jinsen forestry prospectus, p. 1-1-96 <https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=916388&stockid=002679>`_.
 
+The Jiangxi Huayi acceptance report gives an independent mass balance
+for a joint turpentine finishing line. It lists 2,000 tonnes of feed,
+1,982 tonnes of products and 18 tonnes of residues and losses.
+Pine oil is 80 tonnes of the output, separate from 1,000 tonnes of
+terpineol. Allocation by mass across the listed products would give
+about 1.01 kg of reported feed per kilogram of product. The feed
+combines turpentine and intermediates. The plant diagram shows acid and
+alkali recirculation, steam distillation and cooling, without annual
+utility or makeup quantities for this line. The report gives no
+flotation-grade assay for the pine oil. The balance supports a check
+on joint processing and allocation. The two exact CLIC purchases
+still require a flotation-grade supply model.
+`Jiangxi Huayi safety acceptance report, Table 2-12 and following flow diagram <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202449152635384.pdf#page=40>`_.
+
+An upstream industry comparison in Komo's filing reports 0.14–0.24 kg
+of turpentine per kilogram of rosin, depending on the pine species.
+That makes turpentine roughly 12–19% of the two products by mass.
+Komo allocates manufacturing costs by sales value. Its financial
+allocation gives a comparison for the rosin and turpentine split.
+It does not give the physical energy used for each product or allocate
+forest management between wood and tapped resin.
+`Komo stock exchange filing, resin yields and manufacturing costs, pp. 94–95 and 102 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202207/RAS_202207_000181F7FBC89A3FE0EF27B78EC81F3F.pdf#page=98>`_.
+
 The Qingdao Xintaihe acceptance report provides a comparable industrial
 case for the purification stream. The plant uses hydrofluoric and
 hydrochloric acids, with nitric acid for some feedstocks. After on-site

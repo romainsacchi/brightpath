@@ -17869,7 +17869,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The RAWCLIC vegetable-oil purchase has the same dose as pine oil in Engels et al. Table 5. That study identifies pine oil as a flotation reagent and records diesel separately as the collector. Confirm the intended frother or a documented equivalent and keep the two reagent functions separate. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. The Deqing plant confirms that pine oil can be separated from a shared turpentine line. Its materials table and VOC diagram use different annual feed totals. The flotation-grade assay, shared utilities and allocation of forestry burdens still need a consistent basis.",
+      "basis": "The RAWCLIC vegetable-oil purchase has the same dose as pine oil in Engels et al. Table 5. That study identifies pine oil as a flotation reagent and records diesel separately as the collector. Confirm the intended frother or a documented equivalent and keep the two reagent functions separate. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. The Deqing plant confirms that pine oil can be separated from a shared turpentine line. Its materials table and VOC diagram use different annual feed totals. Huayi gives a separate joint finishing balance with 80 tonnes of pine oil and 1,000 tonnes of terpineol among 1,982 tonnes of listed products. It confirms that the two products are distinct and leaves the pine-oil assay, line utility use and allocated forestry burdens unresolved.",
       "links": [
         {
           "consumer_id": 4554,
@@ -17885,11 +17885,13 @@
             ],
             "source_version": "3.10"
           },
+          "runtime_code_aliases": ["clic-f74cb09be8374823beca05ca19bf7616"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": 0.001163
         }
       ],
       "evidence": [
+        "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202449152635384.pdf#page=40 (Huayi safety acceptance report, Table 2-12 and following flow diagram)",
         "https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30 (Deqing Shangpin emergency plan, finishing line, annual materials and VOC balance)",
         "https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=916388&stockid=002679 (Fujian Jinsen forestry prospectus, p. 1-1-96, tapped resin context)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0959652622001172-mmc1.docx (Engels et al., Table 5)",
@@ -19164,12 +19166,13 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.0004570114942528732,
-      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation, not the much larger oleic acid entry. The latter already has a separate fatty acid exchange. Keep those two roles separate. Confirm the pine oil supplier or a suitable flotation-grade pine oil model before relinking. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. The Deqing plant confirms that pine oil can be separated from a shared turpentine line. Its materials table and VOC diagram use different annual feed totals. The flotation-grade assay, shared utilities and allocation of forestry burdens still need a consistent basis.",
+      "basis": "This refined vegetable oil entry matches the pine oil dose for sulfide flotation, not the much larger oleic acid entry. The latter already has a separate fatty acid exchange. Keep those two roles separate. Confirm the pine oil supplier or a suitable flotation-grade pine oil model before relinking. The Yunfu industrial assessment gives 0.117 kg of deionized process makeup and 2.52 g of directly vented non-methane hydrocarbons per kg of its 98–99% refined terpineol if assigned entirely to that output. It withholds the line's detailed material balance. The Spanish raw-resin distillation model provides upstream duties, not a complete forestry or flotation-grade inventory. The Deqing plant confirms that pine oil can be separated from a shared turpentine line. Its materials table and VOC diagram use different annual feed totals. Huayi gives a separate joint finishing balance with 80 tonnes of pine oil and 1,000 tonnes of terpineol among 1,982 tonnes of listed products. It confirms that the two products are distinct and leaves the pine-oil assay, line utility use and allocated forestry burdens unresolved.",
       "links": [
         {
           "consumer_id": 4986,
           "consumer_publication": 7187,
           "exchange_index": 6,
+          "runtime_code_aliases": ["clic-e911af6b6a0b4ac893178848a969ba6d"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "runtime_owner": {
             "source_version": "3.10",
@@ -19184,6 +19187,7 @@
         }
       ],
       "evidence": [
+        "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202449152635384.pdf#page=40 (Huayi safety acceptance report, Table 2-12 and following flow diagram)",
         "https://aimg8.dlssyht.cn/u/2242536/ueditor/file/1122/2242536/1734689351127909.pdf#page=30 (Deqing Shangpin emergency plan, finishing line, annual materials and VOC balance)",
         "https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=916388&stockid=002679 (Fujian Jinsen forestry prospectus, p. 1-1-96, tapped resin context)",
         "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR2_WC_US, row 15)",
