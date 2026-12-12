@@ -19750,15 +19750,22 @@ its transport inventory open. The published amounts are retained.
 `SHIFT6m manufacturer specifications, dimensions and weight <https://shop.shift.eco/shift6m>`_,
 `Boliden Rönnskär, electronics recycling <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
 
-The SHIFT6m source and CLIC both record one kilogram of passive earpiece
-and speaker electronics and 27.93 kilograms of copper working for one
-microphone. The separate transport inventory records 288 tonne-kilometres
-per microphone. The Fairphone 1 study reports earpiece and speaker material
-in grams. It gives context for the first discrepancy but provides no dose
-for the submitted SHIFT6m process. The published values need confirmation
-of the mass, allocation and shipment bases. The passive component supplier
-also remains open.
+The SHIFT6m microphone inventory (4052) uses the Fairphone 1 speaker as
+a proxy for its copper-working input. The cited study gives 0.02793 g
+of copper per speaker. The archived exchange requests 27.93 kg. The
+conversion restores 0.00002793 kg and uses the existing UVEK copper-working
+service. The dose represents the source's speaker proxy. The separate
+one-kilogram passive electronics purchase still needs a sound mass and
+supplier.
+
+The single-microphone transport inventory (4231) records 288
+tonne-kilometres for Suzhou via Shanghai to Hangzhou. It gives no
+payload mass or batch size. The authors' separate grouped microphone
+and speaker shipment measures 0.111 tonne-kilometres per kilogram
+from Suzhou to Shanghai. The final assembly uses 1.77 g of that group.
+Those data leave the workload for the single microphone open.
 `SHIFT6m original inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
+`Joshi et al., Table 2, speaker copper <https://doi.org/10.1088/1755-1315/795/1/012028>`_,
 `Fairphone 1 assessment, Table 5 and accompanying text <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf>`_.
 
 The ten kilogram-labelled inputs in the SHIFT6m microphone (4194)

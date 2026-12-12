@@ -23,6 +23,52 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for metal working, average for copper product manufacturing",
+        "metal working, average for copper product manufacturing",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 27.93,
+      "corrected_amount": 2.793e-05,
+      "basis": "The SHIFT6m copper-working exchange cites Joshi et al. (2021) and identifies the Fairphone 1 speaker. Table 2 gives 0.02793 grams of copper for that speaker, or 0.00002793 kilograms. The archive instead requests 27.93 kilograms per component. Restore the original speaker proxy on the correct kilogram basis and keep the existing copper-working service. The source gives composition, not a measured process yield or a SHIFT6m microphone material assay. The other component inputs and transport remain separate.",
+      "evidence": [
+        "https://doi.org/10.1088/1755-1315/795/1/012028 (Table 2, speaker copper mass in grams)",
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (process 9dd8f82f-9269-4632-8c35-76c500e7b05b, copper-working exchange and citation)",
+        "https://zenodo.org/records/24278693 (CLIC record 4052, publication 6253, exchange 4)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4052,
+          "consumer_publication": 6253,
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "7343facbfc1e59428dcd71ad9236900b",
+            "identity": [
+              "microphone production",
+              "microphone",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 27.93,
+          "archived_comment": "Mapping disposition: exact. Source provider: market for metal working, average for copper product manufacturing | metal working, average for copper product manufacturing | GLO; target ecoinvent 3.12: market for metal working, average for copper product manufacturing | metal working, average for copper product manufacturing | GLO.",
+          "runtime_code_aliases": [
+            "clic-235b58f273814b70a1a55aa3d7f780fa"
+          ],
+          "supplier_identity": [
+            "market for metal working, average for copper product manufacturing",
+            "metal working, average for copper product manufacturing",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for urea",
         "urea",
         "RER",
@@ -19251,45 +19297,16 @@
             "source_version": "3.12"
           },
           "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 1
+          "archived_amount": 1,
+          "runtime_code_aliases": [
+            "clic-235b58f273814b70a1a55aa3d7f780fa"
+          ],
+          "archived_comment": "Mapping disposition: exact. Source provider: market for electronic component, passive, mobile, earpiece and speaker | electronic component, passive, mobile, earpiece and speaker | GLO; target ecoinvent 3.12: market for electronic component, passive, mobile, earpiece and speaker | electronic component, passive, mobile, earpiece and speaker | GLO."
         }
       ],
       "evidence": [
         "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m process 9dd8f82f-9269-4632-8c35-76c500e7b05b, passive electronics input)",
         "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf (Camera, Earpiece, Speaker and Vibrator, Table 5)",
-        "https://zenodo.org/records/24278693 (CLIC microphone production, publication 6253)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for metal working, average for copper product manufacturing",
-        "metal working, average for copper product manufacturing",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The author file and CLIC both assign 27.93 kilograms of copper working to one microphone. The author note attributes the input to the Fairphone speaker. Confirm the mass unit and whether the value is per part, per batch or per kilogram of processed copper. The archived exchange retains the author value.",
-      "links": [
-        {
-          "consumer_id": 4052,
-          "consumer_publication": 6253,
-          "exchange_index": 4,
-          "runtime_owner": {
-            "code": "7343facbfc1e59428dcd71ad9236900b",
-            "identity": [
-              "microphone production",
-              "microphone",
-              "GLO",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 27.93
-        }
-      ],
-      "evidence": [
-        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m process 9dd8f82f-9269-4632-8c35-76c500e7b05b, copper-working input)",
         "https://zenodo.org/records/24278693 (CLIC microphone production, publication 6253)"
       ]
     },
@@ -19301,7 +19318,7 @@
         "ton kilometer"
       ],
       "archived_amount_sign": 1,
-      "basis": "The author file and CLIC both assign 288 tonne-kilometres of lorry freight to a transport service for one microphone. Confirm the route distance, payload mass and reference number of microphones. Those inputs are needed to distinguish a shipment workload or a distance entry from the intended per-component tonne-kilometres.",
+      "basis": "The author file and CLIC assign 288 tonne-kilometres of lorry freight to one microphone. The source note names Suzhou through Shanghai to Hangzhou but gives no distance, payload mass or batch size. A different source process for the grouped microphone and speaker carries 0.111 tonne-kilometres per kilogram from Suzhou to Shanghai, and the final assembly uses 1.77 grams of that grouped product. Neither establishes the payload or workload for the single item sent on to Hangzhou. Keep the archived value open for confirmation.",
       "links": [
         {
           "consumer_id": 4231,
@@ -19318,12 +19335,17 @@
             "source_version": "3.12"
           },
           "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 288
+          "archived_amount": 288,
+          "runtime_code_aliases": [
+            "clic-b3aa605e36e743debc088200681a11be"
+          ],
+          "archived_comment": "Mapping disposition: proxy. Source provider: market for transport, freight, lorry 16-32 metric ton, EURO5 | transport, freight, lorry 16-32 metric ton, EURO5 | RoW; target ecoinvent 3.12: market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5 | transport, freight, lorry, 16-32 metric ton, diesel, EURO 5 | RoW."
         }
       ],
       "evidence": [
         "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m original transport of microphone process, lorry exchange)",
-        "https://zenodo.org/records/24278693 (CLIC transport of microphone, publication 6432)"
+        "https://zenodo.org/records/24278693 (CLIC transport of microphone, publication 6432)",
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (process 9ba9be4b-4718-4bba-87a0-1e229056d2fc, named route; process de458878-8443-4495-9a01-64b194e2fab0, separate grouped route and final assembly demand)"
       ]
     },
     {
