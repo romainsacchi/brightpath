@@ -7314,6 +7314,83 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for municipal solid waste",
+        "municipal solid waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Wickerts et al. send the carbon-rich first filter cake to waste treatment, using municipal solid waste as a modelling proxy. Their corrected supplement, Table S38, still uses that proxy after changing the table basis to one Li–S cell. The process description keeps sulfur recovery and recirculates the subsequent aluminium hydroxide precipitate. The archived 0.4 kg refers to the separate first cake. The sodium hydroxide experiment confirms lithium can remain in that cake, and the published full elemental assay is for a different leach. The composition, moisture and receiving treatment for the modeled cake are unverified. Preserve the recorded mass and keep the separate wastewater treatment.",
+      "links": [
+        {
+          "consumer_id": 1203,
+          "consumer_publication": 4347,
+          "exchange_index": 10,
+          "archived_database": null,
+          "archived_amount": -0.4,
+          "runtime_owner": {
+            "source_version": "3.9",
+            "code": "2ca6efc40e2eac708ff620b0f8d36d27",
+            "identity": [
+              "hydrometallurgical recycling, for LiS battery",
+              "ground lithium-sulfur cells",
+              "GLO",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-5e9c5e28629c4fa6b91e7925ca85767c"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1021/acssuschemeng.3c00141.s001 (section S3.13.5 and Table S38, per-kilogram recycling scenario)",
+        "https://doi.org/10.1021/acssuschemeng.4c01782.s001 (corrected Table S38, per-cell basis)",
+        "https://doi.org/10.3390/met10111513 (Figure 7b and Tables 7 and 10, separate leaching experiments)",
+        "https://zenodo.org/records/24278693 (record 1203, publication 4347, exchange 10)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for municipal solid waste",
+        "municipal solid waste",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The secondary aluminium ingot workbook reports 0.21 kg of mixed solid waste per kilogram of ingot, without composition or receiving treatment. Hong et al. estimate 0.20 kg of dross per kilogram of recycled aluminium for China in 2008 and describe historical disposal of that dross. The similarity in mass supports testing dross as a candidate. It does not identify this inventory's waste, its point in the metal recovery chain, or its treatment. The contemporary sector evidence separates metal-rich first skimmings from ash after recovery. Keep the recorded mass and verify the material and destination before applying a disposal proxy.",
+      "links": [
+        {
+          "consumer_id": 4377,
+          "consumer_publication": 6578,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.21,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0053",
+            "identity": [
+              "aluminium ingot production and refining",
+              "aluminium, ingot",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-876cc0f78e244af9bcdc1cd7d968add4"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR10_Al_CN_Recycling, row 24)",
+        "https://doi.org/10.1016/j.jclepro.2016.04.137 (underlying regional study, secondary aluminium process)",
+        "https://doi.org/10.1016/S1003-6326(09)60435-0 (section 1 and Figure 2, historic Chinese dross estimate and treatment)",
+        "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202605/W020260506599474825135.pdf#page=5 (dross and ash classes and generation rates)",
+        "https://zenodo.org/records/24278693 (record 4377, publication 6578, exchange 5)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for electronic component, passive, unspecified",
         "electronic component, passive, unspecified",
         "GLO",

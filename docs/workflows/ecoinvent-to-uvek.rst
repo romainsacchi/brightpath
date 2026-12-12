@@ -28222,9 +28222,11 @@ its carbon-rich filtration residue as municipal solid waste. The original
 study describes a filter cake from leached battery material and leaves
 the actual receiving treatment open. In the audited archive, the reference
 is one kilogram of ground cells treated. The reagent demands and 72 kg of
-wastewater match the recycling column in Table S38. The audit retains the
-archived wastewater quantity. The receiving treatment still needs to be
-identified for the battery-leaching effluent.
+wastewater match the recycling column in Table S38. The archived
+wastewater volume has its own approved proxy. The corrected Table S38
+expresses the process per cell and retains the same municipal waste
+proxy for the first filter cake. The study treats the separate aluminium
+hydroxide precipitate as recirculated within the process.
 `Wickerts et al., supporting information, section S3.13.5 and Table S38 <https://doi.org/10.1021/acssuschemeng.3c00141.s001>`_,
 `Published CLIC archive, record 1203 <https://zenodo.org/records/24278693>`_.
 
@@ -28235,7 +28237,9 @@ The published assay for a different, nitric-acid experiment reports
 and fluorine. Those figures identify a process residue whose composition
 depends on the leaching route. They give neither a characterization of
 the modeled cake nor its receiving treatment. The solid-waste link
-therefore remains open alongside the separate effluent question.
+therefore remains open in both the audit and Premise. The restriction
+is tied to the archived 0.4 kg cake exchange.
+`Wickerts et al., corrected Table S38 <https://doi.org/10.1021/acssuschemeng.4c01782.s001>`_,
 `Schwich et al., Figure 7b and Tables 7 and 10 <https://doi.org/10.3390/met10111513>`_.
 
 The lithium-nitrate inventory still needs a wastewater treatment supplier.
@@ -32739,17 +32743,20 @@ reports 0.12 kg of first skimmings and 0.008 kg of off-grade metal per
 kilogram of product. A Chinese environment ministry briefing gives
 0.08–0.09 kg of dross per kilogram of recycled liquid aluminium as an
 industry average. These comparisons leave 0.09–0.13 kg of the workbook's
-0.21 kg unassigned if their dross masses are applied. They also show
-why dross before metal recovery and the ash left after recovery need
-separate treatment models. The studies do not establish how much of
-either material is present in this inventory. The waste link stays open
-until its components and receiving routes can be identified.
+0.21 kg unassigned if their dross masses are applied. Hong et al. give
+an older Chinese estimate of 0.20 kg of dross per kilogram of secondary
+aluminium in 2008, close to the archived mass. Their estimate is for
+dross before recovery and covers the sector. The original 0.21 kg
+entry gives neither its dross content nor its treatment. The audit and
+Premise keep this exchange open until its components and receiving
+routes can be identified.
 `Lai et al., supplementary workbook, LCI_Review&Analysis_Details row 70 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
 `RAWCLIC aluminium workbook <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Zhang et al., Environmental footprint of aluminum production in China <https://www.sciencedirect.com/science/article/abs/pii/S0959652616304255>`_,
 `TianGong secondary aluminium inventory, underlying source and exchanges <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=8f37eec7-2a0c-4743-ad99-589055c5f7e3&version=00.01.005>`_,
 `International Aluminium Institute, section 7.2 and Figure 7-3 <https://international-aluminium.org/wp-content/uploads/2024/04/Global-Impacts-of-Aluminium-Flows-from-End-of-life-Buildings-in-China.pdf#page=52>`_,
-`Chinese environment ministry, dross and ash definitions and generation rates <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202605/W020260506599474825135.pdf#page=5>`_.
+`Chinese environment ministry, dross and ash definitions and generation rates <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202605/W020260506599474825135.pdf#page=5>`_,
+`Hong et al., section 1 and Figure 2, historical Chinese dross <https://doi.org/10.1016/S1003-6326(09)60435-0>`_.
 
 Reviewed European and rest-of-world refinery links preserve the
 kilograms of conventional diesel, kerosene, heating oil, naphtha, refinery
