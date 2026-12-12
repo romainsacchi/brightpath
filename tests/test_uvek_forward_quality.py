@@ -23934,6 +23934,43 @@ def test_chile_copper_coal_reuses_delivery_across_the_version_split():
     assert not blocked.succeeded and blocked.value is other
 
 
+def test_xinjiang_cobalt_coal_reuses_one_supply_after_the_version_split():
+    rule_ids = ("bp-ef1c280e44de25d7", "bp-29164e65cd34871f", "bp-5ede2be860ad337d")
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    owner_code = "rawclic-reviewed-0123"
+    purchases = []
+    for rule_id in rule_ids:
+        assert decisions[rule_id]["confidence"] == "medium"
+        (alternative,) = (
+            entry
+            for entry in uvek_quality.reviewed_native_alternatives(decisions[rule_id])
+            if entry["foregrounds"][0]["code"] == owner_code
+        )
+        (owner,) = alternative["foregrounds"]
+        purchases.append({**rule(rule_id)["source"], **alternative["exchange_match"], "type": "technosphere"})
+    fields = ("name", "reference product", "location", "unit")
+    identity = dict(zip(fields, owner["identity"], strict=True))
+    dataset = {
+        **identity,
+        "code": owner_code,
+        "exchanges": [{**identity, "type": "production", "amount": 1}, *purchases],
+    }
+    source = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
+    provider = PackageCatalogProvider()
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(source, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    linked = converted["exchanges"][1:]
+    assert sum(e["amount"] for e in linked) == pytest.approx(2.65)
+    assert {tuple(e[field] for field in fields) for e in linked} == {
+        ("Hard coal supply mix", "Hard coal supply mix", "CN", "kilogram")
+    }
+    unrelated = source.replace(data=[{**dataset, "code": "unreviewed-cobalt-supply"}])
+    blocked = execute_background_migration(unrelated, TARGET, provider, policy)
+    assert not blocked.succeeded and blocked.value is unrelated
+
+
 def test_hydraulic_sand_cannot_fall_back_to_the_swiss_joint_quarry():
     rejected = (
         "bp-56a42eaa19babe2c",

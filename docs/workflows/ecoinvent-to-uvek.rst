@@ -1352,6 +1352,22 @@ separate fuels and direct emissions from the foreground.
 `TianGong transcription, natural gas purchase <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`__,
 `IPCC, Table 1.2, net calorific values <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>`__.
 
+The same Xinjiang inventory buys 2.65 kg of hard coal per kilogram of
+cobalt sulfate. The TianGong reconstruction records the same mass. The
+published scenario comparison does not list this purchase separately.
+The ecoinvent version upgrade splits the one archived purchase into
+Japanese, Korean and rest-of-world suppliers. BrightPath maps all three
+shares to the native Chinese hard-coal supply mix and preserves the
+total mass. This supplies unburned coal. The mine and grade remain
+unspecified, and the native model uses national sourcing and freight.
+In the matched positive-input EF 3.1 screen, the substitution lowered
+climate change by 0.14%, water use by 0.47% and freshwater eutrophication
+by 37%. The screen excludes direct releases, waste and foreground links.
+`RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang <https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx>`_,
+`TianGong baseline, hard coal input <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
+`Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
+`UVEK solid fuels, Chinese supply mix <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=59>`_.
+
 Two other Xinjiang exchanges also need foreground clarification.
 The ammonia dose agrees with Zhang et al.'s rounded material balance,
 but TianGong identifies that same mass as 28% ammonia solution. Treating
