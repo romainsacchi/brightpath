@@ -344,6 +344,17 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
                 )
                 if corrected != -archived or target[3] != identity[3] or not (direct_treatment or negative_reference):
                     continue
+            elif review.get("restore_recovery_handoff") is True:
+                if not (
+                    archived > 0
+                    and corrected == -archived
+                    and link.get("archived_amount", review.get("archived_amount")) == archived
+                    and target[3] == identity[3] == "kilogram"
+                    and target[0] == f"{target[1]}, Recycled Content cut-off"
+                    and not exchange.get("formula")
+                    and exchange.get("uncertainty type", 0) in (0, 1)
+                ):
+                    continue
             elif archived * corrected <= 0:
                 continue
             scale_exchange(replacement, corrected / archived)

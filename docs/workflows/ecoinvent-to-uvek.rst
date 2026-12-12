@@ -21773,14 +21773,20 @@ delivery, or equipment. The change applies only to these two exchanges.
 `Chengde industrial assessment, Table 3.1-4 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102>`_,
 `Hebei cryogenic air-separation survey, Tables 2 and 3 <https://scjg.hebei.gov.cn/uploads/1/file/public/202205/20220511145042_owdxlnmlrk.pdf#page=13>`_.
 
-The iron scrap exchange in the same process is not covered.
-The workbook lists 0.95 kg of unsorted iron scrap as a purchase.
-The underlying study reports that quantity as recovered iron slag
-leaving pretreatment, while the workbook supplies vanadium slag
-separately. Keep the scrap row unchanged and blocked until its recovery
-or disposal route and allocation are confirmed.
+The same process lists a 0.95 kg purchase of unsorted iron scrap per
+kilogram of vanadium pentoxide. The source study reports that mass as
+recovered iron slag leaving pretreatment. The Chengde industrial
+assessment confirms that magnetically separated iron slag goes back to
+ironmaking, and lists the vanadium extraction tailings separately.
+BrightPath restores the outgoing sign and keeps the mass using the
+existing production-only ferrous scrap cut-off stock. This is a
+medium-confidence representation of the point where the residue leaves.
+It carries no avoided steel production or downstream treatment.
+The source does not identify the outgoing grade or the receiving plant.
+The vanadium slag input stays separate.
 `RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 11 and 36 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
-`Zhang et al., supporting Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_.
+`Zhang et al., supporting Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`Chengde industrial assessment, Table 3.1-31 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=145>`_.
 
 The same sub-molten-salt inventory (5006) has a separate positive
 20.53 kg generic inorganic chemical purchase per kilogram of vanadium

@@ -23,6 +23,54 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for iron scrap, unsorted",
+        "iron scrap, unsorted",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Medium confidence. Zhang et al. Table S4 lists 0.95 kg of recovered iron slag per kg of vanadium pentoxide as an output of pretreatment. The Chengde industrial assessments document magnetically separated iron slag returned to ironmaking and list leach tailings separately. Reverse the exact archived 0.95 kg purchase to represent this outgoing ferrous material with the existing production-only cut-off stock. The stock represents the point where the recovered material leaves. It assigns no avoided production, downstream recovery or disposal. The grade and exact destination of the source study stream are unspecified. Keep the vanadium slag input separate.",
+      "links": [
+        {
+          "consumer_id": 5006,
+          "consumer_publication": 7207,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0682",
+            "identity": [
+              "vanadium pentoxide production, through sub-molten salt in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.95,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-3c310851b70a4b0c8507514166a873d9"
+          ],
+          "supplier_identity": [
+            "iron scrap, unsorted, Recycled Content cut-off",
+            "iron scrap, unsorted",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Table S4)",
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten)",
+        "https://zenodo.org/records/24278693",
+        "https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=145 (Table 3.1-31, separate iron slag and downstream routing)",
+        "Existing exact 3.10 and 3.12 production-only unsorted ferrous scrap cut-off stock; BrightPath UVEK rule bp-679e09d6edfabf75."
+      ],
+      "restore_recovery_handoff": true,
+      "corrected_amount": -0.95
+    },
+    {
+      "archived_identity": [
         "market for lime, packed",
         "lime, packed",
         "Europe without Switzerland",
@@ -16301,40 +16349,6 @@
       "evidence": [
         "https://doi.org/10.1016/j.resconrec.2008.05.001 (Table 2)",
         "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR2_Mg_BR_Dolomite_Bolzano)",
-        "https://zenodo.org/records/24278693"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for iron scrap, unsorted",
-        "iron scrap, unsorted",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Zhang et al., Table S4 reports this quantity as recovered iron slag, an output in the pretreatment stage. The RAWCLIC workbook instead buys the same mass as unsorted iron scrap. Confirm the recovered output and its accounting boundary before choosing a UVEK representation.",
-      "links": [
-        {
-          "consumer_id": 5006,
-          "consumer_publication": 7207,
-          "exchange_index": 2,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0682",
-            "identity": [
-              "vanadium pentoxide production, through sub-molten salt in china",
-              "vanadium pentoxide",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.95
-        }
-      ],
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Table S4)",
-        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten)",
         "https://zenodo.org/records/24278693"
       ]
     },
