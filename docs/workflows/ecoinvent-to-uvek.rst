@@ -31579,15 +31579,37 @@ direct metal releases separately. The conversion preserves the purchased
 kilowatt hours and kilograms and expresses the wastewater volume as
 positive treatment demand. UVEK supplies its own grid, material delivery
 and conventional treatment assumptions. The workbook sends two masses
-to the same basic oxygen furnace slag market. The route supplement does
-not identify the furnace type or say which slag is recovered or disposed
-of. The native basic oxygen furnace slag is supplied as a product. The
-native landfill service is specified for slag from unalloyed electric
-steel. The refinery sludge label also needs confirmation of residue
-type, moisture and treatment. The native refinery sludge services model
-wet petroleum-refinery waste. These links remain open.
+to the same basic oxygen furnace slag market, 7.38 g and 193 g per kg
+of steel. The source selection workbook traces the German route to Liu
+et al. The route supplement leaves the furnace type unspecified and
+gives no destination for either slag stream. In 2023 the German industry
+reported 4.41 million tonnes of steel furnace slag across converter,
+electric and other furnaces. The destination totals group these slags
+together, with 3.25 million tonnes used, 0.71 million tonnes held in
+interim storage and 0.45 million tonnes sent to final deposit. These
+figures support screening a German routing mix but cannot assign the
+two separate exchanges. The native basic oxygen furnace slag supplies
+an allocated product. The native landfill service covers disposal only.
+The 8.81 g refinery sludge row also needs confirmation of residue type,
+moisture and treatment. The native refinery sludge services model wet
+petroleum-refinery waste. The audit and Premise flag the three exact
+rows and keep the archived amounts.
 `RAWCLIC iron workbook, PR8_CrudeSteel_DE rows 11, 13 and 16–30 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 `RAWCLIC production routes, German steel, ProductionRoutes_Details row 59 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_.
+`RAWCLIC source selection, LCI_Review&Analysis_Details row 189 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
+`Liu et al., country-level steel study <https://doi.org/10.1016/j.jclepro.2020.122239>`_,
+`FEhS 2024 report, Table 2 <https://fehs.de/wp-content/uploads/2025/07/FEhS-Institute-Report-2024.pdf#page=26>`_.
+
+The Chinese inventory (4589) explicitly uses a basic oxygen furnace.
+It records 180.82 g of outgoing slag per kilogram of steel and reports
+wastewater separately. The Chinese industry review describes utilization
+and disposal across the sector. It gives no split for the converter in
+the workbook. The audit and Premise flag the exact slag exchange until
+the receiving route can be represented, including any transfer for
+recovery, interim storage or landfill.
+`RAWCLIC iron workbook, PR4_CrudeSteel_CN rows 72 and 85–86 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Guo et al., steel slag in China <https://www.sciencedirect.com/science/article/pii/S0956053X18302691>`_,
+`FOEN iron and steel inventories, Table 12 <https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38>`_.
 
 The South Korean steel refining inventory (4606) uses native Korean
 low-voltage electricity for its published grid purchase. The native

@@ -7452,6 +7452,110 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for basic oxygen furnace slag",
+        "basic oxygen furnace slag",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The German steel workbook sends two separate slag masses to the same market. The route supplement traces the inventory to Liu et al. but does not identify a furnace subtype or assign either row to a receiving route. FEhS reports separate German production totals for converter, electric and other steel slags, with joint destination totals for recovery, interim storage and final deposit. Those totals cannot separate the two workbook streams or support full landfill. Preserve both exchanges until their residue types and receiving routes are identified.",
+      "links": [
+        {
+          "consumer_id": 4604,
+          "consumer_publication": 6805,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00738,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0280",
+            "identity": ["refining of steel", "steel", "DE", "kilogram"]
+          },
+          "runtime_code_aliases": ["clic-45ab2688770c4d49871d30945614a14a"]
+        },
+        {
+          "consumer_id": 4604,
+          "consumer_publication": 6805,
+          "exchange_index": 8,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.193,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0280",
+            "identity": ["refining of steel", "steel", "DE", "kilogram"]
+          },
+          "runtime_code_aliases": ["clic-45ab2688770c4d49871d30945614a14a"]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR8_CrudeSteel_DE rows 16–17)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details row 189)",
+        "https://doi.org/10.1016/j.jclepro.2020.122239 (cross-country steel study)",
+        "https://fehs.de/wp-content/uploads/2025/07/FEhS-Institute-Report-2024.pdf#page=26 (Table 2, German steel-furnace slag production and destinations)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refinery sludge",
+        "refinery sludge",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The German steel-refining workbook records this separately from its slag, liquid effluent and direct emissions. It gives no process origin, composition, water fraction or treatment for the sludge. The native wet petroleum-refinery sludge services require that waste type, while the native steel services distinguish converter wastes, pig-iron sludge and rolling sludge. Preserve the archived exchange until its residue and treatment basis are confirmed.",
+      "links": [
+        {
+          "consumer_id": 4604,
+          "consumer_publication": 6805,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00881,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0280",
+            "identity": ["refining of steel", "steel", "DE", "kilogram"]
+          },
+          "runtime_code_aliases": ["clic-45ab2688770c4d49871d30945614a14a"]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR8_CrudeSteel_DE rows 16–20)",
+        "https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=6 (distinct steel waste models)",
+        "https://www.doka.ch/13_I_WasteTreatmentGeneral.pdf (section 4.10.2, petroleum-refinery sludge)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for basic oxygen furnace slag",
+        "basic oxygen furnace slag",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The Chinese workbook explicitly identifies a basic oxygen furnace and records its outgoing slag separately from wastewater. The Chinese steel-slag review reports industry-wide utilization and disposal, without a split or destination for this converter. The native slag product supplies an allocated co-product, and the landfill service covers only the disposal branch. Preserve the archived exchange pending a receiving model with evidence for recovery, storage or final disposal.",
+      "links": [
+        {
+          "consumer_id": 4589,
+          "consumer_publication": 6790,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.18082,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0265",
+            "identity": ["refining of steel through basic oxygen furnace in china", "steel", "CN", "kilogram"]
+          },
+          "runtime_code_aliases": ["clic-bc9c64023e5c40518c0c23fdc9dc55e2"]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR4_CrudeSteel_CN rows 72 and 85–86)",
+        "https://www.sciencedirect.com/science/article/pii/S0956053X18302691 (Guo et al., Chinese steel slag routing)",
+        "https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38 (Table 12, different slag and landfill identities)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for N-methyl-2-pyrrolidone",
         "N-methyl-2-pyrrolidone",
         "GLO",
