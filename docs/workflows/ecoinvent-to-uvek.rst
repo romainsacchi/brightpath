@@ -20089,14 +20089,34 @@ native Swiss supplier models dry, ground limestone as a technical calcium
 carbonate proxy at the plant gate. The study does not specify a purity,
 particle size, packaging or a particular supplier. The correction does not
 add casting emissions or replace the separately recorded sodium borate.
-That borate purchase remains blocked. The native US plant-gate inventory
-does not represent delivery to Colombia, while the ecoinvent global
-market includes substantial ocean freight. The study does not identify
-the purchased borate grade or the delivery route.
-Colombian import data distinguish anhydrous and hydrated borax and list
-several suppliers. They do not identify what this mine bought.
+The borate purchase is about 75 kg per kg of gold. Cano's thesis
+identifies borax for casting. In 2016 Colombia imported about 8,210
+tonnes of hydrated borax, mainly from the US and Turkey, and 16.5 tonnes
+of anhydrous borax. The comparison supports a hydrated borax supply
+scenario while leaving the mine's grade and origin unverified.
+
+The native US sodium borates inventory covers extraction and crushing.
+Adding freight alone would still leave out refining of the casting flux.
+The separate native anhydrous powder has a different product basis.
+The Turkish Court of Accounts reports 1.66 kg of steam, 0.09133 kWh of
+electricity and about 2.64 kg of crushed ore per kg of pentahydrate at
+Kırka Penta-I in 2016. The line takes crushed ore directly, so adding
+concentration as a separate stage would count processing twice.
+A published inventory models a different route through concentrate and
+reports 5 kg of steam per kg of pentahydrate. Its table and supporting
+calculation disagree on the ore required per kg of concentrate. The
+reports still give no line-specific fresh-water balance. The audit and
+Premise keep the exchange open pending a defensible model for refining
+and delivery.
 `RAWCLIC alluvial gold workbook, PR9 reagent and casting rows <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
-`Cano-Londoño et al., alluvial inventory in Table 1 and section 2.2 <https://doi.org/10.1007/s11367-023-02141-5>`_.
+`Cano-Londoño et al., alluvial inventory in Table 1 and section 2.2 <https://doi.org/10.1007/s11367-023-02141-5>`_,
+`Cano, thesis section 1.3.3 and Table 1-2 <https://redcol.minciencias.gov.co/Record/UNACIONAL2_54b164e1cc986638ed392ee3160386e0>`_,
+`World Bank WITS, Colombia 2016 hydrated borax <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2016/tradeflow/Imports/partner/ALL/product/284019>`_,
+`World Bank WITS, Colombia 2016 anhydrous borax <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2016/tradeflow/Imports/partner/ALL/product/284011>`_,
+`Legacy borates inventory, Figure 16.1, extraction and crushing <https://db.ecoinvent.org/reports/08_Chemicals.pdf>`_,
+`Türkbay et al., Table S2 and calculations g–k <https://www.mdpi.com/article/10.3390/su14031787/s1>`_,
+`Turkish Court of Accounts, 2016 Eti Maden report, Table 24 <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=122>`_,
+`Turkish Court of Accounts, Kırka shared water and steam system <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=138>`_,
 `KFN, dry ground calcium carbonate technical data <https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf>`_.
 
 The study uses propane for drying and ferrous-mineral separation. Its
@@ -20969,11 +20989,17 @@ each step while retaining the separate hydrated lime and limestone.
 In the Taranto sinter inventory (4597), the prepared iron scrap dose
 matches the 17,758 tonnes of iron residues divided by the sinter
 output in Figure 3. The figure lists blast-furnace sludge separately.
-The source gives no origin or preparation step for the iron residues.
-The European scrap-yard approval therefore stays out of scope for
-this exchange.
+The study assumes that production residues circulate within the mill.
+The permit records onsite recovery, and the inspection also describes
+mill scale from external sites being stockpiled and sent to sintering
+or briquetting. The records give neither the share of each source in
+the 17,758-tonne charge nor its preparation boundary. The audit and
+runtime keep this exchange open. A local stock alone would assume that
+the full charge was already available onsite.
 `Renzulli et al., sinter balance, Figure 3 <https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g003-1024.png>`_,
-`RAWCLIC iron workbook, PR6_Steel_IT row 13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+`RAWCLIC iron workbook, PR6_Steel_IT row 13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Italian environment ministry, Taranto procedure 469 <https://va.mite.gov.it/en-GB/Oggetti/Info/1907>`_,
+`Taranto inspection, external mill scale at sintering <https://www.questionegiustizia.it/doc/trib_taranto_ilva_gip_decreto_sequestro_preventivo_lug_2012.pdf#page=57>`_.
 
 In the Taranto blast-furnace inventory (4598), the row labelled
 unsaturated polyester resin has the exact mass of fossil pulverised
@@ -24026,23 +24052,72 @@ For the separate copper concentrate inventory (4511), Zhang et al.'s
 Table S1 identifies two inputs that the RAWCLIC worksheet labels as
 generic chemicals. Scaling the source table to the worksheet's sodium
 hydroxide dose reproduces both their recorded masses. The organic input
-is a flotation foaming agent. The other is listed as PAC beside a
-separate PAM purchase. The inorganic category and treatment context
-point to polyaluminium chloride, but the table does not expand PAC.
-The generic inorganic approval has been removed for this record. No
-native UVEK 2025 polyaluminium chloride supplier was identified. The
-PAC identity and concentration and the composition of the foaming
-agent are still open.
+is a flotation frother. The original dose is about 39.5 g per tonne of
+ore. Two comparable Anhui copper studies use 50 and 60 g per tonne of
+No. 2 oil. A published mine report distinguishes pine-derived and other
+chemical products sold as No. 2 oil. The Ji'an production balance blends
+two unnamed oils in equal parts. These records make No. 2 oil plausible
+but leave the purchased formulation and its production route unverified.
+The audit and Premise flag the exact exchange. This decision also keeps
+the frother separate from the xanthate and coagulant.
+`Zhang et al., Table S1, ore and frother amounts <https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx>`_,
+`Anhui high-sulfur copper ore, section 2.5 <https://castjournals.cast.org.cn/joweb/kygczz/CN/1241081040958190178>`_,
+`Tongling copper ore, No. 2 oil dose <https://patents.google.com/patent/CN117160668A/zh>`_,
+`Luanchuan mine, Table 5-2, No. 2 oil types <https://oss.ly.gov.cn/lyssthjj/upload/File/20231031/6383436859444743547181936.pdf#page=11>`_,
+`Ji'an production assessment, Table 2.6.1.4-1 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=48>`_.
+
+The other exchange is listed as PAC beside a separate PAM purchase.
+Chinese mining assessments identify the two as polyaluminium chloride
+and polyacrylamide and use the pair to treat mine or beneficiation water.
+The conversion reuses the existing European plant-gate model for an
+18% alumina-equivalent polyaluminium chloride solution. It keeps
+0.1634 g of recorded coagulant per kg of concentrate. The medium-confidence
+approval covers this purchase only. The grade and liquid or powder
+form remain unknown. An Anhui manufacturer documents both forms and
+uses bauxite and calcium aluminate, whereas the helper uses aluminium
+hydroxide. The mapping leaves the separate PAM dose and water treatment
+as recorded.
+
+At this dose, the test cases for 8% liquid and 28–30% dried coagulant
+change the 18% solution result by up to 4.6% of the screened ozone
+depletion score and less than 0.32% of the score in each other EF 3.1
+category. The comparison covers 29 matched upstream suppliers and uses
+published dryer fuel as a sensitivity case. It excludes direct foreground
+emissions and two unmatched inputs, so it does not give a full copper
+concentrate score.
 `Zhang et al., supplementary Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx>`_,
-`RAWCLIC copper workbook, PR16_Cu_CN_Pyro rows 11–19 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC copper workbook, PR16_Cu_CN_Pyro rows 11–19 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
+`Dongguashan copper flotation, Example 1 <https://patentimages.storage.googleapis.com/f1/fe/85/5327c451664040/CN106170343B.pdf#page=5>`_,
+`Baoshan copper-zinc assessment, beneficiation wastewater treatment <https://sthjt.gxzf.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/hjyxslgk/P020250106635932583093.pdf#page=64>`_,
+`Chinese mine assessment, PAC and PAM in coagulation <https://sthjj.quanzhou.gov.cn/hjgl/hbsp/hpslqkgk/202610/P020261014648381361426.pdf#page=95>`_,
+`Anhui Shihua assessment, liquid and dried products <https://www.huoqiu.gov.cn/group3/M00/6D/EF/wKgSG2Z6GkqAExIyADIH2fdmaTY813.pdf#page=50>`_,
+`Guangdong plant assessment, drying fuel intensity <https://gdee.gd.gov.cn/attachment/0/364/364197/2383274.PDF#page=184>`_.
+
+The same Anhui copper concentrate inventory (4511) uses the existing
+sodium ethyl xanthate helper for its flotation collector. Zhang et al.
+report a generic xanthate. The RAWCLIC workbook selects the sodium ethyl
+salt, and the Dongguashan example documents ethyl xanthate in Anhui
+chalcopyrite flotation. A separate Chinese example identifies the
+sodium salt. The medium-confidence approval retains the published
+0.618 g per kg of concentrate on the workbook's active-equivalent basis.
+The helper represents manufacture and delivery as a South African
+liquid supply. The actual supplier, purchased form and salt remain unknown.
+The archived xanthate, caustic soda, hydrated lime and foaming-agent
+amounts all use about 20.7% of the amounts in Table S1 on its stated
+concentrate basis. The reason for this common scaling merits a separate
+CLIC review.
+`Zhang et al., Table S1 and functional unit <https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx>`_,
+`RAWCLIC copper workbook, PR16_Cu_CN_Pyro row 14 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
+`Dongguashan copper flotation, Example 1 <https://patentimages.storage.googleapis.com/f1/fe/85/5327c451664040/CN106170343B.pdf#page=5>`_,
+`Chinese chalcopyrite flotation, experimental materials <https://www.sciencedirect.com/science/article/pii/S0927775724015206>`_.
 
 The Shenmei industrial PAC assessment reports a liquid coagulant and
 separates the material balance from the drinking-water grade. The
 industrial recipe uses bauxite and calcium aluminate. Its batch material
 balance is not a reference for a kilogram of dry active coagulant, and
 the reported number of batches and annual production do not agree. The
-CLIC source gives no PAC assay or grade. Keep this as a production
-candidate and do not substitute its liquid mass directly.
+CLIC source gives no PAC assay or grade. The Shenmei design remains a
+candidate if the purchased product can be confirmed.
 `Shenmei assessment, section 3.2.7.3 and industrial PAC material balance <https://www.cangzhoushengli.com/upLoad/news/month_2204/202204291254371197.pdf#page=8>`_.
 
 The three RAWCLIC ferrochromium furnace variants (4434, 4437 and 4440)

@@ -6827,6 +6827,88 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for sodium borates",
+        "sodium borates",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original inventory reports purchased borax as a casting flux. The native US sodium borates inventory covers mining and crushing, and the separate native anhydrous powder represents a different grade. Colombian trade data support hydrated borax imports from the US and Turkey without identifying the mine's grade or supplier. A published hydrate inventory gives inconsistent ore-to-concentrate quantities. The Kırka plant audit gives measured pentahydrate steam and electricity but no line-specific fresh-water balance. Add grade-appropriate refining and delivered freight before approving this exact purchase.",
+      "links": [
+        {
+          "consumer_id": 4537,
+          "consumer_publication": 6738,
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0213",
+            "identity": [
+              "mining, concentration, production and refining of gold, alluvial",
+              "gold, refined",
+              "CO",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-1db805fcd1be4336a0b3bf918858255d"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 75.04375299360238,
+          "archived_comment": null
+        }
+      ],
+      "evidence": [
+        "https://redcol.minciencias.gov.co/Record/UNACIONAL2_54b164e1cc986638ed392ee3160386e0 (Cano, section 1.3.3 and Table 1-2, borax flux)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial row 19)",
+        "https://db.ecoinvent.org/reports/08_Chemicals.pdf (section 16.4 and Figure 16.1, mining and crushing boundary for the legacy sodium borates model)",
+        "https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2016/tradeflow/Imports/partner/ALL/product/284019 (Colombian imports of non-anhydrous borax by origin)",
+        "https://www.mdpi.com/article/10.3390/su14031787/s1 (Türkbay et al., Table S2 and calculations g–k, grade-specific refining and conflicting concentration basis)",
+        "https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=122 (Court of Accounts, Table 24, Kırka Penta-I input and output measurements)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Zhang et al. report a flotation frother without naming the formulation. The amount ratio in Table S1 gives about 39.5 g per tonne of ore. Anhui copper examples use No. 2 oil at comparable doses. A published mining inventory distinguishes two different products sold as No. 2 oil, and a reagent manufacturer describes blending two inputs without identifying them. The dose does not identify the purchased product. Verify the formulation and its manufacturing inventory before applying a supplier.",
+      "links": [
+        {
+          "consumer_id": 4511,
+          "consumer_publication": 6712,
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0187",
+            "identity": [
+              "mining and concentration of copper concentrate, in china",
+              "copper concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-911e59d47fcc41b6b760acbbc62350d8"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0001805500634510418,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR16_Cu_CN_Pyro / row 13."
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx (Zhang et al., Table S1, ore and foaming-agent quantities)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR16_Cu_CN_Pyro row 13)",
+        "https://castjournals.cast.org.cn/joweb/kygczz/CN/1241081040958190178 (section 2.5, 60 g of No. 2 oil per tonne of Anhui copper ore)",
+        "https://patents.google.com/patent/CN117160668A/zh (Tongling copper ore example, 50 g of No. 2 oil per tonne)",
+        "https://oss.ly.gov.cn/lyssthjj/upload/File/20231031/6383436859444743547181936.pdf#page=11 (Table 5-2, two products sold as No. 2 flotation oil)",
+        "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=48 (Table 2.6.1.4-1, blending without specified feedstock identities)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for hard coal",
         "hard coal",
         "CN",
@@ -13524,10 +13606,12 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Figure 3 identifies this mass as iron residues in the sinter plant and lists blast furnace sludge separately. Confirm the residue's origin, processing and allocation boundary before treating it as purchased prepared scrap.",
+      "basis": "Figure 3 identifies this mass as iron residues and lists blast furnace sludge separately. The study assumes that production residues circulate internally. The permit and inspection records also document external iron-bearing residues fed to Taranto sintering. The internal and external shares and the preparation assigned to this specific row are unknown. Keep the exchange open until the source or preparation boundary is established.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 13)",
-        "https://doi.org/10.3390/su8080719 (Figure 3, iron residues and blast furnace sludge)"
+        "https://doi.org/10.3390/su8080719 (Section 3.1 and Figure 3, production residue recycling and sinter inputs)",
+        "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 469, onsite thermal recovery)",
+        "https://www.questionegiustizia.it/doc/trib_taranto_ilva_gip_decreto_sequestro_preventivo_lug_2012.pdf#page=57 (external mill scale storage, preparation and routing at Taranto)"
       ],
       "links": [
         {
@@ -13544,8 +13628,12 @@
             ],
             "source_version": "3.10"
           },
+          "runtime_code_aliases": [
+            "clic-d5daeb8663774702a594340aaf9d306a"
+          ],
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.01527186289551356
+          "archived_amount": 0.01527186289551356,
+          "archived_comment": null
         }
       ]
     },
@@ -15680,8 +15768,12 @@
             ],
             "source_version": "3.10"
           },
+          "runtime_code_aliases": [
+            "clic-d5daeb8663774702a594340aaf9d306a"
+          ],
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.04261037227638305
+          "archived_amount": 0.04261037227638305,
+          "archived_comment": null
         },
         {
           "consumer_id": 4598,

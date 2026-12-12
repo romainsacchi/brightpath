@@ -159,11 +159,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "toxicity difference that does not come from collection freight. Establish the dust moisture and "
         "regional leaching basis before extending the landfill approval."
     ),
-    ("bp-cc620f28c2eab956", 4511): (
-        "Zhang et al. Table S1 identifies the generic organic purchase as a flotation foaming agent. "
-        "The archived dose matches the source table. The average organic chemical basket does not specify "
-        "a frother formulation or active basis. Identify a representative flotation frother before replacing it."
-    ),
     ("bp-cc620f28c2eab956", 4512): (
         "The TianGong transcription of the Zhang et al. copper inventory identifies two separate inputs, "
         "gelatin and thiourea. Both doses match the RAWCLIC rows under the same scaling as hydrated lime, "
@@ -172,11 +167,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "incineration, whereas the Ningxia design uses gas treatment and sends filter solids to cement. "
         "The EU gelatin energy and wastewater ranges apply to pig-skin feed, not to dry gelatin output. "
         "Keep the two doses separate and require consistent reagent-specific inventories."
-    ),
-    ("bp-1d21220403ae07ee", 4511): (
-        "Zhang et al. Table S1 lists PAC beside separate polyacrylamide. The matching RAWCLIC row uses "
-        "a generic inorganic chemical basket. PAC likely refers to a polyaluminium chloride coagulant here. "
-        "Confirm the abbreviation, grade and reference concentration before mapping it."
     ),
     ("bp-6046387e041ea5c2", 4521): (
         "Chen et al. Table 1 specifies xanthate without a salt, chain length or commercial grade. "

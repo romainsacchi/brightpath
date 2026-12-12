@@ -263,9 +263,9 @@ def test_runtime_foreground_alias_reuses_only_the_exact_approved_exchange(rule_i
     assert not validator({**decision, kind: [bad]})
 
 
-def test_chinese_copper_pac_does_not_use_generic_inorganic_approval():
+def test_chinese_copper_pac_uses_the_coagulant_only_for_the_reviewed_purchase():
     rule_id = "bp-1d21220403ae07ee"
-    assert "Table S1 lists PAC" in audit.CLIC_24278693_REUSE_EXCLUSIONS[(rule_id, 4511)]
+    recipe_id = "clic-ronnskar-polyaluminium-chloride-solution"
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
     mapping = next(rule for rule in resource["replace"] if rule["id"] == rule_id)
@@ -277,11 +277,30 @@ def test_chinese_copper_pac_does_not_use_generic_inorganic_approval():
         "unit": "kilogram",
         "code": "rawclic-reviewed-0187",
     }
-    purchase = {**mapping["source"], "type": "technosphere", "amount": 0.0001633843644058682}
-    owner["exchanges"] = [purchase]
+    purchase = {
+        **mapping["source"],
+        "type": "technosphere",
+        "amount": 0.0001633843644058682,
+        "comment": (
+            "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. "
+            "Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR16_Cu_CN_Pyro / row 18."
+        ),
+    }
+    owner["exchanges"] = [{**owner, "type": "production", "amount": 1}, purchase]
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    document = audit.document([owner], context)
+    result = audit.execute_background_migration(document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert result.succeeded
+    converted, *helpers = result.value.data
+    (helper,) = [row for row in helpers if row["brightpath_conversion"]["recipe_id"] == recipe_id]
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert converted["exchanges"][1]["amount"] == purchase["amount"]
+    assert document.data == [owner]
 
-    assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=purchase) == (
+    other = {**purchase, "amount": 2 * purchase["amount"]}
+    changed = {**owner, "exchanges": [other]}
+    assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=changed, exchange=other) == (
         audit.OUTSIDE_FOREGROUND_SCOPE,
         rule_id,
     )
@@ -4418,7 +4437,14 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 (5032, 7233),
             ]
         ],
+        (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
+        (
+            4537,
+            6738,
+            [5, 9, 10],
+            ["organic load carried by domestic wastewater", "wastewater-treatment coagulant", "ore-to-concentrate"],
+        ),
         (4541, 6742, [10], ["Confirm the exact stage"]),
         (4925, 7126, [10], ["Confirm the exact stage"]),
         (4940, 7141, [10], ["Confirm the exact stage"]),
@@ -4459,6 +4485,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [2, 3, 5],
             ["800 kPa supply", "liquid water density", "product-to-purchase transposition"],
         ),
+        (4597, 6798, [2, 4], ["combined flux and lime charge", "external iron-bearing residues"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
         (4629, 6830, [6], ["equipment quantity before relinking"]),
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
@@ -4570,18 +4597,27 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4591, 4625, 4727, 5003}:
+    if consumer_id in {4194, 4276, 4511, 4537, 4591, 4597, 4625, 4727, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
+            4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
+            4537: "clic-1db805fcd1be4336a0b3bf918858255d",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
+            4597: "clic-d5daeb8663774702a594340aaf9d306a",
             4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
             4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
             5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
         }[consumer_id]
         runtime = {**data[0], "code": alias}
-        assert len(reviewed_clic_exchange_blockers([runtime], source)) == len(rows)
-        for exchange in exchanges:
+        alias_exchanges = [
+            exchange
+            for exchange, (_, _, link) in zip(exchanges, rows, strict=True)
+            if alias in link.get("runtime_code_aliases", ())
+        ]
+        assert len(alias_exchanges) == (1 if consumer_id == 4537 else len(rows))
+        assert len(reviewed_clic_exchange_blockers([runtime], source)) == len(alias_exchanges)
+        for exchange in alias_exchanges:
             for changed in ({**exchange, "amount": exchange["amount"] / 2}, {**exchange, "comment": "Revised basis"}):
                 assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [changed]}], source)
     if consumer_id == 4591:
@@ -5833,19 +5869,18 @@ def test_fankou_flotation_keeps_ethyl_and_butyl_suppliers_separate():
         ) == ("outside_foreground_scope", rule_id)
 
 
-def test_jiangxi_lead_retains_the_xanthate_proxy_without_approving_the_zinc_row():
+@pytest.mark.parametrize(
+    "code,amount",
+    [("rawclic-reviewed-0294", 0.01 / 1500), ("rawclic-reviewed-0187", 0.0006183787969285395)],
+)
+def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(code, amount):
     rule_id = "bp-6046387e041ea5c2"
     decisions = audit.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
-    (scope,) = [
-        row
-        for row in audit.reviewed_recipe_alternatives(decision)
-        if row["foregrounds"][0]["code"] == "rawclic-reviewed-0294"
-    ]
+    (scope,) = [row for row in audit.reviewed_recipe_alternatives(decision) if row["foregrounds"][0]["code"] == code]
     (owner,) = scope["foregrounds"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     source = tuple(decision["witnesses"]["source"]["identity"])
-    amount = 0.01 / 1500
     exchange = {**dict(zip(audit.FIELDS, source, strict=True)), "amount": amount, "type": "technosphere"}
     assert scope["exchange_match"]["amount"] == amount
     if scope["exchange_match"]["comment"] is not None:
