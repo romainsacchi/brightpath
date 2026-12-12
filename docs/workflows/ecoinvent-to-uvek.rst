@@ -19677,6 +19677,16 @@ and whether it includes water or recirculated liquor.
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
 
+The Colombian inventory also keeps its 16.089 kg of polyacrylamide
+per kilogram of gold for tailings settling. Gramalote's Colombian gold
+tailings tests support the use of an anionic polymer for that function.
+Reuse the existing dry anionic powder helper as a plant-gate supply
+proxy. The original mine does not specify an assay, polymer grade or
+delivery route. The conversion keeps the dose and separate tailings
+treatment unchanged.
+`Cano-Londoño et al., tailings pond flocculant in Appendix A <https://www.mdpi.com/1996-1073/18/13/3247>`_,
+`Gramalote technical report, section 13.3.14, thickening testwork <https://s204.q4cdn.com/324791784/files/doc_downloads/2025/10/20/Gramalote-Technical-Report.pdf#page=144>`_.
+
 The same open-pit inventory's kerosene purchase uses the existing
 European UVEK regional-storage supply. It represents the purchased
 petroleum product and includes refining, storage, distribution and
@@ -19781,18 +19791,20 @@ buys chlorine today rather than a different disinfectant.
 `RAWCLIC gold workbook, PR10 rows 17 and 24 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__.
 
 The same Peruvian gold inventory keeps two separate polyacrylamide
-demands, one for acid-water treatment and one for conventional
-process-water treatment. Their mass ratio is 3.0733, which matches
-Ingwersen's original tables (922 and 300 tonnes), not the 922 and
-489 tonnes in the later summary. Do not combine the exchanges or
-adopt the later conventional-treatment amount. The original study
-uses an assumed dose and cites pulp-mill jar tests, which tested both
-anionic and cationic grades. Those tests do not identify a commercial
-product used at Yanacocha. The existing dry anionic tailings helper
-therefore does not cover either treatment exchange.
+demands, 9.6146 kg for acid-water treatment and 3.1284 kg for
+conventional excess process-water treatment per kilogram of gold. Their
+ratio matches Ingwersen's original balance. Later Yanacocha documents
+identify Superfloc A-110 in both treatment lines, and the supplier
+describes it as a dry anionic polyacrylamide. Reuse the existing powder
+helper on both recorded masses. The later documents support the grade
+choice without establishing the original formulation or supplier.
+The helper ends at the factory gate. The site's existing treatment
+exchanges retain the dilution and water-treatment boundary.
+`Yanacocha assessment, pp. 9-292–293 <https://proactivo.com.pe/wp-content/uploads/2021/09/131529_2021_91794_Capitulo9.7_Proyectodemodificacion_20210913.pdf#page=197>`_,
+`Villalobos and Grau, Yanacocha conventional excess-water treatment, Figure 5 <https://repositorio.upn.edu.pe/backend/api/core/bitstreams/9eef556a-fc8b-469a-8a18-0a29aa84a43b/content#page=26>`_,
+`Kemira Superfloc A-110 product sheet, sections 3 and 9 <https://files.dep.state.pa.us/water/wastewater%20management/EDMRPortalFiles/Chemical_Additives/MSDS/1969.pdf#page=2>`_,
 `Ingwersen dissertation, Tables B-10 and B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`_,
-`González-Campo et al., Table 1 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3>`_,
-`Wong et al., polyacrylamide tests for paper-mill effluent <https://doi.org/10.1016/j.jhazmat.2005.11.076>`_,
+`González-Campo et al., Table 1 <https://laccei.org/LACCEI2020-VirtualEdition/full_papers/FP577.pdf#page=3>`__,
 `RAWCLIC gold workbook, PR10 rows 13 and 20 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_.
 
 The Peruvian gold workbook (4539) labels three process-water inputs

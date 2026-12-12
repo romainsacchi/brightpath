@@ -21564,7 +21564,20 @@ def test_ronnskar_polyacrylamide_maps_only_the_twelve_reviewed_purchases():
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium"
     alternatives = uvek_quality.reviewed_recipe_alternatives(decision)
-    approvals = [a for a in alternatives if a["recipe_id"] == "clic-tailings-polyacrylamide-powder"]
+    ronnskar_codes = {
+        "rawclic-reviewed-0181",
+        "rawclic-reviewed-0308",
+        "rawclic-reviewed-0599",
+        "rawclic-reviewed-0620",
+        "rawclic-reviewed-0635",
+        "rawclic-reviewed-0708",
+    }
+    approvals = [
+        alternative
+        for alternative in alternatives
+        if alternative["recipe_id"] == "clic-tailings-polyacrylamide-powder"
+        and alternative["foregrounds"][0]["code"] in ronnskar_codes
+    ]
     assert len(approvals) == 12
     fields = ("name", "reference product", "location", "unit")
     by_owner = {}

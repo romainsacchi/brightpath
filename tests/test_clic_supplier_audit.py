@@ -5174,6 +5174,45 @@ def test_perovskite_and_yanacocha_separate_purchases_survive_the_hub_route(rule_
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_gold_flocculants_reuse_the_dry_polymer_and_keep_each_dose():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-656e502f8a1766b9"]
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    expected = {
+        "clic-46fdb4c1893e4f2ca38dcadd33f591e5": [16.08926492755344],
+        "clic-fa6db6a4da1d4aa394ff05a8c4101025": [9.61456282282866, 3.128382697232753],
+    }
+    owners = {}
+    for scope in audit.reviewed_recipe_alternatives(decision):
+        for code in scope.get("runtime_foreground_codes", {}).keys() & expected.keys():
+            (owner,) = scope["foregrounds"]
+            identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+            if code not in owners:
+                production = {**identity, "type": "production", "amount": 1}
+                owners[code] = {**identity, "code": code, "exchanges": [production]}
+            owners[code]["exchanges"].append({**source, "type": "technosphere", **scope["exchange_match"]})
+    assert owners.keys() == expected.keys()
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    doc = audit.document(list(owners.values()), context)
+    result = audit.execute_background_migration(doc, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    (helper,) = [
+        d
+        for d in result.value.data
+        if d.get("brightpath_conversion", {}).get("recipe_id") == "clic-tailings-polyacrylamide-powder"
+    ]
+    for dataset in result.value.data:
+        if dataset["code"] in expected:
+            purchases = [e for e in dataset["exchanges"] if e["type"] == "technosphere"]
+            assert [e["amount"] for e in purchases] == expected[dataset["code"]]
+            assert all(e["input"][1] == helper["code"] for e in purchases)
+
+    owner = next(iter(owners.values()))
+    unreviewed = audit.document([{**owner, "code": "unreviewed"}], context)
+    blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is unreviewed
+
+
 def test_australian_copper_restores_only_the_reviewed_ore_basis_purchases():
     from brightpath.background.clic_preparation import reviewed_exchange_edits
 
