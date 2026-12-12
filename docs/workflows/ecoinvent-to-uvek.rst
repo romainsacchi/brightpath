@@ -36892,6 +36892,33 @@ incinerator does not establish the fate of the cell's residues.
 `BAT4EVER workbook, 11.EoL rows 40–43, 56–59 and 72–75 <https://zenodo.org/records/12724732>`_,
 `BAT4EVER D6.2, Table 2-2 and section 11.1 <https://cordis.europa.eu/project/id/957225/results>`_.
 
+The pilot-cell workbook accounts for about 254 g of nickel, cobalt,
+manganese, copper and aluminium per kilogram of cells in its summary.
+In the baseline scenario, those five metals alone account for about
+23 g entering landfill and 18 g entering incineration per kilogram of
+spent cells. These are estimates of what enters treatment. Releases
+must be calculated separately. The electrolyte recipe imports
+1.501 kg of solvents, salt and additives per kilogram of finished
+electrolyte. After deducting the listed solvent waste, 0.482 kg of
+the chemical input is unaccounted for in those rows. The cell
+composition summary also counts both dimethyl carbonate and ethyl
+methyl carbonate under ethyl methyl carbonate. Use a finished-cell
+composition or a reconciled production balance for a disposal model.
+`BAT4EVER workbook, 9.Cell EU B7–B11 and B18–B19, and 6.Electrolyte B58–B60 and B68–B74 <https://zenodo.org/records/12724732>`_,
+`Chordia et al., electrolyte mixing inventory and linked suppliers <https://static-content.springer.com/esm/art:10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf#page=22>`_.
+
+UVEK has a separate process for the burdens common to hazardous-waste
+incineration. It can supply the plant operations in a helper if the
+cell-specific emissions, gas cleaning and residue treatment can be
+established independently. The nearest native battery-specific entry
+uses a mix of hydrometallurgical and pyrometallurgical recycling.
+Published battery heating experiments identify fluorine in decomposition
+products, but their recycling setup does not establish emissions after
+the controls at a hazardous-waste incinerator. The three foregrounds
+still stop on both disposal exchanges in the BrightPath audit and
+in Premise preparation.
+`Lombardo et al., thermal pretreatment of spent lithium-ion cells <https://research.chalmers.se/en/publication/516396>`_.
+
 The BAT4EVER spodumene routes to lithium hydroxide and lithium carbonate
 (CLIC 3871 and 3875) use a shared high-purity ground limestone helper.
 The workbook links to synthetic precipitated calcium carbonate, but the
