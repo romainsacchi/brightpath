@@ -25730,6 +25730,38 @@ per kg or use the observed feed mass loss as a carbon loss.
 `Quintão et al., industrial calciner data, section 2.1 <https://doi.org/10.3389/fceng.2025.1695423>`_,
 `Norwegian regulator, Fiskaa inspection, observation 2 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=2011&companyID=6262&documentID=16441&documentType=K&epslanguage=no#page=3>`_.
 
+Fiskaa's public returns for 2019–2023 pair 68,860 tonnes of site fossil
+CO₂ with 374,914 tonnes of mixed calcined carbon output. If all reported
+site CO₂ were assigned to calcining, that would give 0.138 kg of CO₂ per
+kilogram of the Bell Bay paste blend. This is a check on the scale of
+direct emissions. The site totals include petrol coke and other plant
+operations. Applying the published calciner's electricity use to the
+same years leaves 0.28–0.39 kWh of site power per kilogram of reported
+paste for mixing and all other shared duties combined.
+`Norwegian Environment Agency, Fiskaa fossil CO₂, electricity and production tables <https://www.norskeutslipp.no/no/Diverse/Virksomhet/?CompanyID=6262>`_.
+
+Aberpergwm in Wales is a documented anthracite supplier to Elkem. The
+Welsh greenhouse gas inventory reports 7,884 tonnes of methane from
+active underground mining in 2023. The Coal Authority reports 80,031
+tonnes of output from the one underground site in Neath Port Talbot
+that year. Dividing those figures gives about 98.5 kg of methane per
+tonne of reported coal output, about seven times the direct methane in
+the UVEK Western Europe hard-coal mine inventory. This is a screening
+ratio. The reporting basis for sold and washed coal and the historic
+Bell Bay supplier mix still need to be established before assigning a
+mine-specific value to the paste.
+`Energybuild interview on supplying Elkem <https://www.inkl.com/news/energybuild-on-a-less-carbon-intensive-future-for-its-welsh-coal>`_,
+`Welsh greenhouse gas inventory, category 1B1ai1 and Appendix 2 <https://naei.energysecurity.gov.uk/reports/greenhouse-gas-inventories-england-scotland-wales-northern-ireland-1990-2023>`_,
+`Coal Authority quarterly production returns, section 3.2 <https://www.gov.uk/government/statistics/coal-mining-production-and-manpower-returns-statistics-2023>`_.
+
+Statistics Norway recorded 512,000 tonnes of anthracite imports
+between 2004 and 2010. Russia accounted for 55% by mass, the United
+Kingdom for 18%, China for 12% and Belgium for 9%. These shares provide
+a historical supply scenario for a Norwegian paste producer. The
+reported trade origins do not identify Elkem's purchases or the mines
+behind those shipments.
+`Statistics Norway, table 08801, import quantity for commodity 27011100 <https://www.ssb.no/en/statbank/table/08801>`_.
+
 Elkem's Shizuishan plant report provides a separate commercial check on
 paste manufacture. Its specified mix contains 59.85% electrically
 calcined coal, 19.65% pitch, 9% petroleum coke and 11.5% anode scrap.
