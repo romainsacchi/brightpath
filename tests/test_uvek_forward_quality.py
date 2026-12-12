@@ -6578,23 +6578,46 @@ def test_titanium_pigment_freight_preserves_the_original_tonne_kilometres(code, 
     assert not execute_background_migration(changed_document, TARGET, provider, policy).succeeded
 
 
+_HAZARDOUS_INCINERATOR = "Disposal, hazardous waste, 25% water, to hazardous waste incineration"
+
+
 @pytest.mark.parametrize(
-    "code, amount",
-    [("rawclic-reviewed-0643", -4.94e-6), ("rawclic-reviewed-0646", -0.00014)],
-    ids=["sulfate-route", "chloride-route"],
+    "code, amount, target",
+    [
+        ("rawclic-reviewed-0643", -4.94e-6, "Disposal, hazardous waste, 0% water, to underground deposit"),
+        ("rawclic-reviewed-0646", -0.00014, "Disposal, hazardous waste, 0% water, to underground deposit"),
+        ("rawclic-reviewed-0407", -0.16, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0397", -0.002312405871878601, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0397", -0.02145271586089356, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0397", -0.07491279220580972, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0398", -0.001762976545666209, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0398", -0.01635553488405186, _HAZARDOUS_INCINERATOR),
+        ("rawclic-reviewed-0398", -0.0003094895979331171, _HAZARDOUS_INCINERATOR),
+    ],
+    ids=[
+        "titanium-sulfate",
+        "titanium-chloride",
+        "nickel-anode-plate",
+        "gfem-mining",
+        "gfem-matte",
+        "gfem-refining",
+        "lem-mining",
+        "lem-matte",
+        "lem-refining",
+    ],
 )
-def test_titanium_pigment_underground_waste_preserves_the_disposal_service(code, amount):
+def test_reviewed_hazardous_waste_uses_the_intended_disposal_service(code, amount, target):
     rule_id = "bp-aa056a9baa1ba455"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     assert decision["confidence"] == "medium"
-    (owner,) = [
-        owner
+    ((owner, exchange_match),) = [
+        (owner, alternative["exchange_match"])
         for alternative in uvek_quality.reviewed_native_alternatives(decision)
         for owner in alternative["foregrounds"]
-        if owner["code"] == code
+        if owner["code"] == code and alternative.get("exchange_match", {}).get("amount") == amount
     ]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    waste = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    waste = {**rule(rule_id)["source"], "type": "technosphere", **exchange_match}
     dataset = {**identity, "code": code, "exchanges": [{**identity, "type": "production", "amount": 1}, waste]}
     source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
     context = InventoryContext(FormatProfile("brightway_excel"), source)
@@ -6607,7 +6630,7 @@ def test_titanium_pigment_underground_waste_preserves_the_disposal_service(code,
     (converted,) = result.value.data
     assert len(converted["exchanges"]) == 2
     treatment = converted["exchanges"][1]
-    assert treatment["name"] == "Disposal, hazardous waste, 0% water, to underground deposit"
+    assert treatment["name"] == target
     assert treatment["amount"] == -amount
     assert document.data[0]["exchanges"][1] == waste
 
@@ -7611,8 +7634,12 @@ def test_anode_pastes_share_delivered_binder_and_preserve_exact_masses():
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
-def test_titanium_sponge_pitch_matches_the_archived_purchase():
-    rule_id = "bp-1a0b418e54436bb6"
+@pytest.mark.parametrize(
+    ("rule_id", "amount"),
+    [("bp-1a0b418e54436bb6", 0.279), ("bp-0281677fb9d20241", 0.05)],
+    ids=["titanium-sponge", "synthetic-graphite"],
+)
+def test_medium_temperature_pitch_matches_the_archived_purchase(rule_id, amount):
     recipe_id = "clic-medium-temperature-coal-tar-pitch"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     (approval,) = [
@@ -7634,7 +7661,7 @@ def test_titanium_sponge_pitch_matches_the_archived_purchase():
     assert result.succeeded, result.report.to_json()
     converted, helper = result.value.data
     link = converted["exchanges"][1]
-    assert link["amount"] == 0.279
+    assert link["amount"] == amount
     assert link["input"][1] == helper["code"]
     assert helper["reference product"] == "medium-temperature coal-tar pitch"
     assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
@@ -7642,6 +7669,42 @@ def test_titanium_sponge_pitch_matches_the_archived_purchase():
     blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
     assert not blocked.succeeded
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_synthetic_graphite_crucible_reuses_material_helpers_and_preserves_mass():
+    rule_id = "bp-a45f636175b4b6da"
+    recipe_id = "clic-synthetic-graphite-crucible"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        entry for entry in uvek_quality.reviewed_recipe_alternatives(decision) if entry["recipe_id"] == recipe_id
+    ]
+    owner = approval["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    foreground = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[foreground], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    by_recipe = {helper["brightpath_conversion"]["recipe_id"]: helper for helper in helpers}
+    crucible = by_recipe[recipe_id]
+    link = converted["exchanges"][1]
+    assert link["amount"] == 0.27 and link["input"][1] == crucible["code"]
+    purchases = {exchange["name"]: exchange for exchange in crucible["exchanges"] if exchange["type"] == "technosphere"}
+    blocks_per_crucible = 1.49 / 0.433
+    calcined_coke = by_recipe["clic-anode-grade-calcined-petroleum-coke"]
+    pitch = by_recipe["clic-medium-temperature-coal-tar-pitch"]
+    for supplier, amount in ((calcined_coke, 1.14), (pitch, 0.23)):
+        exchange = purchases[supplier["name"]]
+        assert all(exchange[field] == supplier[field] for field in identity)
+        assert exchange["amount"] == pytest.approx(amount * blocks_per_crucible)
+
+    changed = {**foreground, "exchanges": [production, {**purchase, "amount": 0.433}]}
+    assert not execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy).succeeded
 
 
 def test_bell_bay_furnaces_share_the_unbaked_paste_helper():
@@ -19755,6 +19818,53 @@ def test_titanium_and_silicon_purchases_share_the_finished_electrode_recipe():
     production, purchase = datasets[-1]["exchanges"]
     changed = {**datasets[-1], "exchanges": [production, {**purchase, "amount": purchase["amount"] * 2}]}
     assert not execute_background_migration(document.replace(data=[changed]), TARGET, provider, policy).succeeded
+
+
+def test_silicon_coal_tar_and_treatment_preserve_the_reviewed_quantities():
+    code = "rawclic-reviewed-0605"
+    decisions = uvek_quality.load_uvek_quality_review()["decisions"]
+    cases = (
+        ("bp-0d8a6f1f99941aa5", 2.142857142857143, "Hard coal supply mix", 2.142857142857143),
+        ("bp-0281677fb9d20241", 0.03428571428571429, "Tar, at coke plant", 0.03428571428571429),
+        ("bp-0281677fb9d20241", 0.5642857142857144, "Tar, at coke plant", 0.5642857142857144),
+        ("bp-3c10f9aaee8ffe42", -0.00217735, "Treatment, sewage, to wastewater treatment, class 1", 0.00217735),
+    )
+    exchanges = []
+    for rule_id, amount, _, _ in cases:
+        (review,) = [
+            alternative
+            for alternative in uvek_quality.reviewed_native_alternatives(decisions[rule_id])
+            if alternative["foregrounds"][0]["code"] == code and alternative["exchange_match"]["amount"] == amount
+        ]
+        identity = dict(
+            zip(("name", "reference product", "location", "unit"), review["foregrounds"][0]["identity"], strict=True)
+        )
+        exchanges.append(
+            {
+                **rule(rule_id)["source"],
+                "type": "technosphere",
+                "amount": amount,
+                "comment": review["exchange_match"]["comment"],
+            }
+        )
+
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": code, "exchanges": [production, *exchanges]}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    document = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider = PackageCatalogProvider()
+    policy = replace(MigrationPolicy.strict(), on_heuristic_mapping=PolicyAction.WARN)
+
+    result = execute_background_migration(document, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (silicon,) = result.value.data
+    assert [(exchange["name"], exchange["amount"]) for exchange in silicon["exchanges"][1:]] == [
+        (name, amount) for _, _, name, amount in cases
+    ]
+
+    mislabeled_tar = {**exchanges[1], "comment": exchanges[2]["comment"]}
+    changed = document.replace(data=[{**dataset, "exchanges": [production, mislabeled_tar]}])
+    assert not execute_background_migration(changed, TARGET, provider, policy).succeeded
 
 
 def test_aircraft_furnishing_foam_preserves_quantity_and_retardant_fraction():

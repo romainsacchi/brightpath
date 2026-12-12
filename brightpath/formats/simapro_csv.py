@@ -331,8 +331,8 @@ def _restore_local_activity_links(data, restored):
             key = (exchange["simapro name"], normalize_unit(exchange["unit"]))
             supplier = local.get(key)
             if supplier is not None and id(supplier) in restored:
-                for field in ("name", "reference product", "location"):
-                    exchange[field] = supplier[field]
+                for identity_field in ("name", "reference product", "location"):
+                    exchange[identity_field] = supplier[identity_field]
                 exchange["product"] = supplier["reference product"]
 
 
