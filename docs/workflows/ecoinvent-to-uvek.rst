@@ -31001,9 +31001,25 @@ to 95% would leave the meaning of the leakage entry unresolved.
 The linked lignite capture module assigns capture electricity to the
 host process and passes one kilogram to its transport and storage
 service. Its public record also flags a storage mass-normalisation
-question. Resolve the oil host's carbon balance and the storage basis
-together before selecting a UVEK supplier or building a helper.
+question. The 200 km pipeline link already includes 0.26 g of
+CO₂ loss per tonne-kilometre, the same factor as Wildbolz's
+transport model. The archived chain gives about 34 mg of pipeline
+leakage per net kWh of oil electricity, or about 44 mg at the full
+physical distance and mass. The host's separately reported 44.5 g
+equals the other 5% of the combustion estimate and is about 1,300
+times the archived pipeline loss. This supports treating the host
+entry as uncaptured combustion in a future balanced model.
+
+The pipeline's material inventory already carries an infrastructure
+coefficient consistent with 7.9 million tonnes per year for 30 years.
+The storage activity applies a separate project-to-dataset throughput
+ratio when calling that pipeline. Restoring the full tonne-kilometres
+without reviewing infrastructure and drilling on that basis would also
+change the allocated construction burdens. Resolve the oil host's
+carbon balance and the storage basis together before selecting a
+UVEK supplier or building a helper.
 `CARMA inventory workbook, oil power and capture rows 1913–1916 <https://github.com/polca/premise/blob/8a4085813b2a821db3eb741561aa612ad819ff76/premise/data/additional_inventories/lci-Carma-CCS.xlsx>`_,
+`Wildbolz, transport assumptions and leakage, sections 4.1.2 and 4.4.1.2 <https://www.doka.ch/CCSDiplomaWildbolz07.pdf#page=44>`_,
 `CLIC oil-generation proxy, archived purchases and capture annotation <https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`_,
 `CLIC capture module, energy allocation and storage notes <https://clic.psi.ch/datasets/carbon-dioxide-captured-from-lignite-oxy-pipeline-200km-storage-1000m/versions/1.0.1/>`_.
 
