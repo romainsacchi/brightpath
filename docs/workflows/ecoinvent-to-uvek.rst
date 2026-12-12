@@ -32261,6 +32261,41 @@ PTFE-stage releases in the aircraft workbooks into a monomer purchase.
 `Zhejiang Juhua, environmental assessment, Table 9.5-1 <https://www.zjshjkj.com/uploadfile/upfiles/202006081040195edda513ab0b3.pdf#page=192>`_,
 `Zibo Feiyuan, environmental assessment, Figure 3.3-1 and Tables 3.3-4 and 3.3-5 <https://epb.zibo.gov.cn/uploads/soft/170412/22-1F41210515I30.pdf#page=98>`_.
 
+The Dongyue design gives a separate monomer-unit balance. Per kilogram
+of monomer, it specifies 1.801 kg of HCFC-22, 5.88 kg of steam and
+0.260 cubic metres of natural gas for the steam superheaters. It also
+reports 0.128 litres of wash water for treatment and 54.37 g of liquid
+residues for incineration. The post-membrane gas stream includes a
+downstream polymer unit, so its full mass cannot be assigned to monomer
+production. The design reports 0.695 kg of active hydrochloric acid for
+sale and 0.0139 kg of hexafluoropropylene for internal use. Their shares
+of the production impacts still need review. Reported circulating
+cooling water is a service flow. The electricity bill covers the
+whole integrated project.
+
+In a partial UVEK-only screen of the Dongyue materials, steam and fuel,
+the climate score is 87.66 kg CO₂-equivalent per kilogram of monomer.
+Applying the 1.81–2.37 kWh/kg electricity range from the Dutch combined
+monomer plant gives 88.96–89.36 kg. Freshwater ecotoxicity in the same
+screen goes from 115.0 to 118.8–120.0 CTUe. The electricity range is
+a sensitivity, with Chinese grid electricity and European UVEK
+steam and chemical supplies used as proxies. The native HCFC-22 feed
+alone contributes 85.39 kg CO₂-equivalent, including 50.85 kg from
+its direct HFC-23 release. The Dutch study estimates 0.33–0.48 g of
+HFC-23 released at the HCFC-22 still per kilogram of HCFC-22
+produced, compared with 1.93 g/kg in the UVEK feedstock inventory.
+The Dutch study separately tracks HFC-23 transferred to the monomer
+plant. Its estimate for a single process stage cannot replace the
+complete UVEK release. For Dongyue, UNEP reports 4,244.93 tonnes of
+HFC-23 formed in 2018 and 4,244.88 tonnes incinerated. Subtracting
+those totals does not measure the incinerator's stack release or the
+facility's fugitive emissions. The screen excludes waste treatment and
+allocation to the recovered products. The helper remains open pending
+review of those stages and the feedstock emission assumptions.
+`Dongyue environmental assessment, Figure 3-6 and Tables 3-5, 3-8, 3-11, 3-19 to 3-21 and 3-51 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf#page=94>`_,
+`PBL and TNO, Dordrecht chemical cluster, Figure 2 and Tables 4 and 5 <https://publications.tno.nl/publication/34638336/yLRT2Q/rodriguez-2021-decarbonisation.pdf#page=21>`_,
+`UNEP Technology and Economic Assessment Panel, September 2023, Table 3.4 <https://ozone.unep.org/system/files/documents/TEAP-MCTOC-response-to-decision%20XXXIV7-report-september2023.pdf#page=30>`_.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
