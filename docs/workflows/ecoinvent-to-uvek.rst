@@ -13173,6 +13173,22 @@ acid output so it does not credit or count either twice.
 `Kuipers et al., Supplement S2, rows 59, 79 and 92–96 <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
 `BAT4EVER inventory workbook, 0.Cu rows 82 and 108 <https://zenodo.org/records/12724733>`_.
 
+The Kuipers flow diagram places the acid plant inside the copper system.
+Its reported input split scales to 0.614 kg of liquid sulfuric acid
+and 0.0184 kg of sulfur dioxide released per kilogram of blister
+copper. On the refining inventory's basis of 1.02 kg of blister
+copper per kilogram of refined copper, those quantities become
+0.626 kg of acid and 0.0188 kg of sulfur dioxide. These are gross
+values before coproduct allocation. The 0.228 kg of sulfuric acid
+reported as a refinery air release is a separate exchange that the
+BAT4EVER workbook retains. Kuipers uses economic allocation for
+coproducts. The BAT4EVER chain gives neither the recovered acid
+output nor the corresponding allocation. A future helper needs
+to account for that split before assigning the treatment burden.
+`Kuipers et al., section 2.1 <https://doi.org/10.1016/j.gloenvcha.2018.02.008>`_,
+`Kuipers et al., Supplements S1 and S2, acid plant and refining <https://ars.els-cdn.com/content/image/1-s2.0-S0959378017306556-mmc1.xlsx>`_,
+`BAT4EVER inventory workbook, 0.Cu rows 135–137 <https://zenodo.org/records/12724733>`_.
+
 The Chilean smelting inventory (3863) does restore two other supplies
 from the Kuipers study. The original wastewater exchange sends all
 0.00441 m³ to the Swiss unpolluted sewage service, class 3. The newer
