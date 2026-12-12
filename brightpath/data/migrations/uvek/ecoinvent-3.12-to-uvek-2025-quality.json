@@ -47905,16 +47905,24 @@
       }
     },
     "bp-0f9ee5b4b2da23d7": {
-      "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax straw","Flax culture, flax straw","FR","kilogram"],"inventory_sha256": "f41bbd77727086cf4a0162768843c59a66d8df1dbb689ebbbefb582503a40ee5","metadata_sha256": "23d1107d17e16210d63a0ebcc378a92fbab033ee7e0be7e2f0c78431cc938934","reference_outputs": [[1.0,true]],"role": "target"
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "end-of-scutching flax fibre",
+      "fingerprint": "a61e2678bf59a851b9c7af1ca6c15b673dd8fe1b8d49a3056b66e028a779113e",
+      "foreground_scope_evidence": [
+        "https://zenodo.org/records/8250228 (2050 PEMFC-bat and SOFC-bat Base workbooks, Airframe rows 44 and 56–57)",
+        "https://doi.org/10.1016/j.jmapro.2023.01.068 (flax reinforcement and the distinct stages of fibre preparation)",
+        "https://allianceflaxlinenhemp.eu/fr/document_resources/13/telecharger (long scutched fibre supply stage)",
+        "Exact ecoinvent 3.12 cut-off market and producer boundary check",
+        "https://www.openlca.org/bafu-2025-version-2-is-available-on-nexus/ (UVEK 2025 v2 openLCA process c493e480-fb99-3ea8-b9d9-bb15a9cd76d1)"
+      ],
+      "foregrounds": [
+        {"code": "46b3591a3f8f6a7e3508458869ae56cb","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","airframe structure, for airframe and aircraft systems, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology","RER","unit"]
         },
-        {"exchange_counts": {"biosphere": 1600,"production": 1},"identity": ["Flax culture, flax seeds","Flax culture, flax seeds","FR","kilogram"],"inventory_sha256": "2817e262982fc2d15137b4ee3a4c9fa42a9724f2f36fb8beadba01ebacf05a2f","metadata_sha256": "a170e92751556d3f5f7301a69ff95f2ce9aaba60f1cd316064a9d2e62b30a37c","reference_outputs": [[1.0,true]],"role": "target"
+        {"code": "bb0db534e02aaf7faf973b9bba9cc9dc","identity": ["airframe structure production, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","airframe structure, for airframe and aircraft systems, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology","RER","unit"]
         }
       ],
-      "disposition": "reject",
-      "family": "native flax or hemp model does not account for the documented cultivated area",
-      "fingerprint": "a61e2678bf59a851b9c7af1ca6c15b673dd8fe1b8d49a3056b66e028a779113e",
-      "reason": "Withdraw the previous plant-gate reinforcement proxy for GENESIS CLIC records 4296 and 4309. The material remains a genuine flax fibre purchase and its foreground amount is unchanged. The earlier matched-input score screen did not verify agricultural coverage. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 23 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
+      "reason": "The two GENESIS 2050 biofibre recipes purchase generic flax fibre by mass before composite manufacture. The source producers stop at fibre extraction from retted straw. The native French inventory supplies long scutched fibre in kilograms at the plant gate before yarn and fabric production. It uses its own crops, co-product allocation and fibre separation model and omits finished-fibre delivery. Database of the Swiss Federal Administration, BAFU:2025, Federal Office for the Environment, 2025, version 2 openLCA process c493e480-fb99-3ea8-b9d9-bb15a9cd76d1 records 3.8135482 square metre-years of intensive non-irrigated annual crop occupation per kilogram. The 2026 ecoSpold reimport has the same exchange. The local 2025 Brightway representation used in the previous rejection omits that flow. Use the intact release for score comparisons. Retain each archived fibre amount and separate manufacturing exchange. This approval applies only to the two reviewed airframes.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for fibre, flax","fibre, flax","GLO","kilogram"],"inventory_sha256": "05c71669f51ed8c7852da5d8904ec9c3fbb2fdca6ab49e98b1fa29bddde29b8d","metadata_sha256": "48640230fa5c6c6b8f6de097aa2e5e56dff1fca0bd9699e903fca2e3e5cff612","reference_outputs": [[1.0,true]]
         },
@@ -126694,14 +126702,87 @@
       }
     },
     "bp-2a434912d19a84ef": {
-      "disposition": "reject",
-      "family": "missing market delivery",
-      "fingerprint": "a022f7f4f874e303414e6cb0a67ed1825a0054145ab7b3f4e0819a65ee9e73f0",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "documented dibutyl phthalate plasticizer purchase",
+      "fingerprint": "70ecce69aaba0f13c8d592a7d3f78301d172be1c78a111d46b7d7405bff81f99",
+      "reason": "A generic organic chemical cannot represent the delivered dioctyl adipate market. The separate GENESIS approval restores its documented dibutyl phthalate ingredient.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (record 4314, publication 6515, exchange 5)",
+            "https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=48 (Tables 3.1-6 and 3.1-4, operating purchases and purchased steam)",
+            "https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=59 (Tables 3.4-8 and 3.4-9, solvent residues and treated discharges)",
+            "https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=83 (Tables 4.1-15 to 4.1-18, shared utilities, heat and waste recovery)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/07208e5096084d8f80b16b27a49e1c5e.pdf#page=96 (Tables 3.4-3 to 3.4-8, independent process balance within the older design)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/ef2fdc4c61654ab1aaa68ea11537ed70.pdf#page=149 (supplier's hazardous-waste heat recovery)",
+            "https://www.rheinbraun-brennstoff.de/en/products-for-industry-and-the-environment/hokr-activated-lignite/wastewater-treatment/ (powdered activated lignite for organic-compound adsorption from liquid streams)",
+            "Official UVEK 2025 production, electricity, waste incineration, water and heat provider identities"
+          ],
+          "exchange_match": {
+            "amount": 2.742,
+            "comment": "Input to solid oxide fuel cell anode and electrolyte manufacture. Dibutyl phthalate plasticizer represented by dioctyl adipate on an equal-mass basis. The source used polyvinylbutyral foil as its proxy. This is an approximate material substitution to consider in sensitivity analysis."
+          },
+          "fingerprint": "51638d34d09290d75c911ed3b3fd68db2b22a8f6f30a4995f0a50bd92b981f07",
+          "foregrounds": [
+            {
+              "code": "b3f415b4d0c0089b80affd961202a4dc",
+              "identity": [
+                "solid oxide fuel cell plant production, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+                "solid oxide fuel cell plant, for solid oxide fuel cell system, regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Use the documented dibutyl phthalate plasticizer in the 2050 GENESIS SOFC plant instead of its successive polyvinylbutyral and dioctyl adipate proxies. Preserve the exact 2.742 kg purchase. The Hongbo-based helper represents 2023 bulk material production and onsite treatment, with native UVEK utilities. The approval reflects an unspecified finished material supplier, without finished delivery. The facility's shared wastewater operation, Europe-based material inputs and waste heat are proxies.",
+          "recipe_id": "clic-hongbo-dibutyl-phthalate",
+          "runtime_foreground_codes": {
+            "clic-dacdadd82e9945378cf2a5b2fa3d90f9": "b3f415b4d0c0089b80affd961202a4dc"
+          }
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for dioctyl adipate","dioctyl adipate","GLO","kilogram"],"inventory_sha256": "483add56065d0c855bce25c847619e5951044f748bf363afe148fc4e713652e9","metadata_sha256": "177ff889ff66a7cfc2aac0b78dd855532b227be341eb31b04b964e996463e4fc","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for dioctyl adipate",
+            "dioctyl adipate",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "483add56065d0c855bce25c847619e5951044f748bf363afe148fc4e713652e9",
+          "metadata_sha256": "177ff889ff66a7cfc2aac0b78dd855532b227be341eb31b04b964e996463e4fc",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 20},"identity": ["Chemicals organic, at plant","Chemicals organic, at plant","GLO","kilogram"],"inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc","metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 20
+          },
+          "identity": [
+            "Chemicals organic, at plant",
+            "Chemicals organic, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "9892205b2aa79ef1cf5955e4500430db23495de6792a199434fc29b942646bfc",
+          "metadata_sha256": "e0e36713012886e3a1338d755ad2bea01be49421200243407196fe6a35570877",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -195341,7 +195422,7 @@
       "disposition": "reject",
       "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "666938791cb582508308cebc1e2670677b8bb45427fed87db53aaf79637065fc",
-      "reason": "The source market supplies long scutched flax and includes a separate delivery leg, which the native production inventory does not identify. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 23 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
+      "reason": "The source market supplies long scutched flax and includes a separate delivery leg. The native production inventory ends after scutching and omits finished-fibre delivery. Keep the market rule blocked. The official UVEK 2025 version 2 openLCA process c493e480-fb99-3ea8-b9d9-bb15a9cd76d1 includes the crop occupation omitted by the local Brightway copy.",
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for fibre, flax, long, scutched","fibre, flax, long, scutched","RER","kilogram"],"inventory_sha256": "a2fb6bb955d54591d8463e64e4d34bc244c2326f70bd6d3e8646e2e410180f09","metadata_sha256": "938ebb3e0843da7a2f207fc162f1ef1b60880103953bb48013c6cd545336c1c4","reference_outputs": [[1.0,true]]
         },
@@ -260325,7 +260406,7 @@
       "disposition": "reject",
       "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "d9862798c538dcabc40d159b81e0e9b3c9977b2e9e2c8c03051e0329e1d8826c",
-      "reason": "Both references identify unspun long flax fibre after scutching. The source states a moisture basis; the native aggregate does not. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 23 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
+      "reason": "Both references identify unspun long flax fibre after scutching. The source specifies a moisture basis and the native aggregate does not specify one. Keep the unrestricted producer rule blocked until the grade and moisture basis are reviewed. The official UVEK 2025 version 2 openLCA process c493e480-fb99-3ea8-b9d9-bb15a9cd76d1 includes the crop occupation omitted by the local Brightway copy. The separate approval for two GENESIS uses covers an unspecified fibre purchase.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["fibre production, flax, scutching","fibre, flax, long, scutched","RER","kilogram"],"inventory_sha256": "99f2650fab7ef91c170a1e12b993e75964acc0be1bd96a5ef5a20690eb7d5a78","metadata_sha256": "4573b7e696bff33b67473c87041b685e89b17d50f3fb31745797af0247cdec21","reference_outputs": [[1.0,true]]
         },
@@ -661451,7 +661532,7 @@
       "disposition": "reject",
       "family": "native flax or hemp model does not account for the documented cultivated area",
       "fingerprint": "c262dde45f582e5589e52d879f68ac71bf46f0d9a45103e727f70ea4dd0c7bfa",
-      "reason": "Both references are woody flax shives at the mill. Do not infer the shive moisture or how the same field impacts were allocated to seed, shives and fibres from the process name. The native straw and seed references describe outputs from one hectare of cultivation. Recombining both outputs recovers only about 23 square metre-years across all positive area-time flows, including non-farm flows. For scale, just 100 days on a hectare represents about 2,740 square metre-years. This is an inventory consistency check, not an assumed crop duration for a new recipe. The matching workbook already records the small area-time entries, so this is not caused by BrightPath migration or by the local Brightway import alone. The aggregate does not show a defensible basis for assigning the missing agricultural occupation to this product. Do not add a guessed land correction or retain this direct proxy. Evidence: https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger (approximate flax growing cycle) | https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond (confidential Bâti-Tech documentation) | exact local UVEK 2025 records and matching workbook area-time rows.",
+      "reason": "Both references are woody flax shives at the mill. The native aggregate does not establish shive moisture or the allocation of field and scutching burdens to shives compared with the source. The previous area-time comparison used an incomplete local Brightway copy. Review these remaining differences against the official UVEK release before approving the direct rule.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 3,"production": 1,"technosphere": 8},"identity": ["fibre production, flax, scutching","flax shive","RER","kilogram"],"inventory_sha256": "f5215eaa597b4adcc763f7ddd2300fc2ec511c549c7e47041db3c1a0cfde4d86","metadata_sha256": "50b3ae74fdef9d1eccd3048ea62e31b9df6958c244611e488513f169be19d045","reference_outputs": [[1.0,true]]
         },

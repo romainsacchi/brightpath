@@ -5819,6 +5819,36 @@ def test_tungsten_particleboard_helper_preserves_the_reviewed_purchase():
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_genesis_plasticizer_uses_the_reviewed_dibutyl_phthalate_supply():
+    rule_id = "bp-2a434912d19a84ef"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    resource = audit.load_uvek_technosphere_resource()
+    assert audit.reviewed_helper_provenance(resource)[scope["recipe_id"]] == "uvek_or_public"
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    purchase = {**source, **scope["exchange_match"], "type": "technosphere"}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    original = audit.document([dataset], context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and original.data == [dataset], [issue.code for issue in result.report.issues]
+    converted, *helpers = result.value.data
+    (helper,) = [item for item in helpers if item["brightpath_conversion"]["recipe_id"] == scope["recipe_id"]]
+    assert audit._identity(converted["exchanges"][1]) == audit._identity(helper)
+    assert converted["exchanges"][1]["amount"] == 2.742
+    (release,) = [exchange for exchange in helper["exchanges"] if exchange["name"] == "Dibutyl phthalate"]
+    assert (release["type"], tuple(release["categories"]), release["amount"]) == ("biosphere", ("water", "ocean"), 1.25e-7)
+
+    altered = {**dataset, "exchanges": [production, {**purchase, "amount": 2.5}]}
+    outside = audit.document([altered], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_genesis_thiosulfate_helper_preserves_the_dry_purchase_only():
     decision = audit.load_uvek_quality_review()["decisions"]["bp-5484396eb5e79c5d"]
     (scope,) = audit.reviewed_recipe_alternatives(decision)

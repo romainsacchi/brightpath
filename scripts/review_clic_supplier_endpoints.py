@@ -25,13 +25,6 @@ DISPLAY_GLASS_AMMONIA_RULES = (
 # Previously reviewed foreground uses that need a different supplier or better evidence.
 # See docs/workflows/ecoinvent-to-uvek.rst for the review findings.
 CLIC_24278693_REUSE_EXCLUSIONS = {
-    **dict.fromkeys(
-        (("bp-0f9ee5b4b2da23d7", rid) for rid in (4296, 4309)),
-        "The workbook still buys flax reinforcement. The native flax straw and seed inventories "
-        "together account for only a small fraction of the area-time of their documented hectare "
-        "of cultivation. Do not reuse the former aggregate fibre proxy until the farm occupation "
-        "and its allocation are reconciled.",
-    ),
     ("bp-b415c79ef3395000", 4983): (
         "RAWCLIC W_LCIs_BW_Final_v2, PR1_WC_CN row 53, and CLIC record 4983 both list 0.06041 kg "
         "of ammonium sulfate per kilogram of tungsten carbide. Furberg Table S18, Chinese "
@@ -3201,6 +3194,23 @@ def reviewed_clic_endpoints():
                 "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m LP:Resistor process file)",
                 "https://www.aramis.admin.ch/Default?DocumentID=63911&Load=true (German borosilicate glass tube)",
                 "Exact UVEK 2025 German glass-tube production reference",
+            ],
+        },
+        "bp-0f9ee5b4b2da23d7": {
+            "target": _native("Flax straw scutching, long fibers", "FR", "kilogram"),
+            "factor": 1,
+            "reason": (
+                "The two GENESIS 2050 airframes use flax fibre by mass before composite manufacture. "
+                "The French supplier ends at scutching and omits finished-fibre delivery. "
+                "The official UVEK 2025 v2 openLCA process includes 3.8135482 square metre-years of intensive "
+                "non-irrigated annual crop occupation per kilogram, matching the UVEK 2026 process. "
+                "The local Brightway copy used in the previous review omitted that flow."
+            ),
+            "evidence": [
+                "https://zenodo.org/records/8250228 (2050 PEMFC-bat and SOFC-bat Base workbooks, Airframe rows 44 and 56–57)",
+                "https://allianceflaxlinenhemp.eu/fr/document_resources/13/telecharger (long scutched fibre supply stage)",
+                "https://www.openlca.org/bafu-2025-version-2-is-available-on-nexus/ "
+                "(UVEK 2025 v2 openLCA process c493e480-fb99-3ea8-b9d9-bb15a9cd76d1)",
             ],
         },
         "bp-27e0e016d220f97f": {

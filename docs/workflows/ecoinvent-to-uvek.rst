@@ -17016,12 +17016,24 @@ still block all seven airframes. Two of the seven have additional gaps.
 The two 2050 hydrogen-hybrid airframes list four further material
 purchases in the same biofibre-composite recipe. The native nylon 66,
 amorphous PET granulate and tetrafluoroethylene approvals are unchanged.
-The former French long-flax proxy for the fourth purchase is withdrawn.
-Both flax inventories supply unspun reinforcement, and yarn production
-belongs to a later stage. The earlier matched-input comparison changed
-climate by about -1%, land use by -5% and water use by -39% for the
-airframes, but it did not validate the native cultivation data. BrightPath
-keeps the archived fibre quantity and leaves that exchange blocked.
+The fourth purchase uses the French long scutched flax supplier at
+medium confidence. It supplies unspun fibre at the plant gate. BrightPath
+preserves about 3,964 kg of fibre in each airframe and keeps resin and
+composite manufacturing separate. The native supplier uses its own
+cultivation and co-product allocation and excludes delivery of
+the finished fibre.
+
+The official UVEK 2025 version 2 openLCA database records 3.8135482 m²·yr
+of intensive non-irrigated crop occupation per kilogram of long fibre.
+The same exchange is present in the UVEK 2026 ecoSpold reimport. The
+local 2025 Brightway copy used for the earlier review omitted it.
+The earlier footprint comparison used that incomplete copy and should
+be rerun on an intact release. The scoped mapping uses the native
+supplier directly so the official land occupation is counted once.
+The approval covers CLIC 4296 and 4309.
+Database of the Swiss Federal Administration, BAFU:2025, Federal Office
+for the Environment, 2025. `UVEK 2025 version 2 openLCA distribution <https://www.openlca.org/bafu-2025-version-2-is-available-on-nexus/>`_.
+
 The engineering workbooks identify the remaining composite inputs.
 The carbon-fibre row combines structural material and a reusable mould.
 The polyurethane line represents a Ureol tooling board, not the
@@ -17039,16 +17051,10 @@ hurds, loose straw and palm kernel meal are rejected. They would omit
 finished-product delivery, and some also change or leave unclear the
 material's moisture and handling basis. Delivery alone accounts for
 about 59% of the flax shives climate score. The native flax straw
-reference states 15% moisture instead of the source's 10%. The French
-flax and hemp farm inventories describe straw and seed output from one
-hectare each. Recombining the coproducts accounts for only about 23 and
-32 square metre-years, respectively, even when counting all positive
-area-time flows. A hectare occupied for 100 days would be about 2,740
-square metre-years. The workbook already carries the small values.
-The aggregate does not establish the missing farm occupation, how it
-should be split across scutching coproducts, or the retting basis for
-hemp straw. The affected native producer and market proxies stay
-blocked without a guessed correction.
+reference states 15% moisture instead of the source's 10%. The hemp
+supplies still need a check of field occupation and retting against the
+official inventory. The scoped long-flax approval does not cover these
+delivered markets or other fibre grades.
 `Alliance scutching stages and resulting products <https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory/market-figures-flax-hemp-2023>`_,
 `Alliance, flax growing cycle <https://allianceflaxlinenhemp.eu/fr/document_resources/32/telecharger>`_,
 `ecobau, Bâti-Tech background documentation <https://www.ecobau.ch/fr/instruments/donnees-des-ecobilans/informations-de-fond>`_.
@@ -35872,13 +35878,53 @@ goes to a petrochemical wastewater plant. The filing does not report
 the final dibutyl phthalate concentration. A partial UVEK-only
 calculation, varying the allocation of shared utilities, gives
 2.67–2.77 kg CO₂-eq per kilogram before delivery, direct releases
-and explicit modelling of the shared water recovery. This is
-evidence for the main production inputs, not a complete treatment
-inventory. No supplier or quantity is changed for the plasticizer.
+and explicit modelling of the shared water recovery. The Shandong
+case corroborates the main production inputs.
 `Published CLIC SOFC plasticizer notes <https://clic.psi.ch/datasets/solid-oxide-fuel-cell-plant-production-for-solid-oxide-fuel-cell-system-regional-aircraft-solid-oxide-fuel-cell-and-battery-hybrid-2050-technology/versions/1.0.0/>`_,
 `Dibutyl phthalate plant-gate inventory, section 2.2.2 and Table S6 <https://www.rsc.org/suppdata/d5/gc/d5gc01960e/d5gc01960e1.pdf#page=36>`_,
 `Keshari Unipolypro plant filing, DBP/DIBP material balance <https://environmentclearance.nic.in/writereaddata/Online/TOR/17_Sep_2021_18390050745464026Form1andAnnexure.pdf#page=30>`_,
 `Shandong Lanfan environmental assessment, Figure 3.10-2 and section 3.11.2 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=7b8fe2677621452199574458e88871cc.pdf>`_.
+
+The later Hongbo assessment reports operating data for the same
+plasticizer. Its 2023 purchases were 0.541 kg of phthalic anhydride and
+0.546 kg of fresh butanol per kilogram of dibutyl phthalate, close to
+the Shandong design. The plant also reports the separately purchased
+sulfuric acid, soda, activated carbon and filter aid. Its on-site
+wastewater plant treats the combined streams and sends treated water to
+the sea. An outlet sample was below 0.0001 mg/L of dibutyl phthalate.
+The site's annual discharge table gives 2 kg across the plant on a
+different reporting basis. Keep the sample and the annual figure
+separate. The older expansion design's 138 mg/L is untreated process
+wastewater. It describes a treatment load before pollutant removal.
+
+Hongbo identifies a neighbouring hazardous-waste facility as its
+steam supplier. The facility describes steam recovery from its
+incinerators. Hongbo's two reported steam totals correspond to
+0.85–1.01 kg of purchased steam per kilogram of plasticizer. Using the
+reported heat released gives 0.30–0.35 MJ/kg. The full inlet steam
+enthalpy would overstate the heat used in the line.
+
+The UVEK 2025 helper uses Hongbo's 2023 raw-material purchases and
+allocates shared electricity, water and waste treatment by product
+mass. Native waste heat represents the purchased steam and the
+reported annual ocean release is assigned entirely to the plasticizer
+line. The helper includes shared sludge and filter-residue treatment.
+It uses a coagulant proxy and the reported annual discharge instead of
+a domestic sewage treatment model. Pretreatment media, plant capital
+and actual finished delivery are outside the model. An EF 3.1
+comparison adds 1,000 km of truck delivery or extra electricity for
+high-COD treatment. At the recorded purchase these increments are
+at most 0.15% of the electricity purchase alone across the sixteen
+screened indicators. The truck distance and extra energy are
+sensitivity tests. The UVEK 2025 approval applies to the exact
+2.742 kg purchase in CLIC 4314. The exact ocean dibutyl-phthalate
+flow is available in the ecoinvent 3.10 biosphere used by Premise
+with UVEK 2026. A separate migration to the native UVEK 2026
+biosphere still requires a matching flow.
+`Hongbo current operation, Tables 3.1-6, 3.4-2, 3.4-9 and 4.1-17 <https://sthjj.wenzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=5642a2203cfa4192af6919d407ea977f.pdf#page=48>`_,
+`Hongbo earlier design, Tables 3.4-3 to 3.4-8 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/07208e5096084d8f80b16b27a49e1c5e.pdf#page=96>`_,
+`Wenzhou steam supplier, waste heat boiler description <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2490/site/attach/0/ef2fdc4c61654ab1aaa68ea11537ed70.pdf#page=149>`_,
+`Plasticizer wastewater treatment, energy sensitivity <https://www.sciencedirect.com/science/article/abs/pii/S2213343725050158>`_.
 
 The citric-acid market cannot use recovered sulfuric acid as its
 supplier. A published inventory for calcium-based citric-acid
