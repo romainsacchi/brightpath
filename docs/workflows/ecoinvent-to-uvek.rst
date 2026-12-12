@@ -14473,6 +14473,31 @@ releases can be established.
 `Ediz et al., calcination and flux dosage <https://www.sciencedirect.com/science/article/pii/S0301751610000311>`_,
 `US EPA, AP-42 section 11.22, diatomite processing <https://www.epa.gov/sites/default/files/2020-10/documents/c11s22.pdf#page=3>`_.
 
+The 2025 Baishan energy decision gives a closer regional benchmark.
+At its design output of 60,000 tonnes per year, the Linjiang
+Changbaishan expansion's projected consumption is 0.129 kWh of
+electricity, 0.156 kg of coal and 0.00046 kg of diesel per kilogram
+of diatomite products, with a small additional LPG input. The design
+includes on-site coal gas production. These are design averages
+across the project's output. The operator's patent gives examples of
+both plain and flux calcination, with 3 to 7% sodium carbonate for
+the flux route. The public decision does not allocate energy to those
+grades or give measured releases from the coal gas system.
+
+A different Linjiang producer publishes dust releases from conveying,
+drying, calcination, packing and fugitive sources. Normalizing its
+reported annual totals by its 50,000-tonne annual production figure
+gives about 0.125 g of dust per kilogram. The disclosure gives neither
+particle-size fractions nor a separately verified production total for
+those emissions. It also describes dust control and disposal of
+mineral impurities, without publishing their masses. The two sources
+establish coal-derived gas as a plausible processing fuel and identify
+major dust sources. The supplier used at Zhangjiagang and its quarry
+and processing balances remain open.
+`Baishan Development and Reform Commission, energy decision 94 of 2025, pp. 1–2 <https://www.cbs.gov.cn/zw/ztzl/bssbjxzfxxgs/xzzfbm/xzzffgw/shgs24/202504/W020250423509515676594.pdf#page=2>`_,
+`Linjiang Changbaishan, patent CN108905958A, examples 1–4 <https://patents.google.com/patent/CN108905958A/zh>`_,
+`Linjiang Imerys, environmental disclosure, air emissions and solid waste <https://www.eiacloud.com/gs/detail/10?id=61127CHZQ3>`_.
+
 The study gives a hydrogen peroxide mass without specifying the
 concentration. The TianGong reconstruction labels that quantity as
 30% peroxide, but does not give an independent measurement of the
