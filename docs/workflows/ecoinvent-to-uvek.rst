@@ -3132,8 +3132,9 @@ exchange into the Chinese coal-methanol producer listed in the original
 score gaps. Archive preparation binds it to CLIC 2028 first. The separate
 coal-gasification hydrogen inventory (2027) also links to that supplier.
 Both consumers and the supplier passed the strict archive replay with
-their dependencies. This closes the listed CLIC uses without adding a
-direct background mapping.
+their dependencies. Premise also prepared both consumers through UVEK
+2026, keeping 0.00444 kg for hydrogen and 0.05556 kg for residential heat.
+Both exchanges link to CLIC 2028.
 `Published CLIC archive, records 2028, 2152, 2155 and 2909 <https://zenodo.org/records/24278693>`_,
 `Sacchi and Bauer, sections 4.4–4.7 <https://www.psi.ch/en/media/97706/download?attachment=>`_.
 
@@ -8962,6 +8963,19 @@ purchase with the existing SBR helper and passes with dependencies.
 Do not add the old ingredients or utilities alongside the complete
 rubber supply.
 `Published CLIC archive, record 1249 and publication 4392 <https://zenodo.org/records/24278693>`__.
+
+The priority list contains 23 entries from earlier CLIC publications
+whose direct exchanges have been removed or replaced in the current
+versions. Premise prepared the current inventories for 20 of these
+entries through UVEK 2026, including the SBR supply, both vinyl carbonate
+records and the lorry power electronics. The three remaining entries
+are the former inverter's folding boxboard and European waste
+polyethylene links, and the sinter inventory's Quebec iron ore link.
+The converter revision replaces the solar-inverter proxy. The sinter
+revision changes the iron concentrate supplier. Those two complete
+inventories still have open links for the rare-earth supply chain and
+for the revised concentrate, respectively.
+`Published CLIC archive, including revisions 4464 and 4478 <https://zenodo.org/records/24278693>`_.
 
 The Li-S synthesis, sugarcane-straw fermentation and selected
 BAT4EVER and RAWCLIC refining inventories reuse delivered European
