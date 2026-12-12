@@ -28546,6 +28546,25 @@ from the much smaller effect of the longer haul.
 `Almería air-cooled tower design <https://doi.org/10.1016/j.energy.2015.03.041>`_,
 `Telsnig, section 3.2.3 and Table 4-4 <https://elib.uni-stuttgart.de/server/api/core/bitstreams/6329ede0-62fa-4173-917a-ab9ed48e2269/content#page=154>`_.
 
+Spain's emissions registry reports 651 to 2,643 tonnes of direct CO₂
+per year for PS20 over 2013–2018. The 2013 value is the 2013–2014 total
+less the reported 2014 value. Using the published design estimates
+of 44–48 GWh per year and expressing those emissions as natural-gas
+combustion gives a sensitivity of 0.24–1.07 MJ of fuel per kWh.
+Those denominators are design estimates, so the range does not
+represent measured annual fuel intensity. Applying just that
+range to the independent dry-cooled UVEK design gives 0.037–0.102
+kg CO₂-equivalent per kWh, or 2.0–5.5 kg per kilogram of hydrogen
+for its electricity input. This leaves the tower materials and
+water assumptions fixed. PS20 uses wet cooling and a steam receiver.
+The results show how much the backup assumption matters, without
+providing that assumption for the dry-cooled scenario in CLIC.
+`Spanish emissions registry, installation 90018, 2014 report with 2013–2014 total <https://www.miteco.gob.es/content/dam/miteco/es/cambio-climatico/temas/comercio-de-derechos-de-emision/ley1_2005-informeaplicacion2014-junio2015b_tcm30-545150.pdf#page=7>`_,
+`2016 report <https://www.miteco.gob.es/content/dam/miteco/es/cambio-climatico/temas/comercio-de-derechos-de-emision/ley1_2005-informeaplicacion2016_tcm30-545147.pdf#page=9>`_,
+`2018 report <https://www.miteco.gob.es/content/dam/miteco/es/cambio-climatico/temas/comercio-de-derechos-de-emision/ley1_2005-informeaplicacion2018_tcm30-545149.pdf#page=8>`_,
+`Abengoa PS20 design output <https://www.abengoa.com/export/sites/abengoa_corp/resources/pdf/gobierno_corporativo/informes_anuales/2007/2007_Tomo1_IA_Actividades_ICI.pdf#page=6>`_,
+`NLR PS20 plant configuration and expected output <https://solarpaces.nlr.gov/project/planta-solar-20-ps20>`_.
+
 An independent Spanish 17 MW design gives 1.67 MJ of gas and
 0.103 kWh of purchased electricity per kWh generated. With UVEK
 suppliers, those two operating inputs alone give 0.152 kg
