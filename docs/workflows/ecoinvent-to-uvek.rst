@@ -11292,6 +11292,63 @@ supplier comparisons, not changes to either whole CLIC inventory.
 `World Bank WITS, 2022 manganese ore and concentrate imports <https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2022/tradeflow/Imports/partner/WLD/product/260200>`_,
 `British Geological Survey, world manganese ore production <https://nora.nerc.ac.uk/id/eprint/541620/1/WMP_2020%20to%202024.pdf#page=56>`_.
 
+Two exact CLIC purchases reuse the native European hydrogen cyanide
+supply at medium confidence. The sodium-ion NaPBA record (1328) keeps
+0.585212 kg and the methyl viologen proxy (1362) keeps 0.049449 kg.
+The native supply matches the substance, region and mass basis. Its
+legacy European production profile ends at the plant gate. The modeled
+delivery in the ecoinvent 3.12 European market contributes 0.23% of
+its climate score and at most 1.84% across the sixteen screened EF 3.1
+indicators. The broader market link remains blocked for other uses.
+
+The two supply inventories have different production mixes and data
+vintages. The native climate score is 7.77 kg CO₂-equivalent per
+kilogram, compared with 3.69 for the ecoinvent 3.12 market. The native
+score reproduces the 4.55 kg CO₂-equivalent already displayed for
+this exchange on the NaPBA record. The NaPBA foreground keeps its
+separate freight exchanges.
+`CLIC NaPBA inventory, hydrogen cyanide input <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`_,
+`CLIC methyl viologen proxy, hydrogen cyanide input <https://clic.psi.ch/datasets/methyl-viologen-mv-production-negolyte-active-material-for-rfb/versions/1.0.0/>`_,
+`Plastics Europe, hydrogen cyanide eco-profile <https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/>`_.
+
+The NaPBA record displays a UVEK score for iron(II) chloride. All
+sixteen displayed impact scores reproduce the native iron(III)
+chloride profile at the iron(II) chloride exchange amount, within
+display precision. The earlier published inventory identifies
+iron(II) chloride as a separate input from iron(III) chloride.
+Keep the iron(II) supply blocked pending a source for that substance.
+The earlier inventory also confirms 2.997 litres of average
+wastewater. BrightPath preserves that volume and uses the native
+Swiss class 3 sewer and treatment model for the generic service.
+Per cubic metre, its EF 3.1 climate score is about 8% lower, its
+freshwater ecotoxicity score 33% lower and its water-use score 59%
+higher than the European market. The source does not document the
+effluent composition or a site-specific treatment route. Its
+0.05068 kg inert-waste mass is half the first municipal waste mass in
+CLIC. It has no corresponding entry for the second 1.4227 kg stream.
+Both CLIC solid-waste exchanges stay blocked pending confirmation of
+their amounts and treatment routes.
+`CLIC NaPBA inventory, exchange scores <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`__,
+`Peters et al., NaPBA foreground inventory <https://zenodo.org/records/4742246>`__.
+
+The European industrial reference provides a possible starting point
+for a ferrous chloride helper. Its titanium dioxide co-product route
+reports 0.12 MJ of energy and 0.16 kg of metal-hydroxide residue per
+kilogram of purified ferrous chloride solution. The energy is already
+included in the reported parent plant total. A German recovery case
+reports at least 0.94 kg of 20% solution per kilogram of titanium
+dioxide pigment. On that solution basis, the reported recovery
+intensities would be 0.60 MJ and 0.80 kg of residue per kilogram of
+active ferrous chloride. The report gives no share of the upstream
+plant burden or evidence that this solution fits the battery recipe.
+Steel pickling also supplies commercial ferrous chloride. The US EPA
+distinguishes bulk solution from crystallised material and includes
+transport in its supply-chain description. A helper still needs a
+product-grade match and a documented basis for the recovery, treatment
+and delivery burdens.
+`European Commission, large-volume inorganic chemicals BREF, sections 7.4.2–7.4.3 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf#page=422>`_,
+`US EPA, ferrous chloride supply chain profile, p. 2 <https://www.epa.gov/system/files/documents/2023-03/Ferrous%20Chloride%20Supply%20Chain%20Profile.pdf#page=2>`_.
+
 Eight acetate synthesis inventories count acetic acid by active
 kilogram. The UVEK plant likewise counts the active acid supplied in a
 98% solution, so the recorded quantities carry over directly. The native
@@ -32886,6 +32943,22 @@ per mass of dust, and a documented fate for collected liquid and any
 uncollected releases.
 `US EPA, Chaparral proposed rule, sections III.C–E and Table 2 <https://www.govinfo.gov/content/pkg/FR-1999-08-24/html/99-21941.htm>`_.
 
+Measurements before the bag filters at two German commercial steel
+furnaces give 184–393 mg of arsenic per kilogram of airborne dust
+when the arsenic and dust concentrations are divided on the same gas
+volume basis. Those values extend above the 31–75 mg/kg in the US
+solid samples. They do not give the concentration in the collected
+waste or the fraction that reaches receiving water. A separate
+Spanish baghouse sample released less than 0.05 mg of arsenic and
+about 1.97 mg of total chromium per kilogram in a batch leaching test,
+while releasing about 5,484 mg of lead. The cement-bound samples
+released much less lead under their monolith test. Total chromium
+in either test does not establish chromium VI. These measurements
+constrain plausible scenarios but cannot supply long-term landfill
+emissions or justify changing just the arsenic coefficient.
+`German Environment Agency, electric steelmaking report, Table 3-3 <https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/2488.pdf#page=32>`_,
+`Ledesma et al., Spanish furnace dust and monolith tests, Tables 4 and 7 <https://doi.org/10.3390/app11209525>`_.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed
@@ -34616,6 +34689,30 @@ wastewater or cooling water, or to other users of the same market.
 `Premise perovskite workbook, row 254 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
 `Roffeis et al., section 2.2.1 <https://doi.org/10.1039/D2SE00096B>`_,
 `CLIC perovskite record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`_.
+
+The same deposition record disposes of 0.045482 kg of spent solvent
+mixture per archived reference. The pinned workbook gives the same
+mass and records wastewater and other hazardous waste separately.
+The European market sends both treatment branches to hazardous
+waste incineration. The scoped medium-confidence match reuses the
+Swiss wet solvent-mixture incinerator, with its own residue handling
+and energy recovery. It starts at the plant. Collection in the source
+market contributes 0.17% of its climate score and 6.57% of its land-use
+score. The native treatment's score per kilogram is about 0.4% lower
+for climate and 7.6% higher for land use. The conversion retains the
+recorded waste mass and the separate waste services.
+`Premise perovskite workbook, PV-perovskite rows 292, 301 and 320 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
+
+The two generic organic chemical purchases in the same workbook
+retain 0.380 g and 0.382 g. They reuse the native global organic
+chemical basket, which has its own production mix and ends at the
+plant gate. This approval covers the two unnamed chemical inputs.
+The separately recorded 5.40 mL of average wastewater goes to the
+existing Swiss class 4 treatment-plant helper, also used for other
+wastewater rows in this workbook. This service excludes the separate
+sewer network. The spent solvent, unpolluted water and other hazardous
+waste keep their respective treatment routes.
+`Premise perovskite workbook, PV-perovskite rows 296, 301 and 309 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 
 The wafer-cleaning workbook divides the hydrogen fluoride and its
 paired ultrapure water by the same throughput. Its acid numerator is
