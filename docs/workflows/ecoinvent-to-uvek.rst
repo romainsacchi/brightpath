@@ -35412,9 +35412,18 @@ and `NIST n-butyl acetate <https://webbook.nist.gov/cgi/cbook.cgi?ID=C123864>`_.
 
 The same laboratory inventory's NMP link (3925) remains blocked. Its
 workbook explicitly uses N-methyl-2-pyrrolidone as a proxy for
-N-methylpyrrolidine, an amine used with bromopropane. That is different
-from the solvent use covered by the existing NMP approvals.
-`BAT4EVER workbook, 6.Electrolyte rows 19–20 <https://zenodo.org/records/12724733>`_.
+N-methylpyrrolidine, an amine consumed in the reaction with
+bromopropane. The existing NMP approvals cover solvent use. The
+published hydrogenation route gives a theoretical minimum of about
+1.16 kg of N-methyl-2-pyrrolidone and 0.047 kg of hydrogen per
+kilogram of amine. At the reported 95% conversion, the gross
+precursor feed is about 1.23 kg before recycling. The reaction also
+forms about 0.21 kg of water per kilogram of amine. These balances do
+not establish hydrogen supply, separation energy, catalyst replacement
+or residue treatment for a cradle-to-gate helper. The review applies
+only to the recorded 0.61 kg exchange in this publication.
+`BAT4EVER workbook, 6.Electrolyte rows 19–20 <https://zenodo.org/records/12724733>`_,
+`Hydrogenation patent, Example 1 <https://patents.google.com/patent/DE2813162B2/en>`_.
 
 The Spiro-OMeTAD deposition record (342) specifies a separate,
 very small unpolluted wastewater stream. Use the native Swiss class

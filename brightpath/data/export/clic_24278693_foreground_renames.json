@@ -7452,6 +7452,43 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for N-methyl-2-pyrrolidone",
+        "N-methyl-2-pyrrolidone",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The BAT4EVER workbook uses this exchange as a proxy for N-methylpyrrolidine, a reactant consumed with bromopropane. The existing N-methyl-2-pyrrolidone solvent approval cannot supply that reactant. A published hydrogenation route establishes the precursor and reaction balance, but a cradle-to-gate helper still needs evidence for hydrogen supply, separation utilities, catalyst make-up and residue treatment. Preserve the archived 0.61 kilograms and keep this exchange blocked.",
+      "links": [
+        {
+          "consumer_id": 3925,
+          "consumer_publication": 6126,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.61,
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "45bf0fe1219d52ec8d8c24515c1f9902",
+            "identity": [
+              "ionic liquid production, laboratory formulation",
+              "ionic liquid, laboratory formulation, composition unspecified",
+              "DE",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-5754843c3e2646db875b36a9260334ee"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/24278693 (record 3925, publication 6126, exchange 3)",
+        "https://zenodo.org/records/12724733 (BAT4EVER workbook, 6.Electrolyte rows 19 and 20)",
+        "https://patents.google.com/patent/DE2813162B2/en (Example 1, feed, conversion and fractional distillation)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for anode slime from electrorefining of copper, anode",
         "anode slime from electrorefining of copper, anode",
         "GLO",
