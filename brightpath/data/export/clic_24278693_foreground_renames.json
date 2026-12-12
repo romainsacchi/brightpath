@@ -23,6 +23,56 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for building, multi-storey",
+        "building, multi-storey",
+        "GLO",
+        "cubic meter"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.00132,
+      "basis": "The public TianGong baseline lists 1.32 square metres of transformation to discontinuously built urban land per tonne of cobalt sulfate. The same reconstruction reproduces the recorded land occupation magnitude and multiple separate material inputs. RAWCLIC assigned the transformation number to cubic metres of multi-storey building. Restore the published area as a direct land transformation. The reconstruction gives no prior land class. Keep the separately archived occupation as recorded and do not invent a land transformation from another class.",
+      "links": [
+        {
+          "consumer_id": 4447,
+          "consumer_publication": 6648,
+          "exchange_index": 20,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-a54b3e2fcfbb4046bf631ddf5361648d"
+          ],
+          "elementary_flow": [
+            "Transformation, to urban, discontinuously built",
+            [
+              "natural resource",
+              "land"
+            ],
+            "square meter"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 29)",
+        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 20)",
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang baseline inventory)",
+        "https://lcdn.tiangong.earth/datasetdetail/elementaryFlow.xhtml?uuid=dc3f4893-9db3-4d19-b108-bcd3a44ed78d&version=03.00.004 (elementary transformation flow by area)",
+        "https://doi.org/10.1007/s11367-021-01925-x (Table S4, land occupation)"
+      ],
+      "restore_land_transformation": true,
+      "corrected_amount": 0.00132
+    },
+    {
+      "archived_identity": [
         "market for charcoal",
         "charcoal",
         "GLO",
@@ -9556,42 +9606,6 @@
         "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 18)",
         "https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13 (Yanacocha 2004 pilot and 2005 expansion, nominal treatment capacities)",
         "https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm (operator disclosure on conventional and reverse-osmosis plants)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for building, multi-storey",
-        "building, multi-storey",
-        "GLO",
-        "cubic meter"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.00132,
-      "basis": "The archived 0.00132 cubic metre of multi-storey building reproduces the numerical value of 1.32 square metres of land transformation per tonne of cobalt sulfate in the TianGong baseline. The linked elementary flow represents land transformation to discontinuously built urban land. Neither the baseline nor Zhang et al. document the corresponding building volume, building structure or an area-to-volume calculation. The archive already has separate land occupation; confirm the provenance of the baseline transformation and its paired land flow before replacing the building link.",
-      "links": [
-        {
-          "consumer_id": 4447,
-          "consumer_publication": 6648,
-          "exchange_index": 20,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0123",
-            "identity": [
-              "mining, concentration and production of cobalt sulfate",
-              "cobalt sulfate",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 29)",
-        "https://zenodo.org/records/24278693 (CLIC 4447, publication 6648, exchange 20)",
-        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang baseline inventory)",
-        "https://lcdn.tiangong.earth/datasetdetail/elementaryFlow.xhtml?uuid=dc3f4893-9db3-4d19-b108-bcd3a44ed78d&version=03.00.004 (elementary transformation flow by area)",
-        "https://doi.org/10.1007/s11367-021-01925-x (Table S4, land occupation)"
       ]
     },
     {

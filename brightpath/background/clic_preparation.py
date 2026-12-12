@@ -205,26 +205,38 @@ def reviewed_clic_exchange_blockers(data, source):
     return tuple(issues)
 
 
-def _reviewed_elementary_release(dataset, exchange, review, link):
-    """Replace a documented byproduct proxy when its archived reagent still matches."""
+def _reviewed_elementary_flow(dataset, exchange, review, link):
+    """Restore a documented release or land transformation from its archived supplier proxy."""
     name, categories, unit = link["elementary_flow"]
-    required = review["required_reagent"]
     amount = review["corrected_amount"]
-    reagent = _matching_archived_exchanges(dataset, required, link)
     if (
-        exchange["amount"] >= 0
-        or exchange.get("formula")
+        exchange.get("formula")
         or exchange.get("uncertainty type", 0) not in (0, 1)
         or type(amount) not in (int, float)
         or not isfinite(amount)
         or amount <= 0
-        or exchange["unit"] != unit
-        or len(reagent) != 1
-        or reagent[0][1].get("formula")
-        or reagent[0][1].get("uncertainty type", 0) not in (0, 1)
         or any(e.get("type") == "biosphere" and e.get("name") == name for e in dataset["exchanges"])
     ):
         return None
+    if review.get("restore_land_transformation") is True:
+        if (
+            exchange["amount"] != amount
+            or exchange["unit"] != "cubic meter"
+            or unit != "square meter"
+            or tuple(categories) != ("natural resource", "land")
+            or not name.startswith("Transformation, to ")
+        ):
+            return None
+    else:
+        reagent = _matching_archived_exchanges(dataset, review["required_reagent"], link)
+        if (
+            exchange["amount"] >= 0
+            or exchange["unit"] != unit
+            or len(reagent) != 1
+            or reagent[0][1].get("formula")
+            or reagent[0][1].get("uncertainty type", 0) not in (0, 1)
+        ):
+            return None
     replacement = {k: v for k, v in exchange.items() if k not in ("reference product", "product", "location")}
     replacement.update(name=name, categories=tuple(categories), unit=unit, type="biosphere", database="biosphere")
     scale_exchange(replacement, amount / exchange["amount"])
@@ -363,7 +375,7 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         ):
             continue
         if elementary is not None:
-            if target is None and (replacement := _reviewed_elementary_release(dataset, exchange, review, link)):
+            if target is None and (replacement := _reviewed_elementary_flow(dataset, exchange, review, link)):
                 edits[position] = (replacement, review, link)
             continue
         replacement = (

@@ -1448,10 +1448,12 @@ reuses the European UVEK powder at the plant gate and keeps the mass.
 The exact commercial grade and delivery route are unknown. The separate
 0.00875 kg row corresponds to a flotation collector labelled butylamine
 aerofloat. It stays open pending a supplier for the collector. TianGong
-reports 1.32 square metres of land transformation per tonne of cobalt
-sulfate. The workbook records 0.00132 cubic metres of building per
-kilogram. The link stays open pending a documented building volume or
-confirmation of the original land transformation.
+reports 1.32 square metres transformed to discontinuously built urban
+land per tonne of cobalt sulfate. BrightPath restores that direct land
+exchange as 0.00132 square metres per kilogram in place of the recorded
+building purchase. The TianGong reconstruction gives a separate land
+occupation quantity and no prior land class. The correction keeps the
+archived occupation and adds no assumption about the prior land class.
 
 The wastewater amount matches 14.94 kg of untreated effluent per kg of
 cobalt sulfate in the TianGong baseline. Zhang et al. describe process

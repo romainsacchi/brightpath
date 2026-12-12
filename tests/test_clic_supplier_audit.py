@@ -4308,6 +4308,54 @@ def test_rare_earth_oxide_runtime_uses_the_reviewed_compound_mass_markets():
         assert link["archived_amount"] > 0
 
 
+def test_xinjiang_land_transformation_replaces_building_without_changing_occupation():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    archived = {
+        "name": "market for building, multi-storey",
+        "reference product": "building, multi-storey",
+        "location": "GLO",
+        "unit": "cubic meter",
+        "amount": 0.00132,
+        "database": "ecoinvent-3.10-cutoff",
+        "type": "technosphere",
+    }
+    occupation = {
+        "name": "Occupation, mineral extraction site",
+        "categories": ("natural resource", "land"),
+        "unit": "square meter-year",
+        "amount": 0.02223,
+        "database": "biosphere",
+        "type": "biosphere",
+    }
+    owner = {
+        "name": "mining, concentration and production of cobalt sulfate",
+        "reference product": "cobalt sulfate",
+        "location": "CN",
+        "unit": "kilogram",
+        "code": "clic-a54b3e2fcfbb4046bf631ddf5361648d",
+        "exchanges": [archived, occupation],
+    }
+    source = audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff")
+    for changed in (
+        {**owner, "code": "another-owner"},
+        {**owner, "exchanges": [{**archived, "amount": -archived["amount"]}, occupation]},
+        {**owner, "exchanges": [{**archived, "formula": "volume"}, occupation]},
+    ):
+        assert not prepare_clic_foregrounds([changed], source)
+    (change,) = prepare_clic_foregrounds([owner], source)
+    assert change.details["consumer_publication"] == 6648
+    transformed, retained = owner["exchanges"]
+    assert retained == occupation
+    assert transformed == {
+        **occupation,
+        "name": "Transformation, to urban, discontinuously built",
+        "amount": archived["amount"],
+        "unit": "square meter",
+    }
+    assert not prepare_clic_foregrounds([owner], source)
+
+
 def test_sodium_acetate_replaces_the_false_credit_with_its_process_release():
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [
@@ -4709,12 +4757,11 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4447,
             6648,
-            [7, 13, 14, 20, 21, 22, 26, 28, 30],
+            [7, 13, 14, 21, 22, 26, 28, 30],
             [
                 "28% solution",
                 "Equal amounts do not distinguish the two rows",
                 "Equal amounts do not distinguish the two rows",
-                "land transformation",
                 "butyl xanthate",
                 "butylamine aerofloat",
                 "N902 formulation",
