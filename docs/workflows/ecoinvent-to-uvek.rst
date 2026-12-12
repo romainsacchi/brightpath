@@ -27222,6 +27222,25 @@ stages. Installation and spent-lining treatment remain separate.
 `Ningping revised design, Tables 4.3-1 and 4.11-1 <https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202401/P020240118348001603948.pdf#page=97>`__,
 `East Hope cathode retrofit approval, sections 1 and 3 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202503/e3a7bdb0b7df4caf8b35fb6c8c4067a8.shtml>`__.
 
+The existing graphite-crucible helper already uses Tokai COBEX's
+published block recipe before machining. A read-only screen removes
+all crucible shaping and uses the published quantities for one kilogram
+of block with UVEK energy and the same coke and pitch suppliers.
+It gives 3.84–4.18 kg CO₂ equivalent with French electricity,
+10.45–10.79 with Polish electricity, and 10.33–10.66 with Chinese
+electricity. The ranges compare accounting for the reported packing-coke
+loss alone with applying its carbon fraction to the entire reported
+non-fuel loss. The screen excludes cathode-specific machining,
+delivery and residue treatment. The Polish result is almost twice
+the published footprint of a finished Polish cathode. Changing the
+electricity supplier alone therefore does not establish a compatible
+production recipe. Commercial cathode manufacturing literature gives
+2–8 kWh/kg for the graphitization step alone and documents cathode
+grades that skip that step. Separate the cathode process steps and
+identify the supplied grade before using the block recipe.
+`Pandey et al., graphite block balance and packing losses, Figure 2 and section 2.3 <https://www.osti.gov/servlets/purl/3008207#page=7>`_,
+`Carbone Savoie, cathode grades and graphitization energy, sections 2 and 3 <https://icsoba.org/assets/files/publications/2016/AL28.pdf#page=2>`_.
+
 The Oceania and other-Asia inventories (4337 and 4365) send 92.96 and
 95.07 kg of mixed spent pot lining to landfill per tonne of liquid
 aluminium. The archived supplier calls the full amounts refractory
@@ -27291,6 +27310,34 @@ kiln treatment and an explicit rule for assigning its burdens.
 `EGA 2019 spent lining recycling figures <https://media.ega.ae/ega-marks-global-recycling-day-after-reaching-highest-ever-levels-of-recycling-last-year/>`_,
 `Alba 2019 sustainability report, spent pot lining <https://www.albasmelter.com/uploads/kml3waam_ips.pdf#page=29>`_,
 `Mahan refractory processing, Table 4 <https://www.researchgate.net/publication/400075034_Sustainable_Utilization_of_Spent_Pot_Lining_SPL_Non-Carbon_Portion_by_Co-Processing_in_Cement_Industries>`_.
+
+The Gulf survey reports 7.55 kg of carbon lining and 5.26 kg of
+refractory lining for recycling per tonne of liquid aluminium. It lists
+another 6.65 kg of unsplit lining for landfill. Scaling both recycling
+rates to the survey's regional production gives about 72,400 tonnes.
+The rows report 85% production coverage. Emirates Global Aluminium
+reported 46,696 tonnes sent to cement plants in 2019, without splitting
+the shipments by cut. The figures show the scale of that route, but
+cannot determine its regional share or reconcile differences in stock
+drawdown and reporting coverage. In Qatar, the operator documents
+carbon lining going to a steel electric arc furnace and refractory
+lining going to cement producers. A regional helper needs to distinguish
+these treatment routes before assigning the carbon-lining burden.
+`IAI Gulf product sheet, cells I77:J78 and I89:J89 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`EGA's 2019 shipments to cement plants <https://media.ega.ae/ega-marks-global-recycling-day-after-reaching-highest-ever-levels-of-recycling-last-year/>`__,
+`Qatalum, waste recycling by cut, pp. 37–39 <https://www.qatalum.com/Media/Publications/Documents/QATALUM-SR2016-9%20Oct_E%5B1%5D.pdf#page=37>`_.
+
+The UAE kiln case estimates changes in coal use, carbon dioxide and
+nitrogen oxides at one mixed-lining feed rate. Its percentages describe
+the kiln as a whole and cannot assign emissions to each cut. As a check
+on the effect of composition, complete oxidation of the carbon in the
+survey's first cut would produce 11–21 kg of gross CO₂ per tonne of
+aluminium. The corresponding range for the refractory cut is 0–3.9 kg.
+These bounds use the published ranges for carbon content. They give
+neither measured emissions nor the net change from replacing fuel.
+The audit and Premise preparation still flag both recycling exchanges.
+`Al Jawi et al., Ras Al Khaimah kiln study <https://doi.org/10.1007/978-3-030-36408-3_172>`_,
+`IAI composition ranges for the two cuts, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/final_spl_guidance_-16_mar_2020.pdf#page=16>`_.
 
 The European, Gulf and other-Asia casthouses (4348, 4357 and 4366)
 use one electrolysis filter-dust market for distinct casting waste
