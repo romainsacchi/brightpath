@@ -4638,6 +4638,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4629, 6830, [6], ["equipment quantity before relinking"]),
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
+        (4678, 6879, [7, 8], ["does not assign this mass to a landfill", "mixed in slag or sludge"]),
         (4684, 6885, [14], ["whole unbaked electrode paste"]),
         (
             4682,
@@ -4759,7 +4760,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4504, 4511, 4537, 4591, 4597, 4621, 4625, 4727, 5003}:
+    if consumer_id in {4194, 4276, 4504, 4511, 4537, 4591, 4597, 4621, 4625, 4678, 4727, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
@@ -4770,6 +4771,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
             4597: "clic-d5daeb8663774702a594340aaf9d306a",
             4621: "clic-9e72de2ad9594676acb841dd66eb279c",
             4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
+            4678: "clic-60304d89605e4c3990184d16472c48fc",
             4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
             5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
         }[consumer_id]

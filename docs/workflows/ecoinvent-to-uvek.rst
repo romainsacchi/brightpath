@@ -21692,13 +21692,22 @@ positive background inputs is under 1% at 100 km and under 2% across
 are not changed by this approval.
 `RAWCLIC nickel workbook, PR11_NiSO4_World row 115 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
-The Brazilian Bolzano magnesium inventory (4678) is not approved for
-the delivered scrap helper. Cherubini et al. list the same 0.18 kg of
-iron per kg of magnesium as a residue, not as a purchased input. An
-output or treatment route still needs confirmation. Neither the sign
-nor the supplier should be changed as part of the scrap mapping.
-`Cherubini et al., Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
-`RAWCLIC magnesium workbook, PR2_Mg_BR_Dolomite_Bolzano row 34 <https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx>`_.
+The Brazilian Bolzano magnesium inventory (4678) buys 0.18 kg of
+unsorted scrap and sends 5.26 kg of inert waste to landfill per
+kilogram of magnesium. The study gives those masses for elemental
+iron and calcium silicate within wastes and says that the materials
+are mixed in slag or sludge. The two archive rows therefore need a
+joint mass balance. RIMA's later Bocaiúva assessment describes
+grinding the spent reduction mixture for agricultural use and
+lists maintenance scrap separately. An analysis of RIMA's spent
+mixture reports 3.2% iron oxide on the measured oxide basis. These
+sources establish a plausible mixed-residue route and leave the
+reference year's fate and complete mass uncertain. BrightPath
+keeps both exchanges open until those points are resolved.
+`Cherubini et al., section 3 and Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
+`RAWCLIC magnesium workbook, PR2_Mg_BR_Dolomite_Bolzano <https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx>`_,
+`Minas Gerais, Bocaiúva licensing review, sections 3.1.2 and 9.2 <https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/0wU_6EGOigIFVh0pMU72JdYem7bBRKbJ.pdf#page=11>`_,
+`Martins, analysis of RIMA spent mixture, Table 8 <https://repositorio.cefetmg.br/items/ffbb5d45-9ec3-4c77-b40e-4c797afb260f>`_.
 
 The same Brazilian inventory buys 0.70 kg of ferrosilicon per kg of
 magnesium as a distinct reducing alloy. Brazil's published process
@@ -21706,7 +21715,7 @@ description identifies FeSi75. The existing delivered FeSi75 helper
 can replace the archived global market without changing that alloy
 mass. Its Chinese grid, reductant and delivery assumptions are a
 procurement proxy, not a model of the Brazilian plant's captive
-charcoal-based supply. The disputed iron residue remains blocked.
+charcoal-based supply. The mixed-residue exchanges remain open.
 `Cherubini et al., Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
 `Brazilian official gazette, production description <https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=25%2F09%2F2020&jornal=515&pagina=20>`_.
 
