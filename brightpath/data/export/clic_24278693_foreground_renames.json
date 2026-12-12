@@ -6986,6 +6986,43 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chlorodifluoromethane",
+        "chlorodifluoromethane",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 3.797724822563515,
+      "archived_amount_sign": 1,
+      "basis": "The 2040 PTFE precursor row combines 3.611689870013166 kg of purchased HCFC-22 with 0.18437577015978812 kg of HCFC-22, 0.000022947200831575365 kg of CFC-11 and 0.0016362351897297215 kg of CFC-12 emitted to air. The original Manufacturing sheet puts the latter three amounts under emissions. Restore the purchased feed and the three elementary flows separately before approving a supplier. The archived total reproduces the eight workbook leaves.",
+      "evidence": [
+        "https://zenodo.org/records/8155003 (2040 medium-term PEMFC engineering workbook, Manufacturing rows 360 and 385–387, and assembled PEMFC workbook)",
+        "https://zenodo.org/records/24278693 (CLIC record 4283, publication 6484, exchange 9)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4283,
+          "consumer_publication": 6484,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to polytetrafluoroethylene manufacture.",
+          "runtime_owner": {
+            "code": "91c001abef324560dbcef691fcd40243",
+            "identity": [
+              "proton exchange membrane fuel cell plant unit production, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "proton exchange membrane fuel cell plant unit, for proton exchange membrane fuel cell system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-b7bff880ddb543d7b53f923f759da7c6"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",
