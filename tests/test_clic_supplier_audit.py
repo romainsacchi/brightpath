@@ -1063,6 +1063,36 @@ def test_reviewed_foreground_quantity_correction_scales_the_exchange_without_cha
         audit.apply_reviewed_foreground_amounts(latest, proof, kind="quantity")
 
 
+def test_corn_ethanol_urea_correction_is_shared_with_runtime():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        review
+        for review in proof["background_supplier_corrections"]
+        if any(link["consumer_id"] == 1580 and link["exchange_index"] == 14 for link in review["links"])
+    ]
+    (link,) = review["links"]
+    scope = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, scope["identity"], strict=True))
+    urea = {
+        **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+        "amount": 0.007565844,
+        "type": "technosphere",
+        "database": link["archived_database"],
+        "comment": link["archived_comment"],
+    }
+    source = audit.TechnosphereProfile("ecoinvent", "3.8", "cutoff")
+    for code in (scope["code"], *link["runtime_code_aliases"]):
+        dataset = {**identity, "code": code, "exchanges": [urea]}
+        (change,) = prepare_clic_foregrounds([dataset], source)
+        (corrected,) = dataset["exchanges"]
+        assert corrected["amount"] == change.details["corrected_amount"] == urea["amount"] / 10
+        assert audit._identity(corrected) == audit._identity(urea)
+        assert not prepare_clic_foregrounds([dataset], source)
+    assert urea["amount"] == 0.007565844
+
+
 def test_ronnskar_active_reagents_only_correct_the_reviewed_five_doses_per_inventory():
     from brightpath.background.clic_preparation import prepare_clic_foregrounds
 

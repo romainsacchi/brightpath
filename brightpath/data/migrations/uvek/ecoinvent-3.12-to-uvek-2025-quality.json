@@ -119589,10 +119589,11 @@
           "evidence": [
             "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-starch-energy-allocation/versions/1.0.1/ (declared purchase and process role)",
             "https://zenodo.org/records/24278693 (exact archived CLIC inventory 1580)",
-            "https://www.ars.usda.gov/research/publications/publication/?seqNo115=257608 (urea as a nitrogen source for corn-starch fermentation)"
+            "https://www.ars.usda.gov/research/publications/publication/?seqNo115=257608 (urea as a nitrogen source for corn-starch fermentation)",
+            "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC104483/kj1a28349enn.pdf#page=148 (Tables 109 and 110, dry mill including urea and four adjacent reagents)"
           ],
           "exchange_match": {
-            "amount": 0.007565844,
+            "amount": 0.0007565844000000001,
             "comment": "1.1 kg per ton pure ethanolADEME 2010, Life Cycle AssessmentsApplied to First Generation Biofuels Used in France, Final report February 2010 and Appendix to final report, December 2009.MacLean, H., L; Spatari, S.: The contribution of enzymes and process chemicals to the life cycle of ethanol; Environ. Res. Lett. 4 (2009), 014001 (10pp)GREET 2014 dry-mill"
           },
           "foregrounds": [
@@ -119616,7 +119617,7 @@
             "source_mass_fraction": 0.466,
             "target_mass_fraction": 1
           },
-          "reason": "The CLIC corn ethanol recipe buys molecular urea as a process input. The archive note gives consumption in kilograms of urea per tonne of pure ethanol, not kilograms of nitrogen. The UVEK European storehouse supplies urea itself and uses kilograms of N as its reference. Translate only the archived mass to that reference. Do not recompute the dose from the note or add field-application burdens to fermentation. The native supply uses fertiliser-grade urea and the recipe does not specify a higher purity.",
+          "reason": "The reviewed foreground correction restores the JRC rate on the original allocation basis. The ethanol recipe buys urea as a fermentation nutrient and the existing native European regional storehouse measures it in kilograms of nitrogen. Apply the stoichiometric 0.466 nitrogen fraction to the corrected positive urea mass. The native inventory models fertiliser-grade urea production and distribution without field application. The other reagents and emissions retain their archive values.",
           "target_witness": {
             "exchange_counts": {
               "biosphere": 8,
@@ -119637,6 +119638,9 @@
                 true
               ]
             ]
+          },
+          "runtime_foreground_codes": {
+            "clic-6c3e3d37a69249f3beaf8f61f653a269": "90e5a8c4d5794cdd1a1754334c04d026"
           }
         },
         {

@@ -23,6 +23,52 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for urea",
+        "urea",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.007565844,
+      "corrected_amount": 0.0007565844000000001,
+      "links": [
+        {
+          "consumer_id": 1580,
+          "consumer_publication": 4635,
+          "exchange_index": 14,
+          "archived_database": null,
+          "archived_comment": "1.1 kg per ton pure ethanolADEME 2010, Life Cycle AssessmentsApplied to First Generation Biofuels Used in France, Final report February 2010 and Appendix to final report, December 2009.MacLean, H., L; Spatari, S.: The contribution of enzymes and process chemicals to the life cycle of ethanol; Environ. Res. Lett. 4 (2009), 014001 (10pp)GREET 2014 dry-mill",
+          "runtime_owner": {
+            "code": "90e5a8c4d5794cdd1a1754334c04d026",
+            "identity": [
+              "ethanol production, via fermentation, from corn starch, energy allocation",
+              "ethanol, from corn starch",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.8"
+          },
+          "runtime_code_aliases": [
+            "clic-6c3e3d37a69249f3beaf8f61f653a269"
+          ],
+          "archived_amount": 0.007565844,
+          "supplier_identity": [
+            "market for urea",
+            "urea",
+            "RER",
+            "kilogram"
+          ]
+        }
+      ],
+      "basis": "The cited JRC dry-mill inventory in Table 109 gives urea as 0.00004 kg per MJ of ethanol. Table 110 gives about 1.1 kg per tonne of pure ethanol before the foreground's allocation. The archived ammonia, quicklime, caustic soda and sulfuric acid amounts each reproduce about 18.9146 MJ of ethanol per archived reference using the rounded Table 109 rates. The archived urea amount instead reproduces 189.1461 MJ on the same basis. Divide only this exchange by ten to restore the cited urea rate while retaining the shared normalization and allocation. The corrected quantity is kilograms of urea before conversion to kilograms of nitrogen by the existing UVEK supplier mapping.",
+      "evidence": [
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC104483/kj1a28349enn.pdf#page=148 (Tables 109 and 110, dry mill including urea and four adjacent reagents)",
+        "https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-starch-energy-allocation/versions/1.0.1/ (urea purchase and source note)",
+        "https://zenodo.org/records/24278693 (record 1580, publication 4635, exchange 14)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for building, multi-storey",
         "building, multi-storey",
         "GLO",
@@ -18833,39 +18879,6 @@
         "https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=63 (business segment and integrated process)",
         "https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=139 (2012 external copper-bearing materials)",
         "https://kghm.com/sites/default/files/KGHM_Transcript_3Q_2025.pdf#page=10 (separate, later anode stock example)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for urea",
-        "urea",
-        "RER",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The corn starch ethanol inventory records about 7.57 kg of urea per tonne of its declared product. The exchange note cites 1.1 kg per tonne of pure ethanol. No normalization or reagent concentration explains that difference in the published inventory. Confirm the intended urea dose and whether its basis is whole product or nitrogen before mapping it to UVEK.",
-      "links": [
-        {
-          "consumer_id": 1580,
-          "consumer_publication": 4635,
-          "exchange_index": 14,
-          "runtime_owner": {
-            "code": "90e5a8c4d5794cdd1a1754334c04d026",
-            "identity": [
-              "ethanol production, via fermentation, from corn starch, energy allocation",
-              "ethanol, from corn starch",
-              "RER",
-              "kilogram"
-            ],
-            "source_version": "3.8"
-          },
-          "archived_database": null,
-          "archived_amount": 0.007565844
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/24278693 (record 1580, urea exchange and dose note)",
-        "https://doi.org/10.1088/1748-9326/4/1/014001"
       ]
     },
     {

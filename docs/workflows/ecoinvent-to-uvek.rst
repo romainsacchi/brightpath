@@ -1092,11 +1092,15 @@ The European corn-starch ethanol inventory (1580) uses native European
 tap water for its process-water proxy. The archived mass agrees with the
 cited dry-mill volume benchmark after converting litres of ethanol to
 kilograms. The actual water source and plant water balance are unspecified.
-The urea link remains open. The archived dose is about 7.57 kg per tonne
-of declared product, while its exchange note cites 1.1 kg per tonne of
-pure ethanol. Confirm the dose before mapping it to a nitrogen-based
-supplier.
+The urea purchase had a tenfold error. The cited JRC dry-mill inventory
+specifies 0.00004 kg of urea per MJ of ethanol. The archived ammonia,
+quicklime, caustic soda and sulfuric acid each give about 18.915 MJ of
+ethanol per reference unit when divided by their corresponding JRC rates.
+The archived urea amount gives 189.146 MJ on that basis. BrightPath
+divides only the urea exchange by ten, to 0.0007565844 kg per kg of
+declared product. This retains the inventory's existing allocation.
 `Published CLIC archive, corn-starch ethanol inventory <https://zenodo.org/records/24278693>`_,
+`JRC dry-mill inventory, Tables 109 and 110 <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC104483/kj1a28349enn.pdf#page=148>`_,
 `NREL dry-mill process-water benchmark <https://nrel.gov/docs/fy07osti/41168.pdf>`_.
 
 The European crop review verified 12 fertiliser links across four
@@ -9119,11 +9123,10 @@ separate or recover the liquid residues open.
 The CLIC dry algae cultivation and corn-starch ethanol inventories
 buy urea by mass. The existing European UVEK urea supply uses nitrogen
 mass, so represent each kilogram of urea as 0.466 kg of nitrogen in
-that supply. Keep the positive dose, the other nutrients and the
-original foreground emissions. Do not add field application to the
-fermentation inventory. Its archived dose and cited dose disagree.
-The supplier review does not resolve that foreground issue or replace
-the reported quantity with the figure from the note.
+that supply. The ethanol conversion applies that factor to the reviewed
+urea dose, giving 0.0003525683 kg of nitrogen per kg of declared product.
+It keeps the other nutrients and foreground emissions. The UVEK supply
+ends at regional storage and omits field application.
 `CLIC corn-starch ethanol <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-starch-energy-allocation/versions/1.0.1/>`_,
 `CLIC dry algae <https://clic.psi.ch/datasets/farming-and-supply-of-dry-algae/>`_.
 
