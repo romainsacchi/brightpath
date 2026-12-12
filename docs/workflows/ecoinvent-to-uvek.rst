@@ -999,6 +999,12 @@ six freight ship routes that report the same numeric amount for both.
 These links cover the archived uses and depend on the matching
 CLIC combustion inventories.
 
+The seven photovoltaic cell-wafer, module and mounting-system
+references also passed in all 72 archived uses during Premise
+preparation against UVEK 2026. Each use retains the archived area
+and connects to the matching published CLIC supplier. The building
+surface and the roof mounting type remain distinct.
+
 Earlier targeted installed-wheel runs verified the lorry cabin, two battery electrolyte
 inventories, LFP cathode paste, battery-free bicycle maintenance, LTO
 electrode material, LTO anode paste and a lithium manganese oxide pack.
