@@ -20052,12 +20052,16 @@ conversion. The other fuels and foreground releases are unchanged.
 `Cano-Londoño et al., Table 1, propane and gold-output rows <https://repository.tudelft.nl/file/File_d7154064-d8a4-4464-84e4-315e935d1ff1?preview=1#page=8>`_,
 `World Bank WITS, Colombian imports by origin for hydrated borax in 2019 <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2019/tradeflow/Imports/partner/ALL/product/284019>`_.
 
-The mine stores cleared vegetation for later land restoration. The
-archived exchange sends this material to a generic biowaste market,
-but the study describes a stock transfer at the mine. The reviewed
-replacement preserves the kilograms and adds no off-site treatment,
-transport or credit. It does not estimate impacts from clearing,
-decomposition or eventual restoration.
+The Colombian alluvial and open-pit mines retain cleared vegetation
+for land restoration. The archived biowaste rows represent the vegetation
+reported separately from overburden and tailings. Both inventories reuse
+the same on-site stock transfer for the recorded biomass. The
+conversion preserves about 19.35 kg for alluvial gold and 68.81 kg for
+open-pit gold, per kilogram of refined gold. The transfer carries no
+off-site treatment, transport or credit. It covers the point at which
+the mine sets aside the stock. Clearing, storage emissions and later
+restoration are outside that exchange.
+`Cano-Londoño et al., open-pit and alluvial land preparation, sections 2.1–2.2 <https://www.mdpi.com/1996-1073/18/13/3247>`_.
 
 The wet sediment remains blocked. The reported stream leaving the
 alluvial processing operation is 98.7% water and is settled on site

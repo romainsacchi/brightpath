@@ -14899,16 +14899,29 @@ def test_clic_mdea_uses_public_solvent_recipe_only_for_reviewed_capture():
     )
 
 
-def test_alluvial_vegetation_handoff_preserves_mass_without_offsite_treatment():
+@pytest.mark.parametrize(
+    ("code", "archived_amount"),
+    [
+        ("rawclic-reviewed-0211", -68.80618120143433),
+        ("clic-46fdb4c1893e4f2ca38dcadd33f591e5", -68.80618120143433),
+        ("rawclic-reviewed-0213", -19.35114827065559),
+        ("clic-1db805fcd1be4336a0b3bf918858255d", -19.35114827065559),
+    ],
+)
+def test_gold_vegetation_handoff_preserves_mass_without_offsite_treatment(code, archived_amount):
     rule_id = "bp-d350370c737fa2ab"
-    (owner,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+    (owner,) = [
+        foreground
+        for foreground in uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]
+        if foreground["code"] == code
+    ]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
     row = {
         **identity,
         "code": owner["code"],
         "exchanges": [
             {**identity, "type": "production", "amount": 1},
-            {**rule(rule_id)["source"], "type": "technosphere", "amount": -2},
+            {**rule(rule_id)["source"], "type": "technosphere", "amount": archived_amount},
         ],
     }
     source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
@@ -14921,8 +14934,8 @@ def test_alluvial_vegetation_handoff_preserves_mass_without_offsite_treatment():
     assert stock["brightpath_conversion"]["zero_burden"]
     assert [(edge["type"], edge["amount"]) for edge in stock["exchanges"]] == [("production", 1)]
     supply = parent["exchanges"][1]
-    assert (supply["amount"], supply["unit"], supply["input"][1]) == (2, "kilogram", stock["code"])
-    assert document.data == [row] and row["exchanges"][1]["amount"] == -2
+    assert (supply["amount"], supply["unit"], supply["input"][1]) == (-archived_amount, "kilogram", stock["code"])
+    assert document.data == [row] and row["exchanges"][1]["amount"] == archived_amount
 
     other = document.replace(data=[{**row, "code": "unreviewed-vegetation"}])
     rejected = execute_background_migration(other, TARGET, catalog, policy)

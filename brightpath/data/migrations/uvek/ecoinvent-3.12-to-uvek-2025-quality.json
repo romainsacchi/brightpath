@@ -574896,13 +574896,17 @@
     "bp-d350370c737fa2ab": {
       "confidence": "medium",
       "disposition": "keep",
-      "family": "alluvial gold vegetation restoration stock",
+      "family": "Colombian gold vegetation restoration stock",
       "fingerprint": "4729714abad160693f8f2ae8a906d3de9d184b40e9c8fca1213a675677bddc93",
       "foreground_scope_evidence": [
         "https://doi.org/10.1007/s11367-023-02141-5 (section 2.2.2, vegetation stored for restoration; Table 1 note g, clearing mass and separate clearing energy)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, vegetation output)",
         "https://zenodo.org/records/24278693 (CLIC 4537, publication 6738, exchange 13)",
-        "Exact ecoinvent 3.12 negative biowaste-market reference, not the documented on-site stock destination"
+        "Exact ecoinvent 3.12 negative biowaste-market reference, not the documented on-site stock destination",
+        "https://www.mdpi.com/1996-1073/18/13/3247 (sections 2.1–2.2, open-pit residual biomass stored for restoration; Table 1 and Appendix A)",
+        "https://repository.tudelft.nl/file/File_d7154064-d8a4-4464-84e4-315e935d1ff1?preview=1#page=8 (Table 1, distinct vegetation, tailings and mineral flows)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit row 29; PR9_Au_CO_Alluvial row 22)",
+        "https://zenodo.org/records/24278693 (CLIC 4535 exchange 20 and 4537 exchange 13, publications 6736 and 6738)"
       ],
       "foregrounds": [
         {
@@ -574913,9 +574917,36 @@
             "CO",
             "kilogram"
           ]
+        },
+        {
+          "code": "rawclic-reviewed-0211",
+          "identity": [
+            "mining, concentration, production and refining of gold",
+            "gold, refined",
+            "CO",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "clic-46fdb4c1893e4f2ca38dcadd33f591e5",
+          "identity": [
+            "mining, concentration, production and refining of gold",
+            "gold, refined",
+            "CO",
+            "kilogram"
+          ]
+        },
+        {
+          "code": "clic-1db805fcd1be4336a0b3bf918858255d",
+          "identity": [
+            "mining, concentration, production and refining of gold, alluvial",
+            "gold, refined",
+            "CO",
+            "kilogram"
+          ]
         }
       ],
-      "reason": "The alluvial mine stores stripped vegetation for later on-site land restoration. Its published vegetation mass per kilogram of gold agrees with the archived waste amount, but the generic biowaste market is not the reported destination. Represent the handoff to on-site restoration stock and retain the recorded kilograms. Add no off-site transport, composting, substitution credit or downstream restoration process. The original clearing operation is separate from the stock handoff. This entry does not model decomposition, biogenic emissions, handling energy or successful restoration. Its scope is the reported stock transfer only.",
+      "reason": "Both reviewed Colombian gold inventories record vegetation cleared during land preparation and set aside for restoration. The open-pit vegetation and tailings have the same relative masses as the original study after normalization. The alluvial biomass also traces to the separate land-clearing output. Reuse one local restoration-stock handoff and preserve each recorded kilogram. The handoff ends where the stock is set aside. It excludes off-site transport, composting, credit, storage emissions and later restoration. Existing land use and mine operations keep their own exchanges.",
       "witnesses": {
         "source": {
           "exchange_counts": {
