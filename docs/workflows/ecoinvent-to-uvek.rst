@@ -8278,9 +8278,9 @@ authorize its use as a precursor for vanadium phosphate (1410). The
 latter workbook names diammonium hydrogen phosphate and gives 0.13206 kg,
 the mass of one mole of the pure salt. It selects a Chinese supplier,
 although the archived exchange links to the European market. The
-18-46-0 helper supplies fertiliser by commercial product mass, not a
-mole of pure precursor. Keep the archived dose and leave this separate
-link open for a suitable chemical-grade supply.
+18-46-0 helper supplies fertiliser by commercial product mass. The
+vanadium precursor uses a separate chemical-grade helper and keeps its
+0.13206 kg purchase.
 `FAO, commercial diammonium phosphate specification <https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/plantnutrition/fertspecs/en/>`_,
 `Canadian Fuel LCA model, paired nutrient accounting <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_,
 `Zhang et al., inventory_chemical row 64 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
@@ -8304,17 +8304,22 @@ withdrawal. Project electricity is reported jointly across three
 products. Recovered heat from sulphuric acid production normally supplies
 the steam, with gas equipment used as backup.
 
-A UVEK-only sensitivity screen gave 1.60 kg CO₂-eq per kilogram for the
-two reactants alone and 1.68–1.83 with the design condensate return
-used to estimate heat supplied by a fossil proxy and shared electricity either
-allocated by product mass or assigned entirely to this line. These are
-screening cases, not a complete inventory or a bound on actual
-production. Keep record 1410 unresolved until the higher-grade acid
-burden, recovered-steam allocation and phosphate-bearing discharges
-are represented. Neither the fertiliser helper nor the reactants-only
-estimate substitutes for the finished reagent.
+The medium-confidence helper represents a kilogram of crystallised
+salt from active phosphoric acid and anhydrous ammonia, with the acid
+polishing step estimated from Wengfu's process. It uses design heat,
+power and demineralised water per kilogram of combined plant output.
+Chinese natural-gas heat represents the steam supply and assigns a
+burden to steam normally recovered from acid production. The helper
+includes the line's reported ammonia, fluoride and dust releases.
+The plant reuses most scrubber wastewater. The documented discharge
+when the fertiliser plant is shut uses a wastewater-treatment proxy
+for the final treatment service. Site-specific lime and sludge for
+the upstream phosphate removal, finished delivery and packaging are
+outside the model. The native acid supply and the reagent dose take
+an active-mass basis.
 `Hubei Xingfa process and assay, Table 4 <https://patentimages.storage.googleapis.com/47/73/d7/f7441d36e3a870/CN111498821A.pdf#page=9>`_,
 `Dazhou environmental report, Sections 3.5 and 4.2 and Table 4.2.4-6 <https://sthjj.dazhou.gov.cn/uploadfile/13/Attachment/2968acbb67.pdf>`_,
+`Wengfu patent on acid polishing <https://patents.google.com/patent/CN111003697A/zh>`_,
 `Weidun plant account of low-pressure steam recovery <https://m.fx361.com/news/2022/0401/14936403.html>`_.
 
 The two eucalyptus ethanol variants also use the native loose
@@ -11713,8 +11718,8 @@ The conversion reviews the two solvent rows separately despite their
 identical archived supplier names and masses. The exact dimethyl
 carbonate row in each variant reuses the reviewed plant-gate
 dimethyl carbonate helper in both the archive audit and Premise. The
-second row is blocked in both with the documented ethyl methyl
-carbonate reason. The high scenario's
+second row uses the scoped battery-grade ethyl methyl carbonate helper.
+Each row keeps its 0.375 kg purchase. The high scenario's
 source row 178 lacks the proxy comment, but it occupies the same slot
 as the explicitly labelled rows 69 and 128 in the other two scenarios.
 The product name and the four formulation quantities are the same.
@@ -11755,10 +11760,8 @@ products. It gives 3.01–3.64 kg CO₂-eq per kilogram of ethyl methyl
 carbonate. Changing the upstream ethanol route moves the land-use
 score by about fourfold. The range excludes delivery, catalyst and
 sieve supply and treatment, and direct releases from the ethyl methyl
-carbonate line. The assessment says that ethanol is purchased but
-does not identify how it was produced. Keep the three BAT4EVER ethyl
-methyl carbonate links blocked pending a better feedstock and utility
-basis. Do not change their solvent masses.
+carbonate line. The assessment identifies purchased ethanol without
+specifying its production route.
 `Huainan Shineway assessment, Tables 3.2-6, 3.3-3 and 2.3-2 <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=104>`_,
 `Battery-grade ethyl methyl carbonate utility examples, Table 1 <https://patents.google.com/patent/EP4053100A1/en>`_.
 
@@ -11786,6 +11789,19 @@ verified split for Huainan.
 `Huainan assessment, sections 3.1.3 and 2.3.2 and site utility table <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`_,
 `China standard GB/T 2589-2020, standard-coal conversion <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
 `Haike disclosure, per-product energy section <https://pdf.dfcfw.com/pdf/H2_AN202203281555540548_1.pdf#page=156>`_.
+
+The medium-confidence helper uses the Huainan material balance and
+allocates shared inputs by the mass of ethyl methyl carbonate, diethyl
+carbonate and saleable methanol. It reuses the reviewed dimethyl
+carbonate helper and uses Chinese biomass ethanol as the purchased
+ethanol proxy. The conventional patent case, scaled to Huainan's total
+energy, estimates 7.31 MJ of useful steam heat and 0.068 kWh of electricity
+per allocated kilogram. The helper includes fresh water, wastewater
+treatment, spent media and reported treated solvent vapours. The
+wastewater service approximates treatment and release where the Huainan
+design sends treated water for reuse. Final freight, site-specific
+infrastructure and unquantified waste-gas oxidation CO₂ are outside
+the model.
 
 The Dongying Herui design gives a separate, integrated candidate for
 battery-grade ethyl methyl carbonate. It makes its own dimethyl
@@ -11832,9 +11848,8 @@ separate ethylene carbonate line and wax production. The report also
 distinguishes on-site gas-fired process boilers from park steam for
 heating. A solvent helper still needs a defensible share of each
 utility and an accounting of purchased steam and on-site generation
-that avoids counting the same heat twice. The site totals therefore
-serve as a check on a future line model. The three BAT4EVER exchanges
-remain blocked with their original amounts.
+that avoids counting the same heat twice. The site totals provide an
+independent comparison for the Huainan design.
 `Fushun Dongke joint-line material balance, Table 4.2-11 <https://sthj.fushun.gov.cn/hbj/55b6f63e-1494-4cda-8d28-f53a2318c59b/9b324b31-21f1-4b25-8297-388a4e2ca96c/%E6%8A%9A%E9%A1%BA%E4%B8%9C%E7%A7%91%E6%96%B0%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B816%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A2%B3%E9%85%B8%E9%85%AF%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%8F%8A5%E4%B8%87%E5%90%A8%E5%B9%B4%E7%89%B9%E7%A7%8D%E8%9C%A1%E9%A1%B9%E7%9B%AE.pdf#page=116>`__,
 `Fushun Dongke project energy and heat supply, section 3.7 <https://sthj.fushun.gov.cn/hbj/55b6f63e-1494-4cda-8d28-f53a2318c59b/9b324b31-21f1-4b25-8297-388a4e2ca96c/%E6%8A%9A%E9%A1%BA%E4%B8%9C%E7%A7%91%E6%96%B0%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B816%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A2%B3%E9%85%B8%E9%85%AF%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%8F%8A5%E4%B8%87%E5%90%A8%E5%B9%B4%E7%89%B9%E7%A7%8D%E8%9C%A1%E9%A1%B9%E7%9B%AE.pdf#page=97>`__.
 
@@ -11878,8 +11893,8 @@ residues from the shared off-gas controls. No process wastewater from
 the reaction does not imply zero cooling or scrubbing water. The
 published Chinese route comparison also shows that ethylene carbonate
 is one of several commercial routes, not a proxy for the entire global
-market. These checks do not change the existing scoped dimethyl
-carbonate approval or clear the ethyl methyl carbonate purchases.
+market. The existing dimethyl carbonate approval and the Huainan ethyl
+methyl carbonate approval each cover their own exact exchanges.
 `Jiangsu Sipai assessment, Tables 3.1.2-7 and 3.2.3-3 and section 3.2.2.3 <https://www.xwxq.gov.cn/xxxq/upload/ueditor/1559094401883.pdf>`_,
 `Comparison of Chinese dimethyl carbonate routes, Table 2 <https://hgxb.cip.com.cn/CN/10.11949/0438-1157.20251332>`_.
 
@@ -21211,10 +21226,31 @@ iron. At that dose, the difference between using all limestone and all
 dolomite is below 0.41% of the contribution of the recorded Italian
 electricity input in each of the 16 EF 3.1 indicators. The two end points
 are a sensitivity check, and the furnace emissions stay as reported.
-The sinter and steel converter charges remain open.
 `Renzulli et al., Figure 4 <https://www.mdpi.com/2071-1050/8/8/719>`_,
 `ILVA safety report, pp. 17 and 43 <https://cartografia.sit.puglia.it/DOC/RIR/06_RAPPORTI%20DI%20SICUREZZA/TARANTO/ILVA/relazione_generale.pdf#page=43>`_,
 `RAWCLIC iron workbook, PR6_Steel_IT row 43 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+The sinter plant's 2006 and 2007 operating records put lime at about
+13% of total limestone plus lime fed to sintering. Applying that
+overall share to the study would require counting its separately
+reported limestone and hydrated lime as part of the total. It leaves
+the minerals in the combined 42.6 g charge per kilogram of sinter
+unidentified. The plant's technical report documents on-site
+natural-gas-fired quicklime production, with most sent to steelmaking
+and some slaked for sintering. The steelmaking specifications list
+calcined fluxes and raw dolomitic limestone without reporting their
+shares of the 70.2 g charge per kilogram of steel.
+
+Putting either entire charge through the existing native crushed
+limestone or packed quicklime supplier gives a climate-score spread
+of about 50 g CO₂-equivalent per kg of sinter and 82 g per kg of steel.
+These two supply scenarios show the effect of the missing split.
+Both archived exchanges stay open for the actual flux proportions
+and the boundary of the on-site lime kilns.
+`ILVA sinter charge quantities for 2006–2007, Appendix B-1 <https://va.mite.gov.it/File/Documento/260508#page=1>`_,
+`ILVA process description, sintering and limestone and lime production <https://va.mite.gov.it/File/Documento/260003>`_,
+`ILVA steelmaking flux specifications, GEN-1 p. 8 <https://va.mite.gov.it/File/Documento/260544#page=8>`_,
+`Renzulli et al., Figures 3 and 5 <https://doi.org/10.3390/su8080719>`_.
 
 In the Taranto pig iron inventory (4598), the amount recorded as refinery
 sludge matches the blast furnace's dust and sludge output. The study

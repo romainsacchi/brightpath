@@ -8970,85 +8970,6 @@
     },
     {
       "archived_identity": [
-        "market for dimethyl carbonate",
-        "dimethyl carbonate",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount": 0.375,
-      "archived_amount_sign": 1,
-      "basis": "This second nominal dimethyl carbonate input is the workbook proxy for ethyl methyl carbonate. It has the same archived mass as the genuine dimethyl carbonate row, but the original formulation and the preceding two variants identify it separately. Use a battery-grade ethyl methyl carbonate route with its own ethanol supply and joint-product energy and waste basis. The Huainan design reports only combined energy for the solvent line. The patent energy examples are independent scenarios, not metered Huainan utilities. Do not extend the dimethyl carbonate helper to this exchange or rescale the published formulation.",
-      "links": [
-        {
-          "consumer_id": 3927,
-          "consumer_publication": 6128,
-          "exchange_index": 2,
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_comment": "Source 6.Electrolyte!A69; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
-          "runtime_owner": {
-            "code": "df91137111495bdba9ca1632887f8e85",
-            "identity": [
-              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, baseline supply scenario",
-              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
-              "Europe without Switzerland",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "runtime_code_aliases": [
-            "clic-cff3b216c8b64b899e503191b1a29f91"
-          ]
-        },
-        {
-          "consumer_id": 3929,
-          "consumer_publication": 6130,
-          "exchange_index": 2,
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_comment": "Source 6.Electrolyte!A128; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
-          "runtime_owner": {
-            "code": "16e2247e39f454fdb00c0eef492b41d3",
-            "identity": [
-              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case",
-              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
-              "Europe without Switzerland",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "runtime_code_aliases": [
-            "clic-a6fd16f5e1634f8aa6e82ec442f96193"
-          ]
-        },
-        {
-          "consumer_id": 3931,
-          "consumer_publication": 6132,
-          "exchange_index": 2,
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_comment": "Source 6.Electrolyte!A178; published amount 0.375 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
-          "runtime_owner": {
-            "code": "d1d79e65ebd45b219235bc5cf48d92cf",
-            "identity": [
-              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
-              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
-              "Europe without Switzerland",
-              "kilogram"
-            ],
-            "source_version": "3.12"
-          },
-          "runtime_code_aliases": [
-            "clic-5a71645405444830bc78bd91cff91e0d"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/12724733 (6.Electrolyte, rows 68–69, 127–128 and 177–178)",
-        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf (Chordia et al., Tables S2-5 and S7-5)",
-        "https://patents.google.com/patent/EP4053100A1/en (Table 1 and grade measurements)",
-        "https://zenodo.org/records/24278693 (CLIC 3927, 3929 and 3931)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for samarium-europium-gadolinium oxide",
         "samarium-europium-gadolinium oxide",
         "GLO",
@@ -16975,7 +16896,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Renzulli et al. report a combined flux and lime charge in each Taranto process. The full charge for each step is recorded against packed lime in RAWCLIC. The source figures do not break down the mixture. Establish the flux composition for each step before replacing the full amount with a single lime product. The sinter's separately reported limestone and hydrated lime remain distinct.",
+      "basis": "Renzulli et al. report a combined flux and lime charge in each Taranto process. RAWCLIC assigns each charge to packed lime. The operator's 2006 and 2007 totals place lime at about 13% of limestone plus lime fed to sintering across the whole stage. This does not identify the composition of the combined row after the separately recorded limestone and hydrated lime. The site technical report identifies on-site natural-gas-fired quicklime production, mostly for steelmaking, and slaking for sintering. Steelworks specifications list both calcined fluxes and raw dolomitic limestone without their quantities in the converter charge. Confirm the split within each archived charge before selecting UVEK suppliers.",
       "links": [
         {
           "consumer_id": 4597,
@@ -17018,7 +16939,10 @@
       ],
       "evidence": [
         "https://doi.org/10.3390/su8080719 (Renzulli et al., Figures 3–5)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, rows 11, 43 and 74)"
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, rows 11 and 74)",
+        "https://va.mite.gov.it/File/Documento/260508#page=1 (ILVA permit filing, sinter charge quantities in 2006 and 2007)",
+        "https://va.mite.gov.it/File/Documento/260003 (ILVA permit filing, production process description, sintering and limestone and lime production)",
+        "https://va.mite.gov.it/File/Documento/260544#page=8 (ILVA permit filing, chemical specifications of steelmaking fluxes)"
       ]
     },
     {
@@ -18880,6 +18804,91 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "market for dimethyl carbonate",
+        "dimethyl carbonate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.375,
+      "archived_amount_sign": 1,
+      "basis": "The BAT4EVER formulation buys battery-grade ethyl methyl carbonate in this exact solvent row. Use a representative Chinese transesterification and purification supply with Huainan's joint material balance and mass allocation to ethyl methyl carbonate, diethyl carbonate and methanol. The heat and power split uses the conventional battery-grade case in EP4053100A1, scaled to Huainan's reported combined energy. Low-pressure steam is represented as 2.08 MJ useful heat per kilogram from native Chinese coal cogeneration. Reuse the reviewed dimethyl carbonate helper and native Chinese biomass ethanol on an active-mass basis. The ethanol feedstock origin and final dehydration are approximated. Include fresh water, a wastewater treatment proxy, reported treated VOC and organic residues. Alumina and dry zeolite proxy the spent media's upstream supply; native hazardous incineration proxies outsourced treatment. The treatment service models its own receiving water and emissions, while the Huainan design sends treated water to the park for reuse. The model omits unallocated waste-gas oxidation CO2, final freight and site-specific infrastructure. This is a plant-gate design scenario, with no avoided methanol credit. Preserve the archived solvent dose and the separate actual dimethyl carbonate purchase.",
+      "links": [
+        {
+          "consumer_id": 3927,
+          "consumer_publication": 6128,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A69; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "df91137111495bdba9ca1632887f8e85",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, baseline supply scenario",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-cff3b216c8b64b899e503191b1a29f91"
+          ]
+        },
+        {
+          "consumer_id": 3929,
+          "consumer_publication": 6130,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A128; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "16e2247e39f454fdb00c0eef492b41d3",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-a6fd16f5e1634f8aa6e82ec442f96193"
+          ]
+        },
+        {
+          "consumer_id": 3931,
+          "consumer_publication": 6132,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Source 6.Electrolyte!A178; published amount 0.375 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_owner": {
+            "code": "d1d79e65ebd45b219235bc5cf48d92cf",
+            "identity": [
+              "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
+              "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+              "Europe without Switzerland",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-5a71645405444830bc78bd91cff91e0d"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=104 (Huainan environmental assessment, Table 3.2-6, joint output and reagent mass balance)",
+        "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=164 (Huainan environmental assessment, sections 2.3.2–2.3.3, combined utilities, water, and treated VOC)",
+        "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=153 (Huainan environmental assessment, carbonate-line residues, catalyst and molecular sieves)",
+        "https://patents.google.com/patent/EP4053100A1/en (Table 1, battery-grade conventional utility case)",
+        "https://www.dthxyhg.com/zh/article/doi/10.12434/j.issn.2097-2547.20220355/ (independent reactive distillation design and low-pressure steam basis)",
+        "https://webbook.nist.gov/chemistry/fluid/ (saturated water latent heat near 160 degrees Celsius)",
+        "https://zenodo.org/records/12724733 (6.Electrolyte, rows 68–69, 127–128 and 177–178)",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf (Chordia et al., Tables S2-5 and S7-5)",
+        "https://patents.google.com/patent/EP4053100A1/en (Table 1 and grade measurements)",
+        "https://zenodo.org/records/24278693 (CLIC 3927, 3929 and 3931)"
+      ]
+    },
     {
       "archived_amount": 3851.8068,
       "archived_amount_sign": 1,

@@ -81363,7 +81363,7 @@
       "disposition": "keep",
       "family": "formulated fertiliser versus nutrient mass",
       "fingerprint": "6239fcda28fb129131a24f0c279914745ba5ad9ba6e85bbe7999006475a717fb",
-      "reason": "The ecoinvent reference is one kilogram of the named fertiliser product. The UVEK reference is one kilogram of its stated nutrient basis. The archived link does not convert the product mass to nutrient content, and the average blends also change formulation. Only the four reviewed ethanol purchases may use the separate product-mass helper. The carbon-coated vanadium phosphate precursor remains outside that scope.",
+      "reason": "The ecoinvent reference is one kilogram of the named fertiliser product. The UVEK reference is one kilogram of its stated nutrient basis. The archived link does not convert the product mass to nutrient content, and the average blends also change formulation. Only the four reviewed ethanol purchases may use the separate product-mass helper. The exact carbon-coated vanadium phosphate exchange uses the separate reagent-grade helper.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -81468,6 +81468,43 @@
           ],
           "reason": "The reviewed lignocellulosic ethanol inventories buy the same named diammonium phosphate by kilogram of product. Recombine the two UVEK nutrient views of the same European 18-46-0 production and delivery system. Use 0.18 kg as N and 0.46 kg as P2O5 per kilogram of product. These links carry complementary allocated burdens, not two separate fertiliser purchases. Keep the archived product mass. The native regional storehouse replaces the source delivery mix. This does not establish food-grade purity or authorize the use of fertiliser-grade material as a precursor to vanadium phosphate.",
           "recipe_id": "clic-diammonium-phosphate-product-rer"
+        },
+        {
+          "evidence": [
+            "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (inventory_chemical row 64, reagent and mole-equivalent quantity)",
+            "https://patentimages.storage.googleapis.com/47/73/d7/f7441d36e3a870/CN111498821A.pdf#page=9 (Xingfa Table 4, assay of crystallized diammonium hydrogen phosphate from purified wet-process acid)",
+            "https://sthjj.dazhou.gov.cn/uploadfile/13/Attachment/2968acbb67.pdf (Wengfu Dazhou, sections 3.5 and 4.2.1 and Tables 4.2.3-1, 4.2.3-4 and 4.2.4-6, plant design and DAP line emissions)",
+            "https://patents.google.com/patent/CN111003697A/zh (Wengfu Dazhou purified wet-process acid polishing, claims 2 and 4 and paragraph 52)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf (AP-42 Appendix B.2 Category 4, generic uncontrolled phosphate-dryer particle sizes)",
+            "https://webbook.nist.gov/chemistry/fluid/ (water saturation enthalpies near 152 degrees C)"
+          ],
+          "exchange_match": {
+            "amount": 0.13206,
+            "comment": null
+          },
+          "fingerprint": "aed53e055b225e477e4aa527d56243ba5c16b121085cfa2bc07839b1d543c4c6",
+          "foregrounds": [
+            {
+              "code": "248cd418649758a9ed910a5e9181453a",
+              "identity": [
+                "vanadium phospate production, VPO4, carbon coated",
+                "vanadium phosphate, carbon coated",
+                "RER",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-f0bb881af9914f81b6fc0aa2f2cf1370",
+              "identity": [
+                "vanadium phospate production, VPO4, carbon coated",
+                "vanadium phosphate, carbon coated",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The original vanadium phosphate workbook buys one mole-equivalent of diammonium hydrogen phosphate as a chemical reagent. Preserve the archived 0.13206 kg and supply one kilogram of crystallised salt on a pure-compound basis. Use stoichiometric active phosphoric acid and anhydrous ammonia with recovery of mother liquor and an allowance for the ammonia in the Dazhou scrubber inlet. Native European 85% purified wet-process acid and liquid ammonia represent upstream supply. Additional peroxide and sensible heat represent Wengfu's higher-grade acid polishing. The plant-gate design estimates Chinese electricity, low-pressure steam and demineralised water per kilogram from the combined product capacities. Chinese natural-gas cogeneration proxies steam including a burden for the normally recovered heat. The documented scrubber stream is reused during fertiliser operation; the discharge in the 110-day shutdown scenario receives a native wastewater-service proxy after the plant's phosphate pretreatment. This proxy does not reproduce the onsite lime demand, coagulants, sludge or nutrient concentrations. No fertiliser or recovered-heat credit is added. Include line ammonia and fluoride to air, with fluoride expressed as hydrogen fluoride, and use a generic phosphate dust size distribution for fugitive releases. The post-baghouse stack dust is conservatively counted as fine. The case does not model measured utility use, final delivery, packaging or a supplier-specific trace-metal assay. The separate fertiliser approvals continue to supply commercial fertilizer only.",
+          "recipe_id": "clic-dazhou-reagent-diammonium-hydrogen-phosphate"
         }
       ],
       "witnesses": {
@@ -142698,6 +142735,129 @@
           ],
           "reason": "This exact BAT4EVER workbook row buys dimethyl carbonate as a positive solvent mass. Reuse the existing reviewed high-purity dimethyl carbonate producer at the unchanged kilograms. Its oxidative carbonylation, utilities and raw-material freight represent a plant-gate supply; final delivery is not specified. The other archived row of the same mass is a separate formulation input and must not inherit this approval. The precursor study uses dimethyl carbonate as a proxy for ethyl methyl carbonate. This link does not resolve that proxy or the reported formulation balance.",
           "recipe_id": "clic-dimethyl-carbonate-oxidative-carbonylation"
+        },
+        {
+          "evidence": [
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=104 (Huainan environmental assessment, Table 3.2-6, joint output and reagent mass balance)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=164 (Huainan environmental assessment, sections 2.3.2–2.3.3, combined utilities, water, and treated VOC)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=153 (Huainan environmental assessment, carbonate-line residues, catalyst and molecular sieves)",
+            "https://patents.google.com/patent/EP4053100A1/en (Table 1, battery-grade conventional utility case)",
+            "https://www.dthxyhg.com/zh/article/doi/10.12434/j.issn.2097-2547.20220355/ (independent reactive distillation design and low-pressure steam basis)",
+            "https://webbook.nist.gov/chemistry/fluid/ (saturated water latent heat near 160 degrees Celsius)",
+            "https://zenodo.org/records/12724733 (6.Electrolyte, rows 68–69, 127–128 and 177–178)",
+            "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf (Chordia et al., Tables S2-5 and S7-5)",
+            "https://patents.google.com/patent/EP4053100A1/en (Table 1 and grade measurements)",
+            "https://zenodo.org/records/24278693 (CLIC 3927, 3929 and 3931)"
+          ],
+          "exchange_match": {
+            "amount": 0.375,
+            "comment": "Source 6.Electrolyte!A69; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "93358887b512fe1065e411cfe5acfd0302c06f7d311d2ebb41aa9ef2f628c007",
+          "foregrounds": [
+            {
+              "code": "df91137111495bdba9ca1632887f8e85",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, baseline supply scenario",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-cff3b216c8b64b899e503191b1a29f91",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, baseline supply scenario",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The BAT4EVER formulation buys battery-grade ethyl methyl carbonate in this exact solvent row. Use a representative Chinese transesterification and purification supply with Huainan's joint material balance and mass allocation to ethyl methyl carbonate, diethyl carbonate and methanol. The heat and power split uses the conventional battery-grade case in EP4053100A1, scaled to Huainan's reported combined energy. Low-pressure steam is represented as 2.08 MJ useful heat per kilogram from native Chinese coal cogeneration. Reuse the reviewed dimethyl carbonate helper and native Chinese biomass ethanol on an active-mass basis. The ethanol feedstock origin and final dehydration are approximated. Include fresh water, a wastewater treatment proxy, reported treated VOC and organic residues. Alumina and dry zeolite proxy the spent media's upstream supply; native hazardous incineration proxies outsourced treatment. The treatment service models its own receiving water and emissions, while the Huainan design sends treated water to the park for reuse. The model omits unallocated waste-gas oxidation CO2, final freight and site-specific infrastructure. This is a plant-gate design scenario, with no avoided methanol credit. Preserve the archived solvent dose and the separate actual dimethyl carbonate purchase.",
+          "recipe_id": "clic-huainan-battery-grade-ethyl-methyl-carbonate"
+        },
+        {
+          "evidence": [
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=104 (Huainan environmental assessment, Table 3.2-6, joint output and reagent mass balance)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=164 (Huainan environmental assessment, sections 2.3.2–2.3.3, combined utilities, water, and treated VOC)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=153 (Huainan environmental assessment, carbonate-line residues, catalyst and molecular sieves)",
+            "https://patents.google.com/patent/EP4053100A1/en (Table 1, battery-grade conventional utility case)",
+            "https://www.dthxyhg.com/zh/article/doi/10.12434/j.issn.2097-2547.20220355/ (independent reactive distillation design and low-pressure steam basis)",
+            "https://webbook.nist.gov/chemistry/fluid/ (saturated water latent heat near 160 degrees Celsius)",
+            "https://zenodo.org/records/12724733 (6.Electrolyte, rows 68–69, 127–128 and 177–178)",
+            "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf (Chordia et al., Tables S2-5 and S7-5)",
+            "https://patents.google.com/patent/EP4053100A1/en (Table 1 and grade measurements)",
+            "https://zenodo.org/records/24278693 (CLIC 3927, 3929 and 3931)"
+          ],
+          "exchange_match": {
+            "amount": 0.375,
+            "comment": "Source 6.Electrolyte!A128; published amount 0.375 kilogram. Source comment: proxy for Ethyl methyl carbonate (EMC) Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "93358887b512fe1065e411cfe5acfd0302c06f7d311d2ebb41aa9ef2f628c007",
+          "foregrounds": [
+            {
+              "code": "16e2247e39f454fdb00c0eef492b41d3",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-a6fd16f5e1634f8aa6e82ec442f96193",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, low case",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The BAT4EVER formulation buys battery-grade ethyl methyl carbonate in this exact solvent row. Use a representative Chinese transesterification and purification supply with Huainan's joint material balance and mass allocation to ethyl methyl carbonate, diethyl carbonate and methanol. The heat and power split uses the conventional battery-grade case in EP4053100A1, scaled to Huainan's reported combined energy. Low-pressure steam is represented as 2.08 MJ useful heat per kilogram from native Chinese coal cogeneration. Reuse the reviewed dimethyl carbonate helper and native Chinese biomass ethanol on an active-mass basis. The ethanol feedstock origin and final dehydration are approximated. Include fresh water, a wastewater treatment proxy, reported treated VOC and organic residues. Alumina and dry zeolite proxy the spent media's upstream supply; native hazardous incineration proxies outsourced treatment. The treatment service models its own receiving water and emissions, while the Huainan design sends treated water to the park for reuse. The model omits unallocated waste-gas oxidation CO2, final freight and site-specific infrastructure. This is a plant-gate design scenario, with no avoided methanol credit. Preserve the archived solvent dose and the separate actual dimethyl carbonate purchase.",
+          "recipe_id": "clic-huainan-battery-grade-ethyl-methyl-carbonate"
+        },
+        {
+          "evidence": [
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=104 (Huainan environmental assessment, Table 3.2-6, joint output and reagent mass balance)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=164 (Huainan environmental assessment, sections 2.3.2–2.3.3, combined utilities, water, and treated VOC)",
+            "https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=153 (Huainan environmental assessment, carbonate-line residues, catalyst and molecular sieves)",
+            "https://patents.google.com/patent/EP4053100A1/en (Table 1, battery-grade conventional utility case)",
+            "https://www.dthxyhg.com/zh/article/doi/10.12434/j.issn.2097-2547.20220355/ (independent reactive distillation design and low-pressure steam basis)",
+            "https://webbook.nist.gov/chemistry/fluid/ (saturated water latent heat near 160 degrees Celsius)",
+            "https://zenodo.org/records/12724733 (6.Electrolyte, rows 68–69, 127–128 and 177–178)",
+            "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf (Chordia et al., Tables S2-5 and S7-5)",
+            "https://patents.google.com/patent/EP4053100A1/en (Table 1 and grade measurements)",
+            "https://zenodo.org/records/24278693 (CLIC 3927, 3929 and 3931)"
+          ],
+          "exchange_match": {
+            "amount": 0.375,
+            "comment": "Source 6.Electrolyte!A178; published amount 0.375 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "93358887b512fe1065e411cfe5acfd0302c06f7d311d2ebb41aa9ef2f628c007",
+          "foregrounds": [
+            {
+              "code": "d1d79e65ebd45b219235bc5cf48d92cf",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-5a71645405444830bc78bd91cff91e0d",
+              "identity": [
+                "electrolyte production, lithium hexafluorophosphate, carbonate solvents, supply sensitivity, high case",
+                "electrolyte, lithium hexafluorophosphate, carbonate solvent mixture",
+                "Europe without Switzerland",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The BAT4EVER formulation buys battery-grade ethyl methyl carbonate in this exact solvent row. Use a representative Chinese transesterification and purification supply with Huainan's joint material balance and mass allocation to ethyl methyl carbonate, diethyl carbonate and methanol. The heat and power split uses the conventional battery-grade case in EP4053100A1, scaled to Huainan's reported combined energy. Low-pressure steam is represented as 2.08 MJ useful heat per kilogram from native Chinese coal cogeneration. Reuse the reviewed dimethyl carbonate helper and native Chinese biomass ethanol on an active-mass basis. The ethanol feedstock origin and final dehydration are approximated. Include fresh water, a wastewater treatment proxy, reported treated VOC and organic residues. Alumina and dry zeolite proxy the spent media's upstream supply; native hazardous incineration proxies outsourced treatment. The treatment service models its own receiving water and emissions, while the Huainan design sends treated water to the park for reuse. The model omits unallocated waste-gas oxidation CO2, final freight and site-specific infrastructure. This is a plant-gate design scenario, with no avoided methanol credit. Preserve the archived solvent dose and the separate actual dimethyl carbonate purchase.",
+          "recipe_id": "clic-huainan-battery-grade-ethyl-methyl-carbonate"
         }
       ],
       "witnesses": {
