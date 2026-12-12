@@ -6827,6 +6827,47 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, organic",
+        "chemical, organic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Zhang et al. report a flotation frother without naming the formulation. The amount ratio in Table S1 gives about 39.5 g per tonne of ore. Anhui copper examples use No. 2 oil at comparable doses. A published mining inventory distinguishes two different products sold as No. 2 oil, and a reagent manufacturer describes blending two inputs without identifying them. The dose does not identify the purchased product. Verify the formulation and its manufacturing inventory before applying a supplier.",
+      "links": [
+        {
+          "consumer_id": 4511,
+          "consumer_publication": 6712,
+          "exchange_index": 4,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0187",
+            "identity": [
+              "mining and concentration of copper concentrate, in china",
+              "copper concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-911e59d47fcc41b6b760acbbc62350d8"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.0001805500634510418,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR16_Cu_CN_Pyro / row 13."
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx (Zhang et al., Table S1, ore and foaming-agent quantities)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR16_Cu_CN_Pyro row 13)",
+        "https://castjournals.cast.org.cn/joweb/kygczz/CN/1241081040958190178 (section 2.5, 60 g of No. 2 oil per tonne of Anhui copper ore)",
+        "https://patents.google.com/patent/CN117160668A/zh (Tongling copper ore example, 50 g of No. 2 oil per tonne)",
+        "https://oss.ly.gov.cn/lyssthjj/upload/File/20231031/6383436859444743547181936.pdf#page=11 (Table 5-2, two products sold as No. 2 flotation oil)",
+        "https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=48 (Table 2.6.1.4-1, blending without specified feedstock identities)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for hard coal",
         "hard coal",
         "CN",

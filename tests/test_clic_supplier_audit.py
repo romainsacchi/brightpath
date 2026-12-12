@@ -4437,6 +4437,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 (5032, 7233),
             ]
         ],
+        (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
         (4541, 6742, [10], ["Confirm the exact stage"]),
         (4925, 7126, [10], ["Confirm the exact stage"]),
@@ -4590,10 +4591,11 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4591, 4597, 4625, 4727, 5003}:
+    if consumer_id in {4194, 4276, 4511, 4591, 4597, 4625, 4727, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
+            4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
             4597: "clic-d5daeb8663774702a594340aaf9d306a",
             4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",

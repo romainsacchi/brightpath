@@ -24032,9 +24032,19 @@ For the separate copper concentrate inventory (4511), Zhang et al.'s
 Table S1 identifies two inputs that the RAWCLIC worksheet labels as
 generic chemicals. Scaling the source table to the worksheet's sodium
 hydroxide dose reproduces both their recorded masses. The organic input
-is a flotation frother. An Anhui copper flotation example uses No. 2
-oil, but Zhang et al. give no formulation and the exact frother remains
-open.
+is a flotation frother. The original dose is about 39.5 g per tonne of
+ore. Two comparable Anhui copper studies use 50 and 60 g per tonne of
+No. 2 oil. A published mine report distinguishes pine-derived and other
+chemical products sold as No. 2 oil. The Ji'an production balance blends
+two unnamed oils in equal parts. These records make No. 2 oil plausible
+but leave the purchased formulation and its production route unverified.
+The audit and Premise flag the exact exchange. This decision also keeps
+the frother separate from the xanthate and coagulant.
+`Zhang et al., Table S1, ore and frother amounts <https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx>`_,
+`Anhui high-sulfur copper ore, section 2.5 <https://castjournals.cast.org.cn/joweb/kygczz/CN/1241081040958190178>`_,
+`Tongling copper ore, No. 2 oil dose <https://patents.google.com/patent/CN117160668A/zh>`_,
+`Luanchuan mine, Table 5-2, No. 2 oil types <https://oss.ly.gov.cn/lyssthjj/upload/File/20231031/6383436859444743547181936.pdf#page=11>`_,
+`Ji'an production assessment, Table 2.6.1.4-1 <https://fjkt.ccic.com/cms_files/filemanager/206661245/attach/20248/202372115310189.pdf#page=48>`_.
 
 The other exchange is listed as PAC beside a separate PAM purchase.
 Chinese mining assessments identify the two as polyaluminium chloride
