@@ -4222,6 +4222,31 @@ of modified pitch while its plant material balance shows 153,450. The
 earlier process uses some pitch in fuel-oil blending. Reconcile what
 leaves the plant as pitch and distinguish shared fuel use from
 internally generated steam before allocating the reported utilities.
+The French Château-Feuillet works ceased operation in 2021. Its permit
+can inform a historical scenario. Ferroglobe's Mendoza site documents
+paste-electrode furnaces and dedicated calcium–silicon crushing. The
+German geological survey gives a 420 km distance to its quartz quarry
+and identifies hydropower. The operator reports buying power from the
+Argentine network under a contract. Neither source provides the share
+of hydropower attributable to the alloy. With 0.63 tonne-kilometres
+of quartz road freight and the published furnace coefficients, the
+partial screen gives 7.0–7.4 kg CO₂e per kilogram of tapped alloy with
+the Argentine grid and 3.9–4.2 kg with a reservoir-hydro proxy. The
+latter uses Brazilian reservoir electricity for sensitivity. The
+ranges vary limestone carbon dioxide and exclude finishing,
+electrode paste production and other direct releases.
+
+The European technical reference gives 0.1–1.5 g of smelting dust
+per kilogram for silicon and calcium–silicon together. It also
+reports sulfur dioxide and nitrogen oxides concentrations for one
+calcium–silicon furnace. There is no matching normal gas volume per
+kilogram of alloy. The table on slag describes furnace recirculation,
+so the full gross slag flow is not a disposal demand.
+`Ferroglobe Mendoza facility, furnace and crushing equipment <https://www.ferroglobe.com/about-ferroglobe/industrial-footprint/mendoza>`_,
+`DERA silicon supply assessment, Argentina section <https://www.bgr.bund.de/DE/Gemeinsames/Produkte/Downloads/DERA_Rohstoffinformationen/rohstoffinformationen-59.pdf?__blob=publicationFile&v=3#page=114>`_,
+`Ferroglobe power procurement disclosure <https://www.ferroglobe.com/static-files/51efcabb-3859-48cd-9321-c45b12aa05cb#page=7>`_,
+`Savoie prefecture, Château-Feuillet site reuse, section 2.1 <https://www.savoie.gouv.fr/contenu/telechargement/44412/361950/file/Publique%20P9_RDB_DAE_UGIRING_Lalechere_202307_vdef1.pdf#page=8>`_.
+
 The existing Vizag calcined-coke helper and soft coal-tar binder
 provide separate candidates for the paste inputs. The Bell Bay paste
 uses calcined anthracite and a different binder share. Its complete
