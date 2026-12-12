@@ -13877,36 +13877,40 @@
     },
     {
       "archived_identity": [
-        "treatment of inert waste, sanitary landfill",
-        "inert waste",
+        "market for wastewater, average",
+        "wastewater, average",
         "RoW",
-        "kilogram"
+        "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "The RAWCLIC workbook selects cement-like inert-waste treatment. Zhang et al. report only solid waste sent to sanitary landfill, and the TianGong baseline reconstruction labels the matching archived quantity municipal solid waste deposition. Neither establishes a cement-like or otherwise inert waste composition. Keep the recorded mass and the separate incineration exchange. Confirm the waste composition and applicable landfill service before assigning this exchange to a native supplier.",
+      "basis": "The published baseline records 14,940 kg of untreated wastewater per tonne of cobalt sulfate, matching the archived 14.94 litres per kilogram on the workbook's water-density basis. The primary supplement sends the P507 hydrometallurgical raffinate to wastewater treatment and documents a resource-recovery stage. The reported volume does not isolate the P507 stream or identify the modeled treatment train. Confirm whether the archived demand is before or after onsite chemical treatment, and avoid double-counting the separate metal releases and recovery stages. Preserve the recorded volume.",
       "links": [
         {
           "consumer_id": 4447,
           "consumer_publication": 6648,
-          "exchange_index": 30,
-          "archived_amount": -0.00439,
+          "exchange_index": 29,
           "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.01494,
           "runtime_owner": {
+            "source_version": "3.10",
             "code": "rawclic-reviewed-0123",
             "identity": [
               "mining, concentration and production of cobalt sulfate",
               "cobalt sulfate",
               "CN",
               "kilogram"
-            ],
-            "source_version": "3.10"
-          }
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-a54b3e2fcfbb4046bf631ddf5361648d"
+          ]
         }
       ],
       "evidence": [
-        "https://doi.org/10.1007/s11367-021-01925-x (supplementary Table S4, generic solid waste landfill pathway)",
-        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (municipal solid waste deposition at the baseline amount)",
-        "https://zenodo.org/records/15075067 (RAWCLIC cobalt workbook, PR1_CoSO4_CN_Xinjiang row 39)"
+        "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (baseline, untreated wastewater and associated outputs)",
+        "https://doi.org/10.1007/s11367-021-01925-x (supplement, Table S2 and section S3.3, P507 extraction)",
+        "https://zenodo.org/records/15075067/files/Co_LCIs_BW_Final_v1.xlsx (PR1_CoSO4_CN_Xinjiang row 38)",
+        "https://zenodo.org/records/24278693 (record 4447, publication 6648, exchange 29)"
       ]
     },
     {

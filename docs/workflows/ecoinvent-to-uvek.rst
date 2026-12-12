@@ -37275,13 +37275,23 @@ leaching assumptions and moisture. Its supplier-only EF 3.1 result is
 about 20% higher for climate change and 77% lower for freshwater
 ecotoxicity. No market or different type of waste inherits approval.
 
-The Xinjiang cobalt sulfate inventory (4447) stays blocked on this
-exchange. Its archived supplier describes cement-like inert material,
-but the original study identifies only solid waste sent to sanitary
-landfill. TianGong labels the matching archived baseline quantity
-municipal solid waste deposition. Neither establishes that the waste
-is inert. Both the archived mass and the separate incineration link
-are unchanged.
+The Xinjiang cobalt sulfate inventory (4447) uses the native municipal
+sanitary landfill for one exact exchange. The original study separates
+sanitary landfill from hazardous waste treatment. The published TianGong
+baseline identifies the matching 4.39 kg per tonne of cobalt sulfate as
+municipal solid waste. The mapping keeps that mass and uses the Swiss
+model's moisture, gas and leachate assumptions from the landfill gate.
+The source gives no waste assay or landfill site. This approval uses
+medium confidence for the published treatment model and leaves the
+separate incineration exchange unchanged.
+
+The baseline also identifies 14,940 kg of untreated wastewater per tonne
+of cobalt sulfate, matching 14.94 litres per kilogram in the archive.
+The original supplement sends extraction raffinate to wastewater
+treatment and describes resource recovery. It does not establish which
+streams make up the volume or where the archived treatment begins. The
+audit and Premise flag the exact wastewater exchange. The published
+volume and separate releases stay in the inventory.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
 `TianGong cobalt sulfate inventory, output table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_.
 
