@@ -11622,6 +11622,39 @@ consistent cobalt feed, dry finishing and treated liquor can be linked.
 `Hanrui cobalt recovery patent, Tables 2 and 3 <https://patentimages.storage.googleapis.com/63/88/1f/45f7c491af8c96/CN109881010B.pdf#page=6>`_,
 `BAT4EVER cobalt chloride workbook <https://zenodo.org/records/12724732>`_.
 
+Arvidsson et al. give a process-level reconstruction for the same
+Congolese crude hydroxide feed. Their corrected sulfate inventory uses
+1.1 kg of crude hydroxide per kilogram of anhydrous sulfate equivalent.
+At the carbonate's cobalt content, that gives about 1.43 kg of crude
+hydroxide per kilogram of dry carbonate. The study's 46 kg of ore per
+kilogram of crude hydroxide is already economically allocated. Its
+equal split between two tailings treatments is an assumption. The
+2014–2015 Tenke production totals imply about 38–39 kg of allocated
+mill feed per kilogram of crude hydroxide using the study's prices
+and 35% cobalt basis. This is a separate throughput comparison.
+
+The mine design sends residue from leaching, washing and lime
+neutralisation to one lined impoundment. It returns recovered water
+to the plant and collects seepage in a sump. The 2017 report gives
+a roughly 250-hectare stage-four footprint and a 1.5 mm HDPE liner.
+The stated 54 million cubic metres includes water, so the figure
+cannot give liner use per dry tonne without a solids storage basis.
+The containment design also cannot establish a zero long-term release.
+
+In a UVEK-only sensitivity, the two generic off-site models give
+about 9–49 EF 3.1 land-use points per kilogram of carbonate when the
+study's assumed tailings quantity is assigned to either model. The
+models differ in land occupation and leaching, and neither describes
+the documented Tenke facility. The public Sphera crude-hydroxide
+inventory provides a benchmark and its licence limits reuse to the
+licensee's organisation. Use the mine evidence to develop the upstream
+residue model. The original carbonate purchase remains blocked.
+`Arvidsson et al., section 2.4 and Tables S4–S6 <https://doi.org/10.1007/s11367-022-02084-3>`_,
+`Arvidsson et al., correction to Table S6 <https://doi.org/10.1007/s11367-023-02206-5>`_,
+`Lundin Mining, Tenke 2014–2015 operating statistics <https://www.lundinmining.com/_resources/financials/2015_af.pdf#page=28>`_,
+`Tenke competent person's report, sections 10.3.2 and 10.3.6 <https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0329/ltn20170329745.pdf>`_,
+`Sphera crude cobalt hydroxide inventory, publication and ownership <https://lca-data.cobaltinstitute.org/datasetdetail/process.xhtml?lang=en&uuid=121e9553-953f-4e7d-9bb8-46b34a1531a3&version=00.00.001>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
