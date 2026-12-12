@@ -9275,6 +9275,18 @@ nickel matte scores.
 `VIA Rail, Sarnia to Toronto <https://www.viarail.ca/en/explore-our-destinations/trains/ontario-and-quebec/sarnia-to-toronto>`_,
 `VIA Rail, Sudbury Junction to Toronto <https://www.viarail.ca/en/explore-our-destinations/trains/ontario-and-quebec/sudbury-junction-to-toronto>`_.
 
+The same matte workbook records a positive 0.03125 g of municipal waste
+incineration per kilogram of matte. All six other uses of that historical
+treatment in the workbook have negative amounts, as do the adjacent
+hazardous-incineration and inert-landfill rows. This points to a sign
+error. The row gives no waste-direction metadata, and the companion
+RAWCLIC matte inventory has no equivalent exchange to confirm it.
+BrightPath and Premise flag this exact row for confirmation of treatment
+demand or an avoided-service credit. The existing Swiss incinerator
+approval covers the six reviewed disposal exchanges.
+`BAT4EVER workbook, 0.Ni rows 179, 265–267, 313, 319, 357, 363 and 423 <https://zenodo.org/records/12724733>`_,
+`Published CLIC archive, records 3881 and 4735 <https://zenodo.org/records/24278693>`_.
+
 The RAWCLIC matte workbook lists the smaller petroleum coke term on its
 own, at the same 0.9975 scaling seen on several common inputs. It also
 lists a separate 4.863 MJ of solid coke. If that energy represented the
