@@ -8619,6 +8619,37 @@ def test_bat4ever_indonesian_nickel_sulfate_preserves_water_and_solvent_waste(
     assert not rejected.succeeded and rejected.value is changed
 
 
+def test_colombian_gold_nitrate_uses_the_reviewed_nitrogen_mass():
+    rule_id = "bp-fefbd2522e1f8865"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = uvek_quality.reviewed_native_alternatives(decision)
+    (owner,) = approval["foregrounds"]
+    (code,) = approval["runtime_foreground_codes"]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    amount = 692.9765392430171
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", "amount": amount}
+    dataset = {**identity, "code": code, "exchanges": [production, purchase]}
+    source = replace(SOURCE, technosphere=replace(SOURCE.technosphere, version="3.10"))
+    original = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+    result = execute_background_migration(original, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    nitrate = converted["exchanges"][1]
+    assert nitrate["name"] == "Ammonium nitrate, as N, at regional storehouse"
+    assert nitrate["amount"] == pytest.approx(amount * 0.345)
+    assert original.data == [dataset]
+
+    for row in (
+        {**dataset, "code": "unreviewed-nitrate-use"},
+        {**dataset, "exchanges": [production, {**purchase, "amount": 2}]},
+    ):
+        unreviewed = original.replace(data=[row])
+        blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
+        assert not blocked.succeeded and blocked.value is unreviewed
+
+
 def test_graphite_ore_nitrate_maps_product_mass_to_nitrogen_mass():
     rule_id = "bp-472bde018c06b135"
     (owner,) = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]["foregrounds"]

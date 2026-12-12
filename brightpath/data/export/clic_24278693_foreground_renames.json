@@ -13322,8 +13322,9 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The study's flotation table names a potassium xanthate while the archived exchange selects sodium ethyl xanthate. Confirm the intended collector before reusing the sodium supplier.",
+      "basis": "Cano-Londoño's thesis identifies the flotation collector as potassium amyl xanthate (PAX), distinct from the frother. The annual quantities for that collector differ between the thesis tables. The existing sodium ethyl xanthate supplier cannot represent this material. Confirm the mass basis and find a finished PAX supply.",
       "evidence": [
+        "https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=189 (Cano-Londoño, Table 3-5)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit, rows 18)",
         "https://doi.org/10.1007/s11367-023-02141-5 (Table 1, flotation)"
       ],
@@ -13355,8 +13356,9 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The primary study reports a combined mass for elution and carbon regeneration, labelled inorganic chemicals. Confirm the fresh purchases and whether the gross auxiliary figure includes water or reused liquor before treating the full amount as manufactured chemicals.",
+      "basis": "Cano-Londoño's thesis lists 991 tonnes of hydrochloric acid per year, while the published process table groups 991,000 tonnes of unspecified inorganic chemicals under elution and carbon regeneration. The archived purchase follows the larger figure. The later Gramalote design distinguishes acid washing, alkaline elution and thermal regeneration. Confirm what the larger quantity includes and the purchased acid concentration before substituting the specific acid.",
       "evidence": [
+        "https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=189 (Cano-Londoño, Table 3-5)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit, rows 27)",
         "https://doi.org/10.1007/s11367-023-02141-5 (Table 1, elution and regeneration)"
       ],

@@ -19660,32 +19660,48 @@ Its boundary ends at delivery, before dilution and use.
 `SERENE public report, p. 29 <https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf>`_,
 `Norgate and Haque, Table 2 and note f <https://doi.org/10.1016/j.jclepro.2009.09.020>`_.
 
-The Colombian open-pit gold inventory (4535) records one unspecified
-organic flotation agent and two quicklime purchases for leaching and
-detoxification. The original table specifies CaO for both doses. The
-conversion keeps the three kilograms-based quantities, using the existing
-organic chemical basket and Swiss packed quicklime. Both use their own
-plant-gate production and omit finished-product delivery. The source table
+The Colombian open-pit gold inventory (4535) uses a generic organic
+exchange for the frother. Cano-Londoño's thesis identifies methyl
+isobutyl carbinol at the reported mass. The existing conversion uses
+an organic chemical basket as an approximation, pending a verified
+supply for the named frother. The two lime purchases for leaching and
+detoxification specify CaO. They keep their recorded amounts with Swiss
+packed quicklime. These supplier models end at the factory gate. The source table
 also identifies gold adsorption with separate elution and carbon
 regeneration. That application needs suitably hard granules with verified
 gold loading. The activated-lignite filter proxy remains outside this use.
-The source lists a potassium xanthate while the workbook selects sodium
-ethyl xanthate. The combined inorganic chemical quantity for elution and
-regeneration needs confirmation of the share of fresh purchased reagents
-and whether it includes water or recirculated liquor.
+The thesis identifies the collector as potassium amyl xanthate.
+The workbook selects sodium ethyl xanthate. The reported annual
+collector masses disagree across the thesis tables, and the
+potassium amyl supply remains open. The thesis separately lists
+991 tonnes of hydrochloric acid per year. The published process
+table groups 991,000 tonnes of inorganic chemicals under elution
+and carbon regeneration. Confirm the contents of the larger quantity
+and the acid concentration before assigning a supplier.
 `RAWCLIC gold workbook, PR8 rows 18–27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
 
-The Colombian inventory also keeps its 16.089 kg of polyacrylamide
-per kilogram of gold for tailings settling. Gramalote's Colombian gold
-tailings tests support the use of an anionic polymer for that function.
-Reuse the existing dry anionic powder helper as a plant-gate supply
-proxy. The original mine does not specify an assay, polymer grade or
-delivery route. The conversion keeps the dose and separate tailings
-treatment unchanged.
-`Cano-Londoño et al., tailings pond flocculant in Appendix A <https://www.mdpi.com/1996-1073/18/13/3247>`_,
-`Gramalote technical report, section 13.3.14, thickening testwork <https://s204.q4cdn.com/324791784/files/doc_downloads/2025/10/20/Gramalote-Technical-Report.pdf#page=144>`_.
+The Colombian inventory keeps its 16.089 kg of polyacrylamide
+per kilogram of gold for tailings settling. The thesis identifies
+Magnafloc 155, which the manufacturer describes as a dry anionic
+powder. The existing helper represents anionic powder manufacturing
+at the factory gate. The conversion keeps the published dose and
+separate tailings treatment. The proxy omits finished delivery and
+uses independent manufacturing data for a representative powder.
+`Cano-Londoño, Table 3-5, named inputs <https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=189>`_,
+`BASF Magnafloc 155 supplier sheet <https://www.der.wa.gov.au/images/W6705_SDS.pdf#page=2>`_.
+
+The open-pit gold model records an industrial ammonium nitrate
+purchase and a separate fuel purchase. Reuse the European UVEK
+ammonium nitrate storehouse as an upstream supply proxy. It measures
+kilograms of nitrogen, so BrightPath uses 34.5% nitrogen as a
+representative product specification for this exchange. The European
+supply has its own distribution and finishing assumptions. The
+separate fuel and the rest of the foreground inventory keep their
+own entries.
+`Cano-Londoño, mining inventory notes <https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=62>`_,
+`CF Industries, commercial ammonium nitrate grades <https://www.cfindustries.com/products/ammonium-nitrate>`_.
 
 The same open-pit inventory's kerosene purchase uses the existing
 European UVEK regional-storage supply. It represents the purchased
