@@ -3761,6 +3761,40 @@ def test_shift_flash_lens_retains_only_the_recorded_pmma_feedstock_proxy():
     ).succeeded
 
 
+def test_route_a_keeps_unverified_coproduct_credits_out_of_runtime_migration():
+    from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    first, second = [
+        review for review in proof["open_supplier_intent_reviews"] if review["links"][0]["consumer_id"] == 3828
+    ]
+    owner = first["links"][0]["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    credits = []
+    for review, column in zip((first, second), (3, 4), strict=True):
+        (link,) = review["links"]
+        assert (link["consumer_publication"], link["exchange_index"]) == (6029, column)
+        assert link["archived_amount"] < 0
+        credits.append(
+            {
+                **dict(zip(audit.FIELDS, review["archived_identity"], strict=True)),
+                "type": "technosphere",
+                "database": link["archived_database"],
+                "amount": link["archived_amount"],
+                "comment": link["archived_comment"],
+            }
+        )
+
+    for code in (owner["code"], *first["links"][0]["runtime_code_aliases"]):
+        foreground = {**identity, "code": code, "exchanges": credits}
+        issues = reviewed_clic_exchange_blockers([foreground], audit.UVEK_IMPORT_SOURCE)
+        assert [issue.path for issue in issues] == ["datasets[0].exchanges[0]", "datasets[0].exchanges[1]"]
+        assert {issue.code for issue in issues} == {"migration.clic_supplier_intent_unresolved"}
+    assert not reviewed_clic_exchange_blockers([{**foreground, "code": "unrelated"}], audit.UVEK_IMPORT_SOURCE)
+    changed = [{**credit, "amount": credit["amount"] / 2} for credit in credits]
+    assert not reviewed_clic_exchange_blockers([{**foreground, "exchanges": changed}], audit.UVEK_IMPORT_SOURCE)
+
+
 def test_route_b_corrects_only_the_pentachloride_and_leaves_the_waste_blocked():
     from brightpath.background.clic_preparation import reviewed_clic_exchange_blockers
 

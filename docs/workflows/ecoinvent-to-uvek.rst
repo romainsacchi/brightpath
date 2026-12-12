@@ -23733,6 +23733,19 @@ the earlier urea credit and does not apply to the route's other
 inputs or coproducts.
 `BAT4EVER workbook, 0.Precursors row 210 <https://zenodo.org/records/12724733>`_.
 
+The same route credits ammonium bisulfate and hydrogen chloride. Its
+only named source of sulfur and chlorine is chlorosulfonic acid. The
+recorded acid dose supplies 4.82 moles of each element per kilogram of
+product, but the product alone requires about 9.35 moles of each. The
+two credits would increase the shortfall. The sulfate link is a proxy
+for a different salt, and the HCl formula gives anhydrous mass without
+evidence that the process recovers saleable aqueous acid. BrightPath
+keeps both exact credits open pending a corrected source balance and
+evidence for what the coproducts displace. The published amounts stay
+in the inventory.
+`CLIC route A, exchange formulas and comments <https://clic.psi.ch/datasets/dichlorosulfonimide-production-synthesis-route-a/versions/1.0.0/>`_,
+`BAT4EVER workbook, 0.Precursors rows 209–214 <https://zenodo.org/records/12724732>`_.
+
 The Fushun assessment gives a dedicated p-phenylenediamine production
 case, including product purity, material inputs, wastewater and
 hazardous waste. The hydrogen table's annual total and per-tonne entry

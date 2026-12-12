@@ -7312,6 +7312,82 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market for ammonium sulfate",
+        "ammonium sulfate",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The workbook credits ammonium bisulfate, using ammonium sulfate only as a proxy. This is a different compound and no saleable substitute is documented. The only named sulfur-bearing reactant is chlorosulfonic acid. Its 4.82 mol per kg of product cannot supply even the 9.35 mol of sulfur in the reference product before counting this credit. Confirm the missing feeds and the byproduct identity, mass and fate before assigning an avoided supply.",
+      "links": [
+        {
+          "consumer_id": 3828,
+          "consumer_publication": 6029,
+          "runtime_owner": {
+            "code": "92ba1f33307b5e90bbb50b5903c12b11",
+            "identity": [
+              "dichlorosulfonimide production, synthesis route A",
+              "dichlorosulfonimide",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-556e0ca714e14f4d901002cb07ef5400"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "exchange_index": 3,
+          "archived_amount": -0.5546640618556701,
+          "archived_comment": "Source 0.Precursors!A212; published amount -0.554664061856 kilogram. Published formula: =-4.674*115.11/1000/0.97. Source comment: proxy for ammonium bisulfate\u00a0(NH4)HSO4 Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER, 0.Precursors rows 209\u2013214)",
+        "https://clic.psi.ch/datasets/dichlorosulfonimide-production-synthesis-route-a/versions/1.0.0/ (published quantities and proxy comments)",
+        "https://patents.google.com/patent/WO2014035464A1/en (paragraphs 44\u201345, separate direct and alternative routes)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hydrochloric acid, without water, in 30% solution state",
+        "hydrochloric acid, without water, in 30% solution state",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The workbook credits hydrogen chloride using the molar mass of anhydrous HCl, but the archived supplier represents saleable aqueous acid. The 4.82 mol of chlorine in the only named chlorine-bearing reactant cannot supply even the 9.35 mol in the reference product, before counting this credit. Correct the source material balance and confirm the capture, concentration and market displacement before assigning a recovered-acid credit.",
+      "links": [
+        {
+          "consumer_id": 3828,
+          "consumer_publication": 6029,
+          "runtime_owner": {
+            "code": "92ba1f33307b5e90bbb50b5903c12b11",
+            "identity": [
+              "dichlorosulfonimide production, synthesis route A",
+              "dichlorosulfonimide",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-556e0ca714e14f4d901002cb07ef5400"
+          ],
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "exchange_index": 4,
+          "archived_amount": -0.1756845773195876,
+          "archived_comment": "Source 0.Precursors!A213; published amount -0.17568457732 kilogram. Published formula: =-4.674*36.46/1000/0.97. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/12724732 (BAT4EVER, 0.Precursors rows 209\u2013214)",
+        "https://clic.psi.ch/datasets/dichlorosulfonimide-production-synthesis-route-a/versions/1.0.0/ (published quantities and proxy comments)",
+        "https://patents.google.com/patent/WO2014035464A1/en (paragraphs 44\u201345, separate direct and alternative routes)"
+      ]
+    },
     {"archived_identity": ["treatment of municipal solid waste, municipal incineration", "municipal solid waste", "RoW", "kilogram"], "archived_amount_sign": 1, "archived_amount": 3.125e-05, "basis": "BAT4EVER row 267 records a positive 0.03125 g per kg of matte for the municipal incineration service with a negative reference flow. All six other rows using the exact historical supplier in the nickel workbook use negative amounts for disposal. The adjacent hazardous incineration and inert landfill rows use negative amounts as well. This suggests a sign error, but the published row has no explicit waste direction or avoided treatment explanation. The closely related RAWCLIC matte does not carry this municipal waste row. Confirm whether row 267 is waste sent to treatment or an avoided-service credit. Preserve the recorded magnitude and keep the separate hazardous waste and inert landfill rows.", "evidence": ["https://zenodo.org/records/12724733 (BAT4EVER 0.Ni rows 179, 265–267, 313, 319, 357, 363 and 423)", "https://zenodo.org/records/24278693 (CLIC 3881, publication 6082, exchange 32 and CLIC 4735, publication 6936)", "Exact local ecoinvent 3.12 incineration reference sign and existing BrightPath native treatment approval for the six negative BAT4EVER uses."], "links": [{"consumer_id": 3881, "consumer_publication": 6082, "exchange_index": 32, "archived_database": "ecoinvent-3.12-cutoff", "archived_comment": "Source 0.Ni!A267; published amount 3.125e-05 kilogram. Published formula: =0.0001/3.2. Mapping disposition: proxy. ecoinvent-version adaptation from 'treatment of municipal solid waste, incineration', product 'municipal solid waste', location 'RoW'; resolved to 'treatment of municipal solid waste, municipal incineration', product 'municipal solid waste', location 'RoW'.", "runtime_owner": {"code": "d53c17875f585cbbaf007a2f2557775c", "identity": ["nickel matte production, nickel-cobalt sulphide and nickel sub materials, supply sensitivity, low case", "nickel matte", "CA", "kilogram"], "source_version": "3.12"}, "runtime_code_aliases": ["clic-e23f43af50ee4ea28707dfc9df1f3505"]}]},
     {
       "archived_identity": [
