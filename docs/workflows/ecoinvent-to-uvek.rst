@@ -13502,8 +13502,12 @@ need confirmation before the BAT4EVER treatment link can pass.
 The Australian copper concentrate workbook records 0.037 kg of tailings
 per kilogram of concentrate. The cited study gives 37 tonnes per tonne
 of concentrate. The conversion to kilograms per kilogram leaves that
-ratio at 37. Confirm the factor-of-1,000 discrepancy and the moisture
-basis before choosing a treatment quantity.
+ratio at 37. The study lists only 16.2 kg of ore per kilogram of
+concentrate, so 37 kg cannot represent dry residues from that ore.
+If it is wet slurry, over half of its mass would have to be liquid.
+The study does not state that moisture basis or how the material is
+split between ponds and backfill. The conversion keeps the exchange
+blocked.
 
 The Siasteragi copper workbook and its source both account for 190 kg
 of ore sludge per kilogram of cathode. The source reports heap leaching
@@ -19613,9 +19617,9 @@ The Australian copper concentrate workbook (4501) copied rates per
 tonne of ore onto an output of copper concentrate. The source study
 reports 16.2 tonnes of ore per tonne of concentrate, consistent with
 its reported grades and recovery. SERENE rounds that ratio to 16.
-BrightPath applies 16.2 to the exact recorded lime, sodium cyanide
-and four electricity exchanges during conversion. The archive stays
-intact.
+BrightPath applies 16.2 to the exact recorded lime, xanthate,
+sodium cyanide and four electricity exchanges during conversion. The
+archive stays intact.
 
 The flotation model assumes 0.136 kg of sodium cyanide per tonne of
 ore. This gives 0.0022032 kg per kg of concentrate. Use the reviewed
@@ -19637,10 +19641,21 @@ pH control and slaked on site. This supports bulk dry quicklime as a
 medium-confidence proxy for the unspecified grade in 4501. Australian
 guidance also describes purchased hydrated lime as an option. The
 proxy covers quicklime production and milling. It excludes delivery
-and slaking at the mine. The xanthate grade and tailings quantity
-remain open.
+and slaking at the mine.
 `Minyari scoping study, section 3.8.12 <https://4333pgmxcjqn-u1329.pressidiumcdn.com/wp-content/uploads/2024/10/241024053547_24-10-24-AntipaMediaRelease-MDP-ScopingStudyUpdate.pdf#page=130>`_,
 `Orica flotation guidebook, pH modifiers <https://www.ausimm.com/globalassets/insights-and-resources/minerals-processing-toolbox/omc_flotation_guidebook.pdf#page=20>`_,
+
+The xanthate dose is 0.0033048 kg of active collector per kg of
+concentrate. The original study assumes a generic xanthate and RAWCLIC
+models it as the sodium ethyl salt. Contemporary Australian government
+reports identify that salt in copper flotation and document commercial
+supply as a liquid near 40% active. Reuse the existing delivered liquid
+helper on the same active mass basis. The helper represents South
+African production and road delivery. It does not identify the actual
+formulation, supply route or collector used at an Australian mine.
+Its boundary ends at delivery, before dilution and use.
+`Australian copper emissions manual, Appendix A <https://www.dcceew.gov.au/sites/default/files/documents/fcopper.pdf#page=79>`_,
+`Australian sodium ethyl xanthate assessment, sections 5.1–5.2 <https://www.industrialchemicals.gov.au/sites/default/files/PEC5S-Sodium-ethyl-xanthate.pdf#page=21>`_,
 `RAWCLIC copper workbook, PR11_Cu_AU rows 14–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `SERENE public report, p. 29 <https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf>`_,
 `Norgate and Haque, Table 2 and note f <https://doi.org/10.1016/j.jclepro.2009.09.020>`_.

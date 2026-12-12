@@ -4419,12 +4419,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4925, 7126, [10], ["Confirm the exact stage"]),
         (4940, 7141, [10], ["Confirm the exact stage"]),
         (4956, 7157, [10], ["Confirm the exact stage"]),
-        (
-            4501,
-            6702,
-            [10, 13],
-            ["xanthate salt or chain length", "factor-of-1,000 discrepancy"],
-        ),
+        (4501, 6702, [13], ["factor-of-1,000 discrepancy"]),
         (4509, 6710, [4, 5], ["56% copper matte", "semifinished copper products"]),
         (
             4539,
@@ -5183,7 +5178,7 @@ def test_australian_copper_restores_only_the_reviewed_ore_basis_purchases():
     from brightpath.background.clic_preparation import reviewed_exchange_edits
 
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
-    expected = {5: 0.1296, 6: 0.06156, 7: 0.2997, 8: 0.1215, 9: 0.022032, 11: 0.0022032}
+    expected = {5: 0.1296, 6: 0.06156, 7: 0.2997, 8: 0.1215, 9: 0.022032, 10: 0.0033048, 11: 0.0022032}
     purchases = {}
     for review in proof["background_supplier_corrections"]:
         for link in review["links"]:
@@ -5207,14 +5202,22 @@ def test_australian_copper_restores_only_the_reviewed_ore_basis_purchases():
     result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
     assert result.succeeded, result.report.to_json()
     assert document.data == [owner]
-    linked = [e for d in result.value.data for e in d["exchanges"] if e["type"] == "technosphere"]
+    (converted,) = [d for d in result.value.data if d["code"] == owner["code"]]
+    (xanthate,) = [
+        d
+        for d in result.value.data
+        if d.get("brightpath_conversion", {}).get("recipe_id") == "clic-liquid-sodium-ethyl-xanthate-za"
+    ]
+    linked = [e for e in converted["exchanges"] if e["type"] == "technosphere"]
     assert [e["amount"] for e in linked] == pytest.approx(list(expected.values()))
-    assert [(e["name"], e["location"]) for e in linked] == [
+    assert [(e["name"], e["location"]) for e in linked[:5]] == [
         ("Electricity, medium voltage, at grid", "AU"),
-    ] * 4 + [("Quicklime, milled, loose, at plant", "CH"), ("Sodium cyanide, at plant", "RER")]
+    ] * 4 + [("Quicklime, milled, loose, at plant", "CH")]
+    assert linked[5]["input"][1] == xanthate["code"]
+    assert (linked[6]["name"], linked[6]["location"]) == ("Sodium cyanide, at plant", "RER")
     assert not reviewed_exchange_edits({**owner, "code": "unreviewed"}, context.technosphere)
     duplicate = {**owner, "exchanges": [*exchanges, dict(purchases[11])]}
-    assert set(reviewed_exchange_edits(duplicate, context.technosphere)) == {1, 2, 3, 4, 5}
+    assert set(reviewed_exchange_edits(duplicate, context.technosphere)) == {1, 2, 3, 4, 5, 6}
 
 
 def test_yanacocha_lime_restores_distinct_water_treatment_and_reclamation_purchases():

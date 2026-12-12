@@ -178,11 +178,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "a generic inorganic chemical basket. PAC likely refers to a polyaluminium chloride coagulant here. "
         "Confirm the abbreviation, grade and reference concentration before mapping it."
     ),
-    ("bp-6046387e041ea5c2", 4501): (
-        "The original ore-to-concentrate ratio gives 0.0033048 kg of collector per kg of concentrate. "
-        "The source names xanthate as a class without identifying the salt or chain length. "
-        "The archived sodium ethyl label alone does not establish the commercial grade."
-    ),
     ("bp-6046387e041ea5c2", 4521): (
         "Chen et al. Table 1 specifies xanthate without a salt, chain length or commercial grade. "
         "The mass reconciles with the archived proxy, but does not establish a sodium ethyl xanthate purchase."

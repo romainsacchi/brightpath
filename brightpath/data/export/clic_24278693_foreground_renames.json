@@ -5284,6 +5284,54 @@
         "https://www.ausimm.com/globalassets/insights-and-resources/minerals-processing-toolbox/omc_flotation_guidebook.pdf#page=20 (flotation lime supply and hydration options)"
       ],
       "corrected_amount": 0.022032
+    },
+    {
+      "archived_amount": 0.000204,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "market for sodium ethyl xanthate",
+        "sodium ethyl xanthate",
+        "GLO",
+        "kilogram"
+      ],
+      "links": [
+        {
+          "consumer_id": 4501,
+          "consumer_publication": 6702,
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_code_aliases": [
+            "clic-d7b29f7b211140c78dfa2fd92e02ce1f"
+          ],
+          "archived_comment": null,
+          "supplier_identity": [
+            "market for sodium ethyl xanthate",
+            "sodium ethyl xanthate",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "basis": "The published flotation model uses 0.204 kg of xanthate per tonne of ore. Restore 0.0033048 kg per kilogram of copper concentrate using the original modeled 16.2 tonnes of ore per tonne of concentrate.",
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU, row 19)",
+        "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
+        "https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf#page=29 (xanthate collector mass per tonne of ore)",
+        "https://www.dcceew.gov.au/sites/default/files/documents/fcopper.pdf#page=79 (Appendix A, sodium ethyl xanthate in Australian copper flotation)",
+        "https://www.industrialchemicals.gov.au/sites/default/files/PEC5S-Sodium-ethyl-xanthate.pdf#page=21 (manufacture and bulk transport of liquid sodium ethyl xanthate)"
+      ],
+      "corrected_amount": 0.0033048
     }
   ],
   "foreground_supplier_corrections": [
@@ -13649,41 +13697,6 @@
         "https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template (Ingwersen, Appendix B, Table B-12 and process infrastructure)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit row 16)",
         "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 7)"
-      ]
-    },
-    {
-      "archived_amount": 0.000204,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for sodium ethyl xanthate",
-        "sodium ethyl xanthate",
-        "GLO",
-        "kilogram"
-      ],
-      "links": [
-        {
-          "consumer_id": 4501,
-          "consumer_publication": 6702,
-          "exchange_index": 10,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0177",
-            "identity": [
-              "mining and concentration of copper concentrate, in australia",
-              "copper concentrate",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. The published ore-to-concentrate ratio gives 0.0033048 kg per kg of concentrate. The study does not specify the xanthate salt or chain length.",
-      "evidence": [
-        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
-        "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
-        "https://zenodo.org/records/15075067 (Cu_LCIs_BW_Final_v2.xlsx, PR11_Cu_AU, rows 18–20)",
-        "https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf (page 29, flotation inventory)"
       ]
     },
     {
