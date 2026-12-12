@@ -4972,7 +4972,10 @@ def test_copper_refining_named_reagents_cannot_use_the_generic_organic_approval(
             ],
         ),
         ("bp-b735e6a7fd3c5bb9", ["rawclic-reviewed-0215", "rawclic-reviewed-0215"]),
-        ("bp-90d9ae3ee389f465", ["99273e6494d6536686efba3c7d57c734", "c89e7f8a766d1fec87a635bd8cdcd7af"]),
+        (
+            "bp-90d9ae3ee389f465",
+            ["99273e6494d6536686efba3c7d57c734", "c89e7f8a766d1fec87a635bd8cdcd7af", "rawclic-reviewed-0643"],
+        ),
         ("bp-23f293b98c9d5570", ["73c62441ee23553fa50a2123d5d4e455", "rawclic-reviewed-0360", "rawclic-reviewed-0363"]),
         ("bp-ed9567d915d3e1af", ["rawclic-reviewed-0411"]),
         (

@@ -401180,6 +401180,55 @@
               ]
             ]
           }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR1_TiO2_CN_SulfateRoute, rows 17–19, steel and iron inputs)",
+            "https://zenodo.org/records/24278693 (record 4967, publication 7168, exchange 10)",
+            "https://doi.org/10.1007/s11367-012-0429-4 (Liao et al., supporting Tables S3 and S7, reductant mass and iron scrap supplier)",
+            "https://www.mz.gov.cn/wcm.files/upload/CMSmianzhu/eupload/ueditor/file/20250612/1749695770477033499.pdf (Lomon Billions Sichuan, section 2.2.3.1, metallic turnings after acid digestion)",
+            "https://www.mpo.cz/assets/cz/prumysl/prumysl-a-zivotni-prostredi/ippc-integrovana-prevence-a-omezovani-znecisteni/referencni-dokumenty-bref/2017/1/lvic-s_bref_0907.pdf#page=189 (sulfate-process ferric iron reduction with scrap)"
+          ],
+          "exchange_match": {
+            "amount": 0.085,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0643",
+              "identity": [
+                "mining, concentration and production of titanium dioxide pigment through sulfate route in china",
+                "titanium dioxide, pigment",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Chinese sulfate-pigment inventory records 0.085 kg of cast iron per kg of pigment, separately from construction steel. A comparable Panzhihua inventory uses 0.090 kg of iron reductant per kg of pigment and represents it with iron scrap at plant. The Sichuan plant assessment confirms metallic turnings are used to reduce dissolved ferric iron. Use native European prepared iron scrap as a procurement proxy for this reductant, at the archived mass. The native supply includes its own collection, sorting and pressing. The original producer, scrap grade, fine preparation and final delivery are unknown.",
+          "runtime_foreground_codes": {
+            "clic-a53991ac5549419e89023fd89e5ced63": "rawclic-reviewed-0643"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 1,
+              "production": 1,
+              "technosphere": 5
+            },
+            "identity": [
+              "Iron scrap, at plant",
+              "Iron scrap, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "5e0b83f8d844af50e0e65041776ed8a2ea20402054c63892494b6c1d07f8a406",
+            "metadata_sha256": "88536c441d7790c70e7a71411a1f3eaec07c3a4662ac848a58d4674dabe3d87b",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The reviewed gearbox, suspension and methanol construction inventories purchase cast iron by mass. Use European UVEK cast iron and the existing European supplier-to-factory road, rail and barge scenario. Preserve the material mass and separately modelled part fabrication. Energy, scrap mix and freight differ from the source global market. Jasper et al. specify purchased cast iron by kilogram in the inductor bill of materials for a home-storage system assembled in Germany. The model uses a generic global market and gives no upstream foundry or grade. Reuse the existing European delivered cast iron and keep the measured component mass and the separate manufacturing inputs. The model changes the suppliers, foundry scrap mix and electricity and uses European delivery distances and modes. The German steel refining workbook buys generic cast iron by mass separately from iron scrap. Reuse the existing European cast iron supply and its European delivery assumptions, keeping the recorded mass and the separate sorting, refining and treatment links. The mixed-generation inventory retains a separate generic cast-iron construction input alongside converter steel and other metals. Reuse the delivered European cast iron by mass. The foundry mix and inbound freight are representative. The dry algae inventory retains a separate generic cast-iron infrastructure input, with no specified grade or supplier. Reuse the existing European delivered cast iron by the archived kilogram, preserving separate steel, concrete and plastic infrastructure. UVEK furnaces and the representative inbound freight differ from the original global market.",

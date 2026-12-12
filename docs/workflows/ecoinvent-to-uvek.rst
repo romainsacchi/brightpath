@@ -18016,14 +18016,19 @@ blocked and keep the separate petroleum coke and natural gas unchanged.
 `TiO₂ stage inventories, Table 1 <https://www.sciencedirect.com/science/article/pii/S0959652626019293/pdf#page=4>`_,
 `Liao et al., Table 3 <https://doi.org/10.1007/s11367-012-0429-4>`_.
 
-One solid-material input still needs its form confirmed. The sulfate
-workbook buys generic cast iron, but an independent study of the
-Panzhihua sulfate route reports iron powder and represents it as scrap
-iron. The European process reference also documents scrap iron for the
-same chemical reduction step.
-This does not establish what the RAWCLIC producer bought. Do not
-reuse a cast-iron component supply until the input is identified as
-primary cast iron, prepared powder or scrap.
+The sulfate-route pigment inventory (4967) uses native European iron
+scrap for its 85 g metallic reductant purchase per kilogram of pigment.
+The workbook labels the input as cast iron and records construction steel
+separately. The Panzhihua sulfate inventory models its comparable 90 g
+reductant dose with iron scrap at plant. The Sichuan plant assessment
+documents iron turnings for the same reduction step. The UVEK supplier
+models scrap collection, sorting and pressing at its own plant. This is a
+medium-confidence proxy for the reductant supply. The source grade, fine
+preparation and final delivery remain unspecified. The conversion keeps
+the archived mass and the separate steel and road freight.
+`RAWCLIC titanium workbook, PR1 row 19 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Liao et al., supporting Tables S3 and S7 <https://doi.org/10.1007/s11367-012-0429-4>`_,
+`Lomon Billions Sichuan assessment, section 2.2.3.1 <https://www.mz.gov.cn/wcm.files/upload/CMSmianzhu/eupload/ueditor/file/20250612/1749695770477033499.pdf>`_.
 
 The sulfate pigment, Chinese copper concentrate and Anhui lead recycling
 workbooks buy generic polyacrylamide by mass. Their background market
