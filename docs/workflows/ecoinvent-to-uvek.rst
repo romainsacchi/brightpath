@@ -20969,11 +20969,17 @@ each step while retaining the separate hydrated lime and limestone.
 In the Taranto sinter inventory (4597), the prepared iron scrap dose
 matches the 17,758 tonnes of iron residues divided by the sinter
 output in Figure 3. The figure lists blast-furnace sludge separately.
-The source gives no origin or preparation step for the iron residues.
-The European scrap-yard approval therefore stays out of scope for
-this exchange.
+The study assumes that production residues circulate within the mill.
+The permit records onsite recovery, and the inspection also describes
+mill scale from external sites being stockpiled and sent to sintering
+or briquetting. The records give neither the share of each source in
+the 17,758-tonne charge nor its preparation boundary. The audit and
+runtime keep this exchange open. A local stock alone would assume that
+the full charge was already available onsite.
 `Renzulli et al., sinter balance, Figure 3 <https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g003-1024.png>`_,
-`RAWCLIC iron workbook, PR6_Steel_IT row 13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+`RAWCLIC iron workbook, PR6_Steel_IT row 13 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Italian environment ministry, Taranto procedure 469 <https://va.mite.gov.it/en-GB/Oggetti/Info/1907>`_,
+`Taranto inspection, external mill scale at sintering <https://www.questionegiustizia.it/doc/trib_taranto_ilva_gip_decreto_sequestro_preventivo_lug_2012.pdf#page=57>`_.
 
 In the Taranto blast-furnace inventory (4598), the row labelled
 unsaturated polyester resin has the exact mass of fossil pulverised

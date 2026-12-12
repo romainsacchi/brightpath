@@ -13524,10 +13524,12 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Figure 3 identifies this mass as iron residues in the sinter plant and lists blast furnace sludge separately. Confirm the residue's origin, processing and allocation boundary before treating it as purchased prepared scrap.",
+      "basis": "Figure 3 identifies this mass as iron residues and lists blast furnace sludge separately. The study assumes that production residues circulate internally. The permit and inspection records also document external iron-bearing residues fed to Taranto sintering. The internal and external shares and the preparation assigned to this specific row are unknown. Keep the exchange open until the source or preparation boundary is established.",
       "evidence": [
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 13)",
-        "https://doi.org/10.3390/su8080719 (Figure 3, iron residues and blast furnace sludge)"
+        "https://doi.org/10.3390/su8080719 (Section 3.1 and Figure 3, production residue recycling and sinter inputs)",
+        "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 469, onsite thermal recovery)",
+        "https://www.questionegiustizia.it/doc/trib_taranto_ilva_gip_decreto_sequestro_preventivo_lug_2012.pdf#page=57 (external mill scale storage, preparation and routing at Taranto)"
       ],
       "links": [
         {
@@ -13544,8 +13546,12 @@
             ],
             "source_version": "3.10"
           },
+          "runtime_code_aliases": [
+            "clic-d5daeb8663774702a594340aaf9d306a"
+          ],
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.01527186289551356
+          "archived_amount": 0.01527186289551356,
+          "archived_comment": null
         }
       ]
     },
@@ -15680,8 +15686,12 @@
             ],
             "source_version": "3.10"
           },
+          "runtime_code_aliases": [
+            "clic-d5daeb8663774702a594340aaf9d306a"
+          ],
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.04261037227638305
+          "archived_amount": 0.04261037227638305,
+          "archived_comment": null
         },
         {
           "consumer_id": 4598,
