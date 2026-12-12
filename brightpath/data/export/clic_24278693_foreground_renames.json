@@ -23,6 +23,52 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for charcoal",
+        "charcoal",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Ma et al. Table S1 lists 0.04 t each of anthracite and coke per 1.30 t of sinter. The RAWCLIC workbook represents anthracite as charcoal and keeps coke on a separate foreground link. Use the Chinese bulk hard-coal reference for this purchase so the UVEK rule can supply unburned coal. Preserve the recorded kilograms and every other exchange.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S1)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 15)",
+        "https://zenodo.org/records/24278693 (CLIC 4581, publication 6782, exchange 6)",
+        "https://digitalcollection.zhaw.ch/server/api/core/bitstreams/c63b348f-80ac-40c0-b5f1-d17f13bfead6/content (Tables 2.9, 3.5 and 5.2, Chinese hard coal group, distribution and mining/preparation)",
+        "https://en.pengfeijituan.cn/ (coal section, anthracite shipments from Yangquan and Jincheng to Shandong)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4581,
+          "consumer_publication": 6782,
+          "exchange_index": 6,
+          "archived_amount": 0.03076923076923077,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0257",
+            "identity": [
+              "iron sinter production, in shandong, china",
+              "iron sinter",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "supplier_identity": [
+            "market for hard coal",
+            "hard coal",
+            "CN",
+            "kilogram"
+          ],
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-024e5501edd942a58a98ee5388af7e7c"
+          ]
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for tetrafluoroethane, R134a",
         "tetrafluoroethane, R134a",
         "GLO",
@@ -9869,40 +9915,6 @@
           "consumer_publication": 6782,
           "exchange_index": 1,
           "archived_amount": 0.1692307692307692,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0257",
-            "identity": [
-              "iron sinter production, in shandong, china",
-              "iron sinter",
-              "CN-SD",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for charcoal",
-        "charcoal",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Ma et al. Table S1 lists 0.04 t of anthracite followed by 0.04 t of coke per 1.30 t of sinter. The workbook keeps the coke as a separate foreground exchange but uses charcoal for the first equal-mass row. The intended purchase is unburned anthracite, not woody charcoal or a heat service. Preserve both masses, and require an anthracite supply by kilogram.",
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S1)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 15)",
-        "https://zenodo.org/records/24278693 (CLIC 4581, publication 6782, exchange 6)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4581,
-          "consumer_publication": 6782,
-          "exchange_index": 6,
-          "archived_amount": 0.03076923076923077,
           "archived_database": "ecoinvent-3.10-cutoff",
           "runtime_owner": {
             "code": "rawclic-reviewed-0257",

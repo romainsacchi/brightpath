@@ -25463,17 +25463,27 @@ consistent plant case.
 
 Two Chinese iron sinter inventories (4587 and 4593) use the same native
 charcoal supply at the plant gate. Ma et al.'s original Shandong table
-lists anthracite for the corresponding input in record 4581, so the
-charcoal approval no longer covers it. The study lists equal masses of
-anthracite and coke separately. Native anthracite heat is a combustion
-service, not the unburned fuel. The Shandong ferrite row is also blocked.
-Its quantity matches two different ferrous feeds in the original
-table, iron powder and other ferrous materials. Neither is identified
-as magnetic ferrite. The separately reported rich ore powder is not
-represented by the ferrite row. Establish the feed identity, grade
-and full sinter charge before selecting a supplier.
+lists equal masses of anthracite and coke in record 4581. BrightPath
+corrects the charcoal exchange and reuses the native Chinese hard-coal
+mix for the unburned fuel at medium confidence. UVEK's hard-coal group
+includes anthracite and the Chinese mix includes mining, preparation and
+delivery. Anthracite producers in Yangquan and Jincheng report supplying
+Shandong. The exact mine, grade and delivery mode remain unknown. The
+national mix uses its own coal grades, methane emissions and freight.
+The mapping preserves both fuel amounts, the separate coke supplier and
+the recorded releases. The inventory reports SO₂ and particulates
+without a direct CO₂ exchange. Its combustion carbon balance is a separate
+foreground review question.
+
+The Shandong ferrite row remains blocked. Its quantity matches two
+different ferrous feeds in the original table, iron powder and other
+ferrous materials. The study identifies neither as magnetic ferrite
+and reports rich ore powder separately. Establish the feed identity,
+grade and full sinter charge before selecting a supplier.
 `Ma et al., supplementary Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`__,
-`RAWCLIC iron workbook, PR3 rows 10–16 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__.
+`RAWCLIC iron workbook, PR3 rows 10–16 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`__,
+`FOEN solid-fuel inventories, Tables 2.9, 3.5 and 5.2 <https://digitalcollection.zhaw.ch/server/api/core/bitstreams/c63b348f-80ac-40c0-b5f1-d17f13bfead6/content>`_,
+`Pengfei Group, Jincheng and Yangquan coal sales <https://en.pengfeijituan.cn/>`_.
 
 The two sinter inventories with an external coke market
 (4587 and 4593) use the existing European coke supply for the same

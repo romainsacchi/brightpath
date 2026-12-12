@@ -4862,7 +4862,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
         (4621, 6822, [1, 9], ["lead concentrate and other lead-bearing", "full sulfur balance"]),
         (4625, 6826, [1, 13], ["lump anthracite", "same mass as inert waste"]),
-        (4581, 6782, [1, 6], ["two separate 0.22 t ferrous inputs", "unburned anthracite"]),
+        (4581, 6782, [1], ["two separate 0.22 t ferrous inputs"]),
         (
             4583,
             6784,
@@ -6382,6 +6382,49 @@ def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(co
         foreground={**zinc, "exchanges": [zinc_exchange]},
         exchange=zinc_exchange,
     ) == ("outside_foreground_scope", rule_id)
+
+
+def test_shandong_sinter_anthracite_uses_the_delivered_coal_mix_for_the_reviewed_purchase():
+    from brightpath.background.clic_preparation import reviewed_exchange_edits
+
+    source = audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff")
+    owner = {
+        "name": "iron sinter production, in shandong, china",
+        "reference product": "iron sinter",
+        "location": "CN-SD",
+        "unit": "kilogram",
+        "code": "rawclic-reviewed-0257",
+    }
+    archived = {
+        "name": "market for charcoal",
+        "reference product": "charcoal",
+        "location": "GLO",
+        "unit": "kilogram",
+        "database": "ecoinvent-3.10-cutoff",
+        "type": "technosphere",
+        "amount": 0.03076923076923077,
+    }
+    dataset = {**owner, "exchanges": [archived]}
+    corrected, _, _ = reviewed_exchange_edits(dataset, source)[0]
+    coal = ("market for hard coal", "hard coal", "CN", "kilogram")
+    assert audit._identity(corrected) == coal
+    assert corrected["amount"] == archived["amount"]
+    assert dataset["exchanges"][0]["name"] == "market for charcoal"
+    assert not reviewed_exchange_edits({**dataset, "code": "other-owner"}, source)
+
+    resource = audit.load_uvek_technosphere_resource()
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[coal])[coal]
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    rule_id = "bp-0d8a6f1f99941aa5"
+    args = resource, candidates, decisions, set()
+    assert audit.screen_uvek_supplier(
+        *args, foreground={**owner, "exchanges": [corrected]}, exchange=corrected
+    ) == ("keep", rule_id)
+    different = {**corrected, "amount": archived["amount"] * 2}
+    assert audit.screen_uvek_supplier(*args, foreground={**owner, "exchanges": [different]}, exchange=different) == (
+        audit.OUTSIDE_FOREGROUND_SCOPE,
+        rule_id,
+    )
 
 
 def test_pangang_coal_approval_keeps_the_sinter_and_blast_furnace_purchases_separate():
