@@ -20024,7 +20024,7 @@ def test_rawclic_mapochs_restores_the_published_kiln_residue_treatment():
     assert not rejected.succeeded and rejected.value is other and not rejected.report.changes
 
 
-@pytest.mark.parametrize(("version", "expected_count"), [("3.10", 12), ("3.12", 4)])
+@pytest.mark.parametrize(("version", "expected_count"), [("3.10", 26), ("3.12", 4)])
 def test_clic_grid_uses_local_voltage_and_preserves_exact_purchase(version, expected_count):
     rule_id = "bp-45c9f9c3254ce0de"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

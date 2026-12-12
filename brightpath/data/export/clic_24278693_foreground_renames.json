@@ -5010,6 +5010,232 @@
           ]
         }
       ]
+    },
+    {
+      "archived_identity": [
+        "market for electricity, medium voltage",
+        "electricity, medium voltage",
+        "AU",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.008,
+      "basis": "The published ventilation electricity is 8 kWh per tonne of ore. Convert it to 0.1296 kWh per kilogram of copper concentrate using the original 16.2 tonnes of ore per tonne of concentrate. Keep the stages separate.",
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU, rows 14–17 and 20)",
+        "https://zenodo.org/records/24278693 (record 4501, publication 6702)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4501,
+          "consumer_publication": 6702,
+          "exchange_index": 5,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR11_Cu_AU / row 14.",
+          "runtime_code_aliases": [
+            "clic-d7b29f7b211140c78dfa2fd92e02ce1f"
+          ],
+          "supplier_identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "AU",
+            "kilowatt hour"
+          ]
+        }
+      ],
+      "corrected_amount": 0.1296
+    },
+    {
+      "archived_identity": [
+        "market for electricity, medium voltage",
+        "electricity, medium voltage",
+        "AU",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.0038,
+      "basis": "The published dewatering electricity is 3.8 kWh per tonne of ore. Convert it to 0.06156 kWh per kilogram of copper concentrate using the original 16.2 tonnes of ore per tonne of concentrate. Keep the stages separate.",
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU, rows 14–17 and 20)",
+        "https://zenodo.org/records/24278693 (record 4501, publication 6702)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4501,
+          "consumer_publication": 6702,
+          "exchange_index": 6,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR11_Cu_AU / row 15.",
+          "runtime_code_aliases": [
+            "clic-d7b29f7b211140c78dfa2fd92e02ce1f"
+          ],
+          "supplier_identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "AU",
+            "kilowatt hour"
+          ]
+        }
+      ],
+      "corrected_amount": 0.06156
+    },
+    {
+      "archived_identity": [
+        "market for electricity, medium voltage",
+        "electricity, medium voltage",
+        "AU",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.0185,
+      "basis": "The published crushing and grinding electricity is 18.5 kWh per tonne of ore. Convert it to 0.2997 kWh per kilogram of copper concentrate using the original 16.2 tonnes of ore per tonne of concentrate. Keep the stages separate.",
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU, rows 14–17 and 20)",
+        "https://zenodo.org/records/24278693 (record 4501, publication 6702)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4501,
+          "consumer_publication": 6702,
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR11_Cu_AU / row 16.",
+          "runtime_code_aliases": [
+            "clic-d7b29f7b211140c78dfa2fd92e02ce1f"
+          ],
+          "supplier_identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "AU",
+            "kilowatt hour"
+          ]
+        }
+      ],
+      "corrected_amount": 0.2997
+    },
+    {
+      "archived_identity": [
+        "market for electricity, medium voltage",
+        "electricity, medium voltage",
+        "AU",
+        "kilowatt hour"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 0.0075,
+      "basis": "The published concentration electricity is 7.5 kWh per tonne of ore. Convert it to 0.1215 kWh per kilogram of copper concentrate using the original 16.2 tonnes of ore per tonne of concentrate. Keep the stages separate.",
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU, rows 14–17 and 20)",
+        "https://zenodo.org/records/24278693 (record 4501, publication 6702)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4501,
+          "consumer_publication": 6702,
+          "exchange_index": 8,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR11_Cu_AU / row 17.",
+          "runtime_code_aliases": [
+            "clic-d7b29f7b211140c78dfa2fd92e02ce1f"
+          ],
+          "supplier_identity": [
+            "market for electricity, medium voltage",
+            "electricity, medium voltage",
+            "AU",
+            "kilowatt hour"
+          ]
+        }
+      ],
+      "corrected_amount": 0.1215
+    },
+    {
+      "archived_amount": 0.000136,
+      "archived_amount_sign": 1,
+      "archived_identity": [
+        "market for sodium cyanide",
+        "sodium cyanide",
+        "RoW",
+        "kilogram"
+      ],
+      "links": [
+        {
+          "consumer_id": 4501,
+          "consumer_publication": 6702,
+          "exchange_index": 11,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0177",
+            "identity": [
+              "mining and concentration of copper concentrate, in australia",
+              "copper concentrate",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_code_aliases": [
+            "clic-d7b29f7b211140c78dfa2fd92e02ce1f"
+          ],
+          "archived_comment": null,
+          "supplier_identity": [
+            "market for sodium cyanide",
+            "sodium cyanide",
+            "RoW",
+            "kilogram"
+          ]
+        }
+      ],
+      "basis": "The published flotation model uses 0.136 kg of sodium cyanide per tonne of ore. Restore 0.0022032 kg per kilogram of copper concentrate using the original modeled 16.2 tonnes of ore per tonne of concentrate.",
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU, rows 14–17 and 20)",
+        "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
+        "https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf#page=29 (Australian copper flotation, sodium cyanide dose per tonne of ore)"
+      ],
+      "corrected_amount": 0.0022032
     }
   ],
   "foreground_supplier_corrections": [
@@ -7853,146 +8079,6 @@
         "https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/ (CLIC 57, publication 4206, revision notes and exchange inventory)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (European capture and storage study cited by the proxy)",
         "Read-only UVEK 2025 oil-generation and linked heavy-fuel-oil combustion inventory; direct combustion carbon balance."
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for electricity, medium voltage",
-        "electricity, medium voltage",
-        "AU",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.008,
-      "basis": "The ventilation electricity row copies a per-tonne-of-ore value divided by 1,000 into a model per kilogram of copper concentrate. The source specifies 16.2 tonnes of ore per tonne of concentrate and includes additional auxiliary electricity in its total. Confirm the foreground's ore-to-concentrate basis before applying the supplier; preserve the archived amount during conversion.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (RAWCLIC Cu_LCIs_BW_Final_v2.xlsx, PR11_Cu_AU row 14)",
-        "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
-        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Table 2 and notes f and h)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4501,
-          "consumer_publication": 6702,
-          "exchange_index": 5,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0177",
-            "identity": [
-              "mining and concentration of copper concentrate, in australia",
-              "copper concentrate",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR11_Cu_AU / row 14."
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for electricity, medium voltage",
-        "electricity, medium voltage",
-        "AU",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.0038,
-      "basis": "The dewatering electricity row copies a per-tonne-of-ore value divided by 1,000 into a model per kilogram of copper concentrate. The source specifies 16.2 tonnes of ore per tonne of concentrate and includes additional auxiliary electricity in its total. Confirm the foreground's ore-to-concentrate basis before applying the supplier; preserve the archived amount during conversion.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (RAWCLIC Cu_LCIs_BW_Final_v2.xlsx, PR11_Cu_AU row 15)",
-        "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
-        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Table 2 and notes f and h)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4501,
-          "consumer_publication": 6702,
-          "exchange_index": 6,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0177",
-            "identity": [
-              "mining and concentration of copper concentrate, in australia",
-              "copper concentrate",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR11_Cu_AU / row 15."
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for electricity, medium voltage",
-        "electricity, medium voltage",
-        "AU",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.0185,
-      "basis": "The crushing and grinding electricity row copies a per-tonne-of-ore value divided by 1,000 into a model per kilogram of copper concentrate. The source specifies 16.2 tonnes of ore per tonne of concentrate and includes additional auxiliary electricity in its total. Confirm the foreground's ore-to-concentrate basis before applying the supplier; preserve the archived amount during conversion.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (RAWCLIC Cu_LCIs_BW_Final_v2.xlsx, PR11_Cu_AU row 16)",
-        "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
-        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Table 2 and notes f and h)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4501,
-          "consumer_publication": 6702,
-          "exchange_index": 7,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0177",
-            "identity": [
-              "mining and concentration of copper concentrate, in australia",
-              "copper concentrate",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR11_Cu_AU / row 16."
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for electricity, medium voltage",
-        "electricity, medium voltage",
-        "AU",
-        "kilowatt hour"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.0075,
-      "basis": "The concentration electricity row copies a per-tonne-of-ore value divided by 1,000 into a model per kilogram of copper concentrate. The source specifies 16.2 tonnes of ore per tonne of concentrate and includes additional auxiliary electricity in its total. Confirm the foreground's ore-to-concentrate basis before applying the supplier; preserve the archived amount during conversion.",
-      "evidence": [
-        "https://zenodo.org/records/15075067 (RAWCLIC Cu_LCIs_BW_Final_v2.xlsx, PR11_Cu_AU row 17)",
-        "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
-        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Table 2 and notes f and h)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4501,
-          "consumer_publication": 6702,
-          "exchange_index": 8,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0177",
-            "identity": [
-              "mining and concentration of copper concentrate, in australia",
-              "copper concentrate",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR11_Cu_AU / row 17."
-        }
       ]
     },
     {
@@ -13544,8 +13630,9 @@
           "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
-      "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. For lime, verify the ore-to-concentrate scaling and the grade used for pH control before assigning a supplier.",
+      "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. The published ore-to-concentrate ratio gives 0.022032 kg per kg of concentrate. The grade used for pH control remains unspecified.",
       "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
         "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
         "https://zenodo.org/records/15075067 (Cu_LCIs_BW_Final_v2.xlsx, PR11_Cu_AU, rows 18–20)",
         "https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf (page 29, flotation inventory)"
@@ -13578,42 +13665,9 @@
           "archived_database": "ecoinvent-3.10-cutoff"
         }
       ],
-      "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. Verify the ore-to-concentrate scaling for this collector.",
+      "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. The published ore-to-concentrate ratio gives 0.0033048 kg per kg of concentrate. The study does not specify the xanthate salt or chain length.",
       "evidence": [
-        "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
-        "https://zenodo.org/records/15075067 (Cu_LCIs_BW_Final_v2.xlsx, PR11_Cu_AU, rows 18–20)",
-        "https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf (page 29, flotation inventory)"
-      ]
-    },
-    {
-      "archived_amount": 0.000136,
-      "archived_amount_sign": 1,
-      "archived_identity": [
-        "market for sodium cyanide",
-        "sodium cyanide",
-        "RoW",
-        "kilogram"
-      ],
-      "links": [
-        {
-          "consumer_id": 4501,
-          "consumer_publication": 6702,
-          "exchange_index": 11,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0177",
-            "identity": [
-              "mining and concentration of copper concentrate, in australia",
-              "copper concentrate",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "basis": "The three flotation reagent amounts in this workbook reproduce the SERENE per-tonne-of-ore rates divided by 1,000. The CLIC inventory reference is a kilogram of copper concentrate. Verify the ore-to-concentrate scaling for this depressant.",
-      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2 and note f)",
         "https://zenodo.org/records/24278693 (record 4501, publication 6702)",
         "https://zenodo.org/records/15075067 (Cu_LCIs_BW_Final_v2.xlsx, PR11_Cu_AU, rows 18–20)",
         "https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf (page 29, flotation inventory)"

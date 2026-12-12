@@ -179,7 +179,7 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "Confirm the abbreviation, grade and reference concentration before mapping it."
     ),
     **dict.fromkeys(
-        ((rule, 4501) for rule in ("bp-aaad45c466e08242", "bp-6046387e041ea5c2", "bp-ba1de44d9cf37e65")),
+        ((rule, 4501) for rule in ("bp-aaad45c466e08242", "bp-6046387e041ea5c2")),
         "The Australian copper workbook puts the source's ore-basis flotation quantities on a concentrate "
         "output. Norgate and Haque Table 2 gives 16.2 tonnes of ore per tonne of concentrate; SERENE rounds "
         "that to 16. Keep this foreground quantity issue separate from supplier approval. The published "

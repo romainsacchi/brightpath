@@ -19609,27 +19609,27 @@ quarrying, kiln, milling and packaging and ends at the plant gate.
 `Chinese secondary steel refining, lime additions <https://patents.google.com/patent/CN117512262B/en>`_,
 `NLMK metallurgical lime production <https://www.nlmk.com/en/media-center/press-releases/nlmk-expands-capacity-and-efficiency-of-auxiliary-material-production/>`_.
 
-The Australian copper concentrate workbook (4501) uses the same three
-flotation doses as SERENE for lime, sodium ethyl xanthate and sodium
-cyanide after converting tonnes to kilograms. SERENE gives the doses
-per tonne of ore, while the CLIC inventory supplies copper concentrate.
-SERENE reports 16 tonnes of ore per tonne of concentrate, and the
-original study gives 16.2. The original copper grades and recovery
-independently reproduce about 16.2. The workbook did not apply that
-conversion to the three doses. Treat this as a CLIC quantity issue,
-separate from supplier mapping, and do not change the published amounts
-during conversion. The lime grade and the assumed xanthate grade also
-need confirmation.
-The four electricity purchases have the same basis problem. They
-sum to 0.0378 kWh per archived kilogram of concentrate, but their
-ventilation, dewatering, crushing and concentration values in Table 2
-sum to 37.8 kWh per tonne of ore. Applying the stated 16.2 tonnes
-of ore per tonne of concentrate would give 0.61236 kWh per kilogram
-of concentrate for those four operations alone. The study's total
-includes an additional auxiliary load. Do not copy the approved
-Australian grid match for the other mines into this inventory or
-change its published quantities during migration.
-`RAWCLIC copper workbook, PR11_Cu_AU rows 18–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
+The Australian copper concentrate workbook (4501) copied rates per
+tonne of ore onto an output of copper concentrate. The source study
+reports 16.2 tonnes of ore per tonne of concentrate, consistent with
+its reported grades and recovery. SERENE rounds that ratio to 16.
+BrightPath applies 16.2 to the exact recorded sodium cyanide and four
+electricity exchanges during conversion. The archive stays intact.
+
+The flotation model assumes 0.136 kg of sodium cyanide per tonne of
+ore. This gives 0.0022032 kg per kg of concentrate. Use the reviewed
+UVEK European sodium cyanide plant. Its boundary ends at the factory
+gate and excludes finished delivery to Australia. The assumed dose
+does not establish the actual mine's consumption.
+
+The four electricity purchases for ventilation, dewatering, crushing
+and grinding, and concentration become 0.1296, 0.06156, 0.2997 and
+0.1215 kWh per kg of concentrate. They stay separate and use the native
+Australian medium-voltage grid, whose generation mix differs from the
+historical mix. The overall figure in the study includes additional
+auxiliary electricity outside these four rows. The lime and xanthate
+grade questions and the tailings quantity remain open.
+`RAWCLIC copper workbook, PR11_Cu_AU rows 14–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `SERENE public report, p. 29 <https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf>`_,
 `Norgate and Haque, Table 2 and note f <https://doi.org/10.1016/j.jclepro.2009.09.020>`_.
 
@@ -19971,9 +19971,6 @@ exchanges are unaffected. The tungsten workbook
 preserves the separate flotation input on its concentrate basis.
 The BAT4EVER inventory keeps its separate cyanide release to surface
 water. The approved supplier representation ends at the factory gate.
-The Australian copper concentrate case (4501) stays blocked
-because the workbook applies a dose per tonne of ore to a tonne of
-concentrate. This is a foreground quantity issue.
 `Chen et al., Table 1 and section 4.4 <https://doi.org/10.1016/j.ecolind.2020.107319>`_,
 `Furberg et al., section 3.1.2 and Table 4 <https://doi.org/10.1016/j.jclepro.2018.10.272>`_,
 `BAT4EVER source workbook, sheet 0.Cu row 46 <https://zenodo.org/records/12724732>`_.
