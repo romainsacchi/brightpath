@@ -6797,7 +6797,15 @@ def test_eucalyptus_fertiliser_nutrient_supplies_share_compound_operations_once(
     assert spanish_finishing_power == pytest.approx(0.034 * residual_compound_tonnes)
 
 
-def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
+@pytest.mark.parametrize(
+    "source_code, amount",
+    [
+        ("0e684d21ca2e9dd6bce55b840f507acd", 1.38393120849261e-05),
+        ("rawclic-reviewed-0397", 0.02488698200724792),
+        ("rawclic-reviewed-0398", 0.01897381688256603),
+    ],
+)
+def test_reviewed_copper_purchases_reuse_the_existing_pentahydrate_recipe(source_code, amount):
     rule_id = "bp-2fe923231e331f54"
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
@@ -6806,11 +6814,12 @@ def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
     source = ("market for copper sulfate", "copper sulfate", "GLO", "kilogram")
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
     (entry,) = [
-        row for row in audit.reviewed_recipe_alternatives(decision)
-        if row["foregrounds"][0]["identity"][0] == "farming and supply of eucalyptus"
+        row
+        for row in audit.reviewed_recipe_alternatives(decision)
+        if row["foregrounds"][0]["code"] == source_code
     ]
     assert entry["recipe_id"] == "clic-guangdong-copper-sulfate-pentahydrate"
-    assert entry["exchange_match"]["amount"] == 1.38393120849261e-05
+    assert entry["exchange_match"]["amount"] == amount
     (approved,) = entry["foregrounds"]
     (runtime_code,) = entry["runtime_foreground_codes"]
     demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}

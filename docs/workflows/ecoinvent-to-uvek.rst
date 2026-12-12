@@ -13259,11 +13259,26 @@ That supports screening a local pentahydrate supply, but the plant
 study uses it in a different operation. Neither source establishes the
 hydration basis of the dose carried in the nickel workbook. One
 kilogram of pentahydrate contains about 0.64 kg of anhydrous salt
-equivalent, so the distinction matters. The two mining exchanges
-remain open. A helper would need an evidenced production and finishing
-route as well as the correct mass basis.
+equivalent.
 `Jinchuan company technical history, flotation activator discussion <https://www.gsdfszw.org.cn/zhy/jcszxynj/jcysjsgskjz/201708/P020171130562024348568.pdf#page=93>`_,
 `Jinchuan industrial grade copper sulfate, reagent supplier table <https://enfijournals.enfi.com.cn/zgysyj/article/pdf/20230219#page=2>`_.
+
+Bai et al. report 10.87 kg of copper sulfate for beneficiation per
+tonne of high nickel matte. The two RAWCLIC workbooks scale this
+purchase to 0.024887 and 0.018974 kg per kilogram of refined nickel
+in CLIC records 4721 and 4722. A Gansu mining prospectus documents
+Jinchuan as a supplier for flotation. The Luoba tender specifies
+Jinchuan-branded industrial copper sulfate at 98% or above, and
+Jinchuan's assessment gives the industrial grade on the pentahydrate
+basis. This supports reusing the existing Tongling pentahydrate helper
+as a representative supply for these two purchases. The conversion
+retains both published masses. Tongling uses refined copper, while
+Jinchuan recovers copper from industrial intermediates. The historical
+supplier and assay for the nickel inventory are unspecified.
+`Bai et al., Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
+`Jinhui prospectus, flotation reagent supply <https://static.cninfo.com.cn/finalpage/2022-02-10/1212333175.PDF#page=199>`_,
+`Luoba flotation reagent tender <https://www.bidcenter.com.cn/newscontent-454128683-1.html>`_,
+`Jinchuan assessment, industrial pentahydrate specification <https://admin.jnmc.com/ueditor/php/upload/file/20230707/1688721669629688.pdf#page=72>`_.
 
 Jinchuan's own technical assessment distinguishes the older industrial
 copper sulfate line from its planned upgrade. The line makes copper
