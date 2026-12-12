@@ -1348,7 +1348,7 @@ def test_clic_cyanide_approvals_only_cover_verified_purchases():
             ) == (outcome, rule_id)
 
 
-def test_clic_andrae_mercury_scope_does_not_approve_iron_or_lime():
+def test_clic_andrae_scopes_keep_mercury_and_quicklime_but_defer_iron():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
     index = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)
@@ -1362,10 +1362,17 @@ def test_clic_andrae_mercury_scope_does_not_approve_iron_or_lime():
     scoped = {owner["code"]: owner for owner in decision["foregrounds"] if owner["code"] in amounts}
     assert scoped.keys() == amounts.keys() and decision["confidence"] == "medium"
     assert decision["witnesses"]["target"]["identity"][0] == "Mercury, liquid, at plant"
+    lime_decision = decisions[lime]
+    lime_reviews = {
+        review["foregrounds"][0]["code"]: review
+        for review in audit.reviewed_native_alternatives(lime_decision)
+        if review["foregrounds"][0]["code"] in amounts
+    }
+    assert lime_reviews.keys() == amounts.keys() and lime_decision["confidence"] == "medium"
     for code, scope in scoped.items():
         owner = {**dict(zip(audit.FIELDS, scope["identity"], strict=True)), "code": code}
         for (rule_id, outcome), amount in zip(
-            ((mercury, "keep"), (iron, "outside_foreground_scope"), (lime, "outside_foreground_scope")),
+            ((mercury, "keep"), (iron, "outside_foreground_scope"), (lime, "keep")),
             amounts[code],
             strict=True,
         ):
@@ -1375,6 +1382,21 @@ def test_clic_andrae_mercury_scope_does_not_approve_iron_or_lime():
                 resource, index[source], decisions, set(), foreground={**owner, "exchanges": [demand]}, exchange=demand
             )
             assert result == (outcome, rule_id)
+        assert lime_reviews[code]["target_witness"]["identity"] == [
+            "Quicklime, milled, loose, at plant",
+            "Quicklime, milled, loose, at plant",
+            "CH",
+            "kilogram",
+        ]
+        for invalid in ({**demand, "amount": -amount}, {**demand, "amount": amount * 2}):
+            assert audit.screen_uvek_supplier(
+                resource,
+                index[source],
+                decisions,
+                set(),
+                foreground={**owner, "exchanges": [invalid]},
+                exchange=invalid,
+            ) == ("outside_foreground_scope", lime)
 
 
 def test_clic_south_china_lead_keeps_the_acid_purchase_but_not_the_credit():
@@ -4340,27 +4362,28 @@ def test_shandong_domestic_waste_keeps_its_mass_at_sanitary_landfill(code, amoun
     assert converted["amount"] == -waste["amount"]
 
 
-def test_nickel_scrap_anode_keeps_lime_and_municipal_waste_separate():
+def test_nickel_scrap_anode_keeps_lime_and_waste_treatments_separate():
     decisions = audit.load_uvek_quality_review()["decisions"]
     expected = {}
-    purchases = []
-    for key, name, product, amount in (
-        ("bp-aaad45c466e08242", "market for lime, packed", "lime, packed", 0.05533),
-        ("bp-64d27d9b41870b7d", "market for municipal solid waste", "municipal solid waste", -0.01627),
+    exchanges = []
+    for key, product, unit, amount in (
+        ("bp-aaad45c466e08242", "lime, packed", "kilogram", 0.05533),
+        ("bp-64d27d9b41870b7d", "municipal solid waste", "kilogram", -0.01627),
+        ("bp-3c10f9aaee8ffe42", "wastewater, average", "cubic meter", -0.00053),
     ):
         (match,) = [
             r for r in decisions[key]["native_alternative"] if r["foregrounds"][0]["code"] == "rawclic-reviewed-0407"
         ]
         owner = match["foregrounds"][0]
         assert match["exchange_match"]["amount"] == amount
-        source_identity = (name, product, "RoW", "kilogram")
-        purchases.append(
+        source_identity = (f"market for {product}", product, "RoW", unit)
+        exchanges.append(
             {**dict(zip(audit.FIELDS, source_identity, strict=True)), "type": "technosphere", "amount": amount}
         )
         expected[tuple(match["target_witness"]["identity"])] = abs(amount)
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     raw = [
-        {**identity, "code": owner["code"], "exchanges": [{**identity, "amount": 1, "type": "production"}, *purchases]}
+        {**identity, "code": owner["code"], "exchanges": [{**identity, "amount": 1, "type": "production"}, *exchanges]}
     ]
     source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
     result = audit.execute_background_migration(
@@ -4701,12 +4724,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4583,
             6784,
-            [4, 10, 13, 16],
+            [4, 10, 13, 16, 27],
             [
                 "precipitator dust ball",
                 "silicomanganese",
                 "steelmaking electrode",
                 "protective slag",
+                "turbid circulating water",
             ],
         ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),

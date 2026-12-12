@@ -4069,12 +4069,32 @@ of pure calcium carbonate would add at most 0.396 kg of CO₂.
 The Shandan facility documents dedicated dust collection for its
 submerged-arc furnaces and tapping. The 44.75 tonnes per year of
 permitted particulate emissions cover a shared outlet serving
-calcium–silicon, silicomanganese and silicon metal. Plant capacity
-cannot turn that permit limit into a measured alloy-specific emission
-or a captured dust quantity. The public data constrain a future
-supplier model while the archived alloy exchange remains open.
+calcium–silicon, silicomanganese and silicon metal. The site pellets
+captured dust for return to the furnaces and sends some slag to bricks
+or cement. The site totals cannot establish how much dust or slag
+comes from calcium–silicon production.
 `Neelis et al., carbon inputs and CO₂ factors, Table 7 <https://dspace.library.uu.nl/bitstream/1874/20683/1/NW%26SE-2005-74.pdf#page=18>`_,
 `Shandan environmental disclosure, furnace controls and shared permit <https://www.shandan.gov.cn/zfxxgk/fdzdgknr/jczwgkbzml/sthj/hjxx/202210/t20221017_923495.html>`_.
+
+The historical Château-Feuillet permit gives a 22 MW rating and
+50 tonnes per day for a furnace that could make calcium–silicon or
+ferrosilicon. At both rated values, the implied electricity use is
+10.56 kWh per kg. The permit's 2.5 kg/hour dust limit for the furnace
+duct would correspond to 1.2 g per kg at the same output if the entire
+duct emission were assigned to that furnace. These calculations use
+rated capacity and a permit limit. Actual power, dust emissions and
+water use per kg of finished alloy still need evidence.
+`Savoie prefecture, Château-Feuillet permit, articles 1.2.1 and 3.2.6 <https://www.savoie.gouv.fr/content/download/27006/204510/file/La%20lechere%20-%20Ferropem%20-%20APC%202019.pdf>`_.
+
+For a furnace-stage climate screen, use 25.64 MJ of unburned UVEK
+hard coal coke from Table 8.7's fuel value, native crushed limestone,
+silica sand as a quartzite proxy, and 9.5 kWh of UVEK high-voltage power
+per kg of tapped alloy. Adding the published electrode and reductant
+CO₂ and varying limestone conversion from zero to complete gives
+4.0–4.4 kg CO₂e with French electricity and 6.3–6.7 kg CO₂e with European
+electricity. This screen excludes electrode paste manufacture, other
+direct releases, finishing and freight. It shows why the power
+supplier needs a documented basis for the Australian purchase.
 
 Do not use a Brazilian furnace's residue stream to close the European
 coke-based model. Bozel reports a similar alloy grade, but charcoal as
@@ -4095,6 +4115,12 @@ of modified pitch while its plant material balance shows 153,450. The
 earlier process uses some pitch in fuel-oil blending. Reconcile what
 leaves the plant as pitch and distinguish shared fuel use from
 internally generated steam before allocating the reported utilities.
+The existing Vizag calcined-coke helper and soft coal-tar binder
+provide separate candidates for the paste inputs. The Bell Bay paste
+uses calcined anthracite and a different binder share. Its complete
+recipe cannot stand in for the calcium–silicon paste. The archive
+exchange stays open pending a finished-alloy recipe with a supported
+power supply, paste finishing, water and residue handling.
 `Haque and Norgate, Tables 6 and 7 <https://doi.org/10.1016/j.jclepro.2012.08.010>`_,
 `Environment Canada ferronickel refining <https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-82-5-eng.pdf>`_,
 `RAWCLIC nickel workbook, PR9_FeNi_AU_Laterites, rows 22–28 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
@@ -13151,10 +13177,32 @@ The study separates ordinary municipal waste from industrial hazardous
 waste and wastewater, and includes domestic-waste landfill in its
 model. Reuse the native Swiss sanitary landfill for that exact mixed
 waste mass, with no claim about the recycling plant's location or its
-actual receiver. The wastewater and hazardous waste remain unresolved.
+actual receiver.
+
+Table S6 also gives 0.53 tonnes of wastewater for treatment per tonne
+of anode plate, separate from direct water emissions. It covers scrap
+re-melting and casting before electrolytic refining. At a comparable
+Zhejiang scrap-melting plant, cooling water recirculates and the
+municipal plant treats separate wastewater after pretreatment. Reuse
+the native Swiss class 2 service as a medium-confidence proxy for
+the recorded 0.53 litres of treatment per kilogram of plate. It keeps
+that volume as positive treatment demand. The original plant's
+wastewater composition, pretreatment, receiver and water return are
+unspecified. In the 16-indicator comparison with matched positive
+background inputs, freshwater ecotoxicity changes by 1.6% and each of
+the other indicators changes by less than 1%. This comparison excludes
+direct emissions and the other wastes.
+
+Bai et al. give 160 kg of industrial hazardous waste per tonne of anode
+plate without a waste composition or treatment assigned to that row.
+The Zhejiang permit distinguishes external slag recovery from baghouse
+dust, most of which returns to the furnace. In 2021 the plant sent
+3 tonnes of surplus dust to a licensed handler and did not specify
+the handler's final treatment. This comparison cannot identify the
+archived waste or substantiate its underground-disposal link.
 `Bai et al., primary nickel inventories, including Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
 `RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
-`Zhejiang nickel-scrap plant assessment, Tables 4.3-1 and 4.3-6 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3024/site/attach/0/b8cf8aa5b40f476bb8cb4d7c98fc7184.pdf>`_.
+`Zhejiang nickel-scrap plant assessment, Tables 3.1-14, 3.1-16, 4.3-1 and 4.3-6 and Figure 3.1-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3024/site/attach/0/b8cf8aa5b40f476bb8cb4d7c98fc7184.pdf>`_.
 
 The Gansu GFEM and LEM nickel inventories (4721 and 4722) each
 carry two distinct packed-lime purchases. Bai et al. report one in
@@ -20485,11 +20533,22 @@ not represent independently measured US or rest-of-world production.
 
 The Australian gold and silver inventories (4543 and 4942) and the
 South African gold inventory (4545) use the lime quantities in Andrae
-et al.'s regional production balances after economic allocation. The
-two Australian purchases therefore share the same source and lime-grade
-question. Both regional tables give lime by mass without specifying the
-grade, hydration state, or packaging. Confirm the lime form in the
-underlying Stewart and Petrie balances before approving a UVEK supplier.
+et al.'s regional production balances after economic allocation. Records
+from Western Australia document quicklime sales to gold producers near
+the study period. The South African market report and Mogale gold plant
+case support the same reagent. Gold plants commonly buy dry quicklime
+and slake it on site. BrightPath reuses native Swiss bulk quicklime at
+the plant gate, preserving the three recorded quantities. The historical
+tables give no supplier, grade, packaging or haul, so the mapping has
+medium confidence. The UVEK supplier covers calcination and milling.
+Mine-side slaking and delivery stay outside the proxy.
+Compared with the migrated limestone, this substitution increases the
+screened climate score of the matched positive background inputs by
+1.2% for the Australian inventories and 1.5% for South African gold.
+Switching from bulk to bagged quicklime changes the climate score by
+less than 0.01 percentage points on the same basis. These comparisons
+exclude direct releases and co-product credits.
+
 The Australian gold and silver inventories separately use the native
 Australian medium-voltage market for their electricity. Table S4
 specifies average Australian electricity, and the two allocated
@@ -20497,7 +20556,11 @@ electricity amounts reconcile to its 1.3 TWh joint total. The
 conversion preserves the allocation and each purchase. The native
 network and generation mix differ from the historical mix.
 `Andrae et al., supporting Tables S4 and S5 <https://doi.org/10.1021/es0709829.s001>`_,
-`RAWCLIC gold and silver workbooks, PR12_Au_AU row 13, PR2_Ag_AU row 13 and PR13_Au_ZA row 14 <https://zenodo.org/records/15075067>`_.
+`RAWCLIC gold and silver workbooks, PR12_Au_AU row 13, PR2_Ag_AU row 13 and PR13_Au_ZA row 14 <https://zenodo.org/records/15075067>`_,
+`Australian Competition and Consumer Commission, 2001 quicklime market <https://www.accc.gov.au/media-release/accc-not-to-intervene-in-proposed-acquisition-by-cockburn-cement-of-certain-westlime-assets>`_,
+`South African lime market, Table 2 <https://www.dmre.gov.za/LinkClick.aspx?fileticket=YqZfpm-OvZs%3D&portalid=0#page=18>`_,
+`Mogale gold processing plant case study <https://us.rs-online.com/mkt/pb/opto22/casestudies/1921_Case_Study_Mogale_Gold.pdf#page=4>`_,
+`Du Plessis et al., lime in gold processing, section 4 <https://doi.org/10.1016/j.mineng.2021.107231>`_.
 
 The same three workbooks select the global iron pellet market. At the
 archived doses, the ratio of the iron input to the lime input matches
@@ -20505,20 +20568,44 @@ the regional tables exactly. Those tables say only ``Iron``, so the
 quantity is traceable but the physical form is not. The A100 pellet
 approval does not carry over to these purchases.
 
+The CSIRO gold flowsheet lists steel grinding media and steel wool
+at different steps. Either is a plausible use of ferrous material,
+but that flowsheet cannot identify the input in the regional balances.
+At the recorded dose, a comparison of native ore pellets, cast iron and
+low-alloy steel changes climate by 2.7–3.7% across the gold and silver
+inventories and changes some human-toxicity scores by up to 68%. The
+comparison covers the matched positive background inputs and excludes
+direct releases and co-product credits. The form of the purchased iron
+needs confirmation before applying a supplier to these three records.
+`CSIRO gold process flowsheet, slide 31 <https://www.engineersaustralia.org.au/sites/default/files/resource-files/2017-01/quantifying_the_environmental_impacts_of_materials_and_processes.pdf#page=31>`_.
+
 Two other inventories use the same pellet market but need separate
 material checks. The Chinese tungsten concentrate study reports iron
-and steel separately without specifying the form of the iron. The
-worldwide nickel matte record gives 0.007793 kg of iron pellets per
+and steel separately without specifying the form of the iron. The same
+reported balance has 64 kg of waste iron per kg of carbide, compared with
+1.03 kg of iron and steel combined. The two inputs cannot account for the
+waste on that basis. The industry beneficiation
+guide describes the removal of iron-bearing minerals from ore, which
+could account for an additional waste stream. The source does not
+identify the waste as that mineral stream. The purchase and waste links
+therefore need separate evidence.
+
+The worldwide nickel matte record gives 0.007793 kg of iron pellets per
 kilogram. The BAT4EVER Canadian case cites the same Nickel Institute
 study and gives a dry wood-pellet input. Multiplying that wood-pellet
 dose by 0.9975 exactly reproduces the worldwide iron-pellet dose, a
 factor also found in twelve other inputs. The scenarios differ in
-other material labels as well, so this is a likely label issue to
-check, not sufficient evidence to switch the global row to wood.
-Both links stay open. The separate steel and scrap inputs are unchanged.
+other material labels as well. The Nickel Institute's public summary
+reports final nickel sulphate scores and omits the matte input
+breakdown. A comparison using native pellet suppliers changes the
+matched positive background climate score by less than 0.01% and land
+use by 7.3% if wood replaces ore pellets. The tungsten and nickel
+purchase links stay open.
 `Furberg et al., supplemental comparison of tungsten inventories <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,
+`International Tungsten Industry Association, beneficiation flow and magnetic separation <https://www.itia.info/wp-content/uploads/2024/10/2024_Mining_Part_2.pdf#page=16>`_,
 `RAWCLIC nickel workbook, PR11 rows 114–115 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
-`BAT4EVER nickel workbook, 0.Ni row 226 <https://zenodo.org/records/12724733>`_.
+`BAT4EVER nickel workbook, 0.Ni row 226 <https://zenodo.org/records/12724733>`_,
+`Nickel Institute 2021 nickel sulphate summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_.
 
 The same three inventories reuse native European plant-gate sodium
 cyanide and liquid sulfuric acid for the positive reagent purchases.
@@ -38064,7 +38151,28 @@ wastewater exchange still needs a compatible treatment and water return.
 `European iron and steel reference, section 6.3.6 and Table 6.23 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf>`_,
 `Pangang ironworks risk assessment, section 3 on gas cleaning and cooling water <https://www.pzhsteel.com.cn/Uploads/Huanjing/f730aa62bda24a229448ae0965f87a1d.pdf>`_.
 
-The same sinter record calls its 0.10487776 MJ purchase coke-oven gas,
+The Shandong blast-furnace and steelmaking records (4582 and 4583)
+use the native Swiss class 2 service for the wastewater that Ma et al.
+explicitly send for treatment. Their tables give 5.74 kg per 760 kg of
+hot metal and 4.00 kg per 610 kg of billet. At a water density of
+1,000 kg per cubic metre, these match the archive's volumes. BrightPath
+preserves those volumes and converts each waste-market exchange to
+positive treatment demand. This is a medium-confidence proxy for the
+generic treatment purchased in the model. Plant-specific pretreatment,
+sludge handling and the final water return are unspecified. All 16
+EF 3.1 scores change by less than 0.1% in the comparison with matched
+positive background inputs. Direct emissions are outside that comparison.
+
+The steelmaking table separately gives 2.81 tonnes of turbid circulating
+water per 610 kg of billet. The workbook selects the same wastewater
+market for both rows. The exact circulation row stays blocked pending
+confirmation of its on-site handling and how the inventory accounts
+for that flow. It does not receive the average treatment approval.
+`Ma et al., supplementary Tables S1 and S2 and section S.4 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 47 and 87–88 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Chinese steel wastewater treatment and reuse standard, HJ 2019-2012 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/201210/t20121023_240243.htm>`_.
+
+The vanadium-bearing sinter record calls its 0.10487776 MJ purchase coke-oven gas,
 but the exchange selects the solid coke output of the coking activity.
 The shared preparation restores the coal-gas output of the same
 rest-of-world coking activity without changing the archived energy.
