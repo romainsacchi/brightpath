@@ -2717,6 +2717,14 @@ the separate metal recovery and electronics treatment.
 `Thonemann et al., GENESIS 2050 PEMFC-bat and SOFC-bat base workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2050>`_,
 `Published CLIC archive, records 4299 and 4313 <https://zenodo.org/records/24278693>`_.
 
+The published GENESIS revision withdraws 64 aluminium recycling demands
+and lithium credits across 24 inventories under its cut-off convention.
+The archive retains the rows at zero for traceability. During UVEK
+preparation, BrightPath omits these exact fixed-zero supplier references.
+A changed amount, formula, uncertainty or foreground identity requires
+normal supplier review.
+`Published CLIC archive, GENESIS cut-off revision comments <https://zenodo.org/records/24278693>`_.
+
 The three fuel-cell aircraft retirements reuse the European electronics
 treatment and Swedish copper-converter proxy for their documented waste
 streams. They also use the native German dry hazardous-waste deposit for
