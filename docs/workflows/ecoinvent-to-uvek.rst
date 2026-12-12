@@ -24032,15 +24032,36 @@ For the separate copper concentrate inventory (4511), Zhang et al.'s
 Table S1 identifies two inputs that the RAWCLIC worksheet labels as
 generic chemicals. Scaling the source table to the worksheet's sodium
 hydroxide dose reproduces both their recorded masses. The organic input
-is a flotation foaming agent. The other is listed as PAC beside a
-separate PAM purchase. The inorganic category and treatment context
-point to polyaluminium chloride, but the table does not expand PAC.
-The generic inorganic approval has been removed for this record. No
-native UVEK 2025 polyaluminium chloride supplier was identified. The
-PAC identity and concentration and the composition of the foaming
-agent are still open.
+is a flotation frother. An Anhui copper flotation example uses No. 2
+oil, but Zhang et al. give no formulation and the exact frother remains
+open.
+
+The other exchange is listed as PAC beside a separate PAM purchase.
+Chinese mining assessments identify the two as polyaluminium chloride
+and polyacrylamide and use the pair to treat mine or beneficiation water.
+The conversion reuses the existing European plant-gate model for an
+18% alumina-equivalent polyaluminium chloride solution. It keeps
+0.1634 g of recorded coagulant per kg of concentrate. The medium-confidence
+approval covers this purchase only. The grade and liquid or powder
+form remain unknown. An Anhui manufacturer documents both forms and
+uses bauxite and calcium aluminate, whereas the helper uses aluminium
+hydroxide. The mapping leaves the separate PAM dose and water treatment
+as recorded.
+
+At this dose, the test cases for 8% liquid and 28–30% dried coagulant
+change the 18% solution result by up to 4.6% of the screened ozone
+depletion score and less than 0.32% of the score in each other EF 3.1
+category. The comparison covers 29 matched upstream suppliers and uses
+published dryer fuel as a sensitivity case. It excludes direct foreground
+emissions and two unmatched inputs, so it does not give a full copper
+concentrate score.
 `Zhang et al., supplementary Table S1 <https://ars.els-cdn.com/content/image/1-s2.0-S0195925522001214-mmc1.docx>`_,
-`RAWCLIC copper workbook, PR16_Cu_CN_Pyro rows 11–19 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC copper workbook, PR16_Cu_CN_Pyro rows 11–19 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
+`Dongguashan copper flotation, Example 1 <https://patentimages.storage.googleapis.com/f1/fe/85/5327c451664040/CN106170343B.pdf#page=5>`_,
+`Baoshan copper-zinc assessment, beneficiation wastewater treatment <https://sthjt.gxzf.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/hjyxslgk/P020250106635932583093.pdf#page=64>`_,
+`Chinese mine assessment, PAC and PAM in coagulation <https://sthjj.quanzhou.gov.cn/hjgl/hbsp/hpslqkgk/202610/P020261014648381361426.pdf#page=95>`_,
+`Anhui Shihua assessment, liquid and dried products <https://www.huoqiu.gov.cn/group3/M00/6D/EF/wKgSG2Z6GkqAExIyADIH2fdmaTY813.pdf#page=50>`_,
+`Guangdong plant assessment, drying fuel intensity <https://gdee.gd.gov.cn/attachment/0/364/364197/2383274.PDF#page=184>`_.
 
 The same Anhui copper concentrate inventory (4511) uses the existing
 sodium ethyl xanthate helper for its flotation collector. Zhang et al.
@@ -24065,8 +24086,8 @@ separates the material balance from the drinking-water grade. The
 industrial recipe uses bauxite and calcium aluminate. Its batch material
 balance is not a reference for a kilogram of dry active coagulant, and
 the reported number of batches and annual production do not agree. The
-CLIC source gives no PAC assay or grade. Keep this as a production
-candidate and do not substitute its liquid mass directly.
+CLIC source gives no PAC assay or grade. The Shenmei design remains a
+candidate if the purchased product can be confirmed.
 `Shenmei assessment, section 3.2.7.3 and industrial PAC material balance <https://www.cangzhoushengli.com/upLoad/news/month_2204/202204291254371197.pdf#page=8>`_.
 
 The three RAWCLIC ferrochromium furnace variants (4434, 4437 and 4440)

@@ -173,11 +173,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "The EU gelatin energy and wastewater ranges apply to pig-skin feed, not to dry gelatin output. "
         "Keep the two doses separate and require consistent reagent-specific inventories."
     ),
-    ("bp-1d21220403ae07ee", 4511): (
-        "Zhang et al. Table S1 lists PAC beside separate polyacrylamide. The matching RAWCLIC row uses "
-        "a generic inorganic chemical basket. PAC likely refers to a polyaluminium chloride coagulant here. "
-        "Confirm the abbreviation, grade and reference concentration before mapping it."
-    ),
     ("bp-6046387e041ea5c2", 4521): (
         "Chen et al. Table 1 specifies xanthate without a salt, chain length or commercial grade. "
         "The mass reconciles with the archived proxy, but does not establish a sodium ethyl xanthate purchase."

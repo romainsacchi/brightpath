@@ -263,9 +263,9 @@ def test_runtime_foreground_alias_reuses_only_the_exact_approved_exchange(rule_i
     assert not validator({**decision, kind: [bad]})
 
 
-def test_chinese_copper_pac_does_not_use_generic_inorganic_approval():
+def test_chinese_copper_pac_uses_the_coagulant_only_for_the_reviewed_purchase():
     rule_id = "bp-1d21220403ae07ee"
-    assert "Table S1 lists PAC" in audit.CLIC_24278693_REUSE_EXCLUSIONS[(rule_id, 4511)]
+    recipe_id = "clic-ronnskar-polyaluminium-chloride-solution"
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
     mapping = next(rule for rule in resource["replace"] if rule["id"] == rule_id)
@@ -277,11 +277,30 @@ def test_chinese_copper_pac_does_not_use_generic_inorganic_approval():
         "unit": "kilogram",
         "code": "rawclic-reviewed-0187",
     }
-    purchase = {**mapping["source"], "type": "technosphere", "amount": 0.0001633843644058682}
-    owner["exchanges"] = [purchase]
+    purchase = {
+        **mapping["source"],
+        "type": "technosphere",
+        "amount": 0.0001633843644058682,
+        "comment": (
+            "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. "
+            "Published row candidate(s): Cu_LCIs_BW_Final_v2.xlsx / PR16_Cu_CN_Pyro / row 18."
+        ),
+    }
+    owner["exchanges"] = [{**owner, "type": "production", "amount": 1}, purchase]
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    document = audit.document([owner], context)
+    result = audit.execute_background_migration(document, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert result.succeeded
+    converted, *helpers = result.value.data
+    (helper,) = [row for row in helpers if row["brightpath_conversion"]["recipe_id"] == recipe_id]
+    assert converted["exchanges"][1]["input"][1] == helper["code"]
+    assert converted["exchanges"][1]["amount"] == purchase["amount"]
+    assert document.data == [owner]
 
-    assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=purchase) == (
+    other = {**purchase, "amount": 2 * purchase["amount"]}
+    changed = {**owner, "exchanges": [other]}
+    assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=changed, exchange=other) == (
         audit.OUTSIDE_FOREGROUND_SCOPE,
         rule_id,
     )
