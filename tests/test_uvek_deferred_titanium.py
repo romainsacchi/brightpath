@@ -5,11 +5,9 @@ import pytest
 from brightpath import BackgroundContext, BiosphereProfile, FormatProfile, InventoryContext
 from brightpath.background import PackageCatalogProvider, execute_background_migration
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
-from brightpath.background.uvek_quality import load_uvek_quality_review
 from brightpath.core.policies import MigrationPolicy, PolicyAction
 from brightpath.migrations.resources import load_uvek_technosphere_resource
 from brightpath.models import InventoryDocument
-from scripts.review_clic_supplier_endpoints import reviewed_priority_materials
 
 
 def test_packaged_route_has_no_titanium_reconstruction():
@@ -18,26 +16,6 @@ def test_packaged_route_has_no_titanium_reconstruction():
     assert not any(rule["id"] == "bp-375988c6d6244191" for rule in resource["replace"])
     (rule,) = [rule for rule in resource["replace"] if rule["id"] == "bp-49e229b952f6983c"]
     assert rule["target"] == {"recipe_ref": "clic-natural-rutile-titanium-ingot"}
-
-
-def test_titanium_sponge_recipe_ends_before_remelting():
-    resource = load_uvek_technosphere_resource()
-    reviews = reviewed_priority_materials()
-    ingot = resource["recipes"]["clic-natural-rutile-titanium-ingot"]
-    assert ingot == reviews["bp-49e229b952f6983c"]["recipe"]
-    rule_id = "bp-8234ce1d9d219725"
-    review = reviews[rule_id]
-    sponge = resource["recipes"][review["target"]["recipe_ref"]]
-    assert sponge == review["recipe"]
-    inputs = {item["name"]: item["amount"] for item in sponge["inputs"]}
-    assert inputs["Electricity, medium voltage, at grid"] == 20
-    assert set(inputs).isdisjoint({"Argon, liquid, at plant", "Tap water, at user"})
-    decision = load_uvek_quality_review()["decisions"][rule_id]
-    assert decision["confidence"] == "medium" and decision["alternatives_only"] is True
-    assert [scope["foregrounds"][0]["code"] for scope in decision["recipe_alternative"]] == [
-        "rawclic-reviewed-0654",
-        "rawclic-reviewed-0655",
-    ]
 
 
 @pytest.mark.parametrize(

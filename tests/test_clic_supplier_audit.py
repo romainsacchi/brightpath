@@ -4470,6 +4470,18 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ]
         ],
         (1546, 4602, [13], ["carbon retained in distillers grains and corn oil"]),
+        (
+            4978,
+            7179,
+            [1, 2, 3, 4],
+            ["reduction-and-finishing boundary", "sulfate pigment exchange", "chloride pigment exchange", "precursor"],
+        ),
+        (
+            4979,
+            7180,
+            [1, 2, 3, 4],
+            ["reduction-and-finishing boundary", "sulfate pigment exchange", "chloride pigment exchange", "precursor"],
+        ),
         (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
         (
@@ -6739,43 +6751,6 @@ def test_eucalyptus_copper_fertiliser_reuses_the_existing_pentahydrate_recipe():
     ):
         assert audit.screen_uvek_supplier(
             resource, candidates, decisions, set(), foreground=foreground, exchange=exchange
-        ) == ("outside_foreground_scope", rule_id)
-
-
-def test_titanium_commodities_use_only_the_reviewed_sulfate_pigment_supply():
-    rule_id = "bp-46b6ec54a7ac68a6"
-    resource = audit.load_uvek_technosphere_resource()
-    decisions = audit.load_uvek_quality_review()["decisions"]
-    decision = decisions[rule_id]
-    assert decision["confidence"] == "medium"
-    source = tuple(decision["witnesses"]["source"]["identity"])
-    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
-    scopes = decision["native_alternative"]
-    assert [scope["exchange_match"]["amount"] for scope in scopes] == [0.8265, 1.379108960453863]
-    assert decision["alternatives_only"] is True
-    for scope in scopes:
-        target = "Titanium dioxide at plant, sulphate process, at plant"
-        assert scope["target_witness"]["identity"] == [target, target, "RER", "kilogram"]
-        (owner,) = scope["foregrounds"]
-        exchange = {
-            **dict(zip(audit.FIELDS, source, strict=True)),
-            **scope["exchange_match"],
-            "type": "technosphere",
-        }
-        activity = {
-            **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
-            "code": owner["code"],
-            "exchanges": [exchange],
-        }
-        assert audit.screen_uvek_supplier(
-            resource, candidates, decisions, set(), foreground=activity, exchange=exchange
-        ) == ("keep", rule_id)
-        outside = {**exchange, "amount": -exchange["amount"]}
-        assert audit.screen_uvek_supplier(
-            resource, candidates, decisions, set(), foreground=activity, exchange=outside
-        ) == ("outside_foreground_scope", rule_id)
-        assert audit.screen_uvek_supplier(
-            resource, candidates, decisions, set(), foreground={**activity, "code": "unreviewed"}, exchange=exchange
         ) == ("outside_foreground_scope", rule_id)
 
 

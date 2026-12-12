@@ -17919,29 +17919,41 @@ inventory to avoid counting grid emissions twice. It also needs the
 active concentration or solution basis for the sodium hydroxide charge.
 `Gao et al., titanium sponge inventory, Table 2 and section 3.1 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_.
 
-The two titanium commodities inventories (4978 and 4979) now link their
-Kroll sponge purchases to one medium-confidence helper. It uses the
-already reviewed natural-rutile supply through chlorination, reduction,
-vacuum separation and internal magnesium and chlorine recovery. It uses
-20 kWh of Japanese electricity per kilogram of sponge. It ends at the
-sponge gate, before the ingot model's remelting step. The archived source
-uses a China-derived rest-of-world model. The proxy uses Australian
-rutile, a Japanese electricity supply and Swiss treatment of the
-modelled chloride-rich residues. Sponge-specific water, minor releases
-and consumables remain unquantified in the proxy. In the read-only EF 3.1
-screen, one kilogram of sponge scores 15.2 kg CO₂e with the helper and
-43.3 kg CO₂e with the original background supply. The water-use
-and non-renewable energy scores also fall. These differences affect
-comparisons based on the two titanium commodities inventories.
+The titanium commodities workbook defines the intended downstream
+boundary in cell B88. Its own rutile and ilmenite rows supply the
+concentrates for the two pigment routes and the tetrachloride stage.
+The separate 0.198 kg tetrachloride row supplies the intermediate
+for the 0.05 kg sponge row. The sponge step starts at that intermediate.
+Both published variants (4978 and 4979) still contain the overlapping
+background links. CLIC documents the overlap in their use limitations.
 
-The source sponge already uses tetrachloride upstream. The workbook's
-extra row buys 0.198 kg of tetrachloride alongside 0.05 kg of sponge in
-both records. The sponge supplier already accounts for almost exactly
-that tetrachloride amount per 0.05 kg. The separate exchange remains open
-while its role is checked. BrightPath keeps the archived quantities and
-the separate mineral-separation wastewater links.
-`RAWCLIC titanium workbook, PR4_Ilmenite&Rutile_RoW rows 109 and 112 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
-`Toho Kroll plant, section 3.1 and Table 2 <https://doi.org/10.2473/shigentosozai1953.97.1122_854>`_.
+The ecoinvent sponge supplier itself buys tetrachloride upstream.
+The reviewed natural-rutile titanium model also includes ore and
+chlorination. The aggregated UVEK pigment suppliers include upstream
+ore supply and cannot be split by deleting a single exchange. BrightPath
+withdraws the two recent approvals for these records and blocks the
+four affected exchanges only in the two archived foregrounds. The
+conversion needs separate downstream models for sponge reduction and
+finishing, tetrachloride chlorination and purification, and both
+pigment routes. Assign shared chlorine and magnesium recovery once
+across the relevant stages. The archived quantities and the separate
+mineral-separation wastewater links remain as published.
+`RAWCLIC titanium workbook, PR4_Ilmenite&Rutile_RoW cell B88 and rows 92–98 and 109–115 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`CLIC titanium commodities, use limitations <https://clic.psi.ch/datasets/titanium-production-commodities-titanium-dioxide-ti-sponge-in-australia-south-africa-in-the-united-states/>`_,
+`CLIC contained-titanium variant, use limitations <https://clic.psi.ch/datasets/titanium-commodities-supply-from-ilmenite-and-rutile-recovery-from-zircon-sand-in-australia-south-africa-in-the-united-states-per-kilogram-of-contained-titanium/>`_.
+
+Gao's table separates 4.85 kWh of reduction and distillation electricity
+from 14.5 kWh of magnesium-chloride electrolysis per kilogram of sponge.
+An industrial review reports about 4.6 kWh for reduction and distillation
+in its large-reactor example. Osaka Titanium's plant description confirms
+that recovered magnesium returns to reduction and recovered chlorine
+returns to chlorination. The stage split supports an electricity estimate
+without a second ore or tetrachloride purchase. A shared balance still
+needs to assign the recovery electricity, net chemical purchases and
+residues once, using one basis for the two stages.
+`Gao et al., Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Industrial Kroll technology review, sections 4 and 5 <https://doi.org/10.1080/00084433.2025.2570017>`_,
+`Osaka Titanium Technologies, Figure 6 and section 3 <https://www.jstage.jst.go.jp/article/matertrans/58/3/58_MK201634/_pdf>`_.
 
 The Chinese titanium sponge inventory (4974) reuses the existing
 UVEK refinery coke and the finished graphite electrode helper. The workbook buys
@@ -18084,22 +18096,6 @@ or sponge scores.
 `European Commission titanium dioxide process reference, sulfate reduction <https://www.mpo.cz/assets/cz/prumysl/prumysl-a-zivotni-prostredi/ippc-integrovana-prevence-a-omezovani-znecisteni/referencni-dokumenty-bref/2017/1/lvic-s_bref_0907.pdf#page=189>`_,
 `Huang et al., titanium-slag furnace energy and electrode consumption, Table 2 <https://www.e3s-conferences.org/articles/e3sconf/pdf/2024/90/e3sconf_icemee2024_01014.pdf#page=4>`_,
 `Huang et al., consumable graphite electrodes in Chinese titanium-slag smelting <https://www.techscience.com/fdmp/v18n4/47295/html>`_.
-
-The titanium commodities inventories (4978 and 4979) specify separate
-sulfate-route and chloride-route pigment inputs. The sulfate exchange
-now uses the native UVEK sulfate-only plant-gate pigment. BrightPath
-keeps 0.8265 kg in record 4978 and 1.379108960453863 kg in the existing
-contained-titanium version of record 4979. Both supplier inventories
-represent European production. The native model aggregates upstream
-inputs and emissions, so its plant assumptions cannot be checked
-individually. Per kilogram of sulfate pigment, the EF 3.1 screen gives
-5.07 kg CO₂e for UVEK and 5.82 kg CO₂e for ecoinvent. The water-use
-score differs much more because the datasets report different amounts
-of water emitted to air. The mapping preserves the production route
-and use of the pigment. It leaves the separate sponge, tetrachloride
-and ore-processing exchanges for their own reviews.
-`RAWCLIC titanium workbook, PR4_Ilmenite&Rutile_RoW, rows 109–112 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
-`German Environment Agency, titanium dioxide production routes <https://iir.umweltbundesamt.de/2025/sector/ippu/chemical_industry/titanium_dioxide_production/start>`_.
 
 The chloride route buys 0.0075 kg of sodium chloride. The archived
 supplier's name says brine, but both the 3.10 and 3.12 references
