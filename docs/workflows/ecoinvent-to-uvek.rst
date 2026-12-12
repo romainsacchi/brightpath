@@ -1495,8 +1495,7 @@ streams.
 The two Tongxiang allocation cases share a solid waste quantity absent
 from the published refining table. The North American aluminium row
 reproduces the survey's scrubber sludge quantity for landfill and
-must not use this incineration approval. The Qinghai gold row
-needs a check for cyanide-process residues.
+must not use this incineration approval.
 `Weber et al., FKM recipe, Table S18 <https://doi.org/10.1021/acs.est.8b02073>`_,
 `Original Weber et al. ILCD inventory <https://zenodo.org/records/10589869>`_,
 `Dai et al., Tongxiang refining, Table 4 <https://greet.anl.gov/files/update_cobalt>`_,
@@ -20992,8 +20991,16 @@ The ecoinvent version steps split the archived waste exchange across
 supplier for this exact exchange, keeping the total wet mass and
 changing the sign once to express a positive treatment demand. The
 Swiss waste composition, gas capture and leachate treatment are proxy
-assumptions, not a description of the Qinghai facility. The other waste
-exchanges are unaffected. The tungsten workbook
+assumptions, not a description of the Qinghai facility. The study also
+reports 0.0141 kg of hazardous waste sent to incineration per tonne of
+ore. On the same gold basis that is 8.15 kg per kilogram of gold. This
+exact exchange reuses the existing Swiss hazardous waste incinerator
+with medium confidence and preserves the reported mass. The Swiss
+supplier uses its own waste moisture and residue assumptions and covers
+treatment at the plant gate. The study gives no separate collection
+distance or waste composition. Wastewater treatment remains a separate
+open question because the study does not describe the treatment process.
+The tungsten workbook
 preserves the separate flotation input on its concentrate basis.
 The BAT4EVER inventory keeps its separate cyanide release to surface
 water. The approved supplier representation ends at the factory gate.
