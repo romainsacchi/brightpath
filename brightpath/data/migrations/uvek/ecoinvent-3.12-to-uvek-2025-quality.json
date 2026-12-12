@@ -208305,6 +208305,38 @@
         {"foregrounds":[{"code":"0a3c3472a30bea10f3a4f697d16f0e3e","identity":["spiro-OMeTAD deposition of perovskite cell","spiro-OMeTAD deposited perovskite cell","DE","unit"]}],"reason":"The workbook records this discrete purchase of anhydrous liquid ammonia by positive mass in the Spiro-OMeTAD synthesis and deposition inventory. The UVEK regional store supplies the same liquid product and includes distribution. Its conventional European production and freight serve as a proxy for the modelled purchase. Keep each recorded mass and any water or other reagents as separate inputs.","evidence":["https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite, row 312)","https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/","https://doi.org/10.1039/D2SE00096B (section 2.2.1 and Figure 4)","Exact UVEK 2025 liquid ammonia, regional storehouse reference output."],"target_witness":{"exchange_counts":{"production":1,"technosphere":4},"identity":["Ammonia, liquid, at regional storehouse","Ammonia, liquid, at regional storehouse","RER","kilogram"],"inventory_sha256":"ae8c219b7e4dc6838da23fb324eb0eb8d785b2c13abf0c6f1ea0c8912a29faae","metadata_sha256":"dcf3c174db622016b491301383b9141dabe466e38e19f2e8d6d9a59f2a0ba11e","reference_outputs":[[1.0,true]]},"exchange_match":{"amount":1.1825682693418184e-05,"comment":null}}
       ],
       "reason": "The reviewed capture inventory buys anhydrous liquid ammonia as a reagent by mass. It specifies a generic market and gives no plant or ammonia production route. The native regional stock supplies the same liquid chemical with production and freight. Use the European conventional supply as a proxy. Its steam-reforming and oil feedstocks differ from the coal-based production common in China. Keep the original reagent mass and the separate capture process. The Australian nickel and cobalt high-pressure leaching workbooks use the same anhydrous liquid ammonia reagent, allocated between their metal outputs. Preserve both published masses. Native European production and distribution serve as proxies. The two BAT4EVER lithium fluoride inventories use liquid ammonia for filtrate neutralisation. Table S9 specifies liquid ammonia from regional storage. Reuse the native European stock on the archived anhydrous kilogram basis and retain the separately inventoried ammonium release. The native supply uses European production and distribution as proxies. These Li-S synthesis, sugarcane-straw fermentation, BAT4EVER and RAWCLIC refining inventories buy liquid anhydrous ammonia on the recorded mass basis. Use the existing delivered European conventional ammonia as the generic reagent supply. It has its own feedstocks and delivery, with a European model in place of the unspecified production mix. Preserve the original process doses and any separate process water, conditioning, emissions and transport exchanges. The Canadian BAT4EVER low-case nickel workbook buys anhydrous liquid ammonia as a commodity reagent. Use the existing European delivered liquid ammonia with the original positive kilograms and separate process inputs. The native production and distribution mix serves as a supply proxy for the market chosen in the workbook, which gives no ammonia supplier or plant-specific production route.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://doi.org/10.1007/s11367-021-01925-x (supplementary Table S4, ammonia requirement).",
+          "https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005 (same Xinjiang baseline, 7.6 kg of 28%-by-mass ammonia solution per tonne).",
+          "https://patents.google.com/patent/US4752452A/en (commercial liquid ammonia dilution and cooling).",
+          "https://doi.org/10.1016/j.ijrefrig.2019.01.004 (Table B1, heat released by liquid ammonia dissolution).",
+          "https://doi.org/10.3390/en8020714 (seasonal electricity for dry heat rejection).",
+          "Exact UVEK 2025 liquid ammonia, Chinese deionised water and Chinese medium-voltage electricity supplies.",
+          "https://zenodo.org/records/24278693 (CLIC record 4447, publication 6648, exchange 7)."
+        ],
+        "exchange_match": {
+          "amount": 0.0076,
+          "comment": null
+        },
+        "fingerprint": "18ecfaa657a280fbeaee575f406c2985757a654f7510d983304473d497585c3e",
+        "foregrounds": [
+          {
+            "code": "rawclic-reviewed-0123",
+            "identity": [
+              "mining, concentration and production of cobalt sulfate",
+              "cobalt sulfate",
+              "CN",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "Zhang et al. give the ammonia dose in the Xinjiang baseline. The public TianGong reconstruction of the same material balance gives the exact dose as 28% aqueous ammonia. Treat the recorded 0.0076 kg as solution per kilogram of cobalt sulfate and preserve that amount. Dilution requires 0.002128 kg of active ammonia at this dose. Keep the separate ammonium bicarbonate purchase. The supply geography and preparation utilities are proxies. Approval applies only to the exact published purchase.",
+        "recipe_id": "clic-xinjiang-ammonia-solution-28",
+        "runtime_foreground_codes": {
+          "clic-a54b3e2fcfbb4046bf631ddf5361648d": "rawclic-reviewed-0123"
+        }
+      },
       "witnesses": {
         "source": {
           "exchange_counts": {

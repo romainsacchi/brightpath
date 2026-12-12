@@ -1390,16 +1390,21 @@ by 37%. The screen excludes direct releases, waste and foreground links.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
 `UVEK solid fuels, Chinese supply mix <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=59>`_.
 
-Two other Xinjiang exchanges also need foreground clarification.
-The ammonia dose agrees with Zhang et al.'s rounded material balance,
-but TianGong identifies that same mass as 28% ammonia solution. Treating
-it as anhydrous would count 0.0076 kg of active ammonia where the solution
-interpretation implies about 0.00213 kg. The xanthate dose matches a butyl
-xanthate in the TianGong reconstruction, not the sodium ethyl xanthate
-named in RAWCLIC. Both records stay blocked at their original quantities
-until the chemical form and mass basis are confirmed.
+The Xinjiang ammonia purchase has a medium-confidence conversion.
+TianGong identifies the ammonia dose in the same material balance as
+28% solution by mass. BrightPath keeps the 0.0076 kg of solution per
+kilogram of cobalt sulfate and links that exact exchange to a small
+helper. Each kilogram of solution uses 0.28 kg of UVEK liquid ammonia,
+0.72 kg of Chinese deionised water and about 0.00254 kWh of Chinese
+electricity for estimated dry cooling. The European stock is the
+proxy for the ammonia feed. The actual supplier, cooling system and
+delivery of the diluted product are unknown. The ammonium bicarbonate
+exchange remains separate. The xanthate dose stays blocked because the
+TianGong reconstruction identifies a different collector from RAWCLIC.
 `Zhang et al., supplementary Table S4 <https://doi.org/10.1007/s11367-021-01925-x>`_,
-`TianGong transcription, input table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_.
+`TianGong transcription, input table <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=70974d11-0708-478f-a8ba-cdc3f43c2a85&version=00.01.005>`_,
+`Jacimovic et al., Table B1 <https://doi.org/10.1016/j.ijrefrig.2019.01.004>`_,
+`Fugmann et al., dry cooling electricity <https://doi.org/10.3390/en8020714>`_.
 
 One of the four generic inorganic purchases in the Xinjiang inventory
 (4447) is P204, a solvent extractant. The TianGong reconstruction of
