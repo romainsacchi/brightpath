@@ -1,5 +1,25 @@
 {
   "archive_sha256": "c25dd435fbfe8f1a34d7489ec9b23622663b9a7620aa8f0956d9656833f195a6",
+  "retain_background_reviews": [
+    {
+      "archived_identity": [
+        "market for battery management system, for Li-ion battery",
+        "battery management system, for Li-ion battery",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_database": "ecoinvent-3.12-cutoff",
+      "basis": "The GENESIS packs explicitly buy this background market for module and pack electronics. Identically named CLIC markets are separate publications. Preserve the archived background purchases so the existing medium-confidence UVEK approval bp-1025bf562a45b1ee can be applied and validated.",
+      "evidence": [
+        "https://zenodo.org/records/8250228 (Battery Li-S rows 164 and 190, lithium-air rows 208–209 and 234–235)",
+        "https://zenodo.org/records/24278693 (publications 6477 and 6501, exchange 2)"
+      ],
+      "links": [
+        {"consumer_id": 4276, "consumer_publication": 6477, "exchange_index": 2, "archived_amount": 91.6},
+        {"consumer_id": 4300, "consumer_publication": 6501, "exchange_index": 2, "archived_amount": 45.932}
+      ]
+    }
+  ],
   "background_supplier_corrections": [
     {
       "archived_identity": [

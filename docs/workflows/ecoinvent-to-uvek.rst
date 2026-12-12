@@ -17383,11 +17383,14 @@ inputs are supported. The archived 60.6659571 kg purchase remains intact.
 `Haaf et al., acetylene route and aqueous polymerisation <https://doi.org/10.1295/polymj.17.143>`_,
 `Geisler et al., Table 2, utility estimates <https://www.lcaforum.ch/Portals/0/DF_Archive/DF27/Wernet_paperGeisler.pdf#page=6>`_.
 
-Premise's archive resolver stops earlier on the pack itself. Three CLIC
-records (1207, 1250 and 1279) expose the same management-system market.
-The pack's 91.6 kg exchange names the ecoinvent database and carries no
-CLIC supplier key. The archive resolver raises an ambiguity before it
-can apply the reviewed UVEK management-system mapping.
+Three CLIC records (1207, 1250 and 1279) expose the same management-system
+market. The long-term lithium-sulfur and lithium-air packs explicitly
+name the ecoinvent market and carry no CLIC supplier key. With the
+reviewed exchange identities and masses, Premise leaves those purchases
+for background migration. The approved UVEK management-system mapping
+preserves 91.6 and 45.932 kg, respectively. Full preparation still
+encounters the graphene oxide issue for the lithium-sulfur pack and a
+missing aluminium collector foil supplier for the lithium-air pack.
 
 The liquid-chlorine row pools
 two separate workbook entries. Deng et al. use active hydrochloric
