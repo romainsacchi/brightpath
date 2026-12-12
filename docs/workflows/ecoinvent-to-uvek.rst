@@ -10733,8 +10733,10 @@ contributed less than 5% in each screened EF 3.1 category. The audit
 and Premise link both powder purchases to that published global inventory,
 retains the recorded quantities and uses its documented freight.
 The new foreground links share the existing precursor and cobalt
-dependencies. The cell inventories pass their own checks and wait
-on nickel and manganese sulfate supply and copper tailings treatment.
+dependencies. Both cell inventories and their dependencies passed
+Premise preparation against the local UVEK 2026 background. The
+linked oxide amounts were 0.356664584 and 0.496847442 kg per reference
+output for the oxidic and sulfidic cells, respectively.
 `Crenna et al., NMC811 active oxide rows 190–201 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx>`_,
 `Zhang et al., section 2.2 <https://uu.diva-portal.org/smash/get/diva2%3A2005153/FULLTEXT01.pdf#page=3>`_,
 `Rietdorf et al., supplementary file 2, Scenario 1 row 44 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-024-02355-1/MediaObjects/11367_2024_2355_MOESM2_ESM.xlsx>`_.
