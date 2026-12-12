@@ -567933,6 +567933,51 @@
               ]
             ]
           }
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.1039/D2SE00096B (Roffeis et al., Table 2)",
+            "https://github.com/polca/premise/blob/7846c730499eee3d611ae760a8fc5275f92ce728/premise/data/additional_inventories/lci-PV-perovskite.xlsx (historical rows 135 and 177–180)",
+            "https://zenodo.org/records/24278693 (CLIC record 339, publication 4288, exact hydrogen row)",
+            "Exact native UVEK 2025 European cracking hydrogen reference"
+          ],
+          "exchange_match": {
+            "amount": 1.3166496634337839e-06,
+            "comment": "Hydrogen, liquid not available at EI3.10"
+          },
+          "foregrounds": [
+            {
+              "code": "0aca51ed1c95d8cfd50ff983bf96f000",
+              "identity": [
+                "PECVD of thin film layer, for perovskite",
+                "cell, perovskite, to sputter",
+                "DE",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The reviewed thin-film workbook amount of 46.5001236 kg equals the adjacent diborane-mixture volume stripped of its 2% uplift, multiplied by 0.08841 grams per litre, a gaseous hydrogen density. Roffeis Table 2 identifies hydrogen as the gas-mixture carrier and reports the corresponding rounded gas volume. An early Premise workbook used the liquid supplier also for a separate hydrogen row calculated explicitly with gas density. The liquid label is therefore insufficient evidence of liquefaction for this row. Preserve the archived hydrogen mass and use the native conventional European plant-gate gas, with no separate delivery or liquefaction. This does not cover production of the diborane or the separate deposition-stage hydrogen.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 137,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Hydrogen, cracking, APME, at plant",
+              "Hydrogen, cracking, APME, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "de5eaac322a41f0f511816f62f935a1e00164434d47b79bdc96e84dde17d3db4",
+            "metadata_sha256": "5540dda61c4eba2bea5d35e339b2adbf55670391ce8a4c24f08b6c0406a6671b",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The original 7N arsenic and synthetic diamond foreground inventories in Pallas et al., supplement S6, explicitly use European cracking-derived hydrogen per kilogram. CLIC copies link the hydrogen mass to the generic European market for low-pressure gas and carry older comments referring to liquid hydrogen. The native APME cracking hydrogen restores the study-specific supplier choice. The UVEK data vintage and waste modelling differ from the ecoinvent market, which combines several routes. Supplement S4 specifies the same cracking supplier for the hydrogen carrier in the MOVPE stage. Keep the separate gas demand.",

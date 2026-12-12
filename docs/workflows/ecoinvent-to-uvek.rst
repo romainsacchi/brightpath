@@ -19328,11 +19328,19 @@ about 1.4% for ozone depletion. The comparison uses the corrected
 dose on both sides and excludes the other hydrogen rows, direct releases
 and waste treatment.
 
-The smaller hydrogen row in the same inventory and the separate
-perovskite deposition row (343) still need their supply basis verified.
-The liquid-related notes alone do not establish what the plant buys
-or whether the inputs represent a carrier gas. The diborane mixture
-also needs its own active-mass basis review.
+The smaller hydrogen row in the thin-film inventory (339) also uses
+native plant-gate gaseous hydrogen. Its numerator, 46.5001236 kg,
+equals one tenth of the main hydrogen volume times 0.08841 g/L,
+near the gas density used elsewhere in the same workbook. That
+volume also matches the adjacent diborane mixture volume when divided
+by 1.02, and the same one-to-ten ratio appears in the study's rounded
+module inventory. The older workbook used the liquid supplier even for
+another row calculated explicitly with gas density. The scoped mapping
+keeps the recorded hydrogen mass and treats it as a gas-mixture input.
+The native supplier represents conventional European production at the
+plant gate. The diborane active-mass basis and separate deposition
+hydrogen row (343) remain open.
+`Historical Premise perovskite workbook, rows 135 and 177–180 <https://github.com/polca/premise/blob/7846c730499eee3d611ae760a8fc5275f92ce728/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 `Premise perovskite workbook, PV-perovskite rows 135, 178–180 and 337 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 
 The three indium tin oxide sputtering stages (340, 341 and 346) use
