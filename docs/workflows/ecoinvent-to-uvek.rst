@@ -37655,6 +37655,27 @@ generic landfill or source coefficients from ecoinvent.
 `Pangang ironworks environmental plan, Table 2-1 <https://www.pzhsteel.com.cn/Uploads/Huanjing/f730aa62bda24a229448ae0965f87a1d.pdf#page=37>`_,
 `Majiatian tailings monitoring and metal-mobility study <https://www.sciencedirect.com/science/article/pii/S0048969723036914>`_.
 
+The separately published Pangang concentrate inventory (5009) converts
+to UVEK 2025. It stops at ore concentration. Zhang's pellet and sinter
+workbook purchases, 0.9847 and 0.7066 kg per kilogram of product,
+point to a supplier that allocates burdens from ore mining and dressing
+together with titanium-slag smelting. The exact iron concentrate record
+includes smelting inputs such as pitch and petroleum coke. Reusing 5009
+would drop the allocated smelting stage and carry over a concentrate
+inventory with no explicit titanium coproduct allocation or grade.
+
+Gao's Table 1 distinguishes the main iron concentrate from the
+secondary iron concentrate recovered during titanium processing. Its
+ore-mining and first-separation electricity totals give about 0.088 kWh
+per kilogram of main iron concentrate before allocation to the other
+outputs. That value is a check on stage boundaries. It cannot be added
+to the separately allocated Liao inventory or used to quantify the full
+source supply. Both CLIC purchases stay open at their published masses.
+`Zhang et al., supporting workbook, inventory_chemical rows 188 and 243 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`Gao et al., Table 1 and Figure 2, concentrate and middlings <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Ecoinvent joint mine and slag operation documentation <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/24890>`_,
+`RAWCLIC vanadium workbook, PR3_V2O5_CN_PanSteel rows 9–19 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_.
+
 The same check rejects the proposed whole-market links for whey
 digestion, concrete, hard and soft fibreboard, medium-density board
 and particleboard effluent. The native candidates have sewer and plant

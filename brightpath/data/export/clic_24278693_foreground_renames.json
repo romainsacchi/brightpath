@@ -6827,6 +6827,67 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "vanadium-titanomagnetite mine operation and beneficiation",
+        "iron ore concentrate",
+        "CN",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The authors specify vanadium-bearing iron concentrate by kilogram for pelletising and sintering. The actual source allocates burdens from a common mining, dressing and titanium-slag smelting system to the iron concentrate. The separately published Pangang concentrate inventory stops at ore concentration, provides no titanium coproduct allocation, and does not establish a matching iron, vanadium or titanium grade. Its successful conversion is not evidence of equivalent supply. Preserve both recorded amounts and require a supported co-production boundary or a reviewed foreground model revision before linking these purchases.",
+      "links": [
+        {
+          "consumer_id": 1411,
+          "consumer_publication": 4477,
+          "exchange_index": 42,
+          "archived_database": null,
+          "archived_amount": 0.9847,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "76c19edecd2582605e51725653117dbe",
+            "identity": [
+              "vanadium pentoxide bearing iron pellet production",
+              "vanadium pentoxide bearing iron pellet",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "runtime_code_aliases": [
+            "clic-d838ac3dfcf3416eae29f833995fdf6b"
+          ]
+        },
+        {
+          "consumer_id": 1412,
+          "consumer_publication": 4478,
+          "exchange_index": 39,
+          "archived_database": null,
+          "archived_amount": 0.7066,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "d578495b3a0ad7397429e6603f048bab",
+            "identity": [
+              "vanadium pentoxide bearing iron sinter production",
+              "vanadium pentoxide bearing iron sinter",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "runtime_code_aliases": [
+            "clic-c9e0bc2dd6424232beb2191406462951"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical rows 188 and 243)",
+        "https://doi.org/10.1016/j.jclepro.2017.09.240 (Gao et al., Tables 1–2, separate mining and smelting stages)",
+        "https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/24890 (process documentation for the jointly produced commodities; exact 3.12 concentrate checked read-only)",
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel rows 9–19, mine and concentration only)",
+        "https://doi.org/10.3390/separations10110574 (Panxi concentrate grades and variable mineralogy)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for refractory spent pot liner from Al electrolysis",
         "refractory spent pot liner from Al electrolysis",
         "RER",
