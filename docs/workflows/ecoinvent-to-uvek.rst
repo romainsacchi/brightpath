@@ -2717,6 +2717,37 @@ the separate metal recovery and electronics treatment.
 `Thonemann et al., GENESIS 2050 PEMFC-bat and SOFC-bat base workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2050>`_,
 `Published CLIC archive, records 4299 and 4313 <https://zenodo.org/records/24278693>`_.
 
+The same powerplants use an economically scaled lithium-ion treatment
+proxy for lithium recovery. The workbooks start with 1,293.98 kg of
+separated lithium–air concentrate per pack and charge 167.06 kg of
+the treatment proxy after applying a 12.91% allocation factor. The
+two pack multipliers reproduce the archived treatment quantities
+of 1,113.70 and 1,128.55 kg. The foreground already includes pack
+dismantling, mechanical separation, copper-smelter treatment of the
+separate aluminium and copper fraction, and landfill for the unrecovered
+residue. The archive gives the lithium substitution credit a fixed zero.
+The published Fraunhofer pilot covers lithium extraction from separated
+lithium-ion powder. It reports 2.7% lithium in the supplier's powder
+and 2.8% in a second supplier sample. The GENESIS engineering workbooks assume
+about 40% lithium in the separated lithium–air concentrate. The pilot
+supports the process boundary, with a different feed and product grade.
+The UVEK approval remains open pending a compatible balance for the
+downstream recovery step and evidence for expressing its burden on the
+published treatment basis.
+`GENESIS assembled workbooks, battery EoL Li-ion rows 81–124 and PP processes row 19 <https://doi.org/10.5281/zenodo.8250228>`_,
+`GENESIS battery engineering workbooks, EoL rows 224–234 and 226–236 <https://doi.org/10.5281/zenodo.8155003>`_,
+`Hansel et al., pilot feed composition, Table 1 <https://doi.org/10.1021/acssusresmgt.5c00663>`_.
+
+The two 2040 hybrid powerplants (4275 and 4282) use the same allocation
+factor for separated lithium–sulfur concentrate. Their workbooks charge
+189.19 kg of the proxy per pack for 1,465.44 kg of concentrate. The
+pack multipliers reproduce the archived 1,681.70 and 1,664.88 kg.
+Those uses need a balance that also accounts for the sulfur-bearing
+feed. The four powerplants are the direct uses of this exact supplier
+in the published archive.
+`GENESIS 2040 GT-bat and PEMFC-bat assembled workbooks, battery end-of-life row 121 <https://doi.org/10.5281/zenodo.8250228>`_,
+`Published CLIC archive, four hybrid powerplants <https://zenodo.org/records/24278693>`_.
+
 The published GENESIS revision withdraws 64 aluminium recycling demands
 and lithium credits across 24 inventories under its cut-off convention.
 The archive retains the rows at zero for traceability. During UVEK
