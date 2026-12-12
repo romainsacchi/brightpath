@@ -17663,6 +17663,7 @@ def test_clic_five_kw_inverter_restores_paperboard_grades_and_incineration():
         pytest.param("bp-f56e520f8027fe9a", "3.9", 0, id="napba-hydrogen-cyanide"),
         pytest.param("bp-f56e520f8027fe9a", "3.9", 1, id="methyl-viologen-hydrogen-cyanide"),
         pytest.param("bp-abc1d07ff55a5bbe", "3.9", 5, id="napba-average-wastewater"),
+        pytest.param("bp-6e3f61d03dd09ea6", "3.10", 9, id="perovskite-spent-solvent-treatment"),
         pytest.param("bp-5df95a4dc7805fe3", "3.10", 0, id="zhangjiagang-active-peroxide"),
     ],
 )

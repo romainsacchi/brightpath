@@ -32943,6 +32943,22 @@ per mass of dust, and a documented fate for collected liquid and any
 uncollected releases.
 `US EPA, Chaparral proposed rule, sections III.C–E and Table 2 <https://www.govinfo.gov/content/pkg/FR-1999-08-24/html/99-21941.htm>`_.
 
+Measurements before the bag filters at two German commercial steel
+furnaces give 184–393 mg of arsenic per kilogram of airborne dust
+when the arsenic and dust concentrations are divided on the same gas
+volume basis. Those values extend above the 31–75 mg/kg in the US
+solid samples. They do not give the concentration in the collected
+waste or the fraction that reaches receiving water. A separate
+Spanish baghouse sample released less than 0.05 mg of arsenic and
+about 1.97 mg of total chromium per kilogram in a batch leaching test,
+while releasing about 5,484 mg of lead. The cement-bound samples
+released much less lead under their monolith test. Total chromium
+in either test does not establish chromium VI. These measurements
+constrain plausible scenarios but cannot supply long-term landfill
+emissions or justify changing just the arsenic coefficient.
+`German Environment Agency, electric steelmaking report, Table 3-3 <https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/2488.pdf#page=32>`_,
+`Ledesma et al., Spanish furnace dust and monolith tests, Tables 4 and 7 <https://doi.org/10.3390/app11209525>`_.
+
 The mixed-plastics cut-off stock maps to an empty native recycling
 reference. Neither record models recycling operations or avoided
 virgin plastic. The review does not extend that approval to mixed
@@ -34673,6 +34689,19 @@ wastewater or cooling water, or to other users of the same market.
 `Premise perovskite workbook, row 254 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
 `Roffeis et al., section 2.2.1 <https://doi.org/10.1039/D2SE00096B>`_,
 `CLIC perovskite record 342 <https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/>`_.
+
+The same deposition record disposes of 0.045482 kg of spent solvent
+mixture per archived reference. The pinned workbook gives the same
+mass and records wastewater and other hazardous waste separately.
+The European market sends both treatment branches to hazardous
+waste incineration. The scoped medium-confidence match reuses the
+Swiss wet solvent-mixture incinerator, with its own residue handling
+and energy recovery. It starts at the plant. Collection in the source
+market contributes 0.17% of its climate score and 6.57% of its land-use
+score. The native treatment's score per kilogram is about 0.4% lower
+for climate and 7.6% higher for land use. The conversion retains the
+recorded waste mass and the separate waste services.
+`Premise perovskite workbook, PV-perovskite rows 292, 301 and 320 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 
 The wafer-cleaning workbook divides the hydrogen fluoride and its
 paired ultrapure water by the same throughput. Its acid numerator is
