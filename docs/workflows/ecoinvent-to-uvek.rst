@@ -37513,9 +37513,24 @@ about 1.45 m³ of logs, 72 kg of dry urea-formaldehyde resin and 141 kWh
 of electricity. Its resin and fuel mix differ from the European UVEK
 average board, which also uses sawmill residues. UVEK has matching
 references for the resin, paraffin and Brazilian electricity. The
-native eucalyptus supply is Thai wood delivered to the forest road.
-A plant-gate helper still needs a supported log haul and a consistent
-account of the mill's wood residues and emissions.
+plant-gate helper uses the published road freight and mill emissions,
+with the entire production burden assigned to the board. Surplus bark
+and chips leave for reuse, with no displacement credit. The helper uses
+native Thai harvesting inputs with the Brazilian plantation yield and
+dry-mass carbon uptake. It makes no claim about the mine's actual
+suppliers or the type of wood named in the earlier study.
+
+The helper keeps the native Brazilian generation mix and grid losses.
+Its direct reservoir branch uses 25 litres of water evaporation per
+kWh, as documented in the source report and present in the UVEK 2026
+reimport. UVEK 2025 recorded 25 cubic metres for that same branch. The
+helper represents the documented quantity in both releases. In the
+supplier-only EF 3.1 comparison, the helper scores about 27% lower
+for climate change and land use and 25% higher for water use than
+the original supplier. The archived purchase volume stays unchanged.
+The approval applies to the exact wood purchase in CLIC 4982.
+`González-García et al., Table 1 and section 2.1.2 <https://doi.org/10.1016/j.resconrec.2019.104434>`_,
+`Flury and Frischknecht, Brazilian reservoir evaporation, section 6.2 <https://esu-services.ch/fileadmin/download/publicLCI/flury-2012-hydroelectric-power-generation.pdf#page=46>`_.
 
 The separate 24.57 kg of discarded wood is equivalent to about 26
 tonnes per cubic metre of purchased wood. The same discrepancy exists

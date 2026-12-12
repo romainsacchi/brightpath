@@ -5786,6 +5786,30 @@ def test_shandong_magnesia_ball_helper_keeps_the_finished_pellet_mass():
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_tungsten_particleboard_helper_preserves_the_reviewed_purchase():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-4de392911b94b1ac"]
+    (scope,) = audit.reviewed_recipe_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    purchase = {**source, "type": "technosphere", "amount": 0.0009414893617021277}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    original = audit.document([dataset], context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and original.data == [dataset]
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == scope["recipe_id"]
+    assert audit._identity(converted["exchanges"][1]) == audit._identity(helper)
+    assert converted["exchanges"][1]["amount"] == purchase["amount"]
+    altered = {**dataset, "exchanges": [production, {**purchase, "amount": purchase["amount"] * 2}]}
+    outside = audit.document([altered], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_genesis_thiosulfate_helper_preserves_the_dry_purchase_only():
     decision = audit.load_uvek_quality_review()["decisions"]["bp-5484396eb5e79c5d"]
     (scope,) = audit.reviewed_recipe_alternatives(decision)

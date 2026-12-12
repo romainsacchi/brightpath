@@ -220570,6 +220570,8 @@
       }
     },
     "bp-4de392911b94b1ac": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for sawlog and veneer log, eucalyptus, with bark, green, measured as green volume under bark","sawlog and veneer log, eucalyptus, with bark, green, measured as green volume under bark","RoW","cubic meter"],"inventory_sha256": "03fb19709462bb2f98e9c11d9353cb078781c30fc46312732584c19ef49d6cc6","metadata_sha256": "dca61acc593e2a4919668ac3e820a497c36d5c8dbf1d9b06dd53cc1193651856","reference_outputs": [[1.0,true]],"role": "source"
         },
@@ -220604,9 +220606,12 @@
         {"exchange_counts": {"production": 1,"technosphere": 12},"identity": ["Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","Wood chips, production mix, wet, measured as dry mass, at forest road & at sawmill","RER","kilogram"],"inventory_sha256": "51a968d9c39b15d3501e88519fb24743be8461a960c759eedaea72142d1ad93b","metadata_sha256": "5987327d81d6aba95727ecb1c50cf63962da9ef2ced5e27f326a72a35dcef603","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "specified virgin eucalyptus board replaced by average wood and glue",
-      "fingerprint": "63cd8cde7796b30c70590577317a7e5f2cdcbd50da25012faf6f08083448b033",
+      "fingerprint": "c64f6ad350d9315fca1768658b4201f9166cb909eec4c88312ce244bc338fea0",
+      "recipe_alternative": [
+        {"evidence":["https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27 (Furberg et al., Table S18, wood)","https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN, row 12, uncoated particleboard)","https://zenodo.org/records/24278693 (record 4982, publication 7183, exchange 3)","https://doi.org/10.1007/s11367-013-0583-3 (Silva et al., surveyed Brazilian eucalyptus particleboard mills)","https://sites.usp.br/constrambi/wp-content/uploads/sites/98/2016/03/Non-conventional-Building-Materials_ebook.pdf#page=165 (Table 3, measured panel/feedstock basis and industrial inventory)","https://doi.org/10.1016/j.resconrec.2019.104434 (Table 1 and section 2.1.2, combined truck freight, forestry productivity and residue handling)"],"exchange_match":{"amount":0.0009414893617021277,"comment":null},"fingerprint":"2cd37d002c3691e617cdf1dc844ea4b75767d585fa893b1b64444ff66f87b2d1","foregrounds":[{"code":"rawclic-reviewed-0658","identity":["mining and concentration of tungsten, concentrate","tungsten concentrate","CN","kilogram"]}],"reason":"Keep the exact archived volume of the uncoated virgin-wood board used as a wood proxy in the Chinese tungsten workbook. Use the surveyed Brazilian plantation-eucalyptus board process to represent the declared product at the plant gate. This does not identify the actual wood grade or supplier in the tungsten study. The separate waste-wood quantity remains under review.","recipe_id":"clic-eucalyptus-particleboard-plant-gate","runtime_foreground_codes":{"clic-484dd0215b47427b8fc03cd8fbdb9b28":"rawclic-reviewed-0658"}}
+      ],
       "reason": "The source selects particleboard made from plantation eucalyptus for indoor use. The European native inventory models average feedstocks, including sawmill streams, and a broader resin mix. It does not preserve the specified virgin eucalyptus supply.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 20,"production": 1,"technosphere": 65},"identity": ["particleboard production, uncoated, from virgin wood","particleboard, uncoated","RoW","cubic meter"],"inventory_sha256": "879401535d9d27c92ce6ff5967abd6e94178dc56c8844a92f7cdbd3781f3ce1a","metadata_sha256": "b27b9f1588a9cb6004a80b1e8175b44d8059e591e72651e18c4bf12b75850fdf","reference_outputs": [[1.0,true]]
