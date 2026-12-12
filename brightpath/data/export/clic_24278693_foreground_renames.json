@@ -23197,6 +23197,55 @@
   "inactive_background_supplier_reviews": [
     {
       "archived_identity": [
+        "market for indium",
+        "indium",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 1e-05,
+      "basis": "The original SHIFT6m exchange cites Manhart et al. Table 3-1 reports 0.01 g of indium as the material content of a generic smartphone display. It does not give a separate metallic-indium purchase. The exact retained ITO sputtering service already includes indium in its target and powder supply. Omit this separate quantity only when the reviewed sputtering exchange is present. Keep the archived sputtering volume. The contents, yield and location of the actual screen are unverified.",
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP: Manufacturing of Display, original exchanges 6 and 19)",
+        "https://www.greenpeace.de/publikationen/20161109_oeko_resource_efficency_final_full-report.pdf#page=11 (Manhart et al., Table 3-1, generic display content per device)",
+        "UVEK 2025 Sputtering, ITO, for LCD, RER, uses indium through the native ITO sintered target and powder.",
+        "https://zenodo.org/records/24278693 (CLIC 4051, publication 6252, exchanges 18 and 14)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4051,
+          "consumer_publication": 6252,
+          "exchange_index": 18,
+          "runtime_owner": {
+            "code": "22d01758aa685882a25bb6f6d3b27062",
+            "identity": [
+              "display production",
+              "display, counted component",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: proxy. Source provider: market for indium | indium | GLO; target ecoinvent 3.12: market for indium | indium | GLO. Unit factor 0.001.",
+          "runtime_code_aliases": [
+            "clic-c3946796caff431b9dcafd82ff994c84"
+          ],
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "market for sputtering, indium tin oxide, for liquid crystal display",
+              "sputtering, indium tin oxide, for liquid crystal display",
+              "GLO",
+              "cubic meter"
+            ],
+            "archived_database": "ecoinvent-3.12-cutoff",
+            "archived_amount": 8.02e-08,
+            "archived_comment": "Mapping disposition: exact. Source provider: market for sputtering, indium tin oxide, for liquid crystal display | sputtering, indium tin oxide, for liquid crystal display | GLO; target ecoinvent 3.12: market for sputtering, indium tin oxide, for liquid crystal display | sputtering, indium tin oxide, for liquid crystal display | GLO."
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for aluminium oxide, metallurgical",
         "aluminium oxide, metallurgical",
         "RoW",

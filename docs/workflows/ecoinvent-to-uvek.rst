@@ -19655,6 +19655,16 @@ The complete handset weighs 199 grams.
 `Compound Interest, display glass and coating <https://www.compoundchem.com/wp-content/uploads/2014/02/Elements-of-a-Smartphone.pdf>`_,
 `SHIFT6m handset specification <https://shop.shift.eco/shift6m>`_.
 
+The separate 10 mg indium input comes from a generic estimate of
+finished display content. The existing sputtering service already
+accounts for indium through its target and powder supply. BrightPath
+omits the separate indium input only when that exact sputtering
+exchange is present, and keeps the recorded deposition volume.
+The one-kilogram electronic-grade silicon entry remains open. The
+reference describes both silicon dioxide in glass and silicon in
+electronics, without specifying a silicon purchase for this display.
+`Manhart et al., Table 3-1 <https://www.greenpeace.de/publikationen/20161109_oeko_resource_efficency_final_full-report.pdf#page=11>`_.
+
 The SHIFT6m assembly and OLED inventories reuse two native UVEK
 references from the same historical EPA display study as the original
 suppliers. The two fabrication inputs use LCD module assembly, not a
