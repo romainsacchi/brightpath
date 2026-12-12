@@ -4030,6 +4030,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         3971,
         3972,
         3973,
+        4051,
         4063,
         4064,
         4065,
@@ -4100,7 +4101,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 251
+    assert len(reviews) == 252
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4125,6 +4126,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
                 "type": "technosphere",
                 "amount": required["archived_amount"],
                 "comment": required["archived_comment"],
+                "database": required["archived_database"],
             }
             for changed_purchase in (
                 {**exchange, "amount": -exchange["amount"]},
@@ -4137,10 +4139,11 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
             assert not prepare_clic_foregrounds([changed], source)
             changed = {**dataset, "exchanges": [exchange, {**storage, "input": ("__clic__", "wrong-owner")}]}
             assert not prepare_clic_foregrounds([changed], source)
-            linked_storage = {**storage, "input": tuple(required["archived_input_aliases"][0])}
-            linked = {**dataset, "exchanges": [exchange, linked_storage]}
-            assert prepare_clic_foregrounds([linked], source)
-            assert linked["exchanges"] == [linked_storage]
+            for alias in required.get("archived_input_aliases", ()):
+                linked_storage = {**storage, "input": tuple(alias)}
+                linked = {**dataset, "exchanges": [exchange, linked_storage]}
+                assert prepare_clic_foregrounds([linked], source)
+                assert linked["exchanges"] == [linked_storage]
             required_exchanges = [storage]
             dataset["exchanges"] = [exchange, *required_exchanges]
         other = {**dataset, "code": "another-dataset"}
@@ -4546,7 +4549,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
 @pytest.mark.parametrize(
     "consumer_id, publication, exchange_indices, reasons",
     [
-        (4051, 6252, [1, 12], ["one kilogram of aluminium oxide", "impact result, not an inventory flow"]),
+        (4051, 6252, [1], ["one kilogram of aluminium oxide"]),
         (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
         (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1373, 4465, [8], ["combined alkalization stream"]),

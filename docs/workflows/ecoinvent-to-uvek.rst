@@ -19673,15 +19673,15 @@ display's other supplier gaps are unchanged.
 `SHIFT6m original fabrication inventory, exchange 9 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
 `Gupta et al., analysis of elemental composition <https://www.sciencedirect.com/science/article/pii/S2213343720309520>`__.
 
-The original display file also lists 3.5 kg of liquid carbon dioxide
-and cites Ercan et al. The cited 3.5 kg is a climate impact in
-CO₂-equivalent for making a Sony display, not a purchased material
-or a measured direct emission. The conversion blocks this specific
-exchange rather than treating it as liquid gas or adding it to the
-separate fabrication model as a direct emission. The other display
-processes and quantities are unchanged.
-`SHIFT6m original fabrication inventory, exchange 21 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
-`Ercan et al., section V.B and Figure 3 <https://www.ericsson.com/4ac666/assets/local/reports-papers/research-papers/life-cycle-assessment-of-a-smartphone.pdf#page=5>`__.
+The original display file lists 3.5 kg of liquid carbon dioxide and
+cites Ercan et al. The cited amount is the climate impact of making
+a Sony display. BrightPath omits this exchange only when the exact
+separate LCD assembly input is present. It keeps the glass, sputtering,
+electricity and other fabrication inputs at their archived amounts.
+The liquid CO₂ correction clears one exchange. The unusually large
+display material and electricity quantities still need review.
+`SHIFT6m original fabrication inventory, exchanges 14 and 21 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
+`Ercan et al., section V.B and Figure 3 <https://www.ericsson.com/4ac666/assets/local/reports-papers/research-papers/life-cycle-assessment-of-a-smartphone.pdf#page=6>`__.
 
 The finished-glass freight omitted by the plant-gate substitution
 accounts for less than 3.6% of the source supplier scores in all 16
