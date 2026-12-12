@@ -32215,6 +32215,36 @@ The narrower foreground approvals are unchanged.
 `NOAA monomer registry entry <https://cameochemicals.noaa.gov/report?key=CH1580>`_,
 `NIST polymer registry entry <https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE>`_.
 
+For the monomer needed by the aircraft fuel-cell inventories (4283 and
+4301), the Fujian Sannong plant reports both actual production and
+feedstock purchases for 2019–2022. The four annual balances give
+1.883–1.909 kg of chlorodifluoromethane and 29–38 g of active sodium
+hydroxide per kilogram of monomer. The reported dilute hydrochloric
+acid contains 0.408–0.593 kg of active acid per kilogram of monomer.
+That is below the 0.729 kg released by the ideal reaction. The figures
+describe recovered acid, so a helper cannot assume all acid is sold
+or enter the difference as an air emission. The Zhejiang Juhua design
+calls for 1.760 kg of chlorodifluoromethane per kilogram of monomer
+and keeps the monomer on site for polymerisation and other products.
+These sources support the material and the monomer production boundary.
+The Feiyuan assessment gives a separate balance for the TFE unit,
+including 1.824 kg of chlorodifluoromethane and 2.287 kg of process
+steam per kilogram of monomer. It distinguishes acid recovery, an
+onsite incinerator and wastewater pretreatment. The gas and fluorinated
+residue sent to the incinerator are treatment inputs, not stack
+releases. The table leaves the wastewater quantity blank, and the
+listed inputs differ from its printed total by two tonnes per year.
+The Feiyuan balance is a candidate basis for a standalone monomer
+helper if the compression and refrigeration power, incinerator
+burdens and wastewater can be assigned to the same production basis.
+The reported Sannong reagent balance still needs matching utilities,
+the waste and release balance, and a decision on how to account for
+the recovered acid. Do not include polymerisation or fold the separate
+PTFE-stage releases in the aircraft workbooks into a monomer purchase.
+`Fujian Sannong, environmental assessment, Table 2.1-3 <https://oss.fjhb.org/202408/01/153229/4731/02%E4%B8%89%E5%86%9C%E6%B0%9F%E7%B2%BE%E7%BB%86%E5%8C%96%E5%AD%A6%E5%93%81%E4%BA%8C%E6%9C%9F%E6%8A%80%E6%94%B9%EF%BC%88%E6%8A%A5%E6%89%B9%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%8901.pdf#page=56>`_,
+`Zhejiang Juhua, environmental assessment, Table 9.5-1 <https://www.zjshjkj.com/uploadfile/upfiles/202006081040195edda513ab0b3.pdf#page=192>`_,
+`Zibo Feiyuan, environmental assessment, Figure 3.3-1 and Tables 3.3-4 and 3.3-5 <https://epb.zibo.gov.cn/uploads/soft/170412/22-1F41210515I30.pdf#page=98>`_.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
