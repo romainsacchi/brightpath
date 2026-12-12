@@ -7314,6 +7314,46 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for electronic component, passive, unspecified",
+        "electronic component, passive, unspecified",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "A100 workbook row 596 purchases one metal-body quartz oscillator. A comparable metal-lid oscillator contains both a quartz resonator and an active die, so the passive-component mapping does not cover the finished oscillator. Published factory data can screen the electricity and nitrogen for shared resonator stages. The comparability of the ceramic housing, tungsten metallization and active oscillator assembly and test still needs review. Keep the exact 1 g purchase and the separate board solder and electricity in rows 597 and 598.",
+      "links": [
+        {
+          "consumer_id": 4242,
+          "consumer_publication": 6443,
+          "exchange_index": 98,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 0.00100000005,
+          "archived_comment": "Source UPR row 596; source type MC; source module 'Metal body quartz oscillator;  CN'; cached amount 1 Item(s). Unspecified passive-component proxy; source parameter is 0.00100000005 kg/item.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "194c4d08271d5b5e85a16475c060e4a4",
+            "identity": [
+              "graphics processing unit production, NVIDIA A100, 40 GB, SXM",
+              "graphics processing unit, NVIDIA A100, 40 GB, SXM, at factory gate",
+              "TW",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-a2e998e70ce044d2ac6859f948621923"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm (UPR 596–598)",
+        "https://www.microcrystal.com/fileadmin/Media/Products/MHzClockOSC/App.Manual/MCSO_App-Manual.pdf#page=14 (section 5.1, J/L metal-lid options)",
+        "https://www.tdetlab.com/uploads/publications/agF2fn5gimhtijnpqv1DiIw7o2X4oF4lMvSn7mmq.pdf (Figure 2 and Table 1, Kyocera Thai crystal units)",
+        "https://doi.org/10.1007/s11367-018-1491-3 (section 5.1, comparable ceramic forming and firing only)",
+        "https://www.uni-crystal.com/manufacturing/ (active oscillator manufacturing and test sequence)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for silicon, electronics grade",
         "silicon, electronics grade",
         "GLO",

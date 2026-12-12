@@ -23273,10 +23273,24 @@ UPR row 596 is one metal-bodied quartz oscillator of about 1 g. The
 exact UVEK catalog has no oscillator reference. A public parts declaration
 for a different 0.82 g metal-lid oscillator lists the quartz resonator,
 an active silicon die, an alumina housing and a metal lid. The
-declaration supports a material screen. The purchase remains open
-pending evidence for component manufacture.
-`A100 workbook, UPR row 596 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
-`Micro Crystal, MCSO material declaration, option 2 <https://www.microcrystal.com/fileadmin/Media/Products/MHzClockOSC/App.Manual/MCSO_App-Manual.pdf#page=14>`_.
+declaration supports a material screen. Using 2017 data from Kyocera's
+Thai factory gives 0.0565 kWh and 0.0422 m³ of nitrogen per surface-mount
+crystal unit when all reported factory utilities are assigned to the
+63.062 million annual units. These are provisional estimates for the
+shared crystal processing and sealing stages. The factory bought the
+quartz plates and packages separately, and the study covers passive
+crystal units. Published estimates for ceramic substrates and chip
+assembly add about 0.018 kWh per part in a sensitivity case. Their
+different housing geometry and assembly routes limit transfer to this
+oscillator. The purchase stays open while the housing, tungsten
+metallization, and final active oscillator assembly and testing remain
+unverified. The restriction applies only to this archived exchange. The
+board solder and electricity in UPR rows 597 and 598 stay separate.
+`A100 workbook, UPR rows 596–598 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`_,
+`Micro Crystal, MCSO material declaration, option 2 <https://www.microcrystal.com/fileadmin/Media/Products/MHzClockOSC/App.Manual/MCSO_App-Manual.pdf#page=14>`_,
+`Kyocera Thai quartz crystal unit factory study, Figure 2 and Table 1 <https://www.tdetlab.com/uploads/publications/agF2fn5gimhtijnpqv1DiIw7o2X4oF4lMvSn7mmq.pdf>`_,
+`Manufacture of ceramic substrates, section 5.1 <https://doi.org/10.1007/s11367-018-1491-3>`_,
+`Powering Silicon, appendix B.6, chip assembly and test <https://download.se.com/files?p_Doc_Ref=TLA_SERI_Powering_Silicon#page=32>`_.
 
 The A100 main circuit board uses the native bare lead-free surface-mount
 board at the original area of 105 cm². This covers board fabrication,

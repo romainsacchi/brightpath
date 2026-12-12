@@ -4770,7 +4770,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (3972, 6173, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
         (3973, 6174, [2, 3], ["not a separated mineral residue", "not an isolated combustible fraction"]),
         (4101, 6302, [47], ["strontium carbonate"]),
-        (4242, 6443, [209], ["elemental strontium basis"]),
+        (4242, 6443, [98, 209], ["metal-body quartz oscillator", "elemental strontium basis"]),
         (4370, 6571, [3], ["magnesium fluoride"]),
         (4373, 6574, [3], ["supply of recovered material"]),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
