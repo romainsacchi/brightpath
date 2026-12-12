@@ -20546,20 +20546,44 @@ the regional tables exactly. Those tables say only ``Iron``, so the
 quantity is traceable but the physical form is not. The A100 pellet
 approval does not carry over to these purchases.
 
+The CSIRO gold flowsheet lists steel grinding media and steel wool
+at different steps. Either is a plausible use of ferrous material,
+but that flowsheet cannot identify the input in the regional balances.
+At the recorded dose, a comparison of native ore pellets, cast iron and
+low-alloy steel changes climate by 2.7–3.7% across the gold and silver
+inventories and changes some human-toxicity scores by up to 68%. The
+comparison covers the matched positive background inputs and excludes
+direct releases and co-product credits. The form of the purchased iron
+needs confirmation before applying a supplier to these three records.
+`CSIRO gold process flowsheet, slide 31 <https://www.engineersaustralia.org.au/sites/default/files/resource-files/2017-01/quantifying_the_environmental_impacts_of_materials_and_processes.pdf#page=31>`_.
+
 Two other inventories use the same pellet market but need separate
 material checks. The Chinese tungsten concentrate study reports iron
-and steel separately without specifying the form of the iron. The
-worldwide nickel matte record gives 0.007793 kg of iron pellets per
+and steel separately without specifying the form of the iron. The same
+reported balance has 64 kg of waste iron per kg of carbide, compared with
+1.03 kg of iron and steel combined. The two inputs cannot account for the
+waste on that basis. The industry beneficiation
+guide describes the removal of iron-bearing minerals from ore, which
+could account for an additional waste stream. The source does not
+identify the waste as that mineral stream. The purchase and waste links
+therefore need separate evidence.
+
+The worldwide nickel matte record gives 0.007793 kg of iron pellets per
 kilogram. The BAT4EVER Canadian case cites the same Nickel Institute
 study and gives a dry wood-pellet input. Multiplying that wood-pellet
 dose by 0.9975 exactly reproduces the worldwide iron-pellet dose, a
 factor also found in twelve other inputs. The scenarios differ in
-other material labels as well, so this is a likely label issue to
-check, not sufficient evidence to switch the global row to wood.
-Both links stay open. The separate steel and scrap inputs are unchanged.
+other material labels as well. The Nickel Institute's public summary
+reports final nickel sulphate scores and omits the matte input
+breakdown. A comparison using native pellet suppliers changes the
+matched positive background climate score by less than 0.01% and land
+use by 7.3% if wood replaces ore pellets. The tungsten and nickel
+purchase links stay open.
 `Furberg et al., supplemental comparison of tungsten inventories <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27>`_,
+`International Tungsten Industry Association, beneficiation flow and magnetic separation <https://www.itia.info/wp-content/uploads/2024/10/2024_Mining_Part_2.pdf#page=16>`_,
 `RAWCLIC nickel workbook, PR11 rows 114–115 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
-`BAT4EVER nickel workbook, 0.Ni row 226 <https://zenodo.org/records/12724733>`_.
+`BAT4EVER nickel workbook, 0.Ni row 226 <https://zenodo.org/records/12724733>`_,
+`Nickel Institute 2021 nickel sulphate summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_.
 
 The same three inventories reuse native European plant-gate sodium
 cyanide and liquid sulfuric acid for the positive reagent purchases.
