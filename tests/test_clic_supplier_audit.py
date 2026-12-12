@@ -6383,6 +6383,41 @@ def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(co
     ) == ("outside_foreground_scope", rule_id)
 
 
+def test_perovskite_module_reuses_the_converter_only_for_the_reviewed_positive_demand():
+    owner = {
+        "name": "perovskite photovoltaic module assembly",
+        "reference product": "perovskite photovoltaic module",
+        "location": "DE",
+        "unit": "square meter",
+        "code": "clic-8d92ca73d89e478dab221498da57154e",
+    }
+    purchase = {
+        "name": "market for metal part of electronics scrap, in copper, anode",
+        "reference product": "metal part of electronics scrap, in copper, anode",
+        "location": "GLO",
+        "unit": "kilogram",
+        "type": "technosphere",
+        "amount": 0.005170223902650611,
+    }
+    inventory = {**owner, "exchanges": [{**owner, "amount": 1, "type": "production"}, purchase]}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([inventory], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    (converted,) = result.value.data
+    supplies = [exchange for exchange in converted["exchanges"] if exchange["type"] == "technosphere"]
+    converter = "Metal values from electric waste, in blister-copper, at converter"
+    assert {audit._identity(exchange) for exchange in supplies} == {(converter, converter, "SE", "kilogram")}
+    assert sum(exchange["amount"] for exchange in supplies) == pytest.approx(purchase["amount"])
+    assert document.data == [inventory]
+
+    negative = {**purchase, "amount": -purchase["amount"]}
+    outside = audit.document([{**inventory, "exchanges": [inventory["exchanges"][0], negative]}], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_shandong_sinter_anthracite_uses_the_delivered_coal_mix_for_the_reviewed_purchase():
     from brightpath.background.clic_preparation import reviewed_exchange_edits
 
@@ -6416,9 +6451,10 @@ def test_shandong_sinter_anthracite_uses_the_delivered_coal_mix_for_the_reviewed
     decisions = audit.load_uvek_quality_review()["decisions"]
     rule_id = "bp-0d8a6f1f99941aa5"
     args = resource, candidates, decisions, set()
-    assert audit.screen_uvek_supplier(
-        *args, foreground={**owner, "exchanges": [corrected]}, exchange=corrected
-    ) == ("keep", rule_id)
+    assert audit.screen_uvek_supplier(*args, foreground={**owner, "exchanges": [corrected]}, exchange=corrected) == (
+        "keep",
+        rule_id,
+    )
     different = {**corrected, "amount": archived["amount"] * 2}
     assert audit.screen_uvek_supplier(*args, foreground={**owner, "exchanges": [different]}, exchange=different) == (
         audit.OUTSIDE_FOREGROUND_SCOPE,

@@ -19461,10 +19461,25 @@ trim, paper lining and packaging to native UVEK foam. It keeps the
 archived tape mass, uses German electricity for finishing and stops
 before site delivery. The trim and finishing inputs are engineering
 estimates, not measurements from the original supplier. It does not
-map any uncured glue. The separate electronics scrap and
-copper-intermediate links remain open.
+map any uncured glue.
 `ÖKOBAUDAT, elastomer joint tape, technology description <https://www.oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?lang=en&uuid=83cf5d3d-0567-4493-894f-df30ff71e375&version=20.19.120>`_.
 `Published CLIC archive, records 347 and 350 <https://zenodo.org/records/24278693>`_.
+
+Module assembly records 5.17 g of a positive copper intermediate and
+5.17 g of negative raw electronics scrap per square metre. The
+positive link now uses the native Swedish blister-copper converter for
+both regional branches, preserving their combined mass. Both original
+suppliers represent secondary conversion before electrolytic refining.
+The native supplier uses its own electricity, slag and allocation
+assumptions and omits the original incoming scrap logistics. For that
+positive demand alone, the native climate score is about 17% lower
+and water use is about 6.6 times higher. The negative exchange stays
+open. The original converter takes more raw scrap than this separate
+exchange returns. The pair therefore still carries upstream freight.
+The study does not establish the destination of the returned scrap.
+`CLIC perovskite module assembly, version 1.0.0 <https://clic.psi.ch/datasets/perovskite-photovoltaic-module-assembly/versions/1.0.0/>`_,
+`Roffeis et al., section 2.2 and Figure 4 <https://doi.org/10.1039/D2SE00096B>`_,
+`Boliden Rönnskär, secondary copper conversion <https://www.boliden.com/operations/smelters/boliden-ronnskar/>`_.
 
 The European-energy SHIFT6m logic chip (4108) restores the naphtha
 fraction named in its source annotation. UVEK's native fraction 8
