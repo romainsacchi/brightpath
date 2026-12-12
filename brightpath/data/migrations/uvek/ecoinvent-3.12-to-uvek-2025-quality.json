@@ -390404,14 +390404,19 @@
       }
     },
     "bp-8c61b912c6a8bfc0": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 24,"production": 1,"technosphere": 4},"identity": ["Natural gas, burned in industrial furnace 1MWth","Natural gas, burned in industrial furnace 1MWth","CH","megajoule"],"inventory_sha256": "1e40b730a2c3774c92a1ebd7958e8d302ead67fc20409adfc9cd5d542fcf61b5","metadata_sha256": "690b417e59c6b850fb08b5e94e1ebcc5bda788ef6bd202ef8862511493d1d86a","reference_outputs": [[1.0,true]],"role": "target"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "useful heat fuel and delivery",
-      "fingerprint": "a348a453bc6e29b190ebdded202b5a913e35de628845ce091ba45016d18aa3cf",
-      "reason": "The source supplies industrial heat from coal coke. The UVEK furnace burns natural gas. The link changes the specified fuel and its combustion system.",
+      "fingerprint": "d15297cbfe881f8b2989a6a3bc57958f5b1178217dd34c086f7a817e918838ea",
+      "native_alternative": [
+        {"evidence":["https://clic.psi.ch/datasets/vanadium-bearing-magnetite-production/versions/1.0.0/ (surplus blast-furnace gas, explicit coal-coke heat credit)","https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx (Zhang et al., inventory_chemical row 169, useful heat output)","https://zenodo.org/records/24278693 (CLIC record 1414, publication 4479, exchange 19)","https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25 (Figure 2.1, coke supply, combustion and useful heat output)"],"exchange_match":{"amount":-4.6225,"comment":null},"foregrounds":[{"code":"c386527019c626050984a9ea37a9bcab","identity":["vanadium bearing magnetite production","vanadium bearing magnetite","CN","kilogram"]}],"reason":"CLIC record 1414 explicitly credits useful heat displaced by surplus blast-furnace gas. It names coal-coke industrial furnace heat as the displaced product. The UVEK target supplies useful heat from the same solid fuel and includes production and transport of coke, combustion, equipment and ash handling. Its small stove uses a 70% efficiency and a different emissions profile. It is a representative substitute for the exact avoided heat credit, whose original industrial supplier adapts a hard-coal model. Keep the signed megajoules and leave the separately modelled blast-furnace gas handling in the foreground. The partial EF 3.1 climate credit is -0.790 instead of -0.740 kg CO2e per kg reference output. Per MJ of heat, particulate matter formation falls about 62% and freshwater ecotoxicity rises about 2%. The change is sensitive to the different combustion, fuel and ash models.","runtime_foreground_codes":{"clic-ab5a7b6e4ee24603a5664d4bc51b7980":"c386527019c626050984a9ea37a9bcab"},"target_witness":{"exchange_counts":{"production":1,"technosphere":1},"identity":["Heat, hard coal coke, at stove 5-15kW","Heat, hard coal coke, at stove 5-15kW","RER","megajoule"],"inventory_sha256":"73f0b03da6461f5d703e63303319d119bdb797f123fcc821fc210375efce71a6","metadata_sha256":"1476c285326939b983142cebdfad346569593b4c76e3062e6a0fc58cd0866b7b","reference_outputs":[[1.0,true]]}}
+      ],
+      "reason": "The natural-gas default changes the fuel and remains unapproved. The reviewed use credits coal-coke heat and keeps the recorded negative useful megajoules.",
       "witnesses": {
         "source": {"exchange_counts": {"biosphere": 72,"production": 1,"technosphere": 30},"identity": ["heat production, at coal coke industrial furnace 1-10MW","heat, district or industrial, other than natural gas","RoW","megajoule"],"inventory_sha256": "b3ed01ba081780f7f90ae402297bbd2000f34bbb87c6bfb12fa6e56fea7a2e2a","metadata_sha256": "e0ed3c92f116ead7981bceca9f5efa34ea458157d6607e581f03cb9f43e6d652","reference_outputs": [[1.0,true]]
         },

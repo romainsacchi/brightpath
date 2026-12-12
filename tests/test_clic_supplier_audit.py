@@ -6187,6 +6187,31 @@ def test_pangang_coal_approval_keeps_the_sinter_and_blast_furnace_purchases_sepa
     ) == ("outside_foreground_scope", rule_id)
 
 
+def test_vanadium_ironmaking_keeps_the_signed_coke_heat_credit():
+    rule_id = "bp-8c61b912c6a8bfc0"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = audit.reviewed_native_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    credit = {**source, "type": "technosphere", "amount": -4.6225}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, credit]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([dataset], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    converted = result.value.data[0]["exchanges"][1]
+    assert converted["name"] == "Heat, hard coal coke, at stove 5-15kW"
+    assert converted["amount"] == -4.6225
+
+    purchase = {**credit, "amount": 4.6225}
+    outside = audit.document([{**dataset, "exchanges": [production, purchase]}], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_shandong_softened_water_reuses_the_exact_water_service_only_for_reviewed_doses():
     rule_id = "bp-a09df15b743513da"
     resource = audit.load_uvek_technosphere_resource()

@@ -37763,6 +37763,22 @@ directly to discharge. Neither historical helper is approved for
 the 3.12 route. The archived sinter quantities and the separate
 Mount Weld plant-gate treatment approval are unchanged.
 
+The pig-iron workbook (1414) gives 0.121643 m³ of wastewater output per
+tonne of hot metal and records cooling and process water withdrawals
+separately. The source gives no receiving treatment. The cited European
+reference distinguishes water circulated through a gas scrubber from
+the much smaller purge sent for further treatment. The Bremen example
+reports 0.23 m³ of wastewater per tonne of iron and measured pollutant
+concentrations after treatment. Its chromium measurement does not
+distinguish chemical forms. Pangang's risk assessment describes dry
+gas cleaning for its newer furnace and recirculation of equipment
+cooling water. These cases cannot identify the treatment or the share
+sent directly to water in the generic archived market. The archived
+wastewater exchange still needs a compatible treatment and water return.
+`Zhang et al., inventory_chemical rows 162–167 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`European iron and steel reference, section 6.3.6 and Table 6.23 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf>`_,
+`Pangang ironworks risk assessment, section 3 on gas cleaning and cooling water <https://www.pzhsteel.com.cn/Uploads/Huanjing/f730aa62bda24a229448ae0965f87a1d.pdf>`_.
+
 The same sinter record calls its 0.10487776 MJ purchase coke-oven gas,
 but the exchange selects the solid coke output of the coking activity.
 The shared preparation restores the coal-gas output of the same
@@ -37793,9 +37809,22 @@ refinery proxy without claiming it is the furnace's actual coke grade.
 The workbook specifies a cut-off stock for the slag output, not a
 market. BrightPath restores that handoff and preserves the signed
 0.65 kg output without a freight credit or allocated ironmaking burden.
-Neither the separate hard coal nor the avoided industrial heat is
-changed.
 `Zhang et al., inventory_chemical rows 153–169 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
+
+For the separate heat credit, the workbook and CLIC description specify
+4.6225 MJ of avoided useful heat from burning hard-coal coke, per
+kilogram of hot metal. The native European coke stove represents the
+same fuel and useful output. It uses smaller equipment, 70% efficiency
+and its own fuel delivery, emissions and ash treatment. The scoped
+mapping preserves the negative megajoules and the separate links for
+blast-furnace gas. In the EF 3.1 comparison for the heat credit alone,
+the climate credit changes from 0.740 to 0.790 kg CO₂-equivalent per
+kilogram of hot metal. Per MJ, particulate matter formation is 62%
+lower and the ionising radiation indicator rises from about 0.00085
+to 0.00699 kBq U-235 equivalent. The scores reflect the different
+heat inventories and are sensitive to the equipment approximation.
+`CLIC magnetite inventory, surplus gas and heat credit <https://clic.psi.ch/datasets/vanadium-bearing-magnetite-production/versions/1.0.0/>`_,
+`FOEN solid fossil fuels report, Figure 2.1 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25>`_.
 
 The three legacy score-gap entries for solid coke in the US and RoW
 and the US blast-furnace slag market come from those same exchanges.
