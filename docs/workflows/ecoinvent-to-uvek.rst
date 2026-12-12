@@ -17366,6 +17366,29 @@ dehydration and purification step. Neither the emulsion PVC mapping nor
 the published intermediate inventory covers that missing stage.
 `Commercial vinylpyrrolidone route, US6982337B1 <https://patents.google.com/patent/US6982337B1/en>`_.
 
+The BAT4EVER inventories for the dry polymer and its monomer (CLIC 3908
+and 3909) both pass the UVEK 2025 archive replay and Premise's UVEK 2026
+conversion. They model the acetylene
+route and give the polymer a molecular weight of 40,000. Deng's inventory
+reports the polymer mass and describes its use as a surfactant, without
+specifying molecular weight. The BAT4EVER workbook also cites 0.7 normal
+cubic metres for nitrogen and calculates 0.0000001249 kg per kg of
+product in both records. The cited table gives 0.7 MJ for electricity
+and 0.06 normal cubic metres for best-case nitrogen, equivalent to about
+0.075 kg at 0 °C and one atmosphere. The same workbook describes aqueous
+polymerisation but gives no process-water input or drying balance.
+Keep the cathode purchase open until the production and finishing
+inputs are supported. The archived 60.6659571 kg purchase remains intact.
+`BAT4EVER workbook, 3.Anode materials, rows 76–106 <https://doi.org/10.5281/zenodo.12724732>`_,
+`Haaf et al., acetylene route and aqueous polymerisation <https://doi.org/10.1295/polymj.17.143>`_,
+`Geisler et al., Table 2, utility estimates <https://www.lcaforum.ch/Portals/0/DF_Archive/DF27/Wernet_paperGeisler.pdf#page=6>`_.
+
+Premise's archive resolver stops earlier on the pack itself. Three CLIC
+records (1207, 1250 and 1279) expose the same management-system market.
+The pack's 91.6 kg exchange names the ecoinvent database and carries no
+CLIC supplier key. The archive resolver raises an ambiguity before it
+can apply the reviewed UVEK management-system mapping.
+
 The liquid-chlorine row pools
 two separate workbook entries. Deng et al. use active hydrochloric
 acid in 30% solution for the composite, while the GENESIS germanium
