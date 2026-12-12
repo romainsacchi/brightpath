@@ -14447,16 +14447,31 @@ the selected plant-gate supply.
 
 The same Zhangjiagang study identifies the workbook's generic inorganic
 input as diatomaceous earth used for filtration. UVEK 2025 has no
-diatomaceous-earth supply. A verified filter-grade declaration provides
-a production benchmark for washing, drying and flux calcination. Its
-impact totals give no physical inventory for those operations. A US
-Bureau of Mines producer survey provides an independent energy check for
-calcined diatomite. Drying and calcination use about 0.178 cubic metres
-of natural gas per kilogram of product on the survey's basis. The
-report does not distinguish the flux grade's alkali dose or give a
-modern Chinese mine-to-mill inventory. A Mianchi assessment quotes
-diatomite dust factors, but produces formed molecular-sieve pellets
-from different inputs. Its energy figures do not fill the gap.
+diatomaceous-earth supply. The description does not identify the grade.
+Natural, calcined and flux-calcined powders are all sold as filter aids.
+Converted from US short tons, the 1975 Bureau of Mines producer survey
+gives 0.178 cubic metres of natural gas, 0.230 kWh of electricity and
+0.0108 litres of diesel per kilogram of finished calcined diatomite.
+The fuel figures include mining and internal haul. A partial UVEK
+model using those fuels and electricity gives 0.62 kg CO₂-equivalent
+per kilogram. Adding 3 to 8% soda ash by mass as a sensitivity for
+flux calcination gives 0.63 to 0.65 kg CO₂-equivalent. The calculation
+uses one kilogram of dry ore per kilogram of product for that sensitivity
+and leaves out trace gasoline. It does not establish the actual flux
+dose or the production yield.
+
+The 2023 Czech producer declaration reports 1.49 kg CO₂-equivalent
+per kilogram for its own wet-cleaned, flux-calcined product. Its
+impact results serve as a benchmark only. The partial UVEK model lacks
+data to represent quarry land use, processing water, residues and
+direct dust emissions. The US EPA lists dust sources but does not
+give emission factors, and the Mianchi assessment describes a different
+product made from different inputs. Keep this exchange open until the
+purchased grade and the relevant quarry and processing inputs and
+releases can be established.
+`FAO and WHO, diatomaceous earth specifications <https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-151.pdf#page=1>`_,
+`Ediz et al., calcination and flux dosage <https://www.sciencedirect.com/science/article/pii/S0301751610000311>`_,
+`US EPA, AP-42 section 11.22, diatomite processing <https://www.epa.gov/sites/default/files/2020-10/documents/c11s22.pdf#page=3>`_.
 
 The study gives a hydrogen peroxide mass without specifying the
 concentration. The TianGong reconstruction labels that quantity as
