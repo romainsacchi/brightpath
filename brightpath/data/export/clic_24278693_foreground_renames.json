@@ -15127,12 +15127,15 @@
           "archived_comment": "Input to graphene sulfur composite manufacture. Includes product distribution transport through the supplier market."
         }
       ],
-      "basis": "The GENESIS workbook explicitly uses emulsion PVC as a proxy for polyvinylpyrrolidone. Deng labels the hydroxyethyl pyrrolidone intermediate as the monomer and models polymerisation immediately afterwards. The cited patent produces only that intermediate. A distinct dehydration stage makes the N-vinylpyrrolidone monomer and removes water. Establish its net yield, separation energy and waste before treating the published intermediate-stage inventory as finished polymer supply.",
+      "basis": "The GENESIS workbook explicitly uses emulsion PVC as a proxy for polyvinylpyrrolidone. Deng models polymerisation from a hydroxyethyl pyrrolidone intermediate. A distinct dehydration stage followed by purification supplies the monomer for that route. The BAT4EVER acetylene route can be converted, but its polymer step gives no process water or drying balance. The Balaji K30 design counts 2 kg of charged process water per kg of polymer and reports one combined effluent stream. Its monomer step starts from purchased 2-pyrrolidone. A separate K30 dryer design removes about 1.76 kg of water per kg of powder. Its estimated finishing energy exceeds the archived steam even before adding polymerisation. A replacement needs compatible precursor production, water, drying and treatment on the finished powder basis. Preserve the archived mass pending that inventory.",
       "evidence": [
         "https://zenodo.org/records/24278693 (record 4276)",
         "https://zenodo.org/records/8250228 (Battery Li-S row 30)",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0378775317300368-mmc1.docx (Deng et al., Table S10 and material inventory)",
         "https://patents.google.com/patent/US3867405A/en (hydroxyethyl pyrrolidone intermediate)",
+        "https://environmentclearance.nic.in/writereaddata/Online/TOR/13_Sep_2016_172633860ZCAOZSNJBGPLADD.pdf#page=32 (Balaji material balances for monomer and PVP K30)",
+        "https://www.21food.cn/productshow/22388449.html (K30 spray-dryer moisture specification)",
+        "https://doi.org/10.1039/D3FB00080J (generic spray-dryer specific energy, Table 1)",
         "https://patents.google.com/patent/US6982337B1/en (separate dehydration to vinylpyrrolidone monomer)"
       ]
     },

@@ -17459,6 +17459,32 @@ inputs are supported. The archived 60.6659571 kg purchase remains intact.
 `Haaf et al., acetylene route and aqueous polymerisation <https://doi.org/10.1295/polymj.17.143>`_,
 `Geisler et al., Table 2, utility estimates <https://www.lcaforum.ch/Portals/0/DF_Archive/DF27/Wernet_paperGeisler.pdf#page=6>`_.
 
+An Indian plant design gives a separate material balance for K30 polymer
+and its monomer. Per kilogram of polymer it charges 2 kg of process
+water and reports 2.19 kg of combined effluent, including the peroxide
+and ammonia feeds. These are design quantities. The report does not
+separate dryer vapour, recycled water and treated liquid at the polymer
+line. Its monomer balance uses calcium carbide and purchased
+2-pyrrolidone and reports a calcium hydroxide coproduct. That balance
+does not include production of the purchased 2-pyrrolidone.
+
+A K30 spray-dryer specification gives 65% water in the feed and 3.5%
+in the finished powder. At those moisture levels, drying removes about
+1.76 kg of water per kilogram of powder. The evaporation alone needs
+about 4 MJ, compared with the archive's 3.3 MJ of steam for the entire
+polymer production step. Applying a published generic spray-dryer
+energy intensity gives about 10 MJ per kilogram of powder. This is a
+separate finishing scenario. It cannot be added to the Indian effluent
+balance or to the archived steam without checking which water and heat
+are already included. If the whole finishing demand were supplied as
+native European chemical-plant heat, its UVEK 2025 climate score would
+be about 1.09 kg CO₂-equivalent per kilogram of powder. That score
+covers only the screened heat demand. The polymer link still needs a
+consistent production, drying and effluent inventory.
+`Balaji Greentech plant design, monomer and K30 material balances <https://environmentclearance.nic.in/writereaddata/Online/TOR/13_Sep_2016_172633860ZCAOZSNJBGPLADD.pdf#page=32>`_,
+`Longxin K30 dryer design, feed and product moisture <https://www.21food.cn/productshow/22388449.html>`_,
+`Martynenko and Vieira, spray-dryer energy, Table 1 <https://doi.org/10.1039/D3FB00080J>`_.
+
 Three CLIC records (1207, 1250 and 1279) expose the same management-system
 market. The long-term lithium-sulfur and lithium-air packs explicitly
 name the ecoinvent market and carry no CLIC supplier key. With the
