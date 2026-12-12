@@ -15319,9 +15319,14 @@ wastewater from the production of other fuel-cell materials.
 Four GENESIS aircraft powerplant inventories (4275, 4282, 4299 and 4313)
 reuse the Swiss packaging cardboard incineration supplier. The source
 workbooks identify that treatment in the battery-pack dismantling step,
-separately from the plastics and metals. BrightPath preserves the wet mass
-and changes the negative waste exchange into a positive treatment demand
-once. UVEK models the combustion and ash treatment differently.
+separately from the plastics and metals. The formulas for recovering heat
+and electricity both use the cardboard mass. They confirm incineration as
+the modeled fate despite the row's recycling comment. The published CLIC
+records omit those separate energy credits, and the native UVEK disposal
+has no energy substitution exchanges. BrightPath keeps the wet mass and
+changes the negative waste exchange into a positive treatment demand once.
+UVEK uses its own combustion and ash treatment model.
+`GENESIS assembled workbooks, 2040 rows 52–54 and 2050 rows 40–42 <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel>`_,
 `GENESIS 2040 powerplant workbooks <https://zenodo.org/records/8155003>`_,
 `GENESIS 2050 powerplant workbooks <https://zenodo.org/records/8250228>`_.
 

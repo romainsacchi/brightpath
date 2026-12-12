@@ -14504,91 +14504,6 @@
     },
     {
       "archived_identity": [
-        "treatment of waste paperboard, municipal incineration FAE",
-        "waste paperboard",
-        "CH",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The original GENESIS battery end-of-life worksheets assign the packaging paperboard to municipal incineration. The comment on the same row assumes collection and recycling. Confirm whether the paperboard is burned or recycled before extending the Swiss incineration approval. The archived negative waste exchange is a treatment demand under the selected supplier convention.",
-      "links": [
-        {
-          "consumer_id": 4275,
-          "consumer_publication": 6476,
-          "exchange_index": 47,
-          "runtime_owner": {
-            "code": "c3387060ea8d7ff1915493c647fb3d98",
-            "identity": [
-              "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
-              "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": -449.2444444444445
-        },
-        {
-          "consumer_id": 4282,
-          "consumer_publication": 6483,
-          "exchange_index": 37,
-          "runtime_owner": {
-            "code": "2c493b86f59674a7a47a56f64cdec20b",
-            "identity": [
-              "powerplant production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
-              "powerplant, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": -444.7519638771334
-        },
-        {
-          "consumer_id": 4299,
-          "consumer_publication": 6500,
-          "exchange_index": 36,
-          "runtime_owner": {
-            "code": "5879b6247fe1e94183de4bcab44a8f91",
-            "identity": [
-              "powerplant production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "powerplant, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": -239.4666666666667
-        },
-        {
-          "consumer_id": 4313,
-          "consumer_publication": 6514,
-          "exchange_index": 36,
-          "runtime_owner": {
-            "code": "cb21c2fdd08391ac6add550098721756",
-            "identity": [
-              "powerplant production, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
-              "powerplant, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": -242.6595555555548
-        }
-      ],
-      "evidence": [
-        "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2040 (GT and PEMFC workbooks, battery end-of-life packaging row 52)",
-        "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2050 (PEMFC and SOFC workbooks, battery end-of-life packaging row 40)",
-        "https://zenodo.org/records/24278693 (records 4275, 4282, 4299 and 4313)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for chemical, organic",
         "chemical, organic",
         "GLO",
@@ -18989,6 +18904,92 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "treatment of waste paperboard, municipal incineration FAE",
+        "waste paperboard",
+        "CH",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The four GENESIS end-of-life workbooks select Swiss municipal incineration for packaging cardboard. The immediately following heat and electricity substitution formulas both use the exact cardboard mass, so the modelled fate is combustion with energy recovery despite the row's recycling comment. The pack multipliers reproduce the published treatment quantities. Reuse the reviewed native Swiss packaging-cardboard incineration supplier at those masses. The archive does not carry the workbook's energy substitutions as separate exchanges and the native disposal inventory has no energy substitution exchanges. No energy or material credit is added.",
+      "links": [
+        {
+          "consumer_id": 4275,
+          "consumer_publication": 6476,
+          "exchange_index": 47,
+          "runtime_owner": {
+            "code": "c3387060ea8d7ff1915493c647fb3d98",
+            "identity": [
+              "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+              "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -449.2444444444445
+        },
+        {
+          "consumer_id": 4282,
+          "consumer_publication": 6483,
+          "exchange_index": 37,
+          "runtime_owner": {
+            "code": "2c493b86f59674a7a47a56f64cdec20b",
+            "identity": [
+              "powerplant production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "powerplant, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -444.7519638771334
+        },
+        {
+          "consumer_id": 4299,
+          "consumer_publication": 6500,
+          "exchange_index": 36,
+          "runtime_owner": {
+            "code": "5879b6247fe1e94183de4bcab44a8f91",
+            "identity": [
+              "powerplant production, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "powerplant, for regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -239.4666666666667
+        },
+        {
+          "consumer_id": 4313,
+          "consumer_publication": 6514,
+          "exchange_index": 36,
+          "runtime_owner": {
+            "code": "cb21c2fdd08391ac6add550098721756",
+            "identity": [
+              "powerplant production, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "powerplant, for regional aircraft, solid oxide fuel cell and battery hybrid, 2050 technology",
+              "RER",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": -242.6595555555548
+        }
+      ],
+      "evidence": [
+        "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2040 (GT and PEMFC, battery end-of-life rows 52–54 and powerplant packaging multipliers)",
+        "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0/LCI%20databases/Excel/LCI_2050 (PEMFC and SOFC, battery end-of-life rows 40–42 and PP processes row 19)",
+        "https://zenodo.org/records/24278693 (records 4275, 4282, 4299 and 4313)",
+        "Native UVEK 2025 and UVEK 2026 packaging-cardboard disposal unit processes (reference production and technosphere checks)"
+      ]
+    },
     {
       "archived_identity": [
         "market for dimethyl carbonate",
