@@ -4360,7 +4360,18 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4306, 6507, [57, 93], ["solid thermoplastic polyurethane", "aggregate takes absolute values"]),
         (4309, 6510, [2, 10], ["carbon-fibre mould", "Ureol polyurethane board"]),
         (4314, 6515, [7, 8], ["alumina-silica insulation", "glycine market purchase transport only"]),
-        (4331, 6532, [5, 8, 9, 15], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
+        (
+            4330,
+            6531,
+            [8, 11, 12, 13],
+            ["IAI row 79", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
+        ),
+        (
+            4331,
+            6532,
+            [5, 8, 9, 10, 15],
+            ["cathode carbon", "carbon fraction", "refractory fraction", "IAI row 79", "scrubber sludge"],
+        ),
         (
             4332,
             6533,
@@ -4374,7 +4385,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "hazardous subtotal",
             ],
         ),
-        (4342, 6543, [5, 8, 9, 15], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
+        (4336, 6537, [10], ["IAI row 93"]),
+        (
+            4342,
+            6543,
+            [5, 8, 9, 10, 15, 16],
+            ["cathode carbon", "carbon fraction", "refractory fraction", "IAI row 79", "scrubber sludge", "IAI row 93"],
+        ),
         (
             4343,
             6544,
@@ -4389,7 +4406,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "hazardous subtotal",
             ],
         ),
-        (4346, 6547, [14, 16, 17], ["scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"]),
+        (
+            4346,
+            6547,
+            [10, 14, 15, 16, 17],
+            ["IAI row 79", "scrubber sludge", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
+        ),
         (4326, 6527, [8, 12], ["omits fuel-use carbon dioxide", "external recycling"]),
         (
             4335,
@@ -4405,13 +4427,15 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4347,
             6548,
-            [6, 9, 10, 14, 16],
+            [6, 9, 10, 11, 14, 16, 17],
             [
                 "cathode carbon",
                 "carbon fraction",
                 "refractory fraction",
+                "IAI row 79",
                 "waste alumina from electrolysis",
                 "scrubber sludge",
+                "IAI row 93",
             ],
         ),
         (
@@ -4427,8 +4451,18 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ],
         ),
         (4352, 6553, [3, 6, 7, 11], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
-        (4356, 6557, [5, 8, 9, 14], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
-        (4359, 6560, [11, 12, 13], ["scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"]),
+        (
+            4356,
+            6557,
+            [5, 8, 9, 14, 15],
+            ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge", "IAI row 93"],
+        ),
+        (
+            4359,
+            6560,
+            [7, 11, 12, 13],
+            ["IAI row 79", "scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"],
+        ),
         (4369, 6570, [2], ["spent carbide slag"]),
         (4382, 6583, [11, 14], ["dross recycling", "non-aluminium metal scrap"]),
         (4406, 6607, [4, 5], ["This is not domestic sewage", "boron-bearing residues"]),

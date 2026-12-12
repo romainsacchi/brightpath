@@ -6827,6 +6827,645 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The reported mass uniquely matches IAI row 79 for refractory sent to external recycling. The survey reports spent pot lining refractory separately in row 78. The alumina-rich lining can be recovered after testing and preparation, but the regional survey does not identify the receiver, material acceptance or the recovery handoff. Keep this mass separate from the landfill row and do not use a spent pot lining service.",
+      "links": [
+        {
+          "consumer_id": 4346,
+          "consumer_publication": 6547,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.003151442763676094,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 50.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0022",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-d2bdab066b2745c488393a21144b710a"
+          ]
+        },
+        {
+          "consumer_id": 4347,
+          "consumer_publication": 6548,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -5.811785831638383e-05,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 94.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0023",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-134b4d737fbd4f5e82e2c61c0e8ae4cf"
+          ]
+        },
+        {
+          "consumer_id": 4348,
+          "consumer_publication": 6549,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000144363759216037,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 139.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0024",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-1b67396500164022b7d95cfbaa01fbaf"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (regional product sheets, row 79, in the anode, electrolysis or casting column)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (corresponding regional RAWCLIC anode, electrolysis or casting worksheets)",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=449 (section 4.2.4.1, refractory bricks from anode manufacture)",
+        "https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80 (Table 9.2 note 4, qualifying bake oven brick recovery distinct from spent pot lining)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The reported mass uniquely matches IAI row 79 for refractory sent to external recycling. The survey reports spent pot lining refractory separately in row 78. The alumina-rich lining can be recovered after testing and preparation, but the regional survey does not identify the receiver, material acceptance or the recovery handoff. Keep this mass separate from the landfill row and do not use a spent pot lining service.",
+      "links": [
+        {
+          "consumer_id": 4330,
+          "consumer_publication": 6531,
+          "exchange_index": 8,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.001898719753239164,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR1_Al_SAM / row 75.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0006",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-c06baff24f1649af8fae005cfb4d7713"
+          ]
+        },
+        {
+          "consumer_id": 4331,
+          "consumer_publication": 6532,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.004561387993149776,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR1_Al_SAM / row 107.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0007",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-49a1f6ed40bf46de9146951626826054"
+          ]
+        },
+        {
+          "consumer_id": 4337,
+          "consumer_publication": 6538,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.002643422392325161,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 107.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0013",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-95609d2c2a844bffaffdc4cbfbc0b1a1"
+          ]
+        },
+        {
+          "consumer_id": 4341,
+          "consumer_publication": 6542,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.001190519059226103,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 51.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0017",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-64adac653c824ccfbaabfbe872e76219"
+          ]
+        },
+        {
+          "consumer_id": 4342,
+          "consumer_publication": 6543,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0001947715725216876,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 87.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0018",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-b50b5823d6ca44b0a63b9e6fbc834422"
+          ]
+        },
+        {
+          "consumer_id": 4355,
+          "consumer_publication": 6556,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -6.45775584845177e-05,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR6_Al_GCC / row 16.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0031",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, Gulf Cooperation Council",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-d1138db6200e4cde8df339f1a3a95080"
+          ]
+        },
+        {
+          "consumer_id": 4359,
+          "consumer_publication": 6560,
+          "exchange_index": 7,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.006437781993591915,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0035",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, Africa",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-81c92f83bc144c739bfa4c1c3de39cfa"
+          ]
+        },
+        {
+          "consumer_id": 4361,
+          "consumer_publication": 6562,
+          "exchange_index": 4,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -5.53010896870314e-05,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR7_Al_AFR / row 74.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0037",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Africa",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-2f31b79a3152449e9bda8cd85ae639d7"
+          ]
+        },
+        {
+          "consumer_id": 4364,
+          "consumer_publication": 6565,
+          "exchange_index": 8,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -2.595631123073282e-05,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0040",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, Asia, without China and GCC",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-d4907cb86ed1418584856b3ba3e0e2c8"
+          ]
+        },
+        {
+          "consumer_id": 4365,
+          "consumer_publication": 6566,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.001288357165222837,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR8_Al_OAS / row 77.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0041",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, Asia, without China and GCC",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-ed52b66b14bc47e4a47fb6a2d1622063"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (regional product sheets, row 79, in the anode, electrolysis or casting column)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (corresponding regional RAWCLIC anode, electrolysis or casting worksheets)",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=449 (section 4.2.4.1, refractory bricks from anode manufacture)",
+        "https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80 (Table 9.2 note 4, qualifying bake oven brick recovery distinct from spent pot lining)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The reported mass uniquely matches IAI row 93 for landfilled refractory excluding spent pot lining. The survey reports landfilled pot lining separately in row 89. The regional totals do not identify contaminant concentrations, conditioning or landfill class for this exact refractory. Keep the mass separate from the recycling row and do not use a spent pot lining service.",
+      "links": [
+        {
+          "consumer_id": 4346,
+          "consumer_publication": 6547,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.001380318987964864,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 55.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0022",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-d2bdab066b2745c488393a21144b710a"
+          ]
+        },
+        {
+          "consumer_id": 4347,
+          "consumer_publication": 6548,
+          "exchange_index": 17,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000465748621661346,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 100.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0023",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-134b4d737fbd4f5e82e2c61c0e8ae4cf"
+          ]
+        },
+        {
+          "consumer_id": 4348,
+          "consumer_publication": 6549,
+          "exchange_index": 13,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.000388777219008382,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 142.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0024",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-1b67396500164022b7d95cfbaa01fbaf"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (regional product sheets, row 93, in the anode, electrolysis or casting column)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (corresponding regional RAWCLIC anode, electrolysis or casting worksheets)",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=449 (section 4.2.4.1, refractory bricks from anode manufacture)",
+        "https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80 (Table 9.2 note 4, qualifying bake oven brick recovery distinct from spent pot lining)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refractory spent pot liner from Al electrolysis",
+        "refractory spent pot liner from Al electrolysis",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The reported mass uniquely matches IAI row 93 for landfilled refractory excluding spent pot lining. The survey reports landfilled pot lining separately in row 89. The regional totals do not identify contaminant concentrations, conditioning or landfill class for this exact refractory. Keep the mass separate from the recycling row and do not use a spent pot lining service.",
+      "links": [
+        {
+          "consumer_id": 4330,
+          "consumer_publication": 6531,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0005790478699042379,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR1_Al_SAM / row 78.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0006",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, South America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-c06baff24f1649af8fae005cfb4d7713"
+          ]
+        },
+        {
+          "consumer_id": 4336,
+          "consumer_publication": 6537,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.02114870358447027,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0012",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-5f9109492dd64a5080483c6fe5d4a870"
+          ]
+        },
+        {
+          "consumer_id": 4337,
+          "consumer_publication": 6538,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0004640686427778082,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 112.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0013",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-95609d2c2a844bffaffdc4cbfbc0b1a1"
+          ]
+        },
+        {
+          "consumer_id": 4338,
+          "consumer_publication": 6539,
+          "exchange_index": 8,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -1.50896070448494e-05,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0014",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-d295806a516c4488a08a9c6b94cd5c7a"
+          ]
+        },
+        {
+          "consumer_id": 4341,
+          "consumer_publication": 6542,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.001194551556387504,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 55.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0017",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-64adac653c824ccfbaabfbe872e76219"
+          ]
+        },
+        {
+          "consumer_id": 4342,
+          "consumer_publication": 6543,
+          "exchange_index": 16,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0005947309105780671,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 93.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0018",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, North America",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-b50b5823d6ca44b0a63b9e6fbc834422"
+          ]
+        },
+        {
+          "consumer_id": 4355,
+          "consumer_publication": 6556,
+          "exchange_index": 10,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00169661459392197,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR6_Al_GCC / row 19.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0031",
+            "identity": [
+              "anode paste production",
+              "anode paste",
+              "IAI Area, Gulf Cooperation Council",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-d1138db6200e4cde8df339f1a3a95080"
+          ]
+        },
+        {
+          "consumer_id": 4356,
+          "consumer_publication": 6557,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0002856636804946827,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR6_Al_GCC / row 52.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0032",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, Gulf Cooperation Council",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-ce49568c00f648b7b684de8f8ebacd0a"
+          ]
+        },
+        {
+          "consumer_id": 4357,
+          "consumer_publication": 6558,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00156852091892508,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0033",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Gulf Cooperation Council",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-2b1f3e4a5ecf4ef1b8f462364a8d60b3"
+          ]
+        },
+        {
+          "consumer_id": 4360,
+          "consumer_publication": 6561,
+          "exchange_index": 12,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -2.945543350445537e-05,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR7_Al_AFR / row 50.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0036",
+            "identity": [
+              "refining of liquid aluminium, electrolytic",
+              "aluminium, liquid",
+              "IAI Area, Africa",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-b49abfbcad56475f913fd24e18323a9d"
+          ]
+        },
+        {
+          "consumer_id": 4361,
+          "consumer_publication": 6562,
+          "exchange_index": 6,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.0001636946899114947,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR7_Al_AFR / row 76.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0037",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Africa",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-2f31b79a3152449e9bda8cd85ae639d7"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (regional product sheets, row 93, in the anode, electrolysis or casting column)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (corresponding regional RAWCLIC anode, electrolysis or casting worksheets)",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=449 (section 4.2.4.1, refractory bricks from anode manufacture)",
+        "https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80 (Table 9.2 note 4, qualifying bake oven brick recovery distinct from spent pot lining)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",

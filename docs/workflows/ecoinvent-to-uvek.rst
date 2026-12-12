@@ -26199,6 +26199,22 @@ treatment unresolved.
 `RAWCLIC aluminium workbook, refractory purchases in PR1–PR4 and PR6–PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `International Aluminium Institute regional product sheets, refractory material row <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_.
 
+The exact masses identify 27 more refractory exchanges in 18 regional
+inventories. Thirteen match the survey row for external recycling and
+fourteen match the row for landfill excluding spent pot lining. These
+amounts come from the anode, electrolysis and casting columns. BrightPath
+keeps each recorded mass and tells the audit and Premise which treatment
+still needs a supplier. The actual spent pot lining approvals remain
+separate. For example, the Australian anode inventory (4336) sends
+21.15 kg per tonne of anode to landfill. Tomago documents a separate
+route that reuses tested flue-wall bricks as road-base material. Its
+exemption excludes floor brick and specified contaminated batches. This
+demonstrates a possible recycling route for a defined waste stream. The
+regional landfill row gives no batch assay or landfill class.
+`IAI 2019 regional product sheets, rows 75–79 and 85–93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`Tomago environmental report, Table 9.2 and note 4 <https://www.tomago.com.au/wp-content/uploads/2022/04/TAC-2021-Annual-Environment-Report.pdf#page=80>`_,
+`NSW refractory brick exemption, section 1.2 <https://resources.reglii.com/NSWGG.2019.12.6.G166.pdf#page=122>`_.
+
 The electric storage heater (1842) explicitly specifies that German
 refractory for its storage core. Its source also names Swiss expanded
 perlite, German light clay brick, native passive electronic components
