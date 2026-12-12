@@ -37343,10 +37343,12 @@ manganese, copper and aluminium per kilogram of cells in its summary.
 In the baseline scenario, those five metals alone account for about
 23 g entering landfill and 18 g entering incineration per kilogram of
 spent cells. These are estimates of what enters treatment. Releases
-must be calculated separately. The electrolyte recipe imports
-1.501 kg of solvents, salt and additives per kilogram of finished
-electrolyte. After deducting the listed solvent waste, 0.482 kg of
-the chemical input is unaccounted for in those rows. The cell
+must be calculated separately. The electrolyte workbook copies all
+five product materials and the reference output from Chordia et al.,
+Table S2-5. Both report 1.501 kg of solvents, salt and additives per
+kilogram of finished electrolyte. After deducting the listed solvent
+waste, 0.482 kg of chemical input is unaccounted for. BrightPath and
+Premise flag those recipes before conversion. The cell
 composition summary also counts both dimethyl carbonate and ethyl
 methyl carbonate under ethyl methyl carbonate. Use a finished-cell
 composition or a reconciled production balance for a disposal model.

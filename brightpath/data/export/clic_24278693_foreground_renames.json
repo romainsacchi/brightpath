@@ -12369,7 +12369,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.02700142021583073
+          "archived_amount": -0.02700142021583073,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-1b2ccdd0cf744f5f822d1e7a2e9469eb"
+          ]
         },
         {
           "consumer_id": 4335,
@@ -12386,7 +12390,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.01810822424974421
+          "archived_amount": -0.01810822424974421,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 51.",
+          "runtime_code_aliases": [
+            "clic-c5bdab4537ad4170b010af410933a153"
+          ]
         },
         {
           "consumer_id": 4340,
@@ -12403,7 +12411,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.0001203116814681472
+          "archived_amount": -0.0001203116814681472,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-e70f3fb148ba439ea8d236be58cc0b85"
+          ]
         },
         {
           "consumer_id": 4345,
@@ -12420,7 +12432,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.06387938744021503
+          "archived_amount": -0.06387938744021503,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 20.",
+          "runtime_code_aliases": [
+            "clic-90ce60a75ef84068a693b107e2906b6c"
+          ]
         }
       ]
     },
@@ -12539,7 +12555,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.009441147944283136
+          "archived_amount": -0.009441147944283136,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-c06baff24f1649af8fae005cfb4d7713"
+          ]
         },
         {
           "consumer_id": 4341,
@@ -12556,7 +12576,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.0006121259782708594
+          "archived_amount": -0.0006121259782708594,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 56.",
+          "runtime_code_aliases": [
+            "clic-64adac653c824ccfbaabfbe872e76219"
+          ]
         },
         {
           "consumer_id": 4346,
@@ -12573,7 +12597,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.004690756821779298
+          "archived_amount": -0.004690756821779298,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 56.",
+          "runtime_code_aliases": [
+            "clic-d2bdab066b2745c488393a21144b710a"
+          ]
         },
         {
           "consumer_id": 4348,
@@ -12590,7 +12618,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -9.356297580202388e-05
+          "archived_amount": -9.356297580202388e-05,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-1b67396500164022b7d95cfbaa01fbaf"
+          ]
         },
         {
           "consumer_id": 4359,
@@ -12607,7 +12639,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.00345776228276225
+          "archived_amount": -0.00345776228276225,
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR7_Al_AFR / row 21.",
+          "runtime_code_aliases": [
+            "clic-81c92f83bc144c739bfa4c1c3de39cfa"
+          ]
         },
         {
           "consumer_id": 4361,
@@ -12624,7 +12660,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.0001959246279049246
+          "archived_amount": -0.0001959246279049246,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-2f31b79a3152449e9bda8cd85ae639d7"
+          ]
         },
         {
           "consumer_id": 4364,
@@ -12641,7 +12681,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.003893820204205971
+          "archived_amount": -0.003893820204205971,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-d4907cb86ed1418584856b3ba3e0e2c8"
+          ]
         },
         {
           "consumer_id": 4366,
@@ -12658,7 +12702,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.002288478913512206
+          "archived_amount": -0.002288478913512206,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-079bbd1425eb4b748e18a2b245a581ea"
+          ]
         }
       ]
     },
@@ -12824,7 +12872,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.00498218828462041
+          "archived_amount": -0.00498218828462041,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-90ce60a75ef84068a693b107e2906b6c"
+          ]
         }
       ]
     },
@@ -12858,7 +12910,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -7.15319022439431e-05
+          "archived_amount": -7.15319022439431e-05,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-1b67396500164022b7d95cfbaa01fbaf"
+          ]
         }
       ]
     },
@@ -14129,7 +14185,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-b6e12fba02484d47870dcfaffe8aa3da"
+          ]
         }
       ],
       "evidence": [
@@ -14327,7 +14387,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-3f98eeeee5cd4b9f9230ad189204b56f"
+          ]
         }
       ],
       "evidence": [
@@ -14976,7 +15040,11 @@
             "source_version": "3.10"
           },
           "exchange_index": 14,
-          "archived_database": "ecoinvent-3.10-cutoff"
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-17d09fa090ec4035b4bf7bfba0cf5d9b"
+          ]
         }
       ],
       "evidence": [
@@ -15046,7 +15114,11 @@
               "unit"
             ],
             "source_version": "3.12"
-          }
+          },
+          "archived_comment": "Input to insulated pressure vessel manufacture.",
+          "runtime_code_aliases": [
+            "clic-dacdadd82e9945378cf2a5b2fa3d90f9"
+          ]
         }
       ],
       "evidence": [
@@ -15514,7 +15586,11 @@
               "kilogram"
             ],
             "source_version": "3.12"
-          }
+          },
+          "archived_comment": "Source 11.EoL!A43; published amount 0.07 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_code_aliases": [
+            "clic-9917b609a7674f1d8adf5ebc49a33648"
+          ]
         }
       ]
     },
@@ -15586,7 +15662,11 @@
               "kilogram"
             ],
             "source_version": "3.12"
-          }
+          },
+          "archived_comment": "Source 11.EoL!A59; published amount 0.096 kilogram. Published formula: =0.07+(0.52*0.05). Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_code_aliases": [
+            "clic-6c6a21609a30467399cb517b0fe4d6c8"
+          ]
         }
       ]
     },
@@ -15658,7 +15738,11 @@
               "kilogram"
             ],
             "source_version": "3.12"
-          }
+          },
+          "archived_comment": "Source 11.EoL!A75; published amount 0.044 kilogram. Published formula: =0.07-(0.52*0.05). Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_code_aliases": [
+            "clic-6f05be1775014c1a95ea98282c03609c"
+          ]
         }
       ]
     },
@@ -15692,7 +15776,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-e1ea9ad06b184297abf1427898d2a0c4"
+          ]
         }
       ]
     },
@@ -15760,7 +15848,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-e1ea9ad06b184297abf1427898d2a0c4"
+          ]
         }
       ]
     },
@@ -16170,7 +16262,11 @@
             ],
             "source_version": "3.12"
           },
-          "archived_database": "ecoinvent-3.12-cutoff"
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: exact. Source provider: market for capacitor, film type, for through-hole mounting | capacitor, film type, for through-hole mounting | GLO; target ecoinvent 3.12: market for capacitor, film type, for through-hole mounting | capacitor, film type, for through-hole mounting | GLO.",
+          "runtime_code_aliases": [
+            "clic-1b570f25042446a0b4ed513bd374ebee"
+          ]
         },
         {
           "consumer_id": 4058,
@@ -16186,7 +16282,11 @@
             ],
             "source_version": "3.12"
           },
-          "archived_database": "ecoinvent-3.12-cutoff"
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: exact. Source provider: market for capacitor, film type, for through-hole mounting | capacitor, film type, for through-hole mounting | GLO; target ecoinvent 3.12: market for capacitor, film type, for through-hole mounting | capacitor, film type, for through-hole mounting | GLO.",
+          "runtime_code_aliases": [
+            "clic-1b570f25042446a0b4ed513bd374ebee"
+          ]
         }
       ],
       "evidence": [
@@ -16462,7 +16562,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.0003821803845917608
+          "archived_amount": 0.0003821803845917608,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-b1659d70b05e44cc886015fcad8efbea"
+          ]
         }
       ],
       "evidence": [
@@ -16606,7 +16710,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.00213894
+          "archived_amount": -0.00213894,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-48b84007be0e4e1ea908cca12b8b9618"
+          ]
         }
       ],
       "evidence": [
@@ -16645,7 +16753,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-189cbb6ca47641fe982bf25051a1934a"
+          ]
         }
       ],
       "evidence": [
@@ -17456,7 +17568,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-ae23d96797a144dd8186ae3027519b50"
+          ]
         }
       ]
     },
@@ -17596,7 +17712,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Mg_LCIs_BW_Final_v2.xlsx / PR1_Mg_CN_Dolomite_Pidgeon / row 37.",
+          "runtime_code_aliases": [
+            "clic-ae23d96797a144dd8186ae3027519b50"
+          ]
         }
       ]
     },
@@ -17736,7 +17856,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Mg_LCIs_BW_Final_v2.xlsx / PR1_Mg_CN_Dolomite_Pidgeon / row 42.",
+          "runtime_code_aliases": [
+            "clic-ae23d96797a144dd8186ae3027519b50"
+          ]
         }
       ]
     },
@@ -18112,7 +18236,11 @@
             "source_version": "3.10"
           },
           "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.0399278657472092
+          "archived_amount": -0.0399278657472092,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-e345314b469b47f388855be32ea2c874"
+          ]
         }
       ],
       "evidence": [
@@ -18758,7 +18886,10 @@
           "archived_database": "ecoinvent-3.12-cutoff",
           "exchange_index": 4,
           "archived_amount": -1.121,
-          "archived_comment": "Source 0.Precursors!A237; published amount -1.121 kilogram. Published formula: =-(0.468+0.561+1.123-1.031). Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          "archived_comment": "Source 0.Precursors!A237; published amount -1.121 kilogram. Published formula: =-(0.468+0.561+1.123-1.031). Mapping disposition: exact. Exact ecoinvent 3.12 metadata match.",
+          "runtime_code_aliases": [
+            "clic-909a7a4e16a24a5ab1606c67fdbd08b0"
+          ]
         }
       ],
       "evidence": [
@@ -18774,7 +18905,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The three BAT4EVER electrolyte recipes each record about 1.50 kg of solvents, lithium salt and additive proxy per kilogram of electrolyte. The separately recorded spent-solvent mass explains only a small part of the difference. Confirm the formulation normalization and any unlisted outputs before treating the foreground amounts as verified.",
+      "basis": "The BAT4EVER workbook reproduces all five product-material entries and the one-kilogram electrolyte basis of Chordia et al. Table S2-5. They total 1.5008 kg per kilogram of electrolyte. The recorded 0.0188 kg spent solvent leaves 0.4820 kg unexplained. Nitrogen is listed separately as a process input. The mass imbalance is present in the cited source table. Confirm the reference output or the unlisted destinations before changing any doses.",
       "links": [
         {
           "consumer_id": 3927,
@@ -18791,7 +18922,11 @@
             "source_version": "3.12"
           },
           "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 0.0938
+          "archived_amount": 0.0938,
+          "archived_comment": "Source 6.Electrolyte!A72; published amount 0.0938 kilogram. Source comment: proxy for Additives (VC, FEC, WCA-4) Mapping disposition: proxy. ecoinvent-version adaptation from 'market for chemical, organic', product 'chemical, organic', location 'GLO'; resolved to 'market for chemical, organic, unspecified', product 'chemical, organic, unspecified', location 'GLO'.",
+          "runtime_code_aliases": [
+            "clic-cff3b216c8b64b899e503191b1a29f91"
+          ]
         },
         {
           "consumer_id": 3929,
@@ -18808,7 +18943,11 @@
             "source_version": "3.12"
           },
           "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 0.0938
+          "archived_amount": 0.0938,
+          "archived_comment": "Source 6.Electrolyte!A131; published amount 0.0938 kilogram. Source comment: proxy for Additives (VC, FEC, WCA-4) Mapping disposition: proxy. ecoinvent-version adaptation from 'market for chemical, organic', product 'chemical, organic', location 'GLO'; resolved to 'market for chemical, organic, unspecified', product 'chemical, organic, unspecified', location 'GLO'.",
+          "runtime_code_aliases": [
+            "clic-a6fd16f5e1634f8aa6e82ec442f96193"
+          ]
         },
         {
           "consumer_id": 3931,
@@ -18825,11 +18964,16 @@
             "source_version": "3.12"
           },
           "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 0.0938
+          "archived_amount": 0.0938,
+          "archived_comment": "Source 6.Electrolyte!A181; published amount 0.0938 kilogram. Mapping disposition: proxy. ecoinvent-version adaptation from 'market for chemical, organic', product 'chemical, organic', location 'GLO'; resolved to 'market for chemical, organic, unspecified', product 'chemical, organic, unspecified', location 'GLO'.",
+          "runtime_code_aliases": [
+            "clic-5a71645405444830bc78bd91cff91e0d"
+          ]
         }
       ],
       "evidence": [
         "https://zenodo.org/records/12724733 (BAT4EVER, 6.Electrolyte, rows 67–74, 126–133 and 176–183)",
+        "https://static-content.springer.com/esm/art:10.1007%2Fs11367-021-01976-0/MediaObjects/11367_2021_1976_MOESM1_ESM.pdf#page=22 (Chordia et al., Table S2-5, exact recipe and product reference)",
         "https://zenodo.org/records/24278693 (CLIC records 3927, 3929 and 3931)"
       ]
     },
@@ -19589,7 +19733,11 @@
             "source_version": "3.9"
           },
           "archived_database": null,
-          "archived_amount": 9.18
+          "archived_amount": 9.18,
+          "archived_comment": "operation. Non-mature liquid-solvent DAC thermal demand from NASEM 2019 current-work range: 9.18-12.18 MJth/kg CO2.",
+          "runtime_code_aliases": [
+            "clic-ef7542f3e9a943139cba14ecf0218158"
+          ]
         },
         {
           "consumer_id": 1772,
@@ -19606,7 +19754,11 @@
             "source_version": "3.9"
           },
           "archived_database": null,
-          "archived_amount": 9.18
+          "archived_amount": 9.18,
+          "archived_comment": "operation. Non-mature liquid-solvent DAC thermal demand from NASEM 2019 current-work range: 9.18-12.18 MJth/kg CO2.",
+          "runtime_code_aliases": [
+            "clic-747ffe5e65f343d28d1e8cee8287674a"
+          ]
         }
       ]
     },
@@ -20037,7 +20189,11 @@
               "kilogram"
             ],
             "source_version": "3.10"
-          }
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-e09a0d7babac460685c53aa2b93c9457"
+          ]
         }
       ]
     },
