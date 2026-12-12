@@ -14706,6 +14706,29 @@ the selected plant-gate supply.
 `Jiang et al., Table 1 and additive transport assumptions <https://doi.org/10.1016/j.jenvman.2020.110253>`_,
 `Tianqi plant plan, Table 2.2-2 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`_.
 
+The Zhangjiagang inventory (4654) sends 20.63, 4.65 and 13.52 litres
+of wastewater per kilogram of lithium carbonate from leaching and
+purification, carbonation and auxiliary operations. Jiang et al. describe
+site neutralisation followed by centralized treatment. Tianqi confirms
+the sewer connection, and the receiving operator reports an initial
+capacity of 20,000 m³ per day. The three volumes use the existing large
+Swiss class 1 plant as a medium-confidence proxy for sewer collection and
+downstream treatment. Its pollutant, sludge and operating assumptions
+represent Swiss sewage. The conversion keeps each volume and the
+separate foreground releases, and gives no site-specific reuse credit.
+
+The study separately lists 0.55 kg of chemical oxygen demand over the
+same 38.8 litres. If attributed to that whole volume, it implies about
+14,200 mg/L, compared with 25.9 mg/L at Tianqi's site outlet in its
+2020 reporting. The records cover different periods and may refer to
+different sampling stages. This keeps the units and sampling stage
+open for review, including possible overlap with the treatment
+dataset's own releases.
+`Jiang et al., sections 2.1–2.2 and Table 1 <https://doi.org/10.1016/j.jenvman.2020.110253>`_,
+`Tianqi emergency plan, section 2.2.7.1 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf#page=24>`_,
+`Sembcorp, original Zhangjiagang facility <https://www.sembcorp.com/news-and-insights/news/2009/sembcorp-completes-g-to-g-showcase-project-for-water-in-zhangjiagang-china/>`_,
+`Tianqi 2020 report, Jiangsu site COD <https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=7338114>`_.
+
 The same Zhangjiagang study identifies the workbook's generic inorganic
 input as diatomaceous earth used for filtration. UVEK 2025 has no
 diatomaceous-earth supply. The description does not identify the grade.
