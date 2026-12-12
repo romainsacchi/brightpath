@@ -7533,6 +7533,51 @@ def test_diammonium_phosphate_precursor_uses_reagent_grade_at_the_archived_dose(
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_genesis_fuel_pumps_share_casting_without_buying_more_steel():
+    rule_id = "bp-c28b1efc879d27f1"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    approvals = uvek_quality.reviewed_recipe_alternatives(decision)
+    data = []
+    for approval in approvals:
+        owner = approval["foregrounds"][0]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+        data.append(
+            {
+                **identity,
+                "code": owner["code"],
+                "exchanges": [{**identity, "type": "production", "amount": 1}, purchase],
+            }
+        )
+    assert [item["exchanges"][1]["amount"] for item in data] == [229.4, 241.2383050050465, 229.4]
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.12", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    converted = {item["code"]: item for item in result.value.data}
+    (helper_code,) = converted.keys() - {item["code"] for item in data}
+    helper = converted[helper_code]
+    assert helper["reference product"] == "lost-wax casting service for supplied steel"
+    assert not any("steel" in item["name"].lower() for item in helper["exchanges"][1:])
+    for item in data:
+        link = converted[item["code"]]["exchanges"][1]
+        assert link["amount"] == item["exchanges"][1]["amount"]
+        assert link["input"][1] == helper_code
+
+    owner, *_ = data
+    production, purchase = owner["exchanges"]
+    for changed in (
+        {**owner, "code": "unreviewed-fuel-pump"},
+        {**owner, "exchanges": [production, {**purchase, "amount": 230}]},
+    ):
+        blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
+        assert not blocked.succeeded
+        assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_thermochemical_assembly_bricks_keep_delivered_mass_across_the_hub_split():
     rule_ids = ("bp-1426b8ea13710ea0", "bp-338b9e118c85603d")
     decisions = uvek_quality.load_uvek_quality_review()["decisions"]

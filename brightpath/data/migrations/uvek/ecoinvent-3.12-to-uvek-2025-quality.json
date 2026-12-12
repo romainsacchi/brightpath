@@ -532959,20 +532959,227 @@
       }
     },
     "bp-c28b1efc879d27f1": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 28},"identity": ["casting, steel, lost-wax","casting, steel, lost-wax","CA-QC","kilogram"],"inventory_sha256": "1270d91425458efd1cc1c8b60a4a55c7e1a129ee973cc658b68096355dcb5b18","metadata_sha256": "e1585b1ef46e95568b1fac9680c0e19610f96256dfd81f8870f8ca0bc97ac2b8","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 28
+          },
+          "identity": [
+            "casting, steel, lost-wax",
+            "casting, steel, lost-wax",
+            "CA-QC",
+            "kilogram"
+          ],
+          "inventory_sha256": "1270d91425458efd1cc1c8b60a4a55c7e1a129ee973cc658b68096355dcb5b18",
+          "metadata_sha256": "e1585b1ef46e95568b1fac9680c0e19610f96256dfd81f8870f8ca0bc97ac2b8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 65},"identity": ["casting, steel, lost-wax","casting, steel, lost-wax","RoW","kilogram"],"inventory_sha256": "c3b87c9f86adf037b9804f7d4d8ceb1a8e1e15cc0dcbbcb72e35aae3861b23ab","metadata_sha256": "9cbf9a2e6074cd2b0874186b63369934397f88287fcaf7131b5c8ed9e6d15347","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 65
+          },
+          "identity": [
+            "casting, steel, lost-wax",
+            "casting, steel, lost-wax",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "c3b87c9f86adf037b9804f7d4d8ceb1a8e1e15cc0dcbbcb72e35aae3861b23ab",
+          "metadata_sha256": "9cbf9a2e6074cd2b0874186b63369934397f88287fcaf7131b5c8ed9e6d15347",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "market producer mix changes function or boundary",
-      "fingerprint": "7f9d0907190e0a31d6ef61aeae0ac333979a118aa6f4e98f8d778c9b0645b85c",
-      "reason": "The source market buys about 100% of its supply from producers whose specified production this UVEK candidate cannot represent. The source casts steel by the lost-wax process. The target casts brass, a copper–zinc alloy, with a different feedstock and casting inventory.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for casting, steel, lost-wax","casting, steel, lost-wax","GLO","kilogram"],"inventory_sha256": "d2c98872882d716dc10fa1ad7a7d67a3af2fd946e3453c021271f60846f39d9f","metadata_sha256": "445c58b2d3f2f78fc15e68af7c218708f85cd20fd2fd15bac344d6d3e27b7f25","reference_outputs": [[1.0,true]]
+      "fingerprint": "84e0c6633ae8807591d59f991b25c4d5cfc1c9d733f8c968c1aabb16a82897dc",
+      "reason": "The base brass target supplies a different alloy and casting process. Only the three exact GENESIS fuel-pump exchanges may use the separate lost-wax processing recipe.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/8250228 (GENESIS Base assembled 2030 and 2040 conventional Powerplant or 1. processes row 297 and 2040 GT-bat PP1. processes row 368)",
+            "https://zenodo.org/records/8155003 (GENESIS engineering workbooks, Manufacturing Table D1.5)",
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291, steel bought separately at the same kilograms as casting work)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=43 (Yuhuan steel foundry, Table 3.3-2 inputs and Figure 3.4.2-1 metal balance)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=54 (Yuhuan steel foundry, Figure 3.6.1-1 water, Tables 3.6.2-2 through 3.6.2-5 air and 3.6.4-3 residue data)",
+            "https://www1.eere.energy.gov/manufacturing/resources/metalcasting/pdfs/profile.pdf#page=84 (DOE Table 8-1, investment casting energy on gross melt and shipped product bases)",
+            "https://freeman-japan.co.jp/wp-content/uploads/2021/07/Primcote-Binder-Product-Data-Sheet.pdf (30% solids for a commercial investment casting silica binder)",
+            "https://doc.rero.ch/record/321980/files/11367_2008_Article_BF02979498.pdf (Table 3, furnace liquor, dry solids and silica-to-sodium oxide mass ratio)",
+            "https://www.renrendoc.com/paper/122354939.html (industrial colloidal silica design Table 6-7, concentration and ion-exchange utility estimates)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf (AP-42 Appendix B.2, Category 4 particle size fractions for mechanically generated dust)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf (Tables 1.2 and 1.4, fuel carbon dioxide)"
+          ],
+          "exchange_match": {
+            "amount": 229.4,
+            "comment": "Input to fuel pump manufacture."
+          },
+          "fingerprint": "c73417fb0c87c659fdde7926866349d5e3bf74356333d439e19fb1891c13985b",
+          "foregrounds": [
+            {
+              "code": "050092cf6b7fec5e197342f0aba59e9a",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2030 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2030 technology",
+                "RER",
+                "unit"
+              ]
+            },
+            {
+              "code": "clic-e9040371f84f4a4b979e6dae0e55cb98",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2030 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2030 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The GENESIS fuel pumps buy steel separately and request the lost-wax casting work on the same kilograms. Apply the Yuhuan design per kilogram of shipped steel castings as a representative processing service. Include casting, shell formation and removal, wax patterns, the electricity for melting and internal returns, LPG for shell firing, utility water and foundry releases. Australian zircon concentrate represents zircon sand and flour. German high-alumina refractory supplies a fired aluminosilicate proxy for mullite. Model the aqueous silica binder with 30% solids, UVEK sodium silicate on a dry basis and acid-based ion exchange with representative binder utilities. The waste service proxies municipal polishing after factory pretreatment. The recipe omits dedicated wax-water pretreatment, minor consumables and the composition of binder brine. Waste wax and separated oily residues go to native hazardous incineration. Sellable spent shells, dust and slag leave at the recycling handoff without downstream credits or burdens. No steel, nickel adjustment feed, separate delivery or plant capital is included. An induction-melt stainless reference represents the operations on the specified low-alloy steel, with plant-specific release and energy assumptions. The nickel and manganese releases are reported for that reference process rather than measured for the pumps. Preserve the GENESIS metal, cast mass and recycling rows.",
+          "recipe_id": "clic-steel-lost-wax-fuel-pump-service"
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["Casting, brass","Casting, brass","CH","kilogram"],"inventory_sha256": "84b611ab6592722d5e886383ce399903848c5cad3ac94e3707c4e8d1354e749b","metadata_sha256": "d2c5a040e30882e14e2531e5b87758a8d3a7b7914ae74361bfff71badf4c31d4","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://zenodo.org/records/8250228 (GENESIS Base assembled 2030 and 2040 conventional Powerplant or 1. processes row 297 and 2040 GT-bat PP1. processes row 368)",
+            "https://zenodo.org/records/8155003 (GENESIS engineering workbooks, Manufacturing Table D1.5)",
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291, steel bought separately at the same kilograms as casting work)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=43 (Yuhuan steel foundry, Table 3.3-2 inputs and Figure 3.4.2-1 metal balance)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=54 (Yuhuan steel foundry, Figure 3.6.1-1 water, Tables 3.6.2-2 through 3.6.2-5 air and 3.6.4-3 residue data)",
+            "https://www1.eere.energy.gov/manufacturing/resources/metalcasting/pdfs/profile.pdf#page=84 (DOE Table 8-1, investment casting energy on gross melt and shipped product bases)",
+            "https://freeman-japan.co.jp/wp-content/uploads/2021/07/Primcote-Binder-Product-Data-Sheet.pdf (30% solids for a commercial investment casting silica binder)",
+            "https://doc.rero.ch/record/321980/files/11367_2008_Article_BF02979498.pdf (Table 3, furnace liquor, dry solids and silica-to-sodium oxide mass ratio)",
+            "https://www.renrendoc.com/paper/122354939.html (industrial colloidal silica design Table 6-7, concentration and ion-exchange utility estimates)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf (AP-42 Appendix B.2, Category 4 particle size fractions for mechanically generated dust)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf (Tables 1.2 and 1.4, fuel carbon dioxide)"
+          ],
+          "exchange_match": {
+            "amount": 241.2383050050465,
+            "comment": "Input to fuel pump manufacture."
+          },
+          "fingerprint": "c73417fb0c87c659fdde7926866349d5e3bf74356333d439e19fb1891c13985b",
+          "foregrounds": [
+            {
+              "code": "c3387060ea8d7ff1915493c647fb3d98",
+              "identity": [
+                "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            },
+            {
+              "code": "clic-75c46533c60b48358c9a7dade84558ba",
+              "identity": [
+                "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The GENESIS fuel pumps buy steel separately and request the lost-wax casting work on the same kilograms. Apply the Yuhuan design per kilogram of shipped steel castings as a representative processing service. Include casting, shell formation and removal, wax patterns, the electricity for melting and internal returns, LPG for shell firing, utility water and foundry releases. Australian zircon concentrate represents zircon sand and flour. German high-alumina refractory supplies a fired aluminosilicate proxy for mullite. Model the aqueous silica binder with 30% solids, UVEK sodium silicate on a dry basis and acid-based ion exchange with representative binder utilities. The waste service proxies municipal polishing after factory pretreatment. The recipe omits dedicated wax-water pretreatment, minor consumables and the composition of binder brine. Waste wax and separated oily residues go to native hazardous incineration. Sellable spent shells, dust and slag leave at the recycling handoff without downstream credits or burdens. No steel, nickel adjustment feed, separate delivery or plant capital is included. An induction-melt stainless reference represents the operations on the specified low-alloy steel, with plant-specific release and energy assumptions. The nickel and manganese releases are reported for that reference process rather than measured for the pumps. Preserve the GENESIS metal, cast mass and recycling rows.",
+          "recipe_id": "clic-steel-lost-wax-fuel-pump-service"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/8250228 (GENESIS Base assembled 2030 and 2040 conventional Powerplant or 1. processes row 297 and 2040 GT-bat PP1. processes row 368)",
+            "https://zenodo.org/records/8155003 (GENESIS engineering workbooks, Manufacturing Table D1.5)",
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291, steel bought separately at the same kilograms as casting work)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=43 (Yuhuan steel foundry, Table 3.3-2 inputs and Figure 3.4.2-1 metal balance)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=54 (Yuhuan steel foundry, Figure 3.6.1-1 water, Tables 3.6.2-2 through 3.6.2-5 air and 3.6.4-3 residue data)",
+            "https://www1.eere.energy.gov/manufacturing/resources/metalcasting/pdfs/profile.pdf#page=84 (DOE Table 8-1, investment casting energy on gross melt and shipped product bases)",
+            "https://freeman-japan.co.jp/wp-content/uploads/2021/07/Primcote-Binder-Product-Data-Sheet.pdf (30% solids for a commercial investment casting silica binder)",
+            "https://doc.rero.ch/record/321980/files/11367_2008_Article_BF02979498.pdf (Table 3, furnace liquor, dry solids and silica-to-sodium oxide mass ratio)",
+            "https://www.renrendoc.com/paper/122354939.html (industrial colloidal silica design Table 6-7, concentration and ion-exchange utility estimates)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf (AP-42 Appendix B.2, Category 4 particle size fractions for mechanically generated dust)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf (Tables 1.2 and 1.4, fuel carbon dioxide)"
+          ],
+          "exchange_match": {
+            "amount": 229.4,
+            "comment": "Input to fuel pump manufacture."
+          },
+          "fingerprint": "c73417fb0c87c659fdde7926866349d5e3bf74356333d439e19fb1891c13985b",
+          "foregrounds": [
+            {
+              "code": "0e3443feef3b33c892828488ddfb566c",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2040 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            },
+            {
+              "code": "clic-3910eda4992e4a179b50ea67aa8a7a1c",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2040 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The GENESIS fuel pumps buy steel separately and request the lost-wax casting work on the same kilograms. Apply the Yuhuan design per kilogram of shipped steel castings as a representative processing service. Include casting, shell formation and removal, wax patterns, the electricity for melting and internal returns, LPG for shell firing, utility water and foundry releases. Australian zircon concentrate represents zircon sand and flour. German high-alumina refractory supplies a fired aluminosilicate proxy for mullite. Model the aqueous silica binder with 30% solids, UVEK sodium silicate on a dry basis and acid-based ion exchange with representative binder utilities. The waste service proxies municipal polishing after factory pretreatment. The recipe omits dedicated wax-water pretreatment, minor consumables and the composition of binder brine. Waste wax and separated oily residues go to native hazardous incineration. Sellable spent shells, dust and slag leave at the recycling handoff without downstream credits or burdens. No steel, nickel adjustment feed, separate delivery or plant capital is included. An induction-melt stainless reference represents the operations on the specified low-alloy steel, with plant-specific release and energy assumptions. The nickel and manganese releases are reported for that reference process rather than measured for the pumps. Preserve the GENESIS metal, cast mass and recycling rows.",
+          "recipe_id": "clic-steel-lost-wax-fuel-pump-service"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for casting, steel, lost-wax",
+            "casting, steel, lost-wax",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "d2c98872882d716dc10fa1ad7a7d67a3af2fd946e3453c021271f60846f39d9f",
+          "metadata_sha256": "445c58b2d3f2f78fc15e68af7c218708f85cd20fd2fd15bac344d6d3e27b7f25",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Casting, brass",
+            "Casting, brass",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "84b611ab6592722d5e886383ce399903848c5cad3ac94e3707c4e8d1354e749b",
+          "metadata_sha256": "d2c5a040e30882e14e2531e5b87758a8d3a7b7914ae74361bfff71badf4c31d4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

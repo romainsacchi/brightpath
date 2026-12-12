@@ -2128,6 +2128,22 @@ rolling, plating and delivery. Filter assembly stays in the foreground.
 `GENESIS powerplant engineering workbooks, Manufacturing Table D1.7 <https://zenodo.org/records/8155003>`_,
 `Published CLIC archive, records 4268, 4275 and 4291 <https://zenodo.org/records/24278693>`_.
 
+The three GENESIS fuel-pump inventories buy steel separately and record
+229.4, 241.2383 and 229.4 kg of lost-wax casting. One shared helper
+preserves the recorded amounts and supplies the casting work. The
+helper uses a Chinese steel foundry design for wax patterns, ceramic
+shells, melting, firing, water and plant releases. The design uses
+4 kWh of electricity per kilogram of finished castings, above the older
+US industry average. The shell binder and wastewater treatment use
+representative suppliers, and saleable residues leave at the recycling
+handoff. The stainless steel foundry represents the casting steps for
+the specified low-alloy steel, with energy use and emissions that may
+differ at the actual supplier. Approval applies only to the three
+reviewed casting purchases.
+`GENESIS assembled and engineering workbooks <https://zenodo.org/records/8250228>`_,
+`Yuhuan steel foundry assessment, sections 3.3 to 3.6 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=43>`_,
+`US Department of Energy investment casting energy, Table 8-1 <https://www1.eere.energy.gov/manufacturing/resources/metalcasting/pdfs/profile.pdf#page=84>`_.
+
 The two GENESIS battery charging stations use the same copper converter
 for the metal stream from decommissioning power electronics. Both
 workbooks reproduce the positive conversion demand in the CLIC archive.
