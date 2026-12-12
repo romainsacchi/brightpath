@@ -11713,8 +11713,8 @@ The conversion reviews the two solvent rows separately despite their
 identical archived supplier names and masses. The exact dimethyl
 carbonate row in each variant reuses the reviewed plant-gate
 dimethyl carbonate helper in both the archive audit and Premise. The
-second row is blocked in both with the documented ethyl methyl
-carbonate reason. The high scenario's
+second row uses the scoped battery-grade ethyl methyl carbonate helper.
+Each row keeps its 0.375 kg purchase. The high scenario's
 source row 178 lacks the proxy comment, but it occupies the same slot
 as the explicitly labelled rows 69 and 128 in the other two scenarios.
 The product name and the four formulation quantities are the same.
@@ -11755,10 +11755,8 @@ products. It gives 3.01–3.64 kg CO₂-eq per kilogram of ethyl methyl
 carbonate. Changing the upstream ethanol route moves the land-use
 score by about fourfold. The range excludes delivery, catalyst and
 sieve supply and treatment, and direct releases from the ethyl methyl
-carbonate line. The assessment says that ethanol is purchased but
-does not identify how it was produced. Keep the three BAT4EVER ethyl
-methyl carbonate links blocked pending a better feedstock and utility
-basis. Do not change their solvent masses.
+carbonate line. The assessment identifies purchased ethanol without
+specifying its production route.
 `Huainan Shineway assessment, Tables 3.2-6, 3.3-3 and 2.3-2 <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf#page=104>`_,
 `Battery-grade ethyl methyl carbonate utility examples, Table 1 <https://patents.google.com/patent/EP4053100A1/en>`_.
 
@@ -11786,6 +11784,19 @@ verified split for Huainan.
 `Huainan assessment, sections 3.1.3 and 2.3.2 and site utility table <https://qxb-img-osscache.qixin.com/qianlima/%E5%85%B3%E4%BA%8E%E5%8F%97%E7%90%86%E5%B8%82%E8%B5%9B%E7%BA%AC%E7%94%B5%E5%AD%90%E6%9D%90%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A720%E4%B8%87%E5%90%A8%E4%BA%8C%E6%AC%A1%E9%94%82%E7%A6%BB%E5%AD%90%E7%94%B5%E6%B1%A0%E7%94%B5%E8%A7%A3%E6%B6%B2%E5%8F%8A%E9%85%8D%E5%A5%97%E5%8E%9F%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%AE%E5%8D%97%E8%B5%9B%E7%BA%AC%EF%BC%88%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA%E7%A8%BF%EF%BC%89.pdf>`_,
 `China standard GB/T 2589-2020, standard-coal conversion <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
 `Haike disclosure, per-product energy section <https://pdf.dfcfw.com/pdf/H2_AN202203281555540548_1.pdf#page=156>`_.
+
+The medium-confidence helper uses the Huainan material balance and
+allocates shared inputs by the mass of ethyl methyl carbonate, diethyl
+carbonate and saleable methanol. It reuses the reviewed dimethyl
+carbonate helper and uses Chinese biomass ethanol as the purchased
+ethanol proxy. The conventional patent case, scaled to Huainan's total
+energy, estimates 7.31 MJ of useful steam heat and 0.068 kWh of electricity
+per allocated kilogram. The helper includes fresh water, wastewater
+treatment, spent media and reported treated solvent vapours. The
+wastewater service approximates treatment and release where the Huainan
+design sends treated water for reuse. Final freight, site-specific
+infrastructure and unquantified waste-gas oxidation CO₂ are outside
+the model.
 
 The Dongying Herui design gives a separate, integrated candidate for
 battery-grade ethyl methyl carbonate. It makes its own dimethyl
@@ -11832,9 +11843,8 @@ separate ethylene carbonate line and wax production. The report also
 distinguishes on-site gas-fired process boilers from park steam for
 heating. A solvent helper still needs a defensible share of each
 utility and an accounting of purchased steam and on-site generation
-that avoids counting the same heat twice. The site totals therefore
-serve as a check on a future line model. The three BAT4EVER exchanges
-remain blocked with their original amounts.
+that avoids counting the same heat twice. The site totals provide an
+independent comparison for the Huainan design.
 `Fushun Dongke joint-line material balance, Table 4.2-11 <https://sthj.fushun.gov.cn/hbj/55b6f63e-1494-4cda-8d28-f53a2318c59b/9b324b31-21f1-4b25-8297-388a4e2ca96c/%E6%8A%9A%E9%A1%BA%E4%B8%9C%E7%A7%91%E6%96%B0%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B816%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A2%B3%E9%85%B8%E9%85%AF%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%8F%8A5%E4%B8%87%E5%90%A8%E5%B9%B4%E7%89%B9%E7%A7%8D%E8%9C%A1%E9%A1%B9%E7%9B%AE.pdf#page=116>`__,
 `Fushun Dongke project energy and heat supply, section 3.7 <https://sthj.fushun.gov.cn/hbj/55b6f63e-1494-4cda-8d28-f53a2318c59b/9b324b31-21f1-4b25-8297-388a4e2ca96c/%E6%8A%9A%E9%A1%BA%E4%B8%9C%E7%A7%91%E6%96%B0%E8%83%BD%E6%BA%90%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B816%E4%B8%87%E5%90%A8%E5%B9%B4%E7%A2%B3%E9%85%B8%E9%85%AF%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E5%8F%8A5%E4%B8%87%E5%90%A8%E5%B9%B4%E7%89%B9%E7%A7%8D%E8%9C%A1%E9%A1%B9%E7%9B%AE.pdf#page=97>`__.
 
@@ -11878,8 +11888,8 @@ residues from the shared off-gas controls. No process wastewater from
 the reaction does not imply zero cooling or scrubbing water. The
 published Chinese route comparison also shows that ethylene carbonate
 is one of several commercial routes, not a proxy for the entire global
-market. These checks do not change the existing scoped dimethyl
-carbonate approval or clear the ethyl methyl carbonate purchases.
+market. The existing dimethyl carbonate approval and the Huainan ethyl
+methyl carbonate approval each cover their own exact exchanges.
 `Jiangsu Sipai assessment, Tables 3.1.2-7 and 3.2.3-3 and section 3.2.2.3 <https://www.xwxq.gov.cn/xxxq/upload/ueditor/1559094401883.pdf>`_,
 `Comparison of Chinese dimethyl carbonate routes, Table 2 <https://hgxb.cip.com.cn/CN/10.11949/0438-1157.20251332>`_.
 
