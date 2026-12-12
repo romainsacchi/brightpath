@@ -16017,40 +16017,6 @@
     },
     {
       "archived_identity": [
-        "market for aluminium oxide, metallurgical",
-        "aluminium oxide, metallurgical",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 1,
-      "basis": "The original LP: Manufacturing of Display file and the CLIC archive both record one kilogram of aluminium oxide per one counted phone display. The original file also records one kilogram each of sputtering powder, electronic-grade silicon and a logic circuit. The manufacturer gives 199 grams for the complete handset. Confirm whether the one-kilogram quantities refer to material consumed per display, an upstream production basis, or a default entry. The alumina already included in the separately modelled display glass is a different supply.",
-      "evidence": [
-        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP: Manufacturing of Display, process 3f0944a1-4d0f-4329-84ee-c8e74169605e)",
-        "https://shop.shift.eco/shift6m (device specifications and mass)",
-        "https://zenodo.org/records/24278693 (record 4051, publication 6252)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4051,
-          "consumer_publication": 6252,
-          "exchange_index": 1,
-          "runtime_owner": {
-            "code": "22d01758aa685882a25bb6f6d3b27062",
-            "identity": [
-              "display production",
-              "display, counted component",
-              "GLO",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for coal gas",
         "coal gas",
         "GLO",
@@ -23229,6 +23195,104 @@
     }
   ],
   "inactive_background_supplier_reviews": [
+    {
+      "archived_identity": [
+        "market for aluminium oxide, metallurgical",
+        "aluminium oxide, metallurgical",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 1,
+      "basis": "The original SHIFT6m alumina entry cites a general phone chemistry diagram that describes aluminium oxide as a constituent of aluminosilicate display glass. It does not specify a separate purchase or the one-kilogram dose. The exact original LCD glass input maps to native LCD glass, which already includes aluminium oxide. Omit the separate bulk alumina row only when this glass input is present. Keep its archived mass and the separate protective glass component. The correction does not establish the actual glass mass or composition.",
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP: Manufacturing of Display, original material and service exchanges)",
+        "https://www.compoundchem.com/wp-content/uploads/2014/02/Elements-of-a-Smartphone.pdf (display-glass and transparent-film descriptions)",
+        "UVEK 2025 LCD glass, at plant, GLO, aluminium oxide already included in the glass bill of materials.",
+        "https://zenodo.org/records/24278693 (CLIC 4051, publication 6252, exchanges 1 and 19)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4051,
+          "consumer_publication": 6252,
+          "exchange_index": 1,
+          "runtime_owner": {
+            "code": "22d01758aa685882a25bb6f6d3b27062",
+            "identity": [
+              "display production",
+              "display, counted component",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: exact. Source provider: market for aluminium oxide, metallurgical | aluminium oxide, metallurgical | RoW; target ecoinvent 3.12: market for aluminium oxide, metallurgical | aluminium oxide, metallurgical | RoW.",
+          "runtime_code_aliases": [
+            "clic-c3946796caff431b9dcafd82ff994c84"
+          ],
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "market for glass, for liquid crystal display",
+              "glass, for liquid crystal display",
+              "GLO",
+              "kilogram"
+            ],
+            "archived_database": "ecoinvent-3.12-cutoff",
+            "archived_amount": 0.743,
+            "archived_comment": "Mapping disposition: exact. Source provider: market for glass, for liquid crystal display | glass, for liquid crystal display | GLO; target ecoinvent 3.12: market for glass, for liquid crystal display | glass, for liquid crystal display | GLO."
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for indium tin oxide powder, nanoscale, for sputtering target",
+        "indium tin oxide powder, nanoscale, for sputtering target",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 1,
+      "basis": "The original SHIFT6m ITO powder entry cites a general phone chemistry diagram that describes the deposited transparent film. The exact separate sputtering service already supplies an ITO target made from ITO powder. The diagram gives no separate powder purchase or one-kilogram dose. Omit only the bulk powder row when this sputtering exchange is present. Keep the exact volume and the rest of the display inventory. The correction does not establish the actual film thickness or production yield.",
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP: Manufacturing of Display, original material and service exchanges)",
+        "https://www.compoundchem.com/wp-content/uploads/2014/02/Elements-of-a-Smartphone.pdf (display-glass and transparent-film descriptions)",
+        "UVEK 2025 Sputtering, ITO, for LCD, RER, supplies ITO, sintered target, at plant, which includes ITO powder.",
+        "https://zenodo.org/records/24278693 (CLIC 4051, publication 6252, exchanges 3 and 14)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4051,
+          "consumer_publication": 6252,
+          "exchange_index": 3,
+          "runtime_owner": {
+            "code": "22d01758aa685882a25bb6f6d3b27062",
+            "identity": [
+              "display production",
+              "display, counted component",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: exact. Source provider: market for indium tin oxide powder, nanoscale, for sputtering target | indium tin oxide powder, nanoscale, for sputtering target | RoW; target ecoinvent 3.12: market for indium tin oxide powder, nanoscale, for sputtering target | indium tin oxide powder, nanoscale, for sputtering target | RoW.",
+          "runtime_code_aliases": [
+            "clic-c3946796caff431b9dcafd82ff994c84"
+          ],
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "market for sputtering, indium tin oxide, for liquid crystal display",
+              "sputtering, indium tin oxide, for liquid crystal display",
+              "GLO",
+              "cubic meter"
+            ],
+            "archived_database": "ecoinvent-3.12-cutoff",
+            "archived_amount": 8.02e-08,
+            "archived_comment": "Mapping disposition: exact. Source provider: market for sputtering, indium tin oxide, for liquid crystal display | sputtering, indium tin oxide, for liquid crystal display | GLO; target ecoinvent 3.12: market for sputtering, indium tin oxide, for liquid crystal display | sputtering, indium tin oxide, for liquid crystal display | GLO."
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for carbon dioxide, liquid",

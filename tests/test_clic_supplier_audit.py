@@ -4101,7 +4101,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 252
+    assert len(reviews) == 254
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4549,7 +4549,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
 @pytest.mark.parametrize(
     "consumer_id, publication, exchange_indices, reasons",
     [
-        (4051, 6252, [1], ["one kilogram of aluminium oxide"]),
         (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
         (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1373, 4465, [8], ["combined alkalization stream"]),

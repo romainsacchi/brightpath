@@ -19641,15 +19641,18 @@ The general rest-of-world market is not approved for PMMA sheet.
 `SHIFT6m final assembly, original exchange 39 <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
 `Mobile flash optics, PMMA as an example resin <https://patents.google.com/patent/US20160091777A1/en>`_.
 
-The separate SHIFT6m display assembly (4051) records one kilogram of
-bulk aluminium oxide per display. The original openLCA file also gives
-one kilogram each for sputtering powder, electronic-grade silicon and
-a logic circuit. The complete handset weighs 199 grams. The archive
-needs confirmation of whether those amounts are actual process inputs,
-come from a different production basis or are default entries. The
-scoped alumina approval for the separately modelled glass does not
-resolve the assembly's material quantity.
+The separate SHIFT6m display assembly (4051) lists one kilogram each
+of aluminium oxide and indium tin oxide powder. Its cited source
+describes the composition of display glass and its conductive coating.
+The native LCD glass already includes alumina. The native sputtering
+service buys a target that includes indium tin oxide powder.
+BrightPath omits each bulk purchase only when its corresponding
+original glass or sputtering exchange is present. The glass mass
+and sputtering volume are kept. Their actual quantities still need
+verification, as do the one-kilogram silicon and logic circuit entries.
+The complete handset weighs 199 grams.
 `SHIFT6m original LP: Manufacturing of Display file <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`_,
+`Compound Interest, display glass and coating <https://www.compoundchem.com/wp-content/uploads/2014/02/Elements-of-a-Smartphone.pdf>`_,
 `SHIFT6m handset specification <https://shop.shift.eco/shift6m>`_.
 
 The SHIFT6m assembly and OLED inventories reuse two native UVEK
