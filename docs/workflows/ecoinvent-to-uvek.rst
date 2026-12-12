@@ -22780,8 +22780,12 @@ links 4.10 kg of off-site non-sulfidic tailings to a sulfidic impoundment.
 BrightPath restores the non-sulfidic treatment and reuses the approved
 native global disposal inventory. This keeps the recorded mass and
 expresses it as positive treatment demand. The native treatment does
-not model a particular facility or a separate haul. The 2.34 kg
-tailings entry is unchanged.
+not model a particular facility or a separate haul. The source table
+identifies the separate 2.34 kg entry as tailings wastewater. The
+archive links it to solid sulfidic tailings treatment. The audit and
+Premise now flag that exact exchange. The receiving treatment and
+any water recirculation or overlap with the stored tailings need
+confirmation.
 `Abdelbaky, Appendix A.1, Table C.1 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=182>`_,
 `RAWCLIC manganese workbook, PR1_Mn_CN rows 18, 20, 28 and 29 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
 
@@ -26377,7 +26381,12 @@ and freight inputs used by the caustic soda and liquid nitrogen helpers.
 Eighteen other archived uses have the same sodium ethyl xanthate label,
 but that does not establish the actual collector. The Qinghai gold
 study (4521) gives an unspecified xanthate and the archived mass matches
-its dose. The Colombian gold study (4535) names a potassium xanthate.
+its dose. It describes European background data with Chinese transport.
+The sodium ethyl xanthate market was only added in ecoinvent 3.9, so the
+study's 2015 database citation cannot establish that specific choice.
+The exact exchange remains open for confirmation of the collector and
+its delivered form. The Colombian gold study (4535) names a potassium
+xanthate.
 The Canadian tungsten study (4986) lists an amyl collector distinct
 from the separately documented sodium cyanide. Do not extend the South
 African liquid approval to those exchanges. Where sodium ethyl xanthate
@@ -26385,6 +26394,7 @@ is independently confirmed, the delivered form and assay still matter.
 `Takalani, South African plant data, Table 14 and Appendix D <https://open.uct.ac.za/server/api/core/bitstreams/80bfc837-7adf-4c4f-bdce-b2cc4dc82595/content>`_,
 `AECI flotation reagents and liquid supply <https://aecimining.com/brochure/Metallurgy/AECI-MC-COMPANY-BROCHURE.pdf>`_,
 `Chen et al., Table 1 <https://doi.org/10.1016/j.ecolind.2020.107319>`_,
+`ecoinvent 3.9 change report, p. 65 <https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=65>`_,
 `Cano-Londoño et al., open-pit inventory, Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
 `Furberg et al., baseline mining, Table 4 <https://doi.org/10.1016/j.jclepro.2018.10.272>`_.
 

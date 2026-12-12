@@ -7452,6 +7452,119 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for sodium ethyl xanthate",
+        "sodium ethyl xanthate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Chen et al. identify a flotation xanthate and its mass, but give no salt, alkyl group, active assay or delivered form. The archived demand reproduces 0.19 kg per tonne of ore divided by 0.00173 kg of gold. The study's European background and its replacement with Chinese transport do not identify sodium ethyl xanthate. The ecoinvent change report lists this specific market as new in v3.9. Preserve the workbook proxy and mass while checking the collector identity and form before choosing a UVEK supplier.",
+      "links": [
+        {
+          "consumer_id": 4521,
+          "consumer_publication": 6722,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 109.8265895953757,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0197",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-68add5a4e72d499f94a86c1c2809416d"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.ecolind.2020.107319 (sections 3.3 and 4.4 and Table 1, reagent dose, supply modelling and gold yield)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR1_Au_CN_Qinghai, flotation reagent)",
+        "https://support.ecoinvent.org/hubfs/Change-Report-v3.9.pdf#page=65 (sodium ethyl xanthate market added in v3.9)",
+        "https://zenodo.org/records/24278693 (record 4521, publication 6722, exchange 1)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The gold study records 0.0289 cubic metres of wastewater treatment per tonne of ore, or 16.7052 cubic metres per kilogram of gold. Flotation, roasting and cyanidation fall within the study boundary. The study does not identify the treated stream, its composition or the treatment train. Confirm the treatment and any onsite pretreatment before choosing a supplier. Keep the published volume and the separate municipal and hazardous solid waste treatments.",
+      "links": [
+        {
+          "consumer_id": 4521,
+          "consumer_publication": 6722,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -16.70520231213873,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0197",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-68add5a4e72d499f94a86c1c2809416d"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.ecolind.2020.107319 (sections 3.3 and 4.4 and Table 1, wastewater treatment and gold yield)",
+        "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR1_Au_CN_Qinghai, wastewater exchange)",
+        "https://zenodo.org/records/24278693 (record 4521, publication 6722, exchange 14)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, generic",
+        "sulfidic tailings, generic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The source inventory table identifies this exact quantity as tailings wastewater. It separately gives 4.10 kilograms of tailings storage, which already has a reviewed non-sulfidic treatment. The archived supplier handles solid sulfidic tailings. Preserve the 2.34 kilograms of tailings wastewater and determine its receiving treatment, whether it is recirculated, and whether its disposal is already included in the stored tailings. The table does not establish a treatment train or water chemistry.",
+      "links": [
+        {
+          "consumer_id": 4682,
+          "consumer_publication": 6883,
+          "exchange_index": 19,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -2.34,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0358",
+            "identity": [
+              "mining, concentration, production and refining of manganese, metal",
+              "manganese, metal",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-a4743ce2eace448497e0fae939daae05"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84 (NRC Canada Table 32, distinct tailings wastewater and tailings storage quantities)",
+        "https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=182 (Abdelbaky, Appendix A.1 Table C.1, separate 4.10 kg tailings)",
+        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR1_Mn_CN tailings exchanges)",
+        "https://zenodo.org/records/24278693 (record 4682, publication 6883, exchange 19)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for used Li-ion battery",
         "used Li-ion battery",
         "GLO",
