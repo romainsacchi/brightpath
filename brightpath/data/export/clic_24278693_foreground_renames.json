@@ -17635,7 +17635,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The reported semifinished copper products are an input to cathode production. Table S3 does not specify their composition, degree of refining or physical form. RAWCLIC uses a generic copper anode link. Confirm which copper products were sold into each refining stage before selecting the supplier for these two purchases.",
+      "basis": "Table S3 lists separate inputs of semifinished copper products, 3,100 tonnes for shaft and 5,200 tonnes for flash production, alongside scrap and separately identified flash blister and matte. KGHM's 2012 report describes anode production and transfers within its integrated chain, and lists scrap, blister and concentrate as external feed categories. Later operator reports identify some semifinished stocks as anodes, but the 2012 disclosures do not assign these two masses to anode stock or distinguish transfers, returns and purchases. RAWCLIC uses a generic copper anode link. Preserve both amounts and require the copper form and supply boundary before selecting their supplier.",
       "links": [
         {
           "consumer_id": 4507,
@@ -17674,7 +17674,10 @@
       ],
       "evidence": [
         "https://media.springernature.com/original/springer-static/esm/art:10.1111%2Fjiec.12369/MediaObjects/44498_2016_2002009_MOESM1_ESM.pdf (Table S3, both furnace routes)",
-        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (shaft furnace row 12 and flash furnace row 14)"
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (shaft furnace row 12 and flash furnace row 14)",
+        "https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=63 (business segment and integrated process)",
+        "https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=139 (2012 external copper-bearing materials)",
+        "https://kghm.com/sites/default/files/KGHM_Transcript_3Q_2025.pdf#page=10 (separate, later anode stock example)"
       ]
     },
     {

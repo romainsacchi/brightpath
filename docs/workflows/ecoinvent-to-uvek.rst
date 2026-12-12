@@ -4470,6 +4470,21 @@ products unspecified, so both of those exchanges remain open.
 `CLIC shaft furnace inventory <https://clic.psi.ch/datasets/copper-production-and-refining-cathode-pyrometallurgical-shaft-furnace/versions/1.0.0/>`_,
 `CLIC flash furnace inventory <https://clic.psi.ch/datasets/copper-production-and-refining-cathode-pyrometallurgical-flash-furnace/versions/1.0.0/>`_.
 
+KGHM's 2012 report describes a chain that transfers intermediate
+products between its own stages and lists scrap, blister and imported
+concentrate as external feed categories. A later operating disclosure
+identifies stored anodes as the main semi-finished product built up
+before a furnace outage. This makes anode stock a plausible
+interpretation of the 2012 inputs. It does not establish what made up
+the 3,100 tonnes in the shaft inventory and 5,200 tonnes in the flash
+inventory, or whether they were internal transfers. An external anode
+supplier could count smelting twice if these were returns of metal made
+inside the reported boundary. The two exact archived amounts stay
+blocked pending that origin check.
+`KGHM 2012 report, business segment <https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=63>`__,
+`KGHM 2012 report, smelter production <https://kghm.com/sites/default/files/document-attachments/report_2012.pdf#page=139>`__,
+`KGHM 2025 operating disclosure, anode stock <https://kghm.com/sites/default/files/KGHM_Transcript_3Q_2025.pdf#page=10>`__.
+
 The historical Legnica flowsheet shows a separate 52–56% copper matte
 from briquetted concentrate, coke and recycled converter slag. Its
 typical concentrate contains 18% copper and 12% sulfur. If that concentrate
