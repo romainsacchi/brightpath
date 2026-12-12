@@ -25692,6 +25692,24 @@ and the separate ferromanganese slag input.
 `Bell Bay FY20 and FY21 waste registers, Table 8 in both reports <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=23>`_.
 `Bell Bay closure plan, section 9.1.7 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=30>`_.
 
+The west-side slag stockpiles have no documented link to the monitored
+wetland outlet. The closure plan uses groundwater monitoring to assess
+risks to waters down-gradient of the west side. The outlet mixes
+stormwater from other areas with treated sewage. The groundwater records
+include concentrations near the stockpiles but lack the attributable flow
+needed to calculate kilograms of manganese released per year. Barrel-test
+results also depend on whether the slag drains freely or remains saturated.
+A nearby soil survey identified wind-blown slag dust as a likely source
+of manganese in topsoil. Bell Bay's highest dust fallout in FY21 was
+measured near the slag haul road at a station also influenced by a
+scrap yard. Estimating the annual stockpile release requires attributing
+the dust to its sources or modeling emissions from the piles.
+`Bell Bay closure plan, section 13.1 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=46>`_,
+`Bell Bay groundwater monitoring, Appendix B <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=40>`_,
+`Bell Bay slag barrel tests, section 6 <https://epa.tas.gov.au/Documents/TEMCO%20Slag%20Re-Use%20EMP%2015%20Oct%202021.PDF#page=8>`_,
+`Bell Bay FY21 dust fallout, section 4.4 <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=69>`_,
+`Tasman Geotechnics soil survey, section 5.2 <https://epa.tas.gov.au/Documents/Midway%20Tasmania%20Pty%20Ltd%2C%20New%20Woodchip%20Processing%20Facility%2C%20Bell%20Bay%20-%20Appendices%20E-L.PDF#page=68>`_.
+
 The two Bell Bay furnace exchanges labelled as pitch buy unbaked
 Söderberg electrode paste. They use one helper at their recorded doses
 of 0.010 kg and 0.034 kg. It represents the 75% calcined anthracite and
