@@ -21198,10 +21198,23 @@ coal injection in Figure 4, divided by the reported pig-iron output.
 The conversion uses the existing Italian delivered hard-coal mix at
 that mass. The native supply covers imports and freight, with generic
 coal grades and no separate onsite pulverisation. The conversion
-preserves the recorded coke demand and blast-furnace emissions. The
-combined flux charge still requires review.
+preserves the recorded coke demand and blast-furnace emissions.
 `Renzulli et al., Figure 4 and Table 1 <https://www.mdpi.com/2071-1050/8/8/719>`_,
 `RAWCLIC iron workbook, PR6_Steel_IT row 45 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+The blast furnace's combined flux charge uses a crushed limestone proxy
+at medium confidence. The plant's safety report identifies limestone
+and dolomite from nearby quarries, crushed and screened before charging.
+It gives no split. The native Swiss plant-gate supplier represents the
+raw carbonate supply and keeps the recorded 1.483 g per kilogram of pig
+iron. At that dose, the difference between using all limestone and all
+dolomite is below 0.41% of the contribution of the recorded Italian
+electricity input in each of the 16 EF 3.1 indicators. The two end points
+are a sensitivity check, and the furnace emissions stay as reported.
+The sinter and steel converter charges remain open.
+`Renzulli et al., Figure 4 <https://www.mdpi.com/2071-1050/8/8/719>`_,
+`ILVA safety report, pp. 17 and 43 <https://cartografia.sit.puglia.it/DOC/RIR/06_RAPPORTI%20DI%20SICUREZZA/TARANTO/ILVA/relazione_generale.pdf#page=43>`_,
+`RAWCLIC iron workbook, PR6_Steel_IT row 43 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
 In the Taranto pig iron inventory (4598), the amount recorded as refinery
 sludge matches the blast furnace's dust and sludge output. The study

@@ -23,6 +23,51 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for lime, packed",
+        "lime, packed",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Medium confidence. Figure 4 gives the combined flux mass. The site's 2013 safety report identifies limestone and dolomite quarried nearby, crushed, screened and charged to the blast furnace. The mix is unreported. Use crushed limestone as a raw carbonate flux proxy at the original mass, with Swiss plant-gate production, no assumed blend proportions and no separate final delivery. The difference between the two native mineral endpoints is below 0.41% of the recorded Italian electricity contribution in each of the 16 screened indicators. These inputs exclude kiln calcination and preserve the recorded furnace emissions and other inputs.",
+      "links": [
+        {
+          "consumer_id": 4598,
+          "consumer_publication": 6799,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0274",
+            "identity": [
+              "refining of pig iron",
+              "pig iron",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.001483222932442727,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-98fcca754b1d4ddb962c3b41bb555e81"
+          ],
+          "supplier_identity": [
+            "limestone production, crushed, for mill",
+            "limestone, crushed, for mill",
+            "CH",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/su8080719 (Figure 4, 1,470 tonnes of flux per 991,085 tonnes of pig iron)",
+        "https://cartografia.sit.puglia.it/DOC/RIR/06_RAPPORTI%20DI%20SICUREZZA/TARANTO/ILVA/relazione_generale.pdf#page=43 (2013 safety report, pages 17 and 43; crushed and screened quarry carbonates)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 43)",
+        "Read-only comparison of native UVEK limestone and dolomite supplies at the recorded quantity in 16 EF 3.1 indicators."
+      ]
+    },
+    {
+      "archived_identity": [
         "market for refinery sludge",
         "refinery sludge",
         "Europe without Switzerland",
@@ -16890,23 +16935,6 @@
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": 0.04261037227638305,
           "archived_comment": null
-        },
-        {
-          "consumer_id": 4598,
-          "consumer_publication": 6799,
-          "exchange_index": 2,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0274",
-            "identity": [
-              "refining of pig iron",
-              "pig iron",
-              "IT",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.001483222932442727
         },
         {
           "consumer_id": 4599,
