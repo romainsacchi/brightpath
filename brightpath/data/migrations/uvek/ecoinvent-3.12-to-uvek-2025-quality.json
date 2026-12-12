@@ -6839,7 +6839,7 @@
       ],
       "disposition": "keep",
       "family": "steel residue recovery handoff with explicit stock credit",
-      "fingerprint": "3482c7b1666686922eff119bf3b7f97615c72ee8dd77c9738cfc5d40c34f14eb",
+      "fingerprint": "c3af107ff861029dd1296a3222b2b09fb91beb3187ce4b0c464ba7941f8d1b96",
       "reason": "The handoff contains only a unit-magnitude credit to the same material's verified input-free stock. No operating inventory is reproduced. Earlier physical review: The source hands one kilogram of the specified steelmaking residue across the recovery cut-off. Its only exchange besides production is a matching negative kilogram of the independently verified, burden-free recovery stock. Keep a separate handoff service and the signed internal stock exchange. The external waste demand changes sign, not physical mass. Do not introduce actual recycling, landfill, avoided metal, collection or freight. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {
@@ -6896,7 +6896,7 @@
       "confidence": "high",
       "disposition": "keep",
       "family": "production-only steel residue recovery stock",
-      "fingerprint": "d182d8887930c63b0ac0f1841f3b07e3cc03885e9d0ee66745ea3d7820915e2c",
+      "fingerprint": "c59a56bad5f74ba96b3a7d1cab97bfe051c55c1cb8a52d101bb4750ee9d468f9",
       "reason": "This exact 3.12 cut-off inventory has one positive, self-linked kilogram of recovered steelmaking residue and no other exchanges. Keep it as a production-only allocation stock. It is not a treated waste, shipped material or processed metal. Do not add furnace production, collection, sorting, disposal, or recycling burdens to this stock. Evidence: Exact read-only inventory checks of the 3.12 cut-off stock and recovery handoff. | https://support.ecoinvent.org/system-models (cut-off by classification, recyclable materials). | https://forum.ecoinvent.org/files/change_report_v3_7_20200918_.pdf#page=60 (reclassification of steelmaking by-products for recovery).",
       "witnesses": {
         "source": {

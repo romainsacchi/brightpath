@@ -21,6 +21,143 @@
     }
   ],
   "background_supplier_corrections": [
+    {
+      "archived_identity": [
+        "market for iron scrap, unsorted",
+        "iron scrap, unsorted",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Medium confidence. Zhang et al. Table S4 lists 0.95 kg of recovered iron slag per kg of vanadium pentoxide as an output of pretreatment. The Chengde industrial assessments document magnetically separated iron slag returned to ironmaking and list leach tailings separately. Reverse the exact archived 0.95 kg purchase to represent this outgoing ferrous material with the existing production-only cut-off stock. The stock represents the point where the recovered material leaves. It assigns no avoided production, downstream recovery or disposal. The grade and exact destination of the source study stream are unspecified. Keep the vanadium slag input separate.",
+      "links": [
+        {
+          "consumer_id": 5006,
+          "consumer_publication": 7207,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0682",
+            "identity": [
+              "vanadium pentoxide production, through sub-molten salt in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.95,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-3c310851b70a4b0c8507514166a873d9"
+          ],
+          "supplier_identity": [
+            "iron scrap, unsorted, Recycled Content cut-off",
+            "iron scrap, unsorted",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Table S4)",
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten)",
+        "https://zenodo.org/records/24278693",
+        "https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=145 (Table 3.1-31, separate iron slag and downstream routing)",
+        "Existing exact 3.10 and 3.12 production-only unsorted ferrous scrap cut-off stock; BrightPath UVEK rule bp-679e09d6edfabf75."
+      ],
+      "restore_recovery_handoff": true,
+      "corrected_amount": -0.95
+    },
+    {
+      "archived_identity": [
+        "market for lime, packed",
+        "lime, packed",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "Medium confidence. Figure 4 gives the combined flux mass. The site's 2013 safety report identifies limestone and dolomite quarried nearby, crushed, screened and charged to the blast furnace. The mix is unreported. Use crushed limestone as a raw carbonate flux proxy at the original mass, with Swiss plant-gate production, no assumed blend proportions and no separate final delivery. The difference between the two native mineral endpoints is below 0.41% of the recorded Italian electricity contribution in each of the 16 screened indicators. These inputs exclude kiln calcination and preserve the recorded furnace emissions and other inputs.",
+      "links": [
+        {
+          "consumer_id": 4598,
+          "consumer_publication": 6799,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0274",
+            "identity": [
+              "refining of pig iron",
+              "pig iron",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.001483222932442727,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-98fcca754b1d4ddb962c3b41bb555e81"
+          ],
+          "supplier_identity": [
+            "limestone production, crushed, for mill",
+            "limestone, crushed, for mill",
+            "CH",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/su8080719 (Figure 4, 1,470 tonnes of flux per 991,085 tonnes of pig iron)",
+        "https://cartografia.sit.puglia.it/DOC/RIR/06_RAPPORTI%20DI%20SICUREZZA/TARANTO/ILVA/relazione_generale.pdf#page=43 (2013 safety report, pages 17 and 43; crushed and screened quarry carbonates)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 43)",
+        "Read-only comparison of native UVEK limestone and dolomite supplies at the recorded quantity in 16 EF 3.1 indicators."
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for refinery sludge",
+        "refinery sludge",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": -0.0352391570854165,
+      "archived_amount_sign": -1,
+      "basis": "Medium confidence. Figures 3 and 4 report 34,925 tonnes of blast-furnace dust and sludge leaving the furnace and the same mass entering sintering for 991,085 tonnes of pig iron. The study models the stream as internal recycling without a separate allocation. Preserve the signed outgoing mass with the existing input-free cut-off stock. This adds no treatment, transport or avoided supply. The archived sintering inventory does not expose a separate matching input.",
+      "links": [
+        {
+          "consumer_id": 4598,
+          "consumer_publication": 6799,
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0274",
+            "identity": [
+              "refining of pig iron",
+              "pig iron",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-98fcca754b1d4ddb962c3b41bb555e81"
+          ],
+          "supplier_identity": [
+            "blast furnace sludge, for recovery, Recycled Content cut-off",
+            "blast furnace sludge, for recovery",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://www.mdpi.com/2071-1050/8/8/719 (Figures 3–5 and allocation method)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 51)",
+        "https://zenodo.org/records/24278693 (record 4598)"
+      ]
+    },
     {"archived_identity": ["market for scrap steel", "scrap steel", "RoW", "kilogram"], "archived_amount_sign": 1, "basis": "Ma et al. Table S2 lists 0.04 t of ferrous scrap as a raw material per 0.61 t of billet. The archived positive amount is a material charge even though the linked scrap market provides waste treatment. Use the reviewed prepared iron scrap supply as a proxy for charge-ready scrap. UVEK uses European collection and preparation to the scrap-yard gate, with no separately added final delivery. The scrap grade, supplier and final haul are unspecified. Preserve the mass and the separate recorded scrap input in workbook row 91.", "evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)", "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 63)", "https://zenodo.org/records/24278693 (CLIC record 4583, publication 6784, exchange 2)", "UVEK steel and iron inventory Tables 37–38 and the native converter steel input (processed iron scrap)"], "links": [{"consumer_id": 4583, "consumer_publication": 6784, "exchange_index": 2, "archived_amount": 0.06557377049180328, "archived_database": "ecoinvent-3.10-cutoff", "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 63.", "supplier_identity": ["market for iron scrap, sorted, pressed", "iron scrap, sorted, pressed", "RoW", "kilogram"], "runtime_owner": {"code": "rawclic-reviewed-0259", "identity": ["refining of steel in shandong, china", "steel", "CN-SD", "kilogram"], "source_version": "3.10"}}]},
     {"archived_identity": ["market for scrap steel", "scrap steel", "RoW", "kilogram"], "archived_amount_sign": -1, "basis": "Ma et al. Table S2 records 0.09 t of steel scrap for sale per 0.61 t of billet. Restore the signed, plant-gate scrap handoff with the existing input-free cut-off stock. The buyer, later preparation and displaced production are unspecified. The sale receives no avoided production credit or waste-treatment demand. The separate workplace scrap disposal remains in scope for its reviewed landfill service.", "evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)", "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 94)", "https://zenodo.org/records/24278693 (CLIC record 4583, publication 6784, exchange 33)", "Exact 3.10 and 3.12 positive production-only unsorted ferrous scrap cut-off stock"], "links": [{"consumer_id": 4583, "consumer_publication": 6784, "exchange_index": 33, "archived_amount": -0.147540983606557, "archived_database": "ecoinvent-3.10-cutoff", "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 94.", "supplier_identity": ["iron scrap, unsorted, Recycled Content cut-off", "iron scrap, unsorted", "GLO", "kilogram"], "runtime_owner": {"code": "rawclic-reviewed-0259", "identity": ["refining of steel in shandong, china", "steel", "CN-SD", "kilogram"], "source_version": "3.10"}}]},
     {
@@ -14812,7 +14949,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Figure 2 identifies the purchase as anthracene oil. Its mass per kilogram of coke and coke dust matches the archived light fuel oil entry. Taranto used this oil to absorb residual naphthalene from coke-oven gas and regenerated it on site. The original line stopped in 2013. The Nyborg permit documents light and heavy anthracene oils as primary coal-tar distillates and distinguishes them from both finished creosote and naphthalene-plant wash oil. It reports combined oil output and measurements of fugitive releases from tar distillation. A supplier model still needs evidence of the compatible cut and a common production basis for the distillation fuel mix, electricity and wastewater treatment. Native light fuel oil represents petroleum fuel, and native wood-preservative creosote has no documented tar-distillation stage.",
+      "basis": "Figure 2 identifies anthracene oil at the recorded dose. Taranto used it to absorb residual naphthalene from coke-oven gas and regenerated it onsite. The original line stopped in 2013. The equipment reference and Nyborg permit identify anthracene oil as a primary coal-tar distillate, separate from finished creosote and later wash oil workup. JICA Table 2.14 gives 0.193 kg of combined steam per kg of tar for the large Otto design, not two steam inputs of 0.193 kg. The two Otto energy cases and Nyborg's pooled yield give a UVEK-only material and utility screen of 1.10–1.15 kg CO₂-equivalent per kg of distillate. The screen uses a general treatment proxy for the reported water volume and leaves out cut-specific air and wastewater releases and final freight. The pooled measurements cannot establish these releases for the purchased solvent. Keep the exact exchange open for a grade-matched distillate model.",
       "links": [
         {
           "consumer_id": 4600,
@@ -14840,7 +14977,9 @@
         "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf (coke oven gas treatment and tar distillation products)",
         "https://dma.mst.dk/vis-sag/download/498fb85c-904b-4527-af03-360af7c72e2c#page=109 (Nyborg permit, annual product quantities; PDF page 115, stage-specific air measurements; PDF page 231, baseline report product flow diagram)",
         "https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf#page=8 (tar dewatering and separate wastewater routes)",
-        "Exact UVEK 2025 European light fuel oil and creosote supplier identities"
+        "Exact UVEK 2025 European light fuel oil and creosote supplier identities",
+        "https://d2zo35mdb530wx.cloudfront.net/_binary/UCPthyssenkruppUhde/bfca4e71-ab2a-46f0-94af-cd291b55b257/tkis_coke_plant_technologies.pdf#page=24 (primary tar refining and product cuts)",
+        "https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74 (Table 2.14, original steam row layout)"
       ]
     },
     {
@@ -15487,41 +15626,6 @@
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (Crenna et al., NMC111 rows 157–160 and 185–188; NMC811 rows 158–161 and 186–189)",
         "https://doi.org/10.1021/es903729a (Notter et al., supporting Table S13, 50 percent caustic solution)",
         "https://zenodo.org/records/24278693 (CLIC records 1221, 1222, 1258 and 1259; archived foil recipes)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for refinery sludge",
-        "refinery sludge",
-        "Europe without Switzerland",
-        "kilogram"
-      ],
-      "archived_amount": -0.0352391570854165,
-      "archived_amount_sign": -1,
-      "basis": "The archived refinery-sludge mass equals the blast-furnace dust and sludge output in Figure 4. Figure 3 takes the same tonnage as blast-furnace sludge at the sinter plant. The 2014 permit documents onsite recovery for this residue family. Confirm how the simplified foregrounds should represent the internal loop and any residual external treatment before converting the waste exchange.",
-      "links": [
-        {
-          "consumer_id": 4598,
-          "consumer_publication": 6799,
-          "exchange_index": 10,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0274",
-            "identity": [
-              "refining of pig iron",
-              "pig iron",
-              "IT",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://www.mdpi.com/2071-1050/8/8/719 (Figures 3–5 and allocation method)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 51)",
-        "https://zenodo.org/records/24278693 (record 4598)",
-        "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 90/469 and decision DVA-2014-0016401)"
       ]
     },
     {
@@ -16216,6 +16320,46 @@
     },
     {
       "archived_identity": [
+        "market for inert waste, for final disposal",
+        "inert waste, for final disposal",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -5.26,
+      "basis": "Table 2 reports calcium silicate as 5.26 kg per kg of magnesium, among residue components mixed in slag or sludge. It does not assign this mass to a landfill. RIMA's 2019 Bocaiuva review describes grinding the spent mixture and marketing or using it as a soil amendment. This later route is evidence to examine alongside residue composition, not proof of the reference year's destination. Confirm the complete residue mass and the receiving route together with the separately reported iron component before approval.",
+      "links": [
+        {
+          "consumer_id": 4678,
+          "consumer_publication": 6879,
+          "exchange_index": 7,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0354",
+            "identity": [
+              "magnesium production and refining",
+              "magnesium, refined",
+              "BR",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-60304d89605e4c3990184d16472c48fc"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.resconrec.2008.05.001 (Table 2)",
+        "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR2_Mg_BR_Dolomite_Bolzano)",
+        "https://zenodo.org/records/24278693",
+        "https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/0wU_6EGOigIFVh0pMU72JdYem7bBRKbJ.pdf#page=11 (2019 Bocaiuva review, section 3.1.2 and section 9.2)",
+        "https://repositorio.cefetmg.br/items/ffbb5d45-9ec3-4c77-b40e-4c797afb260f (Martins 2019, Table 8, sample provided by RIMA)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for iron scrap, unsorted",
         "iron scrap, unsorted",
         "GLO",
@@ -16223,7 +16367,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.18,
-      "basis": "Cherubini et al., Table 2 lists 0.18 tonnes of iron per tonne of magnesium under Bolzano wastes and residues. The workbook records the same quantity as a positive purchase of unsorted scrap. Confirm the iron-bearing residue and its receiving treatment or recovery route before choosing a UVEK link.",
+      "basis": "Table 2 reports 0.18 kg of elemental iron per kg of magnesium under wastes and residues. Section 3 states that these residues are mixed in slag or sludge. RIMA's later Bocaiuva assessment distinguishes maintenance scrap from the spent reduction mixture, which it reports using as a soil amendment. An analysis of RIMA's spent mixture finds only 3.2% Fe2O3 on the reported oxide basis. The archived iron line has no verified separately recoverable mass. Treat it as a component of the residue during review and keep the purchase blocked. Confirm its joint material balance and fate with the separate 5.26 kg calcium-silicate row.",
       "links": [
         {
           "consumer_id": 4678,
@@ -16239,47 +16383,19 @@
             ],
             "source_version": "3.10"
           },
-          "archived_database": "ecoinvent-3.10-cutoff"
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-60304d89605e4c3990184d16472c48fc"
+          ]
         }
       ],
       "evidence": [
         "https://doi.org/10.1016/j.resconrec.2008.05.001 (Table 2)",
         "https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx (PR2_Mg_BR_Dolomite_Bolzano)",
-        "https://zenodo.org/records/24278693"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for iron scrap, unsorted",
-        "iron scrap, unsorted",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Zhang et al., Table S4 reports this quantity as recovered iron slag, an output in the pretreatment stage. The RAWCLIC workbook instead buys the same mass as unsorted iron scrap. Confirm the recovered output and its accounting boundary before choosing a UVEK representation.",
-      "links": [
-        {
-          "consumer_id": 5006,
-          "consumer_publication": 7207,
-          "exchange_index": 2,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0682",
-            "identity": [
-              "vanadium pentoxide production, through sub-molten salt in china",
-              "vanadium pentoxide",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.95
-        }
-      ],
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Table S4)",
-        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten)",
-        "https://zenodo.org/records/24278693"
+        "https://zenodo.org/records/24278693",
+        "https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/0wU_6EGOigIFVh0pMU72JdYem7bBRKbJ.pdf#page=11 (2019 Bocaiuva review, section 3.1.2 and section 9.2)",
+        "https://repositorio.cefetmg.br/items/ffbb5d45-9ec3-4c77-b40e-4c797afb260f (Martins 2019, Table 8, sample provided by RIMA)"
       ]
     },
     {
@@ -16881,23 +16997,6 @@
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": 0.04261037227638305,
           "archived_comment": null
-        },
-        {
-          "consumer_id": 4598,
-          "consumer_publication": 6799,
-          "exchange_index": 2,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0274",
-            "identity": [
-              "refining of pig iron",
-              "pig iron",
-              "IT",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.001483222932442727
         },
         {
           "consumer_id": 4599,

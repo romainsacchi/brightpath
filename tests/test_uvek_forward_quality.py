@@ -11106,9 +11106,9 @@ def test_yangtze_zinc_tailings_reuse_the_native_service_only_for_the_recorded_wa
         assert blocked.details["disposition"] == "outside_foreground_scope"
 
 
-def test_cutoff_blast_furnace_gas_keeps_the_signed_stock_without_information_loss():
-    amount = -0.0199
-    doc = foreground({**rule("bp-308cde3f8313ef22")["source"], "type": "technosphere", "amount": amount})
+@pytest.mark.parametrize("rule_id, amount", [("bp-308cde3f8313ef22", -0.0199), ("bp-ae142c39fbffd038", -0.0352)])
+def test_cutoff_blast_furnace_residue_keeps_the_signed_stock_without_information_loss(rule_id, amount):
+    doc = foreground({**rule(rule_id)["source"], "type": "technosphere", "amount": amount})
     policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
     result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
     assert result.succeeded, result.report.to_json()

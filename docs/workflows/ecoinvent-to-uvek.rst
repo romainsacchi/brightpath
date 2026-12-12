@@ -21198,25 +21198,46 @@ coal injection in Figure 4, divided by the reported pig-iron output.
 The conversion uses the existing Italian delivered hard-coal mix at
 that mass. The native supply covers imports and freight, with generic
 coal grades and no separate onsite pulverisation. The conversion
-preserves the recorded coke demand and blast-furnace emissions. The
-combined flux charge and blast-furnace residue still require review.
+preserves the recorded coke demand and blast-furnace emissions.
 `Renzulli et al., Figure 4 and Table 1 <https://www.mdpi.com/2071-1050/8/8/719>`_,
 `RAWCLIC iron workbook, PR6_Steel_IT row 45 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
-Two residue exchanges have open foreground questions. The amount recorded
-as refinery sludge matches the blast furnace's dust and sludge output.
-The same tonnage appears as blast-furnace sludge entering sintering.
-The 2014 permit documents onsite recovery of this residue family. The
-archived foregrounds need a confirmed treatment for the internal loop
-and any externally treated share. The positive blast-furnace slag
-purchase in the basic oxygen furnace (4599) matches the reported
-outgoing basic oxygen furnace slag. The study says it was used to fill
-a quarry on the steelworks site. BrightPath blocks the purchase in the
-audit and at runtime. It does not turn the row into an avoided-supply
-credit or use a generic landfill without reviewing the onsite receiving
-service.
+The blast furnace's combined flux charge uses a crushed limestone proxy
+at medium confidence. The plant's safety report identifies limestone
+and dolomite from nearby quarries, crushed and screened before charging.
+It gives no split. The native Swiss plant-gate supplier represents the
+raw carbonate supply and keeps the recorded 1.483 g per kilogram of pig
+iron. At that dose, the difference between using all limestone and all
+dolomite is below 0.41% of the contribution of the recorded Italian
+electricity input in each of the 16 EF 3.1 indicators. The two end points
+are a sensitivity check, and the furnace emissions stay as reported.
+The sinter and steel converter charges remain open.
+`Renzulli et al., Figure 4 <https://www.mdpi.com/2071-1050/8/8/719>`_,
+`ILVA safety report, pp. 17 and 43 <https://cartografia.sit.puglia.it/DOC/RIR/06_RAPPORTI%20DI%20SICUREZZA/TARANTO/ILVA/relazione_generale.pdf#page=43>`_,
+`RAWCLIC iron workbook, PR6_Steel_IT row 43 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+In the Taranto pig iron inventory (4598), the amount recorded as refinery
+sludge matches the blast furnace's dust and sludge output. The study
+reports the same 34,925 tonnes entering sintering and models internal
+recycling without a separate allocation. BrightPath keeps the signed
+outgoing amount and links it to the existing blast-furnace sludge cut-off
+stock. The stock adds no treatment, transport or avoided production
+credit. The archived sintering inventory has no separate matching sludge
+input. This medium-confidence correction applies only to the reviewed
+pig iron exchange.
+`Taranto primary inventory, Figures 3–4 and allocation method <https://www.mdpi.com/2071-1050/8/8/719>`_,
+`RAWCLIC iron workbook, PR6_Steel_IT row 51 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+In the Taranto steel-refining inventory (4599), a positive slag purchase
+matches the amount of basic oxygen furnace slag sent to fill an onsite
+quarry. Later inspection records identify iron recovery before quarry
+placement at Mater Gratiae and report nickel and barium leaching above
+the acceptance limits for samples of untreated slag. The exchange
+remains blocked pending a supplier that represents the practice modeled
+by the study.
 `Taranto primary inventory, Figures 3–5 and allocation method <https://www.mdpi.com/2071-1050/8/8/719>`_,
-`Italian environment ministry, Taranto procedure 90/469 <https://va.mite.gov.it/en-GB/Oggetti/Info/1907>`_.
+`Italian environment ministry, Taranto procedure 90/469 <https://va.mite.gov.it/en-GB/Oggetti/Info/1907>`_,
+`Italian parliamentary record, Mater Gratiae slag recovery and leaching <https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/indiceetesti/204/005_RS/00000023.pdf#page=9>`_.
 
 The Taranto steel-refining inventory (4599) also sends used mineral oil
 to a generic waste market. The operator's environmental report lists
@@ -21671,13 +21692,22 @@ positive background inputs is under 1% at 100 km and under 2% across
 are not changed by this approval.
 `RAWCLIC nickel workbook, PR11_NiSO4_World row 115 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
 
-The Brazilian Bolzano magnesium inventory (4678) is not approved for
-the delivered scrap helper. Cherubini et al. list the same 0.18 kg of
-iron per kg of magnesium as a residue, not as a purchased input. An
-output or treatment route still needs confirmation. Neither the sign
-nor the supplier should be changed as part of the scrap mapping.
-`Cherubini et al., Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
-`RAWCLIC magnesium workbook, PR2_Mg_BR_Dolomite_Bolzano row 34 <https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx>`_.
+The Brazilian Bolzano magnesium inventory (4678) buys 0.18 kg of
+unsorted scrap and sends 5.26 kg of inert waste to landfill per
+kilogram of magnesium. The study gives those masses for elemental
+iron and calcium silicate within wastes and says that the materials
+are mixed in slag or sludge. The two archive rows therefore need a
+joint mass balance. RIMA's later Bocaiúva assessment describes
+grinding the spent reduction mixture for agricultural use and
+lists maintenance scrap separately. An analysis of RIMA's spent
+mixture reports 3.2% iron oxide on the measured oxide basis. These
+sources establish a plausible mixed-residue route and leave the
+reference year's fate and complete mass uncertain. BrightPath
+keeps both exchanges open until those points are resolved.
+`Cherubini et al., section 3 and Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
+`RAWCLIC magnesium workbook, PR2_Mg_BR_Dolomite_Bolzano <https://zenodo.org/records/15075067/files/Mg_LCIs_BW_Final_v2.xlsx>`_,
+`Minas Gerais, Bocaiúva licensing review, sections 3.1.2 and 9.2 <https://sistemas.meioambiente.mg.gov.br/reunioes/uploads/0wU_6EGOigIFVh0pMU72JdYem7bBRKbJ.pdf#page=11>`_,
+`Martins, analysis of RIMA spent mixture, Table 8 <https://repositorio.cefetmg.br/items/ffbb5d45-9ec3-4c77-b40e-4c797afb260f>`_.
 
 The same Brazilian inventory buys 0.70 kg of ferrosilicon per kg of
 magnesium as a distinct reducing alloy. Brazil's published process
@@ -21685,7 +21715,7 @@ description identifies FeSi75. The existing delivered FeSi75 helper
 can replace the archived global market without changing that alloy
 mass. Its Chinese grid, reductant and delivery assumptions are a
 procurement proxy, not a model of the Brazilian plant's captive
-charcoal-based supply. The disputed iron residue remains blocked.
+charcoal-based supply. The mixed-residue exchanges remain open.
 `Cherubini et al., Table 2 <https://doi.org/10.1016/j.resconrec.2008.05.001>`_,
 `Brazilian official gazette, production description <https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=25%2F09%2F2020&jornal=515&pagina=20>`_.
 
@@ -21752,14 +21782,20 @@ delivery, or equipment. The change applies only to these two exchanges.
 `Chengde industrial assessment, Table 3.1-4 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=102>`_,
 `Hebei cryogenic air-separation survey, Tables 2 and 3 <https://scjg.hebei.gov.cn/uploads/1/file/public/202205/20220511145042_owdxlnmlrk.pdf#page=13>`_.
 
-The iron scrap exchange in the same process is not covered.
-The workbook lists 0.95 kg of unsorted iron scrap as a purchase.
-The underlying study reports that quantity as recovered iron slag
-leaving pretreatment, while the workbook supplies vanadium slag
-separately. Keep the scrap row unchanged and blocked until its recovery
-or disposal route and allocation are confirmed.
+The same process lists a 0.95 kg purchase of unsorted iron scrap per
+kilogram of vanadium pentoxide. The source study reports that mass as
+recovered iron slag leaving pretreatment. The Chengde industrial
+assessment confirms that magnetically separated iron slag goes back to
+ironmaking, and lists the vanadium extraction tailings separately.
+BrightPath restores the outgoing sign and keeps the mass using the
+existing production-only ferrous scrap cut-off stock. This is a
+medium-confidence representation of the point where the residue leaves.
+It carries no avoided steel production or downstream treatment.
+The source does not identify the outgoing grade or the receiving plant.
+The vanadium slag input stays separate.
 `RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 11 and 36 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
-`Zhang et al., supporting Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_.
+`Zhang et al., supporting Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`Chengde industrial assessment, Table 3.1-31 <https://shj.chengde.gov.cn/attach/0/7cc47f5067ad48e3abd094d9c921161b.pdf#page=145>`_.
 
 The same sub-molten-salt inventory (5006) has a separate positive
 20.53 kg generic inorganic chemical purchase per kilogram of vanadium
@@ -24039,10 +24075,14 @@ wash-oil grade is still needed.
 `NGA port distances, Publication 151 <https://msi.nga.mil/api/publications/download?key=16694076%2FSFH00000%2FPub151bk.pdf>`_,
 `European Commission iron and steel reference, tar distillation products <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_is_bref_1201.pdf#page=144>`_.
 
-The JICA engineering review reports fuel, electricity and separate
-heating and ejector steam for two coal-tar distillation designs. The
-fuel demand is 0.33–0.84 MJ per kilogram of tar across the two Otto
-designs. The Haixing assessment separately lists two anthracene-oil
+The JICA engineering review reports 0.33–0.84 MJ of furnace fuel
+and 0.0069–0.021 kWh of electricity per kilogram of tar for two Otto
+designs. The smaller design uses 0.065 kg of ejector steam and
+0.175 kg of heating steam per kilogram. The large Otto design uses
+0.193 kg of steam in total, and the Koppers column gives 0.125 kg
+in total. Each of those two values spans both steam rows in the
+original table. Reading both rows separately would double the
+steam demand in those designs. The Haixing assessment separately lists two anthracene-oil
 cuts, wash oil, pitch and other products. Its existing operation
 reports about 45 kWh of electricity, 87 m³ of coke-oven gas and
 137 kg of steam per tonne of tar. These totals cover the whole
@@ -24075,6 +24115,20 @@ off-site industrial treatment for some streams. A helper still needs a
 compatible absorber grade and the quantities of distillation fuel,
 electricity and wastewater treatment on a common production basis. The
 Nyborg figures give a measured comparison for screening those quantities.
+
+The equipment manufacturer's flowsheet places anthracene oil at the
+primary distillation outlet. A UVEK-only screen combines the two Otto
+energy designs with Nyborg's pooled yield and a generic wastewater
+treatment placeholder. It gives 1.10–1.15 kg CO₂-equivalent per
+kilogram of the modeled distillate, or 0.420–0.440 g per kilogram
+of coke at the recorded dose. Raw tar accounts for 89–93% of
+the screened climate score. The two cases use natural-gas
+combustion as a furnace proxy. They exclude cut-specific air and
+water releases and final transport. The pooled yield and generic
+treatment cannot establish those releases for the purchased solvent.
+Keep the exact anthracene oil exchange open.
+`thyssenkrupp Uhde, tar refining, section 17 <https://d2zo35mdb530wx.cloudfront.net/_binary/UCPthyssenkruppUhde/bfca4e71-ab2a-46f0-94af-cd291b55b257/tkis_coke_plant_technologies.pdf#page=24>`_,
+`JICA, original layout of Table 2.14 <https://openjicareport.jica.go.jp/pdf/11511797_03.pdf#page=74>`_.
 `Danish EPA, 2017 Nyborg permit, technical report pp. 9–17 and baseline report section 2.1 <https://dma.mst.dk/vis-sag/download/498fb85c-904b-4527-af03-360af7c72e2c#page=107>`_,
 `Nyborg Municipality, 2026 wastewater review, sections 6d–6e <https://www.nyborg.dk/media/nkboloir/endelig-miljoeteknisk-redegoerelse-revurdering-af-spildevandstilladelse-aod.pdf#page=8>`_.
 
