@@ -23552,10 +23552,27 @@ and the dependent advanced high-strength steel inventory.
 
 CLIC record 4584 is a separate Shandong coke-production inventory.
 Ma et al. report 480 kg of blended coal for 360 kg of coke, which
-reproduces the RAWCLIC hard-coal purchase. The study does not identify
-the blend's grades or preparation. The existing UVEK Chinese steam-coal
-approval is for fuel, not this coke feedstock. UVEK's own coke model uses
-an unspecified hard-coal mix from a different region.
+reproduces the RAWCLIC purchase of 1.333 kg per kilogram of coke.
+The study gives no blend details. A separate Qingdao steelworks
+assessment documents buying washed coking coal from four Chinese
+provinces by rail. BrightPath uses native Chinese prepared coal to
+represent mining and washing, plus a representative 656 km rail haul.
+The helper uses native electric and diesel train operations and keeps
+the track and rolling stock. The 2016 share of electrified route
+kilometres approximates the share of freight moved by electric trains.
+Exact mine releases, blend grades, moisture and delivery routes are
+unknown. The approval applies only to this coal purchase and keeps its
+archived amount. The coke-making process stays in the foreground.
+For the coal purchase alone, the EF 3.1 climate score falls 15%,
+water use 91% and particulate matter formation 98% relative to the
+original generic market. The original result is dominated by water
+reported in mine preparation and particulate emissions from the
+mine's coal-fired electricity. UVEK represents those mining inputs
+and releases differently. These scores do not cover coke production.
+`Qingdao steelworks assessment, section 3.1.1 <https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=87>`_,
+`Chinese coal rail distance, Table 4 <https://doi.org/10.1093/ijlct/ctae181>`_,
+`2016 railway statistics <https://www.mot.gov.cn/shuju/tongjishuju/tielu/202512/t20251227_4191828.html>`_,
+`Coal rail traction history <https://www.resci.cn/EN/abstract/article/1007-7588/49577>`_.
 
 Three other workbook purchases reproduce separate rows of Ma et al.'s
 inventory, but their supplier names do not follow from the source.
@@ -23570,8 +23587,7 @@ BrightPath blocks the three exact purchases without changing their
 published amounts. Confirm the air and steam units and the gas
 coproduct identity and allocation before choosing replacements.
 `Ma et al., supplementary Table S1, coking column <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
-`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
-``UVEK 2025 Hard coal coke, at plant (GLO)``.
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
 The separate Shandong blast furnace (4582) buys 0.13158 kg of
 unburned coal per kilogram of molten iron. This reproduces
@@ -23596,8 +23612,8 @@ Five Chinese graphite and borate inventories use hard coal for heat. The
 approved UVEK supply includes Chinese production, imports, freight, handling
 and losses. It preserves the coal demand and the combustion already modelled
 by the foregrounds. Trade years, freight modes and loss assumptions differ.
-FOEN describes the native supply mix as steam coal. The coking inventories
-still need evidence for a suitable coking-coal supply.
+FOEN describes the native supply mix as steam coal. Coking-coal purchases
+require separate evidence for their feedstock and delivery.
 `FOEN solid fossil fuel inventories, section 5.4 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf>`_,
 `Engels et al., natural graphite production <https://doi.org/10.1016/j.jclepro.2022.130474>`_,
 `RAWCLIC boron workbook <https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx>`_.
