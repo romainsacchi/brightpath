@@ -111,7 +111,8 @@ def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
     exclusions = audit.CLIC_24278693_REUSE_EXCLUSIONS
     dust = exclusions[("bp-434f170fb4106a3a", 2041)]
     assert "archived 3.7 market" in dust and "migrated 3.12 market" in dust
-    assert "Chromium VI and arsenic" in dust
+    assert "chromium VI revision lowers" in dust
+    assert "independently supported arsenic release" in dust
     gas = (
         ("bp-e5c0f91e3ad85dad", 4326),
         ("bp-d072bb271c449f54", 4335),
@@ -4407,7 +4408,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             4346,
             6547,
             [10, 14, 15, 16, 17],
-            ["IAI row 79", "scrubber sludge", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
+            [
+                "IAI row 79",
+                "scrubber sludge",
+                "IAI row 93",
+                "hazardous waste as a subset",
+                "hazardous waste as a subset",
+            ],
         ),
         (4326, 6527, [8, 12], ["omits fuel-use carbon dioxide", "external recycling"]),
         (
@@ -4564,7 +4571,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4597, 6798, [2, 4], ["combined flux and lime charge", "external iron-bearing residues"]),
         (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
-        (4629, 6830, [6], ["equipment quantity before relinking"]),
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4684, 6885, [14], ["whole unbaked electrode paste"]),
@@ -4606,7 +4612,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4986, 7187, [1, 4, 6, 11], ["amyl xanthate", "flotation frother", "pine oil dose", "streams overlap"]),
         (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
-        (5029, 7230, [6], ["equipment quantity before relinking"]),
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
         (5003, 7204, [13, 14], ["reused in leaching and residue washing", "reference gas conditions"]),
         (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
@@ -5819,6 +5824,83 @@ def test_tungsten_particleboard_helper_preserves_the_reviewed_purchase():
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_lead_and_zinc_municipal_waste_preserves_each_treatment_mass():
+    rule_id = "bp-64d27d9b41870b7d"
+    recipe_id = "clic-chinese-municipal-waste-treatment-with-collection"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    alternatives = audit.reviewed_recipe_alternatives(decision)
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    resource = audit.load_uvek_technosphere_resource()
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    datasets = {}
+    for alternative in alternatives:
+        (owner,) = alternative["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        dataset = datasets.setdefault(owner["code"], {**identity, "code": owner["code"], "exchanges": [production]})
+        dataset["exchanges"].append({**source, **alternative["exchange_match"], "type": "technosphere"})
+
+    original = audit.document(list(datasets.values()), context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    lead, zinc, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for converted, amounts in (
+        (lead, (0.0003374286478005773, 0.0007620259562361307)),
+        (zinc, (0.0004021357251806187, 0.0009529333274891799)),
+    ):
+        uses = converted["exchanges"][1:]
+        assert tuple(e["amount"] for e in uses) == amounts
+        assert all(audit._identity(e) == audit._identity(helper) for e in uses)
+
+    unreviewed = audit.document([{**next(iter(datasets.values())), "code": "unreviewed"}], context)
+    blocked = audit.execute_background_migration(unreviewed, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is unreviewed
+
+
+def test_lead_and_zinc_share_a_scoped_conveyor_freight_helper():
+    rule_id = "bp-c7efdf310ddc612a"
+    recipe_id = "clic-chinese-mine-conveyor-freight"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    lead, zinc = audit.reviewed_recipe_alternatives(decision)
+    resource = audit.load_uvek_technosphere_resource()
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    provider = audit.PackageCatalogProvider()
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+
+    def foreground(scope):
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        purchase = {**source, **scope["exchange_match"], "type": "technosphere"}
+        return {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+
+    datasets = [foreground(lead), foreground(zinc)]
+    original = audit.document(datasets, context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and original.data == datasets, [issue.code for issue in result.report.issues]
+    converted_lead, converted_zinc, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for converted, expected in zip(
+        (converted_lead, converted_zinc), (9.920157308250898e-10, 1.182249841281101e-09), strict=True
+    ):
+        assert converted["exchanges"][1]["amount"] == expected
+        assert audit._identity(converted["exchanges"][1]) == audit._identity(helper)
+    assert {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"} == {
+        "Electricity, medium voltage, at grid": 1.158 / 3.6,
+        "Conveyor belt, at plant": 1000 / (1000 * 18 * 365 * 20),
+    }
+
+    altered = foreground(lead)
+    altered["exchanges"][1]["amount"] *= 10
+    outside = audit.document([altered], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_genesis_plasticizer_uses_the_reviewed_dibutyl_phthalate_supply():
     rule_id = "bp-2a434912d19a84ef"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]
@@ -5841,7 +5923,11 @@ def test_genesis_plasticizer_uses_the_reviewed_dibutyl_phthalate_supply():
     assert audit._identity(converted["exchanges"][1]) == audit._identity(helper)
     assert converted["exchanges"][1]["amount"] == 2.742
     (release,) = [exchange for exchange in helper["exchanges"] if exchange["name"] == "Dibutyl phthalate"]
-    assert (release["type"], tuple(release["categories"]), release["amount"]) == ("biosphere", ("water", "ocean"), 1.25e-7)
+    assert (release["type"], tuple(release["categories"]), release["amount"]) == (
+        "biosphere",
+        ("water", "ocean"),
+        1.25e-7,
+    )
 
     altered = {**dataset, "exchanges": [production, {**purchase, "amount": 2.5}]}
     outside = audit.document([altered], context)
@@ -6853,9 +6939,7 @@ def test_reviewed_copper_purchases_reuse_the_existing_pentahydrate_recipe(source
     source = ("market for copper sulfate", "copper sulfate", "GLO", "kilogram")
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
     (entry,) = [
-        row
-        for row in audit.reviewed_recipe_alternatives(decision)
-        if row["foregrounds"][0]["code"] == source_code
+        row for row in audit.reviewed_recipe_alternatives(decision) if row["foregrounds"][0]["code"] == source_code
     ]
     assert entry["recipe_id"] == "clic-guangdong-copper-sulfate-pentahydrate"
     assert entry["exchange_match"]["amount"] == amount

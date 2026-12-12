@@ -397,7 +397,9 @@ def test_copper_sulfate_uses_one_finished_crystal_recipe_for_exact_purchases():
         0.003518350698009931,
         0.004439716312056737,
         0.01702127659574468,
+        0.01897381688256603,
         0.02324,
+        0.02488698200724792,
         150.2890173410405,
     ]
     provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()

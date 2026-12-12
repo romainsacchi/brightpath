@@ -3884,46 +3884,67 @@ mass. The model assumes dry waste. Actual conditioning, moisture,
 local acceptance and collection are unspecified.
 
 The two inventories share a municipal waste row in mining and
-concentration, split between lead and zinc by the existing coproduct
-allocation. Each also has a separate municipal waste row in smelting
-and refining. In the source workbooks these are rows 19 and 84. The
-workbooks identify the waste only by its market label. Jia et al.'s
-supplement distinguishes the two stages and reports air and water
-emissions, but does not provide municipal solid waste composition,
-collection or disposal routes for either stage. Do not use the
-separate hazardous waste row to infer treatment for these four exchanges.
+concentration, split by the existing coproduct allocation. Each also
+has a separate municipal waste row in smelting and refining. Chinese
+lead-zinc mine and smelter assessments document collection of staff
+refuse by local sanitation services, with industrial and hazardous
+waste handled separately. The source workbooks give no facility or
+composition. One helper supplies formal municipal collection and
+treatment for these four exchanges at medium confidence.
 
-A direct link to the Swiss sanitary landfill would replace the mixed
-ecoinvent treatment market with a single route. Even a generic China
-proxy needs a year or a period assumption. Sanitary landfill fell from
-about 82% to 52% of formally treated urban municipal waste from 2008 to
-2018, the period covered by Jia et al. Incineration rose from about 15%
-to 45%. These national figures are not treatment records for the mines
-or smelters. Leave the four exchanges open rather than assume a single
-route or reuse a landfill approval from another study.
+The helper pools national urban tonnages over the study's 2008–2018
+period. It sends 68.1% of each kilogram to sanitary landfill and 31.9%
+to incineration. The two routes absorb the remaining 2.5% of reported
+formal treatments. Their tonnage-weighted collection distance is
+30.1 km, using the two distances published for Guangzhou. The Swiss
+UVEK treatment models use their own waste moisture, emissions and
+residue handling. County and urban treatment mixes can differ, and the
+actual receiving facilities are unknown. BrightPath keeps each
+allocated waste mass and reverses the sign once to express a positive
+treatment demand. The approval is limited to the four published
+municipal waste exchanges.
+
+Using the same UVEK suppliers and haul distances, the 2018 urban and
+county treatment mixes give 0.61 and 0.64 kg CO₂-equivalent per
+kilogram of waste, compared with 0.62 for the pooled mix. EF 3.1
+land-use scores shift by about 13% in either direction. These results
+cover the waste service only.
 `RAWCLIC lead workbook, PR5 rows 11 and 13 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC lead workbook, PR5 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
 `RAWCLIC zinc workbook, PR3 rows 19, 20 and 84 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
 `Jia et al., supporting information, section S.2 and Tables S2–S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622047928-mmc1.docx>`_,
-`Chinese Ministry of Commerce, urban municipal waste statistics <https://picpolicy.mofcom.gov.cn/file/20220314/7031647225343930.pdf#page=5>`_.
+`Chinese Ministry of Commerce, urban and county municipal waste statistics, Tables 3.1 and 3.3 <https://picpolicy.mofcom.gov.cn/file/20220314/7031647225343930.pdf#page=5>`_,
+`Guangzhou collection distances, section 3.2.3 <https://doi.org/10.3390/systems13010012>`_,
+`Shaanxi lead-zinc mine, staff refuse <https://sthjt.shaanxi.gov.cn/sy/gs/202205/P020241011608086177528.pdf#page=120>`_,
+`Chifeng zinc smelter, municipal collection <https://sthjj.chifeng.gov.cn/ywgz/hjyxpjhpwgl/hjyxpjgl/202411/t20241120_2470616.html>`_.
 
-Both lead and zinc inventories request positive tonne-kilometres of
-conveyor transport, alongside separate lorry freight and mining
-electricity. The exact UVEK catalog has conveyor equipment per metre
-and Chinese medium-voltage electricity per kilowatt-hour. The equipment
-reference covers materials and end of life. It gives no operating
-energy or lifetime transport output.
+The lead and zinc inventories (4629 and 5029) share one conveyor
+freight input from mining and concentration. One helper supplies it at
+medium confidence. Per tonne-kilometre it uses 0.322 kWh of native
+Chinese medium-voltage electricity and about 0.00000761 m of native
+conveyor equipment, including manufacture and end of life. The power
+comes from a published uphill ore conveyor design at 1,000 tonnes per
+hour. The equipment share assumes 18 operating hours per day and a
+20-year life, using independent mining references. These are proxy
+assumptions for the unspecified conveyor, and separate lubrication
+and maintenance are outside the model.
 
-The public copper-ore study reports roughly 0.26–0.33 kWh per
-tonne-kilometre across its full-route cases at the two specified loads
-for a three-kilometre uphill route. This range provides an engineering
-comparison. The lead and zinc workbooks give no lift, operating load or
-lifetime throughput. A helper still needs a representative duty and
-lifetime throughput on the same basis, plus confirmation that the
-separate foreground electricity excludes conveyor operation.
+The two archived doses are below 1.2 × 10⁻⁹ tonne-kilometres per
+kilogram of refined metal. The helper adds less than 4 × 10⁻¹⁰ kWh
+per kilogram through the conveyor exchange. Both source sheets specify
+tonne-kilometres, and the archive allocates these amounts using the
+same factors as for lorry freight. The haul distance and mass moved
+behind these unusually small values remain unknown. The workbooks
+also give no breakdown of the separately recorded mining power.
+Any electricity overlap at the published dose is below that bound.
+BrightPath preserves both allocated freight amounts and the separate
+lorry freight and electricity exchanges. The approval applies only to
+these two published uses.
 `RAWCLIC lead workbook, PR5 rows 15–17 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
-`Suchorab-Matuszewska et al., underground copper ore conveyor study, Tables 1–3 <https://www.mdpi.com/1996-1073/18/18/4872>`_,
-`Conveyor equipment inventory, Part XVIII, Tables 2.12–2.13 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf>`_.
+`RAWCLIC zinc workbook, PR3 rows 15–17 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
+`Suchorab-Matuszewska et al., underground copper ore conveyor study, Table 2 <https://doi.org/10.3390/en18184872>`_,
+`Markesteijn, conveyor operating schedule, Table 7.4 <https://repository.tudelft.nl/file/File_f4bad9e4-6b6d-4f89-9ac0-fe71bd24f482>`_,
+`NETL, conveyor lifetime <https://www.osti.gov/servlets/purl/1509074#page=4>`_.
 
 The grade-430 enclosure steel (3655) uses native 68%-chromium high-carbon
 ferrochromium, metallurgical-grade silicon, 97% fluorspar and packed basic
@@ -23552,6 +23573,25 @@ coproduct identity and allocation before choosing replacements.
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 ``UVEK 2025 Hard coal coke, at plant (GLO)``.
 
+The separate Shandong blast furnace (4582) buys 0.13158 kg of
+unburned coal per kilogram of molten iron. This reproduces
+Ma et al.'s 0.10 tonnes of coal per 0.76 tonnes of iron. The table
+lists coke, furnace gas and sinter alongside it. Shandong furnaces
+use injected coal, and a regional example documents a blend of
+bituminous coal and anthracite. The study gives no blend for this
+purchase. Reuse the existing Chinese UVEK supply for generic
+procurement by mass. Its steam-coal mix models preparation and
+delivery with its own grades, mines and import shares. Keep the
+recorded coal and coke amounts and the furnace's emissions. In the
+11 matched positive background inputs, the substitution changes
+climate by 0.17%, water use by 2.1% and particulate matter formation
+by 14.5%. This approval applies to the blast-furnace coal purchase
+alone.
+`Ma et al., supplementary Table S1, blast-furnace column <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong rows 39 and 40 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Shandong provincial record, blast-furnace ironmaking <https://shandong-chorography.org/database/g0/section/64/article/21/>`_,
+`Shandong Jinan example, injected coal blend <https://www.lmlq.com/line_case/case89.html>`_.
+
 Five Chinese graphite and borate inventories use hard coal for heat. The
 approved UVEK supply includes Chinese production, imports, freight, handling
 and losses. It preserves the coal demand and the combustion already modelled
@@ -31521,10 +31561,24 @@ et al. matches the scrap and electricity amounts, but leaves the 0.18 kg
 scrap-to-ingot mass gap unassigned. It does not identify the 0.21 kg waste
 or its destination. Neither the filling-station nor the Shandong domestic
 garbage approval establishes a treatment for this remelting residue.
+
+The International Aluminium Institute's surveys separate first skimmings,
+off-grade metal and subsequent aluminium recovery. One Chinese refiner
+reports 0.12 kg of first skimmings and 0.008 kg of off-grade metal per
+kilogram of product. A Chinese environment ministry briefing gives
+0.08–0.09 kg of dross per kilogram of recycled liquid aluminium as an
+industry average. These comparisons leave 0.09–0.13 kg of the workbook's
+0.21 kg unassigned if their dross masses are applied. They also show
+why dross before metal recovery and the ash left after recovery need
+separate treatment models. The studies do not establish how much of
+either material is present in this inventory. The waste link stays open
+until its components and receiving routes can be identified.
 `Lai et al., supplementary workbook, LCI_Review&Analysis_Details row 70 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
 `RAWCLIC aluminium workbook <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Zhang et al., Environmental footprint of aluminum production in China <https://www.sciencedirect.com/science/article/abs/pii/S0959652616304255>`_,
-`TianGong secondary aluminium inventory, underlying source and exchanges <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=8f37eec7-2a0c-4743-ad99-589055c5f7e3&version=00.01.005>`_.
+`TianGong secondary aluminium inventory, underlying source and exchanges <https://lcdn.tiangong.earth/datasetdetail/process.xhtml?lang=en&uuid=8f37eec7-2a0c-4743-ad99-589055c5f7e3&version=00.01.005>`_,
+`International Aluminium Institute, section 7.2 and Figure 7-3 <https://international-aluminium.org/wp-content/uploads/2024/04/Global-Impacts-of-Aluminium-Flows-from-End-of-life-Buildings-in-China.pdf#page=52>`_,
+`Chinese environment ministry, dross and ash definitions and generation rates <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202605/W020260506599474825135.pdf#page=5>`_.
 
 Reviewed European and rest-of-world refinery links preserve the
 kilograms of conventional diesel, kerosene, heating oil, naphtha, refinery
@@ -31955,6 +32009,20 @@ shift. The difference is not primarily a change in freight.
 The UVEK report explains that its chromium VI update uses a value
 from modelling steel slag. That is not a measurement of the coating
 inventory's furnace dust.
+
+An EF 3.1 sensitivity replaces the two native chromium VI releases
+with the report's stated 1 mg/kg split. The carcinogenic increase
+falls from about 167% to 54%, while the non-carcinogenic increase
+stays at about 151%. This uses the same 0.0147 kg treatment demand
+and matched background inputs. The Swiss inventory releases about
+398 mg arsenic to surface water per kg of wet dust, equivalent to
+470 mg per kg of dry dust. The U.S. Bureau of Mines measured 31–75 mg
+of total arsenic per kg in ten dust samples. Even a sensitivity that
+sends all of that arsenic to surface water gives a much smaller
+non-carcinogenic shift of about 9–24%. These assays describe different
+dusts and total arsenic content. They do not give release factors for
+the archived waste. Resolving the chromium revision alone would
+therefore leave a separate arsenic question.
 Laboratory studies of furnace dust itself show that the binder, pH,
 and leaching test affect the measured release. They do not establish
 the waste treatment, long-term release or receiving water compartment
@@ -31967,7 +32035,8 @@ use remains blocked pending evidence for the treatment proxy.
 `Wulf et al., Table S3 <https://doi.org/10.1016/j.jclepro.2018.07.180>`_,
 `Blume et al., Table S2-3 <https://doi.org/10.1111/jiec.13328>`_,
 `RAWCLIC vanadium workbook, Mapochs sheet row 126 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
-`FOEN steel and iron inventory, Tables 40, 42 and 46 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_.
+`FOEN steel and iron inventory, Tables 40, 42 and 46 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf>`_,
+`U.S. Bureau of Mines, Table 12, arsenic in electric furnace dust <https://stacks.cdc.gov/view/cdc/201756/cdc_201756_DS1.pdf>`_.
 
 The Chaparral steelworks provides a field example of why a measured
 leachate concentration is not a direct emission factor. At its closed

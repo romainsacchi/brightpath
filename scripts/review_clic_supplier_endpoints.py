@@ -74,8 +74,9 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "includes clinker co-processing, whereas the migrated 3.12 market uses landfill only. "
         "The published waste has no measured moisture or metal content. Switching to the native Swiss "
         "15.4%-water treatment more than doubles the screened human toxicity scores at the recorded mass. "
-        "Chromium VI and arsenic releases to surface water drive the change, which dry mass normalisation "
-        "does not close. Review the waste-specific releases, moisture and separate collection before reuse."
+        "Using the report's stated 1 mg/kg chromium VI revision lowers the carcinogenic increase to 54%, "
+        "while the arsenic-driven non-carcinogenic increase remains about 151%. "
+        "A replacement needs an independently supported arsenic release and a comparable disposal route."
     ),
     ("bp-656e502f8a1766b9", 3885): (
         "The BAT4EVER workbook does not identify the flocculant's commercial grade or charge. The exact "
@@ -468,6 +469,12 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "Wickerts et al., section S3.13.5 and Table S38 describe carbon-rich filter cake from battery leaching. "
         "The municipal waste proxy needs evidence that the receiving treatment accepts this industrial residue.",
     ),
+    ("bp-64d27d9b41870b7d", 4377): (
+        "The RAWCLIC recycling workbook reports 0.21 kg of mixed waste per kg of secondary ingot. "
+        "Comparable Chinese sources distinguish first dross, off-grade metal and ash after metal recovery. "
+        "Their dross quantities cannot account for the full stream. Establish its composition and receiving "
+        "treatments before linking it to any household waste or single industrial disposal service."
+    ),
     ("bp-1c1655bacef211d9", 4935): (
         "A related published silica-sand inventory selects packed milled lime at a different dose. Establish "
         "which lime form and supply apply to the archived US magnetic-separation route."
@@ -504,12 +511,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
     ),
     ("bp-64d27d9b41870b7d", 4731): (
         "Table S6 gives municipal solid waste mass without identifying landfill or incineration."
-    ),
-    **dict.fromkeys(
-        (("bp-64d27d9b41870b7d", rid) for rid in (4629, 5029)),
-        "The paired lead and zinc inventories record municipal waste separately for mining and smelting. "
-        "The source market combines several treatments. Confirm the receiving route for each row before "
-        "reusing the Swiss sanitary landfill approval.",
     ),
     ("bp-ab66d17baa663f1c", 4678): (
         "The Bolzano study gives 0.70 kg of ferrosilicon per kg of magnesium. Even at complete silicon utilization, "
