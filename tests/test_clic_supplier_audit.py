@@ -107,6 +107,45 @@ def test_archive_migration_uses_published_code_only_when_the_snapshot_has_no_cod
     assert snapshot["code"] == "original-import-code"
 
 
+def test_shandong_scrap_corrections_keep_purchase_sale_and_disposal_distinct():
+    from brightpath.background.clic_preparation import prepare_clic_foregrounds
+
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    reviews = {
+        link["exchange_index"]: (review, link)
+        for review in proof["background_supplier_corrections"]
+        for link in review["links"]
+        if link["consumer_id"] == 4583 and link["exchange_index"] in {2, 33}
+    }
+    purchase, sale = (reviews[index][1] for index in (2, 33))
+    owner = purchase["runtime_owner"]
+    assert sale["runtime_owner"] == owner
+    archived = dict(zip(audit.FIELDS, reviews[2][0]["archived_identity"], strict=True))
+    purchase_amount = 0.06557377049180328
+    sale_amount = -0.147540983606557
+    base = {**archived, "type": "technosphere", "database": "ecoinvent-3.10-cutoff"}
+    charge = {**base, "amount": purchase_amount, "comment": purchase["archived_comment"]}
+    output = {**base, "amount": sale_amount, "comment": sale["archived_comment"]}
+    disposal = {**base, "amount": -0.01627868852459016}
+    different_purchase = {**charge, "comment": "Unreviewed use"}
+    record = {
+        **dict(zip(audit.FIELDS, owner["identity"], strict=True)),
+        "code": owner["code"],
+        "exchanges": [charge, disposal, output, different_purchase],
+    }
+    source = audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff")
+    changes = prepare_clic_foregrounds([record], source)
+
+    assert [change.path for change in changes] == ["datasets[0].exchanges[0]", "datasets[0].exchanges[2]"]
+    assert [(edge["name"], edge["amount"]) for edge in record["exchanges"]] == [
+        ("market for iron scrap, sorted, pressed", purchase_amount),
+        ("market for scrap steel", disposal["amount"]),
+        ("iron scrap, unsorted, Recycled Content cut-off", sale_amount),
+        ("market for scrap steel", purchase_amount),
+    ]
+    assert record["exchanges"][1] == disposal and record["exchanges"][3] == different_purchase
+
+
 def test_clic_exclusions_keep_source_and_endpoint_evidence_together():
     exclusions = audit.CLIC_24278693_REUSE_EXCLUSIONS
     dust = exclusions[("bp-434f170fb4106a3a", 2041)]
@@ -4633,6 +4672,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (5003, 7204, [13, 14], ["reused in leaching and residue washing", "reference gas conditions"]),
         (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
+        (4621, 6822, [1, 9], ["lead concentrate and other lead-bearing", "full sulfur balance"]),
         (4625, 6826, [1, 13], ["lump anthracite", "same mass as inert waste"]),
         (4581, 6782, [1, 6], ["two separate 0.22 t ferrous inputs", "unburned anthracite"]),
         (
@@ -4709,7 +4749,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4504, 4511, 4537, 4591, 4597, 4625, 4727, 5003}:
+    if consumer_id in {4194, 4276, 4504, 4511, 4537, 4591, 4597, 4621, 4625, 4727, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
@@ -4718,6 +4758,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
             4537: "clic-1db805fcd1be4336a0b3bf918858255d",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
             4597: "clic-d5daeb8663774702a594340aaf9d306a",
+            4621: "clic-9e72de2ad9594676acb841dd66eb279c",
             4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
             4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
             5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",

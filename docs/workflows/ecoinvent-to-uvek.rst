@@ -17459,6 +17459,32 @@ inputs are supported. The archived 60.6659571 kg purchase remains intact.
 `Haaf et al., acetylene route and aqueous polymerisation <https://doi.org/10.1295/polymj.17.143>`_,
 `Geisler et al., Table 2, utility estimates <https://www.lcaforum.ch/Portals/0/DF_Archive/DF27/Wernet_paperGeisler.pdf#page=6>`_.
 
+An Indian plant design gives a separate material balance for K30 polymer
+and its monomer. Per kilogram of polymer it charges 2 kg of process
+water and reports 2.19 kg of combined effluent, including the peroxide
+and ammonia feeds. These are design quantities. The report does not
+separate dryer vapour, recycled water and treated liquid at the polymer
+line. Its monomer balance uses calcium carbide and purchased
+2-pyrrolidone and reports a calcium hydroxide coproduct. That balance
+does not include production of the purchased 2-pyrrolidone.
+
+A K30 spray-dryer specification gives 65% water in the feed and 3.5%
+in the finished powder. At those moisture levels, drying removes about
+1.76 kg of water per kilogram of powder. The evaporation alone needs
+about 4 MJ, compared with the archive's 3.3 MJ of steam for the entire
+polymer production step. Applying a published generic spray-dryer
+energy intensity gives about 10 MJ per kilogram of powder. This is a
+separate finishing scenario. It cannot be added to the Indian effluent
+balance or to the archived steam without checking which water and heat
+are already included. If the whole finishing demand were supplied as
+native European chemical-plant heat, its UVEK 2025 climate score would
+be about 1.09 kg CO₂-equivalent per kilogram of powder. That score
+covers only the screened heat demand. The polymer link still needs a
+consistent production, drying and effluent inventory.
+`Balaji Greentech plant design, monomer and K30 material balances <https://environmentclearance.nic.in/writereaddata/Online/TOR/13_Sep_2016_172633860ZCAOZSNJBGPLADD.pdf#page=32>`_,
+`Longxin K30 dryer design, feed and product moisture <https://www.21food.cn/productshow/22388449.html>`_,
+`Martynenko and Vieira, spray-dryer energy, Table 1 <https://doi.org/10.1039/D3FB00080J>`_.
+
 Three CLIC records (1207, 1250 and 1279) expose the same management-system
 market. The long-term lithium-sulfur and lithium-air packs explicitly
 name the ecoinvent market and carry no CLIC supplier key. With the
@@ -26618,6 +26644,38 @@ The Weber mapping is unchanged.
 `Guangzhou waste haul, Table A5 <https://doi.org/10.3390/su12166683>`_,
 `Inert landfill model, section 3.8 <https://www.doka.ch/05_InertLandfillsDoka2020.pdf>`_.
 
+The vanadium pellet inventory (1411) records 0.00009996 kg of discarded
+steel per kilogram of pellets. Its source gives no actual receiving
+facility. The Shandong steel refining inventory (4583) records workplace
+scrap separately from purchased steel scrap and scrap for sale. Its
+workplace row reproduces Ma et al.'s 9.93 kg per 610 kg of billet. Both
+archived disposal markets send over 99% of the steel to inert landfill
+and include freight. Reuse the existing landfill and haul helper for
+these two rows. It retains their mass as a positive treatment demand.
+The minor incineration share is represented by the dominant landfill.
+`CLIC vanadium pellet inventory, scrap steel exchange <https://clic.psi.ch/datasets/vanadium-pentoxide-bearing-iron-pellet-production/versions/1.0.0/>`_,
+`Ma et al., Table S2, workplace waste and scrap for sale <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_.
+
+Two exact supplier corrections restore the other uses of steel scrap in
+the Shandong refining inventory. The raw material charge of 40 kg per
+610 kg of billet uses native European prepared iron scrap. The proxy
+includes collection and preparation to the scrap-yard gate. The study
+does not give the supplier, grade or final delivery distance. The 90 kg
+of scrap for sale leaves the plant as a signed material handoff. It uses
+the existing input-free scrap stock with no avoided production credit.
+The original masses, the separate prepared scrap input and the workplace
+waste treatment are preserved.
+`RAWCLIC Shandong steel, PR3 rows 63, 86, 91 and 94 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+The Chinese tungsten concentrate inventory (4982) reports about 34 kg
+of waste iron per kg of concentrate. This reconciles to the reported
+64 kg per kg of tungsten carbide when converted to the workbook's
+concentrate basis. The source lists waste iron separately from gangue
+and gives neither its composition nor its treatment. This exchange
+still needs evidence for the applicable treatment.
+`Furberg et al., Table S18, original Chinese inventory comparison <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
+`RAWCLIC tungsten inventory, PR1 row 27 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+
 The Mapochs magnetite inventory uses the stationary building inputs
 from the native surface-mine model. The original inventory separately
 accounts for heavy machinery, conveyor, land and rehabilitation. The
@@ -26954,10 +27012,25 @@ Chinese crude-lead inventory (4621) also has a small positive acid
 purchase. That exact exchange uses native European liquid acid at the
 factory gate and keeps its reported active-acid mass. In the EF 3.1
 screen, the change is below 0.001% of the matched positive-input score
-in each of the 16 indicators. This does not establish which acid the
-separate negative co-product credit displaces. That credit and the
-sodium silver thiosulfate input still block conversion.
-`RAWCLIC lead workbook, PR2_Pb_CN_South, rows 10, 16 and 18 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+in each of the 16 indicators. The workbook calls the first smelting
+feed sodium silver thiosulfate, a horticultural chemical. Gao et al.
+show lead concentrate and other lead-bearing material entering the
+furnace. Purchased crude lead enters later at refining and has its own
+workbook row. The workbook's final lead inventory separately charges
+1.05 kg of Jiangxi concentrate and scales the smelting step by 0.29119
+per kilogram of refined lead. Check which feed the smelting row
+covered before adding another concentrate purchase.
+
+Gao et al. show the off-gas used to produce sulfuric acid. The workbook
+credits 2.725 kg of acid per kg of crude lead. On an active-acid basis
+that would contain about 0.891 kg of sulfur, more than the full 0.792 kg
+assigned to the unresolved feed row. The total sulfur input, recovered
+acid grade and displaced product still need review. The two exact
+exchanges remain open in the audit and runtime. The separately recorded,
+positive acid purchase retains its approved supplier.
+`RAWCLIC lead workbook, PR2_Pb_CN_South, rows 10, 16, 18 and 69–73 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
+`Gao et al., Figure 1, furnace feed and acid recovery <https://ars.els-cdn.com/content/image/1-s2.0-S0959652623019546-gr1.jpg>`_,
+`Gao et al., Figure 2, primary and purchased lead flows <https://ars.els-cdn.com/content/image/1-s2.0-S0959652623019546-gr2.jpg>`_,
 `Published CLIC archive, record 4621 <https://zenodo.org/records/24278693>`_.
 
 Twenty-four additional chemical, battery and nickel inventories use
@@ -37825,6 +37898,15 @@ to 0.00699 kBq U-235 equivalent. The scores reflect the different
 heat inventories and are sensitive to the equipment approximation.
 `CLIC magnetite inventory, surplus gas and heat credit <https://clic.psi.ch/datasets/vanadium-bearing-magnetite-production/versions/1.0.0/>`_,
 `FOEN solid fossil fuels report, Figure 2.1 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25>`_.
+
+The joint vanadium and steel inventory (1406) records −0.0199 MJ of
+blast-furnace gas per reference unit. In both ecoinvent 3.9 and 3.12
+cut-off, the exact market passes through allocated gas with no other
+active inputs or releases. BrightPath reuses its existing input-free
+stock to preserve the signed gas quantity. The exchange carries no
+combustion burden or avoided-heat credit. The separately documented
+heat credit in the hot-metal foreground has its own supplier review.
+`CLIC joint vanadium and steel inventory <https://clic.psi.ch/datasets/vanadium-pentoxide-and-unalloyed-steel-production/>`_.
 
 The three legacy score-gap entries for solid coke in the US and RoW
 and the US blast-furnace slag market come from those same exchanges.

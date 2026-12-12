@@ -11106,11 +11106,28 @@ def test_yangtze_zinc_tailings_reuse_the_native_service_only_for_the_recorded_wa
         assert blocked.details["disposition"] == "outside_foreground_scope"
 
 
+def test_cutoff_blast_furnace_gas_keeps_the_signed_stock_without_information_loss():
+    amount = -0.0199
+    doc = foreground({**rule("bp-308cde3f8313ef22")["source"], "type": "technosphere", "amount": amount})
+    policy = MigrationPolicy(on_heuristic_mapping=PolicyAction.WARN)
+    result = execute_background_migration(doc, TARGET, PackageCatalogProvider(), policy)
+    assert result.succeeded, result.report.to_json()
+
+    parent, stock = result.value.data
+    assert parent["exchanges"][1]["amount"] == amount
+    assert parent["exchanges"][1]["name"] == stock["name"]
+    assert stock["brightpath_conversion"]["zero_burden"]
+    assert [exchange["type"] for exchange in stock["exchanges"]] == ["production"]
+    issue_codes = {issue.code for issue in result.report.issues}
+    assert "migration.zero_burden_supplier" in issue_codes
+    assert "migration.technosphere_information_loss" not in issue_codes
+
+
 def test_guangdong_scrap_steel_keeps_disposal_mass_and_adds_one_shared_helper():
     key = "bp-18181f17b4327024"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
     assert decision["confidence"] == "medium"
-    zinc, lead = decision["recipe_alternative"]
+    zinc, lead = decision["recipe_alternative"][:2]
     assert {owner["code"] for owner in zinc["foregrounds"]} == {
         "rawclic-reviewed-0101",
         "rawclic-reviewed-0239",
