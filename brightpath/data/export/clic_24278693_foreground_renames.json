@@ -19147,9 +19147,9 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 33.72514619883041,
-      "basis": "The original coking inventory reports 115.34 tonnes of air per 0.36 tonnes of coke. The archived compressed-air volume is reproduced exactly by assuming 9.5 kilograms per cubic metre. The source does not specify pressurisation, an 800 kPa supply, or that all of this air is compressed. It may be combustion or process air. Confirm the reference conditions and compressed share before buying a compressor service. The published amount is retained.",
+      "basis": "Figure S1 shows 115.34 cubic metres of air into the coking workshop per 0.36 tonnes of coke. Table S1 labels the same air quantity as tonnes. Using the diagram gives 0.3204 cubic metres per kilogram of coke, before interpreting the pressure or temperature. The archived volume instead treats the table as a mass and divides by 9.5 kilograms per cubic metre. Neither source specifies a compressor service or 800 kPa gauge. Keep this purchase open pending reference conditions and an identified compressed share.",
       "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., supplementary Table S1, Coking column)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Figure S1 coking air input and Table S1 conflicting air unit)",
         "https://clic.psi.ch/datasets/coke-production-in-shandong-china/versions/1.0.0/ (CLIC record 4584, publication 6785)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, workbook row 108)"
       ],
@@ -19192,40 +19192,6 @@
           "consumer_id": 4584,
           "consumer_publication": 6785,
           "exchange_index": 3,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0260",
-            "identity": [
-              "coke production, in shandong, china",
-              "coke, measured as mass",
-              "CN-SD",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for liquefied petroleum gas",
-        "liquefied petroleum gas",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.3703333333333334,
-      "basis": "The archived LPG mass reproduces the source table's 166.65 cubic metres of crude oil gas at 0.8 kilograms per cubic metre and 360 kilograms of coke. The source places this gas under Products, not energy inputs. Its coking inputs instead include separate blast-furnace gas and coke-oven gas. This is evidence of a product-to-purchase transposition, not a liquefied petroleum gas purchase. Confirm the coproduct identity and allocation or substitution before restoring the gas output and its treatment. Do not supply LPG or add a displacement credit. The published amount is retained.",
-      "evidence": [
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., supplementary Table S1, Coking column)",
-        "https://clic.psi.ch/datasets/coke-production-in-shandong-china/versions/1.0.0/ (CLIC record 4584, publication 6785)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, workbook row 111)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4584,
-          "consumer_publication": 6785,
-          "exchange_index": 5,
           "archived_database": "ecoinvent-3.10-cutoff",
           "runtime_owner": {
             "code": "rawclic-reviewed-0260",
@@ -23621,6 +23587,54 @@
     }
   ],
   "inactive_background_supplier_reviews": [
+    {
+      "archived_identity": [
+        "market for liquefied petroleum gas",
+        "liquefied petroleum gas",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 0.3703333333333334,
+      "basis": "Ma et al. Figure S1 follows 166.65 cubic metres of crude gas from the coke ovens into the on-site chemical plant. The archived positive LPG demand reproduces this outgoing volume converted at 0.8 kg per cubic metre. Omit this spurious purchase only with the exact reviewed blended-coal charge in the same coke record. The raw gas stays within the original steelworks. This correction does not model the chemical-plant stage, assign coproduct burdens or add a displacement credit.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Figure S1 coking-to-chemical-plant gas transfer and Table S1 Coking products)",
+        "https://clic.psi.ch/datasets/coke-production-in-shandong-china/versions/1.0.0/ (CLIC record 4584, publication 6785)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong, workbook row 111)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4584,
+          "consumer_publication": 6785,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0260",
+            "identity": [
+              "coke production, in shandong, china",
+              "coke, measured as mass",
+              "CN-SD",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-e09a0d7babac460685c53aa2b93c9457"
+          ],
+          "remove_spurious_purchase_when_present": {
+            "archived_identity": [
+              "market for hard coal",
+              "hard coal",
+              "CN",
+              "kilogram"
+            ],
+            "archived_database": "ecoinvent-3.10-cutoff",
+            "archived_amount": 1.333333333333333,
+            "archived_comment": null
+          }
+        }
+      ]
+    },
     {
       "archived_identity": [
         "market for indium",

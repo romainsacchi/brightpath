@@ -1793,6 +1793,8 @@ def test_reviewed_workbook_supplier_restores_the_migrated_pressure_and_keeps_the
     [
         ({"allocation": 0, "normalization": 1000, "uncertainty type": 0}, True),
         ({"product": "Optional product", "loc": 0, "uncertainty type": 0}, True),
+        ({"pedigree": "[1, 1, 2, 1, 1]"}, True),
+        ({"pedigree": "[1, 1, 2, 1, 1]", "uncertainty type": 2}, False),
         ({"loc": -0.0, "uncertainty type": 1}, True),
         ({"loc": 2, "uncertainty type": 0}, False),
         ({"loc": False, "uncertainty type": 0}, False),
@@ -4096,7 +4098,9 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         4505,
         4539,
         4579,
+        4581,
         4583,
+        4584,
         4598,
         4610,
         4627,
@@ -4116,7 +4120,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 255
+    assert len(reviews) == 257
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -4806,12 +4810,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4504, 6705, [7, 16, 17], ["no NaCl concentration", "R9 oil recovery", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
         (4576, 6777, [3, 13], ["coal for direct injection", "upstream energy input"]),
-        (
-            4584,
-            6785,
-            [2, 3, 5],
-            ["800 kPa supply", "liquid water density", "product-to-purchase transposition"],
-        ),
+        (4584, 6785, [2, 3], ["0.3204 cubic metres per kilogram", "liquid water density"]),
         (4597, 6798, [2, 4], ["combined flux and lime charge", "external iron-bearing residues"]),
         (4599, 6800, [2, 9, 11], ["combined flux and lime charge", "off-site for recovery", "fill a quarry"]),
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),

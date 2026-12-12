@@ -22,6 +22,7 @@ ZERO_DEMAND_FIELDS = {
     "input",
     "loc",
     "normalization",
+    "pedigree",
     "product",
     "simapro name",
     "type",

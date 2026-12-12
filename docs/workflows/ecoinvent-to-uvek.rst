@@ -24438,19 +24438,25 @@ and releases differently. These scores do not cover coke production.
 `2016 railway statistics <https://www.mot.gov.cn/shuju/tongjishuju/tielu/202512/t20251227_4191828.html>`_,
 `Coal rail traction history <https://www.resci.cn/EN/abstract/article/1007-7588/49577>`_.
 
-Three other workbook purchases reproduce separate rows of Ma et al.'s
-inventory, but their supplier names do not follow from the source.
-The compressed-air volume assumes 9.5 kg/m³ for air that has no
-specified pressure or compressed share. The steam mass assumes liquid
-water density, but the paper does not say the reported cubic metres
-are liquid-water equivalent. The 0.3703 kg LPG purchase reproduces
-the reported output of 166.65 m³ of crude oil gas using an implied
-density of 0.8 kg/m³. The study lists that gas under products and
-lists blast-furnace gas and coke-oven gas separately as inputs.
-BrightPath blocks the three exact purchases without changing their
-published amounts. Confirm the air and steam units and the gas
-coproduct identity and allocation before choosing replacements.
-`Ma et al., supplementary Table S1, coking column <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
+Figure S1 shows 166.65 m³ of raw gas leaving the coke ovens for the
+on-site chemical plant. The archived 0.3703 kg of LPG per kilogram of
+coke reproduces that outgoing volume using an assumed density of
+0.8 kg/m³. BrightPath removes the spurious LPG purchase only for the
+reviewed inventory with its original blended-coal charge. The correction
+leaves the other exchanges in place. The chemical plant and allocation
+of burdens to its coproducts still need a separate foreground review.
+The conversion applies no displacement credit.
+
+Figure S1 also gives the coking workshop's air input as 115.34 m³
+per 360 kg of coke, or 0.3204 m³ per kilogram. Table S1 labels the
+same figure in tonnes. The archived exchange uses the table's mass
+unit and converts it to 33.73 m³ of compressed air per kilogram.
+The pressure and the share delivered by a compressor remain
+unverified. Both sources give the steam input as 7.72 m³ per
+360 kg of coke. The archive assumes liquid-water density, while
+the source gives no pressure, temperature or liquid-water basis.
+Both utility exchanges remain open.
+`Ma et al., supplementary Figure S1 and Table S1, coking workshop <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
 `RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
 The separate Shandong blast furnace (4582) buys 0.13158 kg of
