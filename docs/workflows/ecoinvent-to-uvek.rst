@@ -21112,6 +21112,15 @@ their absolute masses are at least 45 times the respective purchases.
 The purchase approvals therefore cannot be reused by netting each pair
 or by treating the credit as a negative purchase from the same plant.
 The audit now reports the accounting conflict against each exact credit.
+In an EF 3.1 comparison, the approved purchase changes the matched
+positive background inputs by at most 0.15% across 16 indicators. If
+the same supplier were applied to the full credits, the difference in
+the metals and minerals indicator would be equivalent to about 3.7%
+of those positive inputs for the Australian cases and 85% for South
+African gold. The equivalent differences in water use are 1.0% and
+11.8%. These are credit sensitivities with the positive inputs as the
+denominator. They exclude direct foreground releases and are separate
+from a full inventory score.
 The Australian baseline flowsheet places acid production on the
 refractory-ore roasting branch. This supports treating the acid as
 a recovered output, not a reversal of a foreground acid purchase.
@@ -21119,9 +21128,13 @@ The diagram does not identify an outside plant whose production is
 displaced, or specify an iron or lime grade. The South African
 baseline distinguishes cyanide dissolution, cementation and
 electrowinning, but does not identify a pellet purchase.
+The historical Harties mine report independently records sulfuric
+acid recovery at a South African gold operation. It gives no basis to
+attribute the regional table's acid to Harties or identify a receiver.
 `Andrae et al., supporting Tables S4 and S5 <https://doi.org/10.1021/es0709829.s001>`_,
 `Giurco et al., Australian gold industry, Figure 5 <https://cfsites1.uts.edu.au/find/isf/publications/Giurcoetal2006sustainablemineralsdevelopment.pdf#page=6>`_,
 `South African Water Research Commission, gold-sector flowsheet, Appendix A <https://www.wrc.org.za/wp-content/uploads/mdocs/1550-1-071.pdf>`_,
+`Durban Roodepoort Deep, Harties Section, pp. 14–15 <https://www.sec.gov/Archives/edgar/data/1023512/000104746904011833/a2132131zex-1.htm>`_,
 `RAWCLIC gold and silver workbooks <https://zenodo.org/records/15075067>`_.
 
 The same tables record elemental mercury as a material input. The
