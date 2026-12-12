@@ -11324,6 +11324,24 @@ waste streams in the current record.
 `CLIC NaPBA inventory, exchange scores <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`__,
 `Peters et al., NaPBA foreground inventory <https://zenodo.org/records/4742246>`__.
 
+The European industrial reference provides a possible starting point
+for a ferrous chloride helper. Its titanium dioxide co-product route
+reports 0.12 MJ of energy and 0.16 kg of metal-hydroxide residue per
+kilogram of purified ferrous chloride solution. The energy is already
+included in the reported parent plant total. A German recovery case
+reports at least 0.94 kg of 20% solution per kilogram of titanium
+dioxide pigment. On that solution basis, the reported recovery
+intensities would be 0.60 MJ and 0.80 kg of residue per kilogram of
+active ferrous chloride. The report gives no share of the upstream
+plant burden or evidence that this solution fits the battery recipe.
+Steel pickling also supplies commercial ferrous chloride. The US EPA
+distinguishes bulk solution from crystallised material and includes
+transport in its supply-chain description. A helper still needs a
+product-grade match and a documented basis for the recovery, treatment
+and delivery burdens.
+`European Commission, large-volume inorganic chemicals BREF, sections 7.4.2–7.4.3 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf#page=422>`_,
+`US EPA, ferrous chloride supply chain profile, p. 2 <https://www.epa.gov/system/files/documents/2023-03/Ferrous%20Chloride%20Supply%20Chain%20Profile.pdf#page=2>`_.
+
 Eight acetate synthesis inventories count acetic acid by active
 kilogram. The UVEK plant likewise counts the active acid supplied in a
 98% solution, so the recorded quantities carry over directly. The native
