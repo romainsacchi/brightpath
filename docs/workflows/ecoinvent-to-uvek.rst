@@ -21199,24 +21199,32 @@ The conversion uses the existing Italian delivered hard-coal mix at
 that mass. The native supply covers imports and freight, with generic
 coal grades and no separate onsite pulverisation. The conversion
 preserves the recorded coke demand and blast-furnace emissions. The
-combined flux charge and blast-furnace residue still require review.
+combined flux charge still requires review.
 `Renzulli et al., Figure 4 and Table 1 <https://www.mdpi.com/2071-1050/8/8/719>`_,
 `RAWCLIC iron workbook, PR6_Steel_IT row 45 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
-Two residue exchanges have open foreground questions. The amount recorded
-as refinery sludge matches the blast furnace's dust and sludge output.
-The same tonnage appears as blast-furnace sludge entering sintering.
-The 2014 permit documents onsite recovery of this residue family. The
-archived foregrounds need a confirmed treatment for the internal loop
-and any externally treated share. The positive blast-furnace slag
-purchase in the basic oxygen furnace (4599) matches the reported
-outgoing basic oxygen furnace slag. The study says it was used to fill
-a quarry on the steelworks site. BrightPath blocks the purchase in the
-audit and at runtime. It does not turn the row into an avoided-supply
-credit or use a generic landfill without reviewing the onsite receiving
-service.
+In the Taranto pig iron inventory (4598), the amount recorded as refinery
+sludge matches the blast furnace's dust and sludge output. The study
+reports the same 34,925 tonnes entering sintering and models internal
+recycling without a separate allocation. BrightPath keeps the signed
+outgoing amount and links it to the existing blast-furnace sludge cut-off
+stock. The stock adds no treatment, transport or avoided production
+credit. The archived sintering inventory has no separate matching sludge
+input. This medium-confidence correction applies only to the reviewed
+pig iron exchange.
+`Taranto primary inventory, Figures 3–4 and allocation method <https://www.mdpi.com/2071-1050/8/8/719>`_,
+`RAWCLIC iron workbook, PR6_Steel_IT row 51 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+In the Taranto steel-refining inventory (4599), a positive slag purchase
+matches the amount of basic oxygen furnace slag sent to fill an onsite
+quarry. Later inspection records identify iron recovery before quarry
+placement at Mater Gratiae and report nickel and barium leaching above
+the acceptance limits for samples of untreated slag. The exchange
+remains blocked pending a supplier that represents the practice modeled
+by the study.
 `Taranto primary inventory, Figures 3–5 and allocation method <https://www.mdpi.com/2071-1050/8/8/719>`_,
-`Italian environment ministry, Taranto procedure 90/469 <https://va.mite.gov.it/en-GB/Oggetti/Info/1907>`_.
+`Italian environment ministry, Taranto procedure 90/469 <https://va.mite.gov.it/en-GB/Oggetti/Info/1907>`_,
+`Italian parliamentary record, Mater Gratiae slag recovery and leaching <https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/indiceetesti/204/005_RS/00000023.pdf#page=9>`_.
 
 The Taranto steel-refining inventory (4599) also sends used mineral oil
 to a generic waste market. The operator's environmental report lists

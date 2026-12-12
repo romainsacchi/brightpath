@@ -21,6 +21,50 @@
     }
   ],
   "background_supplier_corrections": [
+    {
+      "archived_identity": [
+        "market for refinery sludge",
+        "refinery sludge",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": -0.0352391570854165,
+      "archived_amount_sign": -1,
+      "basis": "Medium confidence. Figures 3 and 4 report 34,925 tonnes of blast-furnace dust and sludge leaving the furnace and the same mass entering sintering for 991,085 tonnes of pig iron. The study models the stream as internal recycling without a separate allocation. Preserve the signed outgoing mass with the existing input-free cut-off stock. This adds no treatment, transport or avoided supply. The archived sintering inventory does not expose a separate matching input.",
+      "links": [
+        {
+          "consumer_id": 4598,
+          "consumer_publication": 6799,
+          "exchange_index": 10,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0274",
+            "identity": [
+              "refining of pig iron",
+              "pig iron",
+              "IT",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-98fcca754b1d4ddb962c3b41bb555e81"
+          ],
+          "supplier_identity": [
+            "blast furnace sludge, for recovery, Recycled Content cut-off",
+            "blast furnace sludge, for recovery",
+            "GLO",
+            "kilogram"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://www.mdpi.com/2071-1050/8/8/719 (Figures 3–5 and allocation method)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 51)",
+        "https://zenodo.org/records/24278693 (record 4598)"
+      ]
+    },
     {"archived_identity": ["market for scrap steel", "scrap steel", "RoW", "kilogram"], "archived_amount_sign": 1, "basis": "Ma et al. Table S2 lists 0.04 t of ferrous scrap as a raw material per 0.61 t of billet. The archived positive amount is a material charge even though the linked scrap market provides waste treatment. Use the reviewed prepared iron scrap supply as a proxy for charge-ready scrap. UVEK uses European collection and preparation to the scrap-yard gate, with no separately added final delivery. The scrap grade, supplier and final haul are unspecified. Preserve the mass and the separate recorded scrap input in workbook row 91.", "evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)", "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 63)", "https://zenodo.org/records/24278693 (CLIC record 4583, publication 6784, exchange 2)", "UVEK steel and iron inventory Tables 37–38 and the native converter steel input (processed iron scrap)"], "links": [{"consumer_id": 4583, "consumer_publication": 6784, "exchange_index": 2, "archived_amount": 0.06557377049180328, "archived_database": "ecoinvent-3.10-cutoff", "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 63.", "supplier_identity": ["market for iron scrap, sorted, pressed", "iron scrap, sorted, pressed", "RoW", "kilogram"], "runtime_owner": {"code": "rawclic-reviewed-0259", "identity": ["refining of steel in shandong, china", "steel", "CN-SD", "kilogram"], "source_version": "3.10"}}]},
     {"archived_identity": ["market for scrap steel", "scrap steel", "RoW", "kilogram"], "archived_amount_sign": -1, "basis": "Ma et al. Table S2 records 0.09 t of steel scrap for sale per 0.61 t of billet. Restore the signed, plant-gate scrap handoff with the existing input-free cut-off stock. The buyer, later preparation and displaced production are unspecified. The sale receives no avoided production credit or waste-treatment demand. The separate workplace scrap disposal remains in scope for its reviewed landfill service.", "evidence": ["https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc (Ma et al., Table S2)", "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR3_Steel_CN_Shandong row 94)", "https://zenodo.org/records/24278693 (CLIC record 4583, publication 6784, exchange 33)", "Exact 3.10 and 3.12 positive production-only unsorted ferrous scrap cut-off stock"], "links": [{"consumer_id": 4583, "consumer_publication": 6784, "exchange_index": 33, "archived_amount": -0.147540983606557, "archived_database": "ecoinvent-3.10-cutoff", "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Fe_LCIs_BW_Final_v1.xlsx / PR3_Steel_CN_Shandong / row 94.", "supplier_identity": ["iron scrap, unsorted, Recycled Content cut-off", "iron scrap, unsorted", "GLO", "kilogram"], "runtime_owner": {"code": "rawclic-reviewed-0259", "identity": ["refining of steel in shandong, china", "steel", "CN-SD", "kilogram"], "source_version": "3.10"}}]},
     {
@@ -15487,41 +15531,6 @@
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (Crenna et al., NMC111 rows 157–160 and 185–188; NMC811 rows 158–161 and 186–189)",
         "https://doi.org/10.1021/es903729a (Notter et al., supporting Table S13, 50 percent caustic solution)",
         "https://zenodo.org/records/24278693 (CLIC records 1221, 1222, 1258 and 1259; archived foil recipes)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for refinery sludge",
-        "refinery sludge",
-        "Europe without Switzerland",
-        "kilogram"
-      ],
-      "archived_amount": -0.0352391570854165,
-      "archived_amount_sign": -1,
-      "basis": "The archived refinery-sludge mass equals the blast-furnace dust and sludge output in Figure 4. Figure 3 takes the same tonnage as blast-furnace sludge at the sinter plant. The 2014 permit documents onsite recovery for this residue family. Confirm how the simplified foregrounds should represent the internal loop and any residual external treatment before converting the waste exchange.",
-      "links": [
-        {
-          "consumer_id": 4598,
-          "consumer_publication": 6799,
-          "exchange_index": 10,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0274",
-            "identity": [
-              "refining of pig iron",
-              "pig iron",
-              "IT",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://www.mdpi.com/2071-1050/8/8/719 (Figures 3–5 and allocation method)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT row 51)",
-        "https://zenodo.org/records/24278693 (record 4598)",
-        "https://va.mite.gov.it/en-GB/Oggetti/Info/1907 (procedure 90/469 and decision DVA-2014-0016401)"
       ]
     },
     {
