@@ -28002,6 +28002,16 @@ identified for the battery-leaching effluent.
 `Wickerts et al., supporting information, section S3.13.5 and Table S38 <https://doi.org/10.1021/acssuschemeng.3c00141.s001>`_,
 `Published CLIC archive, record 1203 <https://zenodo.org/records/24278693>`_.
 
+The lab experiment that uses sodium hydroxide and matches the model's
+main leaching conditions retains some lithium in the first filter cake.
+The published assay for a different, nitric-acid experiment reports
+60.7% carbon and 14.7% sulfur in that cake, alongside residual lithium
+and fluorine. Those figures identify a process residue whose composition
+depends on the leaching route. They give neither a characterization of
+the modeled cake nor its receiving treatment. The solid-waste link
+therefore remains open alongside the separate effluent question.
+`Schwich et al., Figure 7b and Tables 7 and 10 <https://doi.org/10.3390/met10111513>`_.
+
 The lithium-nitrate inventory still needs a wastewater treatment supplier.
 Deng et al. describe pH adjustment followed by evaporation. Their
 inventory table lists carbon dioxide as the only release. The CLIC
