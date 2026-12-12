@@ -4488,6 +4488,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
         (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
+        (4625, 6826, [1, 13], ["lump anthracite", "same mass as inert waste"]),
         (4581, 6782, [1, 6], ["two separate 0.22 t ferrous inputs", "unburned anthracite"]),
         (
             4583,
@@ -4563,11 +4564,12 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4591}:
+    if consumer_id in {4194, 4276, 4591, 4625}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
+            4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
         }[consumer_id]
         runtime = {**data[0], "code": alias}
         assert len(reviewed_clic_exchange_blockers([runtime], source)) == 2

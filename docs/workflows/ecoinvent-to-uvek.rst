@@ -23878,6 +23878,25 @@ assume an ordinary heating fuel for this link.
 `Hong et al., lead refining in China <https://doi.org/10.1007/s11367-016-1209-3>`_,
 `Life-cycle inventory of secondary lead alloy from batteries, Table 1 <https://html.rhhz.net/hjkxxb/html/20170926002.htm>`_.
 
+Anhui Huabo documents solid coal for both heat and reduction in a
+lead-paste furnace, alongside a configuration that also uses gas.
+The Chizhou assessment distinguishes the lump anthracite for its
+side-blown furnace from the coal for its fuming furnace. Their reported
+dry carbon contents are 75.8% and 50.7%, respectively. The archived
+coal row identifies neither a furnace nor the purchased grade.
+
+The same workbook lists 5.01 g per kg of lead for underground hazardous
+waste disposal and a separate 5.01 g for inert disposal. It identifies
+neither waste stream. The Chizhou assessment lists metal-bearing
+residues that return to a furnace and neutralisation residue sent to a
+licensed contractor. It gives no basis for assigning either archived
+row to salt-mine disposal. BrightPath and Premise flag only the exact
+coal and hazardous-waste exchanges and retain their original amounts.
+`Anhui Huabo, lead-paste furnace description and Example 1 <https://patents.google.com/patent/CN107083488A/zh>`_,
+`Chizhou assessment, coal composition in Tables 3.3-6 and 3.3-8 <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=244>`_,
+`Chizhou assessment, waste routes <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=459>`_,
+`RAWCLIC lead workbook, PR3_Pb_CN_Anhui_Recycling rows 22–25 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_.
+
 The separate Chinese coal production inventory (4590) has two open background
 links. The iron workbook gives a positive hard-coal purchase and a negative
 wastewater volume per kilogram of coal produced. The coal appears alongside

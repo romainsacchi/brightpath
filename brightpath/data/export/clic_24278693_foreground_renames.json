@@ -6827,6 +6827,86 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for hard coal",
+        "hard coal",
+        "CN",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The workbook gives 30.13 g of hard coal per kilogram of lead and separately buys natural gas. Anhui Huabo describes coal as both a heat source and a reductant in lead-paste smelting. A Chizhou plant in the same province specifies lump anthracite for side-blown reduction and a lower-carbon coal for its separate fuming furnace. These are comparable processes, not evidence of the coal grade purchased by the archived refinery. The representative Chinese steam-coal supply has no verified equivalent grade or preparation for this purchase.",
+      "links": [
+        {
+          "consumer_id": 4625,
+          "consumer_publication": 6826,
+          "exchange_index": 1,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0301",
+            "identity": [
+              "lead production and refining, from scrap recycling in anhui, china",
+              "lead, refined",
+              "CN-AH",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-c4720fc09bbc450a9b6e963cbfbb99fa"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.03013,
+          "archived_comment": null
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR3_Pb_CN_Anhui_Recycling, row 10)",
+        "https://zenodo.org/records/24278693 (CLIC record 4625, publication 6826)",
+        "https://doi.org/10.1007/s11367-016-1209-3 (source study for this foreground)",
+        "https://patents.google.com/patent/CN107083488A/zh (Anhui Huabo, Example 1)",
+        "https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=244 (section 3.3.1.1.2, Tables 3.3-6 and 3.3-8)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for hazardous waste, for underground deposit",
+        "hazardous waste, for underground deposit",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The workbook assigns 5.01 g per kilogram of lead to an underground-deposit market. Another row records the same mass as inert waste. Neither row names its physical stream or original treatment. Keep both exchanges separate. The Chizhou lead-line assessment distinguishes residues fed back to smelting from neutralisation residue sent to a licensed contractor, without identifying the destination. A German salt-mine inventory for dry waste requires a verified receiving route and waste condition for this use.",
+      "links": [
+        {
+          "consumer_id": 4625,
+          "consumer_publication": 6826,
+          "exchange_index": 13,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0301",
+            "identity": [
+              "lead production and refining, from scrap recycling in anhui, china",
+              "lead, refined",
+              "CN-AH",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-c4720fc09bbc450a9b6e963cbfbb99fa"
+          ],
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.00501,
+          "archived_comment": null
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR3_Pb_CN_Anhui_Recycling, row 22)",
+        "https://zenodo.org/records/24278693 (CLIC record 4625, publication 6826)",
+        "https://doi.org/10.1007/s11367-016-1209-3 (source study for this foreground)",
+        "https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=459 (waste summary, documented different routes)",
+        "https://www.doka.ch/13_III_Landfills.pdf (section 10, underground hazardous waste disposal)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for pitch",
         "pitch",
         "RoW",
