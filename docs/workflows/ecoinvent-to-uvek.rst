@@ -13504,6 +13504,34 @@ plant's inputs or sludge quantities to the matte wastewater in Table S1.
 `Jinchuan central reuse treatment, section 9.2.2.3 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=346>`_,
 `Chinese environment ministry, smelter acceptance report <https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201405/t20140515_275076.htm>`_.
 
+The same two inventories record 248.75 tonnes of mining and beneficiation
+wastewater per tonne of high nickel matte, about 3.15 times the water
+consumption reported for that stage. The Jinchuan mine plan documents
+dewatering and settlement, reuse for backfill and dust control, and a
+remaining flow to the group's treatment network. It separately records
+recirculation of concentrator cooling water and recovered tailings
+water. The published total does not allocate water between these paths.
+Using the total as municipal treatment demand would assume it all
+travels through a sewer and leaves the plant after treatment.
+
+For refining, Bai et al. name the Chinese Process-based Life Cycle
+Inventory Database as the treatment source and list direct water
+emissions separately. The public description of that database traces its
+wastewater references to two sewage-sludge management studies. It lacks
+an identified treatment inventory for either nickel route. Jinchuan's
+plant assessment routes acid and nickel-bearing wastewater separately
+from general production and domestic water. Class 2 black-chrome
+effluent in UVEK is treated in a Swiss municipal plant with sewer
+infrastructure. It cannot represent Jinchuan's separate heavy-metal
+precipitation as a single substitute for the entire refining volume.
+The recorded water volumes stay open pending the original treatment
+inventory or stage-specific data for the shares treated, recycled or
+released and for the handling of the resulting sludge.
+`Jinchuan mine plan, printed pp. 42–43 <https://zrzy.gansu.gov.cn/zrzy/c116317/202101/1608151/files/bd5d8de4715f43768c737601df10b97b.pdf#page=45>`_,
+`Bai et al., Section 2.1 and Table 1 <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`Zhang et al., Chinese background database description, section S3 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479719317803-mmc1.docx>`_,
+`Jinchuan refinery treatment, sections 9.2.2.2–9.2.2.3 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=345>`_.
+
 The Chinese Pidgeon and Brazilian Bolzano magnesium inventories (4675
 and 4678) both use calcium fluoride to prepare their reduction charge.
 The original studies give the same masses as the workbook's calcium
