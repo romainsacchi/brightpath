@@ -4549,6 +4549,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
 @pytest.mark.parametrize(
     "consumer_id, publication, exchange_indices, reasons",
     [
+        (4051, 6252, [5], ["one kilogram of electronic-grade silicon"]),
         (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
         (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1373, 4465, [8], ["combined alkalization stream"]),

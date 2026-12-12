@@ -7314,6 +7314,47 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for silicon, electronics grade",
+        "silicon, electronics grade",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The original SHIFT6m display file records one kilogram of electronic-grade silicon, citing an infographic that describes silicon dioxide in cover glass and silicon in electronics. SHIFT identifies Truly as the display supplier. A public design assessment of Truly’s fifth-generation Shanwei line uses silane in display-layer deposition and implies about 0.164 grams of silane per six-inch module equivalent at design capacity. Truly reports mass production there beginning in 2020. Neither source identifies the line or backplane technology for this archived display, or explains the kilogram purchase. Preserve the archived amount and confirm whether the row represents a real backplane input, a glass constituent, or a default entry before substituting a supplier.",
+      "links": [
+        {
+          "consumer_id": 4051,
+          "consumer_publication": 6252,
+          "exchange_index": 5,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 1,
+          "archived_comment": "Mapping disposition: exact. Source provider: market for silicon, electronics grade | silicon, electronics grade | GLO; target ecoinvent 3.12: market for silicon, electronics grade | silicon, electronics grade | GLO.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "22d01758aa685882a25bb6f6d3b27062",
+            "identity": [
+              "display production",
+              "display, counted component",
+              "GLO",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-c3946796caff431b9dcafd82ff994c84"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (LP: Manufacturing of Display, original exchange 29)",
+        "https://www.compoundchem.com/wp-content/uploads/2014/02/Elements-of-a-Smartphone.pdf (display versus electronics descriptions)",
+        "https://www.shift.eco/wp-content/uploads/2025/10/SHIFT_Gemeinwohl_Bericht.pdf#page=18 (Truly listed as the display supplier)",
+        "https://www.shanwei.gov.cn/hbj/upfiles/file/20161230/6361869152452312508251402.pdf#page=38 (Truly design capacity in six-inch module equivalents)",
+        "https://www.shanwei.gov.cn/hbj/upfiles/file/20161230/6361869152452312508251402.pdf#page=111 (Table 3-3-7, annual silane balance)",
+        "https://www.hkexnews.hk/listedco/listconews/sehk/2021/0429/2021042901894_c.pdf#page=20 (fifth-generation Shanwei plant production timeline)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for chemical, inorganic",
         "chemical, inorganic",
         "GLO",

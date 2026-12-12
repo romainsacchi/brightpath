@@ -19665,6 +19665,23 @@ reference describes both silicon dioxide in glass and silicon in
 electronics, without specifying a silicon purchase for this display.
 `Manhart et al., Table 3-1 <https://www.greenpeace.de/publikationen/20161109_oeko_resource_efficency_final_full-report.pdf#page=11>`_.
 
+SHIFT identifies Truly as the display supplier. The public design
+assessment for Truly's fifth-generation Shanwei line reports silane
+for thin-film deposition. Its annual balance gives 7,884 kg for
+48 million six-inch module equivalents, or about 0.164 g per
+module equivalent at design capacity. The accompanying text labels
+21.6 kg as an annual figure, although multiplying it by 365 gives the
+table's annual total. The table and its annual mass balance are used
+for this comparison. Truly reports mass production on that line
+beginning in 2020. These sources do not identify the line, substrate
+technology or silicon precursor purchased for the archived display.
+The exact one-kilogram entry stays blocked until that role and amount
+can be established.
+`SHIFT supplier disclosures <https://www.shift.eco/wp-content/uploads/2025/10/SHIFT_Gemeinwohl_Bericht.pdf#page=18>`_,
+`Truly Shanwei assessment, design capacity <https://www.shanwei.gov.cn/hbj/upfiles/file/20161230/6361869152452312508251402.pdf#page=38>`_,
+`Truly Shanwei assessment, Table 3-3-7 <https://www.shanwei.gov.cn/hbj/upfiles/file/20161230/6361869152452312508251402.pdf#page=111>`_,
+`Truly annual report, Shanwei line production timeline <https://www.hkexnews.hk/listedco/listconews/sehk/2021/0429/2021042901894_c.pdf#page=20>`_.
+
 The SHIFT6m assembly and OLED inventories reuse two native UVEK
 references from the same historical EPA display study as the original
 suppliers. The two fabrication inputs use LCD module assembly, not a
