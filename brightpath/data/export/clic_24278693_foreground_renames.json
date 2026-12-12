@@ -7356,6 +7356,44 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for waste mineral oil",
+        "waste mineral oil",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The Taranto converter study reports 2 tonnes of outgoing oil per million tonnes of steel. RAWCLIC and CLIC retain the corresponding 2 grams per tonne of steel separately from the adjacent solid wastes. The operator reports sending used mineral oil off-site for recovery. The national consortium reports regeneration, energy recovery and destruction for different oil streams. Its national shares do not identify the converter oil receiver or the point at which this waste became a recyclable feedstock. Keep the exact outgoing amount and review the recovery boundary before applying a treatment or recycling supplier.",
+      "links": [
+        {
+          "consumer_id": 4599,
+          "consumer_publication": 6800,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -2e-06,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0275",
+            "identity": [
+              "refining of steel",
+              "steel",
+              "IT",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-b50487fae7324af2b66788b0b2e7aeb0"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g005.png (Renzulli et al., Figure 5, oil and steel output basis)",
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 81)",
+        "https://archivio.fiom.cgil.it/siderurgia/ilva/11_rapporto_ambiente_sicurezza-ilva.pdf#page=119 (oil sent to third parties for recovery)",
+        "https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_2011.pdf (COOU, Tables 1 and 6–8, national oil routing and utility data)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for chemical, inorganic",
         "chemical, inorganic",
         "GLO",

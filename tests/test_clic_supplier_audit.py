@@ -4808,7 +4808,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ["800 kPa supply", "liquid water density", "product-to-purchase transposition"],
         ),
         (4597, 6798, [2, 4], ["combined flux and lime charge", "external iron-bearing residues"]),
-        (4599, 6800, [2, 11], ["combined flux and lime charge", "fill a quarry"]),
+        (4599, 6800, [2, 9, 11], ["combined flux and lime charge", "off-site for recovery", "fill a quarry"]),
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4678, 6879, [7, 8], ["does not assign this mass to a landfill", "mixed in slag or sludge"]),

@@ -21910,7 +21910,7 @@ provides a basis to screen an Italian collection and recovery helper.
 Its 2010 collection used 15.3 litres of diesel per tonne across both
 collection stages. Regeneration used 182.1 kWh of electricity and
 170.6 m³ of natural gas per tonne processed. Figure 5 in the original
-study confirms the archived oil mass of 2 kg per 1,000 tonnes of
+study confirms the archived oil mass of 2 grams per tonne of
 steel, separate from the other solid wastes.
 
 A first independent screen uses the national quantities sent to
@@ -21931,7 +21931,8 @@ recyclable feedstock. That distinction determines whether the
 generator's inventory includes regeneration or stops at handover.
 The prototype also does not establish the composition or disposal
 of regeneration residues or the full releases from cement-kiln
-recovery. Keep the original signed mass and leave the link blocked.
+recovery. The audit and runtime hold this exact exchange open at the
+original signed mass until the recovery boundary is established.
 `ILVA Environment and Safety Report, used oil sent to third parties, p. 119 <https://archivio.fiom.cgil.it/siderurgia/ilva/11_rapporto_ambiente_sicurezza-ilva.pdf#page=119>`_,
 `Renzulli et al., converter inputs and outputs, Figure 5 <https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g005.png>`_,
 `COOU 2011 Sustainability Report, Tables 1 and 6–8 <https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_2011.pdf>`_,
@@ -24207,6 +24208,23 @@ product displaces the UVEK grade or a verified lower-grade supply.
 `Mianning bastnaesite recovery trial, CN112522528A, examples <https://patents.google.com/patent/CN112522528A/zh>`_,
 `Guo et al., Leshan fluoride-recovery study <https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89>`_,
 `USGS, fluorspar grades and end uses <https://pubs.usgs.gov/myb/vol1/2018/myb1-2018-fluorspar.pdf#page=2>`_.
+
+A practical lower-grade comparison is metallurgical flux. A separate
+trial on photovoltaic sludge produced 89% calcium fluoride after
+refining, with 3.8% silica, 0.057% sulfur and 0.025% phosphorus. It
+met the FL-85 specification in all four measures. A Jiangsu project
+also distinguishes recovered powder and pressed balls by grade and
+end use. The Taihua ore concentrator shows where a replacement's
+production boundary would lie. It crushes, mills, floats and dewaters
+ore, then dries the powder or presses it into balls. Its annual power
+figure divided by the nominal powder output gives about 0.091 kWh per
+kilogram. That ratio includes shared uses and uses nominal output,
+so it is a screening value for the site. A credit would need the
+Sichuan coproduct's grade and end use, alongside a matching finished
+mineral supply.
+`Wang et al., metallurgical calcium fluoride, Table 6 <https://www.xdhg.com.cn/joweb/xdhg/CN/PDF/10.16606/j.cnki.issn0253-4320.2022.04.035#page=5>`_,
+`Jiangsu Jiaweilan assessment, Tables 2-3 and 2-4 <https://www.dafeng.gov.cn/module/download/downfile.jsp?classid=0&filename=53b6d79785874804b560b272e82d5221.pdf#page=17>`_,
+`Taihua concentrator acceptance report, sections 3.3–3.4 <https://sthjj.xlgl.gov.cn/sthjj/hjgl/hpsp/xmslqk/88902c0d3e5a41a6af3781256a291fa4/P020220711431712346221.pdf#page=17>`_.
 
 The Sichuan separation inventory (4781) uses the native European Euro VI
 regional diesel lorry for its positive road freight. The workbook has a
