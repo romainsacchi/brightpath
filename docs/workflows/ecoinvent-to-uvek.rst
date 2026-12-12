@@ -12944,6 +12944,18 @@ compound dose to its reported precision after the workbook's roughly
 them on the native 21% nitrogen basis. The European supply uses its own
 production mix and distribution.
 
+The calcium-roasting inventory (5003) sends 7.6 kg of vanadium extraction
+tailings per kilogram of product to a plant-gate handoff. The study reports
+that mass after stage-II leaching and describes the commercial process at
+Xichang. The Xichang assessment reports 25,367.8 tonnes of bulk vanadium
+tailings sold externally and lists discarded filter cake separately.
+The helper preserves the recorded mass, ends at the gate, and adds no
+landfill, transport, or recovery credit. The buyer and downstream treatment
+remain unknown. This approval applies only to the exact calcium-roasting
+exchange. The general copper tailings mapping stays blocked.
+`Zhang et al., Section S1 and Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`Xichang environmental assessment, Table 2.7.4-1, rows 67–68 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=91>`_.
+
 The calcium-roasting wastewater in record 5003 is not an ordinary
 sewer load. Its 0.018 cubic metres per kilogram of product matches
 the final-stage wastewater listed in the study's Table S3 on a
@@ -12952,15 +12964,15 @@ suspended solids and ammonia nitrogen in the study's pollution
 assessment. Its maximum concentrations and comparison standards
 are not measured treated-outlet concentrations. Do not use them as
 direct emissions. Keep the volume and the separate tailings and
-off-gas exchanges. A treatment model needs to account for the
-ammonia-rich industrial stream, including how nitrogen and metals
-are removed, what happens to residues, and whether treated water is
-returned or recirculated. A comparable published vanadium-wastewater
-study uses ammonia stripping followed by struvite precipitation.
-It supports investigating that route but does not establish the
-treatment installed for this calcium-roasting inventory.
+off-gas exchanges. Xichang documents lime neutralisation and fibre-bundle
+filtration for acidic vanadium production wastewater containing manganese
+and ammonium. The pretreated water enters the site's industrial wastewater
+system and the treated water is reused. A treatment model still needs the
+reagent and utility use for the vanadium stream and the fate of its
+nitrogen, metals and residues. The assessment reports plant-wide water
+quality and operating volumes, which cannot supply that stream balance.
 `Zhang et al., supporting Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
-`Vanadium wastewater stripping and struvite treatment study <https://doi.org/10.1039/D3EW00411B>`_.
+`Xichang environmental assessment, section 2.7.2 and Table 2.7.2-1 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82>`_.
 
 The separate calcium-roasting waste-gas row also needs a foreground
 correction before mapping. Table S3 distinguishes process exhaust from

@@ -447,17 +447,26 @@ def _check_recipe_alternative(resource, operation, rule, source, target, decisio
     recipe_id = alternative["recipe_id"]
     recipe = resource["recipes"].get(recipe_id)
     factor = rule.get("conversion_factor")
+    approved_target = {"recipe_ref": recipe_id}
     if (
         operation != "replace"
         or factor not in (-1, 1)
         or rule.get("reference_flow_sign_review", {}).get("status") != "verified"
         or decision["witnesses"]["source"].get("reference_outputs") != [[factor, True]]
         or recipe is None
-        or recipe.get("zero_burden")
+        # An exact exchange can narrow an existing signed handoff approval.
+        or (
+            recipe.get("zero_burden")
+            and not (
+                rule["target"] == approved_target
+                and decision.get("alternatives_only")
+                and "exchange_match" in alternative
+            )
+        )
         or _canonical_unit(recipe["unit"]) != _identity(rule["source"])[3]
     ):
         return False
-    alternate_rule = {**rule, "target": {"recipe_ref": recipe_id}}
+    alternate_rule = {**rule, "target": approved_target}
     return alternative["fingerprint"] == compatibility_rule_fingerprint(
         resource, operation, alternate_rule, source, target
     )

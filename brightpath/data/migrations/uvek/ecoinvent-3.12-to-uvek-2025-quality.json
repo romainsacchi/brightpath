@@ -557185,14 +557185,45 @@
       }
     },
     "bp-cc3ba688c143601b": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 90,"production": 1},"identity": ["treatment of sulfidic tailings, from copper mine operation, tailings impoundment","sulfidic tailings, from copper mine operation","CN","kilogram"],"inventory_sha256": "76082bd8138c0e1abfd81d4e668f9cc933bb2d0e1f789faa3ba6f444d38b251b","metadata_sha256": "68c33d72be1659031eb9efb9d4cdf4b7c45362dd3b69d7d2493506fdc6082a79","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "sulfidic tailings market leachate",
-      "fingerprint": "ab666f7a27b0abeee1b6f07076c96bf9f4f1b26c71069a5b145f5a4a7452b96c",
-      "reason": "The source market passes the whole waste quantity through to one verified tailings impoundment. Replacing that treatment with the generic UVEK off-site entry would change the groundwater release profile. At least two relevant metals in corresponding groundwater compartments differ by a factor of ten or more per kilogram of waste.",
+      "fingerprint": "6307f3d1c0e18c49bbefe5c469a5797054aacb9d8b89cb7fefa83ecfa2b26940",
+      "reason": "The source market passes the whole waste quantity through to one verified tailings impoundment. Replacing that treatment with the generic UVEK off-site entry would change the groundwater release profile. At least two relevant metals in corresponding groundwater compartments differ by a factor of ten or more per kilogram of waste. CLIC 5003 uses the copper entry as a proxy for an outgoing vanadium tailings stream. The exact exchange has a separate plant-gate handoff approval.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://zenodo.org/records/24278693 (record 5003, publication 7204, exchange 7)",
+          "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR1_V2O5_CN_CaRoasting, row 16)",
+          "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Zhang et al., Section S1 and Table S3, industrial reference and stage-II tailings mass)",
+          "https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=91 (Xichang environmental assessment, Table 2.7.4-1, separate tailings sale and filter-cake disposal)"
+        ],
+        "exchange_match": {
+          "amount": -7.6,
+          "comment": null
+        },
+        "fingerprint": "6307f3d1c0e18c49bbefe5c469a5797054aacb9d8b89cb7fefa83ecfa2b26940",
+        "foregrounds": [
+          {
+            "code": "rawclic-reviewed-0679",
+            "identity": [
+              "vanadium pentoxide production, through calcium roasting in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "The calcium-roasting inventory records 7.6 kg of stage-II vanadium extraction tailings per kg of vanadium pentoxide. Zhang et al. describe the commercial process at Xichang. The Xichang environmental assessment reports that all 25,367.8 tonnes of bulk vanadium extraction tailings were sold externally and that separately listed filter cakes went to disposal. Use the documented plant-gate handoff as a proxy for this exact calcium-roasting record. Preserve the tailings mass. The buyer, downstream use, and transport are unknown. The handoff adds no treatment, transport, or avoided-production credit.",
+        "recipe_id": "clic-xichang-vanadium-tailings-handoff",
+        "runtime_foreground_codes": {
+          "clic-97d66fba461a422d8e7cd0e5ef9009d8": "rawclic-reviewed-0679"
+        }
+      },
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from copper mine operation","sulfidic tailings, from copper mine operation","CN","kilogram"],"inventory_sha256": "ca89b67e3c445dedb75cd1ea5b7043b2ca0624ae2f0d17f89888e98e8d59e46f","metadata_sha256": "1916be70ab1245380e2264730cc6b2d1e70a42b87d08120c08a9e2894d34ba9f","reference_outputs": [[-1.0,true]]
         },
