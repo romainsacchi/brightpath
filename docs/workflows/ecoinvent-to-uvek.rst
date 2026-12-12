@@ -4069,12 +4069,32 @@ of pure calcium carbonate would add at most 0.396 kg of CO₂.
 The Shandan facility documents dedicated dust collection for its
 submerged-arc furnaces and tapping. The 44.75 tonnes per year of
 permitted particulate emissions cover a shared outlet serving
-calcium–silicon, silicomanganese and silicon metal. Plant capacity
-cannot turn that permit limit into a measured alloy-specific emission
-or a captured dust quantity. The public data constrain a future
-supplier model while the archived alloy exchange remains open.
+calcium–silicon, silicomanganese and silicon metal. The site pellets
+captured dust for return to the furnaces and sends some slag to bricks
+or cement. The site totals cannot establish how much dust or slag
+comes from calcium–silicon production.
 `Neelis et al., carbon inputs and CO₂ factors, Table 7 <https://dspace.library.uu.nl/bitstream/1874/20683/1/NW%26SE-2005-74.pdf#page=18>`_,
 `Shandan environmental disclosure, furnace controls and shared permit <https://www.shandan.gov.cn/zfxxgk/fdzdgknr/jczwgkbzml/sthj/hjxx/202210/t20221017_923495.html>`_.
+
+The historical Château-Feuillet permit gives a 22 MW rating and
+50 tonnes per day for a furnace that could make calcium–silicon or
+ferrosilicon. At both rated values, the implied electricity use is
+10.56 kWh per kg. The permit's 2.5 kg/hour dust limit for the furnace
+duct would correspond to 1.2 g per kg at the same output if the entire
+duct emission were assigned to that furnace. These calculations use
+rated capacity and a permit limit. Actual power, dust emissions and
+water use per kg of finished alloy still need evidence.
+`Savoie prefecture, Château-Feuillet permit, articles 1.2.1 and 3.2.6 <https://www.savoie.gouv.fr/content/download/27006/204510/file/La%20lechere%20-%20Ferropem%20-%20APC%202019.pdf>`_.
+
+For a furnace-stage climate screen, use 25.64 MJ of unburned UVEK
+hard coal coke from Table 8.7's fuel value, native crushed limestone,
+silica sand as a quartzite proxy, and 9.5 kWh of UVEK high-voltage power
+per kg of tapped alloy. Adding the published electrode and reductant
+CO₂ and varying limestone conversion from zero to complete gives
+4.0–4.4 kg CO₂e with French electricity and 6.3–6.7 kg CO₂e with European
+electricity. This screen excludes electrode paste manufacture, other
+direct releases, finishing and freight. It shows why the power
+supplier needs a documented basis for the Australian purchase.
 
 Do not use a Brazilian furnace's residue stream to close the European
 coke-based model. Bozel reports a similar alloy grade, but charcoal as
@@ -4095,6 +4115,12 @@ of modified pitch while its plant material balance shows 153,450. The
 earlier process uses some pitch in fuel-oil blending. Reconcile what
 leaves the plant as pitch and distinguish shared fuel use from
 internally generated steam before allocating the reported utilities.
+The existing Vizag calcined-coke helper and soft coal-tar binder
+provide separate candidates for the paste inputs. The Bell Bay paste
+uses calcined anthracite and a different binder share. Its complete
+recipe cannot stand in for the calcium–silicon paste. The archive
+exchange stays open pending a finished-alloy recipe with a supported
+power supply, paste finishing, water and residue handling.
 `Haque and Norgate, Tables 6 and 7 <https://doi.org/10.1016/j.jclepro.2012.08.010>`_,
 `Environment Canada ferronickel refining <https://publications.gc.ca/collections/collection_2024/eccc/en42/En42-1-3-82-5-eng.pdf>`_,
 `RAWCLIC nickel workbook, PR9_FeNi_AU_Laterites, rows 22–28 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
