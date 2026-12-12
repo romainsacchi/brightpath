@@ -19613,8 +19613,9 @@ The Australian copper concentrate workbook (4501) copied rates per
 tonne of ore onto an output of copper concentrate. The source study
 reports 16.2 tonnes of ore per tonne of concentrate, consistent with
 its reported grades and recovery. SERENE rounds that ratio to 16.
-BrightPath applies 16.2 to the exact recorded sodium cyanide and four
-electricity exchanges during conversion. The archive stays intact.
+BrightPath applies 16.2 to the exact recorded lime, sodium cyanide
+and four electricity exchanges during conversion. The archive stays
+intact.
 
 The flotation model assumes 0.136 kg of sodium cyanide per tonne of
 ore. This gives 0.0022032 kg per kg of concentrate. Use the reviewed
@@ -19627,8 +19628,19 @@ and grinding, and concentration become 0.1296, 0.06156, 0.2997 and
 0.1215 kWh per kg of concentrate. They stay separate and use the native
 Australian medium-voltage grid, whose generation mix differs from the
 historical mix. The overall figure in the study includes additional
-auxiliary electricity outside these four rows. The lime and xanthate
-grade questions and the tailings quantity remain open.
+auxiliary electricity outside these four rows.
+
+The modeled lime dose is 0.022032 kg per kg of concentrate. Reuse loose
+milled quicklime at the Swiss factory gate. The Australian Minyari
+concentrator design documents bulk quicklime delivered for flotation
+pH control and slaked on site. This supports bulk dry quicklime as a
+medium-confidence proxy for the unspecified grade in 4501. Australian
+guidance also describes purchased hydrated lime as an option. The
+proxy covers quicklime production and milling. It excludes delivery
+and slaking at the mine. The xanthate grade and tailings quantity
+remain open.
+`Minyari scoping study, section 3.8.12 <https://4333pgmxcjqn-u1329.pressidiumcdn.com/wp-content/uploads/2024/10/241024053547_24-10-24-AntipaMediaRelease-MDP-ScopingStudyUpdate.pdf#page=130>`_,
+`Orica flotation guidebook, pH modifiers <https://www.ausimm.com/globalassets/insights-and-resources/minerals-processing-toolbox/omc_flotation_guidebook.pdf#page=20>`_,
 `RAWCLIC copper workbook, PR11_Cu_AU rows 14–20 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `SERENE public report, p. 29 <https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf>`_,
 `Norgate and Haque, Table 2 and note f <https://doi.org/10.1016/j.jclepro.2009.09.020>`_.

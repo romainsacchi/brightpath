@@ -178,12 +178,10 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "a generic inorganic chemical basket. PAC likely refers to a polyaluminium chloride coagulant here. "
         "Confirm the abbreviation, grade and reference concentration before mapping it."
     ),
-    **dict.fromkeys(
-        ((rule, 4501) for rule in ("bp-aaad45c466e08242", "bp-6046387e041ea5c2")),
-        "The Australian copper workbook puts the source's ore-basis flotation quantities on a concentrate "
-        "output. Norgate and Haque Table 2 gives 16.2 tonnes of ore per tonne of concentrate; SERENE rounds "
-        "that to 16. Keep this foreground quantity issue separate from supplier approval. The published "
-        "lime and xanthate labels also do not establish the exact commercial grades.",
+    ("bp-6046387e041ea5c2", 4501): (
+        "The original ore-to-concentrate ratio gives 0.0033048 kg of collector per kg of concentrate. "
+        "The source names xanthate as a class without identifying the salt or chain length. "
+        "The archived sodium ethyl label alone does not establish the commercial grade."
     ),
     ("bp-6046387e041ea5c2", 4521): (
         "Chen et al. Table 1 specifies xanthate without a salt, chain length or commercial grade. "
