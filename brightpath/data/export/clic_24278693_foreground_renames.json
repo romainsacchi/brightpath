@@ -6463,6 +6463,7 @@
     },
     {
       "use_published_producer": true,
+      "premise_runtime": true,
       "basis": "Both solid-state cells buy NMC811 cathode active powder by kilogram. Crenna et al.'s published oxide produces the same active material. The exact source market purchases its regional version and adds generic delivery. Read-only comparison confirms matching scales for electricity, the hydroxide precursor and factory capacity. The freight contribution stayed below five percent in the screened EF 3.1 indicators. Use the public global oxide production inventory and its own modelled freight as a proxy for these purchases. Keep the recorded powder kilograms and each foreground's coating, binder, current collector and electrolyte. Follow the published oxide's precursor and cobalt links.",
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0921344921002287-mmc2.xlsx (NMC811, active oxide rows 190–201)",

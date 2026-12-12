@@ -10730,7 +10730,7 @@ read-only check confirmed that its calcination electricity,
 hydroxide precursor and factory capacity match the scales in the
 published Crenna oxide inventory (1227). Generic market freight
 contributed less than 5% in each screened EF 3.1 category. The audit
-links both powder purchases to that published global inventory,
+and Premise link both powder purchases to that published global inventory,
 retains the recorded quantities and uses its documented freight.
 The new foreground links share the existing precursor and cobalt
 dependencies. The cell inventories pass their own checks and wait
