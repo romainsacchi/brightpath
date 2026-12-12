@@ -7356,6 +7356,44 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "RAWCLIC row 20 records 20.53 kg of generic inorganic chemicals per kilogram of vanadium pentoxide. The surrounding reagent, water and steam masses match Zhang et al. Table S4, whose corresponding row reports 0.03 kg of an unnamed desalting agent. The archived 20.53 rounds to the waste gas amount reported in the separate sodium and calcium roasting routes in Tables S2 and S3. It is consistent with a copied quantity, but does not identify the reagent or its formulation. The source-supported dose for the desalting row is 0.03 kg. Leave this exact exchange open until the reagent is identified and the quantity correction can be applied with the appropriate supplier.",
+      "links": [
+        {
+          "consumer_id": 5006,
+          "consumer_publication": 7207,
+          "exchange_index": 11,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 20.53,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): V_LCIs_BW_Final_v1.xlsx / PR2_V2O5_CN_SubMolten / row 20.",
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0682",
+            "identity": [
+              "vanadium pentoxide production, through sub-molten salt in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-3c310851b70a4b0c8507514166a873d9"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR2_V2O5_CN_SubMolten, rows 19–22)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf#page=12 (Tables S2–S4, waste gas and desalting agent)",
+        "https://zenodo.org/records/24278693 (CLIC record 5006, publication 7207, exchange 11)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for municipal solid waste",
         "municipal solid waste",
         "RoW",

@@ -4852,6 +4852,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4987, 7188, [16, 21], ["Confirm the mass-to-volume conversion", "ten times the volume"]),
         (5038, 7239, [10], ["outgoing mineral-separation wastewater"]),
         (5003, 7204, [13, 14], ["reused in leaching and residue washing", "reference gas conditions"]),
+        (5006, 7207, [11], ["unnamed desalting agent"]),
         (5023, 7224, [16], ["22.7 times the separately reported freshwater intake"]),
         (4591, 6792, [6, 7], ["paste and mixed salts", "crude benzol"]),
         (4621, 6822, [1, 9], ["lead concentrate and other lead-bearing", "full sulfur balance"]),

@@ -22475,13 +22475,14 @@ The same sub-molten-salt inventory (5006) has a separate positive
 pentoxide. The inputs before and after it align with Table S4's
 ammonium sulfate, water and steam. Between ammonium sulfate and water,
 Table S4 instead lists 0.03 kg of an unnamed desalting agent per
-kilogram of product. The two quantities differ by roughly a factor of
-684. Neither the row order nor the generic label explains that gap or
-identifies the reagent. Do not map the archived mass to the generic
-basket or replace it with the smaller dose until the inventory author
-confirms the material and amount basis.
+kilogram of product. The workbook amount rounds to the waste gas
+quantity reported for the separate sodium and calcium roasting routes
+in Tables S2 and S3. That suggests a transcription error. Table S4
+supports the smaller dose, but does not identify the reagent or its
+formulation. BrightPath holds this exact exchange open in both the CLIC
+audit and runtime preparation until a supplier can be identified.
 `RAWCLIC vanadium workbook, PR2_V2O5_CN_SubMolten rows 19–22 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
-`Zhang et al., economic inventory, supplementary Table S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf#page=12>`_.
+`Zhang et al., economic inventory, supplementary Tables S2–S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf#page=12>`_.
 
 The Canadian low-case beneficiation (3882) and nickel matte (3881)
 inventories still need a treatment supplier for their separate sulfidic
