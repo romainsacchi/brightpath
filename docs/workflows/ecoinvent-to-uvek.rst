@@ -28750,13 +28750,18 @@ cooling-water makeup are not quantified.
 `Flatau et al., forming and ancillary energy <https://www.eeg.tuwien.ac.at/conference/iaee2017/files/paper/462_Flatau_fullpaper_2017-07-01_11-23.pdf#page=7>`_,
 `Alcas standalone thermoforming and trim preparation <https://www.agroengineering.org/jae/article/download/2148/1515#page=8>`_.
 
-The refrigerant link in those two inventories remains blocked. The
-assembled workbook combines five rows under one purchase. The Nafion
-process underlying three of them calls for tetrafluoroethylene monomer,
-not tetrafluoroethane refrigerant. The engineering workbook puts the
-other two rows under PTFE manufacturing emissions. These require an
-elementary release rather than a refrigerant supply. The 2050
-membrane rows also require the grams-to-kilograms correction.
+BrightPath separates the five combined workbook rows in the 2040 and
+2050 aircraft fuel-cell inventories. The three Nafion precursor rows
+become a purchase of tetrafluoroethylene monomer. The two PTFE
+manufacturing rows become a direct HFC-134a release to air. The 2050
+correction converts only the membrane contribution from grams to
+kilograms. The 2040 inventory requires 2.431 kg of monomer and releases
+13.97 g of HFC-134a. The 2050 inventory requires 0.654 kg of monomer and
+releases 5.82 g. The archive audit and Premise apply the same split.
+The monomer purchase remains blocked pending a UVEK supplier.
+The published records also explicitly set the additional PFSA rail
+delivery to zero. Premise now omits those two inactive supplier
+references during preparation.
 `Weber et al., Nafion synthesis, supporting information Table S2 <https://doi.org/10.1021/acs.est.8b02073>`_.
 `GENESIS PEMFC engineering workbooks, Manufacturing Table 6.1 <https://zenodo.org/records/8155003>`_.
 
@@ -28770,9 +28775,7 @@ respectively. The conversion applies these splits and maps only the
 purchase to native European HCFC-22 production, at medium confidence.
 The native model ends at the factory gate and the workbooks give no
 supplier-specific delivery route. The four fluorocarbon quantities
-are tracked separately in each inventory. The unresolved refrigerant row would
-become 2.431 kg of monomer and 13.97 g of HFC-134a emitted in 2040,
-and 0.654 kg of monomer and 5.82 g emitted in 2050.
+are tracked separately in each inventory.
 `GENESIS engineering and assembled fuel-cell workbooks, 2040 and 2050 Manufacturing and PEMFC sheets <https://zenodo.org/records/8155003>`_,
 `GENESIS assembled 2050 PEMFC workbook <https://zenodo.org/records/8250228>`_.
 
@@ -28783,8 +28786,7 @@ catalyst-layer contributions unchanged. Hexafluoroethane goes from
 the original study's proxy for hexafluoropropene. The correction also
 restores the doses of dense soda ash, active sodium hypochlorite and
 sulfur trioxide. UVEK supplies the corrected hypochlorite dose as a
-15% solution. These corrections do not change the unresolved
-chlorodifluoromethane and combined refrigerant inputs.
+15% solution. The fluorochemical splits above use independent source rows.
 Both aircraft cases reuse the native rigid polyurethane foam for
 stack enclosure insulation. The 2040 case also reuses the native
 4 kW screw air compressor already approved for the 2050 air system.
@@ -32424,13 +32426,18 @@ plant-gate links, not claims about either regional supply chain.
 
 The tetrafluoroethylene reference is rejected for general use. Its
 name says monomer, but its registry number identifies PTFE, and the
-emissions documentation does not resolve that conflict. In the
+emissions documentation does not resolve that conflict. The native
+inventory's precursor and its two waste treatment inputs also match
+the PTFE production inventory in Jungbluth et al., Table 15.8. The
+existing approval for a foreground that explicitly uses it as a PTFE
+proxy does not cover the aircraft's separate monomer purchase. In the
 trichloroethylene case the chemical identity agrees, but the native
 aggregate neither identifies the modeled manufacturing release of that
 substance nor documents whether it is included in a broader category.
 The narrower foreground approvals are unchanged.
 `NOAA monomer registry entry <https://cameochemicals.noaa.gov/report?key=CH1580>`_,
 `NIST polymer registry entry <https://webbook.nist.gov/cgi/cbook.cgi?Name=PTFE>`_.
+`Jungbluth et al., PTFE production, Table 15.8 <https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=192>`_.
 
 For the monomer needed by the aircraft fuel-cell inventories (4283 and
 4301), the Fujian Sannong plant reports both actual production and
@@ -32548,6 +32555,29 @@ plant measurement. The same study found that atmospheric estimates
 for eastern China exceed China's reported releases, so the plant
 screen needs a defensible basis for releases at both stages.
 `Adam et al., 2024, regional emissions and inventory methods <https://pmc.ncbi.nlm.nih.gov/articles/PMC11663144/#Sec9>`_.
+
+The Dordrecht site offers a separate check on the monomer-stage
+utilities. PBL and TNO assign 111 TJ of electricity, 87 TJ of natural
+gas and 91 TJ of steam to the combined monomer unit. Dividing by
+their estimated 13,000–17,000 tonnes of TFE and HFP gives 1.81–2.37
+kWh, 5.12–6.69 MJ of gas and 5.35–7.00 MJ of steam per kilogram of
+combined output. The report accounts for HCFC-22 production and
+polymer finishing in separate rows. These are useful checks on the
+energy boundary. The Dutch permit gives a TFE nameplate capacity of
+20,000 tonnes per year, while Chemours reports 5,428 kg of TFE air
+releases across its site in 2025. The plant's emissions study identifies
+sources in both monomer and polymer operations, so the site total and
+permitted capacity cannot establish an emission per kilogram of TFE.
+PBL and TNO separately estimate 1.8–2.2 tonnes of HFC-23 released
+annually at the monomer still, equivalent to 0.106–0.169 g per kilogram
+of combined monomer output. The diagram distinguishes this release
+from gas sent to the thermal converter. The still estimate cannot stand
+in for the combined emissions from the monomer unit, destruction system
+and upstream HCFC-22 production.
+`PBL and TNO, Dordrecht chemical cluster, Figure 3 and Tables 7–8 <https://publications.tno.nl/publication/34638336/yLRT2Q/rodriguez-2021-decarbonisation.pdf#page=16>`_,
+`Rijkswaterstaat, Dordrecht permit, printed p. 16 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/RWS-2022.11353_DCMR_%28coordinatie%29_ontw._besluit_en_maatwerk_Chemours_RWSZ2018-00006445_%283%29.pdf#page=17>`_,
+`Chemours, Dordrecht 2025 emissions, Table 2 <https://www.chemours.com/en/-/media/files/corporate/dordrecht/2026/ontwikkeling-van-emissiereductie-chemours-versie-2026_final.pdf#page=1>`_,
+`Dordrecht plant emissions study, section 3.1 and Appendix 9.2 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/Geanonimiseerd_CHEMOURS_2018_PROJECT_REPORT_SEC_DEFINITIEF_89.pdf#page=51>`_.
 
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
