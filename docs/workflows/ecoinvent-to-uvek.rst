@@ -9275,6 +9275,18 @@ nickel matte scores.
 `VIA Rail, Sarnia to Toronto <https://www.viarail.ca/en/explore-our-destinations/trains/ontario-and-quebec/sarnia-to-toronto>`_,
 `VIA Rail, Sudbury Junction to Toronto <https://www.viarail.ca/en/explore-our-destinations/trains/ontario-and-quebec/sudbury-junction-to-toronto>`_.
 
+The same matte workbook records a positive 0.03125 g of municipal waste
+incineration per kilogram of matte. All six other uses of that historical
+treatment in the workbook have negative amounts, as do the adjacent
+hazardous-incineration and inert-landfill rows. This points to a sign
+error. The row gives no waste-direction metadata, and the companion
+RAWCLIC matte inventory has no equivalent exchange to confirm it.
+BrightPath and Premise flag this exact row for confirmation of treatment
+demand or an avoided-service credit. The existing Swiss incinerator
+approval covers the six reviewed disposal exchanges.
+`BAT4EVER workbook, 0.Ni rows 179, 265–267, 313, 319, 357, 363 and 423 <https://zenodo.org/records/12724733>`_,
+`Published CLIC archive, records 3881 and 4735 <https://zenodo.org/records/24278693>`_.
+
 The RAWCLIC matte workbook lists the smaller petroleum coke term on its
 own, at the same 0.9975 scaling seen on several common inputs. It also
 lists a separate 4.863 MJ of solid coke. If that energy represented the
@@ -24696,6 +24708,22 @@ links. Other supplier gaps remain in the three inventories.
 `RAWCLIC silicon workbook, PR1 rows 32–43 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
 `Babich et al., wood-charcoal tests for blast-furnace injection <https://www.jstage.jst.go.jp/article/isijinternational/50/1/50_1_81/_article>`_.
 
+The same silicon furnace buys 40.7 g per kilogram of silicon under a
+lithium-ion battery-anode label, separate from its bulk graphite and
+carbon charges. A Chinese industrial-silicon assessment lists finished
+graphite electrodes separately from the reductants. A published
+electrode design gives below 50 kg per tonne of industrial silicon
+for one graphite grade, consistent with the quantity in the workbook.
+BrightPath uses the existing furnace-electrode helper for this exact
+purchase at medium confidence. It keeps the mass and uses the Indian
+factory-gate manufacturing proxy, with its own binder, energy and
+release assumptions. The study's precise electrode grade and supplier
+remain unverified. The finished battery anode still supplies the
+separately reviewed cell inventory.
+`RAWCLIC silicon workbook, PR1 rows 22 and 32–40 <https://zenodo.org/records/15075067/files/MG-Si_LCIs_BW_Final_v1.xlsx>`_,
+`Hoshine, environmental assessment, Table 4.2-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/202106/ddb74bcdae6a4178948beb7e1bcb0216/files/%E5%85%AC%E7%A4%BA%E7%A8%BF%E2%80%94%E2%80%94%E6%96%B0%E7%96%86%E4%B8%9C%E9%83%A8%E5%90%88%E7%9B%9B%E7%A1%85%E4%B8%9A%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%85%A4%E7%94%B5%E7%A1%85%E4%B8%80%E4%BD%93%E5%8C%96%E9%A1%B9%E7%9B%AE%E4%BA%8C%E6%9C%9F%E5%B9%B4%E4%BA%A740%E4%B8%87%E5%90%A8%E5%B7%A5%E4%B8%9A%E7%A1%85%E9%A1%B9%E7%9B%AE%E7%8E%AF%E8%AF%84%E6%8A%A5%E5%91%8A%E4%B9%A66.2.pdf#page=88>`_,
+`Chinese graphite electrode design, Table 4 <https://patents.google.com/patent/CN110615680A/en>`_.
+
 The Chinese metallurgical-silicon inventory (4929) also keeps its 0.329 kg
 of wet wood chips measured as dry mass. The helper uses the native mixed
 forest and sawmill chip supply and models 70 km of bulk truck delivery.
@@ -27893,6 +27921,20 @@ boundary. A Spanish grid mix does not supply the specified generation service.
 `CLIC 110 MW tower inventory <https://clic.psi.ch/datasets/electricity-production-at-110-mw-concentrating-solar-power-plant-with-thermal-energy-storage/>`_,
 `Gasa et al., Tables 1 and 3 <https://doi.org/10.1016/j.est.2022.105219>`__.
 
+The published solar-hydrogen record requests 54 kWh from the Spanish
+20 MW solar tower per kilogram of hydrogen. The CLIC page labels the
+supplier used for its displayed UVEK scores as the Spanish high-voltage
+grid. All 16 displayed exchange scores match 54 kWh of that native
+grid, including 10.81 kg CO₂-equivalent and 7.74 m³ world equivalent
+of water use. The exchange comment refers to offshore wind in Denmark.
+The dataset description and supplier identity specify solar-tower
+power, and the separate CLIC offshore-wind scenario has the same
+comment. The current Premise preparation stops at the solar-tower
+exchange during the ecoinvent 3.12 to UVEK 2025 step. Keep the
+electricity quantity and preserve the solar-tower scenario.
+`CLIC solar-tower hydrogen, version 1.0.1, electricity exchange and UVEK score details <https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-concentrated-solar-electricity/versions/1.0.1/>`_,
+`CLIC offshore-wind hydrogen, electricity exchange <https://clic.psi.ch/datasets/hydrogen-production-gaseous-30-bar-from-pem-electrolysis-from-offshore-wind-electricity/>`_.
+
 The exact Spanish ecoinvent record is an extrapolation of Telsnig's
 air-cooled, 20 MW Upington tower, not a model of Spain's Gemasolar or
 PS20 plants. Its construction keeps the South African design. The
@@ -27948,6 +27990,22 @@ from the much smaller effect of the longer haul.
 `NREL Gemasolar case study, Tables 1 and 3 <https://sam.nlr.gov/images/web_page_files/sam_case_csp_salt_tower_gemasolar_2013-1-15.pdf>`_,
 `Almería air-cooled tower design <https://doi.org/10.1016/j.energy.2015.03.041>`_,
 `Telsnig, section 3.2.3 and Table 4-4 <https://elib.uni-stuttgart.de/server/api/core/bitstreams/6329ede0-62fa-4173-917a-ab9ed48e2269/content#page=154>`_.
+
+An independent Spanish 17 MW design gives 1.67 MJ of gas and
+0.103 kWh of purchased electricity per kWh generated. With UVEK
+suppliers, those two operating inputs alone give 0.152 kg
+CO₂-equivalent per kWh, or 8.18 kg per kilogram of hydrogen at
+the recorded demand. The Spanish design uses 16 hours of storage
+and a ternary salt mixture. This is a backup-energy sensitivity
+on its reported generation basis. A separate German Environment
+Agency study gives 4,480 full-load hours and a 25-year design
+life for a generic 100 MW tower with a solar multiple of two,
+compared with 5,944 hours and an assumed 30 years in the Upington
+screen. Its workbook points to the Thermvolt inventory for
+construction. Neither study establishes the backup load or
+net Spanish export for the specific 20 MW scenario.
+`Lechón et al., Spanish solar-thermal plants, Table 3 <https://doi.org/10.1115/1.2888754>`_,
+`German Environment Agency, SYSEET annex, pp. 80–82 and electricity-generation workbook <https://www.umweltbundesamt.de/en/publikationen/system-comparison-of-storable-energy-carriers-from>`_.
 
 The EF 3.1 water-use screen also identifies two inherited background
 issues. Roughly 61% of the candidate score comes from generic steel
@@ -32295,6 +32353,58 @@ review of those stages and the feedstock emission assumptions.
 `Dongyue environmental assessment, Figure 3-6 and Tables 3-5, 3-8, 3-11, 3-19 to 3-21 and 3-51 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf#page=94>`_,
 `PBL and TNO, Dordrecht chemical cluster, Figure 2 and Tables 4 and 5 <https://publications.tno.nl/publication/34638336/yLRT2Q/rodriguez-2021-decarbonisation.pdf#page=21>`_,
 `UNEP Technology and Economic Assessment Panel, September 2023, Table 3.4 <https://ozone.unep.org/system/files/documents/TEAP-MCTOC-response-to-decision%20XXXIV7-report-september2023.pdf#page=30>`_.
+
+The coproduct choice is a small sensitivity at the reported prices.
+Using the Dongyue affiliate's 2022–2024 purchase prices for TFE and
+hexafluoropropylene, and the nearby Feiyuan assessment's range for
+dilute hydrochloric acid, an economic allocation assigns 97.1–98.2%
+of the joint impacts to TFE. These prices approximate the value of
+the Dongyue design's outputs. The plant's actual transfer prices
+and acid sales are unverified.
+`Dongyue Future Hydrogen Energy Materials, prospectus, section on raw-material procurement <https://static.sse.com.cn/stock/disclosure/announcement/c/202506/002090_20250627_S12Z.pdf#page=166>`_,
+`Zibo Feiyuan, environmental assessment, coproduct acid market <https://epb.zibo.gov.cn/uploads/soft/170412/22-1F41210515I30.pdf#page=5>`_.
+
+The TFE-specific liquids account for about 51% of the shared
+incinerator inputs by mass. Assigning all of the mixed gas stream
+to TFE would raise that share to 64%. Applying these two shares to
+the incinerator's reported operating totals gives 0.018–0.023
+cubic metres of support gas and 0.72–0.91 g of fly ash per kilogram
+of TFE. This is a sensitivity for shared operation. A release
+estimate for hydrogen fluoride needs the fluorine in each waste
+stream, and the triple-effect evaporation and centralized treatment
+of monomer wash water still need coverage.
+`Dongyue monomer environmental assessment, Tables 3-51, 3-55 and 3-56 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf>`_.
+
+The main unresolved choice is the upstream HCFC-22 inventory. A
+separate Dongyue upgrade assessment gives 0.535 kg of hydrogen
+fluoride, 1.416 kg of trichloromethane, 0.48 kWh of electricity
+and 1.00 kg of steam per kilogram of HCFC-22. Using UVEK suppliers,
+its reported materials and utilities give a partial score of
+7.47 kg CO₂-equivalent per kilogram of HCFC-22, before direct
+releases, waste treatment and coproduct allocation. The full
+native UVEK supplier scores 47.42 kg. In the monomer screen
+with the lower electricity estimate, switching to the upgrade
+inputs gives about 17 or 22 kg CO₂-equivalent per kilogram of
+TFE if 0.01% or 1% of an assumed 20.5 g/kg of generated HFC-23
+reaches air. Applying the native UVEK direct HFC-23 rate to
+the same partial inventory raises the result to 68 kg. These
+are sensitivity cases. Dongyue's 2015 verification supports at
+least 99.99% destruction of the gas that entered the operating
+incinerator, and documents its fuel use. It does not establish
+how much HFC-23 reached air across the whole facility. The
+candidate stays unapproved pending that evidence or an explicitly
+scoped choice of representative feedstock.
+`Dongyue HCFC-22 upgrade assessment, Tables 2.5-2, 2.5-8 and 2.5-20 and section 2.5.7 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=9376148e53294e9facfb91169b5350c7.pdf>`_,
+`Dongyue 2015 HFC-23 destruction verification, Tables 23–25 <https://www.dongyuechem.com/UploadFiles/News/2017/11/59604c1b-224a-43d4-80ed-df219c4d575c.pdf#page=22>`_.
+
+HFC-23 can also be released during conversion of HCFC-22 to
+monomer. The published sensitivity range of 0.04–0.15% of feedstock
+would add 10.5–39.4 kg CO₂-equivalent per kilogram of TFE at the
+Dongyue feed rate. It describes an industry range rather than a
+plant measurement. The same study found that atmospheric estimates
+for eastern China exceed China's reported releases, so the plant
+screen needs a defensible basis for releases at both stages.
+`Adam et al., 2024, regional emissions and inventory methods <https://pmc.ncbi.nlm.nih.gov/articles/PMC11663144/#Sec9>`_.
 
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
