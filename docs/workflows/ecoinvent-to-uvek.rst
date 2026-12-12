@@ -13349,6 +13349,21 @@ UVEK's native basic oxygen furnace slag is a steelmaking co-product.
 `California Energy Commission report, Chen et al. process diagram and inventory, Figure and Table B-1 <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf>`_,
 `Pangang Research Institute, common salt and other sodium roasting reagents <https://www.gtft.cn/cn/article/pdf/preview/94edd941-10f9-4176-be9a-bc59eb3dc891.pdf>`_.
 
+The same Pangang crude-steel inventory (5010) lists 3.308 g of an
+unnamed inorganic chemical per kg of allocated vanadium slag. It
+records bentonite, fluorspar and limestone separately. The anonymous
+row is 2.5 times the fluorspar row, but the published plant-chain
+summary lists no corresponding compound. Pangang's plant report
+separates the steel converter's slag-forming agents and lime from
+the additives used before vanadium recovery. The operator has also
+tested making both slag modifiers and coolants from recovered
+converter dust. These routes carry different upstream burdens.
+The audit and Premise flag the exact purchase pending identification
+of the material and its origin, preserving the published mass.
+`RAWCLIC vanadium workbook, PR3_V2O5_CN_PanSteel rows 36 and 43–49 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
+`Pangang plant report, Table 2.5-1 and section 2.7 <https://www.pzhsteel.com.cn/Uploads/Huanjing/4bc2d9c8e64944edb8a5dcf59757878e.pdf#page=15>`_,
+`Pangang converter-dust trials, Iron Steel Vanadium Titanium 31(3) <https://www.gtft.cn/article/2010/3>`_.
+
 The nickel anode plate inventory (4731) uses the native generic inorganic
 chemicals mix for the single combined chemicals input in Bai et al.,
 Table S6. The anode plate and two Gansu nickel inventories reuse the

@@ -7314,6 +7314,45 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The Pangang workbook lists this unnamed material separately from bentonite, fluorspar and limestone. The operator reports several different converter additives, including a dedicated slag-forming agent and separate active and high-magnesium lime. Plant studies also document slag modifiers made from recycled furnace dust. The workbook mass and its ratio to the neighbouring fluorspar row do not identify which purchased or recycled material it represents. Keep the recorded amount and confirm the original material and stage before selecting a supplier.",
+      "links": [
+        {
+          "consumer_id": 5010,
+          "consumer_publication": 7211,
+          "exchange_index": 15,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": 0.003308472767934999,
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): V_LCIs_BW_Final_v1.xlsx / PR3_V2O5_CN_PanSteel / row 44.",
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0686",
+            "identity": [
+              "vanadium slag production and refining",
+              "vanadium slag",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-d2f91e8135104c7ca4758c18ad95cf36"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel rows 36 and 43–49)",
+        "https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=110 (Table B-1, plant-chain aggregate)",
+        "https://www.pzhsteel.com.cn/Uploads/Huanjing/4bc2d9c8e64944edb8a5dcf59757878e.pdf#page=15 (plant report, Table 2.5-1 and section 2.7)",
+        "https://www.gtft.cn/article/2010/3 (Pangang trials of converter-dust reuse)"
+      ]
+    },
+    {
+      "archived_identity": [
         "treatment of waste steel, municipal incineration",
         "waste steel",
         "RoW",
