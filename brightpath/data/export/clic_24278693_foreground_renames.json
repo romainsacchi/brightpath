@@ -4404,6 +4404,18 @@
           "consumer_publication": 6485,
           "exchange_index": 4,
           "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to balance of plant manufacture.",
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "6dc2ab976491005baba85e000f4fc315",
+            "identity": [
+              "compressed hydrogen insulated storage system production, for onboard hydrogen storage system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "compressed hydrogen insulated storage system, for onboard hydrogen storage system, regional aircraft, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+              "RER",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": ["clic-26b4616e41ad458396b9a30602a7ca43"],
           "supplier_identity": [
             "market for steel, low-alloyed",
             "steel, low-alloyed",

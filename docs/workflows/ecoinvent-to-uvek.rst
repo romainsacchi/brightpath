@@ -26460,8 +26460,9 @@ PAN fibre, and the helper describes material production at the European
 plant gate. The engineering workbook's sea delivery from Japan falls
 outside that boundary. The same engineering workbook identifies the two
 ferrochromium-labelled purchases as carbon-steel valves and miscellaneous
-carbon-steel parts. The audit restores the combined mass with the
-existing delivered low-alloy steel supply. The separate stainless-steel
+carbon-steel parts. The audit and Premise restore the combined 5.4 kg
+with the existing delivered low-alloy steel supply. The correction
+applies to the exact archived exchange. The separate stainless-steel
 purchase retains its own link. This inventory passes with its dependencies.
 `GENESIS 2040 pressure-vessel engineering workbook, Manufacturing rows 39 and 65–68 <https://doi.org/10.5281/zenodo.8155003>`_,
 `GENESIS 2040 assembled workbook, H2_storage rows 27 and 44–47 <https://doi.org/10.5281/zenodo.8250228>`_,
