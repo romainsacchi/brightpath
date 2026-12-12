@@ -11531,6 +11531,29 @@ can be added to a UVEK cobalt supplier as a carbonate-only process.
 `Zhongwei phase-five assessment, tables 3.4-1 and 3.6-6 <https://www.cngrgf.com.cn/Upload/Template/web/Files/202206/6fb3ebd8-83af-4367-b5b9-f42e7e0751ba.pdf#page=63>`_,
 `GB 50919–2013, table 3.5.2-2, carbonate energy design boundary <https://www.renrendoc.com/paper/296464206.html>`_.
 
+The catalyst-recycling supplement shows that its carbonate product
+leaves the filter press. Table S3 assumes 25% moisture and gives a wash
+water demand of 1.5 m³ per tonne of filtered solids. If the reported
+0.32 tonnes of product is wet filter cake, it contains 0.24 tonnes of
+dry solids. The reported 0.23 tonnes of soda ash is then 0.96 kg per
+kg of dry solids. On a dry 0.32-tonne basis, the ratio would be 0.72,
+below the 0.89 kg/kg required to supply one mole of carbonate per mole
+of cobalt through that reagent alone. The product basis and additional
+utilities need confirmation before using these figures for dry carbonate.
+
+A separate chloride precipitation patent reports a drop in dissolved
+cobalt from 0.16 to 0.009 g/L across solvent extraction. The latter
+value is for the liquid going to salt recovery. It cannot serve as a
+cobalt discharge to surface water. The BAT4EVER chloride inventory
+uses elemental cobalt and chlorine on an anhydrous mass basis. It
+does not represent the refinery chloride solution that enters the
+patent's precipitation stage. Keep the acetate supplier open until a
+consistent cobalt feed, dry finishing and treated liquor can be linked.
+`Aromaa-Stubb et al., Table 2 <https://doi.org/10.1007/s40831-024-00897-0>`_,
+`Aromaa-Stubb et al., supplementary Figure S3 and Table S3 <https://static-content.springer.com/esm/art:10.1007%2Fs40831-024-00897-0/MediaObjects/40831_2024_897_MOESM1_ESM.pdf>`_,
+`Hanrui cobalt recovery patent, Tables 2 and 3 <https://patentimages.storage.googleapis.com/63/88/1f/45f7c491af8c96/CN109881010B.pdf#page=6>`_,
+`BAT4EVER cobalt chloride workbook <https://zenodo.org/records/12724732>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
