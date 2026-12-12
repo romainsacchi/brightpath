@@ -307,18 +307,13 @@ def test_chinese_copper_pac_uses_the_coagulant_only_for_the_reviewed_purchase():
     )
 
 
-def test_shandong_coke_hard_coal_does_not_reuse_thermal_coal_approval():
-    reason = audit.CLIC_24278693_REUSE_EXCLUSIONS[("bp-0d8a6f1f99941aa5", 4584)]
-
-    assert "1.333 kg" in reason
-    assert "coke-production feedstock" in reason
-    assert "coking-coal grade and supply basis" in reason
+def test_shandong_coke_hard_coal_uses_only_the_scoped_coking_coal_helper():
     resource = audit.load_uvek_technosphere_resource()
-    decisions = audit.load_uvek_quality_review()["decisions"]
     rule_id = "bp-0d8a6f1f99941aa5"
+    recipe_id = "clic-shandong-washed-coking-coal-supply"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = audit.reviewed_recipe_alternatives(decision)
     mapping = next(row for row in resource["replace"] if row["id"] == rule_id)
-    source = tuple(audit._identity(mapping["source"]))
-    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
     owner = {
         "name": "coke production, in shandong, china",
         "reference product": "coke, measured as mass",
@@ -326,13 +321,35 @@ def test_shandong_coke_hard_coal_does_not_reuse_thermal_coal_approval():
         "unit": "kilogram",
         "code": "rawclic-reviewed-0260",
     }
-    exchange = {**mapping["source"], "type": "technosphere", "amount": 1.333333333333333}
-    owner["exchanges"] = [exchange]
+    production = {**owner, "type": "production", "amount": 1}
+    amount = 1.333333333333333
+    exchange = {
+        **mapping["source"],
+        "type": "technosphere",
+        "amount": amount,
+        "comment": scope["exchange_match"]["comment"],
+    }
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([{**owner, "exchanges": [production, exchange]}], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    converted, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    assert audit._identity(converted["exchanges"][1]) == audit._identity(helper)
+    assert converted["exchanges"][1]["amount"] == amount
+    inputs = {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"}
+    assert inputs["Hard coal, at mine"] == 1
+    assert inputs["Operation, coal freight train, electricity"] == pytest.approx(0.656 * 0.648)
+    assert inputs["Operation, coal freight train, diesel"] == pytest.approx(0.656 * 0.352)
+    assert inputs["Railway track"] == pytest.approx(0.656 * 9.3e-05)
+    assert "Operation, coal freight train, steam" not in inputs
 
-    assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=exchange) == (
-        audit.OUTSIDE_FOREGROUND_SCOPE,
-        rule_id,
-    )
+    altered = {**exchange, "amount": 1}
+    outside = audit.document([{**owner, "exchanges": [production, altered]}], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
 
 
 def test_araxa_niobium_wastewater_uses_the_reviewed_treatment_for_both_owners():
@@ -6152,37 +6169,65 @@ def test_reviewed_xanthate_proxy_preserves_purchase_and_excludes_jiangxi_zinc(co
     ) == ("outside_foreground_scope", rule_id)
 
 
-def test_pangang_coal_approval_covers_only_the_sintering_purchase():
+def test_pangang_coal_approval_keeps_the_sinter_and_blast_furnace_purchases_separate():
     rule_id = "bp-0d8a6f1f99941aa5"
     decisions = audit.load_uvek_quality_review()["decisions"]
     decision = decisions[rule_id]
     resource = audit.load_uvek_technosphere_resource()
     source = tuple(decision["witnesses"]["source"]["identity"])
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE)[source]
-    (scope,) = [
-        entry
+    scopes = {
+        entry["exchange_match"]["amount"]: entry
         for entry in audit.reviewed_native_alternatives(decision)
         if entry["foregrounds"][0]["code"] == "rawclic-reviewed-0686"
-    ]
-    (approved,) = scope["foregrounds"]
-    sinter_coal = {**dict(zip(audit.FIELDS, source, strict=True)), **scope["exchange_match"], "type": "technosphere"}
-    assert sinter_coal["amount"] == 0.0131015521610226 and "row 30." in sinter_coal["comment"]
-    other_coal = {
-        **sinter_coal,
-        "amount": 0.030437949465002,
-        "comment": sinter_coal["comment"].replace("row 30.", "row 39."),
     }
+    assert set(scopes) == {0.0131015521610226, 0.030437949465002}
+    sinter_scope = scopes[0.0131015521610226]
+    furnace_scope = scopes[0.030437949465002]
+    (approved,) = sinter_scope["foregrounds"]
+    assert furnace_scope["foregrounds"] == [approved]
+    coal = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere"}
+    sinter_coal = {**coal, **sinter_scope["exchange_match"]}
+    furnace_coal = {**coal, **furnace_scope["exchange_match"]}
+    assert "row 30." in sinter_coal["comment"] and "row 39." in furnace_coal["comment"]
     owner = {
         **dict(zip(audit.FIELDS, approved["identity"], strict=True)),
         "code": approved["code"],
-        "exchanges": [sinter_coal, other_coal],
+        "exchanges": [sinter_coal, furnace_coal],
     }
+    for purchase in owner["exchanges"]:
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=owner, exchange=purchase
+        ) == ("keep", rule_id)
+    wrong_stage = {**furnace_coal, "comment": sinter_coal["comment"]}
     assert audit.screen_uvek_supplier(
-        resource, candidates, decisions, set(), foreground=owner, exchange=sinter_coal
-    ) == ("keep", rule_id)
-    assert audit.screen_uvek_supplier(
-        resource, candidates, decisions, set(), foreground=owner, exchange=other_coal
+        resource, candidates, decisions, set(), foreground={**owner, "exchanges": [wrong_stage]}, exchange=wrong_stage
     ) == ("outside_foreground_scope", rule_id)
+
+
+def test_vanadium_ironmaking_keeps_the_signed_coke_heat_credit():
+    rule_id = "bp-8c61b912c6a8bfc0"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = audit.reviewed_native_alternatives(decision)
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    credit = {**source, "type": "technosphere", "amount": -4.6225}
+    production = {**identity, "type": "production", "amount": 1}
+    dataset = {**identity, "code": owner["code"], "exchanges": [production, credit]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    document = audit.document([dataset], context)
+    result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded, [issue.code for issue in result.report.issues]
+    converted = result.value.data[0]["exchanges"][1]
+    assert converted["name"] == "Heat, hard coal coke, at stove 5-15kW"
+    assert converted["amount"] == -4.6225
+
+    purchase = {**credit, "amount": 4.6225}
+    outside = audit.document([{**dataset, "exchanges": [production, purchase]}], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
 
 
 def test_shandong_softened_water_reuses_the_exact_water_service_only_for_reviewed_doses():

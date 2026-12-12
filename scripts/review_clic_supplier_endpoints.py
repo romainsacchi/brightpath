@@ -524,13 +524,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "Zhang et al.'s sinter inventory lists hard coal and petroleum coke separately. "
         "The hard coal needs a documented use and grade, including whether it is low-volatile fuel in the sinter bed."
     ),
-    ("bp-0d8a6f1f99941aa5", 4584): (
-        "RAWCLIC Fe_LCIs_BW_Final_v1.xlsx, PR3_Steel_CN_Shandong, activity row 98 records 1.333 kg of "
-        "unspecified hard coal per kilogram of coke. This is a coke-production feedstock, while the approved "
-        "UVEK Chinese supply represents steam coal. UVEK's generic coke model does not establish that this "
-        "Shandong purchase has a compatible grade or preparation basis. Keep this use outside the thermal-coal "
-        "approval until the coking-coal grade and supply basis are documented."
-    ),
     ("bp-70c0f1e1bcc8e6a1", 4312): (
         "The CLIC aircraft record documents the negative waste-service convention, but the combined slag total "
         "still differs after reconciling signs. Confirm the aluminium treatment's reference quantity in the "

@@ -11531,6 +11531,29 @@ can be added to a UVEK cobalt supplier as a carbonate-only process.
 `Zhongwei phase-five assessment, tables 3.4-1 and 3.6-6 <https://www.cngrgf.com.cn/Upload/Template/web/Files/202206/6fb3ebd8-83af-4367-b5b9-f42e7e0751ba.pdf#page=63>`_,
 `GB 50919–2013, table 3.5.2-2, carbonate energy design boundary <https://www.renrendoc.com/paper/296464206.html>`_.
 
+The catalyst-recycling supplement shows that its carbonate product
+leaves the filter press. Table S3 assumes 25% moisture and gives a wash
+water demand of 1.5 m³ per tonne of filtered solids. If the reported
+0.32 tonnes of product is wet filter cake, it contains 0.24 tonnes of
+dry solids. The reported 0.23 tonnes of soda ash is then 0.96 kg per
+kg of dry solids. On a dry 0.32-tonne basis, the ratio would be 0.72,
+below the 0.89 kg/kg required to supply one mole of carbonate per mole
+of cobalt through that reagent alone. The product basis and additional
+utilities need confirmation before using these figures for dry carbonate.
+
+A separate chloride precipitation patent reports a drop in dissolved
+cobalt from 0.16 to 0.009 g/L across solvent extraction. The latter
+value is for the liquid going to salt recovery. It cannot serve as a
+cobalt discharge to surface water. The BAT4EVER chloride inventory
+uses elemental cobalt and chlorine on an anhydrous mass basis. It
+does not represent the refinery chloride solution that enters the
+patent's precipitation stage. Keep the acetate supplier open until a
+consistent cobalt feed, dry finishing and treated liquor can be linked.
+`Aromaa-Stubb et al., Table 2 <https://doi.org/10.1007/s40831-024-00897-0>`_,
+`Aromaa-Stubb et al., supplementary Figure S3 and Table S3 <https://static-content.springer.com/esm/art:10.1007%2Fs40831-024-00897-0/MediaObjects/40831_2024_897_MOESM1_ESM.pdf>`_,
+`Hanrui cobalt recovery patent, Tables 2 and 3 <https://patentimages.storage.googleapis.com/63/88/1f/45f7c491af8c96/CN109881010B.pdf#page=6>`_,
+`BAT4EVER cobalt chloride workbook <https://zenodo.org/records/12724732>`_.
+
 All three nickel acetate scenarios
 credit the same dry sodium sulfate mass. The high scenario uses a
 different source market region and now passes its own checks. Its
@@ -23552,10 +23575,27 @@ and the dependent advanced high-strength steel inventory.
 
 CLIC record 4584 is a separate Shandong coke-production inventory.
 Ma et al. report 480 kg of blended coal for 360 kg of coke, which
-reproduces the RAWCLIC hard-coal purchase. The study does not identify
-the blend's grades or preparation. The existing UVEK Chinese steam-coal
-approval is for fuel, not this coke feedstock. UVEK's own coke model uses
-an unspecified hard-coal mix from a different region.
+reproduces the RAWCLIC purchase of 1.333 kg per kilogram of coke.
+The study gives no blend details. A separate Qingdao steelworks
+assessment documents buying washed coking coal from four Chinese
+provinces by rail. BrightPath uses native Chinese prepared coal to
+represent mining and washing, plus a representative 656 km rail haul.
+The helper uses native electric and diesel train operations and keeps
+the track and rolling stock. The 2016 share of electrified route
+kilometres approximates the share of freight moved by electric trains.
+Exact mine releases, blend grades, moisture and delivery routes are
+unknown. The approval applies only to this coal purchase and keeps its
+archived amount. The coke-making process stays in the foreground.
+For the coal purchase alone, the EF 3.1 climate score falls 15%,
+water use 91% and particulate matter formation 98% relative to the
+original generic market. The original result is dominated by water
+reported in mine preparation and particulate emissions from the
+mine's coal-fired electricity. UVEK represents those mining inputs
+and releases differently. These scores do not cover coke production.
+`Qingdao steelworks assessment, section 3.1.1 <https://qdtg.citicsteel.com/ueditor/php/upload/file/20190613/1560416016187059.pdf#page=87>`_,
+`Chinese coal rail distance, Table 4 <https://doi.org/10.1093/ijlct/ctae181>`_,
+`2016 railway statistics <https://www.mot.gov.cn/shuju/tongjishuju/tielu/202512/t20251227_4191828.html>`_,
+`Coal rail traction history <https://www.resci.cn/EN/abstract/article/1007-7588/49577>`_.
 
 Three other workbook purchases reproduce separate rows of Ma et al.'s
 inventory, but their supplier names do not follow from the source.
@@ -23570,8 +23610,7 @@ BrightPath blocks the three exact purchases without changing their
 published amounts. Confirm the air and steam units and the gas
 coproduct identity and allocation before choosing replacements.
 `Ma et al., supplementary Table S1, coking column <https://ars.els-cdn.com/content/image/1-s2.0-S0301479718307795-mmc1.doc>`_,
-`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
-``UVEK 2025 Hard coal coke, at plant (GLO)``.
+`RAWCLIC iron workbook, PR3_Steel_CN_Shandong, rows 98–111 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
 
 The separate Shandong blast furnace (4582) buys 0.13158 kg of
 unburned coal per kilogram of molten iron. This reproduces
@@ -23596,8 +23635,8 @@ Five Chinese graphite and borate inventories use hard coal for heat. The
 approved UVEK supply includes Chinese production, imports, freight, handling
 and losses. It preserves the coal demand and the combustion already modelled
 by the foregrounds. Trade years, freight modes and loss assumptions differ.
-FOEN describes the native supply mix as steam coal. The coking inventories
-still need evidence for a suitable coking-coal supply.
+FOEN describes the native supply mix as steam coal. Coking-coal purchases
+require separate evidence for their feedstock and delivery.
 `FOEN solid fossil fuel inventories, section 5.4 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf>`_,
 `Engels et al., natural graphite production <https://doi.org/10.1016/j.jclepro.2022.130474>`_,
 `RAWCLIC boron workbook <https://zenodo.org/records/15075067/files/B_LCIs_BW_Final_v1.xlsx>`_.
@@ -24053,43 +24092,42 @@ alongside coke from its own coking inventory. Li and colleagues' process
 diagram identifies coal for coke production and power generation, and
 shows coke, agglomerate and coke-oven gas entering the blast furnace.
 RAWCLIC also cites a study of Pangang steel for this route. The separate
-coal purchase requires confirmation of the operation it supplies, the
-grade and the purchase basis before a reviewed coal supplier can be reused.
+coal purchase sits in the blast-furnace section of the workbook.
 The standalone blast-furnace record (4588) repeats the exact coal dose,
-0.06892 kg per kilogram of iron, in a separate workbook tab. This is a
-shared modelling assumption, not an independent measurement. Pangang's
-operating literature confirms pulverised coal injection for this ore,
-so that is a plausible use for the separate ironmaking purchase. It does
-not trace this workbook's dose or identify the purchased blend. Review
-the two rows together without applying the same inference to the distinct
-1.3 kg coal charge per kilogram of coke in the linked coking inventory.
-`RAWCLIC iron workbook, PR5_FeLiquid_CN rows 34–38 and 55–62 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+0.06892 kg per kilogram of iron, in a separate workbook tab. The two
+records share a modelling assumption. Pangang's ironworks report lists
+injection coal and coke separately and says the blast-furnace plant
+receives raw coal and grinds it on site. Its design uses a bituminous
+coal specification. Operating trials document a range of blends, and
+the historical procurement and exact grade remain unknown.
+
+BrightPath links the two purchases to UVEK's delivered Chinese hard
+coal on the original mass basis. UVEK's steam-coal mix represents
+mining, preparation and delivery. The mapping adds no combustion or
+injection grinding. The EF 3.1 screen changes climate by about 1%,
+water use by 8%, and particulate matter formation by 66–67% across
+the matched positive background inputs. It excludes linked foregrounds
+and their releases. The linked coke-making inventories have separate
+coal purchases and their own review decisions.
+`Pangang ironworks emergency plan, Table 2-3 and sections 2.2.1.2–3 <https://www.pzhsteel.com.cn/Uploads/Huanjing/f730aa62bda24a229448ae0965f87a1d.pdf#page=38>`_,
+`RAWCLIC iron workbook, PR4_CrudeSteel_CN row 58 and PR5_FeLiquid_CN row 36 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `RAWCLIC production routes, ProductionRoutes_Details row 61 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx>`_,
 `Li et al., integrated ironmaking process, Figure 3 <https://doi.org/10.1007/s10098-016-1306-9>`_,
-`Chen et al., Pangang steel study <https://doi.org/10.1016/j.jclepro.2015.03.076>`_,
-`Pangang, pulverised coal injection in vanadium titanomagnetite ironmaking <https://www.gtft.cn/article/id/84e505fb-bfa6-4a39-bf4a-3c1d4fc1b60f>`_.
-
-Pangang reports injection trials with anthracite and local lean coal,
-including operation at more than 110 kg per tonne of iron. These
-examples establish that injection coal is a distinct purchase, but do
-not reproduce the workbook's roughly 69 kg per tonne or identify its
-blend. The native Chinese delivered supply represents steam coal and
-has no separate injection-grade specification. A read-only EF 3.1
-comparison for records 4588 and 4594 changes the climate score of the
-matched positive background inputs by about 1% and the particulate
-matter score by 66–67%. That comparison does not include foreground
-emissions or the linked coking inventories. The small climate change
-does not establish an acceptable replacement. Keep both links open.
-`Pangang industrial injection trials <https://www.gtft.cn/article/id/1e30ddc3-e474-4843-a0f2-a6f97e6de370>`_,
-`Pangang injection trial examples and grades <https://patentimages.storage.googleapis.com/93/ce/e5/082a774a3f68b1/CA2849151C.pdf#page=7>`_,
+`Pangang injection-coal trials <https://jproeng.ipe.ac.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=1636>`_,
 `FOEN solid-fuel inventory, Chinese coal supply <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=59>`_.
 
-Three other records use the same Chinese hard-coal label, but the steam-coal
-approval does not carry over. The Chinese vanadium-bearing magnetite record
-(1414) actually represents blast-furnace hot metal. Its coal row cites the
-European iron and steel reference, which lists coal in the tuyère-injection
-section, separately from coke and stove fuels. This identifies the likely
-role of the modelled purchase, not its grade or a measured Chinese blend.
+The vanadium-bearing magnetite record (1414) represents blast-furnace
+hot metal. Its coal dose comes from a model that uses European furnace
+data. The cited reference lists coal for tuyère injection separately
+from coke and stove fuels. Pangang confirms the same use for its
+vanadium ironmaking, with the powder ground on site. BrightPath uses
+the existing delivered Chinese coal mapping for the exact purchase
+of 0.12778 kg per kilogram of hot metal. The mapping keeps the generic
+purchase and the recorded amount. The UVEK steam-coal mix has its own
+grades, sources and transport assumptions. The partial EF 3.1 screen
+changes climate by 1.0%, water use by 34.2% and particulate matter
+formation by 55.9% across matched positive background inputs.
+`Pangang measured injection coal and furnace operation, Tables 2–4 <https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2024.05.017>`_.
 
 The ferronickel workbook (4723) has one 1.2 kg coal purchase and a separate
 coke input. Industrial descriptions identify anthracite as a reductant
@@ -37725,6 +37763,22 @@ directly to discharge. Neither historical helper is approved for
 the 3.12 route. The archived sinter quantities and the separate
 Mount Weld plant-gate treatment approval are unchanged.
 
+The pig-iron workbook (1414) gives 0.121643 m³ of wastewater output per
+tonne of hot metal and records cooling and process water withdrawals
+separately. The source gives no receiving treatment. The cited European
+reference distinguishes water circulated through a gas scrubber from
+the much smaller purge sent for further treatment. The Bremen example
+reports 0.23 m³ of wastewater per tonne of iron and measured pollutant
+concentrations after treatment. Its chromium measurement does not
+distinguish chemical forms. Pangang's risk assessment describes dry
+gas cleaning for its newer furnace and recirculation of equipment
+cooling water. These cases cannot identify the treatment or the share
+sent directly to water in the generic archived market. The archived
+wastewater exchange still needs a compatible treatment and water return.
+`Zhang et al., inventory_chemical rows 162–167 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
+`European iron and steel reference, section 6.3.6 and Table 6.23 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf>`_,
+`Pangang ironworks risk assessment, section 3 on gas cleaning and cooling water <https://www.pzhsteel.com.cn/Uploads/Huanjing/f730aa62bda24a229448ae0965f87a1d.pdf>`_.
+
 The same sinter record calls its 0.10487776 MJ purchase coke-oven gas,
 but the exchange selects the solid coke output of the coking activity.
 The shared preparation restores the coal-gas output of the same
@@ -37755,9 +37809,22 @@ refinery proxy without claiming it is the furnace's actual coke grade.
 The workbook specifies a cut-off stock for the slag output, not a
 market. BrightPath restores that handoff and preserves the signed
 0.65 kg output without a freight credit or allocated ironmaking burden.
-Neither the separate hard coal nor the avoided industrial heat is
-changed.
 `Zhang et al., inventory_chemical rows 153–169 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_.
+
+For the separate heat credit, the workbook and CLIC description specify
+4.6225 MJ of avoided useful heat from burning hard-coal coke, per
+kilogram of hot metal. The native European coke stove represents the
+same fuel and useful output. It uses smaller equipment, 70% efficiency
+and its own fuel delivery, emissions and ash treatment. The scoped
+mapping preserves the negative megajoules and the separate links for
+blast-furnace gas. In the EF 3.1 comparison for the heat credit alone,
+the climate credit changes from 0.740 to 0.790 kg CO₂-equivalent per
+kilogram of hot metal. Per MJ, particulate matter formation is 62%
+lower and the ionising radiation indicator rises from about 0.00085
+to 0.00699 kBq U-235 equivalent. The scores reflect the different
+heat inventories and are sensitive to the equipment approximation.
+`CLIC magnetite inventory, surplus gas and heat credit <https://clic.psi.ch/datasets/vanadium-bearing-magnetite-production/versions/1.0.0/>`_,
+`FOEN solid fossil fuels report, Figure 2.1 <https://www.bafu.admin.ch/dam/de/sd-web/XVkGRavfv4GQ/report_lci_solid_fossil_fuel.pdf#page=25>`_.
 
 The three legacy score-gap entries for solid coke in the US and RoW
 and the US blast-furnace slag market come from those same exchanges.
@@ -37802,21 +37869,24 @@ by about 20%. The screen does not include the foreground releases.
 `Zhang et al., supporting workbook, inventory_chemical row 238 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `Jiang, Pangang sintering fuel trials <https://www.chinamet.cn/gt/article/doi/10.13228/j.boyuan.issn0449-749x.20190193>`_.
 
-The allocated Pangang slag inventory (5010) reuses this mapping only
-for the separate coal purchase in the sintering charge, 0.01310 kg per
-kilogram of slag. The study describes blending coal and coke into the
-sinter feed, and the workbook lists coke separately. The second coal
-purchase follows the iron-ore charge later in the workbook and is
-not approved by this decision. The published summary combines coal
-across the chain per kilogram of vanadium pentoxide. It cannot verify
-the grade or use of the second exchange per kilogram of vanadium slag.
-Both recorded doses and all foreground
-emissions stay unchanged. For the matched positive background inputs,
-the single substitution changes the climate score by 0.72%, water use
-by 9.2%, and particulate matter formation by 20.5%. This is not a
-comparison of complete slag inventories.
+The allocated Pangang slag inventory (5010) has separate raw-coal
+purchases for sintering and the blast furnace at 0.01310 and 0.03044 kg
+per kilogram of slag. The sinter study describes blending coal and coke
+into the feed. The second row follows the added iron ore and sits beside
+the separate coke and electricity inputs and blast-furnace slag output.
+Pangang's ironworks report confirms that the injection system draws raw
+coal and prepares the powder on site. BrightPath uses UVEK's Chinese
+delivered coal for each reviewed row and retains both amounts. The
+published aggregate per kilogram of vanadium pentoxide gives no exact
+coal grades for these two slag-inventory rows. The coke-making charge
+is a separate purchase. In the partial EF 3.1 screen, the sinter
+substitution changes climate by 0.72%, water use by 9.2% and particulate
+matter formation by 20.5%. The blast-furnace substitution changes the
+same indicators by 1.67%, 21.3% and 47.6%. Both comparisons use the
+original matched positive background inputs as the baseline.
 `RAWCLIC vanadium workbook, PR3_V2O5_CN_PanSteel rows 30–43 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_,
 `Chen et al., sintering and blast-furnace stages <https://doi.org/10.1016/j.jclepro.2015.03.076>`_,
+`Pangang ironworks emergency plan, Table 2-3 and section 2.2.1.3 <https://www.pzhsteel.com.cn/Uploads/Huanjing/f730aa62bda24a229448ae0965f87a1d.pdf#page=38>`_,
 `California Energy Commission, aggregated Pangang inventory, Table B-1 <https://www.energy.ca.gov/sites/default/files/2021-12/CEC-500-2021-051.pdf#page=110>`_.
 
 The sinter and pellet inventories (1412 and 1411) share a purchase

@@ -15749,41 +15749,6 @@
     },
     {
       "archived_identity": [
-        "market for hard coal",
-        "hard coal",
-        "CN",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 0.06892227979274612,
-      "basis": "The liquid-iron workbook lists a separate hard-coal purchase alongside coke from its own coking inventory. Li et al. Figure 3 shows coal charged to coking and a separate coal input for power generation in its comparison system. The blast-furnace inputs in that figure do not identify the separate hard-coal row. The RAWCLIC route also cites Chen et al. Identify which operation uses this coal, its grade and the purchase basis before reusing a steam-coal or coking-feed approval.",
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR5_FeLiquid_CN, rows 34–38 and 55–62)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc4.xlsx (ProductionRoutes_Details, row 61)",
-        "https://doi.org/10.1007/s10098-016-1306-9 (Figure 3)",
-        "https://doi.org/10.1016/j.jclepro.2015.03.076 (Pangang steel study)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4594,
-          "consumer_publication": 6795,
-          "exchange_index": 3,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0270",
-            "identity": [
-              "refining of iron for liquid iron production in china",
-              "iron",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff"
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for coal gas",
         "coal gas",
         "GLO",
