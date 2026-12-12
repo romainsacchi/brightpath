@@ -3973,6 +3973,25 @@ particulate factors cover multiple ferroalloys and only filterable
 particles. The US furnace limit is a stack cap, not a measured emission
 factor. Neither establishes how much dust is collected or treated.
 
+An alloy-specific reference estimates 0.32 kg of CO₂ from electrodes
+and 2.39 kg from the solid reductant per kilogram of calcium–silicon.
+Applied to the BREF's paste demand, its 85:15 electrode composition
+implies 0.102 kg of petroleum coke and 0.018 kg of coal-tar pitch per
+kilogram of alloy, before paste preparation losses. The CO₂ factors
+cover these carbon inputs. Any limestone decomposition and electricity
+emissions fall outside those factors. Complete decomposition of 0.90 kg
+of pure calcium carbonate would add at most 0.396 kg of CO₂.
+
+The Shandan facility documents dedicated dust collection for its
+submerged-arc furnaces and tapping. The 44.75 tonnes per year of
+permitted particulate emissions cover a shared outlet serving
+calcium–silicon, silicomanganese and silicon metal. Plant capacity
+cannot turn that permit limit into a measured alloy-specific emission
+or a captured dust quantity. The public data constrain a future
+supplier model while the archived alloy exchange remains open.
+`Neelis et al., carbon inputs and CO₂ factors, Table 7 <https://dspace.library.uu.nl/bitstream/1874/20683/1/NW%26SE-2005-74.pdf#page=18>`_,
+`Shandan environmental disclosure, furnace controls and shared permit <https://www.shandan.gov.cn/zfxxgk/fdzdgknr/jczwgkbzml/sthj/hjxx/202210/t20221017_923495.html>`_.
+
 Do not use a Brazilian furnace's residue stream to close the European
 coke-based model. Bozel reports a similar alloy grade, but charcoal as
 its main reductant and up to 0.6 kg of slag generated per kilogram of
@@ -12944,6 +12963,18 @@ compound dose to its reported precision after the workbook's roughly
 them on the native 21% nitrogen basis. The European supply uses its own
 production mix and distribution.
 
+The calcium-roasting inventory (5003) sends 7.6 kg of vanadium extraction
+tailings per kilogram of product to a plant-gate handoff. The study reports
+that mass after stage-II leaching and describes the commercial process at
+Xichang. The Xichang assessment reports 25,367.8 tonnes of bulk vanadium
+tailings sold externally and lists discarded filter cake separately.
+The helper preserves the recorded mass, ends at the gate, and adds no
+landfill, transport, or recovery credit. The buyer and downstream treatment
+remain unknown. This approval applies only to the exact calcium-roasting
+exchange. The general copper tailings mapping stays blocked.
+`Zhang et al., Section S1 and Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`Xichang environmental assessment, Table 2.7.4-1, rows 67–68 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=91>`_.
+
 The calcium-roasting wastewater in record 5003 is not an ordinary
 sewer load. Its 0.018 cubic metres per kilogram of product matches
 the final-stage wastewater listed in the study's Table S3 on a
@@ -12952,27 +12983,33 @@ suspended solids and ammonia nitrogen in the study's pollution
 assessment. Its maximum concentrations and comparison standards
 are not measured treated-outlet concentrations. Do not use them as
 direct emissions. Keep the volume and the separate tailings and
-off-gas exchanges. A treatment model needs to account for the
-ammonia-rich industrial stream, including how nitrogen and metals
-are removed, what happens to residues, and whether treated water is
-returned or recirculated. A comparable published vanadium-wastewater
-study uses ammonia stripping followed by struvite precipitation.
-It supports investigating that route but does not establish the
-treatment installed for this calcium-roasting inventory.
+off-gas exchanges. Xichang documents lime neutralisation and fibre-bundle
+filtration for acidic vanadium production wastewater containing manganese
+and ammonium. The plant field study documents reuse in leaching and residue
+washing and measured 18.58 g/L of ammonium in one sample of recycled water.
+Its lime test gives reagent masses without a treated-volume basis for
+those tests. The site assessment also describes a shared wastewater system.
+A treatment model still needs the vanadium stream's chemical and energy
+use and the fate of its residues. Both BrightPath and the archive audit
+flag the exact exchange for this review.
 `Zhang et al., supporting Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
-`Vanadium wastewater stripping and struvite treatment study <https://doi.org/10.1039/D3EW00411B>`_.
+`Wang, Xichang recycled water, Figure 1 and Tables 2–3 <https://www.gtft.cn/cn/article/doi/10.7513/j.issn.1004-7638.2017.02.015>`_,
+`Xichang environmental assessment, section 2.7.2 and Table 2.7.2-1 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=82>`_.
 
 The separate calcium-roasting waste-gas row also needs a foreground
 correction before mapping. Table S3 distinguishes process exhaust from
 the gas fuel, and Table S8 reports particulate concentration in that
 exhaust. Neither describes refinery gas or an energy content. The
 workbook's negative 1,019.3145 MJ would instead request combustion of
-refinery waste gas. BrightPath now flags this exact row during both
-the archive audit and migration. It keeps the quantity, the fuel
-purchase and the wastewater exchange unchanged. Establish the exhaust
-volume or mass basis and the actual particle-control service before
-creating a treatment link.
-`Zhang et al., Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+refinery waste gas. The reported particulate score is reproduced to
+rounding by multiplying the exhaust table quantity of 20.5 by the
+concentration difference of 75 mg/m³. The score does not establish the
+gas reference conditions. Pangang reports dry filtration across the
+site's oxide and alloy outlets together. The specific exhaust volume,
+particle removal and abatement inputs are still needed. BrightPath flags
+the exchange during both the archive audit and migration.
+`Zhang et al., Equation S3 and Tables S3 and S8 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf>`_,
+`Pangang annual report, Xichang air emissions <https://www.pgvt.cn/oss/pgvt/2025-06-11/userfiles/2024%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A_1749623193843.pdf#page=51>`_,
 `RAWCLIC vanadium workbook, PR1_V2O5_CN_CaRoasting, rows 21–23 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_.
 
 The allocated Pangang crude-steel inventory (5010) uses the same
@@ -17979,14 +18016,19 @@ blocked and keep the separate petroleum coke and natural gas unchanged.
 `TiO₂ stage inventories, Table 1 <https://www.sciencedirect.com/science/article/pii/S0959652626019293/pdf#page=4>`_,
 `Liao et al., Table 3 <https://doi.org/10.1007/s11367-012-0429-4>`_.
 
-One solid-material input still needs its form confirmed. The sulfate
-workbook buys generic cast iron, but an independent study of the
-Panzhihua sulfate route reports iron powder and represents it as scrap
-iron. The European process reference also documents scrap iron for the
-same chemical reduction step.
-This does not establish what the RAWCLIC producer bought. Do not
-reuse a cast-iron component supply until the input is identified as
-primary cast iron, prepared powder or scrap.
+The sulfate-route pigment inventory (4967) uses native European iron
+scrap for its 85 g metallic reductant purchase per kilogram of pigment.
+The workbook labels the input as cast iron and records construction steel
+separately. The Panzhihua sulfate inventory models its comparable 90 g
+reductant dose with iron scrap at plant. The Sichuan plant assessment
+documents iron turnings for the same reduction step. The UVEK supplier
+models scrap collection, sorting and pressing at its own plant. This is a
+medium-confidence proxy for the reductant supply. The source grade, fine
+preparation and final delivery remain unspecified. The conversion keeps
+the archived mass and the separate steel and road freight.
+`RAWCLIC titanium workbook, PR1 row 19 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Liao et al., supporting Tables S3 and S7 <https://doi.org/10.1007/s11367-012-0429-4>`_,
+`Lomon Billions Sichuan assessment, section 2.2.3.1 <https://www.mz.gov.cn/wcm.files/upload/CMSmianzhu/eupload/ueditor/file/20250612/1749695770477033499.pdf>`_.
 
 The sulfate pigment, Chinese copper concentrate and Anhui lead recycling
 workbooks buy generic polyacrylamide by mass. Their background market

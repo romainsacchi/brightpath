@@ -401180,6 +401180,55 @@
               ]
             ]
           }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx (PR1_TiO2_CN_SulfateRoute, rows 17–19, steel and iron inputs)",
+            "https://zenodo.org/records/24278693 (record 4967, publication 7168, exchange 10)",
+            "https://doi.org/10.1007/s11367-012-0429-4 (Liao et al., supporting Tables S3 and S7, reductant mass and iron scrap supplier)",
+            "https://www.mz.gov.cn/wcm.files/upload/CMSmianzhu/eupload/ueditor/file/20250612/1749695770477033499.pdf (Lomon Billions Sichuan, section 2.2.3.1, metallic turnings after acid digestion)",
+            "https://www.mpo.cz/assets/cz/prumysl/prumysl-a-zivotni-prostredi/ippc-integrovana-prevence-a-omezovani-znecisteni/referencni-dokumenty-bref/2017/1/lvic-s_bref_0907.pdf#page=189 (sulfate-process ferric iron reduction with scrap)"
+          ],
+          "exchange_match": {
+            "amount": 0.085,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0643",
+              "identity": [
+                "mining, concentration and production of titanium dioxide pigment through sulfate route in china",
+                "titanium dioxide, pigment",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The Chinese sulfate-pigment inventory records 0.085 kg of cast iron per kg of pigment, separately from construction steel. A comparable Panzhihua inventory uses 0.090 kg of iron reductant per kg of pigment and represents it with iron scrap at plant. The Sichuan plant assessment confirms metallic turnings are used to reduce dissolved ferric iron. Use native European prepared iron scrap as a procurement proxy for this reductant, at the archived mass. The native supply includes its own collection, sorting and pressing. The original producer, scrap grade, fine preparation and final delivery are unknown.",
+          "runtime_foreground_codes": {
+            "clic-a53991ac5549419e89023fd89e5ced63": "rawclic-reviewed-0643"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 1,
+              "production": 1,
+              "technosphere": 5
+            },
+            "identity": [
+              "Iron scrap, at plant",
+              "Iron scrap, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "5e0b83f8d844af50e0e65041776ed8a2ea20402054c63892494b6c1d07f8a406",
+            "metadata_sha256": "88536c441d7790c70e7a71411a1f3eaec07c3a4662ac848a58d4674dabe3d87b",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The reviewed gearbox, suspension and methanol construction inventories purchase cast iron by mass. Use European UVEK cast iron and the existing European supplier-to-factory road, rail and barge scenario. Preserve the material mass and separately modelled part fabrication. Energy, scrap mix and freight differ from the source global market. Jasper et al. specify purchased cast iron by kilogram in the inductor bill of materials for a home-storage system assembled in Germany. The model uses a generic global market and gives no upstream foundry or grade. Reuse the existing European delivered cast iron and keep the measured component mass and the separate manufacturing inputs. The model changes the suppliers, foundry scrap mix and electricity and uses European delivery distances and modes. The German steel refining workbook buys generic cast iron by mass separately from iron scrap. Reuse the existing European cast iron supply and its European delivery assumptions, keeping the recorded mass and the separate sorting, refining and treatment links. The mixed-generation inventory retains a separate generic cast-iron construction input alongside converter steel and other metals. Reuse the delivered European cast iron by mass. The foundry mix and inbound freight are representative. The dry algae inventory retains a separate generic cast-iron infrastructure input, with no specified grade or supplier. Reuse the existing European delivered cast iron by the archived kilogram, preserving separate steel, concrete and plastic infrastructure. UVEK furnaces and the representative inbound freight differ from the original global market.",
@@ -557185,14 +557234,45 @@
       }
     },
     "bp-cc3ba688c143601b": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
         {"exchange_counts": {"biosphere": 90,"production": 1},"identity": ["treatment of sulfidic tailings, from copper mine operation, tailings impoundment","sulfidic tailings, from copper mine operation","CN","kilogram"],"inventory_sha256": "76082bd8138c0e1abfd81d4e668f9cc933bb2d0e1f789faa3ba6f444d38b251b","metadata_sha256": "68c33d72be1659031eb9efb9d4cdf4b7c45362dd3b69d7d2493506fdc6082a79","reference_outputs": [[-1.0,true]],"role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "sulfidic tailings market leachate",
-      "fingerprint": "ab666f7a27b0abeee1b6f07076c96bf9f4f1b26c71069a5b145f5a4a7452b96c",
-      "reason": "The source market passes the whole waste quantity through to one verified tailings impoundment. Replacing that treatment with the generic UVEK off-site entry would change the groundwater release profile. At least two relevant metals in corresponding groundwater compartments differ by a factor of ten or more per kilogram of waste.",
+      "fingerprint": "6307f3d1c0e18c49bbefe5c469a5797054aacb9d8b89cb7fefa83ecfa2b26940",
+      "reason": "The source market passes the whole waste quantity through to one verified tailings impoundment. Replacing that treatment with the generic UVEK off-site entry would change the groundwater release profile. At least two relevant metals in corresponding groundwater compartments differ by a factor of ten or more per kilogram of waste. CLIC 5003 uses the copper entry as a proxy for an outgoing vanadium tailings stream. The exact exchange has a separate plant-gate handoff approval.",
+      "recipe_alternative": {
+        "evidence": [
+          "https://zenodo.org/records/24278693 (record 5003, publication 7204, exchange 7)",
+          "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR1_V2O5_CN_CaRoasting, row 16)",
+          "https://ars.els-cdn.com/content/image/1-s2.0-S0921344923000630-mmc1.pdf (Zhang et al., Section S1 and Table S3, industrial reference and stage-II tailings mass)",
+          "https://sthjt.sc.gov.cn/sthjt/c103939/2022/9/30/70b4670ddb8947cbb7d1501cb867dd4b/files/fb76264dcad647b5a5377414d06ed3ff.pdf#page=91 (Xichang environmental assessment, Table 2.7.4-1, separate tailings sale and filter-cake disposal)"
+        ],
+        "exchange_match": {
+          "amount": -7.6,
+          "comment": null
+        },
+        "fingerprint": "6307f3d1c0e18c49bbefe5c469a5797054aacb9d8b89cb7fefa83ecfa2b26940",
+        "foregrounds": [
+          {
+            "code": "rawclic-reviewed-0679",
+            "identity": [
+              "vanadium pentoxide production, through calcium roasting in china",
+              "vanadium pentoxide",
+              "CN",
+              "kilogram"
+            ]
+          }
+        ],
+        "reason": "The calcium-roasting inventory records 7.6 kg of stage-II vanadium extraction tailings per kg of vanadium pentoxide. Zhang et al. describe the commercial process at Xichang. The Xichang environmental assessment reports that all 25,367.8 tonnes of bulk vanadium extraction tailings were sold externally and that separately listed filter cakes went to disposal. Use the documented plant-gate handoff as a proxy for this exact calcium-roasting record. Preserve the tailings mass. The buyer, downstream use, and transport are unknown. The handoff adds no treatment, transport, or avoided-production credit.",
+        "recipe_id": "clic-xichang-vanadium-tailings-handoff",
+        "runtime_foreground_codes": {
+          "clic-97d66fba461a422d8e7cd0e5ef9009d8": "rawclic-reviewed-0679"
+        }
+      },
       "witnesses": {
         "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for sulfidic tailings, from copper mine operation","sulfidic tailings, from copper mine operation","CN","kilogram"],"inventory_sha256": "ca89b67e3c445dedb75cd1ea5b7043b2ca0624ae2f0d17f89888e98e8d59e46f","metadata_sha256": "1916be70ab1245380e2264730cc6b2d1e70a42b87d08120c08a9e2894d34ba9f","reference_outputs": [[-1.0,true]]
         },
