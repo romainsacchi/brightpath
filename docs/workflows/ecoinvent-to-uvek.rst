@@ -34703,6 +34703,17 @@ for climate and 7.6% higher for land use. The conversion retains the
 recorded waste mass and the separate waste services.
 `Premise perovskite workbook, PV-perovskite rows 292, 301 and 320 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 
+The two generic organic chemical purchases in the same workbook
+retain 0.380 g and 0.382 g. They reuse the native global organic
+chemical basket, which has its own production mix and ends at the
+plant gate. This approval covers the two unnamed chemical inputs.
+The separately recorded 5.40 mL of average wastewater goes to the
+existing Swiss class 4 treatment-plant helper, also used for other
+wastewater rows in this workbook. This service excludes the separate
+sewer network. The spent solvent, unpolluted water and other hazardous
+waste keep their respective treatment routes.
+`Premise perovskite workbook, PV-perovskite rows 296, 301 and 309 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
+
 The wafer-cleaning workbook divides the hydrogen fluoride and its
 paired ultrapure water by the same throughput. Its acid numerator is
 25.77204 and its water numerator is 26823.96. Multiplying the acid
