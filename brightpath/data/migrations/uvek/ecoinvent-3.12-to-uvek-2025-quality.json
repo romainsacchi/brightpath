@@ -568080,6 +568080,56 @@
               ]
             ]
           }
+        },
+        {
+          "evidence": [
+            "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (PV-perovskite rows 337–345 and 354, exact hydrogen and two distinct iodine purchases)",
+            "https://zenodo.org/records/24278693 (record and publication 343, exchange 3)",
+            "https://d-nb.info/1265567972/34#page=8 (Roffeis et al., Table 2, methylammonium iodide for absorber deposition)",
+            "https://tesisenred.net/bitstream/handle/10803/673031/2021_Tesis_Alberola%20Borras_Jaume%20Adria.pdf?isAllowed=y&sequence=1#page=135 (Alberola-Borràs, Table S20, independent methylammonium iodide inputs)",
+            "https://patents.google.com/patent/WO2020247346A1/en (hydrogen gas and elemental iodine feed)",
+            "Exact native UVEK 2025 European cracking hydrogen reference"
+          ],
+          "exchange_match": {
+            "amount": 1.1883952629443769e-07,
+            "comment": "Hydrogen, liquid not available anymore at EI3.10"
+          },
+          "foregrounds": [
+            {
+              "code": "3e3cc5f06c18aa3e2116ec126a5e4268",
+              "identity": [
+                "perovskite cell deposition",
+                "deposited perovskite cell",
+                "DE",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The first elemental iodine purchase and the hydrogen purchase in the perovskite deposition workbook are within 0.1% of the one-to-one molecular ratio for hydrogen iodide. The adjacent water and methylamine purchases and an independent methylammonium iodide inventory support interpreting this as gaseous hydrogen feedstock. The historical liquid-supplier comment does not document liquefaction. Preserve the exact archived mass and reuse native European plant-gate cracking hydrogen. Keep the separate iodine purchase and precursor processing at their recorded amounts.",
+          "runtime_foreground_codes": {
+            "clic-7f1b2c21c3ff416bb7274a537cb59fe6": "3e3cc5f06c18aa3e2116ec126a5e4268"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 137,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Hydrogen, cracking, APME, at plant",
+              "Hydrogen, cracking, APME, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "de5eaac322a41f0f511816f62f935a1e00164434d47b79bdc96e84dde17d3db4",
+            "metadata_sha256": "5540dda61c4eba2bea5d35e339b2adbf55670391ce8a4c24f08b6c0406a6671b",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         }
       ],
       "reason": "The original 7N arsenic and synthetic diamond foreground inventories in Pallas et al., supplement S6, explicitly use European cracking-derived hydrogen per kilogram. CLIC copies link the hydrogen mass to the generic European market for low-pressure gas and carry older comments referring to liquid hydrogen. The native APME cracking hydrogen restores the study-specific supplier choice. The UVEK data vintage and waste modelling differ from the ecoinvent market, which combines several routes. Supplement S4 specifies the same cracking supplier for the hydrogen carrier in the MOVPE stage. Keep the separate gas demand.",

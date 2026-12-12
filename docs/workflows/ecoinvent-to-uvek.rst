@@ -19479,10 +19479,24 @@ module inventory. The older workbook used the liquid supplier even for
 another row calculated explicitly with gas density. The scoped mapping
 keeps the recorded hydrogen mass and treats it as a gas-mixture input.
 The native supplier represents conventional European production at the
-plant gate. The diborane active-mass basis and separate deposition
-hydrogen row (343) remain open.
+plant gate. The active-mass basis of the diborane remains open.
 `Historical Premise perovskite workbook, rows 135 and 177–180 <https://github.com/polca/premise/blob/7846c730499eee3d611ae760a8fc5275f92ce728/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
 `Premise perovskite workbook, PV-perovskite rows 135, 178–180 and 337 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__.
+
+For the deposition inventory (343), the hydrogen and first elemental
+iodine purchase match the one-to-one molecular ratio for making hydrogen
+iodide within 0.1%. The surrounding deionised water and methylamine
+inputs, along with a published methylammonium iodide inventory, support
+the interpretation that this is gaseous hydrogen feedstock. The old
+workbook comment records a supplier substitution and gives no evidence
+of liquefaction. BrightPath keeps the recorded 0.119 mg of hydrogen per
+cell and reuses native European cracking hydrogen at the plant gate.
+The second iodine purchase and the separate wastewater exchanges keep
+their recorded amounts.
+`Premise perovskite workbook, PV-perovskite rows 337–345 and 354 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`Roffeis et al., Table 2 <https://d-nb.info/1265567972/34#page=8>`_,
+`Alberola-Borràs, methylammonium iodide inventory, Table S20 <https://tesisenred.net/bitstream/handle/10803/673031/2021_Tesis_Alberola%20Borras_Jaume%20Adria.pdf?isAllowed=y&sequence=1#page=135>`_,
+`Hydrogen iodide production using gaseous hydrogen and iodine <https://patents.google.com/patent/WO2020247346A1/en>`_.
 
 The three indium tin oxide sputtering stages (340, 341 and 346) use
 the European nanoscale powder for sputtering targets. The zinc oxide
