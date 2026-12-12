@@ -11292,6 +11292,38 @@ supplier comparisons, not changes to either whole CLIC inventory.
 `World Bank WITS, 2022 manganese ore and concentrate imports <https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2022/tradeflow/Imports/partner/WLD/product/260200>`_,
 `British Geological Survey, world manganese ore production <https://nora.nerc.ac.uk/id/eprint/541620/1/WMP_2020%20to%202024.pdf#page=56>`_.
 
+Two exact CLIC purchases reuse the native European hydrogen cyanide
+supply at medium confidence. The sodium-ion NaPBA record (1328) keeps
+0.585212 kg and the methyl viologen proxy (1362) keeps 0.049449 kg.
+The native supply matches the substance, region and mass basis. Its
+legacy European production profile ends at the plant gate. The modeled
+delivery in the ecoinvent 3.12 European market contributes 0.23% of
+its climate score and at most 1.84% across the sixteen screened EF 3.1
+indicators. The broader market link remains blocked for other uses.
+
+The two supply inventories have different production mixes and data
+vintages. The native climate score is 7.77 kg CO₂-equivalent per
+kilogram, compared with 3.69 for the ecoinvent 3.12 market. The native
+score reproduces the 4.55 kg CO₂-equivalent already displayed for
+this exchange on the NaPBA record. The NaPBA foreground keeps its
+separate freight exchanges.
+`CLIC NaPBA inventory, hydrogen cyanide input <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`_,
+`CLIC methyl viologen proxy, hydrogen cyanide input <https://clic.psi.ch/datasets/methyl-viologen-mv-production-negolyte-active-material-for-rfb/versions/1.0.0/>`_,
+`Plastics Europe, hydrogen cyanide eco-profile <https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/>`_.
+
+The NaPBA record displays a UVEK score for iron(II) chloride. All
+sixteen displayed impact scores reproduce the native iron(III)
+chloride profile at the iron(II) chloride exchange amount, within
+display precision. The earlier published inventory identifies
+iron(II) chloride as a separate input from iron(III) chloride.
+Keep the iron(II) supply blocked pending a source for that substance.
+The earlier inventory also confirms 2.997 litres of average
+wastewater and lists inert waste. It does not establish which
+treatment best represents the wastewater or explain the two municipal
+waste streams in the current record.
+`CLIC NaPBA inventory, exchange scores <https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/>`__,
+`Peters et al., NaPBA foreground inventory <https://zenodo.org/records/4742246>`__.
+
 Eight acetate synthesis inventories count acetic acid by active
 kilogram. The UVEK plant likewise counts the active acid supplied in a
 98% solution, so the recorded quantities carry over directly. The native

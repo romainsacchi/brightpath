@@ -671409,14 +671409,151 @@
       }
     },
     "bp-f56e520f8027fe9a": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "missing market delivery",
-      "fingerprint": "c7947232af4ab6ea681d5a2dde0f7652c72b2bd398043d9064e6f22778c0e4ff",
-      "reason": "The source market delivers a product and contains a separate positive tonne-kilometre freight link. The UVEK candidate supplies its output at the named production site with no corresponding delivery exchange or documented finished-product distribution. The substitution would drop a delivery stage.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for hydrogen cyanide","hydrogen cyanide","RER","kilogram"],"inventory_sha256": "99a7b0b5feb756aed2205f013d5e99c95b2e183c06af4d8c560b3d8f267c616e","metadata_sha256": "a5396d8cfc6e0be20d5cb2340efc2d61d2b09895d9aed5af81e0a196a65f2429","reference_outputs": [[1.0,true]]
+      "fingerprint": "015a0a38b54f9bdf5def0c8fcc768437748d86d8d132f0c73f3a685785c526dd",
+      "native_alternative": [
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/napba-active-material-production-for-sib-battery/versions/1.0.0/ (CLIC 1328, exchange 5)",
+            "https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/ (European hydrogen cyanide eco-profile)",
+            "https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=65 (hydrogen cyanide supply revision)",
+            "Read-only EF v3.1 screen of the exact ecoinvent 3.12 European market and native UVEK 2025 plant. The source delivery contributes 0.23% of climate and at most 1.84% across the sixteen headline indicators."
+          ],
+          "exchange_match": {
+            "amount": 0.585212,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "ee6ad80382795f49fab0469e9737df4e",
+              "identity": [
+                "NaPBA active material production, for SIB battery",
+                "NaPBA active material",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The archived input is a generic European purchase. Separate foreground freight remains unchanged. The native UVEK plant reproduces the hydrogen cyanide climate score published for this CLIC exchange. Preserve the recorded mass and use the native European industrial supply. The native profile has a different vintage, supplier model and emissions. Its upstream production scope is appropriate for this exact CLIC use with a small omission of modeled finished-product delivery.",
+          "runtime_foreground_codes": {
+            "clic-7eb719752b5544fe9f342a9c91adee71": "ee6ad80382795f49fab0469e9737df4e"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 137,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Hydrogen cyanide, at plant",
+              "Hydrogen cyanide, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "5416454c11a95ca6e0e91f9ef58eb7fb71125617f2a888733960affc7ccc527c",
+            "metadata_sha256": "82db7a309f05d53d05770c1db39bfc094d1298561ebec27ae2a4278f44afccdf",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
         },
-        "target": {"exchange_counts": {"biosphere": 137,"production": 1,"technosphere": 8},"identity": ["Hydrogen cyanide, at plant","Hydrogen cyanide, at plant","RER","kilogram"],"inventory_sha256": "5416454c11a95ca6e0e91f9ef58eb7fb71125617f2a888733960affc7ccc527c","metadata_sha256": "82db7a309f05d53d05770c1db39bfc094d1298561ebec27ae2a4278f44afccdf","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://clic.psi.ch/datasets/methyl-viologen-mv-production-negolyte-active-material-for-rfb/versions/1.0.0/ (CLIC 1362, exchange 146)",
+            "https://plasticseurope.org/sustainability/circularity/life-cycle-thinking/eco-profiles-set/ (European hydrogen cyanide eco-profile)",
+            "https://support.ecoinvent.org/hubfs/Knowledge%20Base/Database/Releases/3.12/Change%20Report%20v3.12.pdf#page=65 (hydrogen cyanide supply revision)",
+            "Read-only EF v3.1 screen of the exact ecoinvent 3.12 European market and native UVEK 2025 plant. The source delivery contributes 0.23% of climate and at most 1.84% across the sixteen headline indicators."
+          ],
+          "exchange_match": {
+            "amount": 0.049449,
+            "comment": null
+          },
+          "foregrounds": [
+            {
+              "code": "ca174ed8046f82fddbfdd432475a73b0",
+              "identity": [
+                "methyl viologen (MV) production, negolyte active material, for RFB",
+                "electroactive material, MV",
+                "RER",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The published foreground uses an inherited chemical production proxy with a generic European input, without specifying a producer, production technology, or merchant delivery route. Preserve the recorded mass and use the native European industrial supply. The native profile has a different vintage, supplier model and emissions. Its upstream production scope is appropriate for this exact CLIC use with a small omission of modeled finished-product delivery.",
+          "runtime_foreground_codes": {
+            "clic-bfead41b206746db91f22b93771920ef": "ca174ed8046f82fddbfdd432475a73b0"
+          },
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 137,
+              "production": 1,
+              "technosphere": 8
+            },
+            "identity": [
+              "Hydrogen cyanide, at plant",
+              "Hydrogen cyanide, at plant",
+              "RER",
+              "kilogram"
+            ],
+            "inventory_sha256": "5416454c11a95ca6e0e91f9ef58eb7fb71125617f2a888733960affc7ccc527c",
+            "metadata_sha256": "82db7a309f05d53d05770c1db39bfc094d1298561ebec27ae2a4278f44afccdf",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "reason": "The native plant represents European industrial hydrogen cyanide in kilograms and ends at the plant gate. The European ecoinvent market also includes finished-product delivery and uses a newer production mix. The factory-gate substitution is approved for two exact CLIC battery foreground exchanges with a generic European supply assumption. Other uses retain the market-delivery block.",
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for hydrogen cyanide",
+            "hydrogen cyanide",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "99a7b0b5feb756aed2205f013d5e99c95b2e183c06af4d8c560b3d8f267c616e",
+          "metadata_sha256": "a5396d8cfc6e0be20d5cb2340efc2d61d2b09895d9aed5af81e0a196a65f2429",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 137,
+            "production": 1,
+            "technosphere": 8
+          },
+          "identity": [
+            "Hydrogen cyanide, at plant",
+            "Hydrogen cyanide, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "5416454c11a95ca6e0e91f9ef58eb7fb71125617f2a888733960affc7ccc527c",
+          "metadata_sha256": "82db7a309f05d53d05770c1db39bfc094d1298561ebec27ae2a4278f44afccdf",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
