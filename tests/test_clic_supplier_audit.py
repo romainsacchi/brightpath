@@ -7205,6 +7205,43 @@ def test_reviewed_copper_purchases_reuse_the_existing_pentahydrate_recipe(source
         ) == ("outside_foreground_scope", rule_id)
 
 
+@pytest.mark.parametrize(
+    "rule_id, amount, supplier",
+    [
+        ("bp-c18af03acca016b9", -0.2629095739767792, "clic-nickel-sulfate-dry-equivalent"),
+        ("bp-8fa6bb43a07f3b4e", -0.07751644409382837, "clic-nmc-precursor-manganese-sulfate"),
+        ("bp-a9d3eaa7a7b04898", -0.07666796075655079, "Lithium carbonate, at plant"),
+    ],
+)
+def test_bat4ever_recycling_approval_is_limited_to_the_exact_negative_salt_credit(rule_id, amount, supplier):
+    from brightpath.background.uvek_quality import reviewed_native_alternatives
+
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    assert decision["confidence"] == "medium"
+    source = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
+    (entry,) = [
+        row
+        for row in (*audit.reviewed_recipe_alternatives(decision), *reviewed_native_alternatives(decision))
+        if row["foregrounds"][0]["code"] == "bcbcbf2db1415a978da13068b6355f56"
+    ]
+    selected = entry["recipe_id"] if "recipe_id" in entry else entry["target_witness"]["identity"][0]
+    assert selected == supplier
+    assert entry["exchange_match"]["amount"] == amount
+    (approved,) = entry["foregrounds"]
+    (runtime_code,) = entry["runtime_foreground_codes"]
+    demand = {**dict(zip(audit.FIELDS, source, strict=True)), "type": "technosphere", **entry["exchange_match"]}
+    owner = {**dict(zip(audit.FIELDS, approved["identity"], strict=True)), "code": runtime_code, "exchanges": [demand]}
+    assert audit.screen_uvek_supplier(
+        resource, candidates, decisions, set(), foreground=owner, exchange=demand
+    ) == ("keep", rule_id)
+    assert audit.screen_uvek_supplier(
+        resource, candidates, decisions, set(), foreground=owner, exchange={**demand, "amount": -amount}
+    ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
+
+
 def test_supplier_screen_respects_a_direct_approval_for_a_lossy_market():
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]

@@ -38980,15 +38980,24 @@ BAT4EVER workbook labels the same mass hydrogen fluoride and also
 records the separate 0.00018 kg hydrogen fluoride flow. Both archived
 emission exchanges remain unchanged by these supplier reviews.
 
-The BAT4EVER pouch-cell recycling inventory (3970) credits lithium
-carbonate and three metal sulfates. Relative to the same workbook's
-Recycling model tab, the exported lithium carbonate, nickel sulfate
-and cobalt sulfate credits are about 37%, 39% and 28% lower, and the
-manganese sulfate credit is about 47% higher. Its separate
-copper and aluminium quantities also differ. A common scaling factor
-does not explain the pattern. The four salt links stay blocked until
-the recovery scenario and displaced supplies are confirmed. The
-foreground quantities are unchanged.
+The BAT4EVER pouch-cell recycling inventory (3970) uses the pilot
+cell composition from ``9.Cell EU``. Applying the recycling worksheet's
+98% recovery for nickel, cobalt and manganese and 90% for lithium,
+copper and aluminium reproduces all six exported credits. Its salt
+calculations use anhydrous molar masses. The different composition
+shown as the default in ``Recycling model`` had appeared to give a
+quantity discrepancy.
+
+Three exact credits now reuse existing plant-gate suppliers at medium
+confidence. Lithium carbonate uses native brine-based production.
+Nickel sulfate uses the refined-metal dissolution recipe, and manganese
+sulfate uses the reductive-oxide recipe. Each keeps the negative
+dry-equivalent kilograms specified by the workbook. These are primary
+production proxies for the workbook's credits, with their own supply
+and refining assumptions. There is no verified receiving plant or
+measured grade for the recovered salts. The cobalt sulfate credit
+stays open. The native cobalt sulfate model uses elemental cobalt
+and does not represent the sulfate refining route being displaced.
 `BAT4EVER workbook, 6.Electrolyte rows 93–100, 11.EoL rows 22–27 and Recycling model rows 4–10 <https://zenodo.org/records/12724733>`_,
 `Ivanichenko, LiTFSI inventory Table 9 <https://digilib.k.utb.cz/bitstream/handle/10563/55208/ivanichenko_2024_dp.pdf?sequence=-1#page=46>`_,
 `Larrabide et al., LiTFSI background <https://doi.org/10.1002/aesr.202200079>`_,
