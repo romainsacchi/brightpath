@@ -14993,17 +14993,23 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.002,
-      "basis": "Haque and Norgate Table 7 reports 2 kg of calcium–silicon alloy per tonne of ferronickel. The archive assigns that same mass to sodium silicate. The alloy is a distinct refining material and needs a verified UVEK supply on the same kilogram basis.",
+      "basis": "Haque and Norgate Table 7 reports 2 kg of calcium–silicon alloy per tonne of ferronickel. The archive assigns that same mass to sodium silicate. Calcium–silicon is a tapped and finished alloy. The furnace or its electricity alone cannot supply it. Neelis et al. give independent carbon dioxide estimates for electrode use and reductant use and identify petroleum coke and coal-tar pitch in the electrode mix. A replacement still needs unbaked paste manufacture, the furnace auxiliaries, and the finishing and dust treatment stages on a compatible basis. Keep the archived alloy demand at 2 g per kg of ferronickel.",
       "evidence": [
         "https://doi.org/10.1016/j.jclepro.2012.08.010 (Table 7)",
         "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (PR9_FeNi_AU_Laterites, row 28)",
-        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf (Tables 8.1 and 8.7, silico-calcium production)"
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf (Tables 8.1 and 8.7, silico-calcium production)",
+        "https://dspace.library.uu.nl/bitstream/1874/20683/1/NW%26SE-2005-74.pdf#page=18 (Table 7, separate calcium–silicon electrode and reductant factors)",
+        "https://www.shandan.gov.cn/zfxxgk/fdzdgknr/jczwgkbzml/sthj/hjxx/202210/t20221017_923495.html (Shandan plant, dedicated dust controls and shared particulate permit)"
       ],
       "links": [
         {
           "consumer_id": 4727,
           "consumer_publication": 6928,
           "exchange_index": 7,
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-a35e7b24ca8e4e5c984722bf581f25d0"
+          ],
           "runtime_owner": {
             "code": "rawclic-reviewed-0403",
             "identity": [

@@ -4465,6 +4465,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4684, 6885, [14], ["whole unbaked electrode paste"]),
         (4687, 6888, [15, 17], ["whole unbaked electrode paste", "outgoing silicomanganese slag"]),
+        (4727, 6928, [7], ["Calcium–silicon is a tapped and finished alloy"]),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),
         (4781, 6982, [1, 6], ["calcium fluoride coproduct", "P507"]),
         (4888, 7089, [5], ["1.17 kg of solid waste"]),
@@ -4569,16 +4570,17 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4591, 4625, 5003}:
+    if consumer_id in {4194, 4276, 4591, 4625, 4727, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
             4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
+            4727: "clic-a35e7b24ca8e4e5c984722bf581f25d0",
             5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
         }[consumer_id]
         runtime = {**data[0], "code": alias}
-        assert len(reviewed_clic_exchange_blockers([runtime], source)) == 2
+        assert len(reviewed_clic_exchange_blockers([runtime], source)) == len(rows)
         for exchange in exchanges:
             for changed in ({**exchange, "amount": exchange["amount"] / 2}, {**exchange, "comment": "Revised basis"}):
                 assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [changed]}], source)

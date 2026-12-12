@@ -3973,6 +3973,25 @@ particulate factors cover multiple ferroalloys and only filterable
 particles. The US furnace limit is a stack cap, not a measured emission
 factor. Neither establishes how much dust is collected or treated.
 
+An alloy-specific reference estimates 0.32 kg of CO₂ from electrodes
+and 2.39 kg from the solid reductant per kilogram of calcium–silicon.
+Applied to the BREF's paste demand, its 85:15 electrode composition
+implies 0.102 kg of petroleum coke and 0.018 kg of coal-tar pitch per
+kilogram of alloy, before paste preparation losses. The CO₂ factors
+cover these carbon inputs. Any limestone decomposition and electricity
+emissions fall outside those factors. Complete decomposition of 0.90 kg
+of pure calcium carbonate would add at most 0.396 kg of CO₂.
+
+The Shandan facility documents dedicated dust collection for its
+submerged-arc furnaces and tapping. The 44.75 tonnes per year of
+permitted particulate emissions cover a shared outlet serving
+calcium–silicon, silicomanganese and silicon metal. Plant capacity
+cannot turn that permit limit into a measured alloy-specific emission
+or a captured dust quantity. The public data constrain a future
+supplier model while the archived alloy exchange remains open.
+`Neelis et al., carbon inputs and CO₂ factors, Table 7 <https://dspace.library.uu.nl/bitstream/1874/20683/1/NW%26SE-2005-74.pdf#page=18>`_,
+`Shandan environmental disclosure, furnace controls and shared permit <https://www.shandan.gov.cn/zfxxgk/fdzdgknr/jczwgkbzml/sthj/hjxx/202210/t20221017_923495.html>`_.
+
 Do not use a Brazilian furnace's residue stream to close the European
 coke-based model. Bozel reports a similar alloy grade, but charcoal as
 its main reductant and up to 0.6 kg of slag generated per kilogram of
