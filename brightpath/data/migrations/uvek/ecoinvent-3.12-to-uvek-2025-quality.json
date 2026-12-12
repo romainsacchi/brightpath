@@ -546700,14 +546700,117 @@
       }
     },
     "bp-c7efdf310ddc612a": {
-      "disposition": "reject",
-      "family": "freight transport mode",
-      "fingerprint": "534a2c5bb86859c170a762fcd9b6106652219d85879c2e8ac86ea6347dfd4e3d",
-      "reason": "The source provides freight by sea or by conveyor as specified in the reference product. The target supplies air freight. Matching tonne-kilometres does not preserve the transport mode.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, conveyor belt","transport, freight, conveyor belt","GLO","ton kilometer"],"inventory_sha256": "3016d0e2a4e47878ac2ad08fb568535b51e5339b8deed70e8e1869efb1ffc7f1","metadata_sha256": "1015a33d63b6fb92701a9de579b64cedc756370cff0082e6db725f7657a95a4b","reference_outputs": [[1.0,true]]
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
+      "family": "conveyor freight for Chinese lead-zinc mining and concentration",
+      "fingerprint": "6cdbcec931944e464723610f938f59a0b9909a0a45e51bf55fe30601cbbc3333",
+      "reason": "Air freight does not represent bulk conveyor freight. The two exact co-allocated mine freight purchases use a separately reviewed conveyor model.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://doi.org/10.3390/en18184872 (Table 2, variant 4 at 1000 t/hour, 3 km and 131 m lift)",
+            "https://repository.tudelft.nl/file/File_f4bad9e4-6b6d-4f89-9ac0-fe71bd24f482 (Table 7.4, 18 operating hours per day)",
+            "https://www.osti.gov/servlets/purl/1509074#page=4 (NETL, 20-year belt and system lifetime assumption)",
+            "Official UVEK 2025 conveyor equipment and Chinese medium-voltage electricity references",
+            "https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx (PR5_Pb_CN_Smelting row 15)",
+            "https://zenodo.org/records/24278693 (CLIC 4629, publication 6830, exchange 6)"
+          ],
+          "exchange_match": {
+            "amount": 9.920157308250898e-10,
+            "comment": "Source stage: Pb_LCIs_BW_Final_v2.xlsx / PR5_Pb_CN_Smelting / activity row 1; previous merged Inventory row 7618. Contribution per 1 kg refined lead: original amount 2.174265572106191e-09 x existing route multiplier 0.4562532487069339 = 9.920157308250898e-10. Source pedigree retained."
+          },
+          "fingerprint": "bdb01809ee152fc56b08688405b8950c097650d413a6e3b370fd7ba100496b09",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0305",
+              "identity": [
+                "recovery of lead from zinc ore mining and zinc production, in china",
+                "lead, refined",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The exact mining and concentration row buys positive bulk conveyor freight, with lorry freight and purchased site electricity recorded separately. Keep its tonne-kilometres and the separate exchanges. A common heavy-duty conveyor proxy keeps the service and models its electricity and equipment. The reported dose is less than 1.2e-9 tonne-km per kg of refined metal. The helper's added electricity is below 4e-10 kWh per kg, so possible overlap with the recorded site electricity is immaterial at the published dose.",
+          "recipe_id": "clic-chinese-mine-conveyor-freight",
+          "runtime_foreground_codes": {
+            "clic-18dfeb41f8b3435f8610d18f7594bd94": "rawclic-reviewed-0305"
+          }
         },
-        "target": {"exchange_counts": {"biosphere": 34,"production": 1,"technosphere": 5},"identity": ["Transport, aircraft, freight","Transport, aircraft, freight","RER","ton kilometer"],"inventory_sha256": "48fbaa6e3873f04123115b3b5ed40356d647777f499858167cea61feffc47859","metadata_sha256": "d644449b36db60004e99d0823380a33e4bb811901e59ea741608d47335037fcb","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://doi.org/10.3390/en18184872 (Table 2, variant 4 at 1000 t/hour, 3 km and 131 m lift)",
+            "https://repository.tudelft.nl/file/File_f4bad9e4-6b6d-4f89-9ac0-fe71bd24f482 (Table 7.4, 18 operating hours per day)",
+            "https://www.osti.gov/servlets/purl/1509074#page=4 (NETL, 20-year belt and system lifetime assumption)",
+            "Official UVEK 2025 conveyor equipment and Chinese medium-voltage electricity references",
+            "https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx (PR3_Zn_CN_Smelting row 15)",
+            "https://zenodo.org/records/24278693 (CLIC 5029, publication 7230, exchange 6)"
+          ],
+          "exchange_match": {
+            "amount": 1.182249841281101e-09,
+            "comment": "Source stage: Zn_LCIs_BW_Final_v2.xlsx / PR3_Zn_CN_Smelting / activity row 1; previous merged Inventory row 16547. Contribution per 1 kg refined zinc: original amount 2.174265572106191e-09 x existing route multiplier 0.543746751293066 = 1.182249841281101e-09. Source pedigree retained."
+          },
+          "fingerprint": "bdb01809ee152fc56b08688405b8950c097650d413a6e3b370fd7ba100496b09",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0705",
+              "identity": [
+                "zinc production, through smelting from zinc ore mining, in china",
+                "zinc, refined",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "The exact mining and concentration row buys positive bulk conveyor freight, with lorry freight and purchased site electricity recorded separately. Keep its tonne-kilometres and the separate exchanges. A common heavy-duty conveyor proxy keeps the service and models its electricity and equipment. The reported dose is less than 1.2e-9 tonne-km per kg of refined metal. The helper's added electricity is below 4e-10 kWh per kg, so possible overlap with the recorded site electricity is immaterial at the published dose.",
+          "recipe_id": "clic-chinese-mine-conveyor-freight",
+          "runtime_foreground_codes": {
+            "clic-f35a24be7dd5441390238dde210b98f4": "rawclic-reviewed-0705"
+          }
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, conveyor belt",
+            "transport, freight, conveyor belt",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "3016d0e2a4e47878ac2ad08fb568535b51e5339b8deed70e8e1869efb1ffc7f1",
+          "metadata_sha256": "1015a33d63b6fb92701a9de579b64cedc756370cff0082e6db725f7657a95a4b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 34,
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "Transport, aircraft, freight",
+            "Transport, aircraft, freight",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "48fbaa6e3873f04123115b3b5ed40356d647777f499858167cea61feffc47859",
+          "metadata_sha256": "d644449b36db60004e99d0823380a33e4bb811901e59ea741608d47335037fcb",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

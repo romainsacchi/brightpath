@@ -5810,6 +5810,47 @@ def test_tungsten_particleboard_helper_preserves_the_reviewed_purchase():
     assert not blocked.succeeded and blocked.value is outside
 
 
+def test_lead_and_zinc_share_a_scoped_conveyor_freight_helper():
+    rule_id = "bp-c7efdf310ddc612a"
+    recipe_id = "clic-chinese-mine-conveyor-freight"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    lead, zinc = audit.reviewed_recipe_alternatives(decision)
+    resource = audit.load_uvek_technosphere_resource()
+    assert audit.reviewed_helper_provenance(resource)[recipe_id] == "uvek_or_public"
+    provider = audit.PackageCatalogProvider()
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+
+    def foreground(scope):
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        purchase = {**source, **scope["exchange_match"], "type": "technosphere"}
+        return {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+
+    datasets = [foreground(lead), foreground(zinc)]
+    original = audit.document(datasets, context)
+    result = audit.execute_background_migration(original, audit.TARGET, provider, audit.POLICY)
+    assert result.succeeded and original.data == datasets, [issue.code for issue in result.report.issues]
+    converted_lead, converted_zinc, helper = result.value.data
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for converted, expected in zip(
+        (converted_lead, converted_zinc), (9.920157308250898e-10, 1.182249841281101e-09), strict=True
+    ):
+        assert converted["exchanges"][1]["amount"] == expected
+        assert audit._identity(converted["exchanges"][1]) == audit._identity(helper)
+    assert {e["name"]: e["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"} == {
+        "Electricity, medium voltage, at grid": 1.158 / 3.6,
+        "Conveyor belt, at plant": 1000 / (1000 * 18 * 365 * 20),
+    }
+
+    altered = foreground(lead)
+    altered["exchanges"][1]["amount"] *= 10
+    outside = audit.document([altered], context)
+    blocked = audit.execute_background_migration(outside, audit.TARGET, provider, audit.POLICY)
+    assert not blocked.succeeded and blocked.value is outside
+
+
 def test_genesis_plasticizer_uses_the_reviewed_dibutyl_phthalate_supply():
     rule_id = "bp-2a434912d19a84ef"
     decision = audit.load_uvek_quality_review()["decisions"][rule_id]

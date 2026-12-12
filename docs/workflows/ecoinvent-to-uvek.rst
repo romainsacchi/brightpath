@@ -3907,23 +3907,33 @@ route or reuse a landfill approval from another study.
 `Jia et al., supporting information, section S.2 and Tables S2–S4 <https://ars.els-cdn.com/content/image/1-s2.0-S0959652622047928-mmc1.docx>`_,
 `Chinese Ministry of Commerce, urban municipal waste statistics <https://picpolicy.mofcom.gov.cn/file/20220314/7031647225343930.pdf#page=5>`_.
 
-Both lead and zinc inventories request positive tonne-kilometres of
-conveyor transport, alongside separate lorry freight and mining
-electricity. The exact UVEK catalog has conveyor equipment per metre
-and Chinese medium-voltage electricity per kilowatt-hour. The equipment
-reference covers materials and end of life. It gives no operating
-energy or lifetime transport output.
+The lead and zinc inventories (4629 and 5029) share one conveyor
+freight input from mining and concentration. One helper supplies it at
+medium confidence. Per tonne-kilometre it uses 0.322 kWh of native
+Chinese medium-voltage electricity and about 0.00000761 m of native
+conveyor equipment, including manufacture and end of life. The power
+comes from a published uphill ore conveyor design at 1,000 tonnes per
+hour. The equipment share assumes 18 operating hours per day and a
+20-year life, using independent mining references. These are proxy
+assumptions for the unspecified conveyor, and separate lubrication
+and maintenance are outside the model.
 
-The public copper-ore study reports roughly 0.26–0.33 kWh per
-tonne-kilometre across its full-route cases at the two specified loads
-for a three-kilometre uphill route. This range provides an engineering
-comparison. The lead and zinc workbooks give no lift, operating load or
-lifetime throughput. A helper still needs a representative duty and
-lifetime throughput on the same basis, plus confirmation that the
-separate foreground electricity excludes conveyor operation.
+The two archived doses are below 1.2 × 10⁻⁹ tonne-kilometres per
+kilogram of refined metal. The helper adds less than 4 × 10⁻¹⁰ kWh
+per kilogram through the conveyor exchange. Both source sheets specify
+tonne-kilometres, and the archive allocates these amounts using the
+same factors as for lorry freight. The haul distance and mass moved
+behind these unusually small values remain unknown. The workbooks
+also give no breakdown of the separately recorded mining power.
+Any electricity overlap at the published dose is below that bound.
+BrightPath preserves both allocated freight amounts and the separate
+lorry freight and electricity exchanges. The approval applies only to
+these two published uses.
 `RAWCLIC lead workbook, PR5 rows 15–17 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_,
-`Suchorab-Matuszewska et al., underground copper ore conveyor study, Tables 1–3 <https://www.mdpi.com/1996-1073/18/18/4872>`_,
-`Conveyor equipment inventory, Part XVIII, Tables 2.12–2.13 <https://belglas.com/wp-content/uploads/2019/01/07_buildingproducts.pdf>`_.
+`RAWCLIC zinc workbook, PR3 rows 15–17 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
+`Suchorab-Matuszewska et al., underground copper ore conveyor study, Table 2 <https://doi.org/10.3390/en18184872>`_,
+`Markesteijn, conveyor operating schedule, Table 7.4 <https://repository.tudelft.nl/file/File_f4bad9e4-6b6d-4f89-9ac0-fe71bd24f482>`_,
+`NETL, conveyor lifetime <https://www.osti.gov/servlets/purl/1509074#page=4>`_.
 
 The grade-430 enclosure steel (3655) uses native 68%-chromium high-carbon
 ferrochromium, metallurgical-grade silicon, 97% fluorspar and packed basic
