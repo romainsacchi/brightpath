@@ -17314,6 +17314,38 @@ step separately, without a measured electricity intensity per kilogram.
 `Zhejiang Hexin assessment, section 4.2.1.1 and Table 4.2-1 <https://www.zjshjkj.com/uploadfile/upfiles/2021060416460960b9e851e7c03.pdf>`_,
 `Charging-cable polyether TPU extrusion study <https://doi.org/10.16105/j.dxdl.1672-6901.20250071>`_.
 
+The Tunhe filing sends the 0.102 kg of methyl acetate per kg of PTMEG
+in its standard material balance to incineration. Its financial projection
+for a separate expansion sells a stream at 0.133 kg per kg of PTMEG.
+The projected prices would allocate 97.2% of the shared burdens to PTMEG
+on a sales-value basis. That allocation applies only to the projected
+saleable streams. The commissioned line shares biological wastewater
+treatment and reverse osmosis with other units. The outlet data do not
+give the line's wastewater discharge per kilogram. The commissioning
+report also confirms the use of both onsite and purchased electricity.
+`Tunhe stock-exchange filing, printed pp. 8-1-180 and 8-1-308 <https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202211/RAS_202211_000184750BED753FE8D9DDF65C4B0F3F.pdf>`_,
+`Tunhe commissioning report, Table 2-5 and section 9.1 <https://sthjt.xinjiang.gov.cn/xjepd/eportal/fileDir/xjepb/resource/cms/article/1964/undefined/2017060119253863033.pdf>`_.
+
+The industrial extrusion benchmark of 0.53 kWh per kg covers the
+machine alone. At the archived mass of 130.005 kg of sheath, that
+would use about 69 kWh. The UVEK European and Chinese medium-voltage
+models give about 19 and 49 kg CO₂-equivalent for that electricity,
+respectively. Their EF 3.1 water-use scores are about 7.4 and 4.2 m³
+world equivalent. These figures cover the electricity sensitivity for
+final extrusion. The GENESIS charging-cable subtables leave their
+electricity quantities blank. Neither subtable supplies a separate
+measurement for this stage. The adjacent insulation rows list
+cross-linked polyethylene. Their masses sum to 56.47 kg for four
+cables, which the archive models as HDPE granulate separately from
+the TPU mass. The Zhejiang cable plant buys both TPU sheath
+compound and HDPE and treats their extrusion emissions together.
+Its permit gives no TPU-specific emission rate or electricity use.
+The processing benchmark can be used to test the effect of extrusion
+energy once the cable compound and the precursor treatment are defined.
+`Pacific Northwest National Laboratory, industrial extrusion, Table 3 <https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-34874.pdf#page=17>`_,
+`Zhejiang Yuantong cable assessment, Tables 2.2-3 and 4.2-3 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3765/site/attach/0/ab1ff3561dd0475c897338fce424144e.pdf>`_,
+`GENESIS charging-station workbooks, Manufacturing rows 271–282 and 341–352 <https://zenodo.org/records/8155003>`_.
+
 The Jixi expandable graphite assessment reports a design for a
 3,000-tonne line. It sends 4,590 tonnes of acid at 90–92% concentration
 to an older line. The new line uses the gas-fired hot-air furnace. The
