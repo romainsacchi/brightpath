@@ -28995,6 +28995,39 @@ not apply to purchases of unsorted scrap or tinplate, or to the reversed waste e
 in the remelting record above.
 `UVEK iron and steel inventory, Tables 37–38 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=73>`_.
 
+The hazardous waste exchange in European clean-scrap remelting (4382)
+matches the 1.3 kg per tonne sent to landfill in the 2015 column of
+Table 8-2. The table gives separate quantities for recycling and
+non-hazardous landfill. It gives no deposit type or waste composition.
+The existing UVEK underground-deposit treatment is for dry waste
+at the deposit gate. This record needs evidence of the landfill type
+and any pretreatment before a UVEK supplier can be approved.
+
+The African anode-paste inventory (4359) uses the same underground
+deposit market for 2.880 kg per tonne. That mass is the hazardous
+portion of 3.458 kg per tonne of other industrial waste for landfill.
+The workbook also sends the full 3.458 kg to an inert-waste market.
+The two amounts should be reviewed together. A split would leave
+0.578 kg per tonne of other industrial waste, whose eligibility for
+inert landfill still needs evidence. The separately reported
+0.340 kg per tonne of scrubber sludge is a different exchange.
+
+The Yangtze refining intermediate appears in both the zinc and indium
+workbooks (4427 and 4565). Row 94 in each records 7.243 g of unspecified
+hazardous waste per kilogram of intermediate, separately from 708 g
+of zinc slag in row 93. Review the two copies together. A study of the
+same refinery technology reports water-quenched kiln slag, recycled
+filter dust and separate residues from flue gas treatment. Their fate
+depends on the treatment configuration. The workbook does not identify
+which of those streams accounts for the 7.243 g. Keep this exchange
+open until the residue and its destination are identified.
+`European Aluminium, Table 8-2, remelting waste <https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf#page=76>`_,
+`IAI 2019 inventory, Africa sheet, anode-paste rows 92, 96 and 97 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
+`RAWCLIC aluminium workbook, PR7 row 22 and PR12 row 31 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`RAWCLIC zinc workbook, PR2 rows 93 and 94 <https://zenodo.org/records/15075067/files/Zn_LCIs_BW_Final_v2.xlsx>`_,
+`RAWCLIC indium workbook, PR2 rows 93 and 94 <https://zenodo.org/records/15075067/files/In_LCIs_BW_Final_v1.xlsx>`_,
+`NRDC zinc smelter study, sections 2.1 and 3.3.4.2 <https://www.nrdc.cn/Public/uploads/2019-07-18/5d302a273b47a.pdf>`_.
+
 The Swiss native 100 kW light-fuel-oil boiler supplies useful heat
 on the recorded megajoule basis. The distribution model uses an oil boiler
 for storage heat. The archived Swiss supplier uses a mix of oil, wood and
