@@ -9581,7 +9581,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 1.426542509938136e-05,
-      "basis": "Ingwersen Table B-11 models 1.71 reverse-osmosis systems. At the normalization reproduced by the chlorine rows, the archived seawater membrane purchase implies 1.368 square metres across those 1.71 systems, or 0.8 square metres per system. The original and the published mine reports document complete mine-water systems and do not establish that membrane area per system. A membrane module covers only part of the installed system. Verify the historical membrane area, replacement rate and full infrastructure boundary before relinking this exchange. Keep the separate power and reagent demands.",
+      "basis": "Ingwersen Table B-11 models 1.71 reverse-osmosis systems. At the normalization reproduced by the chlorine rows, the archived seawater membrane purchase implies 1.368 square metres across those systems, or 0.8 square metres per system. Published Yanacocha Norte engineering identifies 72 pressure vessels containing six 8-inch spiral-wound polyamide and polysulfone elements each in one 250 cubic metre per hour train. An 8-inch industrial element with a representative 37 square metres of active area gives about 16,000 square metres per train. If each modeled system represented one such train, the membrane-only demand would be about 0.285 square metres per kilogram of gold. The installed element model, meaning of the modeled system count, equipment quantities and replacement schedule still need confirmation. Keep the archived exchange blocked and preserve the separate power and reagent demands.",
       "links": [
         {
           "consumer_id": 4539,
@@ -9605,7 +9605,10 @@
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR10_Au_PE_OpenPit rows 12, 17, 24 and 27)",
         "https://zenodo.org/records/24278693 (record 4539, publication 6740, exchange 18)",
         "https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13 (Yanacocha 2004 pilot and 2005 expansion, nominal treatment capacities)",
-        "https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm (operator disclosure on conventional and reverse-osmosis plants)"
+        "https://www.sec.gov/Archives/edgar/data/1013131/000101313106000020/bvn20f.htm (operator disclosure on conventional and reverse-osmosis plants)",
+        "https://cybertesis.uni.edu.pe/bitstream/20.500.14076/8603/1/osores_co.pdf (Osores, printed pp. 34–35 and 96–97, element construction and train layout)",
+        "https://sinia.minam.gob.pe/sites/default/files/sial-sialtrujillo/archivos/public/docs/gestiondelacalidaddeaguaenyanacocha.pdf#page=22 (Yanacocha operator diagram for one 250 cubic metre per hour train)",
+        "https://www.lenntech.com/Data-sheets/DuPont-FilmTec-BW30-400-L.pdf#page=1 (representative 8-inch element active area)"
       ]
     },
     {

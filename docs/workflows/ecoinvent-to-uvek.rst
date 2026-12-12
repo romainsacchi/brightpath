@@ -20757,14 +20757,23 @@ neighboring reagent rows gives 0.05 of a conventional plant in the
 study and 0.001 in the workbook, a factor of 50. The background
 candidate models lagoon construction. The source describes chemical
 treatment of mine process water. The reverse-osmosis row implies
-0.8 square metres of membrane per installed system. Historical reports
-describe complete systems rated at 250 and 1,000 cubic metres per hour
-and give no basis for that membrane area. Both models need the scope
-and quantities of their capital equipment confirmed. The separately
-recorded electricity and reagents do not enter this review.
+0.8 square metres of membrane per system. Yanacocha's engineering
+report and operator diagram specify 432 polyamide and polysulfone
+elements in each 250 m³/h train. A representative 8-inch element
+with 37 m² of active area gives about 16,000 m² per train. If each
+system in the original inventory meant one train, that would imply
+about 0.285 m² of membrane per kilogram of gold, around 20,000 times
+the archived area. This estimate covers the membrane elements. The
+complete system also includes stainless-steel pressure vessels,
+pumps, frames and controls. The installed element model, the scope
+of the original system count and the replacement schedule still
+need confirmation. The separate electricity and reagent exchanges
+stay as recorded.
 `Ingwersen, Appendix B, Tables B-9 to B-12 <https://www.academia.edu/64817786/University_of_Florida_Thesis_or_Dissertation_Formatting_Template>`__,
 `RAWCLIC gold workbook, PR10 rows 12, 17, 23, 24 and 27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`__,
-`Universidad de Piura, Yanacocha reverse-osmosis installations, section 1.3 <https://pirhua.udep.edu.pe/backend/api/core/bitstreams/1f9c6fba-9a6b-411e-8e07-0ac68c308969/content#page=13>`__.
+`Osores, Yanacocha Norte reverse-osmosis equipment, pp. 34–35 and 96–97 <https://cybertesis.uni.edu.pe/bitstream/20.500.14076/8603/1/osores_co.pdf>`__,
+`Yanacocha operator diagram, 250 m³/h train <https://sinia.minam.gob.pe/sites/default/files/sial-sialtrujillo/archivos/public/docs/gestiondelacalidaddeaguaenyanacocha.pdf#page=22>`__,
+`DuPont, representative industrial reverse-osmosis element <https://www.lenntech.com/Data-sheets/DuPont-FilmTec-BW30-400-L.pdf#page=1>`__.
 
 The same Peruvian gold inventory (4539) buys sodium hydrosulfide for
 conventional process-water treatment. Ingwersen's Table B-10 specifies
