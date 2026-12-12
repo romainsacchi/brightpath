@@ -24076,9 +24076,13 @@ Neither source identifies the exact refinery-grade product displaced by
 the archived credits. Keep both credits blocked at their published
 amounts pending evidence of the recovered grades and the intended
 substitution. The synthetic graphite inventory
-(4559) labels a purchase coal tar, and the corresponding graphite coating
-step uses coal-tar pitch. The coke-plant tar reference ends before pitch
-production. The graphite link still needs a finished pitch supply.
+(4559) labels its 0.05 kg purchase coal tar. The corresponding kneading
+step uses finished coal-tar pitch before thermal coating. Published
+examples use medium-temperature coal-tar pitch at 80–85 °C to coat
+graphite. BrightPath reuses the existing Chinese pitch helper for
+this exact purchase at medium confidence. It includes distillation
+and freight and keeps coating energy and releases in the foreground.
+The original grade, impurity limit and supplier are uncertain.
 `RAWCLIC iron workbook, PR4_CrudeSteel_CN rows 128–130 and PR6_Steel_IT row 109 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Tang et al., Table 3, Chinese coke coproducts <https://doi.org/10.1016/j.jclepro.2020.123191>`_,
 `Baosteel Xinjiang coke plant post-assessment, Table 2.3-3 <https://sthjt.xinjiang.gov.cn/xjepd/sthjt_hjyxpj/202112/b4836ecd4dcc4504a5a6342f84db2177/files/%E5%AE%9D%E9%92%A2%E9%9B%86%E5%9B%A2%E6%96%B0%E7%96%86%E5%85%AB%E4%B8%80%E9%92%A2%E9%93%81%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%8D%97%E7%96%86%E9%92%A2%E9%93%81%E5%9F%BA%E5%9C%B0%E7%84%A6%E5%8C%96%E5%B7%A5%E7%A8%8B%20%E5%90%8E%E8%AF%84%E4%BB%B7%20%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=41>`_,
@@ -24086,17 +24090,19 @@ production. The graphite link still needs a finished pitch supply.
 `Graphite coating material in the Carrère-based process, Figure 1 and supplementary Table S3 <https://doi.org/10.1039/D5VA00171D>`_,
 `China Ministry of Ecology and Environment, coke-oven gas recovery products <https://www.mee.gov.cn/ywgz/fgbz/bz/bzjd/202501/t20250120_1100962.shtml>`_.
 
-The Henan Bohai assessment gives a useful balance for generic modified
+The Henan Bohai assessment gives a balance for generic modified
 pitch. The expansion table closes at 180,990 tonnes per year only when
 the wash-oil line is read as 12,740 tonnes, as printed in the product
 plan, instead of 127,340 tonnes in the balance. Both tables list 71,400
 tonnes of modified pitch, while the text gives a design capacity of
 92,000 tonnes. The plant uses thermal polycondensation and does not
-establish the grade of the graphite coating pitch. Public coating studies
-show that softening point and insoluble solids matter for this use. Keep
-the coating link open pending a matching finishing route and inventory.
+establish the grade of the graphite coating pitch. The helper uses the
+plant's unmodified 80–90 °C distillation product. Public coating studies
+show that softening point and insoluble solids matter for this use.
 `Henan Bohai assessment, Tables 2-26, 2-31 and 2-58 and section 2.4 <https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf>`_,
-`Graphite anode coating and coal-tar pitch properties <https://www.sciencedirect.com/science/article/pii/S0008622315300531>`_.
+`Graphite anode coating and coal-tar pitch properties <https://www.sciencedirect.com/science/article/pii/S0008622315300531>`_,
+`Medium-temperature coal-tar pitch on graphite, Chinese example <https://patents.google.com/patent/CN122212120B/en>`_,
+`80 °C coal-tar pitch on artificial graphite, examples 15–16 <https://patents.google.com/patent/JP2004071580A/en>`_.
 
 The archived 2.03 kg petroleum coke purchase in that graphite
 inventory is calcined coke for milling. The independently published
@@ -24107,6 +24113,30 @@ coke and pitch inputs. Calcination is now included once. The helper
 does not establish the Chinese supplier, exact coke grade or freight.
 `RAWCLIC graphite workbook, PR2_SyntheticGraphite_CN row 10 <https://zenodo.org/records/15075067/files/Graphite_LCIs_BW_Final_v1.xlsx>`_,
 `Pandey et al., Figure 1 and supplementary sections S1–S2 <https://doi.org/10.1039/D5VA00171D>`_.
+
+The same inventory uses a battery-anode label for a 0.27 kg purchase
+in the graphitization step. The published process uses 0.433 kg of
+graphite crucibles and 25.916 kWh for 1.620 kg of graphite powder.
+Per kilogram of that intermediate powder, the values round to the
+workbook's 0.27 kg and 16 kWh. BrightPath supplies a finished crucible
+and keeps both archived quantities. The difference between the powder
+and finished graphite bases remains for CLIC source review.
+
+The crucible helper uses the published industrial graphite-block
+balance and the machining yield of 0.433 kg of crucibles per 1.490 kg
+of block. It reuses the reviewed pitch and calcined-coke helpers.
+The Chinese machining proxy uses 1 kWh per kilogram of block, in
+addition to 10.09 kWh per kilogram to produce the block. The model
+estimates direct fossil carbon dioxide from block-furnace losses and
+uses reported machining dust on the same block basis. It keeps all
+manufacturing burdens on the crucible and gives no credit for chips
+or spent packing. Residue disposal and crucible delivery to the
+graphite site are outside the helper. The separate furnace operation and packing
+coke stay in the graphite foreground.
+
+`Pandey et al., Figures 1–2 <https://pubs.rsc.org/en/content/articlepdf/2025/va/d5va00171d#page=5>`_,
+`Pandey et al., supplementary Table S3, block-to-crucible balance <https://www.rsc.org/suppdata/d5/va/d5va00171d/d5va00171d1.pdf#page=3>`_,
+`Jiashan assessment, Tables 2-5 and 4-1, graphite-crucible machining <https://www.jiashan.gov.cn/module/download/downfile.jsp?classid=0&filename=016133c3e2d049009ef6423075dab7e1.pdf#page=22>`_.
 
 The separate coke row in the battery-grade graphite inventory (4559)
 is the metallurgical material packed around the graphite during

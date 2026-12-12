@@ -93,6 +93,7 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
     "clic-soderberg-electrode-paste-bell-bay": "417f1fbfd9764923aa0f4051dd070ec85997a7d3761d6d937aa0864d0e218336",
+    "clic-synthetic-graphite-crucible": "b1954ff759cd6a1b0df6013976549919dda1360c2d8a9b81c7e611b599a9e998",
     "clic-medium-temperature-coal-tar-pitch": "359be54d8311d79280546068a21e786d5a61a8f50eda6c2247a6a58627a838ea",
     "clic-coal-tar-pitch-aluminium-anode-binder": "730414072024611518623954cef7784e2a5f7b2aff02d261e76dad784d4b98a2",
     "clic-naphthalene-2-sulfonic-acid-delivered": "562551207136f3bd5df760395559e1950c88b27d48cfeae39ca1aad75883baf9",

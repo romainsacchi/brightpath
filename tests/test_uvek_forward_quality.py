@@ -7609,8 +7609,12 @@ def test_anode_pastes_share_delivered_binder_and_preserve_exact_masses():
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
-def test_titanium_sponge_pitch_matches_the_archived_purchase():
-    rule_id = "bp-1a0b418e54436bb6"
+@pytest.mark.parametrize(
+    ("rule_id", "amount"),
+    [("bp-1a0b418e54436bb6", 0.279), ("bp-0281677fb9d20241", 0.05)],
+    ids=["titanium-sponge", "synthetic-graphite"],
+)
+def test_medium_temperature_pitch_matches_the_archived_purchase(rule_id, amount):
     recipe_id = "clic-medium-temperature-coal-tar-pitch"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
     (approval,) = [
@@ -7632,7 +7636,7 @@ def test_titanium_sponge_pitch_matches_the_archived_purchase():
     assert result.succeeded, result.report.to_json()
     converted, helper = result.value.data
     link = converted["exchanges"][1]
-    assert link["amount"] == 0.279
+    assert link["amount"] == amount
     assert link["input"][1] == helper["code"]
     assert helper["reference product"] == "medium-temperature coal-tar pitch"
     assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
@@ -7640,6 +7644,42 @@ def test_titanium_sponge_pitch_matches_the_archived_purchase():
     blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
     assert not blocked.succeeded
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
+def test_synthetic_graphite_crucible_reuses_material_helpers_and_preserves_mass():
+    rule_id = "bp-a45f636175b4b6da"
+    recipe_id = "clic-synthetic-graphite-crucible"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    (approval,) = [
+        entry for entry in uvek_quality.reviewed_recipe_alternatives(decision) if entry["recipe_id"] == recipe_id
+    ]
+    owner = approval["foregrounds"][0]
+    identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+    production = {**identity, "type": "production", "amount": 1}
+    purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+    foreground = {**identity, "code": owner["code"], "exchanges": [production, purchase]}
+    source = BackgroundContext(TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BIOSPHERE)
+    doc = InventoryDocument(data=[foreground], context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+
+    result = execute_background_migration(doc, TARGET, provider, policy)
+    assert result.succeeded, result.report.to_json()
+    converted, *helpers = result.value.data
+    by_recipe = {helper["brightpath_conversion"]["recipe_id"]: helper for helper in helpers}
+    crucible = by_recipe[recipe_id]
+    link = converted["exchanges"][1]
+    assert link["amount"] == 0.27 and link["input"][1] == crucible["code"]
+    purchases = {exchange["name"]: exchange for exchange in crucible["exchanges"] if exchange["type"] == "technosphere"}
+    blocks_per_crucible = 1.49 / 0.433
+    calcined_coke = by_recipe["clic-anode-grade-calcined-petroleum-coke"]
+    pitch = by_recipe["clic-medium-temperature-coal-tar-pitch"]
+    for supplier, amount in ((calcined_coke, 1.14), (pitch, 0.23)):
+        exchange = purchases[supplier["name"]]
+        assert all(exchange[field] == supplier[field] for field in identity)
+        assert exchange["amount"] == pytest.approx(amount * blocks_per_crucible)
+
+    changed = {**foreground, "exchanges": [production, {**purchase, "amount": 0.433}]}
+    assert not execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy).succeeded
 
 
 def test_bell_bay_furnaces_share_the_unbaked_paste_helper():
