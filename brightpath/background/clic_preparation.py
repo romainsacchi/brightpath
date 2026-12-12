@@ -132,7 +132,7 @@ def _matching_archived_exchanges(dataset, review, link, *, allow_reversed_sign=F
     else:
         recorded_amounts = (amount,)
     database = review.get("archived_database", link["archived_database"])
-    input_key = tuple(review.get("archived_input") or ())
+    input_keys = (tuple(review.get("archived_input") or ()), *map(tuple, review.get("archived_input_aliases", ())))
     return [
         (position, exchange)
         for position, exchange in enumerate(dataset.get("exchanges", ()))
@@ -141,7 +141,7 @@ def _matching_archived_exchanges(dataset, review, link, *, allow_reversed_sign=F
         and exchange.get("amount") in recorded_amounts
         and exchange.get("database") == database
         and ("archived_comment" not in link or exchange.get("comment") == link["archived_comment"])
-        and tuple(exchange.get("input") or ()) == input_key
+        and tuple(exchange.get("input") or ()) in input_keys
         and not exchange.get("code")
     ]
 
@@ -246,7 +246,20 @@ def reviewed_exchange_edits(dataset, source, *, proof=None):
         elementary = link.get("elementary_flow")
         split = link.get("supplier_split")
         if target is None and elementary is None and split is None:
-            matches = [(position, exchange) for position, exchange in matches if inactive_zero_demand(exchange)]
+            if required := link.get("remove_spurious_purchase_when_present"):
+                required_matches = _matching_archived_exchanges(dataset, required, required)
+                if len(required_matches) != 1:
+                    continue
+                ((required_position, _),) = required_matches
+                matches = [
+                    (position, exchange)
+                    for position, exchange in matches
+                    if position != required_position
+                    and exchange["amount"] > 0
+                    and inactive_zero_demand({**exchange, "amount": 0})
+                ]
+            else:
+                matches = [(position, exchange) for position, exchange in matches if inactive_zero_demand(exchange)]
         if len(matches) != 1:
             continue
         ((position, exchange),) = matches

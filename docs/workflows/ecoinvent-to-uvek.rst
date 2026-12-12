@@ -17919,6 +17919,42 @@ inventory to avoid counting grid emissions twice. It also needs the
 active concentration or solution basis for the sodium hydroxide charge.
 `Gao et al., titanium sponge inventory, Table 2 and section 3.1 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_.
 
+The titanium commodities workbook defines the intended downstream
+boundary in cell B88. Its own rutile and ilmenite rows supply the
+concentrates for the two pigment routes and the tetrachloride stage.
+The separate 0.198 kg tetrachloride row supplies the intermediate
+for the 0.05 kg sponge row. The sponge step starts at that intermediate.
+Both published variants (4978 and 4979) still contain the overlapping
+background links. CLIC documents the overlap in their use limitations.
+
+The ecoinvent sponge supplier itself buys tetrachloride upstream.
+The reviewed natural-rutile titanium model also includes ore and
+chlorination. The aggregated UVEK pigment suppliers include upstream
+ore supply and cannot be split by deleting a single exchange. BrightPath
+withdraws the two recent approvals for these records and blocks the
+four affected exchanges only in the two archived foregrounds. The
+conversion needs separate downstream models for sponge reduction and
+finishing, tetrachloride chlorination and purification, and both
+pigment routes. Assign shared chlorine and magnesium recovery once
+across the relevant stages. The archived quantities and the separate
+mineral-separation wastewater links remain as published.
+`RAWCLIC titanium workbook, PR4_Ilmenite&Rutile_RoW cell B88 and rows 92–98 and 109–115 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`CLIC titanium commodities, use limitations <https://clic.psi.ch/datasets/titanium-production-commodities-titanium-dioxide-ti-sponge-in-australia-south-africa-in-the-united-states/>`_,
+`CLIC contained-titanium variant, use limitations <https://clic.psi.ch/datasets/titanium-commodities-supply-from-ilmenite-and-rutile-recovery-from-zircon-sand-in-australia-south-africa-in-the-united-states-per-kilogram-of-contained-titanium/>`_.
+
+Gao's table separates 4.85 kWh of reduction and distillation electricity
+from 14.5 kWh of magnesium-chloride electrolysis per kilogram of sponge.
+An industrial review reports about 4.6 kWh for reduction and distillation
+in its large-reactor example. Osaka Titanium's plant description confirms
+that recovered magnesium returns to reduction and recovered chlorine
+returns to chlorination. The stage split supports an electricity estimate
+without a second ore or tetrachloride purchase. A shared balance still
+needs to assign the recovery electricity, net chemical purchases and
+residues once, using one basis for the two stages.
+`Gao et al., Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Industrial Kroll technology review, sections 4 and 5 <https://doi.org/10.1080/00084433.2025.2570017>`_,
+`Osaka Titanium Technologies, Figure 6 and section 3 <https://www.jstage.jst.go.jp/article/matertrans/58/3/58_MK201634/_pdf>`_.
+
 The Chinese titanium sponge inventory (4974) reuses the existing
 UVEK refinery coke and the finished graphite electrode helper. The workbook buys
 coke separately for high-titania slag production and chlorination,
@@ -21647,9 +21683,10 @@ production of actual ammonium thiocyanate is unaffected.
 `RAWCLIC copper workbook, PR3_Cu_CN_Recycling_Scrap row 25 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `TianGong NGL secondary copper inventory <https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges>`_.
 
-The Chinese manganese inventory (4682) has three separate supplier
-mismatches. The published inventory uses 0.00057 kg of potassium
-dichromate and 0.00110 kg of selenium dioxide per kilogram of manganese.
+The Chinese manganese inventory (4682) has separate reagent and
+waste-treatment supplier mismatches. The published inventory uses
+0.00057 kg of potassium dichromate and 0.00110 kg of selenium dioxide
+per kilogram of manganese.
 RAWCLIC keeps those amounts but links them to sodium dichromate and
 elemental selenium. Those two purchases stay blocked. The archive also
 links 4.10 kg of off-site non-sulfidic tailings to a sulfidic impoundment.
@@ -21660,6 +21697,20 @@ not model a particular facility or a separate haul. The 2.34 kg
 tailings entry is unchanged.
 `Abdelbaky, Appendix A.1, Table C.1 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=182>`_,
 `RAWCLIC manganese workbook, PR1_Mn_CN rows 18, 20, 28 and 29 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
+
+The manganese inventory also lists three wastewater exchanges under the
+same treatment supplier. The source table separates the treatment load
+from outputs of secondary settling and sewage treatment. BrightPath uses
+the existing UVEK class 2 average wastewater service for the 0.00026137 m³
+treatment load per kilogram of manganese and keeps the recorded volume.
+The Swiss service represents the generic treatment used in the published
+reconstruction, with its own influent and sludge assumptions. The
+0.00016874 m³ secondary-settling output and the 0.000020 m³ sewage
+treatment output stay open. The reconstruction labels the smaller
+quantity as sewage sludge. Both need a confirmed receiving boundary and
+the volume and direct water releases remain unchanged.
+`Zhang et al., manganese inventory reproduced in NRC Canada Table 32 <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
+`Abdelbaky, Appendix A.1, Table C.1, wastewater exchanges <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=183>`_.
 
 An elemental selenium helper would omit oxidation and finishing. A
 public peroxide-route example gives a product yield and a selenium
@@ -28758,9 +28809,12 @@ shown in CLIC version 1.0.1. The separate storage service already
 receives the full modeled captured stream. Switching the cell reference
 or flipping the sign would also credit some or all of the same stream
 for sale. Review the storage recipe without the spurious purchase and
-confirm the revised capture and electricity quantities together. Both
-published exchanges retain their holds while these foreground issues
-are open.
+confirm the revised capture and electricity quantities together. BrightPath
+omits the spurious purchase only for CLIC record 1549, version 1.0.1,
+when the archived storage service is also present at its recorded amount.
+The conversion preserves the quantities for storage, venting and power.
+The separate reuse credit in record 1546 remains blocked pending a
+consistent carbon balance and evidence for the displaced supply.
 `Published CLIC archive, records 1543, 1546 and 1549 <https://zenodo.org/records/24278693>`_,
 `CLIC corn ethanol with carbon capture and reuse <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-with-carbon-capture-and-reuse-system-expansion/>`_,
 `CLIC corn ethanol with carbon capture and storage <https://clic.psi.ch/datasets/ethanol-production-via-fermentation-from-corn-with-carbon-capture-and-storage-system-expansion/>`_,

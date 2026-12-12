@@ -3859,6 +3859,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         1411,
         1412,
         1414,
+        1549,
         1568,
         1569,
         1695,
@@ -3912,7 +3913,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         5032,
     }
     assert {link["consumer_id"] for _, link in reviews} == owner_ids
-    assert len(reviews) == 170
+    assert len(reviews) == 171
     for review, link in reviews:
         owner = link["runtime_owner"]
         source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
@@ -3929,9 +3930,35 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
             "code": owner["code"],
             "exchanges": [exchange],
         }
+        required_exchanges = []
+        if required := link.get("remove_spurious_purchase_when_present"):
+            assert not prepare_clic_foregrounds([dataset], source)
+            storage = {
+                **dict(zip(audit.FIELDS, required["archived_identity"], strict=True)),
+                "type": "technosphere",
+                "amount": required["archived_amount"],
+                "comment": required["archived_comment"],
+            }
+            for changed_purchase in (
+                {**exchange, "amount": -exchange["amount"]},
+                {**exchange, "formula": "mass"},
+                {**exchange, "uncertainty type": 2},
+            ):
+                changed = {**dataset, "exchanges": [changed_purchase, storage]}
+                assert not prepare_clic_foregrounds([changed], source)
+            changed = {**dataset, "exchanges": [exchange, {**storage, "amount": storage["amount"] / 2}]}
+            assert not prepare_clic_foregrounds([changed], source)
+            changed = {**dataset, "exchanges": [exchange, {**storage, "input": ("__clic__", "wrong-owner")}]}
+            assert not prepare_clic_foregrounds([changed], source)
+            linked_storage = {**storage, "input": tuple(required["archived_input_aliases"][0])}
+            linked = {**dataset, "exchanges": [exchange, linked_storage]}
+            assert prepare_clic_foregrounds([linked], source)
+            assert linked["exchanges"] == [linked_storage]
+            required_exchanges = [storage]
+            dataset["exchanges"] = [exchange, *required_exchanges]
         other = {**dataset, "code": "another-dataset"}
-        changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}]}
-        ambiguous = {**dataset, "exchanges": [exchange, exchange.copy()]}
+        changed = {**dataset, "exchanges": [{**exchange, "amount": exchange["amount"] + 1}, *required_exchanges]}
+        ambiguous = {**dataset, "exchanges": [exchange, exchange.copy(), *required_exchanges]}
         assert not prepare_clic_foregrounds([other, changed, ambiguous], source)
         if review.get("restore_treatment_route"):
             wrong_sign = {**dataset, "exchanges": [{**exchange, "amount": -exchange["amount"]}]}
@@ -3965,7 +3992,7 @@ def test_runtime_clic_exchange_reviews_require_exact_owner_and_fixed_demand():
         elif split := link.get("supplier_split"):
             assert [(list(audit._identity(e)), e["amount"]) for e in dataset["exchanges"]] == [tuple(x) for x in split]
         else:
-            assert dataset["exchanges"] == []
+            assert dataset["exchanges"] == required_exchanges
         assert not prepare_clic_foregrounds([dataset], source)
 
 
@@ -4437,6 +4464,19 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 (5032, 7233),
             ]
         ],
+        (1546, 4602, [13], ["carbon retained in distillers grains and corn oil"]),
+        (
+            4978,
+            7179,
+            [1, 2, 3, 4],
+            ["reduction-and-finishing boundary", "sulfate pigment exchange", "chloride pigment exchange", "precursor"],
+        ),
+        (
+            4979,
+            7180,
+            [1, 2, 3, 4],
+            ["reduction-and-finishing boundary", "sulfate pigment exchange", "chloride pigment exchange", "precursor"],
+        ),
         (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
         (
@@ -4491,6 +4531,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4654, 6855, [21, 22], ["solid residues in kilograms", "solid residues in kilograms"]),
         (4675, 6876, [1, 2, 3, 4, 9, 10, 11, 12, 14, 15, 16, 17], ["mutually exclusive"] * 12),
         (4684, 6885, [14], ["whole unbaked electrode paste"]),
+        (
+            4682,
+            6883,
+            [9, 11, 17, 18],
+            ["selenium dioxide", "potassium dichromate", "secondary sedimentation outlet", "sewage treatment outlet"],
+        ),
         (4687, 6888, [15, 17], ["whole unbaked electrode paste", "outgoing silicomanganese slag"]),
         (4727, 6928, [7], ["Calcium–silicon is a tapped and finished alloy"]),
         (4734, 6935, [21], ["excludes nickel from its recommended uses"]),
