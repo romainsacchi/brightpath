@@ -7452,6 +7452,44 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for electric arc furnace dust",
+        "electric arc furnace dust",
+        "RER",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Wulf Table S3 explicitly specifies landfill for dust from unalloyed electric steel. The archived 0.0147 kg per kilogram of coating is already corrected. The migrated European market supplies residual landfill with collection by road, rail and barge. A zinc-recovery kiln changes that treatment, while the native Swiss dust landfill has an unresolved water-release model. Preserve the dust mass and verify a comparable stabilized dust landfill and its collection.",
+      "links": [
+        {
+          "consumer_id": 2041,
+          "consumer_publication": 4847,
+          "exchange_index": 1,
+          "archived_database": null,
+          "archived_amount": -0.0147,
+          "runtime_owner": {
+            "source_version": "3.7",
+            "code": "615f07da8db8000e45a05ed8c43d996d",
+            "identity": [
+              "zinc coating for hydrogen pipeline",
+              "zinc coating for hydrogen pipeline",
+              "RER",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-3c7411fa0d294df6b58371fa0b9ff7f6"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx (Wulf et al., Table S3, unalloyed electric steel dust to landfill)",
+        "https://clic.psi.ch/datasets/zinc-coating-for-hydrogen-pipeline/versions/1.0.1/ (publication 4847 and quantity correction)",
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=676 (Waelz metal recovery boundary)",
+        "https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=79 (Swiss dust landfill, Table 42)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for iron(II) chloride",
         "iron(II) chloride",
         "GLO",

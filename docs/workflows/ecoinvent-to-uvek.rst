@@ -33652,14 +33652,21 @@ zinc-coating supplier questions.
 `Ecoinvent data quality guideline, Tables 10.3 and 10.5 <https://19913970.fs1.hubspotusercontent-na1.net/hubfs/19913970/Knowledge%20Base/Database/Fundamentals/dataqualityguideline_ecoinvent_3_20130506.pdf#page=83>`_.
 
 The remaining zinc-coating blocker is the separate EAF dust treatment.
-Wulf's supplement records 14.7 kg of dust per tonne of coating. The
+Wulf's supplement specifies landfill for 14.7 kg of dust from
+unalloyed electric steel per tonne of coating. The
 latest published CLIC record already retains 0.0147 kg of waste per
 kilogram of coating, so do not apply another quantity correction.
+The exact migrated European market sends the dust to a residual
+landfill and includes road, rail and barge transport. The European
+industrial reference describes Waelz kilns that recover zinc from
+steelmaking dust. Using that route would change the specified disposal
+service and introduce a recovered product.
 The Swiss landfill screen raises both human-toxicity scores by more
 than 150% for the matched background inputs. Converting the demand to
 the Swiss landfill's wet basis does not remove that difference. Keep
-the dust link blocked until a compatible treatment can be supported.
+the dust link blocked until a compatible landfill can be supported.
 `Wulf et al., supplementary Table S3 <https://ars.els-cdn.com/content/image/1-s2.0-S095965261832170X-mmc1.docx>`__,
+`European Commission, non-ferrous metals BREF, section 6.1.2.3 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=676>`_,
 `DECHEMA, independent transcription of the same coating inventory, Table 4 <https://dechema.de/Forschung/Studien%2Bund%2BPositionspapiere/2025%2B16%2BRessourcenverf%C3%BCgbarkeit%2Bf%C3%BCr%2BTHG_neutrales%2BFliegen/_/Raw%20Material%20Demand%20and%20Availability%20for%20Net-Zero%20Aviation.pdf#page=45>`_.
 
 The Mapochs vanadium slag inventory (5017) uses a scoped helper for
