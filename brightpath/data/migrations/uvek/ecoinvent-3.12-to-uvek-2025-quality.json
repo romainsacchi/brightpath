@@ -80589,14 +80589,318 @@
       }
     },
     "bp-1a0b418e54436bb6": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "chemical product",
-      "fingerprint": "11f82f0b1282b452a35d53ecf02ead5695930e6d65cf1941f4a61e4f6c6472f2",
-      "reason": "The source supplies petroleum pitch. The native candidate supplies a dispersant for pitch in paper production, a different material and industrial use. The archived source labels the pitch as a refinery product, but the reviewed foregrounds do not all buy the same material. For six RAWCLIC aluminium anode-paste preparations, the archived amounts reproduce the IAI pitch ingredient column. IAI identifies coal-tar pitch as the carbon binder. A binder-only helper is appropriate for those uses and must not add the separately recorded calcined coke or paste making. The Tasmanian ferro- and silicomanganese workbooks instead assign their refinery pitch proxy to the entire purchased unbaked electrode paste. The primary study reports respectively 10 and 34 kg of electrode paste per tonne of alloy. The smelter's publication documents different supplier paste grades. Do not use neat binder or a baked aluminium anode for that full paste mass. Gao et al. section 2.1.1 and Table 2, corroborated by Argonne Table 19, confirm the titanium row is the bonding agent in titania slag smelting, separate from the petroleum coke reductant. The foreground combines smelting with chlorination. The exact dose is known, but the paper does not identify the bonding agent as petroleum or coal-tar pitch. Evidence: https://doi.org/10.1016/j.jclepro.2017.09.240 | https://publications.anl.gov/anlpubs/2022/12/178670.pdf#page=47. Native coke-plant tar can supply a binder helper's feedstock, but is not finished pitch. ORNL separately quantifies coal-tar distillation material and fuel. EPA and Kedia document aromatic wastewater and managed residues. The native pig-iron wastewater entry is a very dilute municipal model and does not supply equivalent pretreatment or PAH handling. A defensible helper still needs a representative finishing, wastewater and fugitive-emissions balance. Do not mix a different coal-liquefaction emissions inventory into coke-tar distillation. Keep the link blocked pending those checks. Evidence: https://international-aluminium.org/resources/life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 anode-paste pitch ingredient) | https://alustory.international-aluminium.org/primary-production/raw-materials/ (binder identity) | https://doi.org/10.1016/j.jclepro.2012.08.010 (Haque and Norgate Tables 4 and 5) | https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf (Tables 1 and 2, smelter purchases) | https://info.ornl.gov/sites/publications/Files/Pub151996.pdf#page=27 (distillation Table 7 and product split) | https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94005YRY.TXT (section IX, tar refining residues and wastewater) | https://environmentclearance.nic.in/writereaddata/Online/TOR/01_Sep_2017_184018423VXEVK1L9PFR.pdf#page=24 (pp. 18–20, separate tar treatment and reuse).",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for pitch","pitch","RoW","kilogram"],"inventory_sha256": "fa4cd47f3aa4f4816fb408bb1cd0d210f85120b52933aa09acd39c2cff5b2794","metadata_sha256": "c9a389595d9818453663c10c42c1a3a850c0195b743ac9aa310b3ddb8df4c3f3","reference_outputs": [[1.0,true]]
+      "fingerprint": "29f65522e1c723bb60dbfe2da5e12d981c0129f5268e8d55ab24f043d250991c",
+      "reason": "The base paper dispersant cannot supply pitch. Only the six exact aluminium paste purchases are approved here. The two Tasmania furnace inventories buy full unbaked electrode paste. The Chinese titanium binding agent lacks a material specification. Those three recorded purchases remain outside this approval.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.1911613706247058,
+            "comment": null
+          },
+          "fingerprint": "14ac5089891f8f32cb106ad22197bcfe0a8ebfbd6f6503af4aa84af487b12471",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0006",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, South America",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-c06baff24f1649af8fae005cfb4d7713",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, South America",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
         },
-        "target": {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["Pitch despergents, in paper production, at plant","Pitch despergents, in paper production, at plant","RER","kilogram"],"inventory_sha256": "9ded76b232fa2212fee1357abb040f6a8213b380aa63bd723689ae231d7a5aff","metadata_sha256": "92e9fb53b30f44724207d0f3944301923259ead4f9de0bc49d1e60e06d892a47","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.127488176176608,
+            "comment": null
+          },
+          "fingerprint": "14ac5089891f8f32cb106ad22197bcfe0a8ebfbd6f6503af4aa84af487b12471",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0012",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "AU",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-5f9109492dd64a5080483c6fe5d4a870",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "AU",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.1500658557251095,
+            "comment": null
+          },
+          "fingerprint": "14ac5089891f8f32cb106ad22197bcfe0a8ebfbd6f6503af4aa84af487b12471",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0017",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, North America",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-64adac653c824ccfbaabfbe872e76219",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, North America",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.139001714547988,
+            "comment": null
+          },
+          "fingerprint": "14ac5089891f8f32cb106ad22197bcfe0a8ebfbd6f6503af4aa84af487b12471",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0031",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-d1138db6200e4cde8df339f1a3a95080",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Gulf Cooperation Council",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.22526057923888,
+            "comment": null
+          },
+          "fingerprint": "14ac5089891f8f32cb106ad22197bcfe0a8ebfbd6f6503af4aa84af487b12471",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0035",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-81c92f83bc144c739bfa4c1c3de39cfa",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Africa",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.1602864392856772,
+            "comment": null
+          },
+          "fingerprint": "14ac5089891f8f32cb106ad22197bcfe0a8ebfbd6f6503af4aa84af487b12471",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0040",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Asia, without China and GCC",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-d4907cb86ed1418584856b3ba3e0e2c8",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Asia, without China and GCC",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for pitch",
+            "pitch",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "fa4cd47f3aa4f4816fb408bb1cd0d210f85120b52933aa09acd39c2cff5b2794",
+          "metadata_sha256": "c9a389595d9818453663c10c42c1a3a850c0195b743ac9aa310b3ddb8df4c3f3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "Pitch despergents, in paper production, at plant",
+            "Pitch despergents, in paper production, at plant",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "9ded76b232fa2212fee1357abb040f6a8213b380aa63bd723689ae231d7a5aff",
+          "metadata_sha256": "92e9fb53b30f44724207d0f3944301923259ead4f9de0bc49d1e60e06d892a47",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -150032,10 +150336,104 @@
       }
     },
     "bp-3369375e29c19826": {
-      "disposition": "reject",
+      "alternatives_only": true,
+      "confidence": "medium",
+      "disposition": "keep",
       "family": "missing market delivery",
-      "fingerprint": "0d8e8072ee2ff549b9784022c8c8b561a3a4611c51c32c8d3cf75f1f3605feb0",
-      "reason": "The exact source delivers a named naphthalene sulfonic acid, including finished-product freight. Neither the generic organic chemical average nor the already neutralized sodium salt supplies that acid. UVEK 2025 lacks a direct acid or naphthalene supplier but its native Tar, at coke plant can supply the upstream feedstock. The Odisha plant design gives a mixed-product material and utility balance with a naphthalene output, and the EU risk assessment gives naphthalene air and treated water release ranges for the upstream stage. The US EPA identifies commercial acid production, but no public balance was found for utilities and treated releases per kilogram of isolated acid. Gujarat Polysol describes a condensed dispersant, not the acid inventory. Keep the link rejected pending acid-specific energy, waste and release evidence and a defensible delivery assumption. Evidence: https://clic.psi.ch/datasets/sodium-naphthalenesulfonate-production/ | https://www.greentribunal.gov.in/sites/default/files/news_updates/1762923599.pdf#page=118 (Table 3.4 and sections 3.7–3.8) | https://www.ser.nl/api/Mfiles/DownloadFirstDocument?Id=07409f32-d20b-445c-8447-993ce2d7845b (sections 2.1.1 and 3.1.1.1) | https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100VGDR.TXT (section 3.1.3.6) | https://environmentclearance.nic.in/writereaddata/Online/TOR/10_Jan_2017_1851173807570QVBGPrefeasiblilityReportGPCPL.pdf#page=14. Follow-up: Jiulong Table 4.2-2 raw liquor would more than double the caustic needed for the exact sodium-salt foreground because it contains excess sulfuric acid; do not use the raw liquor or move neutralisation into the helper. Melt crystallisation can yield a separate high-purity acid, with UVEK sulfur trioxide as acid-loop makeup. The reported examples lack isolated yield, complete utilities and losses; the available 95 percent tar-derived naphthalene process still needs polishing to the 99 percent feed basis. Evidence: https://patents.google.com/patent/CN112961034A/zh (Examples 1–2); https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3084/site/attach/0/396911c9b26640809b200b69cc98f8a0.pdf#page=101 (Jiulong Table 4.2-2).",
+      "fingerprint": "c1c38b21f013913d672ddca7f49b1ef30a89fd048b688028e502510b42b5ea13",
+      "reason": "The generic organic chemical average does not supply the named acid or its delivery. Only the two exact published reagent exchanges may use the reviewed acid recipe.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Precursors rows 461 to 467)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11_NiSO4_World row 194)",
+            "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3616/documentation (purchased active acid and delivered boundary only)",
+            "https://pubchem.ncbi.nlm.nih.gov/compound/8420 (CAS 120-18-3, pure 2-isomer)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Xinhe production balance, water and fuel split in Tables 4.3-2 to 4.3-3 and Figures 4-3-2 to 4-3-3)",
+            "https://pingluo.gov.cn/xxgk/zdlyxxgk/hjbh/hjyxpj/201906/W020190626610581841559.pdf#page=57 (Pingluo technical-grade feed and staged naphthalene crystallisation)",
+            "https://patents.google.com/patent/CN101372466B/zh (Example 5, beta-isomer yield and gross acid-stage feed)",
+            "https://patentimages.storage.googleapis.com/95/3d/5e/f6f94d9c922e37/CN112961034B.pdf#page=8 (acid melt finishing and separation from mother liquor, independent of synthesis yield)",
+            "https://journal.hep.com.cn/transtju/EN/10.1007/s12209-016-2714-y (separation behavior of the 2-isomer acid and salt)",
+            "https://www.dora.lib4ri.ch/eawag/islandora/object/eawag%3A17353/datastream/PDF/Geisler-2004-Production_of_fine_and_speciality_chemicals-%28published_version%29.pdf#page=6 (Table 2, efficient batch utilities and nitrogen)",
+            "https://webbook.nist.gov/cgi/cbook.cgi?ID=C91203&Mask=E (naphthalene heating and melting duties, engineering basis)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3084/site/attach/0/396911c9b26640809b200b69cc98f8a0.pdf#page=117 (Jiulong Table 4.2-7, sulfonation release proxy)",
+            "https://www.ser.nl/api/Mfiles/DownloadFirstDocument?Id=07409f32-d20b-445c-8447-993ce2d7845b#page=35 (naphthalene release benchmarks)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (within-region default lorry and rail freight component distances)"
+          ],
+          "exchange_match": {
+            "amount": 0.904526105464338,
+            "comment": "Source 0.Precursors!A462; published amount 0.904526105464 kilogram. Mapping disposition: exact. Exact ecoinvent 3.12 metadata match."
+          },
+          "fingerprint": "0fbae297e688ce0a4d020e04d7e58d1a5a503f35f8c470145f55dcbec7deb2d2",
+          "foregrounds": [
+            {
+              "code": "28c54ebd9c7c58f1a2d568153d9971be",
+              "identity": [
+                "sodium naphthalenesulfonate production",
+                "sodium naphthalenesulfonate",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-6d933366d86b4229969728b04a787531",
+              "identity": [
+                "sodium naphthalenesulfonate production",
+                "sodium naphthalenesulfonate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply one active kilogram of the exact 2-isomer. The BAT4EVER sodium-salt recipe buys the acid before its own neutralisation, and the RAWCLIC nickel-sulfate record books the same named purchase. A Chinese coal-tar distillation design supplies industrial naphthalene. Share common tar and utilities by saleable product mass and account for the two naphthalene heaters separately. Exclude the dedicated pitch heater from the shared fuel. Add staged polishing from 95% to 99% on a contained-naphthalene basis. Model the published sulfur trioxide route and its reported 91% yield, with a conservative 97% product recovery through finishing. Charge gross reagent quantities without taking credit for the reported internal recovery. Residual mineral acid is neutralised with lime and the mineral solid uses a native gypsum landfill service. The separated organic purge goes to hazardous incineration. Polishing and waste quantities are engineering estimates. Acid heat, electricity and nitrogen use a published benchmark for efficient batch chemical production. The Jiulong release factors proxy the acid step and the European risk assessment supplies the tar-stage naphthalene releases. The wastewater treatment and disposal models represent their service only. A regional truck, rail and barge scenario adds delivery of the assayed acid. The geography, waste balance, utilities, and freight are representative assumptions. The active acid excludes naphthol production and sodium-salt neutralisation, and the two reviewed quantities stay as published.",
+          "recipe_id": "clic-naphthalene-2-sulfonic-acid-delivered"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/12724733 (BAT4EVER 0.Precursors rows 461 to 467)",
+            "https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11_NiSO4_World row 194)",
+            "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3616/documentation (purchased active acid and delivered boundary only)",
+            "https://pubchem.ncbi.nlm.nih.gov/compound/8420 (CAS 120-18-3, pure 2-isomer)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Xinhe production balance, water and fuel split in Tables 4.3-2 to 4.3-3 and Figures 4-3-2 to 4-3-3)",
+            "https://pingluo.gov.cn/xxgk/zdlyxxgk/hjbh/hjyxpj/201906/W020190626610581841559.pdf#page=57 (Pingluo technical-grade feed and staged naphthalene crystallisation)",
+            "https://patents.google.com/patent/CN101372466B/zh (Example 5, beta-isomer yield and gross acid-stage feed)",
+            "https://patentimages.storage.googleapis.com/95/3d/5e/f6f94d9c922e37/CN112961034B.pdf#page=8 (acid melt finishing and separation from mother liquor, independent of synthesis yield)",
+            "https://journal.hep.com.cn/transtju/EN/10.1007/s12209-016-2714-y (separation behavior of the 2-isomer acid and salt)",
+            "https://www.dora.lib4ri.ch/eawag/islandora/object/eawag%3A17353/datastream/PDF/Geisler-2004-Production_of_fine_and_speciality_chemicals-%28published_version%29.pdf#page=6 (Table 2, efficient batch utilities and nitrogen)",
+            "https://webbook.nist.gov/cgi/cbook.cgi?ID=C91203&Mask=E (naphthalene heating and melting duties, engineering basis)",
+            "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3084/site/attach/0/396911c9b26640809b200b69cc98f8a0.pdf#page=117 (Jiulong Table 4.2-7, sulfonation release proxy)",
+            "https://www.ser.nl/api/Mfiles/DownloadFirstDocument?Id=07409f32-d20b-445c-8447-993ce2d7845b#page=35 (naphthalene release benchmarks)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (within-region default lorry and rail freight component distances)"
+          ],
+          "exchange_match": {
+            "amount": 6.398690860743138e-05,
+            "comment": null
+          },
+          "fingerprint": "0fbae297e688ce0a4d020e04d7e58d1a5a503f35f8c470145f55dcbec7deb2d2",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0412",
+              "identity": [
+                "nickel sulfate production, multiproduct hydrometallurgical route",
+                "nickel sulfate",
+                "GLO",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-06a9048589af4c5698654d1c9d19e97b",
+              "identity": [
+                "nickel sulfate production, multiproduct hydrometallurgical route",
+                "nickel sulfate",
+                "GLO",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply one active kilogram of the exact 2-isomer. The BAT4EVER sodium-salt recipe buys the acid before its own neutralisation, and the RAWCLIC nickel-sulfate record books the same named purchase. A Chinese coal-tar distillation design supplies industrial naphthalene. Share common tar and utilities by saleable product mass and account for the two naphthalene heaters separately. Exclude the dedicated pitch heater from the shared fuel. Add staged polishing from 95% to 99% on a contained-naphthalene basis. Model the published sulfur trioxide route and its reported 91% yield, with a conservative 97% product recovery through finishing. Charge gross reagent quantities without taking credit for the reported internal recovery. Residual mineral acid is neutralised with lime and the mineral solid uses a native gypsum landfill service. The separated organic purge goes to hazardous incineration. Polishing and waste quantities are engineering estimates. Acid heat, electricity and nitrogen use a published benchmark for efficient batch chemical production. The Jiulong release factors proxy the acid step and the European risk assessment supplies the tar-stage naphthalene releases. The wastewater treatment and disposal models represent their service only. A regional truck, rail and barge scenario adds delivery of the assayed acid. The geography, waste balance, utilities, and freight are representative assumptions. The active acid excludes naphthol production and sodium-salt neutralisation, and the two reviewed quantities stay as published.",
+          "recipe_id": "clic-naphthalene-2-sulfonic-acid-delivered"
+        }
+      ],
       "witnesses": {
         "source": {
           "exchange_counts": {
@@ -186229,18 +186627,122 @@
         "Exact UVEK 2025 reference products, signs and inventory descriptions"
       ],
       "foregrounds": [
-        {"code": "b78f720b6d8222955814e636b57e5c3a","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","CH","kilowatt hour"]
+        {
+          "code": "b78f720b6d8222955814e636b57e5c3a",
+          "identity": [
+            "electricity production, nuclear, evolutionary power reactor (EPR)",
+            "electricity, high voltage",
+            "CH",
+            "kilowatt hour"
+          ]
         },
-        {"code": "cf9dd99d5e120054e43bfa22946c70e8","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","FR","kilowatt hour"]
+        {
+          "code": "cf9dd99d5e120054e43bfa22946c70e8",
+          "identity": [
+            "electricity production, nuclear, evolutionary power reactor (EPR)",
+            "electricity, high voltage",
+            "FR",
+            "kilowatt hour"
+          ]
         },
-        {"code": "4847ee2fe1d74b6c25ab54e02c40075b","identity": ["electricity production, nuclear, evolutionary power reactor (EPR)","electricity, high voltage","RER","kilowatt hour"]
+        {
+          "code": "4847ee2fe1d74b6c25ab54e02c40075b",
+          "identity": [
+            "electricity production, nuclear, evolutionary power reactor (EPR)",
+            "electricity, high voltage",
+            "RER",
+            "kilowatt hour"
+          ]
         }
       ],
-      "reason": "The archived original name specifies refinery bitumen. Restore that material on its recorded mass basis after the later label substituted mastic asphalt. Use the European refinery mix for the shared purchase, whose original name does not specify a refinery country.",
+      "reason": "The archived original name specifies refinery bitumen. Restore that material on its recorded mass basis after the later label substituted mastic asphalt. Use the European refinery mix for the shared purchase, whose original name does not specify a refinery country. The separately listed aluminium purchases use the reviewed coal-tar binder helper.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.15,
+            "comment": null
+          },
+          "fingerprint": "dea2cb0f9daf5274e6d2f8ea8396caa989831129e20bbac61e0ebb05d3d90d76",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0049",
+              "identity": [
+                "green-pressing production",
+                "carbon anode, green-pressed",
+                "CN",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-c67f10e767874072ada7222b4fa520a2",
+              "identity": [
+                "green-pressing production",
+                "carbon anode, green-pressed",
+                "CN",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        }
+      ],
       "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market for mastic asphalt","mastic asphalt","GLO","kilogram"],"inventory_sha256": "05d4e94ace4c2c9e11c891f5e4c2609ec2756ffb6f59ab134d0b1020145785f8","metadata_sha256": "b662525bdf3dfde43f432823ab1d161c243b8a182555e920e1a9f87ac3dadc5e","reference_outputs": [[1.0,true]]
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market for mastic asphalt",
+            "mastic asphalt",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "05d4e94ace4c2c9e11c891f5e4c2609ec2756ffb6f59ab134d0b1020145785f8",
+          "metadata_sha256": "b662525bdf3dfde43f432823ab1d161c243b8a182555e920e1a9f87ac3dadc5e",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         },
-        "target": {"exchange_counts": {"biosphere": 121,"production": 1,"technosphere": 24},"identity": ["Bitumen, at refinery","Bitumen, at refinery","RER","kilogram"],"inventory_sha256": "f8efda93f2bdff8366d4fa1bded4a3226a2d7495cc13fc6ce2112902d09f7368","metadata_sha256": "33129cace2524f35c810e65e86d012e2868df319644d5098b40f376a227ed083","reference_outputs": [[1.0,true]]
+        "target": {
+          "exchange_counts": {
+            "biosphere": 121,
+            "production": 1,
+            "technosphere": 24
+          },
+          "identity": [
+            "Bitumen, at refinery",
+            "Bitumen, at refinery",
+            "RER",
+            "kilogram"
+          ],
+          "inventory_sha256": "f8efda93f2bdff8366d4fa1bded4a3226a2d7495cc13fc6ce2112902d09f7368",
+          "metadata_sha256": "33129cace2524f35c810e65e86d012e2868df319644d5098b40f376a227ed083",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -532959,20 +533461,227 @@
       }
     },
     "bp-c28b1efc879d27f1": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 28},"identity": ["casting, steel, lost-wax","casting, steel, lost-wax","CA-QC","kilogram"],"inventory_sha256": "1270d91425458efd1cc1c8b60a4a55c7e1a129ee973cc658b68096355dcb5b18","metadata_sha256": "e1585b1ef46e95568b1fac9680c0e19610f96256dfd81f8870f8ca0bc97ac2b8","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 28
+          },
+          "identity": [
+            "casting, steel, lost-wax",
+            "casting, steel, lost-wax",
+            "CA-QC",
+            "kilogram"
+          ],
+          "inventory_sha256": "1270d91425458efd1cc1c8b60a4a55c7e1a129ee973cc658b68096355dcb5b18",
+          "metadata_sha256": "e1585b1ef46e95568b1fac9680c0e19610f96256dfd81f8870f8ca0bc97ac2b8",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 65},"identity": ["casting, steel, lost-wax","casting, steel, lost-wax","RoW","kilogram"],"inventory_sha256": "c3b87c9f86adf037b9804f7d4d8ceb1a8e1e15cc0dcbbcb72e35aae3861b23ab","metadata_sha256": "9cbf9a2e6074cd2b0874186b63369934397f88287fcaf7131b5c8ed9e6d15347","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 65
+          },
+          "identity": [
+            "casting, steel, lost-wax",
+            "casting, steel, lost-wax",
+            "RoW",
+            "kilogram"
+          ],
+          "inventory_sha256": "c3b87c9f86adf037b9804f7d4d8ceb1a8e1e15cc0dcbbcb72e35aae3861b23ab",
+          "metadata_sha256": "9cbf9a2e6074cd2b0874186b63369934397f88287fcaf7131b5c8ed9e6d15347",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "market producer mix changes function or boundary",
-      "fingerprint": "7f9d0907190e0a31d6ef61aeae0ac333979a118aa6f4e98f8d778c9b0645b85c",
-      "reason": "The source market buys about 100% of its supply from producers whose specified production this UVEK candidate cannot represent. The source casts steel by the lost-wax process. The target casts brass, a copper–zinc alloy, with a different feedstock and casting inventory.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market for casting, steel, lost-wax","casting, steel, lost-wax","GLO","kilogram"],"inventory_sha256": "d2c98872882d716dc10fa1ad7a7d67a3af2fd946e3453c021271f60846f39d9f","metadata_sha256": "445c58b2d3f2f78fc15e68af7c218708f85cd20fd2fd15bac344d6d3e27b7f25","reference_outputs": [[1.0,true]]
+      "fingerprint": "84e0c6633ae8807591d59f991b25c4d5cfc1c9d733f8c968c1aabb16a82897dc",
+      "reason": "The base brass target supplies a different alloy and casting process. Only the three exact GENESIS fuel-pump exchanges may use the separate lost-wax processing recipe.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/8250228 (GENESIS Base assembled 2030 and 2040 conventional Powerplant or 1. processes row 297 and 2040 GT-bat PP1. processes row 368)",
+            "https://zenodo.org/records/8155003 (GENESIS engineering workbooks, Manufacturing Table D1.5)",
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291, steel bought separately at the same kilograms as casting work)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=43 (Yuhuan steel foundry, Table 3.3-2 inputs and Figure 3.4.2-1 metal balance)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=54 (Yuhuan steel foundry, Figure 3.6.1-1 water, Tables 3.6.2-2 through 3.6.2-5 air and 3.6.4-3 residue data)",
+            "https://www1.eere.energy.gov/manufacturing/resources/metalcasting/pdfs/profile.pdf#page=84 (DOE Table 8-1, investment casting energy on gross melt and shipped product bases)",
+            "https://freeman-japan.co.jp/wp-content/uploads/2021/07/Primcote-Binder-Product-Data-Sheet.pdf (30% solids for a commercial investment casting silica binder)",
+            "https://doc.rero.ch/record/321980/files/11367_2008_Article_BF02979498.pdf (Table 3, furnace liquor, dry solids and silica-to-sodium oxide mass ratio)",
+            "https://www.renrendoc.com/paper/122354939.html (industrial colloidal silica design Table 6-7, concentration and ion-exchange utility estimates)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf (AP-42 Appendix B.2, Category 4 particle size fractions for mechanically generated dust)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf (Tables 1.2 and 1.4, fuel carbon dioxide)"
+          ],
+          "exchange_match": {
+            "amount": 229.4,
+            "comment": "Input to fuel pump manufacture."
+          },
+          "fingerprint": "c73417fb0c87c659fdde7926866349d5e3bf74356333d439e19fb1891c13985b",
+          "foregrounds": [
+            {
+              "code": "050092cf6b7fec5e197342f0aba59e9a",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2030 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2030 technology",
+                "RER",
+                "unit"
+              ]
+            },
+            {
+              "code": "clic-e9040371f84f4a4b979e6dae0e55cb98",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2030 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2030 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The GENESIS fuel pumps buy steel separately and request the lost-wax casting work on the same kilograms. Apply the Yuhuan design per kilogram of shipped steel castings as a representative processing service. Include casting, shell formation and removal, wax patterns, the electricity for melting and internal returns, LPG for shell firing, utility water and foundry releases. Australian zircon concentrate represents zircon sand and flour. German high-alumina refractory supplies a fired aluminosilicate proxy for mullite. Model the aqueous silica binder with 30% solids, UVEK sodium silicate on a dry basis and acid-based ion exchange with representative binder utilities. The waste service proxies municipal polishing after factory pretreatment. The recipe omits dedicated wax-water pretreatment, minor consumables and the composition of binder brine. Waste wax and separated oily residues go to native hazardous incineration. Sellable spent shells, dust and slag leave at the recycling handoff without downstream credits or burdens. No steel, nickel adjustment feed, separate delivery or plant capital is included. An induction-melt stainless reference represents the operations on the specified low-alloy steel, with plant-specific release and energy assumptions. The nickel and manganese releases are reported for that reference process rather than measured for the pumps. Preserve the GENESIS metal, cast mass and recycling rows.",
+          "recipe_id": "clic-steel-lost-wax-fuel-pump-service"
         },
-        "target": {"exchange_counts": {"biosphere": 2,"production": 1,"technosphere": 4},"identity": ["Casting, brass","Casting, brass","CH","kilogram"],"inventory_sha256": "84b611ab6592722d5e886383ce399903848c5cad3ac94e3707c4e8d1354e749b","metadata_sha256": "d2c5a040e30882e14e2531e5b87758a8d3a7b7914ae74361bfff71badf4c31d4","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://zenodo.org/records/8250228 (GENESIS Base assembled 2030 and 2040 conventional Powerplant or 1. processes row 297 and 2040 GT-bat PP1. processes row 368)",
+            "https://zenodo.org/records/8155003 (GENESIS engineering workbooks, Manufacturing Table D1.5)",
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291, steel bought separately at the same kilograms as casting work)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=43 (Yuhuan steel foundry, Table 3.3-2 inputs and Figure 3.4.2-1 metal balance)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=54 (Yuhuan steel foundry, Figure 3.6.1-1 water, Tables 3.6.2-2 through 3.6.2-5 air and 3.6.4-3 residue data)",
+            "https://www1.eere.energy.gov/manufacturing/resources/metalcasting/pdfs/profile.pdf#page=84 (DOE Table 8-1, investment casting energy on gross melt and shipped product bases)",
+            "https://freeman-japan.co.jp/wp-content/uploads/2021/07/Primcote-Binder-Product-Data-Sheet.pdf (30% solids for a commercial investment casting silica binder)",
+            "https://doc.rero.ch/record/321980/files/11367_2008_Article_BF02979498.pdf (Table 3, furnace liquor, dry solids and silica-to-sodium oxide mass ratio)",
+            "https://www.renrendoc.com/paper/122354939.html (industrial colloidal silica design Table 6-7, concentration and ion-exchange utility estimates)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf (AP-42 Appendix B.2, Category 4 particle size fractions for mechanically generated dust)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf (Tables 1.2 and 1.4, fuel carbon dioxide)"
+          ],
+          "exchange_match": {
+            "amount": 241.2383050050465,
+            "comment": "Input to fuel pump manufacture."
+          },
+          "fingerprint": "c73417fb0c87c659fdde7926866349d5e3bf74356333d439e19fb1891c13985b",
+          "foregrounds": [
+            {
+              "code": "c3387060ea8d7ff1915493c647fb3d98",
+              "identity": [
+                "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            },
+            {
+              "code": "clic-75c46533c60b48358c9a7dade84558ba",
+              "identity": [
+                "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The GENESIS fuel pumps buy steel separately and request the lost-wax casting work on the same kilograms. Apply the Yuhuan design per kilogram of shipped steel castings as a representative processing service. Include casting, shell formation and removal, wax patterns, the electricity for melting and internal returns, LPG for shell firing, utility water and foundry releases. Australian zircon concentrate represents zircon sand and flour. German high-alumina refractory supplies a fired aluminosilicate proxy for mullite. Model the aqueous silica binder with 30% solids, UVEK sodium silicate on a dry basis and acid-based ion exchange with representative binder utilities. The waste service proxies municipal polishing after factory pretreatment. The recipe omits dedicated wax-water pretreatment, minor consumables and the composition of binder brine. Waste wax and separated oily residues go to native hazardous incineration. Sellable spent shells, dust and slag leave at the recycling handoff without downstream credits or burdens. No steel, nickel adjustment feed, separate delivery or plant capital is included. An induction-melt stainless reference represents the operations on the specified low-alloy steel, with plant-specific release and energy assumptions. The nickel and manganese releases are reported for that reference process rather than measured for the pumps. Preserve the GENESIS metal, cast mass and recycling rows.",
+          "recipe_id": "clic-steel-lost-wax-fuel-pump-service"
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/8250228 (GENESIS Base assembled 2030 and 2040 conventional Powerplant or 1. processes row 297 and 2040 GT-bat PP1. processes row 368)",
+            "https://zenodo.org/records/8155003 (GENESIS engineering workbooks, Manufacturing Table D1.5)",
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291, steel bought separately at the same kilograms as casting work)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=43 (Yuhuan steel foundry, Table 3.3-2 inputs and Figure 3.4.2-1 metal balance)",
+            "https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=54 (Yuhuan steel foundry, Figure 3.6.1-1 water, Tables 3.6.2-2 through 3.6.2-5 air and 3.6.4-3 residue data)",
+            "https://www1.eere.energy.gov/manufacturing/resources/metalcasting/pdfs/profile.pdf#page=84 (DOE Table 8-1, investment casting energy on gross melt and shipped product bases)",
+            "https://freeman-japan.co.jp/wp-content/uploads/2021/07/Primcote-Binder-Product-Data-Sheet.pdf (30% solids for a commercial investment casting silica binder)",
+            "https://doc.rero.ch/record/321980/files/11367_2008_Article_BF02979498.pdf (Table 3, furnace liquor, dry solids and silica-to-sodium oxide mass ratio)",
+            "https://www.renrendoc.com/paper/122354939.html (industrial colloidal silica design Table 6-7, concentration and ion-exchange utility estimates)",
+            "https://www.epa.gov/sites/default/files/2020-11/documents/appb-2.pdf (AP-42 Appendix B.2, Category 4 particle size fractions for mechanically generated dust)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf (Tables 1.2 and 1.4, fuel carbon dioxide)"
+          ],
+          "exchange_match": {
+            "amount": 229.4,
+            "comment": "Input to fuel pump manufacture."
+          },
+          "fingerprint": "c73417fb0c87c659fdde7926866349d5e3bf74356333d439e19fb1891c13985b",
+          "foregrounds": [
+            {
+              "code": "0e3443feef3b33c892828488ddfb566c",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2040 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            },
+            {
+              "code": "clic-3910eda4992e4a179b50ea67aa8a7a1c",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2040 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "The GENESIS fuel pumps buy steel separately and request the lost-wax casting work on the same kilograms. Apply the Yuhuan design per kilogram of shipped steel castings as a representative processing service. Include casting, shell formation and removal, wax patterns, the electricity for melting and internal returns, LPG for shell firing, utility water and foundry releases. Australian zircon concentrate represents zircon sand and flour. German high-alumina refractory supplies a fired aluminosilicate proxy for mullite. Model the aqueous silica binder with 30% solids, UVEK sodium silicate on a dry basis and acid-based ion exchange with representative binder utilities. The waste service proxies municipal polishing after factory pretreatment. The recipe omits dedicated wax-water pretreatment, minor consumables and the composition of binder brine. Waste wax and separated oily residues go to native hazardous incineration. Sellable spent shells, dust and slag leave at the recycling handoff without downstream credits or burdens. No steel, nickel adjustment feed, separate delivery or plant capital is included. An induction-melt stainless reference represents the operations on the specified low-alloy steel, with plant-specific release and energy assumptions. The nickel and manganese releases are reported for that reference process rather than measured for the pumps. Preserve the GENESIS metal, cast mass and recycling rows.",
+          "recipe_id": "clic-steel-lost-wax-fuel-pump-service"
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market for casting, steel, lost-wax",
+            "casting, steel, lost-wax",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "d2c98872882d716dc10fa1ad7a7d67a3af2fd946e3453c021271f60846f39d9f",
+          "metadata_sha256": "445c58b2d3f2f78fc15e68af7c218708f85cd20fd2fd15bac344d6d3e27b7f25",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "biosphere": 2,
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "Casting, brass",
+            "Casting, brass",
+            "CH",
+            "kilogram"
+          ],
+          "inventory_sha256": "84b611ab6592722d5e886383ce399903848c5cad3ac94e3707c4e8d1354e749b",
+          "metadata_sha256": "d2c5a040e30882e14e2531e5b87758a8d3a7b7914ae74361bfff71badf4c31d4",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },
@@ -586544,7 +587253,6 @@
             "amount": 0.179817713314564,
             "comment": "Mapping disposition: exact. Source provider: market for pitch | pitch | Europe without Switzerland; target ecoinvent 3.12: market for pitch | pitch | Europe without Switzerland."
           },
-          "runtime_foreground_codes": {"clic-273cf92f415c42ffaed6510bdf69b957":"57847abea23c5390963c3470b48b4450"},
           "foregrounds": [
             {
               "code": "57847abea23c5390963c3470b48b4450",
@@ -586557,6 +587265,9 @@
             }
           ],
           "reason": "The original SHIFT6m ink buys 0.1798177133 kg of generic pitch on this exact row. The original regional market buys all its pitch from petroleum refining, before adding finished-product freight. The native refinery supplies the same bulk petroleum-bitumen proxy by kilogram. Preserve the published material mass. Neither dataset is evidence for a particular ink-binder grade. The UVEK dataset uses its own refinery allocation, crude sourcing and water balance. It omits finished pitch freight, at most 3.1% of the source supplier score across 16 screened EF 3.1 indicators. Native water-use scores differ substantially; the approval concerns the product and production boundary, not score equivalence. Keep the separately modelled freight of finished ink unchanged.",
+          "runtime_foreground_codes": {
+            "clic-273cf92f415c42ffaed6510bdf69b957": "57847abea23c5390963c3470b48b4450"
+          },
           "target_witness": {
             "exchange_counts": {
               "biosphere": 121,
@@ -586580,7 +587291,97 @@
           }
         }
       ],
-      "reason": "The migrated European pitch market specifies petroleum bitumen and obtains it from a petroleum refinery. The hard-carbon workbook uses it as the carbon precursor before functionalization and carbonization. Production studies demonstrate the same precursor role for petroleum asphalt. Use the native European refinery bitumen per kilogram and preserve the separate foreground processing and freight. The native inventory uses its own refinery allocation and ends at the gate. Neither inventory specifies a carbon-residue or softening-point grade. The curated CLIC graphite coating step uses the same petroleum pitch dose as the RAWCLIC inventory. Reuse the native refinery supply and keep the archived mass and coating process. The regional market includes delivery, while the native refinery model ends at the plant. The intended high-softening-point specialty grade and actual shipping route are unspecified by the linked background inventory. This exact ink purchase is reviewed separately. The source references supply generic refinery pitch as modelled, not paper dispersant or specified anode-grade coal-tar pitch.",
+      "reason": "The migrated European pitch market specifies petroleum bitumen and obtains it from a petroleum refinery. The hard-carbon workbook uses it as the carbon precursor before functionalization and carbonization. Production studies demonstrate the same precursor role for petroleum asphalt. Use the native European refinery bitumen per kilogram and preserve the separate foreground processing and freight. The native inventory uses its own refinery allocation and ends at the gate. Neither inventory specifies a carbon-residue or softening-point grade. The curated CLIC graphite coating step uses the same petroleum pitch dose as the RAWCLIC inventory. Reuse the native refinery supply and keep the archived mass and coating process. The regional market includes delivery, while the native refinery model ends at the plant. The intended high-softening-point specialty grade and actual shipping route are unspecified by the linked background inventory. This exact ink purchase is reviewed separately. The source references supply generic refinery pitch as modelled, not paper dispersant or specified anode-grade coal-tar pitch. The separately listed aluminium purchases use the reviewed coal-tar binder helper.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.1568604137789443,
+            "comment": null
+          },
+          "fingerprint": "c47fd2fc68fc9072592787432177ad4c5ada6bce4bcd815e31de5a3681b99348",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0022",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, EU27 & EFTA",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-d2bdab066b2745c488393a21144b710a",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        },
+        {
+          "evidence": [
+            "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (IAI regional anode-paste pitch mass)",
+            "https://alustory.international-aluminium.org/primary-production/raw-materials/ (coal-tar binder in aluminium anodes)",
+            "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (anode paste in PR1 through PR8 and PR9_Al_CN row 123)",
+            "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang Figure 1 and section 3, Chinese green pressing binder before baking)",
+            "https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6 (Annex A, pitch and coke supplied separately)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=53 (Table 4.1-1 pitch quality standard YB/T 5194-2003)",
+            "https://ylgf.chinalco.com.cn/xwzx/ywgg/202306/P020230612390568552869.pdf#page=59 (the same pitch standard in a Chinese anode plant)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79 (Tables 4.3-1 to 4.3-3 and Figures 4-3-2 and 4-3-3, mass, water, energy and gas allocation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=86 (Table 4.4-1, disaggregated air releases and section 4.4.2, treated process water recirculation)",
+            "https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=139 (section 5.5.1, hazardous treatment of residues and sludge)",
+            "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=18 (Table 2.3, natural gas combustion factors)",
+            "https://www.iea.org/data-and-statistics/data-tools/unit-converter (energy-unit screening for 36 MJ per standard cubic metre of natural gas)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (regional delivery scenario, road, rail and barge)"
+          ],
+          "exchange_match": {
+            "amount": 0.2567950376313003,
+            "comment": null
+          },
+          "fingerprint": "c47fd2fc68fc9072592787432177ad4c5ada6bce4bcd815e31de5a3681b99348",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0027",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Russia & RER w/o EU27 & EFTA",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-4fd9d415dcf74fcabd96731d6a338b00",
+              "identity": [
+                "anode paste production",
+                "anode paste",
+                "IAI Area, Russia & RER w/o EU27 & EFTA",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Supply finished coal-tar binder for the reviewed aluminium anode-paste and green-pressing recipes. The Xinhe process distils high-temperature coal tar and heat-treats the residue to the cited modified pitch standard. Use 72,573 tonnes per year from the closed material balance, and share common tar, power, reagents and utilities over all saleable products by mass. Allocate the pitch heater and forming releases to pitch and leave the two naphthalene heaters and flaker with their product. Count the recorded gas for the common boiler once, before combustion. Electricity represents the full design including shared services. Model fresh water from the plant balance and treat the cooling-water loop as internal. The plant reuses treated process water, so no raw effluent is discharged to surface water in this scenario. Use the design's separated stack and fugitive releases. Represent the coal-pitch aerosol as fine particulate, and use the reported stack concentration and flow where the benzo[a]pyrene rate conflicts. Tar residues and treatment sludge use a licensed hazardous incineration proxy. Water treatment chemicals and individual wastewater emissions within the plant are not metered. Native supply and representative regional freight for incoming tar and finished pitch do not establish the actual suppliers or logistics. No aggregate, paste mixing or anode baking enters the binder helper. Preserve the published binder masses.",
+          "recipe_id": "clic-coal-tar-pitch-aluminium-anode-binder"
+        }
+      ],
       "witnesses": {
         "source": {
           "exchange_counts": {

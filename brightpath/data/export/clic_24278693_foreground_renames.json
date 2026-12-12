@@ -12031,42 +12031,6 @@
     },
     {
       "archived_identity": [
-        "market for mastic asphalt",
-        "mastic asphalt",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "Yang Figure 1 records an asphalt input at the same dose before green anode formation, and section 3 identifies it as an anode raw material with petroleum coke and metallurgical coke. The archived mastic asphalt is a paving mixture, not the anode binder. Commercial practice uses coal tar pitch, but the study does not establish the fuel origin, distillation grade or softening point of this particular binder. UVEK refinery bitumen is not automatically equivalent. Preserve the reported amount and keep this link blocked pending an evidenced binder supplier.",
-      "links": [
-        {
-          "consumer_id": 4373,
-          "consumer_publication": 6574,
-          "exchange_index": 2,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0049",
-            "identity": [
-              "green-pressing production",
-              "carbon anode, green-pressed",
-              "CN",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.15
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9_Al_CN row 123)",
-        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Figure 1, manufacturing input)",
-        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=4 (section 3, anode raw material)",
-        "https://link.springer.com/article/10.1007/s11837-022-05501-y (industrial anode-binder context)",
-        "https://zenodo.org/records/24278693 (CLIC publication 6574)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for magnesium sulfate",
         "magnesium sulfate",
         "GLO",

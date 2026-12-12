@@ -2128,6 +2128,22 @@ rolling, plating and delivery. Filter assembly stays in the foreground.
 `GENESIS powerplant engineering workbooks, Manufacturing Table D1.7 <https://zenodo.org/records/8155003>`_,
 `Published CLIC archive, records 4268, 4275 and 4291 <https://zenodo.org/records/24278693>`_.
 
+The three GENESIS fuel-pump inventories buy steel separately and record
+229.4, 241.2383 and 229.4 kg of lost-wax casting. One shared helper
+preserves the recorded amounts and supplies the casting work. The
+helper uses a Chinese steel foundry design for wax patterns, ceramic
+shells, melting, firing, water and plant releases. The design uses
+4 kWh of electricity per kilogram of finished castings, above the older
+US industry average. The shell binder and wastewater treatment use
+representative suppliers, and saleable residues leave at the recycling
+handoff. The stainless steel foundry represents the casting steps for
+the specified low-alloy steel, with energy use and emissions that may
+differ at the actual supplier. Approval applies only to the three
+reviewed casting purchases.
+`GENESIS assembled and engineering workbooks <https://zenodo.org/records/8250228>`_,
+`Yuhuan steel foundry assessment, sections 3.3 to 3.6 <https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=29d74a4ed6e74c509b6a3ce1081d3c82.pdf#page=43>`_,
+`US Department of Energy investment casting energy, Table 8-1 <https://www1.eere.energy.gov/manufacturing/resources/metalcasting/pdfs/profile.pdf#page=84>`_.
+
 The two GENESIS battery charging stations use the same copper converter
 for the metal stream from decommissioning power electronics. Both
 workbooks reproduce the positive conversion demand in the CLIC archive.
@@ -11588,101 +11604,32 @@ capture or sale. No water credit is added.
 <https://www.usitc.gov/publications/aa1921/pub1023.pdf#page=24>`_,
 `IPCC, CO₂ from soda ash use <https://www.ipcc-nggip.iges.or.jp/efdb/find_ef.php?ipcc_code=2.A.1&ipcc_level=2>`_.
 
-The sodium naphthalenesulfonate inventory (3839) buys naphthalene sulfonic
-acid as a reagent, not as a generic organic chemical. The workbook's
-0.905 kg acid and 0.174 kg sodium hydroxide per kilogram of salt match
-the active masses for neutralisation. Keep the foreground neutralisation,
-including its separately reported steam and water. The local UVEK
-catalogue has creosote and a different sulfonate surfactant, but no
-matching acid or purified naphthalene supplier. An acid helper would
-need a supported naphthalene supply and an acid production inventory on
-the active-mass basis, including purification and wastewater. Published
-routes that isolate the sodium salt would overlap the existing
-foreground. The generic organic chemical link remains rejected.
+The sodium naphthalenesulfonate inventory (3839) and the RAWCLIC
+nickel sulfate inventory (4736) buy the same named naphthalene sulfonic
+acid. The ecoinvent 3.12 market specifies the pure 2-isomer, CAS
+120-18-3. The sodium-salt workbook's 0.905 kg acid and 0.174 kg sodium
+hydroxide per kilogram of salt match the active masses for neutralisation.
+The helper supplies the acid on that basis and preserves both archived
+doses. The existing neutralisation, steam and water stay in the sodium
+salt foreground.
 `BAT4EVER workbook, 0.Precursors rows 461 to 467 <https://zenodo.org/records/12724733>`_,
-`RIWA, Polar aromatic sulfonates, section 3.2.2 <https://www.riwa-rijn.org/wp-content/uploads/2015/09/084_Polar_aromatic_Sulfonates-2.pdf#page=36>`_.
+`RAWCLIC nickel workbook, PR11 row 194 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`Exact market documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3616/documentation>`_.
 
-The Zhejiang Jiulong plant balance shows why raw sulfonation liquor
-cannot fill this gap. Its reactor outlet is about 72% organic acid
-by mass and carries nearly 0.247 kg of free sulfuric acid per kilogram
-of organic acid. Supplying the published dose on that basis would need
-about 0.182 kg more active caustic soda per kilogram of CLIC product
-to neutralise the free mineral acid. That would more than double the
-published caustic dose. Do not substitute this liquor or change the
-foreground neutralisation.
-`Jiulong environmental assessment, Table 4.2-2 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3084/site/attach/0/396911c9b26640809b200b69cc98f8a0.pdf#page=101>`_.
-
-A published melt-crystallisation example separates the free acid
-before neutralisation. It reports at least 99.5% total naphthalenesulfonic
-acid and at most 0.18% free sulfuric acid in Examples 1 and 2. This
-supports a way to keep the foreground boundary. UVEK has sulfur
-trioxide to represent makeup to the acid recycling loop. The example
-does not give the isolated mass, isomer assay, or utility and purge
-inventories. Its feed is 99% naphthalene. The Xinhe coal-tar plant's
-balance and gas split describe 95% industrial naphthalene, so it can
-screen the upstream step but does not cover the polishing needed
-to match that feed. The gas balance includes the steam boiler.
-Do not add steam as a separate purchased input on top of that fuel.
-
-The UVEK-only sensitivity gives 0.98–1.13 kg CO₂-equivalent per
-kilogram of active acid for the partial supply chain. It compares
-allocating all tar-plant heat across saleable products by mass with
-charging the two distillation heaters to naphthalene in full.
-Those heaters also serve coproduct cuts, so the second case is
-a sensitivity, not a proposed allocation. Both cases divide the
-patent's batch inputs by the maximum theoretical acid output. They
-exclude polishing, actual crystallisation loss and utilities, waste,
-non-combustion releases and delivery. Keep the mapping blocked pending
-evidence for those stages.
-`CN112961034, Examples 1 and 2 <https://patents.google.com/patent/CN112961034A/zh>`_,
-`Xinhe assessment, Table 4.2-2, Tables 4.3-2–3 and Figure 4-3-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79>`_.
-
-The exact cut-off 3.12 market describes a pure 2-isomer, CAS
-120-18-3. A third-party summary instead lists CAS 85-47-2, the
-1-isomer. Do not choose an alpha-acid process on that basis. Neither
-CLIC workbook names an isomer. For a mapping that keeps the published
-supplier's product, screen the beta acid, not the sum of both isomers.
-Jiulong's liquor contains about 98.1% beta acid among the organic
-acids, but 0.252 kg of free sulfuric acid per kilogram of beta acid.
-A historic separate beta route reports a similar free-acid load
-before salt recovery, about 0.24 kg/kg. A later patent gives a
-beta-acid product before neutralisation with HPLC content of 95–97%
-and reported yields of 91–93% in Examples 4–5. It recycles the stripped
-naphthalene and sulfur trioxide. Those figures check product identity
-and yield, but do not give a free-mineral-acid assay, net recycle
-makeup, measured utilities or releases. Do not mix the yield from
-this route with the material balance of the separate melt-crystallisation
-route. Keep the archived amounts and the salt inventory's existing
-neutralisation unchanged.
-`Exact market documentation <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/3616/documentation>`_,
-`Third-party market summary <https://www.climatiq.io/data/emission-factor/cf52dd99-6a06-46ae-b9a1-0e1d5c1750a5>`_,
-`German beta-acid patent DE1167333B, Example 1 <https://patents.google.com/patent/DE1167333B/en>`_,
-`Chinese beta-acid patent CN101372466A, Examples 4–5 <https://patents.google.com/patent/CN101372466A/en>`_,
-`RAWCLIC nickel workbook, PR11 row 194 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_.
-
-The Pingluo plant assessment describes how to polish industrial
-naphthalene by staged crystallisation rather than assuming that the
-95% industrial cut is the finished feed. It gives a refined-grade
-crystallisation specification and describes the use of pumps, cooling
-and remelting, but reports utilities for the integrated site. Its
-downstream sulfonation produces a mixture for 1- and 2-naphthol, not
-an isolated beta acid. Do not allocate all site steam or wastewater
-to the purchased acid.
-
-Separate tonne-scale beta-acid purification examples give product
-mass and purity. The calcium hydroxide example yields 6.30 tonnes of
-active beta acid from 6.52 tonnes if the stated incoming concentration
-is read as active beta acid. That implies about 97% recovery, compared
-with the reported 87.6% stable yield. The publication does not resolve
-the denominator or give the alkali dose, the finished free sulfuric
-acid content, or the amounts and treatment of filter cake and mother
-liquor. The mother liquor can feed a different dispersant process,
-which is not part of either CLIC foreground. Do not assign an avoided
-product credit or merge this result with the acid-recycling patent's
-different process. The replay confirms that this is the only direct
-blocker for records 3839 and 4736. Both doses remain unchanged.
-`Pingluo assessment, sections 3.1.4–3.1.5 and 3.2.1–3.2.2 <https://pingluo.gov.cn/xxgk/zdlyxxgk/hjbh/hjyxpj/201906/W020190626610581841559.pdf#page=72>`__,
-`Tonne-scale beta-acid purification, example 2 <https://patents.google.com/patent/CN112174858A/zh#description>`__.
+The helper uses public plant balances to model coal-tar distillation
+and the published 2-isomer synthesis yield. The raw reaction liquor
+from the Jiulong plant would bring enough excess sulfuric acid to
+more than double the sodium-salt foreground's caustic demand.
+The helper instead represents purified acid. It estimates the energy
+for refining naphthalene and finishing the acid, and includes treatment
+for the separate mineral and organic residues. Regional truck, rail and
+barge distances represent delivery. The energy, waste and freight estimates
+are representative and actual supplier data could change the scores.
+Approval covers the two published purchases.
+`Xinhe coal-tar assessment, tables 4.3-2 to 4.3-3 and figures 4-3-2 to 4-3-3 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf#page=79>`_,
+`Jiulong environmental assessment, table 4.2-2 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3084/site/attach/0/396911c9b26640809b200b69cc98f8a0.pdf#page=101>`_,
+`Beta-acid synthesis yield, CN101372466B example 5 <https://patents.google.com/patent/CN101372466B/zh>`_,
+`Separate melt finishing example, CN112961034B <https://patentimages.storage.googleapis.com/95/3d/5e/f6f94d9c922e37/CN112961034B.pdf#page=8>`_.
 
 For baseline manganese acetate, the workbook labels its proxy manganese
 dioxide and calculates the reagent quantity as manganese hydroxide.
@@ -26121,28 +26068,28 @@ does not specify the binder grade, but China's pre-baked anode
 energy-standard annex identifies coal-tar pitch at this same forming
 stage. A contemporaneous Chinese plant study also describes melted
 coal-tar pitch mixed with calcined coke. The recorded 0.15 kg per
-kilogram of green pressing is consistent with that binder use, not
-with a paving mix. Neither mastic asphalt nor refinery bitumen is
-a verified replacement. Both exact
-exchanges stay blocked, as does the electrolysis exchange that labels
-magnesium fluoride as magnesium sulfate.
+kilogram of green pressing is consistent with that binder use. The
+coal-tar pitch helper supplies this exact purchase. The dust input
+and the electrolysis exchange that labels magnesium fluoride as
+magnesium sulfate still need separate review.
 `RAWCLIC aluminium workbook, PR9_Al_CN rows 113–126 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Yang et al., Figure 1 and section 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`__,
 `Chinese pre-baked anode energy-standard draft, Annex A.1 <https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6>`_,
 `Zhengzhou plant study, anode forming description <https://www.sciencedirect.com/science/article/abs/pii/S1309104219304623>`_,
 `Environment and Climate Change Canada, anode manufacture and aluminium reduction <https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html>`_.
 
-The same eight anode-paste inventories also buy pitch at the rates in
-the regional aluminium survey. Commercial anode binder is coal tar pitch
-made by distillation. The native coke-plant tar can supply the feedstock.
+The eight regional anode-paste inventories buy coal-tar binder pitch
+at the rates in the aluminium survey. They share the same helper with
+the Chinese green-pressing purchase. The helper covers the production
+and delivery of finished pitch. The published masses and the separate
+calcined coke and paste preparation inputs stay in each foreground.
 Denmark's Nyborg inventory identifies anode pitch and the other products
 of distillation, and reports emissions and total site output for the
 same years. The 2022 permit identifies solvent from the plant's own
 distillation as a process fuel and gives rated heater capacities. The
 municipal wastewater review gives measured process-water volumes and
-pollutant concentrations. A pitch supplier still needs a defensible
-product yield, consumption of the process fuels and purchased electricity,
-and a way to assign the site's wastewater and other releases to pitch.
+pollutant concentrations. The Danish data describe a different plant
+and serve as a comparison for the Chinese supplier model.
 `International Aluminium Institute, 2019 life-cycle inventory, regional product sheets <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `Edwards et al., Alouette smelter anode binder supply <https://link.springer.com/article/10.1007/s11837-022-05501-y>`_,
 `Danish Centre for Environment and Energy, industrial inventory section 4.6 <https://envs.au.dk/fileadmin/envs/Emission_inventories/Reporting_sectors/IPPU_sector_report.pdf>`_,
@@ -26161,8 +26108,15 @@ make at most 43,200 tonnes of steam during the stated 7,200 operating
 hours, below the 66,000 tonnes in the utility table. The product plan
 also lists 73,503 tonnes of pitch, about 1.3% above the material balance.
 The water diagram uses recycled process water for pitch cooling. The
-steam balance and the separation of pitch-specific and joint burdens
-still need reconciliation.
+helper uses the material-balance pitch output and the reported fuel
+input. It shares the common plant inputs across saleable products by
+mass and assigns the pitch heater and forming releases to pitch. It
+uses the two naphthalene heaters only for the naphthalene product. The
+model covers reported utilities and uses hazardous incineration for
+sludge and residues. Shared treatment chemistry and any salt purge
+are unquantified. Regional freight distances represent both incoming
+tar and delivered pitch. The design does not identify the individual
+foregrounds' suppliers.
 `Xinhe coal-tar distillation assessment, Tables 4.1-1 and 4.3-1 to 4.3-3, Figures 4-3-2 and 4-3-3 and section 4.4.1.1 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf>`_.
 
 The separate Zhanjiang design documents the finishing stage. It takes

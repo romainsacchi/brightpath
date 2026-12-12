@@ -4630,7 +4630,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4101, 6302, [47], ["strontium carbonate"]),
         (4242, 6443, [209], ["elemental strontium basis"]),
         (4370, 6571, [3], ["magnesium fluoride"]),
-        (4373, 6574, [2, 3], ["anode binder", "supply of recovered material"]),
+        (4373, 6574, [3], ["supply of recovered material"]),
         (4477, 6678, [5, 6, 7], ["gelatin", "thiourea", "barium sulfate"]),
         (4556, 6757, [12], ["calcium sludge from graphite acid purification"]),
         (
