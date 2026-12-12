@@ -4361,27 +4361,28 @@ def test_shandong_domestic_waste_keeps_its_mass_at_sanitary_landfill(code, amoun
     assert converted["amount"] == -waste["amount"]
 
 
-def test_nickel_scrap_anode_keeps_lime_and_municipal_waste_separate():
+def test_nickel_scrap_anode_keeps_lime_and_waste_treatments_separate():
     decisions = audit.load_uvek_quality_review()["decisions"]
     expected = {}
-    purchases = []
-    for key, name, product, amount in (
-        ("bp-aaad45c466e08242", "market for lime, packed", "lime, packed", 0.05533),
-        ("bp-64d27d9b41870b7d", "market for municipal solid waste", "municipal solid waste", -0.01627),
+    exchanges = []
+    for key, product, unit, amount in (
+        ("bp-aaad45c466e08242", "lime, packed", "kilogram", 0.05533),
+        ("bp-64d27d9b41870b7d", "municipal solid waste", "kilogram", -0.01627),
+        ("bp-3c10f9aaee8ffe42", "wastewater, average", "cubic meter", -0.00053),
     ):
         (match,) = [
             r for r in decisions[key]["native_alternative"] if r["foregrounds"][0]["code"] == "rawclic-reviewed-0407"
         ]
         owner = match["foregrounds"][0]
         assert match["exchange_match"]["amount"] == amount
-        source_identity = (name, product, "RoW", "kilogram")
-        purchases.append(
+        source_identity = (f"market for {product}", product, "RoW", unit)
+        exchanges.append(
             {**dict(zip(audit.FIELDS, source_identity, strict=True)), "type": "technosphere", "amount": amount}
         )
         expected[tuple(match["target_witness"]["identity"])] = abs(amount)
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
     raw = [
-        {**identity, "code": owner["code"], "exchanges": [{**identity, "amount": 1, "type": "production"}, *purchases]}
+        {**identity, "code": owner["code"], "exchanges": [{**identity, "amount": 1, "type": "production"}, *exchanges]}
     ]
     source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
     result = audit.execute_background_migration(

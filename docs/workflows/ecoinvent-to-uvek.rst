@@ -13177,10 +13177,32 @@ The study separates ordinary municipal waste from industrial hazardous
 waste and wastewater, and includes domestic-waste landfill in its
 model. Reuse the native Swiss sanitary landfill for that exact mixed
 waste mass, with no claim about the recycling plant's location or its
-actual receiver. The wastewater and hazardous waste remain unresolved.
+actual receiver.
+
+Table S6 also gives 0.53 tonnes of wastewater for treatment per tonne
+of anode plate, separate from direct water emissions. It covers scrap
+re-melting and casting before electrolytic refining. At a comparable
+Zhejiang scrap-melting plant, cooling water recirculates and the
+municipal plant treats separate wastewater after pretreatment. Reuse
+the native Swiss class 2 service as a medium-confidence proxy for
+the recorded 0.53 litres of treatment per kilogram of plate. It keeps
+that volume as positive treatment demand. The original plant's
+wastewater composition, pretreatment, receiver and water return are
+unspecified. In the 16-indicator comparison with matched positive
+background inputs, freshwater ecotoxicity changes by 1.6% and each of
+the other indicators changes by less than 1%. This comparison excludes
+direct emissions and the other wastes.
+
+Bai et al. give 160 kg of industrial hazardous waste per tonne of anode
+plate without a waste composition or treatment assigned to that row.
+The Zhejiang permit distinguishes external slag recovery from baghouse
+dust, most of which returns to the furnace. In 2021 the plant sent
+3 tonnes of surplus dust to a licensed handler and did not specify
+the handler's final treatment. This comparison cannot identify the
+archived waste or substantiate its underground-disposal link.
 `Bai et al., primary nickel inventories, including Table S6 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479722005229-mmc1.docx>`_,
 `RAWCLIC nickel workbook, PR6_Ni_CN_GFEM, PR7_Ni_CN_LEM and PR10_Ni_CN_Recycling <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
-`Zhejiang nickel-scrap plant assessment, Tables 4.3-1 and 4.3-6 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3024/site/attach/0/b8cf8aa5b40f476bb8cb4d7c98fc7184.pdf>`_.
+`Zhejiang nickel-scrap plant assessment, Tables 3.1-14, 3.1-16, 4.3-1 and 4.3-6 and Figure 3.1-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3024/site/attach/0/b8cf8aa5b40f476bb8cb4d7c98fc7184.pdf>`_.
 
 The Gansu GFEM and LEM nickel inventories (4721 and 4722) each
 carry two distinct packed-lime purchases. Bai et al. report one in
