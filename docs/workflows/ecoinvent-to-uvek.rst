@@ -25692,16 +25692,12 @@ and the separate ferromanganese slag input.
 `Bell Bay FY20 and FY21 waste registers, Table 8 in both reports <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=23>`_.
 `Bell Bay closure plan, section 9.1.7 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=30>`_.
 
-The two furnace exchanges labelled as pitch remain blocked. They
-represent unbaked Söderberg electrode paste, not just its binder. TEMCO's
-plant report records a 75% anthracite and 25% coal-tar blend for FY19,
-while its earlier furnace trials distinguish paste grades and suppliers.
-The later blend identifies the material but does not establish the exact
-historical recipe. UVEK 2025 has no matching calcined anthracite or
-coal-tar binder supply. Anthracite combustion and lithium-ion electrode
-paste are not substitutes. A helper needs defensible upstream inputs for
-the unbaked paste, without adding the electrode baking already performed
-inside the alloy furnace.
+The two Bell Bay furnace exchanges labelled as pitch buy unbaked
+Söderberg electrode paste. They use one helper at their recorded doses
+of 0.010 kg and 0.034 kg. It represents the 75% calcined anthracite and
+25% coal-tar binder blend in TEMCO's FY19 report. The earlier furnace
+trials record several supplier grades, so the composition represents
+the purchase. Baking stays in the consuming alloy furnace.
 `TEMCO FY19 environment report, Table 2 <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=7>`_,
 `TEMCO furnace trials, Table 2 and paste selection <https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf#page=3>`_,
 `European Commission non-ferrous metals BREF, Figure 8.7 and accompanying text <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=847>`_.
@@ -25730,6 +25726,52 @@ per kg or use the observed feed mass loss as a carbon loss.
 `Quintão et al., industrial calciner data, section 2.1 <https://doi.org/10.3389/fceng.2025.1695423>`_,
 `Norwegian regulator, Fiskaa inspection, observation 2 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=2011&companyID=6262&documentID=16441&documentType=K&epslanguage=no#page=3>`_.
 
+Fiskaa's public returns for 2019–2023 pair 68,860 tonnes of site fossil
+CO₂ with 374,914 tonnes of mixed calcined carbon output. If all reported
+site CO₂ were assigned to calcining, that would give 0.138 kg of CO₂ per
+kilogram of the Bell Bay paste blend. This is a check on the scale of
+direct emissions. The site totals include petrol coke and other plant
+operations. Applying the published calciner's electricity use to the
+same years leaves 0.28–0.39 kWh of site power per kilogram of reported
+paste for mixing and all other shared duties combined.
+`Norwegian Environment Agency, Fiskaa fossil CO₂, electricity and production tables <https://www.norskeutslipp.no/no/Diverse/Virksomhet/?CompanyID=6262>`_.
+
+Aberpergwm in Wales is a documented anthracite supplier to Elkem. The
+Welsh greenhouse gas inventory reports 7,884 tonnes of methane from
+active underground mining in 2023. The Coal Authority reports 80,031
+tonnes of output from the one underground site in Neath Port Talbot
+that year. Dividing those figures gives about 98.5 kg of methane per
+tonne of reported coal output, about seven times the direct methane in
+the UVEK Western Europe hard-coal mine inventory. This is a screening
+ratio. The reporting basis for sold and washed coal and the historic
+Bell Bay supplier mix still need to be established before assigning a
+mine-specific value to the paste.
+`Energybuild interview on supplying Elkem <https://www.inkl.com/news/energybuild-on-a-less-carbon-intensive-future-for-its-welsh-coal>`_,
+`Welsh greenhouse gas inventory, category 1B1ai1 and Appendix 2 <https://naei.energysecurity.gov.uk/reports/greenhouse-gas-inventories-england-scotland-wales-northern-ireland-1990-2023>`_,
+`Coal Authority quarterly production returns, section 3.2 <https://www.gov.uk/government/statistics/coal-mining-production-and-manpower-returns-statistics-2023>`_.
+
+Statistics Norway recorded 512,000 tonnes of anthracite imports
+between 2004 and 2010. Russia accounted for 55% by mass, the United
+Kingdom for 18%, China for 12% and Belgium for 9%. These shares provide
+a historical supply scenario for a Norwegian paste producer. The
+reported trade origins do not identify Elkem's purchases or the mines
+behind those shipments.
+`Statistics Norway, table 08801, import quantity for commodity 27011100 <https://www.ssb.no/en/statbank/table/08801>`_.
+
+The helper uses those trade weights with native UVEK regional coal
+mining and washing inventories. It uses 0.947 kg of unburned anthracite
+as calciner feed, 1.12 kWh of Norwegian electricity for calcining
+and shared site duties, and the Fiskaa annual releases. It models
+sea freight to Tasmania at 21,550 km. The 68–73 °C soft binder uses a
+South African commercial plant balance. Its common distillation inputs
+are shared by output mass, with energy, water, and releases estimated
+from the Bohai distillation stage. The pitch is supplied in the
+Northern European scenario. The shorter-term variation in mine methane
+and pooled site data limit this mapping to medium confidence and to the
+two reviewed purchases.
+`Mokoena, coal-tar distillation, section 3.1 and Table 8-20 <https://wiredspace.wits.ac.za/server/api/core/bitstreams/912629dc-1e2d-4eea-ba4b-965d6d0aa5ff/content#page=113>`_,
+`Representative sea routes <https://github.com/genthalili/searoute-py>`_.
+
 Elkem's Shizuishan plant report provides a separate commercial check on
 paste manufacture. Its specified mix contains 59.85% electrically
 calcined coal, 19.65% pitch, 9% petroleum coke and 11.5% anode scrap.
@@ -25747,9 +25789,8 @@ the measurement table. The measured maximum is 0.00000230 kg per
 hour, about 83 times lower. At the report's assumed 7,200 operating
 hours the measured maximum would give 0.017 kg per year for this one
 stack, compared with 1.37 kg using the limit. Neither estimate covers
-the separate pitch tank or fugitive emissions. The CLIC audit and
-Premise now flag the two exact paste purchases with their documented
-material scope.
+the separate pitch tank or fugitive emissions. The helper instead
+uses the Fiskaa site reports for the paste production releases.
 `Elkem Shizuishan acceptance report, Tables 3-4, 3-5, 9-1 and 9-6 and section 9.2 <https://19562085.s21i.faiusr.com/61/ABUIABA9GAAg6NeAjgYo4bazzQc.pdf#page=19>`_.
 
 For the separate coal-tar binder stage, Danish reporting for the Nyborg
@@ -26118,6 +26159,22 @@ are unquantified. Regional freight distances represent both incoming
 tar and delivered pitch. The design does not identify the individual
 foregrounds' suppliers.
 `Xinhe coal-tar distillation assessment, Tables 4.1-1 and 4.3-1 to 4.3-3, Figures 4-3-2 and 4-3-3 and section 4.4.1.1 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf>`_.
+
+The Chinese titanium sponge inventory (4974) buys 0.279 kg of pitch for
+titania slag production and lists petroleum coke separately. Chinese
+furnace references specify medium-temperature coal-tar pitch for making
+ilmenite briquettes, with a tested softening point of 81.5 °C. A Henan
+plant makes the corresponding 80–90 °C grade. The helper uses its
+distillation balance and leaves briquetting and smelting in the
+foreground. It shares distillation burdens by coproduct mass before
+the separate pitch-modification stage. It uses the material-flow
+diagram's 12,740 tonnes of wash oil to reconcile the mass balance.
+Steam, water treatment energy and freight use representative supplies.
+The design sends treated water to cooling-water reuse. Approval
+covers only the archived purchase at its recorded amount and comment.
+`Gao et al., titanium sponge inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Chinese ilmenite briquetting examples, CN104911344A, Table 3 <https://patents.google.com/patent/CN104911344A/zh>`_,
+`Bohai plant assessment, Tables 2-31 and 2-60 and Figures 2-10 to 2-12 <https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=144>`_.
 
 The separate Zhanjiang design documents the finishing stage. It takes
 1.535 kg of soft coal-tar pitch per kilogram of finished pitch and
