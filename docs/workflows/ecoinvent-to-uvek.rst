@@ -26068,28 +26068,28 @@ does not specify the binder grade, but China's pre-baked anode
 energy-standard annex identifies coal-tar pitch at this same forming
 stage. A contemporaneous Chinese plant study also describes melted
 coal-tar pitch mixed with calcined coke. The recorded 0.15 kg per
-kilogram of green pressing is consistent with that binder use, not
-with a paving mix. Neither mastic asphalt nor refinery bitumen is
-a verified replacement. Both exact
-exchanges stay blocked, as does the electrolysis exchange that labels
-magnesium fluoride as magnesium sulfate.
+kilogram of green pressing is consistent with that binder use. The
+coal-tar pitch helper supplies this exact purchase. The dust input
+and the electrolysis exchange that labels magnesium fluoride as
+magnesium sulfate still need separate review.
 `RAWCLIC aluminium workbook, PR9_Al_CN rows 113–126 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Yang et al., Figure 1 and section 3 <https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3>`__,
 `Chinese pre-baked anode energy-standard draft, Annex A.1 <https://www.cnis.ac.cn/bydt/bzyjzq/gbyjzq/202112/P020211216595671480309.pdf#page=6>`_,
 `Zhengzhou plant study, anode forming description <https://www.sciencedirect.com/science/article/abs/pii/S1309104219304623>`_,
 `Environment and Climate Change Canada, anode manufacture and aluminium reduction <https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-reduce-emissions-pm2-5-aluminium/chapter-2.html>`_.
 
-The same eight anode-paste inventories also buy pitch at the rates in
-the regional aluminium survey. Commercial anode binder is coal tar pitch
-made by distillation. The native coke-plant tar can supply the feedstock.
+The eight regional anode-paste inventories buy coal-tar binder pitch
+at the rates in the aluminium survey. They share the same helper with
+the Chinese green-pressing purchase. The helper covers the production
+and delivery of finished pitch. The published masses and the separate
+calcined coke and paste preparation inputs stay in each foreground.
 Denmark's Nyborg inventory identifies anode pitch and the other products
 of distillation, and reports emissions and total site output for the
 same years. The 2022 permit identifies solvent from the plant's own
 distillation as a process fuel and gives rated heater capacities. The
 municipal wastewater review gives measured process-water volumes and
-pollutant concentrations. A pitch supplier still needs a defensible
-product yield, consumption of the process fuels and purchased electricity,
-and a way to assign the site's wastewater and other releases to pitch.
+pollutant concentrations. The Danish data describe a different plant
+and serve as a comparison for the Chinese supplier model.
 `International Aluminium Institute, 2019 life-cycle inventory, regional product sheets <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `Edwards et al., Alouette smelter anode binder supply <https://link.springer.com/article/10.1007/s11837-022-05501-y>`_,
 `Danish Centre for Environment and Energy, industrial inventory section 4.6 <https://envs.au.dk/fileadmin/envs/Emission_inventories/Reporting_sectors/IPPU_sector_report.pdf>`_,
@@ -26108,8 +26108,15 @@ make at most 43,200 tonnes of steam during the stated 7,200 operating
 hours, below the 66,000 tonnes in the utility table. The product plan
 also lists 73,503 tonnes of pitch, about 1.3% above the material balance.
 The water diagram uses recycled process water for pitch cooling. The
-steam balance and the separation of pitch-specific and joint burdens
-still need reconciliation.
+helper uses the material-balance pitch output and the reported fuel
+input. It shares the common plant inputs across saleable products by
+mass and assigns the pitch heater and forming releases to pitch. It
+uses the two naphthalene heaters only for the naphthalene product. The
+model covers reported utilities and uses hazardous incineration for
+sludge and residues. Shared treatment chemistry and any salt purge
+are unquantified. Regional freight distances represent both incoming
+tar and delivered pitch. The design does not identify the individual
+foregrounds' suppliers.
 `Xinhe coal-tar distillation assessment, Tables 4.1-1 and 4.3-1 to 4.3-3, Figures 4-3-2 and 4-3-3 and section 4.4.1.1 <https://sthjt.xinjiang.gov.cn/xjepd/hjyxpjsl/201906/01cbbd5ca7b34d60b473b6c1e3be616c/files/%E6%96%B0%E5%92%8C%E7%AB%AD%E6%99%BA%E8%BE%BE%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B815%E4%B8%87%E5%90%A8%E5%B9%B4%E7%85%A4%E7%84%A6%E6%B2%B9%E6%B7%B1%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE.pdf>`_.
 
 The separate Zhanjiang design documents the finishing stage. It takes
