@@ -80594,7 +80594,7 @@
       "disposition": "keep",
       "family": "chemical product",
       "fingerprint": "29f65522e1c723bb60dbfe2da5e12d981c0129f5268e8d55ab24f043d250991c",
-      "reason": "The paper dispersant cannot supply pitch. The six reviewed aluminium paste purchases use modified coal-tar binder. The exact Chinese titanium slag purchase uses medium-temperature coal-tar pitch. The two Tasmanian furnaces buy complete unbaked electrode paste and remain outside this approval.",
+      "reason": "The paper dispersant cannot supply pitch. The exact aluminium purchases use modified coal-tar binder. The Chinese titanium slag purchase uses medium-temperature coal-tar pitch. The two Tasmanian purchases use the complete unbaked electrode paste recipe. Each approval retains its own purchase scope.",
       "recipe_alternative": [
         {
           "evidence": [
@@ -80905,6 +80905,108 @@
           ],
           "reason": "Supply unmodified medium-temperature coal-tar pitch for the exact CLIC titanium sponge purchase at the slag preparation stage. The archived source specifies pitch separately from petroleum coke. Chinese ilmenite briquetting documentation specifies medium-temperature coal pitch with an 81.5 C example. Bohai produces the corresponding commercial grade at 80 to 90 C. The plant is a representative supplier. Preserve the 0.279 kg purchase and leave coke, briquetting, smelting and downstream stages with the foreground. Model the mass balance in Figure 2-10, using 12,740 tonnes of wash oil in the figure to close the balance. Share pretreatment and distillation burdens across their coproducts by mass, including the medium-temperature pitch diverted to modification. Exclude the modification reactors' gas and direct steam. Use the design's coke-oven-gas energy and IPCC combustion factors, and allocate the controlled stack releases by their corresponding uncontrolled loads. Include fugitive releases as allocated shared estimates when the report groups stages. Steam, electricity and freight use representative supplies. Count circulation-water makeup and the energy to treat process and cooling water for reuse. The hydraulic design is used to size treatment. Its reported flow differs from the annual mass balance. Treatment reagents and sludge yields are not metered here. Distillation residue and used heat-transfer oil stay in on-site recovery and carry no avoided-product credit. The design does not identify the buying furnace or its actual transport routes.",
           "recipe_id": "clic-medium-temperature-coal-tar-pitch"
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.1016/j.jclepro.2012.08.010 (Haque and Norgate, Tables 4 and 5)",
+            "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR2 row 23 and PR3 row 24)",
+            "https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=7 (TEMCO FY19 Table 2, 75:25 blend)",
+            "https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf#page=4 (TEMCO paste grades and properties)",
+            "https://www.mrt.tas.gov.au/mrtdoc/dominfo/download/AR1988_89/AR1988_89.pdf#page=28 (Norwegian ready-made paste imports)",
+            "https://www.eims.co.za/wp-content/uploads/2025/Public/1733/AppE.pdf#page=39 (independent check of paste materials in Tables 3-1–3-3)",
+            "https://niva.brage.unit.no/niva-xmlui/bitstream/handle/11250/212862/5042_200dpi.pdf?isAllowed=y&sequence=2#page=87 (Fiskaa production and water circuits)",
+            "https://www.norskeutslipp.no/no/Diverse/Virksomhet/?CompanyID=6262 (2019–2023 Fiskaa releases, electricity and output tables)",
+            "https://doi.org/10.3389/fceng.2025.1695423 (section 2.1, anthracite calciner feed, product and power)",
+            "https://19562085.s21i.faiusr.com/61/ABUIABA9GAAg6NeAjgYo4bazzQc.pdf#page=19 (Table 3-6, cooling-water make-up and blowdown)",
+            "https://www.ssb.no/en/statbank/table/08801 (2004–2010 average mass share of Norwegian imports of anthracite, HS 27011100)",
+            "https://naei.energysecurity.gov.uk/reports/greenhouse-gas-inventories-england-scotland-wales-northern-ireland-1990-2023 (modern Welsh mine methane sensitivity, 1B1ai1)",
+            "https://wiredspace.wits.ac.za/server/api/core/bitstreams/912629dc-1e2d-4eea-ba4b-965d6d0aa5ff/content#page=50 (commercial distillation setup, grades and separate flash step)",
+            "https://wiredspace.wits.ac.za/server/api/core/bitstreams/912629dc-1e2d-4eea-ba4b-965d6d0aa5ff/content#page=94 (Table 8-4, observed binder grade)",
+            "https://wiredspace.wits.ac.za/server/api/core/bitstreams/912629dc-1e2d-4eea-ba4b-965d6d0aa5ff/content#page=113 (Table 8-20, soft pitch and coproducts)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=144 (Figures 2-10 to 2-12 and Table 2-60, distillation utilities analogue)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=165 (Tables 2-74–2-77, refining releases)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=173 (Table 2-78 and sections 2.6.2 and 6.2, analogue wastewater treatment)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (generic inland freight distances)",
+            "https://github.com/genthalili/searoute-py (port-to-port distance scenarios)"
+          ],
+          "exchange_match": {
+            "amount": 0.01,
+            "comment": null
+          },
+          "fingerprint": "4aef6a8f7ea0dc8a51e8a8dbb17b9a428e812d02057339f9576bdd19f424cc7d",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0360",
+              "identity": [
+                "mining, concentration, production and refining of ferromanganese",
+                "ferromanganese",
+                "AU",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-6e79b1095e1c4bfba03351ee8bc44977",
+              "identity": [
+                "mining, concentration, production and refining of ferromanganese",
+                "ferromanganese",
+                "AU",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Provide one kilogram of unbaked Söderberg electrode paste delivered to Bell Bay for the two exact archived purchases. The blend uses 0.75 kg electrically calcined anthracite and 0.25 kg soft coal-tar pitch. The later public Bell Bay blend and the documented softening-point range represent the purchase because recipes and suppliers varied over time. No electrode baking or smelting enters this model. Use Fiskaa as the Norway production analogue and the industrial calciner material yield and energy from Quintão et al. Average the remaining Fiskaa site electricity across reported paste output after subtracting calciner power. This includes other shared finishing duties. Spread reported site carbon dioxide, methane, oxides and dust over calcined output and the annual benzo[a]pyrene releases over paste output. These annual figures include other products and stand in for allocated stages. Use fine particles as an upper-impact proxy for reported dust and the Shizuishan cooling make-up less discharge as an evaporative water proxy. The mine inputs use native unburned UVEK hard coal by region to model mining and washing. Norwegian anthracite trade shares for 2004–2010 stand in for the historical mix. Country of import origin may differ from mine origin. In particular the modern Aberpergwm methane ratio is substantially above the generic UVEK European mine factor, and the historical UK mine mix is unknown. The South African commercial 68–73 C binder balance supplies soft pitch and oils. Allocate the common distillation and recovery burdens by product mass. Use Bohai distillation fuel, power, steam, water and controlled emissions as representative utilities. The Bohai pitch modification stage is outside the soft binder model. Electricity and water supplies for the distillation proxy represent European delivery. Marine benzo[a]pyrene uses the native generic water category. Transport uses historical anthracite import weights and representative port routes, with the soft binder supplied from Northern Europe. The original inventories account for other material freight separately. Keep the recorded paste amounts and leave the furnace operations to the foreground.",
+          "recipe_id": "clic-soderberg-electrode-paste-bell-bay"
+        },
+        {
+          "evidence": [
+            "https://doi.org/10.1016/j.jclepro.2012.08.010 (Haque and Norgate, Tables 4 and 5)",
+            "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR2 row 23 and PR3 row 24)",
+            "https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=7 (TEMCO FY19 Table 2, 75:25 blend)",
+            "https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf#page=4 (TEMCO paste grades and properties)",
+            "https://www.mrt.tas.gov.au/mrtdoc/dominfo/download/AR1988_89/AR1988_89.pdf#page=28 (Norwegian ready-made paste imports)",
+            "https://www.eims.co.za/wp-content/uploads/2025/Public/1733/AppE.pdf#page=39 (independent check of paste materials in Tables 3-1–3-3)",
+            "https://niva.brage.unit.no/niva-xmlui/bitstream/handle/11250/212862/5042_200dpi.pdf?isAllowed=y&sequence=2#page=87 (Fiskaa production and water circuits)",
+            "https://www.norskeutslipp.no/no/Diverse/Virksomhet/?CompanyID=6262 (2019–2023 Fiskaa releases, electricity and output tables)",
+            "https://doi.org/10.3389/fceng.2025.1695423 (section 2.1, anthracite calciner feed, product and power)",
+            "https://19562085.s21i.faiusr.com/61/ABUIABA9GAAg6NeAjgYo4bazzQc.pdf#page=19 (Table 3-6, cooling-water make-up and blowdown)",
+            "https://www.ssb.no/en/statbank/table/08801 (2004–2010 average mass share of Norwegian imports of anthracite, HS 27011100)",
+            "https://naei.energysecurity.gov.uk/reports/greenhouse-gas-inventories-england-scotland-wales-northern-ireland-1990-2023 (modern Welsh mine methane sensitivity, 1B1ai1)",
+            "https://wiredspace.wits.ac.za/server/api/core/bitstreams/912629dc-1e2d-4eea-ba4b-965d6d0aa5ff/content#page=50 (commercial distillation setup, grades and separate flash step)",
+            "https://wiredspace.wits.ac.za/server/api/core/bitstreams/912629dc-1e2d-4eea-ba4b-965d6d0aa5ff/content#page=94 (Table 8-4, observed binder grade)",
+            "https://wiredspace.wits.ac.za/server/api/core/bitstreams/912629dc-1e2d-4eea-ba4b-965d6d0aa5ff/content#page=113 (Table 8-20, soft pitch and coproducts)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=144 (Figures 2-10 to 2-12 and Table 2-60, distillation utilities analogue)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=165 (Tables 2-74–2-77, refining releases)",
+            "https://qxb-img-osscache.qixin.com/qianlima/2022%E5%B9%B47%E6%9C%8813%E6%97%A5%E6%8B%9F%E5%8F%97%E7%90%86%E7%9A%84%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E5%85%AC%E7%A4%BA%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%29-%E6%B2%B3%E5%8D%97%E5%8D%9A%E6%B5%B7%E5%8C%96%E5%B7%A5%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%84%A6%E6%B2%B9%E5%8A%A0%E5%B7%A5%E6%89%A9%E8%83%BD%E6%8A%80%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E9%80%81%E5%AE%A1%E7%89%88%EF%BC%89.pdf#page=173 (Table 2-78 and sections 2.6.2 and 6.2, analogue wastewater treatment)",
+            "https://eplca.jrc.ec.europa.eu/permalink/PEF_method.pdf#page=58 (generic inland freight distances)",
+            "https://github.com/genthalili/searoute-py (port-to-port distance scenarios)"
+          ],
+          "exchange_match": {
+            "amount": 0.034,
+            "comment": null
+          },
+          "fingerprint": "4aef6a8f7ea0dc8a51e8a8dbb17b9a428e812d02057339f9576bdd19f424cc7d",
+          "foregrounds": [
+            {
+              "code": "rawclic-reviewed-0363",
+              "identity": [
+                "mining, concentration, production and refining of silicomanganese",
+                "silicomanganese",
+                "AU",
+                "kilogram"
+              ]
+            },
+            {
+              "code": "clic-6184846d83ad4f6fa31c23554186283e",
+              "identity": [
+                "mining, concentration, production and refining of silicomanganese",
+                "silicomanganese",
+                "AU",
+                "kilogram"
+              ]
+            }
+          ],
+          "reason": "Provide one kilogram of unbaked Söderberg electrode paste delivered to Bell Bay for the two exact archived purchases. The blend uses 0.75 kg electrically calcined anthracite and 0.25 kg soft coal-tar pitch. The later public Bell Bay blend and the documented softening-point range represent the purchase because recipes and suppliers varied over time. No electrode baking or smelting enters this model. Use Fiskaa as the Norway production analogue and the industrial calciner material yield and energy from Quintão et al. Average the remaining Fiskaa site electricity across reported paste output after subtracting calciner power. This includes other shared finishing duties. Spread reported site carbon dioxide, methane, oxides and dust over calcined output and the annual benzo[a]pyrene releases over paste output. These annual figures include other products and stand in for allocated stages. Use fine particles as an upper-impact proxy for reported dust and the Shizuishan cooling make-up less discharge as an evaporative water proxy. The mine inputs use native unburned UVEK hard coal by region to model mining and washing. Norwegian anthracite trade shares for 2004–2010 stand in for the historical mix. Country of import origin may differ from mine origin. In particular the modern Aberpergwm methane ratio is substantially above the generic UVEK European mine factor, and the historical UK mine mix is unknown. The South African commercial 68–73 C binder balance supplies soft pitch and oils. Allocate the common distillation and recovery burdens by product mass. Use Bohai distillation fuel, power, steam, water and controlled emissions as representative utilities. The Bohai pitch modification stage is outside the soft binder model. Electricity and water supplies for the distillation proxy represent European delivery. Marine benzo[a]pyrene uses the native generic water category. Transport uses historical anthracite import weights and representative port routes, with the soft binder supplied from Northern Europe. The original inventories account for other material freight separately. Keep the recorded paste amounts and leave the furnace operations to the foreground.",
+          "recipe_id": "clic-soderberg-electrode-paste-bell-bay"
         }
       ],
       "witnesses": {

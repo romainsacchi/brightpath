@@ -7642,6 +7642,44 @@ def test_titanium_sponge_pitch_matches_the_archived_purchase():
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
 
 
+def test_bell_bay_furnaces_share_the_unbaked_paste_helper():
+    rule_id = "bp-1a0b418e54436bb6"
+    recipe_id = "clic-soderberg-electrode-paste-bell-bay"
+    decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]
+    approvals = [
+        entry for entry in uvek_quality.reviewed_recipe_alternatives(decision) if entry["recipe_id"] == recipe_id
+    ]
+    assert {entry["exchange_match"]["amount"] for entry in approvals} == {0.010, 0.034}
+    data = []
+    for approval in approvals:
+        owner = approval["foregrounds"][0]
+        identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
+        production = {**identity, "type": "production", "amount": 1}
+        purchase = {**rule(rule_id)["source"], "type": "technosphere", **approval["exchange_match"]}
+        data.append({**identity, "code": owner["code"], "exchanges": [production, purchase]})
+    source = BackgroundContext(
+        TechnosphereProfile("ecoinvent", "3.10", "cutoff"), BiosphereProfile("ecoinvent", "3.10")
+    )
+    doc = InventoryDocument(data=data, context=InventoryContext(FormatProfile("brightway_excel"), source))
+    provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
+
+    result = execute_background_migration(doc, TARGET, provider, policy)
+
+    assert result.succeeded, result.report.to_json()
+    converted = {item["code"]: item for item in result.value.data}
+    (helper_code,) = converted.keys() - {item["code"] for item in data}
+    helper = converted[helper_code]
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    for item in data:
+        link = converted[item["code"]]["exchanges"][1]
+        assert link["amount"] == item["exchanges"][1]["amount"] and link["input"][1] == helper_code
+    production, purchase = data[0]["exchanges"]
+    changed = {**data[0], "exchanges": [production, {**purchase, "amount": purchase["amount"] * 2}]}
+    blocked = execute_background_migration(doc.replace(data=[changed]), TARGET, provider, policy)
+    assert not blocked.succeeded
+    assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in blocked.report.issues)
+
+
 def test_genesis_fuel_pumps_share_casting_without_buying_more_steel():
     rule_id = "bp-c28b1efc879d27f1"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rule_id]

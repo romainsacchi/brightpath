@@ -25692,16 +25692,12 @@ and the separate ferromanganese slag input.
 `Bell Bay FY20 and FY21 waste registers, Table 8 in both reports <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=23>`_.
 `Bell Bay closure plan, section 9.1.7 <https://epa.tas.gov.au/Documents/EPA%20RTI%20030%20-%20Part%20A.pdf#page=30>`_.
 
-The two furnace exchanges labelled as pitch remain blocked. They
-represent unbaked Söderberg electrode paste, not just its binder. TEMCO's
-plant report records a 75% anthracite and 25% coal-tar blend for FY19,
-while its earlier furnace trials distinguish paste grades and suppliers.
-The later blend identifies the material but does not establish the exact
-historical recipe. UVEK 2025 has no matching calcined anthracite or
-coal-tar binder supply. Anthracite combustion and lithium-ion electrode
-paste are not substitutes. A helper needs defensible upstream inputs for
-the unbaked paste, without adding the electrode baking already performed
-inside the alloy furnace.
+The two Bell Bay furnace exchanges labelled as pitch buy unbaked
+Söderberg electrode paste. They use one helper at their recorded doses
+of 0.010 kg and 0.034 kg. It represents the 75% calcined anthracite and
+25% coal-tar binder blend in TEMCO's FY19 report. The earlier furnace
+trials record several supplier grades, so the composition represents
+the purchase. Baking stays in the consuming alloy furnace.
 `TEMCO FY19 environment report, Table 2 <https://epa.tas.gov.au/Documents/EPA%20RTI%20009%20-%20TEMCO%20AERs.pdf#page=7>`_,
 `TEMCO furnace trials, Table 2 and paste selection <https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf#page=3>`_,
 `European Commission non-ferrous metals BREF, Figure 8.7 and accompanying text <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=847>`_.
@@ -25762,6 +25758,20 @@ reported trade origins do not identify Elkem's purchases or the mines
 behind those shipments.
 `Statistics Norway, table 08801, import quantity for commodity 27011100 <https://www.ssb.no/en/statbank/table/08801>`_.
 
+The helper uses those trade weights with native UVEK regional coal
+mining and washing inventories. It uses 0.947 kg of unburned anthracite
+as calciner feed, 1.12 kWh of Norwegian electricity for calcining
+and shared site duties, and the Fiskaa annual releases. It models
+sea freight to Tasmania at 21,550 km. The 68–73 °C soft binder uses a
+South African commercial plant balance. Its common distillation inputs
+are shared by output mass, with energy, water, and releases estimated
+from the Bohai distillation stage. The pitch is supplied in the
+Northern European scenario. The shorter-term variation in mine methane
+and pooled site data limit this mapping to medium confidence and to the
+two reviewed purchases.
+`Mokoena, coal-tar distillation, section 3.1 and Table 8-20 <https://wiredspace.wits.ac.za/server/api/core/bitstreams/912629dc-1e2d-4eea-ba4b-965d6d0aa5ff/content#page=113>`_,
+`Representative sea routes <https://github.com/genthalili/searoute-py>`_.
+
 Elkem's Shizuishan plant report provides a separate commercial check on
 paste manufacture. Its specified mix contains 59.85% electrically
 calcined coal, 19.65% pitch, 9% petroleum coke and 11.5% anode scrap.
@@ -25779,9 +25789,8 @@ the measurement table. The measured maximum is 0.00000230 kg per
 hour, about 83 times lower. At the report's assumed 7,200 operating
 hours the measured maximum would give 0.017 kg per year for this one
 stack, compared with 1.37 kg using the limit. Neither estimate covers
-the separate pitch tank or fugitive emissions. The CLIC audit and
-Premise now flag the two exact paste purchases with their documented
-material scope.
+the separate pitch tank or fugitive emissions. The helper instead
+uses the Fiskaa site reports for the paste production releases.
 `Elkem Shizuishan acceptance report, Tables 3-4, 3-5, 9-1 and 9-6 and section 9.2 <https://19562085.s21i.faiusr.com/61/ABUIABA9GAAg6NeAjgYo4bazzQc.pdf#page=19>`_.
 
 For the separate coal-tar binder stage, Danish reporting for the Nyborg

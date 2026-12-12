@@ -8257,59 +8257,6 @@
     },
     {
       "archived_identity": [
-        "market for pitch",
-        "pitch",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The published Bell Bay inventory counts whole unbaked electrode paste. Raw coal tar, finished binder alone and baked electrodes each have a different system boundary. Keep the archived purchase and use a supplier that covers calcined aggregate, finished binder and paste manufacture before baking in the alloy furnace.",
-      "evidence": [
-        "https://www.sciencedirect.com/science/article/pii/S0959652612004179 (Haque and Norgate, Tables 4 and 5, whole electrode-paste demand)",
-        "https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx (PR2 row 23 and PR3 row 24)",
-        "https://www.pyro.co.za/InfaconIX/510-Wilkinson.pdf (Bell Bay electrode paste, Table 2)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4684,
-          "consumer_publication": 6885,
-          "exchange_index": 14,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.01,
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0360",
-            "identity": [
-              "mining, concentration, production and refining of ferromanganese",
-              "ferromanganese",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        },
-        {
-          "consumer_id": 4687,
-          "consumer_publication": 6888,
-          "exchange_index": 15,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": 0.034,
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0363",
-            "identity": [
-              "mining, concentration, production and refining of silicomanganese",
-              "silicomanganese",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
         "market for chemical, organic",
         "chemical, organic",
         "GLO",
