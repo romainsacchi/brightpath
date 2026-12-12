@@ -4439,6 +4439,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ],
         (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
+        (
+            4537,
+            6738,
+            [5, 9, 10],
+            ["organic load carried by domestic wastewater", "wastewater-treatment coagulant", "ore-to-concentrate"],
+        ),
         (4541, 6742, [10], ["Confirm the exact stage"]),
         (4925, 7126, [10], ["Confirm the exact stage"]),
         (4940, 7141, [10], ["Confirm the exact stage"]),
@@ -4591,11 +4597,12 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4194, 4276, 4511, 4591, 4597, 4625, 4727, 5003}:
+    if consumer_id in {4194, 4276, 4511, 4537, 4591, 4597, 4625, 4727, 5003}:
         alias = {
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
             4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
+            4537: "clic-1db805fcd1be4336a0b3bf918858255d",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
             4597: "clic-d5daeb8663774702a594340aaf9d306a",
             4625: "clic-c4720fc09bbc450a9b6e963cbfbb99fa",
@@ -4603,8 +4610,14 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
             5003: "clic-97d66fba461a422d8e7cd0e5ef9009d8",
         }[consumer_id]
         runtime = {**data[0], "code": alias}
-        assert len(reviewed_clic_exchange_blockers([runtime], source)) == len(rows)
-        for exchange in exchanges:
+        alias_exchanges = [
+            exchange
+            for exchange, (_, _, link) in zip(exchanges, rows, strict=True)
+            if alias in link.get("runtime_code_aliases", ())
+        ]
+        assert len(alias_exchanges) == (1 if consumer_id == 4537 else len(rows))
+        assert len(reviewed_clic_exchange_blockers([runtime], source)) == len(alias_exchanges)
+        for exchange in alias_exchanges:
             for changed in ({**exchange, "amount": exchange["amount"] / 2}, {**exchange, "comment": "Revised basis"}):
                 assert not reviewed_clic_exchange_blockers([{**data[0], "exchanges": [changed]}], source)
     if consumer_id == 4591:

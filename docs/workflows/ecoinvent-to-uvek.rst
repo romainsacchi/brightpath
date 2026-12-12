@@ -20089,14 +20089,34 @@ native Swiss supplier models dry, ground limestone as a technical calcium
 carbonate proxy at the plant gate. The study does not specify a purity,
 particle size, packaging or a particular supplier. The correction does not
 add casting emissions or replace the separately recorded sodium borate.
-That borate purchase remains blocked. The native US plant-gate inventory
-does not represent delivery to Colombia, while the ecoinvent global
-market includes substantial ocean freight. The study does not identify
-the purchased borate grade or the delivery route.
-Colombian import data distinguish anhydrous and hydrated borax and list
-several suppliers. They do not identify what this mine bought.
+The borate purchase is about 75 kg per kg of gold. Cano's thesis
+identifies borax for casting. In 2016 Colombia imported about 8,210
+tonnes of hydrated borax, mainly from the US and Turkey, and 16.5 tonnes
+of anhydrous borax. The comparison supports a hydrated borax supply
+scenario while leaving the mine's grade and origin unverified.
+
+The native US sodium borates inventory covers extraction and crushing.
+Adding freight alone would still leave out refining of the casting flux.
+The separate native anhydrous powder has a different product basis.
+The Turkish Court of Accounts reports 1.66 kg of steam, 0.09133 kWh of
+electricity and about 2.64 kg of crushed ore per kg of pentahydrate at
+Kırka Penta-I in 2016. The line takes crushed ore directly, so adding
+concentration as a separate stage would count processing twice.
+A published inventory models a different route through concentrate and
+reports 5 kg of steam per kg of pentahydrate. Its table and supporting
+calculation disagree on the ore required per kg of concentrate. The
+reports still give no line-specific fresh-water balance. The audit and
+Premise keep the exchange open pending a defensible model for refining
+and delivery.
 `RAWCLIC alluvial gold workbook, PR9 reagent and casting rows <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
-`Cano-Londoño et al., alluvial inventory in Table 1 and section 2.2 <https://doi.org/10.1007/s11367-023-02141-5>`_.
+`Cano-Londoño et al., alluvial inventory in Table 1 and section 2.2 <https://doi.org/10.1007/s11367-023-02141-5>`_,
+`Cano, thesis section 1.3.3 and Table 1-2 <https://redcol.minciencias.gov.co/Record/UNACIONAL2_54b164e1cc986638ed392ee3160386e0>`_,
+`World Bank WITS, Colombia 2016 hydrated borax <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2016/tradeflow/Imports/partner/ALL/product/284019>`_,
+`World Bank WITS, Colombia 2016 anhydrous borax <https://wits.worldbank.org/trade/comtrade/en/country/COL/year/2016/tradeflow/Imports/partner/ALL/product/284011>`_,
+`Legacy borates inventory, Figure 16.1, extraction and crushing <https://db.ecoinvent.org/reports/08_Chemicals.pdf>`_,
+`Türkbay et al., Table S2 and calculations g–k <https://www.mdpi.com/article/10.3390/su14031787/s1>`_,
+`Turkish Court of Accounts, 2016 Eti Maden report, Table 24 <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=122>`_,
+`Turkish Court of Accounts, Kırka shared water and steam system <https://siyasalparadigmalar.org/wp-content/uploads/2021/08/ETI-MADEN-2016.pdf#page=138>`_,
 `KFN, dry ground calcium carbonate technical data <https://www.kfn.ch/fileadmin/Dateiliste/7_Downloads/Technische_Merkblaetter/nekafill15_E.pdf>`_.
 
 The study uses propane for drying and ferrous-mineral separation. Its
