@@ -16896,7 +16896,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Renzulli et al. report a combined flux and lime charge in each Taranto process. The full charge for each step is recorded against packed lime in RAWCLIC. The source figures do not break down the mixture. Establish the flux composition for each step before replacing the full amount with a single lime product. The sinter's separately reported limestone and hydrated lime remain distinct.",
+      "basis": "Renzulli et al. report a combined flux and lime charge in each Taranto process. RAWCLIC assigns each charge to packed lime. The operator's 2006 and 2007 totals place lime at about 13% of limestone plus lime fed to sintering across the whole stage. This does not identify the composition of the combined row after the separately recorded limestone and hydrated lime. The site technical report identifies on-site natural-gas-fired quicklime production, mostly for steelmaking, and slaking for sintering. Steelworks specifications list both calcined fluxes and raw dolomitic limestone without their quantities in the converter charge. Confirm the split within each archived charge before selecting UVEK suppliers.",
       "links": [
         {
           "consumer_id": 4597,
@@ -16939,7 +16939,10 @@
       ],
       "evidence": [
         "https://doi.org/10.3390/su8080719 (Renzulli et al., Figures 3–5)",
-        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, rows 11, 43 and 74)"
+        "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, rows 11 and 74)",
+        "https://va.mite.gov.it/File/Documento/260508#page=1 (ILVA permit filing, sinter charge quantities in 2006 and 2007)",
+        "https://va.mite.gov.it/File/Documento/260003 (ILVA permit filing, production process description, sintering and limestone and lime production)",
+        "https://va.mite.gov.it/File/Documento/260544#page=8 (ILVA permit filing, chemical specifications of steelmaking fluxes)"
       ]
     },
     {

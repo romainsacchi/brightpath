@@ -21221,10 +21221,31 @@ iron. At that dose, the difference between using all limestone and all
 dolomite is below 0.41% of the contribution of the recorded Italian
 electricity input in each of the 16 EF 3.1 indicators. The two end points
 are a sensitivity check, and the furnace emissions stay as reported.
-The sinter and steel converter charges remain open.
 `Renzulli et al., Figure 4 <https://www.mdpi.com/2071-1050/8/8/719>`_,
 `ILVA safety report, pp. 17 and 43 <https://cartografia.sit.puglia.it/DOC/RIR/06_RAPPORTI%20DI%20SICUREZZA/TARANTO/ILVA/relazione_generale.pdf#page=43>`_,
 `RAWCLIC iron workbook, PR6_Steel_IT row 43 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+
+The sinter plant's 2006 and 2007 operating records put lime at about
+13% of total limestone plus lime fed to sintering. Applying that
+overall share to the study would require counting its separately
+reported limestone and hydrated lime as part of the total. It leaves
+the minerals in the combined 42.6 g charge per kilogram of sinter
+unidentified. The plant's technical report documents on-site
+natural-gas-fired quicklime production, with most sent to steelmaking
+and some slaked for sintering. The steelmaking specifications list
+calcined fluxes and raw dolomitic limestone without reporting their
+shares of the 70.2 g charge per kilogram of steel.
+
+Putting either entire charge through the existing native crushed
+limestone or packed quicklime supplier gives a climate-score spread
+of about 50 g CO₂-equivalent per kg of sinter and 82 g per kg of steel.
+These two supply scenarios show the effect of the missing split.
+Both archived exchanges stay open for the actual flux proportions
+and the boundary of the on-site lime kilns.
+`ILVA sinter charge quantities for 2006–2007, Appendix B-1 <https://va.mite.gov.it/File/Documento/260508#page=1>`_,
+`ILVA process description, sintering and limestone and lime production <https://va.mite.gov.it/File/Documento/260003>`_,
+`ILVA steelmaking flux specifications, GEN-1 p. 8 <https://va.mite.gov.it/File/Documento/260544#page=8>`_,
+`Renzulli et al., Figures 3 and 5 <https://doi.org/10.3390/su8080719>`_.
 
 In the Taranto pig iron inventory (4598), the amount recorded as refinery
 sludge matches the blast furnace's dust and sludge output. The study
