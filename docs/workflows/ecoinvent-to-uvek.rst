@@ -25246,6 +25246,20 @@ and the node-specific fluorinated-gas releases and abatement.
 `REEL methodology, section 2.6.4.9 <https://reellci.com/REEL%20LCI%20Methodology%20Report%20v1.0.pdf#page=33>`_,
 `TSMC 2021 TCFD report, 2020 fleet performance <https://esg.tsmc.com/en-US/file/public/2021-TCFDReport-e.pdf#page=22>`_.
 
+One imec model compares conventional and EUV 7 nm process flows
+under the same assumptions. Its charts give approximately 1,125
+and 1,070 kWh of electricity per wafer, respectively. Modelled direct
+greenhouse-gas emissions are about 92 and 69 kg CO₂ equivalent per
+wafer with the same abatement method. The implied differences at the
+two archived areas combined are about 1.4 kWh and 0.6 kg CO₂ equivalent
+per GPU, scaling by the area of a 300 mm wafer before any additional
+yield adjustment. This is a process-route sensitivity, with no credit
+or burden from changes in grid mix, materials or wafer losses. It
+shows that similar electricity demand can coexist with different
+process emissions. A helper still needs gas-specific releases and a
+yield basis that accounts for the workbook's explicit loss row once.
+`imec, environmental footprint of logic technologies, slides 22–23 <https://www.semi.org/sites/semi.org/files/2022-11/07%20Cedric%20Rolin.pdf#page=22>`_.
+
 Twelve more A100 metal purchases retain the workbook's kilograms after
 its original loss adjustments. Four metallic zinc rows reuse European
 primary zinc at regional storage. Four lithium metal rows use native
