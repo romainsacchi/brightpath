@@ -14307,45 +14307,6 @@
     },
     {
       "archived_identity": [
-        "treatment of metal scrap, mixed, for recycling, unsorted, sorting",
-        "iron scrap, sorted, pressed",
-        "Europe without Switzerland",
-        "kilogram"
-      ],
-      "archived_amount": 0.0002,
-      "archived_amount_sign": 1,
-      "basis": "The original table reports non-aluminium metal scrap leaving for recycling, not a purchase of prepared iron scrap. The archived positive row reverses the direction and narrows the unspecified waste composition. Do not add scrap production, an avoided production credit, or a disposal service. The recyclable output needs a reviewed handoff at its recorded mass.",
-      "links": [
-        {
-          "consumer_id": 4382,
-          "consumer_publication": 6583,
-          "runtime_owner": {
-            "identity": [
-              "aluminium ingot production and refining",
-              "aluminium, ingot",
-              "IAI Area, EU27 & EFTA",
-              "kilogram"
-            ],
-            "code": "rawclic-reviewed-0058",
-            "source_version": "3.10"
-          },
-          "exchange_index": 14,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_comment": null,
-          "runtime_code_aliases": [
-            "clic-17d09fa090ec4035b4bf7bfba0cf5d9b"
-          ]
-        }
-      ],
-      "evidence": [
-        "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf (Table 8-2, 2015 scrap remelting; section 8.8.2)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR12_Al_EUR_Recycling, row 33)",
-        "https://zenodo.org/records/24278693 (CLIC 4382, publication 6583, exchange 14)",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details, row 104 identifies the source study)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for dross from Al electrolysis",
         "dross from Al electrolysis",
         "RER",
@@ -19569,6 +19530,46 @@
     }
   ],
   "reviewed_supplier_intent_notes": [
+    {
+      "archived_identity": [
+        "treatment of metal scrap, mixed, for recycling, unsorted, sorting",
+        "iron scrap, sorted, pressed",
+        "Europe without Switzerland",
+        "kilogram"
+      ],
+      "archived_amount": 0.0002,
+      "archived_amount_sign": 1,
+      "basis": "European Aluminium Table 8-2 reports 0.2 kg of non-aluminium scrap leaving for recycling per tonne of ingot. Section 8.8.2 models remelting gate to gate and explicitly includes the separate dross recycling. Restore the non-aluminium scrap handoff at 0.0002 kg per kg of ingot instead of charging for prepared scrap. The native UVEK steel and iron recycling reference is an empty cut-off service. Use it only to record the exported scrap mass. It does not characterize the scrap as ferrous or add external sorting, transport, remelting, disposal or avoided metal production. The report gives no non-aluminium scrap composition or receiving plant.",
+      "links": [
+        {
+          "consumer_id": 4382,
+          "consumer_publication": 6583,
+          "runtime_owner": {
+            "identity": [
+              "aluminium ingot production and refining",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "code": "rawclic-reviewed-0058",
+            "source_version": "3.10"
+          },
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-17d09fa090ec4035b4bf7bfba0cf5d9b"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://european-aluminium.eu/wp-content/uploads/2023/01/European-Aluminium_Environmental-Profile-Report-2018_full-version.pdf (Table 8-2, 2015 scrap remelting; section 8.8.2)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR12_Al_EUR_Recycling, row 33)",
+        "https://zenodo.org/records/24278693 (CLIC 4382, publication 6583, exchange 14)",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx (LCI_Review&Analysis_Details, row 104 identifies the source study)",
+        "UVEK 2025, Recycling steel and iron, RER. The documentation specifies a cut-off at the handoff, with recycling burdens and benefits allocated to the recycled product."
+      ]
+    },
     {
       "archived_identity": [
         "market for gravel, crushed",

@@ -1134,6 +1134,44 @@ def test_ronnskar_active_reagents_only_correct_the_reviewed_five_doses_per_inven
         assert not prepare_clic_foregrounds([{**before, "code": "unreviewed-inventory"}], source)
 
 
+def test_european_remelter_scrap_uses_native_recycling_handoff():
+    rule_id = "bp-327d0c866d27be98"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    (scope,) = decision["native_alternative"]
+    (owner,) = scope["foregrounds"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    waste = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **scope["exchange_match"],
+        "type": "technosphere",
+    }
+    activity = {
+        **identity,
+        "code": next(iter(scope["runtime_foreground_codes"])),
+        "exchanges": [{**identity, "type": "production", "amount": 1}, waste],
+    }
+    generic_purchase = {**activity, "code": "another-remelter"}
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    original = audit.document([activity, generic_purchase], context)
+    result = audit.execute_background_migration(original, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    assert [
+        (dataset["exchanges"][1]["name"], dataset["exchanges"][1]["amount"]) for dataset in result.value.data
+    ] == [("Recycling steel and iron", 0.0002), ("Iron scrap, at plant", 0.0002)]
+    assert original.data[0]["exchanges"][1]["name"] == waste["name"]
+
+    changed = {**activity, "exchanges": [activity["exchanges"][0], {**waste, "amount": 0.0003}]}
+    changed_result = audit.execute_background_migration(
+        audit.document([changed], context), audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY
+    )
+    assert not changed_result.succeeded
+    assert any(
+        issue.code == "migration.uvek_supplier_quality_blocked"
+        and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in changed_result.report.issues
+    )
+
+
 def test_ronnskar_lamp_waste_shares_one_scoped_treatment():
     rule_id = "bp-73707a7263a8eea4"
     recipe_id = "clic-treated-fluorescent-lamps-with-underground-residue"
@@ -5069,7 +5107,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             ["scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"],
         ),
         (4369, 6570, [2], ["spent carbide slag"]),
-        (4382, 6583, [11, 14], ["dross recycling", "non-aluminium metal scrap"]),
+        (4382, 6583, [11], ["dross recycling"]),
         (4406, 6607, [4, 5], ["This is not domestic sewage", "boron-bearing residues"]),
         (4409, 6610, [4, 5], ["boron-bearing residues", "modelled liquid unexplained"]),
         (

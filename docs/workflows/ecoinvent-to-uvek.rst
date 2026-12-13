@@ -30446,18 +30446,24 @@ per kilogram in the conversion copy and keeps the existing medium-voltage
 supplier. The separate heavy fuel oil purchase keeps its recorded mass
 and uses the existing European fuel supply at regional storage.
 
-Two outputs in the same table still need corrected recycling links.
-Non-aluminium scrap leaves for recycling. The workbook instead
-records it as a purchase of prepared iron scrap. The dross and
-skimmings are from remelting, and the source calculation includes
-dross recycling. The workbook links them to dross from electrolysis.
-BrightPath blocks these exact exchanges instead of adding scrap
-production, landfill, or a recycling credit without evidence.
+The same table reports 0.2 kg of non-aluminium scrap leaving for
+recycling per tonne of ingot. The workbook records it as a purchase
+of prepared iron scrap. BrightPath restores the recycling handoff
+for this exact exchange, preserving 0.0002 kg per kilogram of ingot.
+UVEK's steel and iron recycling reference records only the transferred
+mass at the cut-off. It gives no credit and adds no external processing.
+The source gives no composition or receiving plant.
+
+The separate dross and skimmings still need a recycling link. The
+gate-to-gate study includes remelting dross recycling. The workbook
+links the material to dross from electrolysis, which has a different
+origin and treatment. BrightPath keeps that exchange open.
 The report describes commercially different recovery routes: mechanical
 separation of cooled skimmings and furnace treatment that can use salt
-flux. Its remelting survey gives 50 kg of dross per tonne of ingot at
-44% metal content, but does not give a separate recovery inventory. The
-22 kg of metal in that stream is not a measured return to the remelter.
+flux. The 2015 column gives 51 kg of dross per tonne of ingot at
+44% metal content, but gives no separate recovery inventory. The
+roughly 22 kg of metal contained in that stream does not establish the
+amount recovered by the remelter.
 Keep any recovery and salt-slag treatment separate from the already
 recorded remelting inputs. The IAI primary cast-house dross entries do
 not establish that they follow the same recovery route or credit boundary.
@@ -30492,8 +30498,8 @@ new and old scrap and uses Swiss electricity. The source separates a
 ferrous fraction from mixed scrap and accounts for sorting residues
 separately. The map preserves the purchased mass and the scrap-yard
 gate, but does not represent that specific residue treatment. It does
-not apply to purchases of unsorted scrap or tinplate, or to the reversed waste exchange
-in the remelting record above.
+not apply to purchases of unsorted scrap or tinplate. The remelter
+uses the separate recycling handoff described above.
 `UVEK iron and steel inventory, Tables 37–38 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=73>`_.
 
 The hazardous waste exchange in European clean-scrap remelting (4382)
