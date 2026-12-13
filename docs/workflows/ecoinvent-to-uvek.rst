@@ -11687,15 +11687,35 @@ is 80 g of platinum, palladium, rhodium and gold per tonne of concentrate
 and it gives 12% product moisture. Taking its nominal 2.9% yield on a dry
 basis gives about 34.5 kg of ore and 2.7 kWh of electricity for
 concentration, backfill and tailings handling per kilogram of dry
-concentrate. Mining power is additional. Historical operating-plant
-assays range from 130 to 340 g/t on their reported PGM basis. The
-Waterberg figures use a four-metal basis that includes gold and come
-from a design study. Confirm the displaced grade and mass basis before
-using those estimates for either credit.
+concentrate. Mining power is additional. On a comparable four-metal
+basis, Mogalakwena North reported 56–61 g/t in 2024–2025. Sedibelo's
+2017–2021 dispatches imply about 89 g/t when the three concentrate
+streams are combined by mass. Historical assays on the reported PGM basis
+range from 130 to 340 g/t. Waterberg is a plausible lower-grade
+production scenario. The grade and mass basis of the displaced
+concentrate still need confirmation for both credits.
+
+The Waterberg design divides filtered tailings between cemented
+underground backfill and a lined surface dry stack. A nominal
+2.9% dry concentrate yield leaves about 33.5 kg of dry tailings per
+kilogram of concentrate. At the proposed surface stack, the final
+155 ha footprint and 97.5 million tonnes of tailings give about
+0.016 m² of final footprint per tonne placed there. An inventory
+would also need the time occupied in each phase and the site-specific
+return-water and release pathways. The generic UVEK non-sulfidic
+tailings inventory provides land occupation and transformation only.
+In a partial comparison using South African electricity and native
+cellulose, routing all tailings through that generic inventory raises
+the EF 3.1 land-use score by a factor of 4.9. That sensitivity case
+excludes other mining inputs and emissions and gives no basis for
+applying the surface process to the underground backfill.
 `BAT4EVER workbook, 0.Ni rows 182 and 429 <https://zenodo.org/records/12724732>`_,
 `ecoinvent, South African mine and concentration operations <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/21961/lci>`_,
 `Waterberg feasibility study, recovery methods <https://s27.q4cdn.com/928713426/files/doc_downloads/2024/ni-43-101-waterberg-definitive-feasibility-study-update.pdf#page=55>`_,
 `Waterberg feasibility study, concentrator utilities <https://s27.q4cdn.com/928713426/files/doc_downloads/2024/ni-43-101-waterberg-definitive-feasibility-study-update.pdf#page=491>`_,
+`Waterberg feasibility study, dry stack design and layout, section 18.9 <https://s27.q4cdn.com/928713426/files/doc_downloads/2024/ni-43-101-waterberg-definitive-feasibility-study-update.pdf#page=529>`_,
+`Valterra Platinum 2025, Mogalakwena North concentrator <https://reports.valterraplatinum.com/25/downloads/vp-iar-2025-operational-performance.pdf#page=4>`_,
+`Sedibelo technical report, Table 13.1, monthly concentrate dispatches <https://www.sec.gov/Archives/edgar/data/1883037/000110465922084321/tm2127701d23_ex96-1.htm>`_,
 `Jones, South African concentrate analyses, Table 5 <https://www.pyrometallurgy.co.za/Mintek/Platinum/Platinum.htm>`_.
 
 The sodium salt also uses native European dichloromethane for its
