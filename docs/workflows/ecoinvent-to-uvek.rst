@@ -37347,6 +37347,36 @@ only to the recorded 0.61 kg exchange in this publication.
 `BAT4EVER workbook, 6.Electrolyte rows 19–20 <https://zenodo.org/records/12724733>`_,
 `Hydrogenation patent, Example 1 <https://patents.google.com/patent/DE2813162B2/en>`_.
 
+The same ionic liquid inventory buys 0.92 kg of bromopropane. A
+published synthesis of this type uses 99% 1-bromopropane. The Ningxia
+Haitai plant assessment specifies the same isomer at 99.5% purity
+or higher. Its annual balance separates fresh hydrobromic acid
+from internal recycle, and gives the masses of process wastewater and
+hazardous solids. A separate commercial assessment supplies a
+material balance for producing the fresh acid from bromine, hydrogen
+and water.
+
+The Ningxia report assigns 37.18 tonnes of hydrogen bromide to
+1,798.22 tonnes of wastewater annually. At approximately one
+kilogram per litre, the dissolved bromide alone would be about
+20.4 g/L. The proposed treatment tables report 0.7–0.8 g/L of total
+dissolved solids for the same incoming stream. The factory also reports
+steam and electricity for the entire site. A helper needs a reconciled
+account of the wastewater, a justified share of the site utilities
+and a representative finished-product delivery. The archived purchase
+remains blocked.
+
+In a partial UVEK comparison, the identified inputs alone give
+5.2 kg CO₂-equivalent per kilogram of bromopropane. Allocating site-wide
+steam and electricity by saleable mass gives 5.7 kg. Charging all
+site utilities to this product gives 11.0 kg as an upper sensitivity
+case. The comparison omits direct emissions, treatment and delivery.
+It does not establish the utility demand of the bromopropane line.
+`Simonetti et al., ionic liquid synthesis, Experimental Section <https://doi.org/10.1002/cssc.201902054>`_,
+`Ningxia Haitai assessment, Tables 3.2.2-1 and 3.2.2-4 and annual water balance <https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E4%B8%9C%E8%83%BD%E6%BA%90%E5%8C%96%E5%B7%A5%E5%9F%BA%E5%9C%B0%E7%AE%A1%E5%A7%94%E4%BC%9A%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E6%83%85%E5%86%B5-%E9%99%84%E4%BB%B6.pdf#page=110>`_,
+`Ningxia Haitai assessment, Table 3.7.2-3, incoming water quality <https://qxb-img-osscache.qixin.com/qianlima/%E5%AE%81%E4%B8%9C%E8%83%BD%E6%BA%90%E5%8C%96%E5%B7%A5%E5%9F%BA%E5%9C%B0%E7%AE%A1%E5%A7%94%E4%BC%9A%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%802022%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%97%E7%90%86%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E6%83%85%E5%86%B5-%E9%99%84%E4%BB%B6.pdf#page=368>`_,
+`Neogen Chemicals, hydrobromic acid from bromine, section 10.1 <https://environmentclearance.nic.in/writereaddata/Online/TOR/28_Apr_2016_145410670TEQXOY18Additionalattachment.pdf#page=115>`_.
+
 The Spiro-OMeTAD deposition record (342) specifies a separate,
 very small unpolluted wastewater stream. Use the native Swiss class
 3 unpolluted sewage service for that exact volume. It includes the
