@@ -7566,15 +7566,13 @@ until the treatment scenario is established.
 `University of Modena and Reggio Emilia, special-waste procedure <https://www.dsv.unimore.it/sites/dip01/files/2024-04/Procedura%20Gestione%20dei%20Rifiuti.pdf#page=4>`_,
 `NIST Chemistry WebBook, acetone formula and molecular mass <https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=6>`_.
 
-Three CLIC flow-battery membrane inventories (1373–1375) use the same
-generic wastewater plant but represent different chemical steps. The
-latest CLIC alkalization revision fixes the sign of the 20.1 L demand.
-It does not establish the pH of the spent alkaline bath or whether it
-is neutralised before discharge. The quaternization and chloromethylation
-inventories report solvent or catalyst inputs and separate air releases,
-but do not specify the contaminants in the remaining water. Keep the
-three volumes and existing emissions. Approval requires evidence of the
-receiving service and pretreatment, rather than a generic municipal model.
+Three CLIC flow-battery membrane inventories (1373–1375) originally use
+the same generic wastewater plant. Their chemical steps differ.
+BrightPath retains the revised 20.1 L alkalization demand and models an
+industrial treatment scenario for this separate bath. The quaternization
+and chloromethylation inventories report solvent or catalyst inputs and
+separate air releases. The remaining water streams still need evidence
+for the receiving service and pretreatment.
 `CLIC QAPS alkalization, version 1.0.1 <https://clic.psi.ch/datasets/alkalization-of-qaps-for-rfb/versions/1.0.1/>`_,
 `Zhang et al., prospective assessment of organic redox flow batteries <https://doi.org/10.1039/D4EB00027G>`_,
 `European Commission, chemical-sector wastewater treatment, BAT 11 and 12 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng>`_.
@@ -7646,19 +7644,20 @@ and cannot serve as an independently sourced helper.
 `Premise workbook, rows 857 and 860–866 <https://github.com/polca/premise/blob/21dc818a46f9cfecdf25b2cfd8797808b7e85a2f/premise/data/additional_inventories/lci-batteries-organic-and-hybrid-redox-flow.xlsx>`__,
 `CLIC lithium-sulfur battery reagent inventory provenance <https://clic.psi.ch/datasets/trimethylchlorosilane-production-for-lis-battery/>`_.
 
-The alkalization inventory's 20.1 litres closely match the entire
-input mass left after subtracting the finished membrane (20.1061 kg).
-The dry chloride-to-hydroxide mass change would account for roughly
-0.177 kg of the 1.065 kg active KOH charge. If the rest goes to the
-recorded wastewater without recovery or neutralization, it represents
-about 44 g/L of excess KOH before treatment. This is a conditional
-balance, not a measured concentration. A laboratory comparator
-separates immersion in alkali from rinsing the membrane to neutral
-pH. A neutral final rinse does not establish a neutral combined
-effluent. BrightPath blocks this exact exchange until the destination
-of the alkaline bath and any reuse or neutralization are documented.
+The alkalization inventory's 20.1 litres match the input mass left
+after subtracting the finished membrane (20.1061 kg). The dry
+chloride-to-hydroxide mass change accounts for about 0.177 kg of the
+1.065 kg active KOH charge. The medium-confidence treatment scenario
+assumes the remaining 0.888 kg reaches treatment. It uses 0.577 kg of
+active hydrochloric acid, about 1.31 kWh for vapor-compression
+crystallization and dry disposal of 1.42 kg of chloride salts. The
+modeled process retains the distillate within treatment without a reuse
+credit. Actual pH, bath reuse, the receiving facility and trace
+pollutants are unknown.
 `CLIC alkalization inventory, version 1.0.1 and exchange quantities <https://clic.psi.ch/datasets/alkalization-of-qaps-for-rfb/versions/1.0.1/>`__,
-`Published QAPS laboratory comparator, supplementary p. 20 <https://www.rsc.org/suppdata/ee/c3/c3ee43275k/c3ee43275k.pdf#page=20>`__.
+`Published QAPS laboratory comparator, supplementary p. 20 <https://www.rsc.org/suppdata/ee/c3/c3ee43275k/c3ee43275k.pdf#page=20>`__,
+`US Bureau of Reclamation, crystallizer energy <https://www.usbr.gov/research/publications/download_product.cfm?id=2893#page=163>`_,
+`K+S, licensed underground disposal of screened evaporator residues <https://www.ks-cz.com/en-data/documents/waste-management-underground-waste-disposal_en.pdf#page=1>`_.
 
 Three purchases of tap water for laboratory washing in records
 4008, 4009 and 4013 and a separate reflux-chiller refill in record 4009

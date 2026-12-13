@@ -4525,6 +4525,50 @@ def test_europe_alumina_waste_uses_distinct_recycling_and_landfill_routes():
     assert hazard_scope["exchange_match"]["amount"] == hazard["amount"]
 
 
+def test_qaps_alkaline_bath_keeps_volume_and_links_salt_treatment():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-14c85826881a6371"]
+    recipe_id = "clic-qaps-alkaline-bath-neutralization-and-salt-disposal"
+    (scope,) = [item for item in decision["recipe_alternative"] if item["recipe_id"] == recipe_id]
+    (owner,) = scope["foregrounds"]
+    (alias,) = scope["runtime_foreground_codes"]
+    coords = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    wastewater = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **scope["exchange_match"],
+        "type": "technosphere",
+        "database": "cutoff39",
+    }
+    provider = audit.PackageCatalogProvider()
+    source = audit.TechnosphereProfile("ecoinvent", "3.9", "cutoff")
+    context = audit.BackgroundContext(source, audit.OUTPUT_BIOSPHERE)
+    production = {**coords, "amount": 1, "type": "production"}
+    for code in (owner["code"], alias):
+        dataset = {**coords, "code": code, "exchanges": [production, wastewater]}
+        result = audit.execute_background_migration(
+            audit.document([dataset], context), audit.TARGET, provider, audit.SCREEN
+        )
+        assert result.succeeded, result.report.to_json()
+        (foreground,) = [d for d in result.value.data if d["code"] == code]
+        (helper,) = [d for d in result.value.data if d.get("brightpath_conversion", {}).get("recipe_id") == recipe_id]
+        _, treatment = foreground["exchanges"]
+        assert (treatment["amount"], treatment["unit"]) == (0.0201, "cubic meter")
+        amounts = {
+            e["name"]: e["amount"] * treatment["amount"] for e in helper["exchanges"] if e["type"] == "technosphere"
+        }
+        assert amounts == pytest.approx(
+            {
+                "Hydrochloric acid, 30% in H2O, at plant": 0.57684749,
+                "Electricity, low voltage, at grid": 1.30632130,
+                "Disposal, hazardous waste, 0% water, to underground deposit": 1.41513743,
+            }
+        )
+    altered = {**dataset, "exchanges": [production, {**wastewater, "amount": -0.03}]}
+    blocked = audit.execute_background_migration(
+        audit.document([altered], context), audit.TARGET, provider, audit.SCREEN
+    )
+    assert not blocked.succeeded
+
+
 def test_sodium_acetate_replaces_the_false_credit_with_its_process_release():
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [
@@ -4791,7 +4835,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
         (4231, 6432, [2], ["288 tonne-kilometres of lorry freight"]),
         (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
-        (1373, 4465, [8], ["combined alkalization stream"]),
         (1411, 4477, [42], ["common mining, dressing and titanium-slag smelting system"]),
         (1412, 4478, [39], ["common mining, dressing and titanium-slag smelting system"]),
         (3649, 5762, [4], ["clean unfilled PTFE forming and cutting rejects"]),

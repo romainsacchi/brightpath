@@ -11352,43 +11352,6 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "archived_amount": -0.0201,
-      "basis": "The latest CLIC revision corrects only the treatment sign. The documented potassium hydroxide dose and ultrapure water are consistent with a spent ion-exchange bath, not ordinary cooling or wash water. No residual alkalinity, discharged pH, neutralisation step or receiving service is specified. Keep the 20.1 L demand and its sign. Do not assume the municipal recipe neutralises the stream, or dose neutralising acid against all supplied KOH without accounting for its use in the membrane exchange. The 20.1 litre demand closes the archived mass balance as a combined alkalization stream. On the active KOH basis and assuming dry chloride-to-hydroxide exchange at the recorded membrane masses, about 0.89 kg of KOH would remain before any unreported recovery or neutralisation. This is a mass-balance scenario, not an effluent measurement.",
-      "evidence": [
-        "https://clic.psi.ch/datasets/alkalization-of-qaps-for-rfb/versions/1.0.1/ (foreground reference and exchanges)",
-        "https://doi.org/10.1039/D4EB00027G (source study)",
-        "https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng (BAT 11 and 12, chemistry-dependent pretreatment and final treatment)",
-        "https://www.rsc.org/suppdata/d4/eb/d4eb00027g/d4eb00027g3.pdf#page=10 (section S2.1, literature-based membrane model)",
-        "https://www.rsc.org/suppdata/ee/c3/c3ee43275k/c3ee43275k.pdf#page=20 (laboratory comparator distinguishes alkaline bath from final rinse)"
-      ],
-      "links": [
-        {
-          "consumer_id": 1373,
-          "consumer_publication": 4465,
-          "exchange_index": 8,
-          "archived_database": "cutoff39",
-          "archived_comment": "ALIGN-089: Correct the signed wastewater exchange to -0.0201 cubic meter per kg QAPS hydroxide membrane. The exact existing ecoinvent 3.9 cutoff provider, Europe without Switzerland, has a self-production exchange of -1 cubic meter wastewater (code 5f92df7f32a09e4d40e89759497cf811; read-only native receipt). The original +0.0201 exchange required -0.0201 provider activity units; the corrected -0.0201 exchange requires +0.0201 treatment activity units. This matches the existing Premise correction while retaining the 20.1 litre volume, supplier, region, all other inputs and original paired 3.9 profiles. This is a provider-specific sign correction, not a general rule for waste exchanges or validation of the full membrane recipe. No new wastewater chemistry or impact estimate is introduced.",
-          "runtime_owner": {
-            "code": "156320b7e2a46318d678c27f952cd630",
-            "identity": [
-              "alkalization of QAPS, for RFB",
-              "quaternary ammonium polysulfone (QAPS), hydroxide form",
-              "GLO",
-              "kilogram"
-            ],
-            "source_version": "3.9"
-          }
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "treatment of wastewater, average, wastewater treatment",
-        "wastewater, average",
-        "Europe without Switzerland",
-        "cubic meter"
-      ],
-      "archived_amount_sign": -1,
       "archived_amount": -0.0082,
       "basis": "The quaternisation records DMF, ethanol and trimethylamine purchases and separate direct emissions. It supplies no assay for the remaining 8.2 L of wastewater and no solvent-recovery or pretreatment information for that stream. Preserve the volume and direct emissions. Do not assume all solvents reach sewage or that the stream is already compatible with ordinary municipal treatment.",
       "evidence": [
