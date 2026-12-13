@@ -19924,12 +19924,19 @@ one-kilogram passive electronics purchase still needs a sound mass and
 supplier.
 
 The single-microphone transport inventory (4231) records 288
-tonne-kilometres for Suzhou via Shanghai to Hangzhou. It gives no
-payload mass or batch size. The authors' separate grouped microphone
-and speaker shipment measures 0.111 tonne-kilometres per kilogram
-from Suzhou to Shanghai. The final assembly uses 1.77 g of that group.
-Those data leave the workload for the single microphone open.
+tonne-kilometres for Suzhou via Shanghai to Hangzhou. Two other
+inventories in the deposit recover the same route distance. The
+grouped microphone and speaker haul is 111 km, and the mainboard
+haul is 177 km after dividing its 0.905709 tonne-kilometres by
+5.117 kg of board. For one microphone, BrightPath models the 288 km
+route with a representative 20 mg component and reuses the approved
+UVEK medium-duty diesel lorry at 0.00000576 tonne-kilometres.
+The truck includes road and vehicle operation with European
+assumptions. The exact microphone mass and shipping packaging are
+unknown. This medium-confidence correction applies only to record
+4231. The grouped microphone and speaker shipment stays separate.
 `SHIFT6m original inventory files <https://data.mendeley.com/datasets/w3gyzc4x5s/1>`__,
+`TDK microphone datasheet, package mass <https://invensense.tdk.com/wp-content/uploads/2019/10/T4076_V8.pdf#page=2>`_,
 `Joshi et al., Table 2, speaker copper <https://doi.org/10.1088/1755-1315/795/1/012028>`_,
 `Fairphone 1 assessment, Table 5 and accompanying text <https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf>`_.
 

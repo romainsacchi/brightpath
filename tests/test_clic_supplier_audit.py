@@ -3396,6 +3396,7 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
         (4447, "3.10", True, "market for transport, pipeline, long distance, natural gas"),
         (4970, "3.10", True, None),
         (3825, "3.12", False, None),
+        (4231, "3.12", True, None),
     ],
     ids=[
         "shift-battery",
@@ -3417,6 +3418,7 @@ def test_reviewed_foreground_supplier_notes_require_the_archived_amount():
         "xinjiang-gas-supply",
         "titania-sulfuric-acid-solution",
         "sodium-acetate-carbonate",
+        "shift-microphone-haul",
     ],
 )
 def test_background_supplier_correction_preserves_the_archive_and_requires_the_exact_catalog(
@@ -5036,7 +5038,6 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4052, 6253, [9], ["one kilogram of passive earpiece and speaker electronics"]),
         (4058, 6259, [2, 10], ["two separate one-kilogram purchases of film capacitors"] * 2),
         (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
-        (4231, 6432, [2], ["288 tonne-kilometres of lorry freight"]),
         (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1411, 4477, [42], ["common mining, dressing and titanium-slag smelting system"]),
         (1412, 4478, [39], ["common mining, dressing and titanium-slag smelting system"]),
@@ -5396,12 +5397,11 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4052, 4058, 4194, 4231, 4276, 4504, 4511, 4537, 4576, 4591, 4597, 4621, 4625, 4678, 4727, 5003}:
+    if consumer_id in {4052, 4058, 4194, 4276, 4504, 4511, 4537, 4576, 4591, 4597, 4621, 4625, 4678, 4727, 5003}:
         alias = {
             4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
             4058: "clic-1b570f25042446a0b4ed513bd374ebee",
             4194: "clic-ed024c84532c4378aafa2c69a2f21f98",
-            4231: "clic-b3aa605e36e743debc088200681a11be",
             4276: "clic-72bd1a0a41b948b59455ca512779a11b",
             4504: "rawclic-reviewed-0180",
             4511: "clic-911e59d47fcc41b6b760acbbc62350d8",

@@ -21,6 +21,52 @@
     }
   ],
   "background_supplier_corrections": [
+    {
+      "archived_identity": [
+        "market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+        "transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+        "RoW",
+        "ton kilometer"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The author models the road shipment of one microphone via Shanghai. In the same deposit, 0.111 tonne-kilometres per kilogram of the microphone/speaker group gives 111 km from Suzhou to Shanghai. The mainboard haul gives 177 km from Shanghai to Hangzhou: 0.905709 tonne-kilometres for 5.117 kg of board. Their sum shows that the archived 288 represents route kilometres. For the one-component road freight demand, use the 20 mg TDK microphone as a representative bare package. This gives 0.00000576 tonne-kilometres. The actual part mass and shipping packaging are unknown. Reuse the existing medium-confidence diesel lorry mapping. Its European operating and road assumptions are a proxy for the Chinese route. Only the workload of this exact exchange changes.",
+      "links": [
+        {
+          "consumer_id": 4231,
+          "consumer_publication": 6432,
+          "exchange_index": 2,
+          "runtime_owner": {
+            "code": "7657de0d1c8a5861a3b0002d47f3bd84",
+            "identity": [
+              "transport of microphone",
+              "transport service for microphone, per component",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_amount": 288,
+          "runtime_code_aliases": [
+            "clic-b3aa605e36e743debc088200681a11be"
+          ],
+          "archived_comment": "Mapping disposition: proxy. Source provider: market for transport, freight, lorry 16-32 metric ton, EURO5 | transport, freight, lorry 16-32 metric ton, EURO5 | RoW; target ecoinvent 3.12: market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5 | transport, freight, lorry, 16-32 metric ton, diesel, EURO 5 | RoW.",
+          "supplier_identity": [
+            "market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+            "transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
+            "RoW",
+            "ton kilometer"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m deposit: Transport of microphone, LP.Transport of Microphone/Speaker and LP.Transport of Mainboard)",
+        "https://invensense.tdk.com/wp-content/uploads/2019/10/T4076_V8.pdf#page=2 (microphone package mass)",
+        "https://zenodo.org/records/24278693 (CLIC record 4231, publication 6432, exchange 2)"
+      ],
+      "archived_amount": 288,
+      "corrected_amount": 5.76e-06
+    },
     {"archived_identity":["market for sulfidic tailings, from copper mine operation","sulfidic tailings, from copper mine operation","RoW","kilogram"],"archived_amount_sign":-1,"archived_amount":-0.037,"corrected_amount":-15.2,"basis":"The source lists 37 tonnes of tailings per tonne of concentrate, inconsistent with 0.037 kg/kg in the archive. Treat 37 kg/kg as slurry. The ore-to-concentrate balance gives 16.2 minus 1 kg, or 15.2 kg of dry tailings. That is about 41% solids, within the published 40–60% range for conventional copper flotation. This is a balanced scenario because the original study leaves moisture unspecified. Use the native global sulfidic impoundment for the 15.2 kg of solids, with a positive treatment demand. It supplies land and long-term leachate burdens. The regional mineralogy, actual surface storage versus backfill split, and site water recovery are uncertain. The slurry carrier water is not an added fresh-water demand. Preserve existing concentrator electricity and water and add no separate freight or pumping to the impoundment. This approval covers the audited Australian concentrate row only.","evidence":["https://doi.org/10.1016/j.jclepro.2009.09.020 (Norgate and Haque, Table 2, ore and tailings per tonne of concentrate)","https://www.openlca.org/wp-content/uploads/2025/01/Report_SERENE_public.pdf#page=30 (SERENE public inventory, Table 18, tailings and modeled tailings handling)","https://pubs.usgs.gov/of/2012/1089/pdf/ofr2012-1089.pdf#page=6 (conventional copper flotation tailings slurry, typically 40–60% solids)","https://www.industrialchemicals.gov.au/sites/default/files/SN6%20Public%20Report%20PDF.pdf#page=7 (Australian copper flotation and pumping slurry to tailings storage)","https://www.onetunnel.org/documents/tailing-management-data-in-australian-copper-and-gold-operations-n-haque-w-bruckard-s-stoddart-and-s-northey (Australian operating survey used to assess variability)","https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf#page=8 (generic solids-based impoundment with land and leaching, Table 4.5)","https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (RAWCLIC PR11_Cu_AU row 22)"],"links":[{"consumer_id":4501,"consumer_publication":6702,"exchange_index":13,"runtime_owner":{"code":"rawclic-reviewed-0177","identity":["mining and concentration of copper concentrate, in australia","copper concentrate","AU","kilogram"],"source_version":"3.10"},"archived_database":"ecoinvent-3.10-cutoff","archived_amount":-0.037,"runtime_code_aliases":["clic-d7b29f7b211140c78dfa2fd92e02ce1f"],"supplier_identity":["market for sulfidic tailings, from copper mine operation","sulfidic tailings, from copper mine operation","RoW","kilogram"]}]},
     {
       "archived_identity": [
@@ -18596,44 +18642,6 @@
         "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m process 9dd8f82f-9269-4632-8c35-76c500e7b05b, passive electronics input)",
         "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf (Camera, Earpiece, Speaker and Vibrator, Table 5)",
         "https://zenodo.org/records/24278693 (CLIC microphone production, publication 6253)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
-        "transport, freight, lorry, 16-32 metric ton, diesel, EURO 5",
-        "RoW",
-        "ton kilometer"
-      ],
-      "archived_amount_sign": 1,
-      "basis": "The author file and CLIC assign 288 tonne-kilometres of lorry freight to one microphone. The source note names Suzhou through Shanghai to Hangzhou but gives no distance, payload mass or batch size. A different source process for the grouped microphone and speaker carries 0.111 tonne-kilometres per kilogram from Suzhou to Shanghai, and the final assembly uses 1.77 grams of that grouped product. Neither establishes the payload or workload for the single item sent on to Hangzhou. Keep the archived value open for confirmation.",
-      "links": [
-        {
-          "consumer_id": 4231,
-          "consumer_publication": 6432,
-          "exchange_index": 2,
-          "runtime_owner": {
-            "code": "7657de0d1c8a5861a3b0002d47f3bd84",
-            "identity": [
-              "transport of microphone",
-              "transport service for microphone, per component",
-              "GLO",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff",
-          "archived_amount": 288,
-          "runtime_code_aliases": [
-            "clic-b3aa605e36e743debc088200681a11be"
-          ],
-          "archived_comment": "Mapping disposition: proxy. Source provider: market for transport, freight, lorry 16-32 metric ton, EURO5 | transport, freight, lorry 16-32 metric ton, EURO5 | RoW; target ecoinvent 3.12: market for transport, freight, lorry, 16-32 metric ton, diesel, EURO 5 | transport, freight, lorry, 16-32 metric ton, diesel, EURO 5 | RoW."
-        }
-      ],
-      "evidence": [
-        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m original transport of microphone process, lorry exchange)",
-        "https://zenodo.org/records/24278693 (CLIC transport of microphone, publication 6432)",
-        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (process 9ba9be4b-4718-4bba-87a0-1e229056d2fc, named route; process de458878-8443-4495-9a01-64b194e2fab0, separate grouped route and final assembly demand)"
       ]
     },
     {
