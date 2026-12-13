@@ -15379,6 +15379,18 @@ positive background inputs by less than 0.016%.
 `RAWCLIC nickel workbook, PR11 rows 107 and 119 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `American Petroleum Institute, base oil production and blending boundaries, section 5.1 <https://www.api.org/-/media/files/certification/engine-oil-diesel/publications/api%20tr%201533.pdf>`_.
 
+The same nickel matte inventory (4735) records 77.9 mg of generic
+inorganic chemical per kilogram of matte. Use the native global
+plant-gate average for that exact purchase. The workbook lists named
+reagents separately and gives no formulation for the generic input.
+The original market passes through its producer mix. UVEK uses its
+own chemical mix and expresses certain salts by nutrient mass.
+The largest change across 16 EF 3.1 indicators is 0.066% of the
+corresponding score for 45 matched positive background inputs, before
+direct releases, waste treatment and foreground links.
+`RAWCLIC nickel workbook, PR11_NiSO4_World row 102 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`CLIC nickel matte inventory, generic inorganic chemical exchange <https://clic.psi.ch/datasets/nickel-production-matte/>`_.
+
 Selective sputter coating (1695) also buys generic lubricant, explicitly
 separate from fuel oil. Use the same native plant for the new oil only.
 The archived record gives the spent oil the same positive sign as the
