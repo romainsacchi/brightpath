@@ -5205,6 +5205,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4511, 6712, [4], ["two different products sold as No. 2 oil"]),
         (4512, 6713, [10, 11], ["points to gelatin", "points to thiourea"]),
+        (3993, 6194, [9], ["unmanaged landfill service"]),
         (4535, 6736, [9, 18], ["potassium amyl xanthate", "991 tonnes of hydrochloric acid"]),
         (
             4537,
@@ -5395,6 +5396,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
     published_codes = {
+        3993: "clic-8fdc77c71f8440999e12a398b8b9b536",
         4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
         4058: "clic-1b570f25042446a0b4ed513bd374ebee",
         4194: "clic-ed024c84532c4378aafa2c69a2f21f98",

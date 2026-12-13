@@ -7897,6 +7897,24 @@ managed site with gas or leachate collection.
 `IPCC 2006 Guidelines, Volume 5, Chapter 2, Table 2.4 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf#page=14>`_,
 `IPCC 2019 Refinement, Volume 5, Chapter 3, Equation 3.2 and Tables 3.0–3.1 <https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf#page=12>`_.
 
+The same IPCC screen gives 0.46–0.91 kg CO₂-equivalent per coat
+from methane if there is no recovery or oxidation. Using the US EPA
+measured methane potential for mixed textiles as discarded gives
+0.70–1.40 kg CO₂-equivalent under the same shallow-to-deep scenarios.
+The EPA samples contained cotton and blended fabrics. The dry cotton
+assay cited by EPA has a higher methane potential and uses a dry
+volatile-solids basis. It cannot be directly applied to the archived
+garment mass. The exact source treatment gives 0.52 kg CO₂-equivalent
+per coat. Its directly modelled water releases account for about 5%
+of its freshwater ecotoxicity, with iron and zinc in groundwater as
+the largest direct water contributions. This is a diagnosis of the
+source model. A replacement still needs a supported leachate and
+site-operation model. BrightPath flags this exact unmanaged landfill
+exchange in the audit and during conversion using the published
+activity code.
+`US EPA, as-discarded methane potential, Table 1-6 and Section 1.6 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1012UYK.TXT>`_,
+`Published lab-coat inventory, landfill exchange <https://clic.psi.ch/datasets/lab-coat-production/versions/1.0.0/>`_.
+
 The second leaching stage uses the existing European ammonium sulfate
 stock. The workbook specifies dry salt by mass. Each kilogram supplies
 0.212 kg of nitrogen on the native reference basis. The photovoltaic

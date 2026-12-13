@@ -7596,6 +7596,45 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "treatment of waste yarn and waste textile, unsanitary landfill",
+        "waste yarn and waste textile",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "archived_amount": -0.52674,
+      "basis": "The lab-coat workbook sends this 0.52674 kg garment to unmanaged landfill and records laundry and wastewater separately. Independent IPCC and EPA evidence supports a methane sensitivity for unmanaged textile burial. Published mixed-textile and dry-cotton tests give different methane potentials, and the workbook does not identify site depth or drainage. A conversion needs an unmanaged landfill service that accounts for leachate and operating burdens. Keep the recorded garment mass. The native UVEK oily-textile incinerator provides a different service.",
+      "links": [
+        {
+          "consumer_id": 3993,
+          "consumer_publication": 6194,
+          "exchange_index": 9,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Mapping disposition: proxy. 0.52674 kg \u00d7 1 = 0.52674 kilogram; sign inverted for an ecoinvent waste-provider activity with a negative reference-production exchange. System-model/version proxy: source ecoinvent 3.8 APOS provider 'treatment of waste yarn and waste textile, unsanitary landfill', product 'Waste yarn and waste textile', location 'RoW'; target ecoinvent 3.12 cut-off provider 'treatment of waste yarn and waste textile, unsanitary landfill', product 'waste yarn and waste textile', location 'RoW'.",
+          "runtime_owner": {
+            "code": "89de81efc187558aa399ee146e444491",
+            "identity": [
+              "lab coat production",
+              "lab coat",
+              "GLO",
+              "unit"
+            ],
+            "source_version": "3.12"
+          },
+          "runtime_code_aliases": [
+            "clic-8fdc77c71f8440999e12a398b8b9b536"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/17348137 (Francini et al., LCI_equipment Table A4, coat mass and specified disposal)",
+        "https://clic.psi.ch/datasets/lab-coat-production/versions/1.0.0/ (published treatment exchange)",
+        "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf#page=12 (IPCC unmanaged landfill methane model)",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1012UYK.TXT (EPA, Table 1-6 and Section 1.6, discarded textiles and cotton methane potential)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for t-butyl amine",
         "t-butyl amine",
         "GLO",
