@@ -14129,9 +14129,9 @@ uses 3.74 cubic metres per kilogram in both routes. The archive scales
 that thousandfold error to 8.563 and 6.528 cubic metres per kilogram of
 refined nickel instead of about 0.00856 and 0.00653. In contrast, both
 workbooks convert the matte water withdrawal and mine wastewater from
-the same table correctly. The audit and Premise conversion now divide
-only the two matte volumes by 1,000. The negative waste signs and the
-separate mine and refining exchanges are unchanged.
+the same table correctly. BrightPath divides only the two matte volumes
+by 1,000. The negative waste signs and the separate mine and refining
+exchanges are unchanged.
 
 Jinchuan's plant report distinguishes flash-furnace water neutralised
 for slag quenching, general production wastewater treated centrally for
@@ -14176,6 +14176,36 @@ released and for the handling of the resulting sludge.
 `Bai et al., Section 2.1 and Table 1 <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
 `Zhang et al., Chinese background database description, section S3 <https://ars.els-cdn.com/content/image/1-s2.0-S0301479719317803-mmc1.docx>`_,
 `Jinchuan refinery treatment, sections 9.2.2.2–9.2.2.3 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=345>`_.
+
+Table 1's refining treatment volumes reproduce 13.74 litres for GFEM
+and 11.01 litres for LEM per kilogram of nickel after the workbook's
+scaling. The same scaling reproduces 25.18 and 2.71 litres of
+recorded refining water withdrawal. The LEM treatment volume is
+about four times the withdrawal. The study does not close this
+water balance or identify any transfer from another stage.
+
+Dividing the separate refining releases by the treatment volumes
+implies 40–46 mg/L of chemical oxygen demand, 0.159–0.182 mg/L
+of nickel and 0.151–0.173 mg/L of copper. Jinchuan's April 2023
+heavy-metal treatment outlet sample reported 33, 0.12 and 0.04 mg/L,
+respectively. This is an internal treatment outlet for a later
+plant configuration. The study does not establish whether its
+recorded releases already include treatment or correspond to the
+same water that it sends for treatment.
+
+The UVEK black-chrome treatment adds 0.182 mg/L of nickel and
+0.127 mg/L of copper as releases to surface water. Adding it to
+these CLIC inventories would raise their recorded refining
+nickel loads by about 100–114% and copper loads by 73–84%.
+The generic class 2 service adds about 30 mg/L of chemical oxygen
+demand to the same receiving compartment. These are additional
+inventory flows, not estimates of actual river concentrations.
+A matching treatment helper needs its own operating inputs and
+sludge handling per cubic metre, with evidence on which releases
+are already counted. The two refining links stay open.
+`Bai et al., refining inventory in Table 1 <https://doi.org/10.1016/j.jenvman.2022.114949>`_,
+`Jinchuan treatment outlet sample, Table 2.2-8 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=77>`_,
+`Published CLIC archive, publications 6922 and 6923 <https://zenodo.org/records/24278693>`_.
 
 The Chinese Pidgeon and Brazilian Bolzano magnesium inventories (4675
 and 4678) both use calcium fluoride to prepare their reduction charge.
