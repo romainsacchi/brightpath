@@ -26539,6 +26539,13 @@ alone scores 3.63 g CO₂e per kilogram of foreground coal, compared with
 3.97 g using the original market. Its EF 3.1 water-use score falls by
 about 79%. The wastewater link remains open because the stream origin,
 condition and receiving treatment are unspecified.
+The workbook records 52.6 litres of wastewater per tonne of coal.
+An independent Chinese survey reports about 874 litres per tonne of raw
+coal from 57 mines and 1.65 litres per tonne of cleaned coal from 46
+washing plants, using a water density of 1,000 kg/m³. The differences
+in both volume and reference product leave the workbook's stage and
+treatment boundary unresolved. Keep the archived volume without
+assigning a mine-water or coal-washing treatment.
 The workbook's fossil carbon dioxide emission is about 15.6 g per
 kg of coal produced. Burning the recorded coal purchase alone as
 typical bituminous coal would release about 30.7 g per kg of output,
@@ -26546,7 +26553,8 @@ before counting the gas, diesel and oil. This is a diagnostic, not
 an estimate of the site's actual emissions. The fuel list does not
 justify treating the whole coal purchase as useful heat or adding
 combustion releases on top of the reported foreground inventory.
-`RAWCLIC iron workbook, PR4_CrudeSteel_CN, rows 94–112 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_.
+`RAWCLIC iron workbook, PR4_CrudeSteel_CN, rows 94–112 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Junjie Li et al., separate coal washing and mining inventories, Tables 4 and 5 <https://doi.org/10.1016/j.ijggc.2020.103110>`_,
 `IPCC, default bituminous-coal heating value and CO2 factor, Tables 1.2 and 1.4 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>`_.
 
 Seven Chinese metal inventories use the same native Swiss milled,
@@ -33458,6 +33466,23 @@ recovery, interim storage or landfill.
 `RAWCLIC iron workbook, PR4_CrudeSteel_CN rows 72 and 85–86 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
 `Guo et al., steel slag in China <https://www.sciencedirect.com/science/article/pii/S0956053X18302691>`_,
 `FOEN iron and steel inventories, Table 12 <https://www.bafu.admin.ch/dam/de/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=38>`_.
+
+The source-selection workbook traces the Chinese blast-furnace and
+converter route to Feng Li et al.'s inventory from a large steel plant
+in China. The archived converter row records 1.12 litres of wastewater
+per kilogram of steel. China's steel wastewater guidance describes
+settling, cooling and recirculation for wet converter gas-cleaning water.
+A small purge may be reused elsewhere in the steelworks or sent to
+central treatment. The published workbook does not identify which flow
+it reports. Both Swiss treatment candidates change the partial EF 3.1
+freshwater ecotoxicity score by more than 85% of the score of matched
+positive background inputs. This screen excludes direct releases and
+other wastes. Keep the treatment link open until the stream and its
+destination can be identified.
+`RAWCLIC source selection, LCI_Review&Analysis_Details row 209 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
+`Feng Li et al., Chinese blast-furnace and converter inventory <https://doi.org/10.1016/j.jclepro.2020.125075>`_,
+`RAWCLIC iron workbook, PR4_CrudeSteel_CN row 86 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Chinese steel wastewater standard, HJ 2019-2012, section 6.3.6 and Figure 8 <https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/other/hjbhgc/201210/W020121023553859878208.pdf#page=10>`_.
 
 The South Korean steel refining inventory (4606) uses native Korean
 low-voltage electricity for its published grid purchase. The native
