@@ -34706,6 +34706,37 @@ combined inputs to the individual monomers and recovered outputs.
 `Dordrecht permit assessment, Table 4.3 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/Geanonimiseerd_3549379_1641815020938_bijlxxvi_imm_toets_chemours_v1_75.pdf#page=16>`_,
 `Dordrecht outlet monitoring, Table 4.1 <https://www.chemours.com/en/-/media/files/corporate/dordrecht/2025/bijlage-i-toelichting-jaarvrachten-pfas-en-mogelijke-emissiereducties.pdf#page=12>`_.
 
+The water permit specifies that recovered hydrofluoric acid is sold
+as a solution of about 32% by mass. It describes off-spec acid
+discharges separately. If the 8,000 tonnes of acid in the PBL–TNO
+midpoint balance means this saleable solution, it contains 2,560
+tonnes of hydrogen fluoride. Subtracting that from 15,500 tonnes
+charged leaves 12,940 tonnes. That amount can support 25,000 tonnes
+of HCFC-22 and 1,000 tonnes of generated HFC-23 on a reaction balance,
+before losses. It falls short if the production basis is 30,000
+tonnes of HCFC-22. The permit does not identify the concentration
+basis of the earlier table or show how its recovery flows were
+counted. The permit also identifies tetrafluoroethylene dimer as a
+coproduct partly sold and partly used on site, without giving the
+actual sales volume. These findings keep the fresh acid and coproduct
+allocation conditional.
+`Rijkswaterstaat, production and water permit, printed pp. 16 and 25 <https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1560/1/bijlage/RWS-2022.11353_DCMR_%28coordinatie%29_ontw._besluit_en_maatwerk_Chemours_RWSZ2018-00006445_%283%29.pdf#page=17>`_,
+`PBL and TNO, Dordrecht plant balance, Table 7 <https://publications.tno.nl/publication/34638336/yLRT2Q/rodriguez-2021-decarbonisation.pdf#page=20>`_.
+
+Rust et al. estimate 2.3–3.9 tonnes of annualised
+perfluorocyclobutane emissions (PFC-318) for the whole site during
+normal abatement. Using the earlier combined monomer output of
+13,000–17,000 tonnes and the IPCC 100-year factor gives a screening
+range of 1.38–3.06 kg CO₂-equivalent per kilogram of combined
+monomer. This range combines different reporting periods and
+assigns all observed PFC-318 to monomer production. The packaged
+UVEK 2025 biosphere has no exact PFC-318 reference. UVEK 2026 has
+an entry for the gas, but the bridge to the 3.10 biosphere lists
+it as unresolved. Keep the measured substance in the evidence.
+A climate-equivalent CO₂ exchange would misstate the inventory.
+`Rust et al., Dordrecht tracer estimates, Table 1 <https://doi.org/10.1038/s41586-024-07833-y>`_,
+`IPCC AR6, 100-year factors, Table 7.SM.7 <https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FGD_Chapter07_SM.pdf#page=30>`_.
+
 The generic rest-of-world TDI market adds no burden to its approved
 producer and retains the same native kilogram. The explicitly named
 ISOPA 2021 producer and market are different cases. The native aggregate
