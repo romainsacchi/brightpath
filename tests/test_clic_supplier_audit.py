@@ -5044,7 +5044,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1411, 4477, [42], ["common mining, dressing and titanium-slag smelting system"]),
         (1412, 4478, [39], ["common mining, dressing and titanium-slag smelting system"]),
-        (3649, 5762, [4], ["clean unfilled PTFE forming and cutting rejects"]),
+        (
+            3649,
+            5762,
+            [1, 4],
+            ["dry PTFE resin before forming and cutting", "clean unfilled PTFE forming and cutting rejects"],
+        ),
         (3997, 6198, [6], ["end-of-life reactivation"]),
         (3854, 6055, [9], ["saline mother liquor"]),
         (3857, 6058, [9], ["saline mother liquor"]),

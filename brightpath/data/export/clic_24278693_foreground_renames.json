@@ -7805,6 +7805,44 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for polytetrafluoroethylene",
+        "polytetrafluoroethylene",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "archived_amount": 1.0526315789473684,
+      "basis": "The gasket buys dry PTFE resin before forming and cutting. Its source uses emulsion-grade resin as a production proxy for granular moulding stock. UVEK's bulk inventory labelled tetrafluoroethylene estimates a PTFE plant with site-wide fuel and release data, without isolating the polymerisation and drying stages. The source market's direct delivery freight accounts for at most 1.5% of its result across 16 EF 3.1 indicators. The candidate lowers the resin-only climate result by about 40%. The Fujian acceptance report distinguishes granular suspension and dispersion resin, and gives observed line materials but shared utility metering. Gansu reports 1.06 to 1.08 kg monomer per kg of suspension resin for its design and comparator, with aggregate PTFE energy and wastewater figures. Keep the exact resin purchase open for a dry-resin production model with a supported polymerisation and drying boundary. The separately reported forming utilities and clean PTFE reject are outside this review.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/polytetrafluoroethylene-gasket-production-forming-resin-supply-proxy/versions/1.0.0/ (declared supplier and foreground boundary)",
+        "https://zenodo.org/records/24278693 (CLIC 3649, publication 5762, exchange index 1)",
+        "https://esu-services.ch/fileadmin/download/publicLCI/jungbluth-2012-LCI-Photovoltaics.pdf#page=191 (sections 15.4.11 and 15.4.13 and Table 15.8)",
+        "https://oss.fjhb.org/202408/14/200846/7450/%E6%B5%B7%E5%BE%B7%E7%A6%8F%E9%98%B6%E6%AE%B5%E6%80%A7%E9%AA%8C%E6%94%B6%E6%8A%A5%E5%91%8A-%E5%85%AC%E7%A4%BA%E7%A8%BF.pdf#page=24 (Fujian Haidefu acceptance report, Tables 3.3.4\u20133.3.7)",
+        "https://sthj.gansu.gov.cn/sthj/c105990/202401/173832694/files/d00127ef50dc4780852108e1a10a39fc.pdf (Gansu Juhua design and Zhejiang comparator, Table 4.32.8-6)",
+        "Read-only EF 3.1 comparison of the exact dry-resin market, its direct freight and the native UVEK bulk candidate."
+      ],
+      "links": [
+        {
+          "consumer_id": 3649,
+          "consumer_publication": 5762,
+          "exchange_index": 1,
+          "archived_database": null,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "clic-72c8dae5bb4d4ff5a41eb6af5f0fa904",
+            "identity": [
+              "polytetrafluoroethylene gasket production, forming, resin supply proxy",
+              "PTFE gasket, unfilled, engineering reference",
+              "GLO",
+              "kilogram"
+            ],
+            "source_version": "3.12"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for hazardous waste, for underground deposit",
         "hazardous waste, for underground deposit",
         "RER",
