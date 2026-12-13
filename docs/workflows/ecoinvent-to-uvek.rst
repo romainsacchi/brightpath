@@ -23077,6 +23077,34 @@ moisture basis. The six purchases remain open.
 `Rousselot plant inspection, bone reception and acid treatment <https://georisques.gouv.fr/webappReport/ws/installations/inspection/dHAb64ewxWvn8zmv0sy3jwpNJ0n4t03J#page=7>`_,
 `Gelita, Memmingen ossein plant description <https://www.gelita.com/index.php/de/karriere/standorte/werk-memmingen>`_.
 
+The UVEK 2025 catalog also lacks a bovine live-weight supplier that
+could carry the upstream bone burden. A Swedish beef climate benchmark
+shows why this gap matters. The published 19–22 kg CO₂e per kilogram
+of carcass corresponds to about 10–12 kg per kilogram of live weight
+using the 53% carcass yield from a separate Swedish cattle study.
+For the EU default food-grade bone allocation and the reported
+fresh-bone glue yield, the farm contribution alone is about 6.7–9.3
+kg CO₂e per kilogram of glue. This is a conditional climate comparison.
+The Swedish beef study and carcass yield do not identify the smelter's
+glue supplier or provide a UVEK inventory. Using the archived doses,
+the difference between this allocation and a zero upstream burden
+would be about 0.0006–0.0008 kg CO₂e per kilogram of copper cathode
+and 0.058–0.080 kg per kilogram of silver. The latter has the largest
+glue purchase per kilogram of product among the six records.
+
+A separate UNIDO design for industrial glue confirms acid and lime
+pretreatment, evaporation and drying. Its stated 33 kW and capacity of
+300 tonnes a year lack the operating hours and boiler fuel needed
+to estimate heat and electricity per kilogram. UNIDO's field survey
+of mixed bone-and-hide glue factories gives wastewater flow and
+organic load without matching glue output. The surveys support
+the process boundary. A shared helper still needs a usable bone
+supply and utility and wastewater inputs on the same product basis.
+`Ahlgren et al., Swedish beef climate benchmark, section 3.1 <https://research.chalmers.se/publication/541821/file/541821_Fulltext.pdf#page=7>`_,
+`Hammar et al., Swedish live-weight to carcass conversion, section 2 <https://pub.epsilon.slu.se/27612/1/hammar-t-et-al-220425.pdf#page=3>`_,
+`UNIDO small-scale industrial glue design <https://downloads.unido.org/ot/48/13/4813146/15001-20000_16057.pdf#page=103>`_,
+`UNIDO Damascus field survey, section 7.2.2 and Table 26 <https://downloads.unido.org/ot/48/07/4807492/20001-_21514.pdf#page=149>`_.
+
 Four inputs in each of the six Rönnskär inventories share a generic
 inorganic-chemical link in RAWCLIC. Their source rows distinguish lead
 oxide flux, Ekoflock 91 polyaluminium chloride, metallic iron powder,
