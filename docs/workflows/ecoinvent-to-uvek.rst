@@ -9825,13 +9825,27 @@ The RAWCLIC matte inventory (4735) records the same credit and a separate
 air release, plus an agricultural-soil release. Its detailed workbook
 explicitly labels the credit as substitution, while the BAT4EVER
 low case reports no corresponding acid release to agricultural soil.
-The RAWCLIC inventory's two reported releases
-total 0.78120 kg per kilogram of matte, almost exactly the amount credited
-as sold. This is a foreground evidence gap, not proof that one exchange
-should be deleted. Keep both releases and the credit in the archive and
-hold the mapping until the credited and released streams can be separated.
+Both workbooks trace to the Nickel Institute's 2021 nickel sulphate
+study. Eighteen RAWCLIC rows match the named BAT4EVER exchanges at
+exactly 99.75% of their amounts. This includes the air release.
+RAWCLIC kept the full 0.78125 kg substitution credit, but its
+0.779296875 kg agricultural-soil release is exactly 99.75% of the
+credited acid mass. BAT4EVER has no such soil release. The matching
+factor points to the same coproduct being entered a second time.
+A published Sudbury route also reports about 0.78 kg of saleable acid
+per kilogram of matte. Glencore's 2018 facility report records acid
+sold and released to air separately and reports zero acid released to
+land. Neither source identifies the origin of RAWCLIC's extra row
+or establishes which acid production the credit replaces.
+For the CLIC source review, confirm whether RAWCLIC row 144 should be
+removed as a duplicate of the coproduct in row 132. Row 143 represents
+the separate air release. Pending that review, keep the three published
+exchanges and leave the supplier approval open.
 `BAT4EVER workbook, 0.Ni rows 247 and 262 <https://zenodo.org/records/12724732>`_,
 `RAWCLIC nickel workbook, PR11 rows 88, 132 and 143–144 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
+`RAWCLIC source trace, supplement 3, ProductionRoutes_Details row 85 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344925005865-mmc3.xlsx>`_,
+`Vegh et al., smelting operations and coproducts, section 2.2 <https://doi.org/10.3390/su181910053>`_,
+`Glencore Sudbury, 2018 toxics accounting, annual mass-flow summary <https://minedocs.com/20/Glencore-Smelter-Sudbury-Operations-12312018.pdf#page=30>`_,
 `Glencore Sudbury, commercial acid strength <https://www.glencore.ca/.rest/api/v1/documents/40d9ddf721c0fb034be9faa1c0b06a2f/Annual%2BEMT%2BMeeting%2BMinutes%2Band%2BPresentation%2B-%2BJuly%2B2025.pdf#page=4>`_,
 `Glencore, North American sulphuric acid distribution <https://www.glencore.ca/en/what-we-do/sulphuric-acid>`_.
 
