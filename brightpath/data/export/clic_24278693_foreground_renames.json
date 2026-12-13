@@ -16693,7 +16693,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Yang Figure 1 reports 25 kg of spent carbide slag per tonne of alumina. RAWCLIC preserves the mass but assigns it to a fresh calcium carbide market. Technical calcium carbide cannot supply this recovered feed. The study does not state whether the dose is wet or dry. The separate Bayer-process case reports wet PVC residue with 25 to 45 percent moisture and preparation using recycled liquor, but that case does not establish the study site mass basis or its preparation burden. Keep this exchange open for a documented recovered calcium feed.",
+      "basis": "Yang et al. report 25 kg of spent carbide slag per tonne of alumina and identify the 2013 Chinese industry average as the data source. RAWCLIC keeps the mass but assigns it to fresh calcium carbide. The original study excludes transport and leaves the slag grade and wet or dry basis unspecified. The 2.5% purchase also exceeds the study's 1% mass threshold for omitting upstream data for common materials. An industry guide describes directly reused settled liquid carbide lime at 25 to 30% calcium hydroxide by mass. That grade would supply 6.25 to 7.5 kg of calcium hydroxide at the reported dose. An independent Chinese Bayer patent describes a filter cake with 25% moisture and 55% effective CaO equivalent by wet mass, then dilutes it with recycled liquor at the alumina plant. That grade would supply 13.75 kg of effective CaO, equivalent to about 18.2 kg of calcium hydroxide. These are distinct grades, with different preparation requirements. The original CLCD supplier record or equivalent evidence is needed to select a grade and account for recovery and preparation. Keep the reported mass and the scope of the exact hold.",
       "links": [
         {
           "consumer_id": 4369,
@@ -16721,8 +16721,9 @@
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR9_Al_CN row 28)",
         "https://patents.google.com/patent/CN101708859B/zh (claims 1 and 2)",
         "https://zenodo.org/records/24278693",
-        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=3 (Yang et al., 25 kg/t slag and CLCD background provenance)",
-        "https://patentimages.storage.googleapis.com/bd/eb/e5/3c685dbb019d2a/CN101708859A.pdf#page=4 (separate wet PVC slag example, not the Yang plant)"
+        "https://25798422.s21i.faiusr.com/61/ABUIABA9GAAg5_yb-gUovciR7AE.pdf#page=2 (Yang et al., system boundary and material threshold, Figure 1 and input data provenance on page 3)",
+        "https://patentimages.storage.googleapis.com/bd/eb/e5/3c685dbb019d2a/CN101708859A.pdf#page=4 (Chinese Bayer process, first wet PVC residue example and recycled-liquor dilution)",
+        "https://www.eiga.eu/wp-content/uploads/2025/05/DOC143.pdf#page=6 (European Industrial Gases Association, sections 4.5 and 4.6.1, settled slurry composition and alternative dewatering)"
       ],
       "archived_amount": 0.025
     },
