@@ -2915,18 +2915,24 @@ the original retirement workbook reconciles that quantity basis. The UVEK
 helper is already available; no additional helper is justified for this
 unresolved foreground amount.
 
-All four hybrid aircraft still need suppliers for permanent-magnet
-treatment. The workbooks assign one battery-treatment proxy to the full
-magnet mass and send the unrecovered fraction to a nickel-slag market.
-The archive hands off the recovered magnet material without a production
-credit. The native battery reference carries no active treatment. The
-native nickel-slag landfill covers only one fate in the source market.
-The cited magnet-recycling study documents magnet processing and does not
-establish the disposal route for this aircraft scenario.
+All four hybrid aircraft model a 65% magnet recovery scenario. The
+workbooks send the remaining 35% to a nickel-slag treatment proxy.
+Jin's recycling workbook names residual landfill for its nickel slag
+and records pig-iron sludge separately. BrightPath restores the
+specified landfill route for the four aircraft exchanges and uses
+the native dry nickel slag treatment at medium confidence. The
+aircraft model's 35% fraction and recorded masses are retained.
+Jin's 10% decoating residue fraction comes from a different process
+balance. The native Swiss service uses its own containment and
+leachate model and begins at the landfill gate. The separate
+battery-treatment proxy for magnet recycling still needs an active
+supplier. Recovered magnet material leaves the aircraft system
+without a production credit.
 `Published CLIC archive, records 4271, 4281, 4307 and 4312 <https://zenodo.org/records/24278693>`_,
 `Thonemann et al., GENESIS retirement workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0>`_,
 `Doka, underground hazardous-waste disposal, section 10 <https://www.doka.ch/13_III_Landfills.pdf>`_,
 `Jin et al., magnet-to-magnet recycling <https://doi.org/10.1021/acs.est.7b05442>`_.
+`Jin et al., recycling workbook, Decoating~Sintering rows 13, 40 and 41 <https://doi.org/10.1021/acs.est.7b05442.s003>`_.
 
 The potassium bicarbonate inventory passes with native potassium carbonate
 and European liquid carbon dioxide. The archived carbonate, carbon dioxide
@@ -23090,9 +23096,8 @@ slag landfill at medium confidence. It preserves the 0.0375 kg mass.
 The Swiss inventory supplies an engineered landfill and its own
 leachate assumptions. The Canadian sensitivity study gives no
 specific hauler, receiving site, moisture or recovery split.
-Only the Canadian exchange uses this disposal scenario. The worldwide
-matte and aircraft links still need evidence about their receiving
-treatments.
+The worldwide matte still needs evidence about the receiving treatments
+and the share routed to material recovery.
 `RAWCLIC nickel workbook, PR11 rows 97, 115 and 128–133 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Environment Canada, Canadian smelter flowsheets, Figures A6.6.1 and A6.7.1 <https://publications.gc.ca/collections/collection_2014/ec/En84-121-1997-eng.pdf#page=170>`_,
 `Sudbury smelter report, sections 3.2.4–3.2.5 <https://minedocs.com/20/Glencore-Smelter-Sudbury-Operations-12312018.pdf#page=14>`_.
