@@ -10939,27 +10939,6 @@
           ]
         },
         {
-          "consumer_id": 4355,
-          "consumer_publication": 6556,
-          "exchange_index": 10,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.00169661459392197,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR6_Al_GCC / row 19.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0031",
-            "identity": [
-              "anode paste production",
-              "anode paste",
-              "IAI Area, Gulf Cooperation Council",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-d1138db6200e4cde8df339f1a3a95080"
-          ]
-        },
-        {
           "consumer_id": 4356,
           "consumer_publication": 6557,
           "exchange_index": 15,
@@ -10978,27 +10957,6 @@
           },
           "runtime_code_aliases": [
             "clic-ce49568c00f648b7b684de8f8ebacd0a"
-          ]
-        },
-        {
-          "consumer_id": 4357,
-          "consumer_publication": 6558,
-          "exchange_index": 9,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.00156852091892508,
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0033",
-            "identity": [
-              "refining of aluminium ingot",
-              "aluminium, ingot",
-              "IAI Area, Gulf Cooperation Council",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-2b1f3e4a5ecf4ef1b8f462364a8d60b3"
           ]
         },
         {

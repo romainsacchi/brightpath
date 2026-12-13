@@ -29761,6 +29761,23 @@ fines treatment for the survey exchanges remain unknown.
 `Tomago feasibility study, Table 1 <https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=DA4980%2F90-PA-29%2120210827T021818.731+GMT#page=9>`_ and
 `Alba 2019 sustainability report, refractory waste <https://bahrainbourse.com/ESGDocuments/21082023080340Ar/21082023080340Ar_File1.pdf#page=29>`_.
 
+The Gulf anode-paste and ingot-casting inventories (4355 and 4357)
+report 1.697 and 1.569 g of landfilled refractory per kilogram of
+their products. Both quantities match the survey row that excludes
+spent pot lining. EGA's anode and cast-house models identify inert
+landfill for these furnace wastes, separately from hazardous waste
+and dross. These two exchanges reuse the existing inert mineral
+waste collection and landfill helper at medium confidence. It uses
+a Swiss landfill and a 40 km road collection scenario. The records
+retain their masses and change sign once to express treatment demand.
+Actual haul distances, moisture and waste composition remain unknown.
+EGA's electrolysis model treats spent pot lining within its refractory
+waste discussion, so it does not provide the same separate evidence
+for the Gulf electrolysis exchange.
+`IAI Gulf product sheet, cells G93 and K93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, PR6 rows 19 and 84 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`EGA standard aluminium inventory, sections 3.2.6–3.2.7 and Figures 8–10 <https://www.ega.ae/media/lgknmg5d/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production-0425.pdf#page=27>`_.
+
 The Africa and Other Asia surveys report four more external recycling
 exchanges. South African refractory crushing and road-base recovery,
 and Indian aluminium refractory reuse and third-party recycling, support
