@@ -33590,6 +33590,26 @@ stream, and the triple-effect evaporation and centralized treatment
 of monomer wash water still need coverage.
 `Dongyue monomer environmental assessment, Tables 3-51, 3-55 and 3-56 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf>`_.
 
+Dongyue reports 3,000 tonnes of steam per year for the shared
+evaporator, separately from the 58,800 tonnes for monomer production.
+Allocating the evaporator steam by the reported high-salt water
+volumes gives 0.078–0.079 kg of additional steam per kilogram of
+monomer, including an allowance for shared incinerator scrubber water.
+Using the native steam and combustion supplies, evaporation steam
+and incinerator support fuel together add 0.070–0.084 kg CO₂-equivalent
+per kilogram to the screening estimate. This accounts for the
+assigned energy. Wastewater treatment reagents and salt disposal
+remain outside the calculation.
+
+The plant plans to reuse 80% of treated water on site. Applying the
+remaining 20% to the tracked monomer and incinerator water gives
+0.027 litres per kilogram going to the group's treatment plant.
+The ratio is plant-wide and represents transfer for further treatment.
+The report traces fluoride into a mixed salt residue. Its raw liquor
+concentrations cannot be treated as freshwater releases.
+`Dongyue steam balance, Figure 3-6 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf#page=92>`_,
+`Dongyue shared water treatment, Table 3-63 and section 3.13.2 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf#page=138>`_.
+
 The main unresolved choice is the upstream HCFC-22 inventory. A
 separate Dongyue upgrade assessment gives 0.535 kg of hydrogen
 fluoride, 1.416 kg of trichloromethane, 0.48 kWh of electricity
@@ -33613,13 +33633,22 @@ scoped choice of representative feedstock.
 `Dongyue 2015 HFC-23 destruction verification, Tables 23–25 <https://www.dongyuechem.com/UploadFiles/News/2017/11/59604c1b-224a-43d4-80ed-df219c4d575c.pdf#page=22>`_.
 
 HFC-23 can also be released during conversion of HCFC-22 to
-monomer. The published sensitivity range of 0.04–0.15% of feedstock
-would add 10.5–39.4 kg CO₂-equivalent per kilogram of TFE at the
-Dongyue feed rate. It describes an industry range rather than a
-plant measurement. The same study found that atmospheric estimates
-for eastern China exceed China's reported releases, so the plant
-screen needs a defensible basis for releases at both stages.
-`Adam et al., 2024, regional emissions and inventory methods <https://pmc.ncbi.nlm.nih.gov/articles/PMC11663144/#Sec9>`_.
+monomer. The UNEP range of 0.04–0.15% of feedstock describes
+generation before abatement. If all were released, it would add
+10.5–39.4 kg CO₂-equivalent per kilogram of TFE at the Dongyue
+feed rate. The Dongyue design sends a combined fluorocarbon stream
+to an incinerator and estimates fugitive HCFC-22, TFE and HFP
+separately. Its fugitive and stack tables give no HFC-23 release
+factor. The report's acid-gas removal efficiencies refer to HF
+and HCl. Use a measured or otherwise documented release for
+HFC-23 at each stage. The same site's 2025 upgrade notice confirms
+monomer recovery and industrial wastewater treatment. The public
+disclosure withholds the underlying material balance and certain
+monitoring data, so it leaves this release factor unresolved.
+`UNEP, TFE/HFP by-product generation and abatement, section 3.3.2 <https://ozone.unep.org/system/files/documents/TEAP-MCTOC-response-to-decision%20XXXIV7-report-september2023.pdf#page=33>`_,
+`Dongyue incinerator and fugitive emissions, Tables 3-55 and 3-60 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=1ef46a46b24146f8ab3efb438f5037ef.pdf#page=129>`_,
+`Zibo regulator, 2025 TFE upgrade notice <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682664.7259/doc_67ab167a2a429136114b4bfe.html>`_,
+`Dongyue, 2025 disclosure statement <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_6787232a6905e80321717032_d564d90430812a1be673c4f6dbae83d7.pdf>`_.
 
 The Dordrecht site offers a separate check on the monomer-stage
 utilities. PBL and TNO assign 111 TJ of electricity, 87 TJ of natural
