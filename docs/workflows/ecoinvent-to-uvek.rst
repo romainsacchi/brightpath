@@ -16106,8 +16106,10 @@ monomer scenario, once the fresh inputs, utilities and coproduct
 allocation are known. The binder mapping remains open.
 `Shandong Kaisheng environmental assessment, section 2.4.7, Tables 2-62 and 2-63 <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_659ba6ba0a4ce58929e76426_bfc6e2ee826a31a993f8993d9be85e14.pdf#page=66>`_.
 
-The Vapi plant's published permit balance closes at 2,720 kg of
-polymer-grade monomer per batch. Per kilogram of monomer, it uses
+The Vapi plant's published permit tables give 2,720 kg of polymer-grade
+monomer per batch. Total input and output masses balance, but the
+reported composition does not conserve sulfur. Per kilogram of monomer,
+the design lists
 0.680 kg sulfur trioxide, 0.202 kg dimethyl sulfate and 0.932 kg
 fresh monochlorobenzene. Each has an exact UVEK plant-gate supply.
 The design sends 6.38 kg of wastewater per kilogram of monomer to
@@ -16130,6 +16132,23 @@ Allocating by dry product mass reduced the 1 kg steam case to
 treatment, the unidentified additive and any direct dryer emissions.
 `Ganesh Polychem assessment, section 2.4.1 and Tables 2.12 and 2.23–2.25 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=75>`_,
 `NIST, chlorobenzene enthalpy of vaporisation <https://webbook.nist.gov/cgi/cbook.cgi?ID=C108907&Mask=44>`_.
+
+The fresh sulfur trioxide and dimethyl sulfate supply about 881 kg
+of sulfur per batch. Even treating the 150 kg dilute acid input as
+pure acid raises the known input to only about 930 kg. The monomer and
+the stated 70% acid output together require about 1,073 kg. Even an
+implausible assumption that the entire 50 kg unnamed additive is sulfur
+leaves at least 93 kg unaccounted for, before sulfur in any wastewater
+or vent release. The proposed acid quantity in the permit amendment,
+1,235.29 tonnes per month, agrees with the batch acid output scaled
+to 1,000 tonnes of monomer. The amendment confirms the quantity on the
+design basis but gives no strength or independent check. The proposed
+acid coproduct therefore cannot support a resale credit or determine
+the allocation until its concentration and sulfur feed are reconciled.
+The design's solvent-recovery efficiency describes the distillation
+loop and does not resolve the separate dryer loss.
+`Ganesh Polychem assessment, sections 1.2.1, 2.4.1 and 2.6.1 <https://forum.valuepickr.com/uploads/default/original/2X/c/cbb655326cd3328a13d07aceeaa1e07dc1246a41.pdf#page=77>`_,
+`Indian Expert Appraisal Committee, amendment 19.4.3 <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/010320173QJVQR6U19theEACMinutesofmeeting.pdf#page=61>`_.
 
 Jiangmen publishes a separate polysulfone line balance. It uses
 200 g/mol for bisphenol A in its calculation, while the actual
