@@ -15360,6 +15360,35 @@ grade's ore-to-product yield.
 `Jilin Emergency Management Department, 2026 underground mine register, entry 164 <https://yjt.jl.gov.cn/gwtg/yjtwj/202602/t20260210_9419096.html>`_,
 `LB Minerals filter diatomaceous earth declaration, p. 9 <https://www.environdec.com/library/epd24843>`_.
 
+The US EPA survey of three integrated diatomite plants reports
+0.88–3.80 litres of make-up water and 45–200 g of mineral rejects
+per kg of ore processed. The plant with the lowest intake circulated
+8.70 litres per kg through its dust and waste system using settling
+pond recycle. Its circulating volume would overstate freshwater intake
+about tenfold. The Lompoc operating permit describes separate routes
+for returning dry and slurried mineral rejects to the mine. The
+Linjiang Imerys plant disclosure instead describes off-site collection
+of mineral residues and reuse of boiler blowdown for dust control and
+green space. A common treatment route cannot be assumed from the waste
+mass alone.
+
+An illustrative dry-solids balance treating those historical ore
+and reject figures on the same mass basis gives 1.05–1.25 kg of ore
+per kg of product before flux or other losses. At the CLIC dose,
+the paired scenarios imply 0.055–0.276 litres of make-up water and
+2.8–15.0 g of mineral rejects per kg of lithium carbonate. Adding
+UVEK Chinese tap water and Swiss inert landfill at those amounts
+raises the previous plain-calcination screen by up to 0.002 kg
+CO₂-equivalent per kg of filter aid, and its EF 3.1 water-use score
+by up to 3.8%. This sensitivity substitutes the historical reject
+quantities for the generic solid-waste estimate. It excludes the
+quarry's own land occupation and water balance. The US plants give
+test cases for a helper, while the Chinese supplier's process grade,
+ore yield and water and waste handling still need verification.
+`US EPA mineral-processing survey, pp. 220–222 <https://www.epa.gov/sites/default/files/2015-09/documents/mineral-mining_dd_1979.pdf>`_,
+`Lompoc diatomite plant operating permit, sections 2.1.3 and 2.3.1 <https://www.ourair.org/wp-content/uploads/Final-Combined-PT-70-PTO-5840-R7.pdf#page=15>`_,
+`Linjiang Imerys, wastewater and solid waste disclosures <https://www.eiacloud.com/gs/detail/10?id=61127CHZQ3>`_.
+
 The study gives a hydrogen peroxide mass without specifying the
 concentration. The TianGong reconstruction labels that quantity as
 30% peroxide, but does not give an independent measurement of the
