@@ -8068,6 +8068,17 @@ would also miss those losses' disposal.
 `European Commission, Textiles BREF (2023), section 3.6.2.8.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2023-01/TXT_BREF_2023_for_publishing%20ISSN%201831-9424_final_1_revised.pdf#page=315>`_,
 `Cotton stenter energy benchmark <https://doi.org/10.1080/07373937.2021.1907401>`_.
 
+China's textile inventory guidance also separates stenter finishing
+from pretreatment and dyeing. For chemical finishing and heat setting
+it reports 0.227 g of total particulate matter generated per kilogram
+of finished knit fabric, or about 0.046 g after the specified controls
+when they run throughout production. Its waste factors include 32.35 g
+of ordinary industrial waste and 3.20 g of hazardous waste per kilogram.
+These describe a combined chemical finishing and heat-setting stage.
+They do not identify waste composition or destinations, and cannot
+stand in for the coat workbook's separate estimate of textile loss.
+`China Ministry of Ecology and Environment, textile industry factor manual 1762, p. 22 <https://www.mee.gov.cn/uplodfile/1762%E9%92%88%E7%BB%87%E6%88%96%E9%92%A9%E9%92%88%E7%BC%96%E7%BB%87%E7%89%A9%E5%8D%B0%E6%9F%93%E7%B2%BE%E5%8A%A0%E5%B7%A5%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=23>`_.
+
 An IPCC screening calculation for the coat's separately specified
 unmanaged landfill gives 0.032–0.064 kg of methane generated over the
 full decay period per kilogram of discarded textile. It uses the
@@ -15267,6 +15278,35 @@ and processing balances remain open.
 `Baishan Development and Reform Commission, energy decision 94 of 2025, pp. 1–2 <https://www.cbs.gov.cn/zw/ztzl/bssbjxzfxxgs/xzzfbm/xzzffgw/shgs24/202504/W020250423509515676594.pdf#page=2>`_,
 `Linjiang Changbaishan, patent CN108905958A, examples 1–4 <https://patents.google.com/patent/CN108905958A/zh>`_,
 `Linjiang Imerys, environmental disclosure, air emissions and solid waste <https://www.eiacloud.com/gs/detail/10?id=61127CHZQ3>`_.
+
+The national emissions manual gives separate drying and calcination
+factors for filter aids fired with coal-derived gas. At full operation
+of the specified controls, the two stages together give about 0.347 g
+of stack dust, 0.312 g of sulfur dioxide and 1.489 g of nitrogen oxides
+per kilogram of filter aid. Calcination also gives 30 g of ordinary
+solid waste. The factors exclude fugitive dust and do not identify
+particle sizes or the waste destination. The separate Linjiang plant
+routes kiln exhaust through the dryer for heat recovery, so adding the
+two factors is a separate-stage scenario.
+
+The Baishan energy decision implies a coal heating value of about
+26.43 MJ/kg after removing the electricity, diesel and LPG equivalents.
+With the default bituminous-coal carbon factor and full oxidation, the
+coal contributes 0.390 kg of direct fossil CO₂ per kilogram of filter aid.
+Using UVEK fuel and power supplies, the plain calcined and 3–7% soda ash
+scenarios give partial climate scores of 0.53–0.59 kg CO₂-equivalent per
+kilogram. That is 32–35 g at the archived 60 g dose per kilogram of
+lithium carbonate. The partial scores exclude quarry operations, direct
+water use, treatment of the solid waste, and delivery. The plant
+disclosure's 19,526.8 m² of existing factory land gives about
+0.000325 m²·year per kilogram at the proposed output if entirely assigned
+to this line. The actual shared occupation and quarry area remain
+unresolved. The evidence supports a processing scenario for a future
+helper, with the ore-to-product yield and site water balance still open.
+`China Ministry of Ecology and Environment, industry factor manual 3099, p. 10 <https://www.mee.gov.cn/uplodfile/3099%E5%85%B6%E4%BB%96%E9%9D%9E%E9%87%91%E5%B1%9E%E7%9F%BF%E7%89%A9%E5%88%B6%E5%93%81%E5%88%B6%E9%80%A0%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=11>`_,
+`GB/T 2589-2020, energy equivalence method and Annex A <https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=53D1440B68E6D50B8BA0CCAB619B6B3E>`_,
+`IPCC, 2006 Guidelines, Volume 2, Chapter 1, Table 1.4 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>`_,
+`Linjiang Changbaishan expansion, public project disclosure <https://www.sxtchx.com/stbc/index/detail?sid=55918816761ab4ba5eb33f71ac48cfc8>`_.
 
 The Ganguzi reclamation plan describes a proposed underground
 diatomite mine in the same province. Its design has 0.703 hectares
@@ -22696,6 +22736,21 @@ records factories paying for bones. The UVEK 2025 catalog has no
 bone feedstock or bone-glue supply. The archive gives no basis for
 treating the bones as burden-free or assigning all shared processing
 to the glue.
+
+The EU Environmental Footprint method assigns a default economic
+allocation ratio of 0.12 per kilogram of food-grade bovine bones
+relative to a kilogram of live weight. Applied to the fresh-bone
+yield above, this represents the farm-through-slaughter burden
+associated with about 0.67–0.80 kg of bovine live weight per kilogram
+of glue. This is a comparison for a specified feed category.
+The Rönnskär study does not identify the species or feed category.
+China's animal-glue manual estimates other glue effluent from the
+acid-treated hide gelatin process. Its default gives 520 kg
+of wastewater and 0.872 kg of chemical oxygen demand before treatment
+per kilogram of glue. Those figures support a generic comparison.
+They cannot establish the load from washing and extracting fresh bones.
+`European Commission, Environmental Footprint method, Annex I Table 17 <https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02021H2279-20211230#page=344>`_,
+`China Ministry of Ecology and Environment, animal glue industry factor manual 2667, pp. 17 and 19 <https://www.mee.gov.cn/uplodfile/2667%E5%8A%A8%E7%89%A9%E8%83%B6%E5%88%B6%E9%80%A0%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=19>`_.
 
 European plant data give a process comparison. The Rousselot plant at
 L'Isle-sur-la-Sorgue reports about 515–665 kWh of electricity and
