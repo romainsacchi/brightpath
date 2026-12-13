@@ -21482,11 +21482,23 @@ road freight for the reported 800 km trip from Poços de Caldas to
 Cezarina and uses 30% moisture for the shipped cake. The trial route
 was longer than the operator's indicated 225 km limit for routine
 sales. The 2019 survey does not identify the shipment mode or
-distance. The service ends at the recycler's gate. The global and
-Australian recycling exchanges still need reviewed handoffs.
+distance. The service ends at the recycler's gate.
 `Alcoa Brazil 2023 sustainability report, industrial clinker trial <https://www.alcoa.com/brasil/pt/pdf/relatorios-sustentabilidade/Relatorio-Sustentabilidade-2023.pdf#page=39>`_,
 `Alcoa Poços de Caldas filter press, cake moisture <https://aacom.apps.alcoa.com/brasil/pt/news/releases?id=2022%2F08%2Falcoa-pocos-de-caldas-inicia-testes-com-residuo-do-projeto-filtro-prensa&year=y2022>`_,
 `Reset, trial shipment distance and commercial limit <https://capitalreset.uol.com.br/economia-circular/alcoa-quer-vender-seus-rejeitos-para-descarbonizar-o-cimento/>`_.
+
+For Australia (4335), the recycling exchange preserves 8.232 grams
+of dry residue per kilogram of alumina. Queensland recorded red-mud
+recovery in 2018–19. The helper uses a documented Western Australian
+delivery to the Meredith Drain catchment as a regional proxy. It uses
+17 km of road freight, based on a route from the refinery to a
+representative point in the catchment, and assumes 35% moisture based
+on an Australian waste study. The helper ends at the receiving gate
+and assigns no land application or material credit. The global
+exchange still needs a reviewed recycling route.
+`Queensland recycling and waste report 2019, red-mud recovery <https://www.qld.gov.au/__data/assets/pdf_file/0033/129669/recycling-waste-report-2019.pdf#page=20>`_,
+`Western Australian EPA, Wagerup residue reuse trial <https://www.epa.wa.gov.au/sites/default/files/PER_documentation/A0895_R0779_CER.pdf#page=153>`_,
+`Australian waste and materials efficiency report, red-mud moisture <https://www.agriculture.gov.au/sites/default/files/documents/headline-economic-values-waste-final-report-2017.pdf#page=81>`_.
 
 The Russia and Other Europe alumina record (4350) also mislabels a
 different recycled by-product as inert waste for final disposal. Its
