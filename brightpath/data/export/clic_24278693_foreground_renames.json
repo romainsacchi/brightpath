@@ -10563,7 +10563,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The authors specify vanadium-bearing iron concentrate by kilogram for pelletising and sintering. The actual source allocates burdens from a common mining, dressing and titanium-slag smelting system to the iron concentrate. The separately published Pangang concentrate inventory stops at ore concentration, provides no titanium coproduct allocation, and does not establish a matching iron, vanadium or titanium grade. Its successful conversion is not evidence of equivalent supply. Preserve both recorded amounts and require a supported co-production boundary or a reviewed foreground model revision before linking these purchases.",
+      "basis": "The authors specify vanadium-bearing iron concentrate by kilogram for pelletising and sintering. The actual source allocates burdens from a common mining, dressing and titanium-slag smelting system to the iron concentrate. The separately published Pangang concentrate inventory stops at ore concentration and gives no titanium coproduct allocation or matching grade. Liao's Tables S2 and S4 imply 113% titanium recovery if the two reported grades and the reported smelter feed rate are combined. The newer Meililin assessment provides a consistent design balance for a distinct slag and hot-metal plant. It does not establish the historical joint allocation or mine water and tailings inventory. Preserve both amounts until the joint boundary can be modelled with a supported balance or the foreground is revised.",
       "links": [
         {
           "consumer_id": 1411,
@@ -10613,7 +10613,9 @@
         "https://doi.org/10.1016/j.jclepro.2017.09.240 (Gao et al., Tables 1–2, separate mining and smelting stages)",
         "https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/24890 (process documentation for the jointly produced commodities; exact 3.12 concentrate checked read-only)",
         "https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx (PR3_V2O5_CN_PanSteel rows 9–19, mine and concentration only)",
-        "https://doi.org/10.3390/separations10110574 (Panxi concentrate grades and variable mineralogy)"
+        "https://doi.org/10.3390/separations10110574 (Panxi concentrate grades and variable mineralogy)",
+        "https://doi.org/10.1007/s11367-012-0429-4 (Liao et al., supplementary Tables S2 and S4, concentrate grade and slag material inputs)",
+        "https://sthjt.sc.gov.cn/sthjt/c103939/2024/5/6/d0b106a437764cfe948192e20bc2e86f/files/%E5%85%AC%E7%A4%BA%E6%9C%AC.pdf#page=178 (Meililin assessment, Tables 4.4-1 and 4.4-2, annual dry-mass and titanium balance)"
       ]
     },
     {

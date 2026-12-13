@@ -41581,11 +41581,35 @@ Gao's Table 1 distinguishes the main iron concentrate from the
 secondary iron concentrate recovered during titanium processing. Its
 ore-mining and first-separation electricity totals give about 0.088 kWh
 per kilogram of main iron concentrate before allocation to the other
-outputs. That value is a check on stage boundaries. It cannot be added
-to the separately allocated Liao inventory or used to quantify the full
-source supply. Both CLIC purchases stay open at their published masses.
+outputs. Those figures cover mining and first separation.
+
+Taken together, Liao's Tables S2 and S4 give 1.7 kg of concentrate at
+48.8% titanium dioxide per kilogram of slag at 94%. That is 0.830 kg
+of titanium dioxide in the feed and 0.940 kg in the slag. The implied
+113% recovery means the reported grade and feed rate cannot both
+describe the same smelting balance.
+
+The newer Meililin design supplies a consistent regional comparison.
+It gives 600,000 tonnes of concentrate at 47.52% titanium dioxide per
+year for 330,000 tonnes of slag at 85% and 170,000 tonnes of hot metal.
+The slag contains about 98.4% of the titanium dioxide entering with the
+fresh feed. The table also reports coke, electrodes and dust control.
+The plant blends regional and imported ore and recovers furnace gas for
+power. An illustrative mass allocation pools 10 kg of iron concentrate
+from Liao's mine with the Meililin smelter's 0.55 kg of slag and 0.28 kg
+of hot metal per kilogram of titanium concentrate. On that basis,
+mining and dressing account for 0.030 kWh of purchased electricity
+per kilogram of joint output and smelting adds 0.138 kWh and 0.032 kg
+of direct fossil CO₂. The calculation shows why dropping smelting can
+matter. It uses the new plant's net purchased electricity and excludes
+its reported grid emissions to avoid counting them twice. The historical
+allocation, water and tailings inventory still require evidence. Both
+CLIC purchases stay open at their published masses.
 `Zhang et al., supporting workbook, inventory_chemical rows 188 and 243 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `Gao et al., Table 1 and Figure 2, concentrate and middlings <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
+`Liao et al., supplementary Tables S2 and S4, beneficiation and slag production <https://doi.org/10.1007/s11367-012-0429-4>`_,
+`Meililin environmental assessment, Tables 4.4-1 and 4.4-2, dry mass and titanium balances <https://sthjt.sc.gov.cn/sthjt/c103939/2024/5/6/d0b106a437764cfe948192e20bc2e86f/files/%E5%85%AC%E7%A4%BA%E6%9C%AC.pdf#page=178>`_,
+`Meililin environmental assessment, section 7.7, net electricity and direct carbon emissions <https://sthjt.sc.gov.cn/sthjt/c103939/2024/5/6/d0b106a437764cfe948192e20bc2e86f/files/%E5%85%AC%E7%A4%BA%E6%9C%AC.pdf#page=439>`_,
 `Ecoinvent joint mine and slag operation documentation <https://ecoquery.ecoinvent.org/3.11/cutoff/dataset/24890>`_,
 `RAWCLIC vanadium workbook, PR3_V2O5_CN_PanSteel rows 9–19 <https://zenodo.org/records/15075067/files/V_LCIs_BW_Final_v1.xlsx>`_.
 
