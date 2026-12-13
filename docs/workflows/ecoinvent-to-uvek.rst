@@ -30066,6 +30066,30 @@ inventory models spent pot lining, which has a separate survey row.
 `Aluminium Dunkerque prefectural permit, section 6.3, pp. 51–52 <https://www.nord.gouv.fr/contenu/telechargement/75914/465502/file/230621%20APC%20ALVANCE%20ALUMINIUM%20DUNKERQUE%20%C3%A0%20GRAVELINES%20et%20LOON-PLAGE%20sans%20annexes%20confidentielles.pdf#page=51>`_ and
 `Alvance Aluminium Dunkerque 2020 environmental report, waste register <https://fr.scribd.com/document/1013180406/ALVANCE-RAPPORT-ANNUEL>`_.
 
+The ADEME–FNADE French landfill benchmark reports about 124 kg of
+CO₂ per tonne of hazardous mineral waste for the surveyed stabilisation
+and disposal route. About 111 kg per tonne comes from production of
+stabilisation materials. Applied as a screening comparison to the two
+archived demands, the complete route gives about 58 and 48 mg of CO₂
+per kilogram of aluminium product. Excluding the contribution from
+stabilisation materials leaves about 6 and 5 mg. This subtraction
+isolates a contribution from the published inventory. Direct placement
+still has its own liner, placement and leachate requirements.
+
+The Dièves design distinguishes direct placement from conditioning
+after admission testing. It specifies a lined cell and proposes reusing
+collected contact water in stabilisation. The UVEK Swiss residual
+landfill operation module supplies fuel and electricity alone, with
+about 3.4 kg CO₂-equivalent per tonne of waste in EF 3.1. The separate
+native spent pot lining service includes about 400 kg of cement per
+tonne of waste, freight and 25 direct releases to water. Its climate
+score is about 301 kg CO₂-equivalent per tonne. These screens have
+different boundaries and methods. A reusable secure-landfill helper
+would need a documented conditioning share and leachate fate without
+transferring the spent pot lining releases to these refractory streams.
+`ADEME–FNADE benchmark, Table 165 <https://temis.documentation.developpement-durable.gouv.fr/docs/Temis/0059/Temis-0059657/16878.pdf#page=168>`_,
+`Dièves landfill design, pp. 30–34 <https://www.debatpublic.fr/sites/default/files/2022-09/ISDD%20dossier.pdf#page=31>`_.
+
 The Africa and Other Asia surveys report four more external recycling
 exchanges. South African refractory crushing and road-base recovery,
 and Indian aluminium refractory reuse and third-party recycling, support

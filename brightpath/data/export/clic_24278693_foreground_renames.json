@@ -10846,7 +10846,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "Both masses match IAI row 93 for landfilled refractory excluding spent pot lining in the Europe product sheet. The Dunkerque prefectural permit lists class-1 landfill for electrolysis ladle refractory and contaminated cast-house refractory, with recovery for the separate non-hazardous cast-house stream. The survey gives no regional landfill class split, waste assay or conditioning quantities. A matching UVEK treatment needs evidence for those parameters. Preserve both masses and their separate scopes.",
+      "basis": "Both masses match IAI row 93 for landfilled refractory excluding spent pot lining in the Europe product sheet. Dunkerque's permit lists class-1 landfill for electrolysis ladle refractory and contaminated cast-house refractory, with recovery for the separate non-hazardous cast-house stream. The French landfill benchmark attributes about 89% of the surveyed route's CO2 to stabilisation materials. The Dièves design separates direct placement from conditioning based on waste admission tests. The UVEK residual-landfill operation inventory represents fuel and electricity, while its spent pot lining service adds cement and spent pot lining-specific releases. The survey gives no regional landfill class split, waste assay or conditioning quantities. Preserve both masses while establishing a matching treatment route and leachate basis.",
       "links": [
         {
           "consumer_id": 4347,
@@ -10894,7 +10894,9 @@
       "evidence": [
         "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Europe product sheet, cells I93:L93)",
         "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR rows 100 and 142)",
-        "https://www.nord.gouv.fr/contenu/telechargement/75914/465502/file/230621%20APC%20ALVANCE%20ALUMINIUM%20DUNKERQUE%20%C3%A0%20GRAVELINES%20et%20LOON-PLAGE%20sans%20annexes%20confidentielles.pdf#page=51 (prefectural permit, section 6.3, electrolysis ladle refractory on page 51 and the two cast-house refractory classes on page 52)"
+        "https://www.nord.gouv.fr/contenu/telechargement/75914/465502/file/230621%20APC%20ALVANCE%20ALUMINIUM%20DUNKERQUE%20%C3%A0%20GRAVELINES%20et%20LOON-PLAGE%20sans%20annexes%20confidentielles.pdf#page=51 (prefectural permit, section 6.3, electrolysis ladle refractory on page 51 and the two cast-house refractory classes on page 52)",
+        "https://temis.documentation.developpement-durable.gouv.fr/docs/Temis/0059/Temis-0059657/16878.pdf#page=168 (ADEME-FNADE Table 165, stabilisation and landfill stage emissions)",
+        "https://www.debatpublic.fr/sites/default/files/2022-09/ISDD%20dossier.pdf#page=31 (Dièves hazardous landfill design, separate placement and conditioning routes and leachate collection)"
       ]
     },
     {
