@@ -27845,6 +27845,19 @@ treatment chemical quantities and long-term releases remain uncertain.
 `Recycled-aggregate operating data <https://doi.org/10.3390/su17093872>`_,
 `US EPA controlled mineral processing dust, Table 11.19.2-2 <https://www.epa.gov/sites/default/files/2020-10/documents/c11s1902.pdf#page=6>`_.
 
+The Russia and Other Europe cast-house inventory (4353) reports two
+separate refractory waste streams. The 0.155 g sent to external
+recycling per kilogram of aluminium uses the same mechanical
+preparation scenario as the anode refractory. The 1.392 g sent to
+landfill uses the same lined site model as the anode carbon waste.
+The Taishet register lists linings from remelting furnaces, casting
+ladles and mixers among the wastes the site accepts. Both approvals
+keep the original masses. The survey gives no specific recycler,
+landfill or measured residue composition.
+`IAI 2019 regional product sheets, cells K79 and K93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`Non-ferrous foundry waste management guidance, Table 8 <https://www.sepa.org.uk/media/90839/ippc_sg4_guidance_for_a2_activities_in_the_nonferrous_metals_sector.pdf#page=48>`_,
+`Taishet waste-site register, entry 38-00266-З-00293-300622 <https://bazanpa.ru/rosprirodnadzor-prikaz-n293-ot30062022-h5680165/>`_.
+
 The electric storage heater (1842) explicitly specifies that German
 refractory for its storage core. Its source also names Swiss expanded
 perlite, German light clay brick, native passive electronic components

@@ -7219,6 +7219,18 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             -0.004838975119156464,
         ),
         (
+            "bp-6a25c2f421b746dc",
+            "clic-roe-anode-refractory-external-recycling",
+            -0.0001551472782719414,
+            -0.0000775736391359707,
+        ),
+        (
+            "bp-6a25c2f421b746dc",
+            "clic-roe-anode-carbon-waste-landfill",
+            -0.001391843971633234,
+            -0.000695921985816617,
+        ),
+        (
             "bp-ac872f2cef174e08",
             "clic-roe-aluminium-fresh-cathode-carbon-block",
             0.008939705282313934,
@@ -7232,7 +7244,11 @@ def test_clic_aluminium_resolves_the_exact_exchange(rule_id, recipe_id, discard_
     decision = decisions[rule_id]
     source = tuple(decision["witnesses"]["source"]["identity"])
     candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source])[source]
-    (scope,) = [row for row in audit.reviewed_recipe_alternatives(decision) if row["recipe_id"] == recipe_id]
+    (scope,) = [
+        row
+        for row in audit.reviewed_recipe_alternatives(decision)
+        if row["recipe_id"] == recipe_id and row["exchange_match"]["amount"] == discard_amount
+    ]
     (owner,) = scope["foregrounds"]
     (alias,) = scope["runtime_foreground_codes"]
     identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
