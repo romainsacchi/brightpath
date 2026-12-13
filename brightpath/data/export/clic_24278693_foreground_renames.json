@@ -7545,6 +7545,63 @@
     }
   ],
   "open_supplier_intent_reviews": [
+    {
+      "archived_identity": [
+        "market for t-butyl amine",
+        "t-butyl amine",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The Spiro-OMeTAD workbook records two negative tert-butylamine market exchanges, about 3.62 and 3.64 mg per cell, immediately followed by the corresponding positive phosphane and ammonia rows. The neighboring amounts scale together across both sets. The workbook does not identify recovered tert-butylamine or justify an avoided-production credit. Preserve both separate signed quantities and require the reaction inventory or a documented recovery basis before assigning a supplier. A purchase match for the same chemical would not establish the direction or credit. This review covers only these two exact exchanges.",
+      "evidence": [
+        "https://clic.psi.ch/datasets/spiro-ometad-deposition-of-perovskite-cell/versions/1.0.0/ (two archived tert-butylamine entries)",
+        "https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx (rows 297–300 and 310–313)",
+        "https://doi.org/10.1039/d2se00096b (study, Spiro-OMeTAD as a proxy for PTAA)"
+      ],
+      "links": [
+        {
+          "consumer_id": 342,
+          "consumer_publication": 342,
+          "exchange_index": 48,
+          "archived_database": null,
+          "archived_amount": -3.6178791888435267e-06,
+          "runtime_owner": {
+            "code": "0a3c3472a30bea10f3a4f697d16f0e3e",
+            "identity": [
+              "spiro-OMeTAD deposition of perovskite cell",
+              "spiro-OMeTAD deposited perovskite cell",
+              "DE",
+              "unit"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-9661ad4a9c674215826527484dc14b42"
+          ]
+        },
+        {
+          "consumer_id": 342,
+          "consumer_publication": 342,
+          "exchange_index": 61,
+          "archived_database": null,
+          "archived_amount": -3.638671597974824e-06,
+          "runtime_owner": {
+            "code": "0a3c3472a30bea10f3a4f697d16f0e3e",
+            "identity": [
+              "spiro-OMeTAD deposition of perovskite cell",
+              "spiro-OMeTAD deposited perovskite cell",
+              "DE",
+              "unit"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-9661ad4a9c674215826527484dc14b42"
+          ]
+        }
+      ]
+    },
     {"archived_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"archived_amount_sign":-1,"archived_amount":-0.0004124659513078536,"basis":"The Oceania survey records this 0.412 g per kg of alumina as other by-products for external recycling. The archive points to inert waste for final disposal. Preserve the distinction from bauxite residue recycling and landfill. The survey does not identify the by-product or its receiving process.","evidence":["https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Oceania product sheet E83 under by-products for external recycling)","https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA row 49)","https://zenodo.org/records/24278693 (CLIC 4335, publication 6536, exchange 12)"],"links":[{"consumer_id":4335,"consumer_publication":6536,"exchange_index":12,"runtime_owner":{"code":"rawclic-reviewed-0011","identity":["alumina production","alumina","AU","kilogram"],"source_version":"3.10"},"archived_database":"ecoinvent-3.10-cutoff","archived_comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 49.","runtime_code_aliases":["clic-c5bdab4537ad4170b010af410933a153"]}]},
     {
       "archived_identity": [

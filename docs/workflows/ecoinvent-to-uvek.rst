@@ -36025,6 +36025,45 @@ keeps its existing approval.
 `Albharnur and Marali, 85 kt/year ether design <https://eprints.upnyk.ac.id/39943/5/INTISARI.pdf#page=1>`_ and
 `NIST, diethyl ether heat of vaporization <https://webbook.nist.gov/cgi/cbook.cgi?ID=C60297&Mask=C>`_.
 
+The same perovskite inventory records two tert-butylamine entries of
+−3.62 and −3.64 mg per cell. The source workbook has the same signs.
+The adjacent phosphane and ammonia quantities scale with the
+tert-butylamine amounts across the two groups of exchanges. The workbook
+does not identify recovered amine or a basis for crediting production.
+BrightPath records an open review for both exact exchanges and keeps
+their amounts and signs pending confirmation of the reaction inventory.
+`Perovskite workbook, rows 297–300 and 310–313 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_,
+`Roffeis et al., Figure 4 <https://doi.org/10.1039/d2se00096b>`_.
+
+The 0.245 mg trifluoroacetic acid purchase in record 342 still needs a
+delivered acid supplier. The Salindres production and monitoring reports
+identify a French route starting with tetrachloroethylene, followed by
+on-site manufacture and fluorination of trichloroacetyl chloride. The
+theoretical net inputs per kg of pure acid are about 1.45 kg of
+tetrachloroethylene and 0.53 kg of hydrogen fluoride, before process
+losses and energy. An Indian design with the same final fluorination
+stage reports higher reagent requirements, acid coproducts and
+8.17 kg of effluent per kg of product. Its table balances total mass
+but leaves about 39 g of input carbon per kg of product unassigned
+to named carbon-bearing outputs. None of that carbon can be assigned
+to an individual gas using the table alone.
+
+The French monitoring reports verify the thermal treatment of
+trifluoromethane, pentafluoroethane and tetrafluoromethane. The published
+verification gives operating conditions and period-level emissions but
+does not provide a matching product throughput and complete emissions
+balance for a kilogram-scale helper. The regional regulator also
+identifies separate liquid releases. The electricity, heat, acid
+coproducts, gas and wastewater treatment, and finished-product freight
+still need consistent accounting. The Zibo inventory describes a
+different commercial precursor route and cannot supply missing
+Salindres quantities.
+`Rhodia Salindres project design and emissions monitoring <https://ji.unfccc.int/UserManagement/FileStorage/HS6LPAKBX390N1EGIM84D2ZJFTWCU5#page=1>`_,
+`Tenth Salindres verification, section 3.2 and checklist <https://ji.unfccc.int/UserManagement/FileStorage/FAGQ3TLJ9BRWO47EPZHYXSVCD1K2M5#page=5>`_,
+`Indian plant proposal, trifluoroacetic acid material balance <https://environmentclearance.nic.in/writereaddata/Online/TOR/29_Nov_2016_160705113Z1J0QUABAnnexure-ProposedTORFile.pdf#page=44>`_,
+`DREAL Occitanie, industrial PFAS releases <https://www.occitanie.developpement-durable.gouv.fr/la-dreal-publie-les-resultats-de-mesures-de-pfas-a26684.html>`_ and
+`Zibo assessment, operating TFA line and proposed changes <https://epb.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13066_n_1605682663.2363/doc_67f787038940ec8b68717744_39bba5c96dc102b7fc7b594c74c18b3e.pdf#page=90>`_.
+
 The Spiro-OMeTAD deposition inventory also reuses the Swiss ferric
 chloride producer and the European palladium supply at regional
 storage. The ferric chloride exchange is measured as active FeCl3.

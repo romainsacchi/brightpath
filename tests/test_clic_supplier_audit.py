@@ -5200,6 +5200,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (57, 4206, [2, 3, 4], ["would remove more than the combustion emits"] * 3),
         (1375, 1375, [4, 15], ["The membrane experiment used trimethylchlorosilane", "6.41666 L stream"]),
+        (342, 342, [48, 61], ["justify an avoided-production credit"] * 2),
         (
             4521,
             6722,
