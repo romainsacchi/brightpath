@@ -4786,10 +4786,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4350,
             6551,
-            [5, 8, 9, 11, 12],
+            [5, 9, 11, 12],
             [
                 "omits fuel-use carbon dioxide",
-                "external recycling",
                 "external recycling",
                 "other solid industrial waste",
                 "count the subtotal twice",
@@ -7229,6 +7228,12 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             "clic-roe-anode-carbon-waste-landfill",
             -0.001391843971633234,
             -0.000695921985816617,
+        ),
+        (
+            "bp-b00edbc7661ba4ab",
+            "clic-roe-bauxite-residue-delivery-for-recycling",
+            -0.0284071696694258,
+            -0.0142035848347129,
         ),
         (
             "bp-ac872f2cef174e08",

@@ -18490,39 +18490,6 @@
     },
     {
       "archived_identity": [
-        "market for redmud from bauxite digestion",
-        "redmud from bauxite digestion",
-        "RER",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The IAI regional survey puts this exact mass under by-products for external recycling. A separate row reports bauxite residue for landfilling. The RAWCLIC workbook sends both masses to the same generic red-mud market. Confirm the intended recycling handoff and any allocation or credit for the by-product before choosing a supplier for this exchange.",
-      "links": [
-        {
-          "consumer_id": 4350,
-          "consumer_publication": 6551,
-          "exchange_index": 8,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0026",
-            "identity": [
-              "alumina production",
-              "alumina",
-              "IAI Area, Russia & RER w/o EU27 & EFTA",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI data v3, Russia and Other Euro product sheet, rows 75–76 and 85–88)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE rows 17 and 19)"
-      ],
-      "archived_amount": -0.0284071696694258
-    },
-    {
-      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "RoW",

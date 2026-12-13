@@ -21429,9 +21429,8 @@ residual landfill supplies the same disposal service on a positive dry
 mass basis and uses Swiss infrastructure, leachate and long-term
 emissions. The IAI row gives no measured moisture content. The native
 disposal reference starts at the landfill and excludes collection haul.
-The approval is scoped to the EU27 and EFTA disposal exchange. Inventory
-4345 passes the strict UVEK 2025 audit. Inventory 4350 still has supplier
-gaps, including the bauxite-residue recycling handoff.
+The approval is scoped to the EU27 and EFTA disposal exchange.
+Both inventories still have other supplier gaps.
 `International Aluminium Institute 2019 survey, Europe and Russia and Other Euro sheets E18 and Europe E88 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR4_Al_EUR rows 12 and 19, PR5_Al_ROE row 13 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `European Aluminium environmental profile, section 3.1.2 <https://european-aluminium.eu/wp-content/uploads/2022/10/environmental-profile-report-for-the-european-aluminium-industry.pdf>`_,
@@ -21443,9 +21442,8 @@ from residue sent to landfill. The global, South American, Australian,
 Russia and Other Europe, and Other Asia inventories (4326, 4329, 4335,
 4350 and 4363) send both quantities to the same generic red-mud market.
 Each signed archived quantity matches its own survey row after unit
-conversion. The audit flags the recycling exchanges at their individual
-positions. A conversion still needs the intended recycling handoff and
-any credit or allocation for the by-product. The separate landfill
+conversion. The conversion scopes recycling and landfill to their
+individual exchanges. The separate landfill
 exchanges reuse the native Swiss dry red-mud disposal. The mapping
 preserves the archived dry-reference mass and applies the waste sign
 once. The Swiss model uses its own infrastructure and leachate
@@ -21454,6 +21452,19 @@ five verified landfill rows.
 `International Aluminium Institute 2019 survey, regional product sheets rows 75–76 and 85–88 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `International Aluminium Institute, bauxite residue management, section VI <https://alustory.international-aluminium.org/wp-content/uploads/2022/02/Bauxite_Residue_Management_-_Best_Practice__English_.pdf>`_.
+
+For the Russia and Other Europe refinery (4350), the recycling exchange
+preserves the reported 28.407 grams of dry bauxite residue per kilogram
+of alumina. The helper models rail delivery to a recycler using the
+documented Mykolaiv cement-industry shipments as a regional proxy.
+It uses 12% moisture for the shipped cake and a modeled distance of
+600 km, half the reported upper distance. The actual destinations,
+distances and traction mix are unknown. The service ends at the
+recycler's gate and adds no cement processing or material credit.
+The four other regional recycling exchanges still need a reviewed
+handoff.
+`International Aluminium Institute, bauxite residue in cement, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/technology_roadmap_-_br_use_in_cement_2020.pdf#page=10>`_,
+`Panov and Klimentenok, Mykolaiv rail case, section 2.3.1 <https://www.researchgate.net/publication/311897676_Directions_for_Large_Scale_Utilization_of_Bauxite_Residue>`_.
 
 The Russia and Other Europe alumina record (4350) also mislabels a
 different recycled by-product as inert waste for final disposal. Its
