@@ -30005,6 +30005,24 @@ landfill and spent pot lining exchanges in place.
 `South African roadbed recovery decision <https://www.saflii.org/za/gaz/ZAGovGaz/2024/337.pdf#page=4>`_ and
 `NALCO sustainability report, refractory brick reuse <https://www.nalcoindia.com/wp-content/uploads/2022/12/PDF-NORMAL-SDR-2020-21-Nalco_SR_2021_V3_WithLinks_15July.pdf#page=72>`_.
 
+The African cast-house inventory (4361) reports 0.164 g of
+landfilled refractory per kilogram of ingot. The IAI row excludes
+spent pot lining and covers 67% of regional production. South32's
+Hillside tender identifies separate cast-house linings from ladles
+and from channels that transfer molten aluminium. Some can be
+relined off-site and others are relined in place. It gives no waste
+destination. Hulamin identifies refractory waste from remelt
+maintenance and reports several landfill classes across its
+operations. Its later plans consider recovering suitable refractory
+in roadworks, without identifying the 2019 landfill class for this
+stream. The exact exchange remains open pending evidence on the
+material and its landfill class.
+`IAI Africa product sheet, cells K93–L93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`RAWCLIC aluminium workbook, PR7 row 76 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
+`Hillside cast-house refractory tender <https://www.citizen.co.za/zululand-observer/news-headlines/2022/02/21/hillside-aluminium-casthouse-plant-refractories/>`_,
+`Hulamin 2013 report, refractory waste and disposal <https://www.hulamin.com/iar2013/downloads/hulamin_iar_2013.pdf#page=57>`_ and
+`Hulamin 2024 report, refractory recovery plans <https://www.hulamin.com/sites/default/files/downloads/_Hulamin_IAR_for%20the%20year%20ended%202024.pdf#page=111>`_.
+
 The electric storage heater (1842) explicitly specifies that German
 refractory for its storage core. Its source also names Swiss expanded
 perlite, German light clay brick, native passive electronic components
