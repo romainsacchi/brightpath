@@ -23745,8 +23745,22 @@ production of actual ammonium thiocyanate is unaffected.
 `RAWCLIC copper workbook, PR3_Cu_CN_Recycling_Scrap row 25 <https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx>`_,
 `TianGong NGL secondary copper inventory <https://www.tiangong.earth/en/process/d6a65f19-5e2d-4e38-b79e-2ce7e5af7cf7@01.01.000/exchanges>`_.
 
-The Chinese manganese inventory (4682) has separate reagent and
-waste-treatment supplier mismatches. The published inventory uses
+The Chinese manganese inventory (4682) buys 10.87 g of generic
+organic chemicals per tonne of manganese. The original study and
+the RAWCLIC workbook both keep this purchase generic and list
+other reagents separately. BrightPath reuses UVEK's global organic
+chemicals mix at the plant gate for the one recorded purchase.
+The mix represents general chemical production under UVEK's own
+assumptions. The study gives no formulation or delivery route.
+At the reported dose, switching the supplier changes each of the
+16 screened EF 3.1 indicators by less than 0.1% of the impact of
+the recorded electricity input alone.
+`Zhang et al., electrolytic manganese inventory <https://doi.org/10.1016/j.jclepro.2019.119951>`_,
+`NRC Canada, reproduced inventory, Table 32 <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
+`RAWCLIC manganese workbook, PR1_Mn_CN row 19 <https://zenodo.org/records/15075067/files/Mn_LCIs_BW_Final_v1.xlsx>`_.
+
+The same manganese inventory has separate reagent and waste-treatment
+supplier mismatches. The published inventory uses
 0.00057 kg of potassium dichromate and 0.00110 kg of selenium dioxide
 per kilogram of manganese.
 RAWCLIC keeps those amounts but links them to sodium dichromate and
