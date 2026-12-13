@@ -36004,21 +36004,26 @@ waste treatment. The native plant-gate supplies still differ in
 production assumptions and do not include final delivery.
 `Premise perovskite workbook, PV-perovskite rows 251–314, 339 and 354 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`_.
 
-The separate 46.0 mg diethyl ether exchange in the same inventory
-resolves to production by ethanol dehydration in ecoinvent 3.12.
-The 292 mg market purchase has its own approval. A public Roha plant
-proposal for dehydration gives 1.243 kg of ethanol and 0.243 kg of
-reaction water sent to treatment per kilogram of ether. Those figures
-match the theoretical mass balance. The proposal gives no measured
-losses or product assay for that stream. An independent process
-simulation publishes separation duties at 96.43% ether on its stated
-molar basis. These duties include heating and cooling and do not
-establish the energy or emissions for a 99.95% supplier. Use these
-figures to screen a route-specific inventory. Keep the two purchases
-separate while the higher-purity production link is open.
+The separate 46.0 mg diethyl ether exchange in the Spiro-OMeTAD
+deposition inventory (342) uses a scoped plant-gate helper for
+ethanol dehydration. Per kilogram of active ether, the helper buys
+1.243 kg of active ethanol and sends 0.308 L of reaction and feed
+water to treatment after solvent recovery. A public plant proposal
+supplies the reaction balance. A separate plant design supplies
+3.18 MJ of steam heat and 0.029 kWh of electricity per kilogram of
+ether. The helper allows another 0.72 MJ of heat for finishing by
+using twice the heat needed to vaporize the product. A second design
+provides the 0.87 kg utility-water input. The European UVEK supplies
+represent one production scenario. The finishing allowance does not
+establish the 99.95% assay, and the scenario leaves actual solvent
+losses, catalyst replacement, plant construction and net water
+consumption unquantified. The separate 292 mg market purchase
+keeps its existing approval.
 `Premise perovskite workbook, PV-perovskite rows 263 and 279 <https://github.com/polca/premise/blob/a5097d390da9b7137ce67a0ac7d24f7d8358f66f/premise/data/additional_inventories/lci-PV-perovskite.xlsx>`__,
 `Dharamsi Morarji pre-feasibility report, section 10 <https://environmentclearance.nic.in/writereaddata/Online/TOR/17_Nov_2017_143019197Y3MIEGZRAnnexure-Pre-feasibilityReport%28PFR%29File.pdf#page=29>`_,
-`Diethyl ether separation study, Tables 9 and 10 <https://doi.org/10.1038/s41598-025-10516-x>`_.
+`Salsabiela and Alodia, 60 kt/year ether design <https://eprints.upnyk.ac.id/30305/>`_,
+`Albharnur and Marali, 85 kt/year ether design <https://eprints.upnyk.ac.id/39943/5/INTISARI.pdf#page=1>`_ and
+`NIST, diethyl ether heat of vaporization <https://webbook.nist.gov/cgi/cbook.cgi?ID=C60297&Mask=C>`_.
 
 The Spiro-OMeTAD deposition inventory also reuses the Swiss ferric
 chloride producer and the European palladium supply at regional

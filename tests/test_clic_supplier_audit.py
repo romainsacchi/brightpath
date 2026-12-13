@@ -4569,6 +4569,38 @@ def test_qaps_alkaline_bath_keeps_volume_and_links_salt_treatment():
     assert not blocked.succeeded
 
 
+def test_diethyl_ether_production_uses_the_scoped_ethanol_route():
+    decision = audit.load_uvek_quality_review()["decisions"]["bp-3c1a9bab43f5c2bf"]
+    (scope,) = decision["recipe_alternative"]
+    (owner,) = scope["foregrounds"]
+    (alias,) = scope["runtime_foreground_codes"]
+    coords = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    production = {**coords, "type": "production", "amount": 1}
+    demand = {
+        **dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True)),
+        **scope["exchange_match"],
+        "type": "technosphere",
+    }
+    dataset = {**coords, "code": alias, "exchanges": [production, demand]}
+    context = audit.BackgroundContext(audit.UVEK_IMPORT_SOURCE, audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    result = audit.execute_background_migration(audit.document([dataset], context), audit.TARGET, provider, audit.POLICY)
+
+    assert result.succeeded, result.report.to_json()
+    (converted,) = [row for row in result.value.data if row["code"] == alias]
+    (helper,) = [
+        row for row in result.value.data if row.get("brightpath_conversion", {}).get("recipe_id") == scope["recipe_id"]
+    ]
+    assert converted["exchanges"][1]["name"] == helper["name"]
+    assert converted["exchanges"][1]["amount"] == 4.599874968672506e-05
+    (ethanol,) = [row for row in helper["exchanges"] if row["name"].startswith("Ethanol,")]
+    assert ethanol["amount"] == 1.243
+
+    changed = {**dataset, "exchanges": [production, {**demand, "amount": 0.001}]}
+    result = audit.execute_background_migration(audit.document([changed], context), audit.TARGET, provider, audit.POLICY)
+    assert not result.succeeded
+
+
 def test_sodium_acetate_replaces_the_false_credit_with_its_process_release():
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     (review,) = [
