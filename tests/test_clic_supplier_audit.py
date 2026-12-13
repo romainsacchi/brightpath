@@ -1134,6 +1134,60 @@ def test_ronnskar_active_reagents_only_correct_the_reviewed_five_doses_per_inven
         assert not prepare_clic_foregrounds([{**before, "code": "unreviewed-inventory"}], source)
 
 
+def test_ronnskar_lamp_waste_shares_one_scoped_treatment():
+    rule_id = "bp-73707a7263a8eea4"
+    recipe_id = "clic-treated-fluorescent-lamps-with-underground-residue"
+    resource = audit.load_uvek_technosphere_resource()
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    decision = decisions[rule_id]
+    source_identity = tuple(decision["witnesses"]["source"]["identity"])
+    candidates = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source_identity])[
+        source_identity
+    ]
+    scopes = audit.reviewed_recipe_alternatives(decision)
+    assert decision["confidence"] == "medium" and len(scopes) == 6
+    activities = []
+    for scope in scopes:
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        waste = {
+            **dict(zip(audit.FIELDS, source_identity, strict=True)),
+            **scope["exchange_match"],
+            "type": "technosphere",
+        }
+        activity = {
+            **identity,
+            "code": next(iter(scope.get("runtime_foreground_codes", {})), owner["code"]),
+            "exchanges": [{**identity, "type": "production", "amount": 1}, waste],
+        }
+        wrong_amount = {**waste, "amount": waste["amount"] / 2}
+        assert audit.screen_uvek_supplier(
+            resource, candidates, decisions, set(), foreground=activity, exchange=wrong_amount
+        ) == ("outside_foreground_scope", rule_id)
+        activities.append(activity)
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    original = audit.document(activities, context)
+    result = audit.execute_background_migration(original, audit.TARGET, audit.PackageCatalogProvider(), audit.POLICY)
+    assert result.succeeded, result.report.to_json()
+    (helper,) = [activity for activity in result.value.data if activity.get("brightpath_conversion")]
+    assert helper["brightpath_conversion"]["recipe_id"] == recipe_id
+    disposals = {
+        exchange["name"]: exchange["amount"]
+        for exchange in helper["exchanges"]
+        if exchange["type"] == "technosphere" and exchange["name"].startswith("Disposal")
+    }
+    assert disposals == {"Disposal, hazardous waste, 0% water, to underground deposit": 0.02}
+    assert audit.generated_helper_provenance(result, audit.reviewed_helper_provenance(resource)) == {
+        recipe_id: "uvek_or_public"
+    }
+    converted = {activity["code"]: activity for activity in result.value.data}
+    for activity in activities:
+        (waste,) = [exchange for exchange in converted[activity["code"]]["exchanges"] if exchange["type"] == "technosphere"]
+        assert waste["amount"] == -activity["exchanges"][1]["amount"]
+        assert waste["input"][1] == helper["code"]
+    assert original.data == activities
+
+
 def test_ronnskar_waste_routes_restore_incineration_before_the_version_split():
     from brightpath.background.clic_preparation import reviewed_exchange_edits
 

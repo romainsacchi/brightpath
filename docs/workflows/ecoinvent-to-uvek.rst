@@ -21830,6 +21830,22 @@ model.
 `Sanjuan-Delmás et al., Rönnskär workbook SM-B, rows 67, 68, 76 and 83 <https://doi.org/10.1007/s11367-021-02018-5>`_,
 `RAWCLIC Rönnskär workbooks, rows 82, 83, 91 and 98 of the six metal sheets <https://zenodo.org/records/15075067>`_.
 
+The six Rönnskär metal inventories also report discarded fluorescent
+lamps. One shared helper keeps the UVEK lamp treatment's electricity,
+plant infrastructure, collection and waste heat. It sends an estimated
+2% of the incoming lamp mass to underground storage as mercury-bearing
+phosphor powder, replacing the native model's steel-furnace dust
+treatment. The 2% represents a published range of 1–3%. European
+operators document separating the mercury-bearing powder and recovering
+the glass. The helper credits no recovered glass or metal. The actual
+mercury content, powder yield and receiving site remain unknown.
+Direct mercury releases are unquantified. The approval preserves the
+six archived amounts and applies only to these waste exchanges.
+`Rönnskär original inventory, SM-B row 37 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`RAWCLIC Rönnskär workbooks, row 108 of the six metal sheets <https://zenodo.org/records/15075067>`_,
+`SENS, Swiss fluorescent tube recovery and powder destination <https://www.sens.ch/dam/jcr%3Aa6f3b102-6933-425f-adc3-a721915b73fc/2021_SENS-eRecycling_Technical-Report.pdf#page=18>`_ and
+`Smart Resources, range for separated lamp powder <https://www.smartresources.ch/fileadmin/user_upload/documents/SR_SmartFridgeRecycling_%20IERC14.pdf#page=6>`_.
+
 The six Rönnskär inventories also share an organic-chemical exchange.
 The original study identifies the purchase as bone glue and uses a gypsum
 board adhesive dataset as its proxy. The RAWCLIC workbooks record a generic
