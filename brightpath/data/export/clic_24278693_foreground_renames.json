@@ -7745,6 +7745,44 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "Europe without Switzerland",
+        "cubic meter"
+      ],
+      "archived_amount": -0.00082,
+      "archived_amount_sign": -1,
+      "basis": "The NMVP recipe records 0.82 litres of average wastewater treatment per kilogram of product. None of the inventoried solvents is tied to a documented effluent stream. Assuming the reference is one kilogram of dry pure Na4MnV(PO4)3 and the phosphoric acid is reported as active acid, the purchases exceed the product and reported acid release by about 9.21 grams of phosphorus and 5.27 grams of vanadium per kilogram. Allocating the entire remainder to the recorded liquid would imply 11.23 and 6.42 grams per litre respectively. Those are upper-bound scenarios for this unassigned mass under the stated product assumption, not concentrations measured at the outlet. The cited Zhang et al. study models a different phosphate cathode and does not identify where the NMVP remainder goes. Establish the solvent separation, retained solids and metal and phosphate treatment before extending the average sewage approval. Preserve the archived volume.",
+      "links": [
+        {
+          "consumer_id": 1325,
+          "consumer_publication": 1325,
+          "exchange_index": 17,
+          "archived_database": "ei_3.9.1_cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "b8df2b3900d96bee949de10df714ac35",
+            "identity": [
+              "NMVP production, Na4MnV(PO4)3",
+              "NMVP",
+              "RER",
+              "kilogram"
+            ],
+            "source_version": "3.9"
+          },
+          "runtime_code_aliases": [
+            "clic-f5402883d27546368e60e2f2693971df"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://clic.psi.ch/datasets/nmvp-production-na4mnvpo43/ (chemical purchases, direct phosphoric acid release, product formula and wastewater treatment volume)",
+        "https://zenodo.org/records/24278693 (CLIC record 1325, exchanges 3, 5\u20136, 11, 13 and 17)",
+        "https://research.slu.se/ws/portalfiles/portal/19076947/fulltext.pdf#page=3 (Zhang et al., studied NVPF cathode and inventory scope)"
+      ]
+    },
+    {
+      "archived_identity": [
         "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
         "machine operation, diesel, >= 18.64 kW and < 74.57 kW, underground mining",
         "GLO",
