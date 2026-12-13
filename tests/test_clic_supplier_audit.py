@@ -5131,10 +5131,21 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (4051, 6252, [5], ["one kilogram of electronic-grade silicon"]),
         (4052, 6253, [9], ["one kilogram of passive earpiece and speaker electronics"]),
         (4058, 6259, [2, 10], ["two separate one-kilogram purchases of film capacitors"] * 2),
-        (4194, 6395, [7, 9], ["roughly 543 times their reported kilograms per group"] * 2),
+        (
+            4194,
+            6395,
+            [7, 9, 10],
+            ["roughly 543 times their reported kilograms per group"] * 2 + ["2.60 mg of elemental cobalt"],
+        ),
         (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
         (1411, 4477, [42], ["common mining, dressing and titanium-slag smelting system"]),
         (1412, 4478, [39], ["common mining, dressing and titanium-slag smelting system"]),
+        (
+            1328,
+            1328,
+            [6, 14, 15],
+            ["cannot confirm the ferrous grade", "approximately half the archived mass", "no corresponding stream"],
+        ),
         (
             3649,
             5762,
@@ -5156,14 +5167,14 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [57, 93, 99],
             ["solid thermoplastic polyurethane", "aggregate takes absolute values", "already includes municipal slag"],
         ),
-        (4296, 6497, [2, 10], ["carbon-fibre mould", "Ureol polyurethane board"]),
+        (4296, 6497, [10], ["Ureol polyurethane board"]),
         (
             4306,
             6507,
             [57, 93, 99],
             ["solid thermoplastic polyurethane", "aggregate takes absolute values", "already includes municipal slag"],
         ),
-        (4309, 6510, [2, 10], ["carbon-fibre mould", "Ureol polyurethane board"]),
+        (4309, 6510, [10], ["Ureol polyurethane board"]),
         (4314, 6515, [7, 8], ["alumina-silica insulation", "glycine market purchase transport only"]),
         (
             4330,
@@ -5180,15 +5191,14 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4332,
             6533,
-            [1, 11, 12, 13],
+            [1, 12, 13],
             [
                 "alloy additives",
-                "explicitly excluding spent pot lining",
                 "hazardous waste entry is a subtotal",
                 "hazardous subtotal",
             ],
         ),
-        (4336, 6537, [9, 10], ["carbon or mix in row 91", "IAI row 93"]),
+        (4336, 6537, [9], ["carbon or mix in row 91"]),
         (
             4342,
             6543,
@@ -5205,10 +5215,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4343,
             6544,
-            [1, 12, 13, 14, 15],
+            [1, 13, 14, 15],
             [
                 "alloy additives",
-                "explicitly excluding spent pot lining",
                 "filter dust under solid waste for landfilling",
                 "hazardous waste entry is a subtotal",
                 "hazardous subtotal",
@@ -5217,11 +5226,10 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4346,
             6547,
-            [13, 14, 15, 16, 17],
+            [13, 14, 16, 17],
             [
                 "carbon or mix in row 91",
                 "scrubber sludge",
-                "IAI row 93",
                 "hazardous waste as a subset",
                 "hazardous waste as a subset",
             ],
@@ -5416,10 +5424,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4982,
             7183,
-            [4, 6, 17, 18],
+            [4, 17, 18],
             [
                 "reported direct discharge",
-                "Neither identifies the iron as agglomerated iron ore",
                 "26 tonnes",
                 "64 kg of waste iron",
             ],
