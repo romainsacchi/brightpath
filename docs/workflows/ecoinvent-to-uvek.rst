@@ -18035,6 +18035,33 @@ heater. The link leaves separate manufacturing and end-of-life
 accounting unchanged. It is limited to this powerplant.
 `GENESIS medium-term GT-bat Base, PP1. processes <https://zenodo.org/records/8250228>`_.
 
+The 2030 and 2040 conventional powerplants and the 2040 turbine-battery
+hybrid (4268, 4291 and 4275) use triple-melt titanium stock for their
+gas-turbine nacelles. The workbooks reproduce the gross purchases of
+1,443.24, 1,414.06 and 1,512.85 kg, respectively. The engineering tables
+specify a titanium alloy without naming its grade. The material supply
+keeps the workbook's unalloyed triple-melt proxy and adds one vacuum-arc
+pass to the reviewed double-melt titanium ingot. The extra pass uses
+0.9 kWh per kilogram and estimates cooling water and argon from the
+two-pass inventory. The delivery scenario is 20,900 km by sea from Japan
+to Europe and 300 km by road. Actual suppliers and freight are
+unspecified. No additional finishing or recovery credit is included.
+`GENESIS powerplant workbooks, Table A1.2 and the corresponding nacelle purchase rows <https://doi.org/10.5281/zenodo.8155003>`_,
+`NASA, aerospace titanium remelting and mill products, section 2.3 <https://ntrs.nasa.gov/api/citations/20180001137/downloads/20180001137.pdf?attachment=true#page=39>`_,
+`Industrial vacuum-arc electricity range, p. 1269 <https://cdn.ymaws.com/titanium.org/resource/resmgr/ZZ-WCTP2007-VOL2/2007_Vol_2_Pres_98.pdf#page=4>`_,
+`Vessey et al., Tokyo–Rotterdam shipping distance, Table 1 <https://nhess.copernicus.org/articles/24/2115/2024/>`_.
+
+The same three powerplants combine two distinct engine materials under
+the archived aluminium metal-matrix composite input. The engineering
+tables reproduce about 19.3% aluminium reinforced with silicon carbide
+and 80.7% silicon-carbide ceramic-matrix composite. The book records
+separate component masses before aggregation. This purchase remains
+open until the two production routes can be represented together at
+the recorded mass. Unreinforced aluminium and bulk silicon carbide
+have different manufacturing boundaries from the two composite stocks.
+`GENESIS engineering workbooks, turboprop manufacture, Table A1.1 <https://doi.org/10.5281/zenodo.8155003>`_,
+`GENESIS assembled powerplant workbooks, turboprop engine purchases <https://doi.org/10.5281/zenodo.8250228>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,

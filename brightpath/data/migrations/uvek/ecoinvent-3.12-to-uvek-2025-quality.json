@@ -170512,32 +170512,306 @@
       }
     },
     "bp-39fe947c7f60a75f": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 7},"identity": ["market for titanium sponge","titanium sponge","GLO","kilogram"],"inventory_sha256": "ea22416a2567dfe5f1ed37a2a9d53c227c57aead5c279e85faed82ee9673342e","metadata_sha256": "138e8a81c49d06b3428485c932ae406316c7886d2edbd7f0c5ad3a8d1631e0e3","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 7
+          },
+          "identity": [
+            "market for titanium sponge",
+            "titanium sponge",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "ea22416a2567dfe5f1ed37a2a9d53c227c57aead5c279e85faed82ee9673342e",
+          "metadata_sha256": "138e8a81c49d06b3428485c932ae406316c7886d2edbd7f0c5ad3a8d1631e0e3",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","RER","ton kilometer"],"inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3","metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "dbe717a1c0923b53ba776cc68a0130df82cb5acac86b234c9f06949f49be5af3",
+          "metadata_sha256": "6151ca71a3561a6fdd31963f76917d2b5878c28fb20b0ce3b8418bff4f54e07f",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market for transport, freight, lorry, unspecified","transport, freight, lorry, diesel, unspecified","RER","ton kilometer"],"inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9","metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market for transport, freight, lorry, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "RER",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "cfe87ef7d1bebf529b2e28ba150c51d0b9b11bb6002dc9b183cec7e4bb8932d9",
+          "metadata_sha256": "b54aa8b1e583795529a12f17fb64ea7d43481f5e4e263e304ff19ae272de0c9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 1},"identity": ["market for transport, freight, sea, container ship, heavy fuel oil","transport, freight, sea, container ship, heavy fuel oil","GLO","ton kilometer"],"inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497","metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 1
+          },
+          "identity": [
+            "market for transport, freight, sea, container ship, heavy fuel oil",
+            "transport, freight, sea, container ship, heavy fuel oil",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "142e4fbef6acc70a64df73cf0c0677987eaa67c4a3448f541f61ca0f23365497",
+          "metadata_sha256": "42483715a0d203cd882cab12f88877694a1f1508a486daf2a31caaace1687d90",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["market group for transport, freight, inland waterways, barge, diesel","transport, freight, inland waterways, barge, diesel","GLO","ton kilometer"],"inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db","metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "market group for transport, freight, inland waterways, barge, diesel",
+            "transport, freight, inland waterways, barge, diesel",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "1a161de47d99704d300369a6396aee81361aaa159e3188ed5ab1e9bacda545db",
+          "metadata_sha256": "8bd8a552d1a088abb90a94de566a10e255fd25cfdabf5015039184d97f454d37",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 4},"identity": ["market group for transport, freight, lorry, diesel, unspecified","transport, freight, lorry, diesel, unspecified","GLO","ton kilometer"],"inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656","metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 4
+          },
+          "identity": [
+            "market group for transport, freight, lorry, diesel, unspecified",
+            "transport, freight, lorry, diesel, unspecified",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "baef0da96745da678126e158958000a4248ca16b1dcdcf2c27bdcb3fb32c6656",
+          "metadata_sha256": "afb8a043bdb92e0c2d8d538f08cbcb5b9b3c9d63acfd95aa9526d9312dbae33d",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 6},"identity": ["market group for transport, freight, train, fleet average","transport, freight, train, fleet average","GLO","ton kilometer"],"inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb","metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 6
+          },
+          "identity": [
+            "market group for transport, freight, train, fleet average",
+            "transport, freight, train, fleet average",
+            "GLO",
+            "ton kilometer"
+          ],
+          "inventory_sha256": "d94b72a3792f4dc2298b93a17c64ee55c3e0269f9fd7a77fcbdfce04d9686bbb",
+          "metadata_sha256": "01b1b812f281bef2e8b2e2750d76c3d51d6864c708dd5acd98880a14ac055957",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 2},"identity": ["titanium production, triple-melt","titanium, triple-melt","GLO","kilogram"],"inventory_sha256": "5e6b884761a1ee903b42fcc9fc232a795a4ffe52ea4b482824ac9679a6e10125","metadata_sha256": "e3414a7c1c7475f9687c1d23c64d5b201efa46519fb1af61d42885ed5822386b","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 2
+          },
+          "identity": [
+            "titanium production, triple-melt",
+            "titanium, triple-melt",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "5e6b884761a1ee903b42fcc9fc232a795a4ffe52ea4b482824ac9679a6e10125",
+          "metadata_sha256": "e3414a7c1c7475f9687c1d23c64d5b201efa46519fb1af61d42885ed5822386b",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "reject",
-      "family": "different mineral, metal or intermediate replaced by titanium dioxide pigment",
-      "fingerprint": "e8505de57f79befb196e14fa5af6c8239055849cbff4e9a08186499e33cc4b83",
-      "reason": "The UVEK candidate supplies refined titanium dioxide pigment. The named source supplies a different output, such as the titanium slag or tetrachloride precursor, titanium metal or tin dioxide. The substitution changes the supplied substance and its stage.",
-      "witnesses": {
-        "source": {"exchange_counts": {"production": 1,"technosphere": 5},"identity": ["market for titanium, triple-melt","titanium, triple-melt","GLO","kilogram"],"inventory_sha256": "e856154c28a9bf0dd5a154bf438c2d5d16004b954d7b4b005846ff742341b925","metadata_sha256": "b50fb0811b0523a9d89a67e76434d3feadfd58582d77502b622d7fcf4526bd9a","reference_outputs": [[1.0,true]]
+      "disposition": "keep",
+      "family": "scoped triple vacuum-arc melt titanium stock",
+      "fingerprint": "6e6513b76cb44777d83dd2e11a3b345a33bec74242bbabd80cb990c0c0106b16",
+      "reason": "Native titanium pigment does not represent metal stock. This review covers only the three exact nacelle purchases.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291 exact positive nacelle metal purchases)",
+            "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0 (GENESIS conventional Powerplant or 1. processes rows 115 and 120; 2040 turbine-battery hybrid PP1. processes rows 122 and 127)",
+            "https://zenodo.org/records/8155003 (GENESIS nacelle engineering BOM, Table A1.2, unspecified titanium alloy and buy-to-fly factor)",
+            "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/12981 (supplier function and three melts only; no inventory data used)",
+            "https://ntrs.nasa.gov/api/citations/20180001137/downloads/20180001137.pdf?attachment=true#page=39 (section 2.3, vacuum-arc sequence and alloy grades)",
+            "https://cdn.ymaws.com/titanium.org/resource/resmgr/ZZ-WCTP2007-VOL2/2007_Vol_2_Pres_98.pdf#page=4 (industrial comparison, vacuum-arc melting electricity 0.8 to 1.0 kWh per kg per pass, Fig. 6 reusable head crop)",
+            "https://nhess.copernicus.org/articles/24/2115/2024/ (Table 1, approximate Tokyo to Rotterdam distance via Suez)",
+            "https://rmis.jrc.ec.europa.eu/titaniumreport (EU titanium-metal supply and import context)",
+            "https://bjgx.baoji.gov.cn/zzzb/tzgg/202506/P020250619641784541793.pdf (double-VAR pure ingot water, cooling discharge and argon reference)"
+          ],
+          "exchange_match": {
+            "amount": 1443.242268,
+            "comment": "Requirement from nacelle manufacture. Explicit credits for recovered materials and energy are excluded."
+          },
+          "fingerprint": "6e6513b76cb44777d83dd2e11a3b345a33bec74242bbabd80cb990c0c0106b16",
+          "foregrounds": [
+            {
+              "code": "050092cf6b7fec5e197342f0aba59e9a",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2030 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2030 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Keep the exact gross kilograms of nacelle titanium stock and the archive's cut-off treatment of recovered metal. The workbook uses commercially pure triple-remelted titanium as a proxy for an unspecified titanium alloy. Reuse the reviewed public natural-rutile Kroll and double vacuum-arc ingot inventory and add a third vacuum-arc pass. Use 0.9 kWh/kg of Japanese grid power within the published furnace range. Represent incremental cooling, discharge and argon with half of the public double-melt quantities. This assumes comparable utility needs per pass and internal reuse of cropping or trim, with no additional net metal loss beyond the double-melt allowance. The delivery scenario adds 20,900 km by sea from Japan to Europe and a 300 km total road allowance. The actual alloy, supplying plant and route are unknown. The stock proxy leaves nacelle forming, metal losses at that stage and fabrication energy as recorded.",
+          "recipe_id": "clic-genesis-triple-melt-titanium-stock",
+          "runtime_foreground_codes": {
+            "clic-e9040371f84f4a4b979e6dae0e55cb98": "050092cf6b7fec5e197342f0aba59e9a"
+          }
         },
-        "target": {"exchange_counts": {"biosphere": 1281,"production": 1},"identity": ["Titanium dioxide, chloride process, at plant","Titanium dioxide, chloride process, at plant","RER","kilogram"],"inventory_sha256": "be80c1e43aa12f2934a19a6b993b686b7b14597960bce5573b1abb5294dcc556","metadata_sha256": "b51a2fc1c357e01a109f892b009a5f123bb16d295e58adfa339d516f3f6cdc92","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291 exact positive nacelle metal purchases)",
+            "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0 (GENESIS conventional Powerplant or 1. processes rows 115 and 120; 2040 turbine-battery hybrid PP1. processes rows 122 and 127)",
+            "https://zenodo.org/records/8155003 (GENESIS nacelle engineering BOM, Table A1.2, unspecified titanium alloy and buy-to-fly factor)",
+            "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/12981 (supplier function and three melts only; no inventory data used)",
+            "https://ntrs.nasa.gov/api/citations/20180001137/downloads/20180001137.pdf?attachment=true#page=39 (section 2.3, vacuum-arc sequence and alloy grades)",
+            "https://cdn.ymaws.com/titanium.org/resource/resmgr/ZZ-WCTP2007-VOL2/2007_Vol_2_Pres_98.pdf#page=4 (industrial comparison, vacuum-arc melting electricity 0.8 to 1.0 kWh per kg per pass, Fig. 6 reusable head crop)",
+            "https://nhess.copernicus.org/articles/24/2115/2024/ (Table 1, approximate Tokyo to Rotterdam distance via Suez)",
+            "https://rmis.jrc.ec.europa.eu/titaniumreport (EU titanium-metal supply and import context)",
+            "https://bjgx.baoji.gov.cn/zzzb/tzgg/202506/P020250619641784541793.pdf (double-VAR pure ingot water, cooling discharge and argon reference)"
+          ],
+          "exchange_match": {
+            "amount": 1512.8469837,
+            "comment": "Requirement from nacelle (gas turbine) manufacture. Explicit credits for recovered materials and energy are excluded."
+          },
+          "fingerprint": "6e6513b76cb44777d83dd2e11a3b345a33bec74242bbabd80cb990c0c0106b16",
+          "foregrounds": [
+            {
+              "code": "c3387060ea8d7ff1915493c647fb3d98",
+              "identity": [
+                "powerplant production, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "powerplant, for regional aircraft, gas turbine and battery hybrid, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Keep the exact gross kilograms of nacelle titanium stock and the archive's cut-off treatment of recovered metal. The workbook uses commercially pure triple-remelted titanium as a proxy for an unspecified titanium alloy. Reuse the reviewed public natural-rutile Kroll and double vacuum-arc ingot inventory and add a third vacuum-arc pass. Use 0.9 kWh/kg of Japanese grid power within the published furnace range. Represent incremental cooling, discharge and argon with half of the public double-melt quantities. This assumes comparable utility needs per pass and internal reuse of cropping or trim, with no additional net metal loss beyond the double-melt allowance. The delivery scenario adds 20,900 km by sea from Japan to Europe and a 300 km total road allowance. The actual alloy, supplying plant and route are unknown. The stock proxy leaves nacelle forming, metal losses at that stage and fabrication energy as recorded.",
+          "recipe_id": "clic-genesis-triple-melt-titanium-stock",
+          "runtime_foreground_codes": {
+            "clic-75c46533c60b48358c9a7dade84558ba": "c3387060ea8d7ff1915493c647fb3d98"
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (CLIC 4268, 4275 and 4291 exact positive nacelle metal purchases)",
+            "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0 (GENESIS conventional Powerplant or 1. processes rows 115 and 120; 2040 turbine-battery hybrid PP1. processes rows 122 and 127)",
+            "https://zenodo.org/records/8155003 (GENESIS nacelle engineering BOM, Table A1.2, unspecified titanium alloy and buy-to-fly factor)",
+            "https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/12981 (supplier function and three melts only; no inventory data used)",
+            "https://ntrs.nasa.gov/api/citations/20180001137/downloads/20180001137.pdf?attachment=true#page=39 (section 2.3, vacuum-arc sequence and alloy grades)",
+            "https://cdn.ymaws.com/titanium.org/resource/resmgr/ZZ-WCTP2007-VOL2/2007_Vol_2_Pres_98.pdf#page=4 (industrial comparison, vacuum-arc melting electricity 0.8 to 1.0 kWh per kg per pass, Fig. 6 reusable head crop)",
+            "https://nhess.copernicus.org/articles/24/2115/2024/ (Table 1, approximate Tokyo to Rotterdam distance via Suez)",
+            "https://rmis.jrc.ec.europa.eu/titaniumreport (EU titanium-metal supply and import context)",
+            "https://bjgx.baoji.gov.cn/zzzb/tzgg/202506/P020250619641784541793.pdf (double-VAR pure ingot water, cooling discharge and argon reference)"
+          ],
+          "exchange_match": {
+            "amount": 1414.06468515,
+            "comment": "Requirement from nacelle manufacture. Explicit credits for recovered materials and energy are excluded."
+          },
+          "fingerprint": "6e6513b76cb44777d83dd2e11a3b345a33bec74242bbabd80cb990c0c0106b16",
+          "foregrounds": [
+            {
+              "code": "0e3443feef3b33c892828488ddfb566c",
+              "identity": [
+                "powerplant production, for regional aircraft, conventional turboprop, 2040 technology",
+                "powerplant, for regional aircraft, conventional turboprop, 2040 technology",
+                "RER",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Keep the exact gross kilograms of nacelle titanium stock and the archive's cut-off treatment of recovered metal. The workbook uses commercially pure triple-remelted titanium as a proxy for an unspecified titanium alloy. Reuse the reviewed public natural-rutile Kroll and double vacuum-arc ingot inventory and add a third vacuum-arc pass. Use 0.9 kWh/kg of Japanese grid power within the published furnace range. Represent incremental cooling, discharge and argon with half of the public double-melt quantities. This assumes comparable utility needs per pass and internal reuse of cropping or trim, with no additional net metal loss beyond the double-melt allowance. The delivery scenario adds 20,900 km by sea from Japan to Europe and a 300 km total road allowance. The actual alloy, supplying plant and route are unknown. The stock proxy leaves nacelle forming, metal losses at that stage and fabrication energy as recorded.",
+          "recipe_id": "clic-genesis-triple-melt-titanium-stock",
+          "runtime_foreground_codes": {
+            "clic-3910eda4992e4a179b50ea67aa8a7a1c": "0e3443feef3b33c892828488ddfb566c"
+          }
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 5
+          },
+          "identity": [
+            "market for titanium, triple-melt",
+            "titanium, triple-melt",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "e856154c28a9bf0dd5a154bf438c2d5d16004b954d7b4b005846ff742341b925",
+          "metadata_sha256": "b50fb0811b0523a9d89a67e76434d3feadfd58582d77502b622d7fcf4526bd9a",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

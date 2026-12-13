@@ -5725,6 +5725,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
         "clic-delivered-european-polycarboxylates-40",
         "clic-chilean-mined-sodium-nitrate",
         "clic-spanish-dry-cooled-20mw-solar-tower",
+        "clic-genesis-triple-melt-titanium-stock",
         "clic-temco-ferromanganese-slag-stock-handoff",
         "clic-iai-africa-aluminium-medium-voltage",
         "clic-iai-gcc-aluminium-medium-voltage",
