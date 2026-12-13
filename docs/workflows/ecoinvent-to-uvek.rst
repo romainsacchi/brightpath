@@ -7613,19 +7613,48 @@ reports methylamines production at Unit IV and dimethylformamide
 production at Unit III. A single operating inventory cannot be
 inferred from the Unit IV proposal.
 
-The Unit IV permit calls for treatment and reuse of process water.
-The site-wide treatment volume does not establish the energy use,
-nitrogen fate or residues for this product. An independent commercial
-process description gives 0.63 kg of dimethylamine and 1.3 kg of steam
-per kg of product. Its 100 L of cooling water per kg describes cooling
-service and does not quantify fresh makeup or consumption. A helper
-still needs a consistent source for the precursor, utilities and
-nitrogen treatment. The public figures are screening inputs.
+The commercial carbonylation process uses 0.63 kg of dimethylamine,
+0.41 kg of carbon monoxide, 1.3 kg of steam and 0.010 kWh of electricity
+per kg of solvent. For dimethylamine, the same licensor publishes a
+mixed methylamines process. Allocating the common inputs by mass
+gives about 0.87 kg of methanol, 0.25 kg of ammonia, 6.84 kg of steam
+and 0.023 kWh of electricity per kg of solvent, including the final
+solvent plant utilities. At the published equal product shares, the
+rounded ammonia feed contains about 0.329 kg of nitrogen per kg of
+mixed amines and the products contain 0.333 kg. The figures therefore
+cannot quantify a nitrogen loss. For both stages the cooling water
+figures describe circulated service. Fresh water use needs a separate
+estimate.
+
+UVEK has a kilogram-scale carbon monoxide supplier. It uses heavy fuel
+oil and electricity. The Solapur proposal instead makes the gas from
+calcined petroleum coke, oxygen and carbon dioxide. The permit reports a
+combined oxygen and carbon dioxide off-gas and does not split the two
+gases or give the electricity used to produce carbon monoxide. A helper
+could use the European UVEK gas supplier as a regional scenario, but
+cannot use that supplier to quantify the Solapur gas line.
+
+The company's 2024–25 annual report identifies both methylamines and
+dimethylformamide at the operating Unit III site. That site's clearance
+requires separate treatment of concentrated and dilute wastewater,
+zero liquid discharge and off-site handling of solid residues. It
+supports modelling treatment without a direct liquid discharge, but
+does not quantify how much of each product's wastewater goes to each
+treatment train. An engineering concept model provides balances for
+both processes and assumes a dilute methylamines wastewater stream and
+thermal destruction of the solvent reactor vent. Those assumptions can
+inform sensitivity tests. A product-level treatment and emissions
+balance and a delivery basis are still needed before approving the
+market link.
 `Balaji Unit IV methylamines design, page 16 <https://forestsclearance.nic.in/writereaddata/Addinfo/0_0_91121121912171AdditionalAttachment.pdf#page=16>`_,
 `Balaji Unit IV expansion, dimethylacetamide and dimethylformamide balances <https://environmentclearance.nic.in/writereaddata/Online/TOR/27_Aug_2021_18032154787558658AA.pdf#page=37>`_,
 `Unit IV environmental clearance, paragraphs 11 to 14 <https://environmentclearance.nic.in/writereaddata/Form-1A/EC/_ECL_6557F1-EC_LETTER_FINAL.pdf#page=5>`_,
-`Balaji annual report, manufacturing sites and products <https://balajiamines.com/ar2026/manufacturing-infrastructure.html>`_,
-`Kvaerner commercial dimethylformamide process <https://fenix.tecnico.ulisboa.pt/downloadFile/1689468335700324/Petrochemical%20Processes%202001.pdf#page=41>`_.
+`Balaji annual report 2024–25, manufacturing sites <https://www.balajiamines.com/pdf/1753859362Balaji%20Amines%20Annual%20Report%202024-25%20%28Spread%20Page%29.pdf#page=12>`_,
+`Unit III environmental clearance, wastewater and residues <https://www.balajiamines.com/pdf/1682773942BalajiAminesLtdUnit-III.pdf#page=2>`_,
+`Kvaerner commercial dimethylformamide process <https://fenix.tecnico.ulisboa.pt/downloadFile/1689468335700324/Petrochemical%20Processes%202001.pdf#page=41>`_,
+`Kvaerner commercial mixed methylamines process <https://fenix.tecnico.ulisboa.pt/downloadFile/1689468335700324/Petrochemical%20Processes%202001.pdf#page=72>`_,
+`Process Atlas methylamines concept model <https://atlas.cheme-as-code.org/processes/methylamines-1/>`_ and
+`dimethylformamide concept model <https://atlas.cheme-as-code.org/processes/dmf-1/>`_.
 
 The chloromethylated polysulfone inventory (1375) lists a 2.0229 kg
 purchase of dimethyldichlorosilane and a separate trimethylchlorosilane
