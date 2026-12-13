@@ -31970,6 +31970,32 @@ Arabia's reported crude oil, gas-diesel and fuel oil input energy.
 A global helper based solely on residual fuel oil would miss these
 differences.
 
+Observed low-sulphur fuel-oil combined-cycle efficiencies in Sri Lanka
+range from 38.4% to 41.3% in the reported 2015–2022 years. The UNFCCC
+default for oil combined cycle is 46%. With public heavy fuel oil
+properties and the workbook's fixed 1.1 kWh input, these benchmarks
+would send about 0.63–0.76 kg of CO₂ to storage at 95% capture.
+The implied oxygen separation alone takes 0.13–0.19 kWh per kWh
+exported, against the workbook's 0.10 kWh allowance for all capture
+energy. The screen uses the IPCC low-pressure cryogenic oxygen
+benchmark and omits sulphur oxidation and excess oxygen.
+
+Charging oxygen separation and generic CO₂ compression to the same
+plant closes the energy balance at 1 kWh exported. The resulting
+scenarios require about 1.22–1.33 kWh before those two loads and send
+about 0.70–0.92 kg of CO₂ to transport and storage. Compression is a
+separate screening assumption taken from a generic capture case.
+Neither benchmark measures this oil oxy-fuel design or credits any
+change in boiler efficiency, heat integration or fuel treatment.
+Use one consistent net-power and capture balance before selecting
+the supplier or scaling the shared transport and storage service.
+`Sri Lanka Energy Balance 2022, independent power producer combined-cycle efficiencies <https://energy.gov.lk/images/energy-balance/energy-balance-2022.pdf#page=64>`_,
+`UNFCCC, default power plant efficiencies, Annex 1 <https://cdm.unfccc.int/Reference/Guidclarif/tools/meth_tool07_v01.pdf#page=23>`_,
+`IMO, heavy fuel oil carbon and heating value <https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/MEPC70-18-ADD-1-CORR%201%20%28E%29.pdf#page=1>`_,
+`IMO, default hydrogen content of residual fuel, Table 9 <https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/177%2858%29.pdf#page=53>`_,
+`IPCC capture report, section 3.4.5.1 <https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_wholereport.pdf#page=139>`_,
+`IEAGHG, capture energy benchmarks, Table 3-2 <https://publications.ieaghg.org/technicalreports/2010-TR2%20Environmental%20Evaluation%20of%20CCS%20Using%20Life%20Cycle%20Assessment%20%28LCA%29.pdf#page=24>`_.
+
 The linked lignite capture module assigns capture electricity to the
 host process and passes one kilogram to its transport and storage
 service. Its public record also flags a storage mass-normalisation

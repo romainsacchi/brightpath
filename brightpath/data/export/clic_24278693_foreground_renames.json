@@ -10861,7 +10861,7 @@
           }
         }
       ],
-      "basis": "The three oil-generation purchases come from one legacy 1.1 kWh supply split. The foreground removes 0.845405 kg of fossil carbon dioxide at the stated 95% capture rate, while the native UVEK UCTE oil mix at the same demand emits only about 0.8387 kg before capture. That substitution would remove more than the combustion emits. The host also adds 44.5 g of carbon dioxide, equal to the other 5% of its original combustion estimate. The linked pipeline already includes about 34 mg of transport leakage per kWh of host output. The host addition appears to represent uncaptured combustion carbon dioxide. A public residual-oil benchmark gives 0.832 kg captured at 95%. Weighting the native country plants by 2013 oil generation gives 0.843 kg captured, but those plants represent countries producing only 9.5% of reported world oil generation. Resolve the generation geography, residual emissions and stored mass on the same basis before selecting a supplier.",
+      "basis": "The three oil-generation purchases come from one legacy 1.1 kWh supply split. The foreground removes 0.845405 kg of fossil carbon dioxide at the stated 95% capture rate, while the native UVEK UCTE oil mix at the same demand emits only about 0.8387 kg before capture. That substitution would remove more than the combustion emits. The host also adds 44.5 g of carbon dioxide, equal to the other 5% of its original combustion estimate. The linked pipeline already includes about 34 mg of transport leakage per kWh of host output. The host addition appears to represent uncaptured combustion carbon dioxide. A public residual-oil benchmark gives 0.832 kg captured at 95%. Weighting the native country plants by 2013 oil generation gives 0.843 kg captured, but those plants represent countries producing only 9.5% of reported world oil generation. Resolve the generation geography, residual emissions and stored mass on the same basis before selecting a supplier. A separate public combined-cycle screening gives 0.13–0.19 kWh of oxygen separation at the recorded fuel demand per kWh exported. This exceeds the workbook’s 0.10 kWh total capture allowance before compression. Review net electricity, capture equipment energy and the captured mass together.",
       "evidence": [
         "https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/ (CLIC 57, publication 4206, revision notes and exchange inventory)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (European capture and storage study cited by the proxy)",
@@ -10869,6 +10869,9 @@
         "https://ec.europa.eu/eurostat/documents/d/environment/methodological_note_quarterly_ghg#page=18 (Annex 5, 35% residual fuel oil efficiency)",
         "https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=16 (Table 2.2, combustion factors for residual fuel oil)",
         "https://ourworldindata.org/grapher/electricity-mix?frequency=annual&metric=generation&source=oil (2013 country and world oil generation)",
+        "https://energy.gov.lk/images/energy-balance/energy-balance-2022.pdf#page=64 (low-sulphur fuel-oil combined-cycle efficiencies)",
+        "https://cdm.unfccc.int/Reference/Guidclarif/tools/meth_tool07_v01.pdf#page=23 (UNFCCC oil combined cycle default)",
+        "https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_wholereport.pdf#page=139 (section 3.4.5.1, low-pressure cryogenic oxygen energy)",
         "Read-only UVEK 2025 oil-generation and linked heavy-fuel-oil combustion inventory; direct combustion carbon balance."
       ]
     },
@@ -10899,7 +10902,7 @@
           }
         }
       ],
-      "basis": "The three oil-generation purchases come from one legacy 1.1 kWh supply split. The foreground removes 0.845405 kg of fossil carbon dioxide at the stated 95% capture rate, while the native UVEK UCTE oil mix at the same demand emits only about 0.8387 kg before capture. That substitution would remove more than the combustion emits. The host also adds 44.5 g of carbon dioxide, equal to the other 5% of its original combustion estimate. The linked pipeline already includes about 34 mg of transport leakage per kWh of host output. The host addition appears to represent uncaptured combustion carbon dioxide. A public residual-oil benchmark gives 0.832 kg captured at 95%. Weighting the native country plants by 2013 oil generation gives 0.843 kg captured, but those plants represent countries producing only 9.5% of reported world oil generation. Resolve the generation geography, residual emissions and stored mass on the same basis before selecting a supplier.",
+      "basis": "The three oil-generation purchases come from one legacy 1.1 kWh supply split. The foreground removes 0.845405 kg of fossil carbon dioxide at the stated 95% capture rate, while the native UVEK UCTE oil mix at the same demand emits only about 0.8387 kg before capture. That substitution would remove more than the combustion emits. The host also adds 44.5 g of carbon dioxide, equal to the other 5% of its original combustion estimate. The linked pipeline already includes about 34 mg of transport leakage per kWh of host output. The host addition appears to represent uncaptured combustion carbon dioxide. A public residual-oil benchmark gives 0.832 kg captured at 95%. Weighting the native country plants by 2013 oil generation gives 0.843 kg captured, but those plants represent countries producing only 9.5% of reported world oil generation. Resolve the generation geography, residual emissions and stored mass on the same basis before selecting a supplier. A separate public combined-cycle screening gives 0.13–0.19 kWh of oxygen separation at the recorded fuel demand per kWh exported. This exceeds the workbook’s 0.10 kWh total capture allowance before compression. Review net electricity, capture equipment energy and the captured mass together.",
       "evidence": [
         "https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/ (CLIC 57, publication 4206, revision notes and exchange inventory)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (European capture and storage study cited by the proxy)",
@@ -10907,6 +10910,9 @@
         "https://ec.europa.eu/eurostat/documents/d/environment/methodological_note_quarterly_ghg#page=18 (Annex 5, 35% residual fuel oil efficiency)",
         "https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=16 (Table 2.2, combustion factors for residual fuel oil)",
         "https://ourworldindata.org/grapher/electricity-mix?frequency=annual&metric=generation&source=oil (2013 country and world oil generation)",
+        "https://energy.gov.lk/images/energy-balance/energy-balance-2022.pdf#page=64 (low-sulphur fuel-oil combined-cycle efficiencies)",
+        "https://cdm.unfccc.int/Reference/Guidclarif/tools/meth_tool07_v01.pdf#page=23 (UNFCCC oil combined cycle default)",
+        "https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_wholereport.pdf#page=139 (section 3.4.5.1, low-pressure cryogenic oxygen energy)",
         "Read-only UVEK 2025 oil-generation and linked heavy-fuel-oil combustion inventory; direct combustion carbon balance."
       ]
     },
@@ -10937,7 +10943,7 @@
           }
         }
       ],
-      "basis": "The three oil-generation purchases come from one legacy 1.1 kWh supply split. The foreground removes 0.845405 kg of fossil carbon dioxide at the stated 95% capture rate, while the native UVEK UCTE oil mix at the same demand emits only about 0.8387 kg before capture. That substitution would remove more than the combustion emits. The host also adds 44.5 g of carbon dioxide, equal to the other 5% of its original combustion estimate. The linked pipeline already includes about 34 mg of transport leakage per kWh of host output. The host addition appears to represent uncaptured combustion carbon dioxide. A public residual-oil benchmark gives 0.832 kg captured at 95%. Weighting the native country plants by 2013 oil generation gives 0.843 kg captured, but those plants represent countries producing only 9.5% of reported world oil generation. Resolve the generation geography, residual emissions and stored mass on the same basis before selecting a supplier.",
+      "basis": "The three oil-generation purchases come from one legacy 1.1 kWh supply split. The foreground removes 0.845405 kg of fossil carbon dioxide at the stated 95% capture rate, while the native UVEK UCTE oil mix at the same demand emits only about 0.8387 kg before capture. That substitution would remove more than the combustion emits. The host also adds 44.5 g of carbon dioxide, equal to the other 5% of its original combustion estimate. The linked pipeline already includes about 34 mg of transport leakage per kWh of host output. The host addition appears to represent uncaptured combustion carbon dioxide. A public residual-oil benchmark gives 0.832 kg captured at 95%. Weighting the native country plants by 2013 oil generation gives 0.843 kg captured, but those plants represent countries producing only 9.5% of reported world oil generation. Resolve the generation geography, residual emissions and stored mass on the same basis before selecting a supplier. A separate public combined-cycle screening gives 0.13–0.19 kWh of oxygen separation at the recorded fuel demand per kWh exported. This exceeds the workbook’s 0.10 kWh total capture allowance before compression. Review net electricity, capture equipment energy and the captured mass together.",
       "evidence": [
         "https://clic.psi.ch/datasets/electricity-production-at-oil-fired-power-plant-combined-cycle-oxy-pipeline-200km-storage-1000m/versions/1.0.1/ (CLIC 57, publication 4206, revision notes and exchange inventory)",
         "https://doi.org/10.1016/j.ijggc.2013.03.003 (European capture and storage study cited by the proxy)",
@@ -10945,6 +10951,9 @@
         "https://ec.europa.eu/eurostat/documents/d/environment/methodological_note_quarterly_ghg#page=18 (Annex 5, 35% residual fuel oil efficiency)",
         "https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=16 (Table 2.2, combustion factors for residual fuel oil)",
         "https://ourworldindata.org/grapher/electricity-mix?frequency=annual&metric=generation&source=oil (2013 country and world oil generation)",
+        "https://energy.gov.lk/images/energy-balance/energy-balance-2022.pdf#page=64 (low-sulphur fuel-oil combined-cycle efficiencies)",
+        "https://cdm.unfccc.int/Reference/Guidclarif/tools/meth_tool07_v01.pdf#page=23 (UNFCCC oil combined cycle default)",
+        "https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_wholereport.pdf#page=139 (section 3.4.5.1, low-pressure cryogenic oxygen energy)",
         "Read-only UVEK 2025 oil-generation and linked heavy-fuel-oil combustion inventory; direct combustion carbon balance."
       ]
     },
