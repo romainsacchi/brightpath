@@ -19360,7 +19360,7 @@
         "kilogram"
       ],
       "archived_amount_sign": -1,
-      "basis": "The source workbook records a negative calcium chloride exchange as a proxy for a calcium fluoride coproduct. Confirm the coproduct grade and displaced calcium fluoride supply on a comparable mass basis before assigning a UVEK production credit. The separately purchased calcium chloride remains distinct. A later Leshan study distinguishes a crude recovered solid from further refined industrial calcium fluoride. Its 95.05% product does not establish the grade or displacement for the historical Sichuan inventory.",
+      "basis": "The source workbook records a negative calcium chloride exchange as a proxy for a calcium fluoride coproduct. Lee and Wen trace the coproduct to the 2007 Sichuan industry report. Separate later sources distinguish crude calcium fluoride cake from refined material. The Mianning Fangxing patent describes selling filtered cake and reports 85.44–86.33% calcium fluoride, below the native UVEK fluorspar grade of 97%. Its examples do not close the fluoride balance on the stated sodium fluoride feed alone. Confirm the grade, mass basis and displaced supplier for the historical coproduct. The separately purchased calcium chloride remains distinct.",
       "links": [
         {
           "consumer_id": 4781,
@@ -19382,7 +19382,9 @@
       "evidence": [
         "https://zenodo.org/records/15075067/files/RE_LCIs_BW_Final_v3.xlsx (PR1_REO_CN_Sichuan_Bastnaesite row 45)",
         "https://zenodo.org/records/24278693 (publication 6982)",
-        "https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89 (Leshan recovery study, different process and grades)"
+        "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7 (Table 2 reports a coproduct and cites Sichuan Rare Earth 2007, issue 3, pp. 24–27)",
+        "https://gyscl.magtechjournal.com/CN/Y2026/V46/I4/89 (Leshan recovery study, different process and grades)",
+        "https://patents.google.com/patent/CN119430081A/zh (Mianning Fangxing proposal and two examples of filtered cake)"
       ],
       "archived_amount": -0.0318634233055786
     },

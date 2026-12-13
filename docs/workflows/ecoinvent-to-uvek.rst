@@ -24483,6 +24483,26 @@ mineral supply.
 `Jiangsu Jiaweilan assessment, Tables 2-3 and 2-4 <https://www.dafeng.gov.cn/module/download/downfile.jsp?classid=0&filename=53b6d79785874804b560b272e82d5221.pdf#page=17>`_,
 `Taihua concentrator acceptance report, sections 3.3–3.4 <https://sthjj.xlgl.gov.cn/sthjj/hjgl/hpsp/xmslqk/88902c0d3e5a41a6af3781256a291fa4/P020220711431712346221.pdf#page=17>`_.
 
+Lee and Wen trace the 0.032 kg coproduct to the 2007 Sichuan industry
+report. A later Mianning Fangxing proposal describes selling
+filter-pressed calcium fluoride cake. The two examples report 85.44%
+and 86.33% calcium fluoride. Based on the stated sodium fluoride feeds,
+the respective maximum pure calcium fluoride masses are 4.83 and
+5.39 kg. The reported cake masses and assays imply 7.55 and 7.92 kg.
+An additional fluoride source or a different reporting basis would be
+needed to close those balances. The proposal demonstrates a possible
+outlet for recovered cake and leaves the original grade and use open.
+
+At the archived dose, crediting 97% UVEK fluorspar would subtract
+0.00373 kg CO₂-eq and 0.01064 CTUe of freshwater ecotoxicity per kg of
+rare earth oxides. Crediting UVEK calcium chloride at that same dose
+would subtract 0.02644 kg CO₂-eq and 1.550 CTUe. These are effects of
+the individual exchange. Matching the active calcium fluoride mass
+alone would still require evidence that the cake displaces acid-grade
+fluorspar. BrightPath keeps the credit open.
+`Lee and Wen, Table 2 and bibliography <https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12491#page=7>`_,
+`Mianning Fangxing fluoride-recovery proposal, examples 1 and 2 <https://patents.google.com/patent/CN119430081A/zh>`_.
+
 The Sichuan separation inventory (4781) uses the native European Euro VI
 regional diesel lorry for its positive road freight. The workbook has a
 7.5–16 tonne vehicle class and a separate Chinese rail leg. The PSI model
