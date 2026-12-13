@@ -1761,6 +1761,7 @@
           "consumer_id": 1695,
           "consumer_publication": 4748,
           "exchange_index": 9,
+          "runtime_code_aliases": ["clic-617f735055d04c54b132620a5d414742"],
           "archived_database": "lci-buses",
           "archived_comment": null,
           "supplier_identity": [
@@ -1803,6 +1804,7 @@
           "consumer_id": 1695,
           "consumer_publication": 4748,
           "exchange_index": 16,
+          "runtime_code_aliases": ["clic-617f735055d04c54b132620a5d414742"],
           "archived_database": "lci-buses",
           "archived_comment": null,
           "supplier_identity": [
@@ -1845,6 +1847,7 @@
           "consumer_id": 1695,
           "consumer_publication": 4748,
           "exchange_index": 17,
+          "runtime_code_aliases": ["clic-617f735055d04c54b132620a5d414742"],
           "archived_database": "lci-buses",
           "archived_comment": null,
           "supplier_identity": [
@@ -3195,6 +3198,7 @@
           "consumer_id": 4627,
           "consumer_publication": 6828,
           "exchange_index": 17,
+          "runtime_code_aliases": ["clic-7b53583c4c9745ec8e4558e7d8c22f7a"],
           "supplier_identity": [
             "market for scrap steel",
             "scrap steel",
@@ -3237,6 +3241,7 @@
           "consumer_id": 4627,
           "consumer_publication": 6828,
           "exchange_index": 18,
+          "runtime_code_aliases": ["clic-7b53583c4c9745ec8e4558e7d8c22f7a"],
           "supplier_identity": [
             "market for waste rubber, unspecified",
             "waste rubber, unspecified",
@@ -3279,6 +3284,7 @@
           "consumer_id": 4627,
           "consumer_publication": 6828,
           "exchange_index": 19,
+          "runtime_code_aliases": ["clic-7b53583c4c9745ec8e4558e7d8c22f7a"],
           "supplier_identity": [
             "market for sulfidic tailings, from zinc-lead mine operation",
             "sulfidic tailings, from zinc-lead mine operation",
@@ -3982,6 +3988,7 @@
           "consumer_id": 69,
           "consumer_publication": 4216,
           "exchange_index": 18,
+          "runtime_code_aliases": ["clic-7e56bf4c66bd4854901f4c3360a4ebc8"],
           "supplier_identity": [
             "market for zinc oxide",
             "zinc oxide",
@@ -4023,6 +4030,7 @@
           "consumer_id": 70,
           "consumer_publication": 4217,
           "exchange_index": 19,
+          "runtime_code_aliases": ["clic-1341ee79f9644da694e9025bbf433249"],
           "supplier_identity": [
             "market for zinc oxide",
             "zinc oxide",
@@ -4064,6 +4072,7 @@
           "consumer_id": 71,
           "consumer_publication": 4218,
           "exchange_index": 19,
+          "runtime_code_aliases": ["clic-f60c684fff4444858c515d02339e5292"],
           "supplier_identity": [
             "market for zinc oxide",
             "zinc oxide",
@@ -4365,6 +4374,7 @@
           "consumer_id": 3878,
           "consumer_publication": 6079,
           "exchange_index": 9,
+          "runtime_code_aliases": ["clic-2b68d64a65fe428bb2e3129d2bc13d45"],
           "supplier_identity": [
             "market for wastewater, average",
             "wastewater, average",
@@ -4772,6 +4782,7 @@
           "consumer_id": 40,
           "consumer_publication": 4191,
           "exchange_index": 32,
+          "runtime_code_aliases": ["clic-deee18f013644de596b31bcd96e25f05"],
           "supplier_identity": [
             "treatment of aluminium scrap, new, at refiner",
             "aluminium, cast alloy",
@@ -4812,6 +4823,7 @@
           "consumer_id": 42,
           "consumer_publication": 4193,
           "exchange_index": 85,
+          "runtime_code_aliases": ["clic-8f172d8134bc42aea2444ad9b070e6fb"],
           "supplier_identity": [
             "treatment of aluminium scrap, new, at refiner",
             "aluminium, cast alloy",
@@ -4852,6 +4864,7 @@
           "consumer_id": 45,
           "consumer_publication": 4196,
           "exchange_index": 89,
+          "runtime_code_aliases": ["clic-22fb67cfa45d47728c3024124f4d7ba0"],
           "supplier_identity": [
             "treatment of aluminium scrap, new, at refiner",
             "aluminium, cast alloy",
@@ -4892,6 +4905,7 @@
           "consumer_id": 74,
           "consumer_publication": 3295,
           "exchange_index": 32,
+          "runtime_code_aliases": ["clic-dec2fb319a384ace9177eae5cdf28db6"],
           "supplier_identity": [
             "treatment of aluminium scrap, new, at refiner",
             "aluminium, cast alloy",
@@ -24534,6 +24548,7 @@
           "consumer_id": 42,
           "consumer_publication": 4193,
           "exchange_index": 63,
+          "runtime_code_aliases": ["clic-8f172d8134bc42aea2444ad9b070e6fb"],
           "archived_database": null,
           "runtime_owner": {
             "code": "841501f003a3e4455b10e930499b79bd",
