@@ -27034,6 +27034,33 @@ paperboard treatment from the polyethylene mapping.
 `GENESIS 2050 assessment, battery packaging treatment <https://zenodo.org/records/8250228>`_,
 `Published CLIC archive, power-plant dismantling and aircraft powerplants <https://zenodo.org/records/24278693>`_.
 
+The same four GENESIS powerplants use generic lithium-ion
+hydrometallurgy as a proxy for treating a separated active-material
+fraction. The 2040 battery worksheets describe lithium–sulfur packs
+and apply 12.91% to 1,465.44 kg of concentrate per pack. The 2050
+worksheets describe lithium–air packs and apply the same factor to
+1,293.98 kg. The scaled worksheet amounts reproduce the four archived
+exchanges, from 1,114 to 1,682 kg of proxy treatment per powerplant.
+They do not represent that many kilograms of intact cells. The
+workbooks separately model dismantling and separation, copper and
+aluminium processing, recovery credits and residue management.
+
+The UVEK hydrometallurgy service treats generic spent lithium-ion
+batteries and allocates all its burdens to disposal. The old ecoinvent
+service also calls a downstream model for recovery of copper, aluminium
+and manganese from its non-ferrous fraction. That single link accounts
+for about 42% of its EF 3.1 climate score and 52% of its water-use
+score per kilogram of waste treatment. These figures describe the
+generic background service. It would be inappropriate to add that
+generic metal-recovery stage to a helper without checking for overlap
+with the separately modelled foreground recovery. The study reports
+assumed future recovery but provides no process inventory for the
+recovery itself. Keep the four links open pending a defined treatment
+inventory for the separated fraction and a basis for the applied scale.
+`GENESIS 2040 assessment, battery end-of-life worksheets, row 121 <https://zenodo.org/records/8155003>`_,
+`GENESIS 2050 assessment, battery end-of-life worksheets, row 105 <https://zenodo.org/records/8250228>`_,
+`GENESIS prospective aircraft inventories, section 2.3.4.2 <https://research.tudelft.nl/files/173590618/1_s2.0_S0959652623044724_main.pdf#page=6>`_.
+
 The same four GENESIS powerplants (4275, 4282, 4299 and 4313) buy
 finished LDPE film as bags for battery dismantling. The workbook
 bag mass and battery count reproduce each archived purchase.
