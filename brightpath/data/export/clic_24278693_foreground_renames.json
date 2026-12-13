@@ -1894,6 +1894,7 @@
           "consumer_id": 4684,
           "consumer_publication": 6885,
           "exchange_index": 9,
+          "runtime_code_aliases": ["clic-6e79b1095e1c4bfba03351ee8bc44977"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Mn_LCIs_BW_Final_v1.xlsx / PR2_FeMn_AU_Tasmania / row 18.",
           "supplier_identity": [
@@ -2057,6 +2058,7 @@
           "consumer_id": 4684,
           "consumer_publication": 6885,
           "exchange_index": 5,
+          "runtime_code_aliases": ["clic-6e79b1095e1c4bfba03351ee8bc44977"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Mn_LCIs_BW_Final_v1.xlsx / PR2_FeMn_AU_Tasmania / row 14.",
           "supplier_identity": [
@@ -2099,6 +2101,7 @@
           "consumer_id": 4684,
           "consumer_publication": 6885,
           "exchange_index": 4,
+          "runtime_code_aliases": ["clic-6e79b1095e1c4bfba03351ee8bc44977"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Mn_LCIs_BW_Final_v1.xlsx / PR2_FeMn_AU_Tasmania / row 13.",
           "supplier_identity": [
@@ -2229,6 +2232,7 @@
           "consumer_id": 4684,
           "consumer_publication": 6885,
           "exchange_index": 15,
+          "runtime_code_aliases": ["clic-6e79b1095e1c4bfba03351ee8bc44977"],
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Mn_LCIs_BW_Final_v1.xlsx / PR2_FeMn_AU_Tasmania / row 24.",
           "supplier_identity": [
