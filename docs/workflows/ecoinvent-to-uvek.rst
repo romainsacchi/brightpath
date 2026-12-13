@@ -23216,6 +23216,25 @@ cannot provide releases per kilogram of this sludge. A cell-specific
 release estimate and the mass basis of the study's sludge amount
 would allow a further review.
 
+The 2018 analysis of Rönnskär's lime sludge gives bulk metal contents
+for a check at the archived doses. Treating those doses as dry mass and
+hypothetically releasing all nine screened metals to water gives an
+EF 3.1 freshwater ecotoxicity contribution of 0.79% of the same
+records' direct water-metal emissions. The corresponding human toxicity
+contributions are 0.45% for cancer and 0.26% for other effects. All six
+records have the same ratios because the sludge and direct emissions
+scale together. The figures are bounds for the screened metals at the
+archived mass, not estimates of actual release, complete landfill
+impacts or proof that the mass is correct.
+
+Using only the UVEK residual-material landfill building and operating
+inventories gives about 0.010 kg CO₂-equivalent per kg placed, before
+the specific Rönnskär haul and any cell releases. Boliden documents
+excavation and covered dump trucks between the settling pond and Stage B.
+This supports a starting point for modeling the disposal service.
+The study's mass basis and the actual landfill releases still need
+verification before that service can be approved for the six records.
+
 `Sanjuan-Delmás et al., original inventory SM-B row 38 <https://doi.org/10.1007/s11367-021-02018-5>`_,
 `Boliden 2015 year-end report, cathode production by smelter <https://investors.boliden.com/sites/boliden-ir/files/pr/201602112391-1.pdf#page=30>`_,
 `Boliden Deponi 16 consultation, section 4.1, dry lime sludge throughput <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=9>`_,
