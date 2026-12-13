@@ -22153,9 +22153,28 @@ apply that moisture factor without confirming the foreground basis.
 Before building a helper, also establish which releases are already
 counted in the foreground water emissions. Do not convert bulk metal
 content or leaching-test results directly into environmental releases.
+
+The archive uses the same ecoinvent 3.10 sludge supplier in eight
+records. Row 109 of the published workbooks traces the exchange in CLIC records
+4505, 4632, 4923, 4944, 4959 and 5032 to the Rönnskär lime
+precipitate. The pig-iron and steel refining records 4598 and 4604
+need their own waste reviews.
+
+Boliden describes excavation and a short internal haul from the
+settling pond to Stage B. UVEK's residual-material landfill facility
+and operating datasets could represent the civil works and handling
+in a future helper. The direct UVEK decarbonising-waste treatment
+assumes 30% water and applies a different residue's release profile.
+Boliden's Table 7-1 estimates metal transport through groundwater
+for a catchment that also includes tailings and other fill. It
+cannot provide releases per kilogram of this sludge. A cell-specific
+release estimate and the mass basis of the study's sludge amount
+would allow a further review.
+
 `Sanjuan-Delmás et al., original inventory SM-B row 38 <https://doi.org/10.1007/s11367-021-02018-5>`_,
 `RAWCLIC metal workbooks, row 109 <https://zenodo.org/records/15075067>`_,
 `Rönnskär 2013 permit, sections 4.2.6.3 and 4.4.2.1.2 <https://www.ebhportalen.se/wp-content/uploads/Ronnskarsverken-M-7429-13-inkl.-MD.pdf#page=32>`_,
+`Boliden Deponi 16 consultation, section 6.3 and Table 7-1 <https://www.boliden.com/48e727/globalassets/operations/smelters/ronnskar/info-narboende/samradsunderlag-deponi-16_boliden-ronnskar-220119.pdf#page=16>`_,
 `Umeå court judgment, Stage B operating experience, pp. 13–18 <https://www.naturvardsverket.se/497b3b/contentassets/781859e933a341fab467a6212408a590/240418/2023-08-31-mmd-umea.pdf#page=13>`_.
 
 The same six records also carry negative heat and sulphur dioxide
