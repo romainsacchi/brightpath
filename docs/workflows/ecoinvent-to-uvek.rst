@@ -28535,11 +28535,25 @@ contained beryllium in the study's 435 kg ore charge. Grades for ore
 milled at the site in 1999–2019 correspond to about 0.21–0.35% elemental
 beryllium. These later-published grades provide a check on the
 calculation. The tailings treatment stays open.
+
+The Utah permit describes an evaporation pond with seepage interception
+and water recovery. The generic UVEK non-sulfidic tailings service
+records land use only. The UVEK sulfidic service assumes sulfide
+oxidation and releases to groundwater. At 228 kg of waste it would
+assign about 10.0 kg of sulfate releases over its modelled time horizons.
+The mill study's 7.4 kg acid charge contains about 7.25 kg of sulfate
+equivalent. This comparison covers the acid input only. It leaves
+ore sulfur, other inputs, retained salts and seepage recovery
+unquantified. Neither native service establishes a release factor for
+the beryllium pond. A pond model still needs the mass basis for the
+stored waste and a water balance that distinguishes captured seepage
+from releases.
 `Nuss and Eckelman, Supporting Information S1, Table S2 <https://doi.org/10.1371/journal.pone.0101298.s001>`_,
 `RAWCLIC beryllium workbook, PR1_Be_US rows 10 and 15–20 <https://zenodo.org/records/15075067/files/Be_LCIs_BW_Final_v2.xlsx>`_,
 `Materion Spor Mountain technical report, Table 10-1 and sections 14.1.2–14.1.5 <https://www.sec.gov/Archives/edgar/data/1104657/000110465722000021/mtrn-ex96_20211231.htm>`_,
 `Utah air permit, Delta mill source information <https://daqpermitting.utah.gov/DocViewer?IntDocID=124196&contentType=application%2Fpdf>`_,
 `Utah Division of Water Quality, Delta tailings permit statement of basis <https://lf-public.deq.utah.gov/WebLink/ElectronicFile.aspx?dbid=0&docid=444663&eqdocs=DWQ-2024-005195&repo=Public>`_,
+`Utah Division of Water Quality, Delta tailings pond permit materials, Part I.D <https://www.utah.gov/pmn/files/1149015.pdf#page=3>`_,
 `U.S. EPA, metals mining waste survey, pp. 275–276 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100DQ6A.TXT>`_.
 
 The solar-tower subsystem uses the coated-glass market to represent
@@ -41441,14 +41455,19 @@ It preserves the purchase volume and the separate waste amount.
 `Brazilian particleboard inventory, Table 3 <https://sites.usp.br/constrambi/wp-content/uploads/sites/98/2016/03/Non-conventional-Building-Materials_ebook.pdf#page=165>`_,
 `RAWCLIC tungsten workbook, PR1_WC_CN, particleboard and waste wood <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
 
-The Chinese and North American CLIC powder inventories (4984 and 4989)
-cover ore concentration and subsequent powder production. Both still
-depend on foregrounds with unresolved inputs. The separately published
-US refining step (4988) converts, but it covers only the final stage.
-The manganese inventory (4682) purchases powder. Its reported dose is
-1.3 g per tonne of manganese metal. A replacement for that purchase
-needs a complete powder supply, including the upstream tungsten stages.
+The Chinese manganese inventory (4682) uses 1.3 g of tungsten carbide
+per tonne of manganese metal and models the purchase as powder.
+BrightPath reuses the Chinese CLIC powder supply (4984) for this exact
+exchange. It covers ore concentration and the conversion through
+ammonium paratungstate to powder at the plant gate. The original
+global market includes finished-product distribution and a broader
+production mix. The source gives no grade for a finished tool.
+The Chinese powder supply still has separate waste links to review
+in its mine and processing records. The North American chain (4989)
+also has unresolved dependencies. Its separately published refining
+step (4988) converts and covers only the final stage.
 `NRC Canada, Table 32, manganese extraction <https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84>`_,
+`CLIC Chinese tungsten carbide powder supply <https://clic.psi.ch/datasets/tungsten-carbide-production-powder/>`_,
 `Published CLIC archive, records 4682, 4984, 4988 and 4989 <https://zenodo.org/records/24278693>`_.
 
 The Colombian 3.12 tap-water market now uses a focused helper. The

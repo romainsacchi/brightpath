@@ -6524,6 +6524,30 @@
   ],
   "foreground_market_reviews": [
     {
+      "basis": "The Chinese electrolytic manganese inventory assigns 1.3 g of tungsten carbide per tonne of manganese to a powder supplier. The published CLIC Chinese route supplies one kilogram of powder and includes both mine and concentrator inputs and ammonium paratungstate and powder production. Keep the exact powder amount and use the Chinese production route as a plant-gate proxy for the global market, which has separate finished-product freight. The source gives no finished tool grade or supplier. This review covers the existing powder proxy. The mine and powder processing records still require separate waste reviews before the whole chain can migrate.",
+      "evidence": [
+        "https://open-science.canada.ca/server/api/core/bitstreams/d707b140-107a-408a-9d0c-eeb47995b89a/content#page=84 (NRC Canada Table 32, tungsten carbide in the Chinese manganese inventory)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=27 (Furberg et al., Table S18, Chinese tungsten carbide production)",
+        "https://clic.psi.ch/datasets/tungsten-carbide-production-powder/ (positive one-kilogram powder and its two Chinese production stages)",
+        "https://zenodo.org/records/24278693 (consumer 4682 and supplier 4984, publications 6883 and 7185)"
+      ],
+      "use_published_producer": true,
+      "verified_reference_grade": true,
+      "links": [
+        {
+          "consumer_id": 4682,
+          "consumer_publication": 6883,
+          "exchange_index": 2,
+          "archived_identity": ["market for tungsten carbide powder", "tungsten carbide powder", "GLO", "kilogram"],
+          "archived_amount": 1.3e-06,
+          "supplier_id": 4984,
+          "supplier_publication": 7185,
+          "supplier_key": ["clic-28271e41d145", "rawclic-reviewed-0660"],
+          "supplier_identity": ["tungsten carbide production, powder", "tungsten carbide powder", "CN", "kilogram"]
+        }
+      ]
+    },
+    {
       "basis": "The SHIFT6m camera files use 2.164 micrograms of beryllium per camera. The seven quantified elemental measurements in Tantawi and Hua Table E7, averaged and multiplied by the stated 1.711 g camera mass, reproduce that amount to the reported precision. The published CLIC market supplies a kilogram of beryllium metal from the U.S. bertrandite-to-hydroxide and refining chain. Both producer models draw on the Materion study, but the published CLIC market uses only the U.S. route and omits finished-metal distribution. Preserve both archived doses and use this market for the published elemental-metal proxy. The beryllium hydroxide inventory still needs a waste and resource review before the entire chain can migrate.",
       "evidence": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S092134492100495X-mmc2.xlsx (Tantawi and Hua, Table E7, seven quantified Be measurements)",
@@ -18223,7 +18247,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -47.79874213836479,
-      "basis": "The workbook preserves the 228 kg of tailings in Nuss and Eckelman Table S2, divided by its 4.77 kg of hydroxide. The study leaves treatment outside its inventory and describes return to the mine. The operating mill's permit instead routes its leach residue and liquids to a mill pond. Confirm which route the published CLIC proxy represents and whether the reported mass counts dry solids or wet slurry. Table S2 and the reported ore recovery determine the beryllium resource amount separately from the tailings treatment.",
+      "basis": "The workbook preserves the 228 kg of tailings in Nuss and Eckelman Table S2, divided by its 4.77 kg of hydroxide. The study leaves treatment outside its inventory and describes return to the mine. The operating mill sends residue and liquids to an evaporation pond and intercepts part of the seepage. The native non-sulfidic service records land use only. The sulfidic service assumes sulfide oxidation, giving about 10 kg of sulfate released at the study's 228 kg waste mass. The reported acid charge alone contains about 7.25 kg of sulfate equivalent and gives no factor for releases from the pond. Confirm the archived waste mass basis and use a pond water balance to distinguish released and recovered seepage.",
       "links": [
         {
           "consumer_id": 4392,
@@ -18247,6 +18271,7 @@
         "https://doi.org/10.1371/journal.pone.0101298.s001 (section on beryllium, Table S2)",
         "https://zenodo.org/records/15075067/files/Be_LCIs_BW_Final_v2.xlsx (PR1_Be_US rows 10 and 18–20)",
         "https://www.utah.gov/pmn/files/1149015.pdf (Delta mill, statement of basis and description of facility)",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (generic UVEK sulfidic tailings release model)",
         "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100DQ6A.TXT (section on beryllium, pp. 275–276)",
         "https://zenodo.org/records/24278693 (CLIC publication 6593)"
       ]
