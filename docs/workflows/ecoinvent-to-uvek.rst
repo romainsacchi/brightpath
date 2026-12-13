@@ -21612,6 +21612,27 @@ suppliers for the four CLIC purchases.
 `Quadrimex product forms and production stages <https://www.quadrimex.com/wp-content/uploads/2018/03/NaHS-1.pdf>`_,
 `Leuna water permit, section 29 <https://lvwa.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/LVWA/LVwA/Dokumente/4_landwirtschaftumwelt/405/405c/Bescheide_zur_Ver%C3%B6ffentlichung/infraleuna/infraleuna_120.pdf#page=13>`_.
 
+The 3.12 cut-off market buys from European and rest-of-world producers
+and includes delivery. Both producers use a separate hydrogen sulfide
+supply based on sulfur and hydrogen. Their plant inventories also
+include utilities, acid, wastewater treatment and direct releases.
+The native UVEK feedstocks can represent the chemistry of this route.
+The earlier feed-only screen still needs evidence for the finishing and
+treatment stages before it can stand in for the purchased product.
+
+The Zibo Chenbo recovery design lists 600 tonnes of NaHS flakes per
+year, but the itemised product components add up to 635 tonnes. Of
+720 tonnes of recovered steam, 500 go to the line that jointly
+produces NaHS and a concrete admixture. The other 220 go to upstream
+sulfur recovery. The design gives no steam split between the two
+saleable products. A supplier in Peru documents a 70–75% grade. This
+establishes a local commercial option, while the Yanacocha inventory
+establishes the active NaHS mass. The Yanacocha source does not identify
+the grade actually purchased. These checks leave the four market
+purchases open.
+`Zibo Chenbo assessment, Table 2-2-13 and Figure 2-2-8 <https://epb.zibo.gov.cn/module/download/downfile.jsp?classid=0&filename=bd1d7926e0524be692a5e2efedfdcd77.pdf#page=79>`_,
+`Peruvian distributor safety data sheet, section 2 <https://www.buenaventura.com/wp-content/uploads/2024/10/HDSM_0603-A_SULFHIDRATO-DE-SODIO-70_02.10.2019.pdf#page=1>`_.
+
 The US ammonium paratungstate inventory has two separate wastewater
 quantity issues. The first copies the deionized wash-water mass in
 kilograms into a treatment demand in cubic metres without changing the
