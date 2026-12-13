@@ -2551,17 +2551,16 @@ board purchase still blocks both airframes.
 `GENESIS assembled airframe workbooks, rows 44 and 59–65 <https://zenodo.org/records/8250228>`_.
 
 Both assembled airframes book 35,748.56 kg of Ureol. The workbook
-applies the two tooling lifetimes separately. The source study describes
-the board master making the carbon-fibre mould, which then makes the
-parts. Its reference part is a roughly 1 kg automotive fender. If each
-master use makes one mould and each mould makes 150 parts, the master
-burden would be shared across both lifetimes. Applying that interpretation
-to the same workbook scale gives about 238 kg of board per airframe.
-Using the two main reactants in the UVEK screen below, the climate
-contribution would drop from about 106 tonnes to 0.70 tonnes per
-airframe. These are partial board-supply scores. The aircraft workbook
-does not specify this tooling schedule, so the sensitivity leaves the
-recorded mass open for confirmation alongside the supplier choice.
+applies the two tooling lifetimes separately. Forcellese et al. report
+49.86 kg CO₂-equivalent from autoclave tooling per modelled fender, with
+over 90% from the Ureol master. At the copied 10 kg per fender, that
+implies at least 4.49 kg CO₂-equivalent per kilogram assigned to the
+master. Applying both the 10 master cycles and the 150 mould cycles
+to the Ureol amount would require at least 673 kg CO₂-equivalent per
+kilogram to reproduce the published result. This diagnostic supports
+the workbook's separate allocations as the published modelling
+choice. The number of actual tooling cycles for the aircraft remains
+unspecified. The conversion review retains the recorded mass.
 `Forcellese et al., sections 2 and 3.1 and Table 1 <https://popups.uliege.be/esaform21/index.php?id=2542>`_,
 `GENESIS assembled airframe workbooks, Airframe rows 44, 63 and 64 <https://zenodo.org/records/8250228>`_.
 
@@ -2585,6 +2584,34 @@ masses and UVEK suppliers.
 `Sanyo, DE19782051B4, Table 1 example 2 <https://patentimages.storage.googleapis.com/49/11/17/8d47e36b5a3c4b/DE19782051B4.pdf#page=15>`_,
 `MFL-80GCA microsphere description, JP2001131423A <https://patents.google.com/patent/JP2001131423A/en>`_,
 `Huntsman, RenShape BM 5460 technical data <https://www.freemansupply.com/datasheets/RenShapePolyToolingBoards/5460.pdf>`_.
+
+An independent machining-stock example from Ciba-Geigy uses about
+43.2% polymeric MDI, 34.5% polyols, 15.6% hollow glass microspheres
+and 6.7% molecular-sieve paste. The cured stock has a density of
+0.807 g/cm³. The paste sensitivity assumes half zeolite and half oil,
+a composition reported for modern 3A sieve pastes. The example's
+post-cure takes 20 hours at 130 °C, without a measured energy use
+per kilogram of board.
+
+The Ma'anshan acceptance report documents a matching class of hollow
+glass filler from mineral feed through melting, expansion and
+finishing. Dividing its annual amounts by design output gives 3.83 kWh
+of electricity, 1.52 m³ of gas and 1.16 kg of water per kilogram of
+glass bubbles. The quantities include a small experimental line,
+and the report does not establish output for the same annual period.
+It leaves the borax hydration unspecified. A first UVEK screen
+using a pentahydrate scenario and proxy oven duty gives 4.72 kg
+CO₂-equivalent per kilogram of board, before master machining and
+unmodelled production losses and releases. Changing the oil carrier,
+glass route or board oven assumption can still alter individual EF
+3.1 indicators by more than 40%. The supplier stays open pending a
+matched castor-oil inventory and a board-manufacturing energy and
+yield basis. The tested proxies for the castor-oil carrier were
+soybean oil and palm oil.
+`Ciba-Geigy, US4916173A, example 1, formulation 1 <https://patents.google.com/patent/US4916173A/en>`_,
+`EPCE, 3A molecular-sieve paste composition <https://www.epce.nl/zeolietpasta-3a.html>`_,
+`Ma'anshan, hollow glass microsphere acceptance report, Table 2-6 and section 7-1 <https://www.mimr.cn/cms/index/show/cate_id/92/id/2475>`_,
+`Pari et al., field and oil extraction inventory for castor oil <https://doi.org/10.3390/su12166339>`_.
 
 The 2050 conventional turboprop has a foreground question and a supplier
 gap for its propeller composite. The assembled workbook's
@@ -18244,7 +18271,7 @@ model labels with generic suppliers. BrightPath supplies the structural
 material and reusable mould with the reviewed composite model above.
 The organic solvent purchase supplies a mould-release agent via the
 reviewed generic solvent. The polyurethane line still needs a Ureol
-tooling-board supplier and confirmation of its use-cycle basis.
+tooling-board supplier.
 `GENESIS 2050 PEMFC-bat and SOFC-bat Airframe worksheets, rows 44 and 56–61 <https://zenodo.org/records/8250228>`_,
 `GENESIS engineering worksheets, Manufacturing, Table 1.1 <https://zenodo.org/records/8155003>`_,
 `Ramachandran et al., flax fibre and vacuum bagging, Figure 2 <https://doi.org/10.1016/j.jmapro.2023.01.068>`_,
