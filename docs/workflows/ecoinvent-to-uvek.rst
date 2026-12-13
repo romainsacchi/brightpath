@@ -9523,6 +9523,20 @@ production and does not tie the Siasteragi purchase to those plants.
 `Outotec, Kerman copper-smelter acid plants <https://www.globenewswire.com/news-release/2017/01/18/906658/0/en/Outotec-to-deliver-two-sulfuric-acid-plants-to-Iran.html>`_,
 `NICICO Kerman tender, reported concentration and pickup locations <https://www.trend.az/iran/business/2778687.html>`_.
 
+The published 190 tonnes of ore put the acid demand at 60 kg per tonne
+of ore. For comparison, bottle-roll tests on a different Iranian oxide ore
+at Meskani used 68.8 kg per tonne. This makes the reported dose plausible
+for concentrated acid diluted on site. It does not identify the source
+or concentration of the Siasteragi supply. Shahraki et al. identify the
+provincial Department of Environment as the inventory source and use a
+2,000-tonne annual plant capacity. The governor's April 2023 visit
+reported the 3,000-tonne first phase as still under construction. The
+published dose can be retained, but supply data for the later plant
+would need to be checked against the period and design of the CLIC study.
+`Shahraki et al., site description and Table 1 <https://doi.org/10.1002/ieam.4857>`_,
+`Meskani oxide ore leaching tests <https://www.academia.edu/53750040/Copper_recovery_from_Meskani_oxide_ore_using_heap_leaching>`_,
+`Provincial governor's April 2023 site visit, reported by IRIB <https://www.sarkhat.com/fa/group/lpmziz/>`_.
+
 The same inventory's urban wastewater row is explicitly separate
 from the sulfuric acid effluent and refinery sludge. The published
 1.44 cubic metres per tonne becomes a positive UVEK treatment demand
@@ -9770,6 +9784,27 @@ supports the coproduct but does not establish the market displaced by
 the workbook's generic credit or the basis of its reported mass.
 The European UVEK plant changes the screened avoided-production scores
 substantially in several categories, so the credit stays open.
+
+The commercial strength also varies. Ontario's 2018 inspection case
+documents a 98% acid transfer at the Sudbury plant. If 0.78125 kg refers
+to solution mass, 93.5% and 98% would give 0.73047 and 0.76563 kg of
+active acid per kilogram of matte. Keep the archived amount until the
+workbook's basis can be established. NorFalco's 2022 supply agreement
+with Li-Cycle also confirms a delivered North American market with
+more than one supply option. It gives an example of where the acid
+can be used and does not identify which production the credit avoids.
+`Ontario Ministry of the Environment, Sudbury acid transfer <https://news.ontario.ca/en/court/54160/mining-company-fined-105000-for-failing-to-report-a-spill>`_,
+`NorFalco and Li-Cycle, 2022 sulphuric acid supply agreement <https://www.sec.gov/Archives/edgar/data/1828811/000119312522165457/d362183dex109.htm>`_.
+
+The BAT4EVER workbook cites a 2021 Nickel Institute study of nickel
+sulphate hexahydrate for this process. The institute's earlier 2016
+nickel study explicitly uses average European acid production for its
+substitution credit. This makes a European proxy plausible if the
+2021 study retained that convention. The workbook itself links the
+credit to a rest-of-world market. Its reference alone cannot establish
+which market or production boundary the 2021 study used.
+`BAT4EVER workbook, 0.Ni rows 206 and 247 <https://zenodo.org/records/12724732>`_,
+`Mistry et al., treatment of by-products, section 2.4 <https://doi.org/10.1007/s11367-016-1085-x>`_.
 
 A public North American sulfur-burning inventory offers an independent
 plant-gate comparison. It records 0.33 kg of sulfur per kilogram of
