@@ -23,6 +23,53 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for sewage sludge, 97% water, WWT, WW, average",
+        "sewage sludge, 97% water, WWT, WW, average",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "corrected_amount": -0.0510904255319149,
+      "basis": "Medium confidence. The original mining inventory reports about 0.096 cubic metres of sewage water treatment per kilogram of carbide, separately from direct wastewater to river and sludge to landfill. Multiplying the archived 51.0904 value by the linked 1.88 kg of concentrate per kilogram of powder reproduces about 96.05 litres. Restore the intended wastewater treatment supplier and its cubic-metre basis by dividing by 1,000, keeping the archived precision and waste sign. Leave the separate landfill sludge and suspected river-discharge exchanges open.",
+      "links": [
+        {
+          "consumer_id": 4982,
+          "consumer_publication": 7183,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -51.0904255319149,
+          "archived_comment": null,
+          "supplier_identity": [
+            "market for wastewater, average",
+            "wastewater, average",
+            "RoW",
+            "cubic meter"
+          ],
+          "runtime_code_aliases": [
+            "clic-484dd0215b47427b8fc03cd8fbdb9b28"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0658",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.jclepro.2017.02.184 (Ma et al., Chinese tungsten carbide inventory and functional unit)",
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28 (Furberg et al., Table S18, separate treatment, river water and landfill sludge)",
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN, rows 13, 24, 30 and 87)",
+        "https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=136 (regional mine analog with separate domestic sewage, mining water and treatment sludge)",
+        "https://zenodo.org/records/24278693 (CLIC record 4982, publication 7183, exchange 21)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for blast furnace slag",
         "blast furnace slag",
         "RoW",

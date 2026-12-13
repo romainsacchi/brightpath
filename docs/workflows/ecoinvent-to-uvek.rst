@@ -41214,14 +41214,29 @@ production stages (4983). BrightPath routes that volume to the UVEK
 class 2 treatment service. The Swiss proxy uses its own influent and
 sludge assumptions. Site-specific removal of metals and reagents is
 unspecified. The separate 0.81 kg hazardous residue stays open pending
-evidence for the workbook's choice of underground disposal. The mining
-inventory (4982) also stays open. Its wastewater row scales to about
-0.255 m³ per kilogram of powder, close to the reported direct discharge
-of 250 kg of water. The source gives a separate 0.096 m³ treatment load.
-Keep the two mining streams distinct until their receiving routes and
-the workbook's volume can be checked.
+evidence for the workbook's choice of underground disposal.
+
+The mining inventory (4982) also reports a separate sewage treatment
+load of about 0.096 m³ per kilogram of powder. Workbook row 30 links
+it to wet sludge by mass. The 51.09 recorded units per kilogram of
+concentrate, multiplied by the workbook's 1.88 kg concentrate demand,
+reproduce about 96 litres. BrightPath restores 0.05109 m³ of average
+wastewater treatment per kilogram of concentrate and links it to the
+existing Swiss class 2 service. The proxy models generic sewer
+collection and treatment. The local mine comparison distinguishes
+domestic sewage, mine-water settling and sludge handling. The study
+leaves the receiving plant unspecified.
+
+The mining inventory's other wastewater row scales to about 0.255 m³
+per kilogram of powder, close to the reported 250 kg of direct water
+discharge. That exchange stays open. So does the separate landfill
+row, which the archive labels as about 88 kg of wet sludge per
+kilogram of powder. Its composition, moisture and any overlap with
+the sludge already modelled in the generic sewage service still need
+checking.
 `Furberg et al., Table S18, Chinese mining and powder production <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
-`RAWCLIC tungsten workbook, PR1_WC_CN rows 13 and 65–68 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_.
+`RAWCLIC tungsten workbook, PR1_WC_CN rows 13, 24, 30, 65–68 and 87 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
+`Dajishan tungsten mine assessment, wastewater and sludge routes <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=136>`_.
 
 The same tungsten mining inventory buys 0.0009415 m³ of wood per
 kilogram of concentrate. The source describes the input as wood.
