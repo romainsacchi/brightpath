@@ -18630,6 +18630,27 @@ processing that can be reconciled with the engine inventory.
 `Zhongshan environmental assessment, section 4.9.5 and Table 4.9-1 <https://zsepb.zs.gov.cn/attachment/0/535/535838/2507532.pdf#page=106>`_,
 `US Department of Energy, Oak Ridge continuous fibre pilot <https://www1.eere.energy.gov/ammto/downloads/2023/peer_review/YILMAZ_AMMTO_Continuous%20Scalable%20Process%20for%20Domestic%20Production%20of%20SiC%20Fibers%20for%20Low-Cost%20CMCs.pdf>`_.
 
+A dry-spinning patent provides a separate mass check. Its first
+example reports fibre yields of 58.0% and 60.7% by mass after firing
+at 1,000 and 1,400 °C, respectively. These correspond to 1.72 and
+1.65 kg of unfired fibre per kilogram of fired fibre. Combining the
+1,000 °C case with the same example's 60.7% precursor synthesis yield
+gives an idealised 2.84 kg of organosilicon feed per kilogram of fired
+fibre, before possible losses in filtration and spinning. This
+demonstrates how far the fibre supply can differ from bulk silicon
+carbide. The patent does not give industrial electricity, solvent
+make-up or release quantities.
+
+Using the published laminate's 40% fibre scenario and the GENESIS
+ceramic composite share of about 80.7%, the three archived purchases
+would contain approximately 111, 40 and 65 kg of fired fibre for
+records 4268, 4275 and 4291, respectively. That would require about
+357–373 kg of unfired fibre across the three purchases in the
+patent scenarios. These are quantities for testing a future helper.
+The workbooks do not specify the actual fibre fraction, grade or
+manufacturing route.
+`European patent EP 4527875 A1, Tables 2 and 5 and paragraphs 83–85 <https://data.epo.org/publication-server/rest/v1.2/publication-dates/2025-03-26/patents/EP4527875NWA1/document.pdf#page=13>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
