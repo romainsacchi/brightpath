@@ -14475,6 +14475,28 @@ are already counted. The two refining links stay open.
 `Jinchuan treatment outlet sample, Table 2.2-8 <https://sthj.gansu.gov.cn/sthj/c105990/202311/173798014/files/fc7a5c096ea442d99dc38cce1bac47be.pdf#page=77>`_,
 `Published CLIC archive, publications 6922 and 6923 <https://zenodo.org/records/24278693>`_.
 
+China's nickel and cobalt smelting handbook gives separate industrial
+wastewater generation benchmarks for flotation and electrolysis
+(9.33 litres per kilogram of nickel) and leaching and electrowinning
+(14.14 litres per kilogram), at water density. The CLIC treatment
+volumes are 47% higher and 22% lower, respectively. The handbook
+volumes describe wastewater generated. They give no share discharged
+or treated for reuse at Jinchuan.
+
+If the handbook's untreated nickel loads were treated entirely by
+coagulation at its average 88% removal, about 13 and 31 mg nickel
+would remain in the water per kilogram of nickel product, respectively.
+At its 99% removal benchmark for ion exchange or membrane separation,
+the amounts would be 1.1 and 2.6 mg. Compare these scenarios with the
+separate CLIC water emissions of 2.18 and 2.01 mg per kilogram.
+The calculations assume one treatment step and give loads before any
+reuse. The lower residuals are similar in scale to the CLIC emissions
+and cannot be added to them without checking the emission boundary.
+The handbook helps screen industrial treatment options, but cannot
+identify the original inventory's treatment train or supply its reagent,
+power and sludge inventories.
+`China Ministry of Ecology and Environment, industry 3213 coefficient handbook, pp. 13–16 <https://www.mee.gov.cn/uplodfile/3213%E9%95%8D%E9%92%B4%E5%86%B6%E7%82%BC%E8%A1%8C%E4%B8%9A%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf#page=14>`_.
+
 The Chinese Pidgeon and Brazilian Bolzano magnesium inventories (4675
 and 4678) both use calcium fluoride to prepare their reduction charge.
 The original studies give the same masses as the workbook's calcium
