@@ -19248,24 +19248,49 @@ The separate bulk lead–zinc concentrate purchase in the same pack
 (4276) traces to the workbook's germanium process. The pack uses
 43.736 kg of modelled germanium and the process lists 56.818 kg of
 concentrate per kilogram of germanium, which reproduces the archived
-2,485 kg. The workbook does not state whether this amount is a
-physical feed or an allocated proxy. If it is physical feed, it
-implies at least 1.76% germanium even at complete recovery.
+2,485 kg. The worksheet calculates the concentrate proxy as
+``1 / 0.0176 × 4 × 0.25``. Its note assigns 25% of the upstream burden
+to germanium and assumes the germanium content equals the workbook's
+lead–zinc content assumption. The 56.818 kg is therefore an allocated
+modelling quantity. The study cited for the 25% assumption evaluates an
+economic cut-off in its own supply scenarios. It does not report a
+1.76% germanium assay for a bulk zinc–lead concentrate.
 
 A published industrial zinc-leaching line gives a feed assay of
 about 0.068% germanium, inferred from its residue grade and enrichment
 factor. At its reported 95.59% recovery, that line needs about
 1,540 kg of zinc concentrate per kilogram of germanium in the
-intermediate, before refining to metal. This is a comparison of
-mass bases. It does not establish the grades, recovery or allocation
-used in the aircraft study. The native UVEK zinc concentrate is
-the separated output of joint lead–zinc beneficiation. Matching
-it by mass would neither supply the combined concentrate nor
-resolve the allocation question. Keep this purchase open and retain
-the quantity and separately recorded refining inputs until the
-concentrate basis can be established.
+intermediate, before refining to metal. This is a physical material
+balance on a different feed. Keep the archived model quantity and the
+separate chlorine and power until a bulk-concentrate production proxy
+can represent the same mining and beneficiation boundary.
+
+The two native UVEK references represent separated zinc and lead
+concentrates from one joint sulfide-ore model. Their common mining and
+concentration inputs have different allocation factors. A published
+McArthur River case instead models bulk flotation and pressure filtration
+at the mine. Its historical bulk product contains 44.5% zinc and 12.0%
+lead. Its water balance implies about 51 tonnes of dry concentrate
+per 147 tonnes of processed ore and about 2 litres of make-up water
+entering the concentrator per kilogram of dry concentrate. The make-up
+includes reclaimed water. The thesis identifies the reagents, on-site
+gas-fired power and tailings handling, but the public reproduction
+omits the complete table of inventory inputs and outputs. This gives
+a basis for checking a future bulk-production model.
+
+A later study reports 60 ± 5 kWh per tonne of ore for McArthur River
+mining and concentration in 2006–2010. Combining that rate with the
+older site's dry yield gives a sensitivity of about 0.16–0.19 kWh per
+kilogram of dry concentrate. The native separated models use about
+0.13 and 0.20 kWh per kilogram for lead and zinc, respectively. The
+comparison covers purchased or generated electricity alone. The
+site's diesel use, reagent doses and tailings inventory still need
+support at the same output boundary.
 `GENESIS Battery Li-S workbook, germanium purchase and process, rows 60 and 71–74 <https://zenodo.org/records/8250228>`_,
+`Van Hoof et al., economic cut-off scenarios for germanium from zinc production <https://doi.org/10.1007/s40831-020-00277-4>`_,
 `Hydrometallurgy of China, industrial germanium recovery balance <https://sfyje.cbpt.cnki.net/portal/journal/portal/client/paper/ca9643e7f11bf6b2132d8a75d2ac7b5d>`_,
+`McArthur River inventory study, sections 10.3.2 and 10.4.3.2 <https://bura.brunel.ac.uk/bitstream/2438/5405/1/FulltextThesis_VOL2.pdf#page=25>`_,
+`Calvo et al., mine and concentrator electricity, Table 1 <https://doi.org/10.3390/resources5040036>`_,
 `Published CLIC battery pack, concentrate exchange <https://clic.psi.ch/datasets/battery-pack-production-lithium-sulfur-for-regional-aircraft/versions/1.0.0/>`_.
 
 The GENESIS operative equipment inventory also buys finished printed

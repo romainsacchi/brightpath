@@ -5137,7 +5137,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [7, 9, 10],
             ["roughly 543 times their reported kilograms per group"] * 2 + ["2.60 mg of elemental cobalt"],
         ),
-        (4276, 6477, [19, 23], ["acid and manganese partition", "distinct dehydration stage"]),
+        (
+            4276,
+            6477,
+            [19, 23, 24],
+            ["acid and manganese partition", "distinct dehydration stage", "applying its 25% allocation factor"],
+        ),
         (1411, 4477, [42], ["common mining, dressing and titanium-slag smelting system"]),
         (1412, 4478, [39], ["common mining, dressing and titanium-slag smelting system"]),
         (

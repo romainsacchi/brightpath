@@ -8012,6 +8012,45 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "zinc mine operation",
+        "bulk lead-zinc concentrate",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The GENESIS worksheet calculates 56.818 kg of concentrate per kg of modelled germanium after applying its 25% allocation factor. Its 1.76% content assumption is not a measured germanium grade. The archived quantity represents an allocated mining and bulk-beneficiation burden. UVEK supplies separated zinc and lead concentrates with their own allocation. Neither is a match to bulk flotation at the same mass. Keep the recorded amount and the separate chlorine and electricity while establishing a bulk-production proxy.",
+      "links": [
+        {
+          "consumer_id": 4276,
+          "consumer_publication": 6477,
+          "exchange_index": 24,
+          "archived_database": "ecoinvent-3.12-cutoff",
+          "archived_comment": "Input to germanium manufacture.",
+          "archived_amount": 2485,
+          "runtime_owner": {
+            "source_version": "3.12",
+            "code": "1e9c3eade50765b3a9238df8391883f7",
+            "identity": [
+              "battery pack production, lithium-sulfur, for regional aircraft",
+              "battery pack, lithium-sulfur, for regional aircraft",
+              "RER",
+              "unit"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-72bd1a0a41b948b59455ca512779a11b"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://zenodo.org/records/8250228 (GENESIS Battery Li-S rows 60 and 71–74, cached quantities and allocation formula)",
+        "https://doi.org/10.1007/s40831-020-00277-4 (Van Hoof et al., published economic cut-off scenario)",
+        "https://bura.brunel.ac.uk/bitstream/2438/5405/1/FulltextThesis_VOL2.pdf#page=25 (McArthur River bulk flotation, sections 10.3.2 and 10.4.3.2)",
+        "https://zenodo.org/records/24278693 (CLIC record 4276, publication 6477, exchange 24)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for sulfidic tailings, from gold mine operation",
         "sulfidic tailings, from gold mine operation",
         "CO",
