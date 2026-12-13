@@ -1172,6 +1172,48 @@ def test_european_remelter_scrap_uses_native_recycling_handoff():
     )
 
 
+def test_ronnskar_scrap_uses_native_handoff_only_for_reviewed_amounts():
+    rule_id = "bp-d070e1c44bc20c4a"
+    decision = audit.load_uvek_quality_review()["decisions"][rule_id]
+    assert decision["confidence"] == "medium" and decision["alternatives_only"]
+    source = dict(zip(audit.FIELDS, decision["witnesses"]["source"]["identity"], strict=True))
+    activities = []
+    amounts = []
+    for scope in decision["native_alternative"]:
+        (owner,) = scope["foregrounds"]
+        identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+        waste = {**source, **scope["exchange_match"], "type": "technosphere"}
+        amounts.append(waste["amount"])
+        activities.append(
+            {
+                **identity,
+                "code": next(iter(scope.get("runtime_foreground_codes", {})), owner["code"]),
+                "exchanges": [{**identity, "type": "production", "amount": 1}, waste],
+            }
+        )
+    assert len(activities) == 6
+    context = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.10", "cutoff"), audit.OUTPUT_BIOSPHERE)
+    provider = audit.PackageCatalogProvider()
+    result = audit.execute_background_migration(
+        audit.document(activities, context), audit.TARGET, provider, audit.POLICY
+    )
+    assert result.succeeded, result.report.to_json()
+    assert [(d["exchanges"][1]["name"], d["exchanges"][1]["amount"]) for d in result.value.data] == [
+        ("Recycling steel and iron", amount) for amount in amounts
+    ]
+
+    generic = {**activities[0], "code": "unreviewed-scrap-user"}
+    blocked = audit.execute_background_migration(
+        audit.document([generic], context), audit.TARGET, provider, audit.POLICY
+    )
+    assert not blocked.succeeded
+    assert any(
+        issue.code == "migration.uvek_supplier_quality_blocked"
+        and issue.details.get("disposition") == "outside_foreground_scope"
+        for issue in blocked.report.issues
+    )
+
+
 def test_ronnskar_lamp_waste_shares_one_scoped_treatment():
     rule_id = "bp-73707a7263a8eea4"
     recipe_id = "clic-treated-fluorescent-lamps-with-underground-residue"

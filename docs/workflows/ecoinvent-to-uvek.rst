@@ -22137,6 +22137,18 @@ inventory result.
 `RAWCLIC Rönnskär workbooks, rows 104, 107, 110–111 <https://zenodo.org/records/15075067>`_,
 `Doka, Swiss waste incineration model <https://www.doka.ch/13_II_WasteIncineration.pdf>`_.
 
+The six Rönnskär inventories also record metal scrap leaving the smelter
+for recycling. The original SimaPro model uses steel and iron recycling
+under ecoinvent's cut-off approach. The paper describes the recycling
+credit separately in its GaBi comparison. The RAWCLIC workbooks instead
+buy ferrous scrap at the same masses. BrightPath uses UVEK's steel and
+iron recycling handoff for those six exchanges. The native reference
+receives the recorded mass and assigns subsequent recycling to the
+recycled product. The link adds no metal purchase, processing or credit.
+The original inventory gives no recycler or scrap grade.
+`Sanjuan-Delmás et al., sections 2.3 and 3.3 and original inventory SM-B row 31 <https://doi.org/10.1007/s11367-021-02018-5>`_,
+`RAWCLIC Rönnskär workbooks, row 102 <https://zenodo.org/records/15075067>`_.
+
 The separate limestone-sludge output in these six records remains
 blocked. The original study uses municipal incineration as a generic
 model, and RAWCLIC links it to refinery sludge. Neither describes the
