@@ -9576,12 +9576,15 @@ nickel matte scores.
 The same matte workbook records a positive 0.03125 g of municipal waste
 incineration per kilogram of matte. All six other uses of that historical
 treatment in the workbook have negative amounts, as do the adjacent
-hazardous-incineration and inert-landfill rows. This points to a sign
-error. The row gives no waste-direction metadata, and the companion
-RAWCLIC matte inventory has no equivalent exchange to confirm it.
-BrightPath and Premise flag this exact row for confirmation of treatment
-demand or an avoided-service credit. The existing Swiss incinerator
-approval covers the six reviewed disposal exchanges.
+hazardous-incineration and inert-landfill rows. BrightPath interprets
+the municipal row as waste sent to treatment and corrects its sign
+for this record only. The same Swiss average municipal incinerator
+used for the six companion rows receives 0.03125 g as positive
+treatment demand. It uses its own waste composition, energy recovery
+and residue treatment. The workbook does not name the receiving
+facility or give the actual composition. This is a medium-confidence
+conversion of the reported service. The hazardous and inert waste
+rows remain separate.
 `BAT4EVER workbook, 0.Ni rows 179, 265–267, 313, 319, 357, 363 and 423 <https://zenodo.org/records/12724733>`_,
 `Published CLIC archive, records 3881 and 4735 <https://zenodo.org/records/24278693>`_.
 

@@ -2195,7 +2195,7 @@ def test_bat4ever_generic_incineration_preserves_each_waste_row_and_blocks_unrev
     decision = uvek_quality.load_uvek_quality_review()["decisions"][key]
     fields = ("name", "reference product", "location", "unit")
     scopes = uvek_quality.reviewed_native_alternatives(decision)
-    assert len(scopes) == 6
+    assert len(scopes) == 7
     grouped = {}
     for scope in scopes:
         (owner,) = scope["foregrounds"]
@@ -2203,7 +2203,7 @@ def test_bat4ever_generic_incineration_preserves_each_waste_row_and_blocks_unrev
         grouped.setdefault((owner["code"], tuple(owner["identity"])), []).append(
             {**rule(key)["source"], "type": "technosphere", **scope["exchange_match"]}
         )
-    assert sorted(map(len, grouped.values())) == [1, 1, 2, 2]
+    assert sorted(map(len, grouped.values())) == [1, 1, 1, 2, 2]
     provider = PackageCatalogProvider()
     policy = MigrationPolicy.permissive()
     for (code, owner_identity), demands in grouped.items():
@@ -2223,7 +2223,13 @@ def test_bat4ever_generic_incineration_preserves_each_waste_row_and_blocks_unrev
             assert row["amount"] == -demand["amount"] and row["comment"] == demand["comment"]
         assert original.data == before
 
-        opposite = {**demands[0], "amount": -demands[0]["amount"]}
+        opposite = {**demands[0], "amount": -demands[0]["amount"], "database": "ecoinvent-3.12-cutoff"}
+        if code == "d53c17875f585cbbaf007a2f2557775c":
+            archived = original.replace(data=[{**dataset, "exchanges": [dataset["exchanges"][0], opposite]}])
+            corrected = execute_background_migration(archived, TARGET, provider, policy)
+            assert corrected.succeeded, corrected.report.to_json()
+            assert corrected.value.data[0]["exchanges"][1]["amount"] == 3.125e-05
+            opposite = {**opposite, "amount": 2 * opposite["amount"]}
         unreviewed = original.replace(data=[{**dataset, "exchanges": [dataset["exchanges"][0], opposite]}])
         blocked = execute_background_migration(unreviewed, TARGET, provider, policy)
         assert not blocked.succeeded and blocked.value is unreviewed and not blocked.report.changes
