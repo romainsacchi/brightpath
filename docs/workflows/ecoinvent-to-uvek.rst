@@ -23096,11 +23096,21 @@ slag landfill at medium confidence. It preserves the 0.0375 kg mass.
 The Swiss inventory supplies an engineered landfill and its own
 leachate assumptions. The Canadian sensitivity study gives no
 specific hauler, receiving site, moisture or recovery split.
-The worldwide matte still needs evidence about the receiving treatments
-and the share routed to material recovery.
+The worldwide matte records 0.03740625 kg as a treatment demand.
+Its original market sends over 98% of the mass to residual landfill.
+At medium confidence, the same native landfill treats the full
+reported mass. This proxy omits generic collection freight and the
+small cement-use fraction. The study gives no receiving site, moisture
+or actual recovery split. In a check of 46 positive background
+inputs, substituting the landfill changes the climate score by
+−0.02%, land use by +0.19% and every screened EF 3.1 indicator
+by less than 0.2%. The screen excludes foreground emissions and
+other waste links. This approval applies to the one worldwide matte
+exchange.
 `RAWCLIC nickel workbook, PR11 rows 97, 115 and 128–133 <https://zenodo.org/records/15075067/files/Ni_LCIs_BW_Final_v2.xlsx>`_,
 `Environment Canada, Canadian smelter flowsheets, Figures A6.6.1 and A6.7.1 <https://publications.gc.ca/collections/collection_2014/ec/En84-121-1997-eng.pdf#page=170>`_,
 `Sudbury smelter report, sections 3.2.4–3.2.5 <https://minedocs.com/20/Glencore-Smelter-Sudbury-Operations-12312018.pdf#page=14>`_.
+`European non-ferrous metals reference, Tables 9.13–9.14 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=973>`_.
 
 The old scoped ammonium thiocyanate approval for Chinese recycled
 copper cathode (4477) has been withdrawn. The matching source

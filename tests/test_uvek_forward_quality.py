@@ -12373,7 +12373,8 @@ def test_waste_treatment_boundary_mismatch_stops_signed_migration(rule_id, reaso
 
 def test_canadian_matte_slag_disposal_is_limited_to_the_reviewed_exchange():
     key = "bp-705bcb5aaebc032b"
-    (scope,) = uvek_quality.reviewed_native_alternatives(uvek_quality.load_uvek_quality_review()["decisions"][key])
+    alternatives = uvek_quality.reviewed_native_alternatives(uvek_quality.load_uvek_quality_review()["decisions"][key])
+    (scope,) = [alternative for alternative in alternatives if alternative["exchange_match"]["amount"] == -0.0375]
     (owner,) = scope["foregrounds"]
     fields = ("name", "reference product", "location", "unit")
     identity = dict(zip(fields, owner["identity"], strict=True))
