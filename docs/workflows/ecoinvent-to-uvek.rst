@@ -7695,6 +7695,34 @@ market link.
 `Process Atlas methylamines concept model <https://atlas.cheme-as-code.org/processes/methylamines-1/>`_ and
 `dimethylformamide concept model <https://atlas.cheme-as-code.org/processes/dmf-1/>`_.
 
+Combining the public licence designs with UVEK feedstocks and utilities
+gives 3.63–3.90 kg CO₂-equivalent per kilogram of solvent, depending on
+the ammonia supply. This partial screen excludes catalyst, purge
+treatment, cooling makeup and product delivery. Its upstream marine
+eutrophication score is about 1.5 g nitrogen-equivalent per kilogram of
+solvent, compared with about 201 g in the native solvent inventory.
+The former omits releases and treatment from the solvent and
+methylamines plants. The difference shows the effect of the native
+ammonium entry. The partial screen also gives 4.46 kg CO₂-equivalent
+for a kilogram of the dimethylamine feed. An independent European
+model reports 3.07 kg for the same product on a 100%-active basis
+using a different product mix, allocation and climate method.
+
+Historical US plant sampling shows why the wastewater must be modelled
+separately. The raw waste included amines, ammonia and organic solvents.
+The operator found that its biological process needed 10–15-fold
+dilution. Applying this dilution as a sensitivity to the reaction water
+from the public licence designs gives 4.8–7.2 litres per kilogram of
+solvent. Applying the EU chemical-sector reference effluent range of
+5–25 mg nitrogen per litre to those volumes gives 0.024–0.181 g of
+nitrogen per kilogram. This combines separate sources as a range check.
+It does not establish an approved final discharge, treatment demand or
+the split between nitrogen species. The main remaining evidence is a
+matched plant-level treatment balance and a market delivery basis.
+`US EPA, methylamines plants, Tables 2.1–2.8 and section 4.2 <https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100C2XP.TXT>`_,
+`European Commission, chemical-sector wastewater reference levels, Table 2 <https://eur-lex.europa.eu/eli/dec_impl/2016/902/oj/eng/pdf#page=13>`_,
+`ERASM, European dimethylamine fact sheet, Table 1 <https://www.erasm.org/wp-content/uploads/2022/07/17-ERASM-Environmental-Fact-Sheet-Dimethylamine.pdf#page=3>`_.
+
 The chloromethylated polysulfone inventory (1375) lists a 2.0229 kg
 purchase of dimethyldichlorosilane and a separate trimethylchlorosilane
 release. The published experiment at degree 1.95 uses
