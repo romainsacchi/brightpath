@@ -8098,6 +8098,47 @@ would also miss those losses' disposal.
 `European Commission, Textiles BREF (2023), section 3.6.2.8.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2023-01/TXT_BREF_2023_for_publishing%20ISSN%201831-9424_final_1_revised.pdf#page=315>`_,
 `Cotton stenter energy benchmark <https://doi.org/10.1080/07373937.2021.1907401>`_.
 
+Measurements from Jiaxing give about 70.4 litres of wastewater and
+88.0 g of chemical oxygen demand (COD) per kilogram of loose cotton
+for dyeing and rinsing. This is about 1.25 kg COD per cubic metre,
+eight times the influent concentration assumed in the native UVEK
+cotton refinement's municipal treatment. Applying three reported
+industrial treatment efficiencies gives residual COD of about
+5.4–32.4 g per kilogram of fibre for these two stages alone. The
+native refinement sends 138 litres per kilogram to the municipal
+plant, which models about 4.2 g of direct residual COD in total.
+These different volumes and loads matter when selecting treatment.
+The Jiaxing measurements support a loose-fibre dyeing and rinsing
+model. They do not supply the upstream pretreatment, chemical and
+heat inputs or the solid fibre loss treatment.
+`Zhang et al., Jiaxing wastewater measurements and removal, Tables 4 and 5 <https://html.rhhz.net/hjkxxb/html/20200312002.htm>`_.
+
+The separate knit finishing service uses already dyed fabric and
+finishes it with chemicals before drying. The original Cotton
+Incorporated report distinguishes knit finishing from dyeing and
+compaction. An independent Indian mill study separates softener
+padding and drying from both operations. One tubular-knit example
+uses 24 g of silicone softener, 0.8 g of acetic acid, about 1.49 kg
+of process and boiler water, 0.089 kWh of electricity and 2.96 MJ of
+wood-derived heat per kilogram. At the archived 0.532 kg, a screen
+with native UVEK supplies gives 0.071–0.101 kg CO₂ equivalent per
+coat for these inputs. It tests a commercial 30% active emulsion
+and the full reported softener mass, with industrial wood-chip heat
+and small hardwood-log heat as separate proxies. At either heat
+setting, the latter softener assumption more than doubles the
+freshwater ecotoxicity of the screened inputs. Neither softener
+assumption identifies the mill's formulation. The native silicone
+production mix is a broad proxy. Using the OECD's default transfer
+efficiency of 90% for padding gives 0.38 g of active softener entering
+effluent treatment per coat in the 30% emulsion scenario. It gives
+no removal rate or residual liquor volume for the mill. The screen
+excludes padding effluent and fabric-loss treatment, so it does not
+yet support approving a complete finishing helper.
+`Cotton Incorporated, textile manufacturing process breakdown <https://cottontoday.cottoninc.com/wp-content/uploads/2017/01/2016-LCA-Summary.pdf#page=8>`_,
+`Murugesh and Selvadass, Table 3, cotton knit finishing measurements <https://jtatm.textiles.ncsu.edu/index.php/JTATM/article/download/3396/2268/0#page=6>`_,
+`Momentive, example of a 30% active cotton textile softener <https://www.momentive.com/content/dam/momentive/en-us/products/tds/magnasoft/Magnasoft-SRS.pdf#page=2>`_,
+`OECD, fabric finishing emission scenario, Release 8 <https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/12/emission-scenario-document-on-chemicals-used-in-fabric-finishing-or-fabric-coating_2c23db49/53392feb-en.pdf#page=58>`_.
+
 China's textile inventory guidance also separates stenter finishing
 from pretreatment and dyeing. For chemical finishing and heat setting
 it reports 0.227 g of total particulate matter generated per kilogram
