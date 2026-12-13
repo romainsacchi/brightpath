@@ -2601,7 +2601,7 @@ def test_iai_industrial_waste_total_and_hazardous_subtotal_are_both_flagged():
     proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
     groups = [row for row in proof["open_supplier_intent_reviews"] if "The archived pair independently" in row["basis"]]
     linked = [(r, link) for r in groups for link in r["links"]]
-    assert len(linked) == 24
+    assert len(linked) == 23
     assert {link["consumer_id"] for _, link in linked} == {
         4329,
         4330,
@@ -4468,6 +4468,61 @@ def test_oceania_alumina_landfill_subtracts_only_the_exact_hazardous_subtotal():
             dataset["exchanges"] = [production, total, *other]
             assert not prepare_clic_foregrounds([dataset], source)
             assert reviewed_clic_exchange_blockers([dataset], source)[0].path == "datasets[0].exchanges[1]"
+
+
+def test_europe_alumina_waste_uses_distinct_recycling_and_landfill_routes():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    ((review, link),) = [
+        (r, ln) for r in proof["background_supplier_combinations"] for ln in r["links"] if ln["consumer_id"] == 4345
+    ]
+    decisions = audit.load_uvek_quality_review()["decisions"]
+    (recycling_scope,) = decisions["bp-0930282b4ba7e381"]["recipe_alternative"]
+    (hazard_scope,) = decisions["bp-e0c46eb6a6d0891b"]["recipe_alternative"]
+    owner = link["runtime_owner"]
+    coords = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff")
+    context = audit.BackgroundContext(source, audit.OUTPUT_BIOSPHERE)
+    total, hazard = [
+        {
+            **dict(zip(audit.FIELDS, item["archived_identity"], strict=True)),
+            "type": "technosphere",
+            "amount": item["archived_amount"],
+            "comment": item["archived_comment"],
+            "database": item["archived_database"],
+        }
+        for item in ({**review, **link}, link["companion"])
+    ]
+    recycling = {**total, **recycling_scope["exchange_match"]}
+    plant = {**coords, "type": "production", "amount": 1}
+    provider = audit.PackageCatalogProvider()
+    for code in (owner["code"], *link["runtime_code_aliases"]):
+        dataset = {**coords, "code": code, "exchanges": [plant, total, hazard, recycling]}
+        document = audit.document([dataset], context)
+        result = audit.execute_background_migration(document, audit.TARGET, provider, audit.SCREEN)
+        assert result.succeeded, result.report.to_json()
+        assert document.data == [dataset]
+        (foreground,) = [row for row in result.value.data if row["code"] == code]
+        amounts = {e["reference product"]: e["amount"] for e in foreground["exchanges"] if e["type"] == "technosphere"}
+        assert amounts == {
+            "Disposal, inert material, 0% water, to sanitary landfill": -review["corrected_amount"],
+            "lined surface disposal of hazardous alumina refinery salt cake": -hazard["amount"],
+            "road delivery of bauxite residue for external recycling": -recycling["amount"],
+        }
+    resource = audit.load_uvek_technosphere_resource()
+    source_identity = audit._identity(hazard)
+    index = audit.reviewed_candidates(resource, audit.UVEK_IMPORT_SOURCE, identities=[source_identity])
+    changed = {**hazard, "amount": hazard["amount"] / 2}
+    for code, status in ((owner["code"], "outside_foreground_scope"), ("another-owner", "keep")):
+        assessment = audit.screen_uvek_supplier(
+            resource,
+            index[source_identity],
+            decisions,
+            set(),
+            foreground={**coords, "code": code, "exchanges": [changed]},
+            exchange=changed,
+        )
+        assert assessment == (status, "bp-e0c46eb6a6d0891b")
+    assert hazard_scope["exchange_match"]["amount"] == hazard["amount"]
 
 
 def test_sodium_acetate_replaces_the_false_credit_with_its_process_release():

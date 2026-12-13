@@ -113,8 +113,7 @@ def load_uvek_quality_review():
                     or disposition != "keep"
                     or foregrounds is not None
                     or "alternatives_only" in decision
-                    or "native_alternative" not in decision
-                    or "recipe_alternative" in decision
+                    or not ("native_alternative" in decision or "recipe_alternative" in decision)
                 )
             )
             or ("native_alternative" in decision and not _valid_native_alternative(decision))
@@ -612,7 +611,7 @@ def supplier_review(
         if decision.get("preserve_base_for_other_foregrounds"):
             # The original supplier remains approved, but it must not mask a
             # changed exchange in an owner with a separately identified intent.
-            exchange_only = any(_alternative_owns(entry, owner) for entry in alternatives)
+            exchange_only = any(_alternative_owns(entry, owner) for entry in scoped_alternatives)
         if exchange_only or (scope and owner not in scope):
             if owner in decision.get("provisional_foregrounds", ()):
                 provisional_recipe = decision.get("provisional_recipe")

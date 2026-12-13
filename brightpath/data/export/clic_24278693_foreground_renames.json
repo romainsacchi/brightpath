@@ -7474,6 +7474,7 @@
     }
   ],
   "background_supplier_combinations": [
+    {"archived_amount":-0.06387938744021503,"archived_amount_sign":-1,"archived_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"basis":"Subtract the 4.982 g hazardous subtotal from the 63.879 g total per kilogram of alumina. Both figures cover 80.07% of the region's production. The Irish operating report documents on-site disposal of non-hazardous mineral process waste and lime grits, with separate salt cake handling. Represent the 58.897 g remainder with the UVEK Swiss sanitary landfill service for inert solids, a medium-confidence European proxy. Preserve the reported received mass. Composition, moisture and facility geometry vary by refinery. The proxy uses Swiss operation and release assumptions with no separate transport. Keep the separately reported bauxite residue and hazardous subtotal as distinct flows.","corrected_amount":-0.05889719915559462,"evidence":["https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Europe product sheet E96–F97, matching 80.07% production response)","https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR rows 20–21, the same total and subtotal)","https://leap.epa.ie/docs/1ebd8f52-bbd2-453f-b4cf-d3b0ef0db9b9.pdf#page=62 (Table 41, separate non-hazardous wet process waste and lime grits, wet hazardous salt cake, and red mud)","https://www.brdasid.ie/documents/EIAR%20%28All%20Chapters%29.pdf (section 10.5, scale and sludges are similar to residue paste or process sand and go to the on-site lined deposit)"],"links":[{"archived_amount":-0.06387938744021503,"archived_comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 20.","archived_database":"ecoinvent-3.10-cutoff","companion":{"archived_amount":-0.00498218828462041,"archived_comment":null,"archived_database":"ecoinvent-3.10-cutoff","archived_identity":["market for hazardous waste, for incineration","hazardous waste, for incineration","Europe without Switzerland","kilogram"],"exchange_index":12,"subtract_subtotal":true},"consumer_id":4345,"consumer_publication":6546,"corrected_comment":"IAI Europe E96 less hazardous subtotal E97, both at 80.07% survey coverage.","exchange_index":11,"runtime_code_aliases":["clic-90ce60a75ef84068a693b107e2906b6c"],"runtime_owner":{"code":"rawclic-reviewed-0021","identity":["alumina production","alumina","IAI Area, EU27 & EFTA","kilogram"],"source_version":"3.10"},"supplier_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"]}]},
     {"archived_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"archived_amount_sign":-1,"archived_amount":-0.01810822424974421,"corrected_amount":-0.013647001386517381,"basis":"The Oceania survey covers 100% of production for both the landfill total and its hazardous subtotal. Subtract 4.461 g of hazardous waste from 18.108 g total per kg of alumina. Model the remaining 13.647 g with the native Swiss sanitary landfill service for inert material. Australian refineries document onsite Class II disposal, including inert and low-hazard waste, and route hazardous waste separately. The landfill is a medium-confidence proxy for non-hazardous industrial solids. Its Swiss operating, waste composition, moisture and release assumptions represent the Australian service. The survey gives no composition, moisture or separate haul for this remainder, so retain as-reported mass and add no road freight. Keep the exact hazardous subtotal open pending its own treatment review.","evidence":["https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Oceania product sheet E96–F97, 100% response for both quantities)","https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA rows 51–52)","https://aacomaua.apps.alcoa.com/australia/en/pdf/WAG_Chapter_8_Environmental_Impacts_and_Management.pdf#page=106 (secure onsite disposal of non-recyclable inert and low-hazard waste)","https://aacomaua.apps.alcoa.com/australia/en/pdf/2017-wagerup-refinery-ltrms.pdf#page=40 (onsite Class II landfill and separated process residues)","https://epa.wa.gov.au/sites/default/files/PER_documentation2/Pinjarra%20Refinery%20Efficiency%20Upgrade%20EPS%20-%20Dec%202003.pdf#page=120 (onsite Class II disposal of low-hazard solids)"],"links":[{"consumer_id":4335,"consumer_publication":6536,"exchange_index":14,"runtime_owner":{"code":"rawclic-reviewed-0011","identity":["alumina production","alumina","AU","kilogram"],"source_version":"3.10"},"archived_database":"ecoinvent-3.10-cutoff","archived_amount":-0.01810822424974421,"archived_comment":"B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 51.","runtime_code_aliases":["clic-c5bdab4537ad4170b010af410933a153"],"supplier_identity":["market for inert waste, for final disposal","inert waste, for final disposal","RoW","kilogram"],"corrected_comment":"IAI Oceania E96 less hazardous subtotal E97, both at 100% survey coverage.","companion":{"exchange_index":15,"archived_identity":["market for hazardous waste, for incineration","hazardous waste, for incineration","RoW","kilogram"],"archived_amount":-0.004461222863226829,"archived_database":"ecoinvent-3.10-cutoff","archived_comment":null,"subtract_subtotal":true}}]},
     {
       "archived_identity": [
@@ -12289,7 +12290,8 @@
           "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 20.",
           "runtime_code_aliases": [
             "clic-90ce60a75ef84068a693b107e2906b6c"
-          ]
+          ],
+          "allow_reviewed_subtotal_correction": true
         }
       ]
     },
@@ -12693,46 +12695,6 @@
           },
           "archived_database": "ecoinvent-3.10-cutoff",
           "archived_amount": -0.0001302810335093739
-        }
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for hazardous waste, for incineration",
-        "hazardous waste, for incineration",
-        "Europe without Switzerland",
-        "kilogram"
-      ],
-      "archived_amount_sign": -1,
-      "basis": "The IAI workbook reports other solid industrial waste and then an of-which hazardous quantity. The refinery questionnaire asks separately for the landfill and hazardous subsets of other industrial waste. The archived pair independently demands inert disposal of the full reported waste and hazardous treatment of the subset. Do not add those quantities or infer that the whole is inert. Confirm the overlap and receiving processes together; the survey does not specify incineration.",
-      "evidence": [
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 industry questionnaire, Refining fields 5.6, 5.6.1 and 5.6.2)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Europe product sheet, rows 96 and 97)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, paired rows 20 and 21, publication 6546)",
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Russia and Other Euro product sheet, rows 96 and 97)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE, paired rows 20 and 21, publication 6551)"
-      ],
-      "links": [
-        {
-          "consumer_id": 4345,
-          "consumer_publication": 6546,
-          "exchange_index": 12,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0021",
-            "identity": [
-              "alumina production",
-              "alumina",
-              "IAI Area, EU27 & EFTA",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.00498218828462041,
-          "archived_comment": null,
-          "runtime_code_aliases": [
-            "clic-90ce60a75ef84068a693b107e2906b6c"
-          ]
         }
       ]
     },
