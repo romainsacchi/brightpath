@@ -22418,9 +22418,41 @@ actual glue output with utilities. Neither the bone-char quantity nor
 a food-grade gelatin energy figure is a defensible substitute for that
 balance. A shared helper needs an industrial-grade glue yield and
 utility and waste data with a consistent basis for the coproducts.
+
+An industrial bone-glue disclosure gives a conventional yield of
+15–18% from fresh bones, with a similar mass of recovered fat and a
+separate phosphate-rich coproduct. This corresponds to about
+5.6–6.7 kg of fresh bones per kilogram of glue. A historical survey
+records factories paying for bones. The UVEK 2025 catalog has no
+bone feedstock or bone-glue supply. The archive gives no basis for
+treating the bones as burden-free or assigning all shared processing
+to the glue.
+
+European plant data give a process comparison. The Rousselot plant at
+L'Isle-sur-la-Sorgue reports about 515–665 kWh of electricity and
+1,900–2,050 kWh of heat per tonne of reported raw material. Its
+inspection also documents bone reception and acid treatment, which
+produce a separate calcium phosphate stream. Gelita Memmingen's lower
+figures, about 85–95 kWh of electricity and 450–480 kWh of heat per
+tonne, are for a plant that chiefly makes the intermediate ossein.
+The two plants cover different manufacturing boundaries.
+
+Applying the fresh-bone glue yield to the French plant's reported
+energy and water intensities gives a UVEK screening range of
+2.6–3.4 kg CO₂e per kilogram of glue. The screen assumes a French
+grid and natural gas heat, European process water and Swiss sewage
+treatment. It excludes the bone feedstock, production chemicals,
+product delivery and allocation to the coproducts. The French plant
+figures do not establish the industrial glue yield or the raw bone's
+moisture basis. The six purchases remain open.
 `Sanjuan-Delmás et al., Rönnskär original inventory, SM-B row 64 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `China Ministry of Ecology and Environment, industrial bone glue, Figures 9 and 11 <https://www.mee.gov.cn/gkml/hbb/bgth/201009/W020100915570780351062.pdf#page=11>`_,
-`Tai'an Ecology and Environment Bureau, Feicheng bone-glue plant, record 15 <https://sthjj.taian.gov.cn/art/2021/2/4/art_168358_10285775.html>`_.
+`Tai'an Ecology and Environment Bureau, Feicheng bone-glue plant, record 15 <https://sthjj.taian.gov.cn/art/2021/2/4/art_168358_10285775.html>`_,
+`Armour, industrial bone-glue yields and coproducts, US2881158 <https://patentimages.storage.googleapis.com/86/52/db/4a1600680581b9/US2881158.pdf#page=1>`_,
+`Statistics Canada, bones purchased by adhesive manufacturers, Table 125 <https://publications.gc.ca/collections/collection_2018/statcan/46-D-25/CS46-D-25-1938-eng.pdf#page=97>`_,
+`European Commission, gelatine plant data, Figures 4.59, 4.61 and 4.63 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2024-02/SA%20BREF.pdf#page=429>`_,
+`Rousselot plant inspection, bone reception and acid treatment <https://georisques.gouv.fr/webappReport/ws/installations/inspection/dHAb64ewxWvn8zmv0sy3jwpNJ0n4t03J#page=7>`_,
+`Gelita, Memmingen ossein plant description <https://www.gelita.com/index.php/de/karriere/standorte/werk-memmingen>`_.
 
 Four inputs in each of the six Rönnskär inventories share a generic
 inorganic-chemical link in RAWCLIC. Their source rows distinguish lead
