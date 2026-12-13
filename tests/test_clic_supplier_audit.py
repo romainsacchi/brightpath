@@ -4946,10 +4946,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4332,
             6533,
-            [1, 9, 11, 12, 13],
+            [1, 11, 12, 13],
             [
                 "alloy additives",
-                "external recycling",
                 "explicitly excluding spent pot lining",
                 "hazardous waste entry is a subtotal",
                 "hazardous subtotal",
@@ -4965,10 +4964,9 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4343,
             6544,
-            [1, 10, 12, 13, 14, 15],
+            [1, 12, 13, 14, 15],
             [
                 "alloy additives",
-                "external recycling",
                 "explicitly excluding spent pot lining",
                 "filter dust under solid waste for landfilling",
                 "hazardous waste entry is a subtotal",
@@ -5013,8 +5011,8 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4359,
             6560,
-            [7, 11, 12, 13],
-            ["IAI row 79", "scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"],
+            [11, 12, 13],
+            ["scrubber sludge", "hazardous waste as a subset", "hazardous waste as a subset"],
         ),
         (4369, 6570, [2], ["spent carbide slag"]),
         (4382, 6583, [11, 14], ["dross recycling", "non-aluminium metal scrap"]),
@@ -7476,6 +7474,54 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             "clic-south-america-aluminium-refractory-recycling",
             -0.004561387993149776,
             -0.01355013921764877,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-south-america-aluminium-refractory-recycling",
+            -0.001029857499154937,
+            -0.00009271258763700178,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-north-america-aluminium-refractory-recycling",
+            -0.0001684640233165092,
+            -0.00008335641902147441,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-australia-aluminium-refractory-recycling",
+            -0.002643422392325161,
+            -0.0004640686427778082,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-gulf-cooperation-council-aluminium-refractory-recycling",
+            -0.0000645775584845177,
+            -0.00169661459392197,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-africa-aluminium-refractory-recycling",
+            -0.006437781993591915,
+            -0.0032188909967959575,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-africa-aluminium-refractory-recycling",
+            -0.0000553010896870314,
+            -0.0001636946899114947,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-other-asia-aluminium-refractory-recycling",
+            -0.00002595631123073282,
+            -0.00001297815561536641,
+        ),
+        (
+            "bp-cd0d149812e04170",
+            "clic-other-asia-aluminium-refractory-recycling",
+            -0.001288357165222837,
+            -0.0053726866771696,
         ),
         (
             "bp-6a25c2f421b746dc",

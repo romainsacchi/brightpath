@@ -27991,7 +27991,7 @@ refractory spent pot lining retain their own review decisions.
 `European non-ferrous metals reference, refractory waste recovery <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=460>`_ and
 `CESAREF, mechanical recycling and residue scenario <https://www.cesaref.eu/wp-content/uploads/sites/23/2025/09/D1.3-LCA-of-recycling-processes-of-refract-mat-with-eco-design-recommendations-v1.4.pdf#page=11>`_.
 
-Four North and South American exchanges report the same segregated
+Six North and South American exchanges report the same segregated
 refractory recycling. The North American model uses the UVEK North
 American grid, and the South American model uses the UVEK Latin
 American grid. Both reuse the same mechanical recycling scenario and
@@ -27999,11 +27999,37 @@ preserve the survey quantities. The regional examples establish that
 industrial refractory recovery takes place. The surveyed facilities,
 haul distances, and actual yields remain unknown. Separately flagged
 landfill and spent pot lining exchanges retain their existing decisions.
-`IAI regional survey, cells G79 and I79 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
-`RAWCLIC, PR3 rows 51 and 87 and PR1 rows 75 and 107 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`IAI regional survey, cells G79, I79 and K79 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC, PR3 rows 51, 87 and 129 and PR1 rows 75, 107 and 141 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `Indiana aluminium anode furnace refractory recycling case <https://p2infohouse.org/ref/06/05024.htm>`_,
 `CBA recyclable furnace refractories and fines <https://www.cba.com.br/coprodutos/>`_ and
 `RHI Magnesita refractory recycling operations in Brazil and Argentina <https://www.rhimagnesita.com/industries-we-serve/our-innovations-2/circular-economy-solutions/>`_.
+
+Two more survey exchanges reuse that mechanical recycling scenario.
+The Australian electrolysis inventory uses the Australian grid. Tomago
+reports sending qualifying furnace refractory to a road-base recycler
+after chemical testing. The Gulf anode inventory uses the Middle
+Eastern grid. Alba's 2019 report records external recycling of
+furnace refractory separately from spent pot lining. These examples
+support the recycling route. Actual facilities, haul distances and
+fines treatment for the survey exchanges remain unknown.
+`IAI Oceania I79 and GCC G79 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC, PR2 row 107 and PR6 row 16 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Tomago feasibility study, Table 1 <https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=DA4980%2F90-PA-29%2120210827T021818.731+GMT#page=9>`_ and
+`Alba 2019 sustainability report, refractory waste <https://bahrainbourse.com/ESGDocuments/21082023080340Ar/21082023080340Ar_File1.pdf#page=29>`_.
+
+The Africa and Other Asia surveys report four more external recycling
+exchanges. South African refractory crushing and road-base recovery,
+and Indian aluminium refractory reuse and third-party recycling, support
+the same mechanical treatment as a regional proxy. The grids represent
+Africa and Asia at the regional level. The actual recycling facilities,
+acceptance criteria and treatment of screened fines remain unknown.
+The approvals cover only the four listed quantities and leave separate
+landfill and spent pot lining exchanges in place.
+`IAI Africa and Other Asia product sheets, row 79 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC, PR7 rows 16 and 74 and PR8 rows 44 and 77 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`South African roadbed recovery decision <https://www.saflii.org/za/gaz/ZAGovGaz/2024/337.pdf#page=4>`_ and
+`NALCO sustainability report, refractory brick reuse <https://www.nalcoindia.com/wp-content/uploads/2022/12/PDF-NORMAL-SDR-2020-21-Nalco_SR_2021_V3_WithLinks_15July.pdf#page=72>`_.
 
 The electric storage heater (1842) explicitly specifies that German
 refractory for its storage core. Its source also names Swiss expanded
