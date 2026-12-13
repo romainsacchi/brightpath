@@ -11672,6 +11672,32 @@ No coefficients from ecoinvent enter the helper.
 `Nickel Institute nickel sulphate life-cycle summary <https://nickelinstitute.org/media/8d9409c7c0bdfc8/lca-nickel-sulphate-july-2021.pdf>`_,
 `Canadian Fuel LCA Model, chemical transport to end users <https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model/methodology.html>`_.
 
+The two BAT4EVER low-case inventories give separate substitution credits
+for South African platinum-group metal concentrate. The archived masses
+are 32 g per kilogram of nickel sulfate (3880) and 0.8 g per kilogram
+of refined nickel (3884). The linked market supplies flotation
+concentrate from mines and concentrators. It cannot be replaced by
+UVEK's refined copper or by a concentrate from a precious-metal
+refinery. The workbook provides the credit masses but gives no assay
+or moisture basis for the credited material.
+
+The Waterberg feasibility study describes a South African mine and
+concentrator that would sell material to a smelter. Its target grade
+is 80 g of platinum, palladium, rhodium and gold per tonne of concentrate
+and it gives 12% product moisture. Taking its nominal 2.9% yield on a dry
+basis gives about 34.5 kg of ore and 2.7 kWh of electricity for
+concentration, backfill and tailings handling per kilogram of dry
+concentrate. Mining power is additional. Historical operating-plant
+assays range from 130 to 340 g/t on their reported PGM basis. The
+Waterberg figures use a four-metal basis that includes gold and come
+from a design study. Confirm the displaced grade and mass basis before
+using those estimates for either credit.
+`BAT4EVER workbook, 0.Ni rows 182 and 429 <https://zenodo.org/records/12724732>`_,
+`ecoinvent, South African mine and concentration operations <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/21961/lci>`_,
+`Waterberg feasibility study, recovery methods <https://s27.q4cdn.com/928713426/files/doc_downloads/2024/ni-43-101-waterberg-definitive-feasibility-study-update.pdf#page=55>`_,
+`Waterberg feasibility study, concentrator utilities <https://s27.q4cdn.com/928713426/files/doc_downloads/2024/ni-43-101-waterberg-definitive-feasibility-study-update.pdf#page=491>`_,
+`Jones, South African concentrate analyses, Table 5 <https://www.pyrometallurgy.co.za/Mintek/Platinum/Platinum.htm>`_.
+
 The sodium salt also uses native European dichloromethane for its
 extraction solvent. Four other inventories use the same plant for
 their recorded dichloromethane purchases in perovskite coating,
