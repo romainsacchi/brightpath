@@ -18062,6 +18062,46 @@ have different manufacturing boundaries from the two composite stocks.
 `GENESIS engineering workbooks, turboprop manufacture, Table A1.1 <https://doi.org/10.5281/zenodo.8155003>`_,
 `GENESIS assembled powerplant workbooks, turboprop engine purchases <https://doi.org/10.5281/zenodo.8250228>`_.
 
+The aluminium composite is specified as Al7075–SiC or Al6082–SiC.
+Published test pieces use squeeze casting for 7075 and stir casting
+for 6082. The 7075 study tested 10–30% silicon carbide by mass. The
+GENESIS books give neither the actual particle fraction nor the
+production route. Commercial Duralcan silicon-carbide castings use
+different aluminium grades, so their specification only helps bound
+a candidate scenario.
+`Kalkanlı and Yılmaz, Al7075–SiC test pieces <https://doi.org/10.1016/j.matdes.2007.01.007>`_,
+`Al6082–SiC stir-casting study <https://www.sciencedirect.com/science/article/pii/S2214785322072637>`_,
+`Rio Tinto, Duralcan grades <https://www.riotinto.com/-/media/Content/Documents/Products/Aluminium/RT-Aluminium-Duralcan-fact-sheet.pdf>`_.
+
+For the ceramic composite, one published laminate model uses 40%
+continuous SiC fibre and 60% matrix by mass. Its three manufacturing
+routes use 18.96–66 kWh per kilogram of laminate. Using the same UVEK
+European medium-voltage electricity for this range gives about
+6.1–21.1 kg CO₂-equivalent per kilogram for that electricity alone.
+One kilogram of native UVEK bulk silicon carbide scores about 5.1 kg
+in the same EF 3.1 climate indicator. These are partial checks, without
+a score for continuous fibre production. The GENESIS engine table
+already includes about 9,484, 3,443 and 5,554 kWh per engine for records
+4268, 4275 and 4291, respectively. That electricity covers the engine
+as a whole. Its description does not show whether it includes any
+laminate processing.
+`Karadimas et al., laminate inventory, Table 1 <https://www.sciencedirect.com/science/article/pii/S095965262601886X/pdf#page=5>`_,
+`GENESIS engineering workbooks, turboprop manufacturing energy, Table A1.1 <https://doi.org/10.5281/zenodo.8155003>`__.
+
+Continuous aerospace fibre requires more than the matrix powder. It
+can be made by spinning a polycarbosilane precursor, curing the fibre
+and firing it. The Zhongshan permit describes an 80-tonne-per-year
+liquid polycarbosilane resin design and reports steam and electricity
+for the project. It does not establish a fibre-grade feedstock balance
+or the utility and yield of those later fibre-production steps. The
+Oak Ridge pilot documents those steps without publishing electricity
+per kilogram of finished fibre. A medium-confidence helper still needs
+an independently quantified fibre supply and a boundary for laminate
+processing that can be reconciled with the engine inventory.
+`Yilmaz et al., industrial fibre production routes <https://doi.org/10.1016/j.compositesb.2023.111101>`_,
+`Zhongshan environmental assessment, section 4.9.5 and Table 4.9-1 <https://zsepb.zs.gov.cn/attachment/0/535/535838/2507532.pdf#page=106>`_,
+`US Department of Energy, Oak Ridge continuous fibre pilot <https://www1.eere.energy.gov/ammto/downloads/2023/peer_review/YILMAZ_AMMTO_Continuous%20Scalable%20Process%20for%20Domestic%20Production%20of%20SiC%20Fibers%20for%20Low-Cost%20CMCs.pdf>`_.
+
 The 2030 conventional and three 2040 powerplants (4268, 4275, 4282
 and 4291) reuse the scoped nacelle and propeller material supply below.
 The combined gross purchases are 331.083, 482.128, 568.849 and 324.837 kg,
