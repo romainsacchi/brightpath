@@ -14673,7 +14673,20 @@ outlet concentrations describe water returned to the plant, not
 emissions to a river. Keep the Jiangxi process stream open until its
 treatment and water destination can be separated. The approved
 domestic treatment and both recorded volumes are unchanged.
+
+The operator of the Yinshan lead–zinc mine in Jiangxi reports routing
+both flotation wastewater and mine drainage to the same tailings pond.
+The concentrator used 2.7 million tonnes of water annually, while the
+pond discharged 3.5 million tonnes. The pond also provided clarified
+water for reuse trials. In contrast, the Huize lead–zinc concentrator
+treated its combined process water and returned it to flotation and
+other uses. These examples support two different receiving boundaries.
+Neither identifies the site in the RAWCLIC inventory or establishes
+whether the recorded 24.78 tonnes passed through a tailings pond,
+through a separate plant or back into the process.
 `Qi et al., Figure 2, mining water flows <https://ars.els-cdn.com/content/image/1-s2.0-S0959652617308041-gr2.jpg>`_,
+`Lai, Yinshan lead–zinc mine water study, sections 0, 2 and 4.2 <https://html.rhhz.net/YSJSYKXGC/html/200103006.htm>`_,
+`Ao et al., Huize lead–zinc process water treatment and reuse, section 1.1 <https://html.rhhz.net/KCBHYLY/html/91aab7be-d509-48e1-8a35-6b9f564233ca.htm>`_,
 `Chongqing concentrator design, Figure 3.4-4 <https://sthjj.cq.gov.cn/zwgk_249/zfxxgkzl/fdzdgknr/hjyxpj/pzgcxx/sljsxmhpxxgg/202406/P020240607355860749610.pdf#page=101>`_,
 `Leshan concentrator design, Table 3.4-6 <https://www.leshan.gov.cn/lsswszf/hpslgs/3341feef33f04618af77f2e661849880/e2ea4f023ab5411eafb36b88ec5f15db.pdf#page=86>`_.
 
@@ -19594,7 +19607,33 @@ would miss industrial neutralisation if the water is raw, while adding
 that step to pretreated water would double-count it. Verify the origin
 and treatment stage of both rows before selecting a native service or
 building a helper.
+
+For the sulfate route, if all its separately reported sulfate release
+were assigned to the 73.4-litre stream, it would imply 0.92 mg of
+sulfate per litre. The surveyed plant had 2,200 mg per litre after
+treatment. The workbook does not connect the two entries or specify
+which plant treated the water. At the Ningbo Xinfu plant, the 2023
+site balance counted 1.97 million tonnes of imported reclaimed water
+and 3.36 million tonnes of total discharge. Its acid-water treatment
+sent separate portions to acid recovery and the site wastewater plant.
+This is one documented way purchased water, internal treatment and
+eventual discharge can have different boundaries.
+
+Applying the surveyed sulfate removal range at the archived volume
+would capture 1.31–2.04 kg of sulfate per kilogram of pigment. If all
+the captured sulfate precipitated as gypsum, it would yield 2.34–3.66
+kg of gypsum crystals before free moisture. The separately archived
+3.27 kg disposal row is labelled digestion residue. The comparison
+cannot establish whether that row already includes any treatment
+solids. A lime-only sensitivity in which all the removed sulfate is
+neutralised as free sulfuric acid uses 1.01–1.57 kg of hydrated lime.
+Its upstream climate contribution is 0.90–1.41 kg CO₂e per kilogram
+of pigment, compared with 0.026 kg for the native municipal treatment
+alone. These scenarios exclude process power, treatment residues and
+releases. Neither can support a supplier approval until the original
+water and residue boundaries are confirmed.
 `RAWCLIC titanium workbook, PR1 row 33 and PR2 row 36 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Ningbo Xinfu environmental assessment, sections 3.4, 3.10.2 and 3.12 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3428/site/attach/0/244ba378913240baabcb88fc9788d8c6.pdf#page=153>`_,
 `Chinese Ministry of Ecology and Environment, technical study, sections 5.3–5.4 and Tables 5-6 and 5-7 <https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202202/W020220217609031237444.pdf#page=14>`_.
 
 The distribution and transmission pipe coating inventories use the same
