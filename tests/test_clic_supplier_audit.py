@@ -5174,10 +5174,11 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             (
                 consumer_id,
                 publication,
-                [16, 20, 46, 56],
+                [16, 20, 27, 46, 56],
                 [
                     "green liquor separately",
                     "lead oxide flux",
+                    "metallic copper powder",
                     "mixed discarded batteries including lead batteries",
                     "Multiplying by 3.6 restores the energy ratio",
                 ],
@@ -5227,8 +5228,13 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         (
             4539,
             6740,
-            [7, 14, 18],
-            ["fractions of a complete plant", "a factor of 50 lower", "0.8 square metres per system"],
+            [7, 14, 18, 21],
+            [
+                "fractions of a complete plant",
+                "a factor of 50 lower",
+                "0.8 square metres per system",
+                "diamond exploration drill",
+            ],
         ),
         (3862, 6063, [9], ["sulfuric acid gas from drying and roasting"]),
         (3863, 6064, [13], ["sulfur dioxide gas from smelting and conversion"]),

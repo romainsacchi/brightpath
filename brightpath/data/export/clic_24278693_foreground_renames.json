@@ -7745,6 +7745,152 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "chemical production, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount_sign": 1,
+      "basis": "The 2015 R\u00f6nnsk\u00e4r inventory identifies the material as metallic copper powder. In the six metal workbooks row 87 preserves the original copper-powder-to-iron-sulfate ratio, about 0.31975 kg/kg, under a generic inorganic chemical link. Site flowsheets describe copper powder used to recover silver and precipitate tellurium, with the remaining liquor returned to copper electrorefining. That establishes the material and use. The historical powder source, grade and boundary between internal circulation and external supply are unspecified. A commercial water-atomized grade is sold for silver refining. A European producer describes melting, recirculating water, drying, finishing and dust controls for this route without a separate per-kilogram operating balance for copper. Its other route reports 3 kWh of electricity per kilogram of powder gathered from the cathodes, before finishing, with rinse-water treatment and anode residues to account for. At the six doses that electrical input alone equals about 0.071% of the recorded positive smelter electricity. This is an electricity comparison, not a bound on water use, metal releases or the supply footprint. Confirm the historical supply boundary and obtain the corresponding operating balance before selecting a helper. Preserve the six powder masses.",
+      "links": [
+        {
+          "consumer_id": 4505,
+          "consumer_publication": 6706,
+          "exchange_index": 27,
+          "archived_amount": 0.0006932181911665129,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0181",
+            "identity": [
+              "copper cathode production and refining, pyrometallurgical",
+              "copper, cathode",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-ee44fcd5fc2047e8ae2b35007d079a2d"
+          ]
+        },
+        {
+          "consumer_id": 4632,
+          "consumer_publication": 6833,
+          "exchange_index": 27,
+          "archived_amount": 0.0002079765886877985,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0308",
+            "identity": [
+              "lead production and refining, pyrometallurgical",
+              "lead, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-421f177bc1104e53961d6cbce49ac0f0"
+          ]
+        },
+        {
+          "consumer_id": 4923,
+          "consumer_publication": 7124,
+          "exchange_index": 27,
+          "archived_amount": 0.002710392332746242,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0599",
+            "identity": [
+              "selenium production and refining, pyrometallurgical",
+              "selenium, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-feb0cfd8329a43b8b027e6cf499b93b6"
+          ]
+        },
+        {
+          "consumer_id": 4944,
+          "consumer_publication": 7145,
+          "exchange_index": 27,
+          "archived_amount": 0.06777291661490817,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0620",
+            "identity": [
+              "silver production and refining, pyrometallurgical",
+              "silver, refined",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-22928b9fd6a64d49ba76576d37bc98ac"
+          ]
+        },
+        {
+          "consumer_id": 4959,
+          "consumer_publication": 7160,
+          "exchange_index": 27,
+          "archived_amount": 0.001955757800816448,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0635",
+            "identity": [
+              "copper telluride production and refining, pyrometallurgical",
+              "copper telluride",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-92fa96430eb9402fac3311c7ceba61b5"
+          ]
+        },
+        {
+          "consumer_id": 5032,
+          "consumer_publication": 7233,
+          "exchange_index": 27,
+          "archived_amount": 0.0002677520759067847,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0708",
+            "identity": [
+              "zinc clinker production, from copper smelting, pyrometallurgical, in sweden",
+              "zinc clinker",
+              "SE",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-5447c0ea76ce4780be1d30d9bab51ed2"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11367-021-02018-5 (Sanjuan-Delm\u00e1s et al., original workbook SM-B rows 70 and 72, iron sulfate and copper powder)",
+        "https://zenodo.org/records/15075067 (RAWCLIC metal workbooks, rows 85 and 87)",
+        "https://zenodo.org/records/24278693 (CLIC 4505, 4632, 4923, 4944, 4959 and 5032, exchange index 27)",
+        "https://www.diva-portal.org/smash/get/diva2%3A550486/FULLTEXT01.pdf#page=13 (section 2.1.11, silver and tellurium recovery and liquor recirculation)",
+        "https://www.atomize.co.jp/english/products/copper_powder.html (Cu-A, commercial water-atomized copper powder for silver refining)",
+        "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/B.18-Relazione-tecnica-Pometon-Rev-03.pdf#page=25 (sections 2.4\u20132.5, water-atomized and electrolytic copper powder boundaries)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for wastewater, average",
         "wastewater, average",
         "Europe without Switzerland",
