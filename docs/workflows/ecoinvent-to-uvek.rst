@@ -19339,6 +19339,32 @@ remelting after sponge production.
 `Gao et al., primary titanium sponge inventory, Table 2 <https://doi.org/10.1016/j.jclepro.2017.09.240>`_,
 `RAWCLIC titanium workbook, PR3_TiSponge_CN, rows 47–55 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_.
 
+The same titanium sponge inventory uses the average wastewater market
+for two separate stages. It records 1.44 litres per kilogram of sponge
+from ore mining and concentration, alongside 30.1 litres of water
+withdrawal. A regional ilmenite concentrator sends flotation and
+filtration water to a tailings pond for settling and reuse. The
+workbook gives no receiving route for its 1.44 litres or any split
+between water reused on site and water sent for treatment.
+
+The other 4.60 litres per kilogram come from the combined slag
+smelting, chlorination and refining stage. The Pangang sponge plant
+report documents recovery of dilute hydrochloric acid and separate
+salt-water recovery. It also sends other streams through on-site
+neutralisation and settling before treatment at the industrial park.
+The report lists 331,183 cubic metres per year generated at the
+plant and 289,560 sent to the park. This difference includes the
+separate recovery routes. Two acceptance-monitoring days recorded
+22.4 and 26.3 litres sent out per kilogram of sponge for the whole
+site. Neither figure has the same boundary as the 4.60-litre row.
+The workbook does not say which streams that row covers or whether
+it starts before or after pretreatment. Keep both wastewater links
+open and preserve their separate volumes.
+`RAWCLIC titanium workbook, PR3_TiSponge_CN, rows 15, 18 and 62 <https://zenodo.org/records/15075067/files/Ti_LCIs_BW_Final_v2.xlsx>`_,
+`Haohong ilmenite flotation assessment, wastewater routes <https://30542777.s21i.faiusr.com/61/ABUIABA9GAAgie3SwwYo4O3AwwE.pdf#page=87>`_,
+`Pangang titanium sponge assessment, Figure 2.7-3 and Table 2.7-3 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=121>`_,
+`Pangang acceptance monitoring, section 2.8.2 <https://sthjt.sc.gov.cn/sthjt/c103939/2022/10/21/2a058015e2284a58ada5890d1125af8b/files/0ec76c8acabc48c78f4ffdd699dbf214.pdf#page=140>`_.
+
 The two Chinese pigment inventories, the magnesium chloride inventory
 and the titanium sponge inventory use the native 2023 Chinese grid
 for seven medium-voltage electricity purchases. China's published
