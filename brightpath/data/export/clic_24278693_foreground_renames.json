@@ -18614,7 +18614,7 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "The author file and CLIC both assign one kilogram of passive earpiece and speaker electronics to one microphone. The original Fairphone inventory accounts for passive earpiece and speaker material in grams. Confirm the intended unit, number of components and whether this mass is a placeholder or an actual scaled purchase. The Fairphone figure provides context but does not establish a replacement quantity.",
+      "basis": "The author file and CLIC both assign one kilogram of passive earpiece and speaker electronics to one microphone. The same process already includes a Fairphone microphone, earpiece, speaker and speaker magnets as individual inputs. The author's final assembly uses 1.77 grams of the separate grouped Microphone/Speaker supply via its own transport process, while the single-microphone transport is a separate branch with no recorded consumer in the deposit. The grouped amount therefore describes a different purchase. Confirm whether the one-kilogram line in the single-microphone inventory duplicates its explicit components or needs a corrected quantity and a matching supplier.",
       "links": [
         {
           "consumer_id": 4052,
@@ -18639,7 +18639,8 @@
         }
       ],
       "evidence": [
-        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m process 9dd8f82f-9269-4632-8c35-76c500e7b05b, passive electronics input)",
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (SHIFT6m process 9dd8f82f-9269-4632-8c35-76c500e7b05b, passive electronics input and explicit components)",
+        "https://data.mendeley.com/datasets/w3gyzc4x5s/1 (process 137199c3-1a7d-4bad-8470-7698119e52f9, final assembly use of the separate grouped shipment)",
         "https://www.fairphone.com/wp-content/uploads/2023/08/Fairphone_1_LCA_report_no-annex.pdf (Camera, Earpiece, Speaker and Vibrator, Table 5)",
         "https://zenodo.org/records/24278693 (CLIC microphone production, publication 6253)"
       ]

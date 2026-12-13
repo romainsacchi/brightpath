@@ -19923,6 +19923,16 @@ service. The dose represents the source's speaker proxy. The separate
 one-kilogram passive electronics purchase still needs a sound mass and
 supplier.
 
+The original single-microphone process already buys a Fairphone
+microphone, earpiece, speaker and speaker magnets as individual inputs.
+The same deposit's final assembly buys 1.77 g through the separate
+grouped microphone and speaker transport (4043), supplied by the
+kilogram-based grouped process (4117). The single-microphone transport
+has no recorded consumer in the original deposit. The grouped purchase
+gives neither a quantity for the per-item microphone nor evidence that
+its passive electronics should be counted again. Leave that purchase
+open pending confirmation of what it adds to the explicit components.
+
 The single-microphone transport inventory (4231) records 288
 tonne-kilometres for Suzhou via Shanghai to Hangzhou. Two other
 inventories in the deposit recover the same route distance. The
@@ -40176,6 +40186,19 @@ ammonium sulfide supplier. Keep the original exchange blocked until
 its intent is confirmed.
 `RAWCLIC tungsten workbook, PR1_WC_CN row 53 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
 `Furberg et al., Table S18, Chinese hydrometallurgy <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
+
+A public Chinese design shows that recovering sulfur-bearing gas can
+yield a solution near the grade listed in Table S18. The design
+includes gas cleanup and returns some captured gas upstream. This
+provides a route to investigate without treating upstream gas recovery
+as burden-free. It leaves the energy and material balance per kilogram
+of saleable solution unspecified. A chemical supplier's specification
+also uses ammonium sulfide and ammonium hydrosulfide as names for the
+same commercial grade. For a helper, establish the assay basis and
+the allocation and loss assumptions for one production route before
+using its material requirements.
+`Chinese gas-recovery design, example 1 <https://patents.google.com/patent/CN110052119B/zh>`_,
+`Chemical Products Corporation, product identity and concentration, sections 1 and 3 <https://www.chemicalproductscorp.com/images/2017SDS/bariumsds/2023_SDS/Ammonium_Sulfide_Solutiion_20-22_2022.pdf>`_.
 
 The same tungsten carbide inventory uses the existing European
 factory-gate supply for the separate peroxide purchase. The RAWCLIC
