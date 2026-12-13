@@ -42272,11 +42272,29 @@ BrightPath keeps that volume as a direct release to surface water.
 The inventory has no other direct surface-water release. The reported
 discharge exceeds the reported water input. This correction preserves
 both figures, and the source gives no pollutant concentrations.
-The separate landfill row stays open pending confirmation of the sludge
-composition, moisture and possible overlap with the generic sewage service.
+The separate landfill row represents 46.92 kg of sludge per kilogram
+of concentrate, or about 88 kg per kilogram of powder. The source
+comparison reports the same mass to landfill. The workbook's 75%
+moisture is a supplier assumption. At that moisture the row would carry
+about 22 kg of dry solids per kilogram of powder. Producing all of
+that from the separately recorded 96 litres of sewage would require
+about 230 g of dry solids per litre. For comparison, strong domestic
+wastewater contains about 0.35 g of suspended solids per litre before
+treatment. This comparison is a check on the stream identity. It does
+not estimate the mine's solids concentration or account for inputs to
+its wastewater treatment.
+
+The Dajishan mine separates domestic wastewater from mine drainage and
+reports sending wastewater-plant sludge to its tailings impoundment.
+That documents a plausible source of mineral sludge at a comparable
+mine. The published inventory gives no composition, moisture or
+connection to that route. The only dedicated raw sewage sludge
+disposal in UVEK 2025 is municipal incineration. The landfill exchange
+stays open until its feed and treatment can be identified.
 `Furberg et al., Table S18, Chinese mining and powder production <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
 `RAWCLIC tungsten workbook, PR1_WC_CN rows 13, 24, 30, 65–68 and 87 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
-`Dajishan tungsten mine assessment, wastewater and sludge routes <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=136>`_.
+`Dajishan tungsten mine assessment, sections 3.3.1 and 3.3.4 <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=136>`_ and
+`FAO wastewater characteristics, Table 1 <https://www.fao.org/4/T0551E/t0551e03.htm>`_.
 
 The same tungsten mining inventory buys 0.0009415 m³ of wood per
 kilogram of concentrate. The source describes the input as wood.
