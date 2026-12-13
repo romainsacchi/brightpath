@@ -4329,15 +4329,23 @@ The French Château-Feuillet works ceased operation in 2021. Its permit
 can inform a historical scenario. Ferroglobe's Mendoza site documents
 paste-electrode furnaces and dedicated calcium–silicon crushing. The
 German geological survey gives a 420 km distance to its quartz quarry
-and identifies hydropower. The operator reports buying power from the
-Argentine network under a contract. Neither source provides the share
-of hydropower attributable to the alloy. With 0.63 tonne-kilometres
+and identifies hydropower. The producer's 2010 filing identifies
+EDEMSA hydroelectric supply through October 2009 and a month-to-month
+arrangement after that. A later filing documents a different contract
+with the Argentine network administrator. The Australian study
+specifies the alloy dose without naming its supplier. With 0.63 tonne-kilometres
 of quartz road freight and the published furnace coefficients, the
 partial screen gives 7.0–7.4 kg CO₂e per kilogram of tapped alloy with
 the Argentine grid and 3.9–4.2 kg with a reservoir-hydro proxy. The
 latter uses Brazilian reservoir electricity for sensitivity. The
 ranges vary limestone carbon dioxide and exclude finishing,
-electrode paste production and other direct releases.
+electrode paste production and other direct releases. The 9.5 kWh
+furnace demand alone gives EF 3.1 water-use scores from about 0.72
+to 10,200 m³ world-equivalent across native Alpine, non-Alpine and
+Brazilian reservoir models. These are water scarcity scores. The
+Mendoza systems comprise multiple reservoirs, and the contract does
+not give their shares or the water consumption attributable to this
+alloy.
 
 The European technical reference gives 0.1–1.5 g of smelting dust
 per kilogram for silicon and calcium–silicon together. It also
@@ -4348,6 +4356,8 @@ so the full gross slag flow is not a disposal demand.
 `Ferroglobe Mendoza facility, furnace and crushing equipment <https://www.ferroglobe.com/about-ferroglobe/industrial-footprint/mendoza>`_,
 `DERA silicon supply assessment, Argentina section <https://www.bgr.bund.de/DE/Gemeinsames/Produkte/Downloads/DERA_Rohstoffinformationen/rohstoffinformationen-59.pdf?__blob=publicationFile&v=3#page=114>`_,
 `Ferroglobe power procurement disclosure <https://www.ferroglobe.com/static-files/51efcabb-3859-48cd-9321-c45b12aa05cb#page=7>`_,
+`Globe Specialty Metals 2010 form 10-K, EDEMSA power contract <https://www.sec.gov/Archives/edgar/data/1383571/000114036110038818/form10k-2010.htm>`_,
+`Pampa Energía, Los Nihuiles and Diamante reservoir systems <https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1438/2025/04/PESA-Memoria-Anual-2024-EXE-Edicion-Especial.pdf#page=54>`_,
 `Savoie prefecture, Château-Feuillet site reuse, section 2.1 <https://www.savoie.gouv.fr/contenu/telechargement/44412/361950/file/Publique%20P9_RDB_DAE_UGIRING_Lalechere_202307_vdef1.pdf#page=8>`_.
 
 The existing Vizag calcined-coke helper and soft coal-tar binder
