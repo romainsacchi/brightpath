@@ -29797,6 +29797,25 @@ refractory flows from electrolysis and casting remain separate.
 `European primary aluminium reference, management of refractory waste <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=460>`_,
 `Maravelaki et al., anode furnace refractory samples, Table 1 and section 3.1 <https://refract.mathios.com/wp-content/uploads/2022/07/CRETE-2021_Maravelaki-et-al_updated.pdf#page=2>`_.
 
+The Oceania anode and casting inventories (4336 and 4338) report
+21.149 and 0.0151 g of refractory sent to landfill per kilogram of
+product, respectively. Both match the survey row that excludes spent
+pot lining. The Kemerton smelter proposal listed ordinary landfill
+for uncontaminated refractory from anode-bake and casting furnaces.
+A separate assessment of Kurri Kurri bake-furnace brick found that
+the tested average concentrations were below its residential soil
+screening criteria where a criterion was available. These sources
+support using the existing inert mineral landfill helper as a
+medium-confidence proxy for the two exact exchanges. BrightPath
+preserves the reported masses and uses a Swiss landfill and 40 km
+road-haul scenario. Actual landfill sites, assays and distances
+remain unknown. Electrolysis waste and recycling have their own
+treatment decisions.
+`IAI Oceania product sheet, cells G93 and K93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, PR2 rows 85 and 142 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Western Australian EPA, proposed Kemerton smelter, Table 7 <https://library.dbca.wa.gov.au/Journals/080239/080239-214.pdf#page=52>`_,
+`Kurri Kurri site assessment, section 7.5 and Table 5 <https://apps.planningportal.nsw.gov.au/prweb/PRRestService/DocMgmt/v1/PublicDocuments/DATA-WORKATTACH-FILE%20PEC-DPE-EP-WORK%20PP-2021-1005%2120210130T001829.130%20GMT#page=19>`_.
+
 The Africa and Other Asia surveys report four more external recycling
 exchanges. South African refractory crushing and road-base recovery,
 and Indian aluminium refractory reuse and third-party recycling, support

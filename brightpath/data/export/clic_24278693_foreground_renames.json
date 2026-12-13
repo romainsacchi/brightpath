@@ -10813,27 +10813,6 @@
           ]
         },
         {
-          "consumer_id": 4336,
-          "consumer_publication": 6537,
-          "exchange_index": 10,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.02114870358447027,
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0012",
-            "identity": [
-              "anode paste production",
-              "anode paste",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-5f9109492dd64a5080483c6fe5d4a870"
-          ]
-        },
-        {
           "consumer_id": 4337,
           "consumer_publication": 6538,
           "exchange_index": 16,
@@ -10852,27 +10831,6 @@
           },
           "runtime_code_aliases": [
             "clic-95609d2c2a844bffaffdc4cbfbc0b1a1"
-          ]
-        },
-        {
-          "consumer_id": 4338,
-          "consumer_publication": 6539,
-          "exchange_index": 8,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -1.50896070448494e-05,
-          "archived_comment": null,
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0014",
-            "identity": [
-              "refining of aluminium ingot",
-              "aluminium, ingot",
-              "AU",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-d295806a516c4488a08a9c6b94cd5c7a"
           ]
         },
         {
