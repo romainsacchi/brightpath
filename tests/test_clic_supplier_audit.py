@@ -4757,14 +4757,11 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
             [10, 14, 15, 16, 17],
             ["IAI row 79", "scrubber sludge", "IAI row 93", "hazardous waste as a subset", "hazardous waste as a subset"],
         ),
-        (4326, 6527, [8], ["omits fuel-use carbon dioxide"]),
         (
             4335,
             6536,
-            [7, 11, 14, 15],
+            [14, 15],
             [
-                "omits fuel-use carbon dioxide",
-                "external recycling",
                 "other solid industrial waste",
                 "other solid industrial waste",
             ],
@@ -7263,6 +7260,42 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             "clic-roe-alumina-natural-gas-combustion",
             0.3522664847129904,
             0.1761332423564952,
+        ),
+        (
+            "bp-e5c0f91e3ad85dad",
+            "clic-global-alumina-natural-gas-combustion",
+            0.06103173626454002,
+            0.03051586813227001,
+        ),
+        (
+            "bp-d072bb271c449f54",
+            "clic-australian-alumina-natural-gas-combustion",
+            0.1586227603138299,
+            0.07931138015691495,
+        ),
+        (
+            "bp-69265956e330a058",
+            "clic-alumina-hard-coal-combustion",
+            6.414449580583149,
+            3.2072247902915745,
+        ),
+        (
+            "bp-69265956e330a058",
+            "clic-alumina-hard-coal-combustion",
+            3.114466819717202,
+            1.557233409858601,
+        ),
+        (
+            "bp-f6c12fce58c094e9",
+            "clic-alumina-heavy-fuel-oil-combustion",
+            0.02004843315136802,
+            0.01002421657568401,
+        ),
+        (
+            "bp-f6c12fce58c094e9",
+            "clic-alumina-heavy-fuel-oil-combustion",
+            0.0002322609117013238,
+            0.0001161304558506619,
         ),
         (
             "bp-ac872f2cef174e08",

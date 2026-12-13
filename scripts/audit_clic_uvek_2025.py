@@ -93,6 +93,10 @@ INFORMATION_LOSS = "migration.technosphere_information_loss"
 # Zinc coating: preserve the public transport uncertainty model for each reviewed sludge market.
 # Landfarming: Doka Table A.9 and the native Swiss vacuum-tanker service.
 REVIEWED_PACKAGED_HELPER_DIGESTS = {
+    "clic-global-alumina-natural-gas-combustion": "4fa6b6bf3a61e921d346a4ae4ecd6cc59ce659be01d3ac21ad634ea5fc43ea70",
+    "clic-australian-alumina-natural-gas-combustion": "b63726783c870d8ff1cfe68c3727a56e35d993e2642f7e961d348263fa756578",
+    "clic-alumina-hard-coal-combustion": "82fc1d215a81473958dcb06c593bad6f70c996b6f4972dbad07623fbd0975ea9",
+    "clic-alumina-heavy-fuel-oil-combustion": "c5c7debc77c8360e9d27773981ff11ef89ed2f48585932ddaeb2017d80de2e64",
     "clic-roe-alumina-natural-gas-combustion": "13e4999f72797e794ef68274d493397b9f77d4e40b8da0f920431cf98a47c75b",
     "clic-global-bauxite-residue-delivery-for-recycling": "6b13eaca6753e8ce256f020f833a32dfca0e9e31356fb69c19fbb202e36f1dc3",
     "clic-australian-bauxite-residue-delivery-for-recycling": "2726ac46ef7bcab26f314da49315bf35b6f2ea37f8f92173093a0dc7e17812f8",

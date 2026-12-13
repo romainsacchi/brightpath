@@ -2775,11 +2775,23 @@ net and adds 0.722 kg fossil CO₂ per kilogram of alumina. If the
 reported energy were already net, the same calculation would give
 0.802 kg fossil CO₂. The survey does not identify which convention was
 used. The helper leaves the archived nitrogen and sulfur oxides in
-place. It adds only fossil CO₂. The global and Oceania inventories
-still need a review of their gas, coal and heavy fuel oil together.
+place. It adds only fossil CO₂.
 `IAI 2019 LCI, Russia and Other Euro product sheet, rows 44–47 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `IEA, gross and net gas conversion <https://www.iea.org/files/5c2a826c-5ec7-4517-b713-1b0fc3dea05e/KeyWorldEnergyStatistics2020_Methodology.pdf#page=3>`_,
 `Resources for the Future, comparison using the IAI survey <https://media.rff.org/documents/WP_22-16_M7.pdf#page=10>`_.
+
+The global (4326) and Oceania (4335) inventories use the same
+gross-energy scenario for gas, plus the IPCC's 95% gross-to-net
+conversion for coal and oil. They retain delivered gas, the existing
+European coal-briquette supply proxy, and heavy fuel oil at regional
+storage. The survey reports coal without specifying briquettes.
+The three fuel helpers add 0.763 kg of fossil CO₂ per kilogram of
+global alumina and 0.606 kg for Oceania. If the survey figures were
+already net, those totals would be 0.811 and 0.657 kg. The foreground
+keeps its reported nitrogen and sulfur releases and its separate
+diesel combustion exchange.
+`IPCC, gross-to-net conversion for coal, oil and gas <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_6_Ch6_Reference_Approach.pdf#page=7>`_,
+`IPCC, fossil CO₂ emission factors by fuel <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf#page=23>`_.
 
 The landfill quantities reconcile for four aircraft retirement inventories.
 The workbook labels the furnishing and equipment aluminium treatment input
@@ -21522,7 +21534,7 @@ about 89% of the global estimate. The helper uses the same average
 freight mix for the remaining 11%, whose routes are unknown. The
 European leg assumes 80 km at 18% moisture and uses UVEK ocean bulk
 freight as a proxy for coastal dry cargo. The service ends at the
-recycler's gate. The global fuel exchange still has an open review.
+recycler's gate.
 `International Aluminium Institute, Appendix A, regional and global F5 and E76 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
 `International Aluminium Institute, bauxite residue in cement, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/technology_roadmap_-_br_use_in_cement_2020.pdf#page=10>`_,
 `European Aluminium, commercial bauxite residue shipments <https://www.coralis-h2020.eu/wp-content/uploads/2021/10/industry-insights-of-industrial-symbiosis-in-practice.pdf#page=14>`_.
