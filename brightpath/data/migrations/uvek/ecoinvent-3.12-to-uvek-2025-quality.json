@@ -72841,6 +72841,15 @@
                 "AU",
                 "kilogram"
               ]
+            },
+            {
+              "code": "clic-6e79b1095e1c4bfba03351ee8bc44977",
+              "identity": [
+                "mining, concentration, production and refining of ferromanganese",
+                "ferromanganese",
+                "AU",
+                "kilogram"
+              ]
             }
           ],
           "reason": "The exact previously corrected Flowery Gully limestone exchange is a generic diesel lorry delivery, not a marine leg. Apply the native full road freight service and preserve the corrected freight work. Vehicle mix, duty cycle, payload and road assumptions are from the European reference fleet.",
