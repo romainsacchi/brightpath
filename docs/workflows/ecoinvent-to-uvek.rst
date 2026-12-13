@@ -21461,10 +21461,21 @@ It uses 12% moisture for the shipped cake and a modeled distance of
 600 km, half the reported upper distance. The actual destinations,
 distances and traction mix are unknown. The service ends at the
 recycler's gate and adds no cement processing or material credit.
-The four other regional recycling exchanges still need a reviewed
-handoff.
 `International Aluminium Institute, bauxite residue in cement, Table 1 <https://international-aluminium.org/wp-content/uploads/2024/03/technology_roadmap_-_br_use_in_cement_2020.pdf#page=10>`_,
 `Panov and Klimentenok, Mykolaiv rail case, section 2.3.1 <https://www.researchgate.net/publication/311897676_Directions_for_Large_Scale_Utilization_of_Bauxite_Residue>`_.
+
+For the Other Asia inventory (4363), the recycling exchange preserves
+83.337 grams of dry residue per kilogram of alumina. The helper uses
+an Indian delivery route as a regional proxy. It carries cake at 75%
+solids for 450 km by rail and 47 km by road to a cement plant. Those
+distances describe a documented route from Hindalco's Renukoot refinery
+via Bela and do not represent the average for the surveyed plants.
+UVEK European freight represents the rail and road services. The
+global, South American and Australian recycling exchanges still need
+reviewed handoffs.
+`Hindalco FY 2018–19 sustainability report, commercial cement deliveries <https://www.hindalco.com/Upload/PDF/sustainability-report-2018-19.pdf#page=68>`_,
+`Hindalco Renukoot compliance report, residue filter cake <https://www.hindalco.com/upload/pdf/six-monthly-compliance-report-oct2020-march2021-renukoot.pdf#page=5>`_,
+`Indian environmental appraisal minutes, page 77, raw materials and transport <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/1907202410421553MoM62EAC.pdf#page=77>`_.
 
 The Russia and Other Europe alumina record (4350) also mislabels a
 different recycled by-product as inert waste for final disposal. Its
