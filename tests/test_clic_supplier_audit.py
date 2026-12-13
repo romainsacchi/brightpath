@@ -4773,7 +4773,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "count the subtotal twice",
             ],
         ),
-        (4352, 6553, [3, 6, 7, 11], ["cathode carbon", "carbon fraction", "refractory fraction", "scrubber sludge"]),
+        (4352, 6553, [3, 6, 7], ["cathode carbon", "carbon fraction", "refractory fraction"]),
         (
             4356,
             6557,
@@ -7173,9 +7173,15 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             -0.01008233021894493,
             -0.004838975119156464,
         ),
+        (
+            "bp-dfd19ab20aef043f",
+            "clic-roe-electrolysis-scrubber-sludge-pond",
+            -0.005536388669917719,
+            -0.004838975119156464,
+        ),
     ],
 )
-def test_clic_anode_waste_treats_the_exact_discard(rule_id, recipe_id, discard_amount, other_discard_amount):
+def test_clic_aluminium_waste_treats_the_exact_discard(rule_id, recipe_id, discard_amount, other_discard_amount):
     decisions = audit.load_uvek_quality_review()["decisions"]
     resource = audit.load_uvek_technosphere_resource()
     decision = decisions[rule_id]

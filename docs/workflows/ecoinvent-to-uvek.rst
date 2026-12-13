@@ -12686,12 +12686,22 @@ electrolysis inventories, and the European and African anode-paste
 inventories (CLIC 4331, 4342, 4346, 4347, 4352, 4356 and 4359). The
 survey separates this sludge from waste alumina, spent pot lining and
 other hazardous waste. The archive instead links it to incineration or
-to a mixed fly-ash and sludge market. BrightPath blocks only those
-exchanges and leaves their masses and other waste links unchanged.
-The survey identifies landfill but gives no landfill type, sludge
-composition or water content. The available UVEK sludge landfill
-inventories represent other industrial residues and are not approved
-for these exchanges.
+to a mixed fly-ash and sludge market. Six exchanges still lack an
+appropriate landfill supplier.
+
+The Russia and Other Europe electrolysis inventory (4352) sends
+5.536 g of scrubber sludge per kilogram of liquid aluminium to disposal.
+A medium-confidence helper represents the lined sludge pond documented
+at Krasnoyarsk in 2019. The helper keeps the reported mass and models
+pumping, liner manufacture, earthworks and land occupation. The pond's
+registered footprint and capacity come from the waste-site register.
+Liner thickness, pumping energy and occupation time are scenario
+assumptions. Site monitoring points to possible seepage, but the
+published concentrations cannot establish a discharge mass for this
+sludge. The approval applies only to this exchange.
+`Krasnoyarsk 2019 environmental assessment, sections 11.2–11.3 <https://www.admkrsk.ru/city/areas/sov/Documents/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8%20%D0%B8%20%D0%B0%D0%B1%D1%8A%D1%8F%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F/%D0%9E%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%81%D0%BB%D1%83%D1%88%D0%B0%D0%BD%D0%B8%D1%8F/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0%203_%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5%20%D0%BD%D0%B5%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%85%D0%B0%D1%80%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B0.pdf#page=44>`_,
+`Registered capacity and footprint, entry 24-00046-Х-00592-250914 <https://pravo.ppt.ru/prikaz/rosprirodnadzor/n-348-300081>`_.
+
 The Oceania bauxite mine (4334) uses the native Australian hard coal
 at regional storage. The workbook converts the survey's fuel energy
 to a coal purchase by mass. UVEK uses Australian mine supply and its

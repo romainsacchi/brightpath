@@ -14964,40 +14964,6 @@
       "archived_identity": [
         "market for fly ash and scrubber sludge",
         "fly ash and scrubber sludge",
-        "Europe without Switzerland",
-        "kilogram"
-      ],
-      "archived_amount": -0.005536388669917719,
-      "archived_amount_sign": -1,
-      "basis": "The 2019 aluminium survey places this scrubber sludge mass in its solid waste for landfilling section. The foreground sends it to an incineration or mixed fly-ash market that does not establish treatment for this sludge. The survey does not give the sludge composition, wet mass fraction, or landfill type. Keep the recorded waste mass and its separate aluminium residues, and leave this exact exchange blocked until an appropriate sludge landfill inventory is reviewed.",
-      "links": [
-        {
-          "consumer_id": 4352,
-          "consumer_publication": 6553,
-          "exchange_index": 11,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "identity": [
-              "refining of liquid aluminium, electrolytic",
-              "aluminium, liquid",
-              "IAI Area, Russia & RER w/o EU27 & EFTA",
-              "kilogram"
-            ],
-            "code": "rawclic-reviewed-0028",
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (Russia and Other Euro (product), I92, solid waste for landfilling)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE, row 71)",
-        "https://zenodo.org/records/24278693 (CLIC 4352, publication 6553, exchange 11)"
-      ]
-    },
-    {
-      "archived_identity": [
-        "market for fly ash and scrubber sludge",
-        "fly ash and scrubber sludge",
         "RoW",
         "kilogram"
       ],
