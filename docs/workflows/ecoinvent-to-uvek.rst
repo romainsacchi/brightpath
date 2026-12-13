@@ -34239,6 +34239,24 @@ PTFE-stage releases in the aircraft workbooks into a monomer purchase.
 `Zhejiang Juhua, environmental assessment, Table 9.5-1 <https://www.zjshjkj.com/uploadfile/upfiles/202006081040195edda513ab0b3.pdf#page=192>`_,
 `Zibo Feiyuan, environmental assessment, Figure 3.3-1 and Tables 3.3-4 and 3.3-5 <https://epb.zibo.gov.cn/uploads/soft/170412/22-1F41210515I30.pdf#page=98>`_.
 
+Zhejiang Juhua's 2020 operating table reports 27,433 tonnes of monomer.
+That gives 1.852 kg of HCFC-22, 3.85 kWh of electricity and 4.27 kg of
+steam per kilogram of monomer. The steam emissions table confirms the
+annual steam quantities are in tonnes, despite the kilogram labels in
+the operating table. The separate combined PTFE unit reports 2.70 kWh
+and 3.46 kg of steam per kilogram of resin. It gives no separate energy
+for granular and dispersion grades.
+
+A partial check using the native UVEK HCFC-22, Chinese grid and
+chemical-process steam gives about 92 kg CO₂-equivalent per kilogram
+of monomer. The HCFC-22 input contributes 96% of that subtotal. The
+operating tables improve the utility estimate. They leave monomer-stage
+releases, recovered products and waste treatment unresolved. Juhua's
+older HFC-23 monitoring covers the upstream destruction unit and cannot
+quantify releases from the monomer plant.
+`Zhejiang Juhua operating and emissions tables, Tables 6.8-2 to 6.8-4 <https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3060/site/attach/0/ab930391c6eb4b32a9d2d2688b8279d7.pdf#page=175>`_,
+`Zhejiang Juhua HFC-23 monitoring, section 8.3 and Appendix 5 <https://cdm.unfccc.int/Projects/DB/DNV-CUK1135255248.44/iProcess/SGS-UKL1194429189.62/ReviewInitialComments/8FF3T9INY9Y40CY980VUME1FFJ02ZI#page=14>`_.
+
 The Dongyue design gives a separate monomer-unit balance. Per kilogram
 of monomer, it specifies 1.801 kg of HCFC-22, 5.88 kg of steam and
 0.260 cubic metres of natural gas for the steam superheaters. It also
