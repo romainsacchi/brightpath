@@ -8012,6 +8012,80 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for sulfidic tailings, from gold mine operation",
+        "sulfidic tailings, from gold mine operation",
+        "CO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The study sends this open-pit mixture of flotation, leaching and carbon-in-pulp tailings to the mine pond after detoxification. It models land occupation and site-specific long-term groundwater releases, including phosphorus and barium, but withholds individual substance quantities. CLIC carries mine electricity separately and has no separate pond land or groundwater entries. The generic native impoundment has its own land and groundwater factors. Keep the recorded mass while establishing a comparable release and land model.",
+      "links": [
+        {
+          "consumer_id": 4535,
+          "consumer_publication": 6736,
+          "exchange_index": 21,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -1251962.094041136,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0211",
+            "identity": [
+              "mining, concentration, production and refining of gold",
+              "gold, refined",
+              "CO",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-46fdb4c1893e4f2ca38dcadd33f591e5"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11367-023-02141-5 (Cano-Londoño et al., sections 2.2.1, 2.3 and 3.1; Table 1, notes s and x)",
+        "https://zenodo.org/records/24278693 (CLIC record 4535, publication 6736, exchange 21)",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (generic tailings impoundment model)"
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for sulfidic tailings, from gold mine operation",
+        "sulfidic tailings, from gold mine operation",
+        "CO",
+        "kilogram"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "The study identifies wet sludge from alluvial gold separation after sedimentation, returned to the mine pond. At the reported 98.7% water content, the archived 1457.79 kg contains about 18.95 kg of dry solids per kilogram of gold. The study gives no sulfide assay or constituent release inventory for this sludge. The generic sulfidic model adds groundwater releases, while the non-sulfidic model adds only land occupation. The native options do not establish a matching wet-sludge basis and release model. Keep the recorded wet mass while the pond model is checked.",
+      "links": [
+        {
+          "consumer_id": 4537,
+          "consumer_publication": 6738,
+          "exchange_index": 14,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -1457.786503056054,
+          "runtime_owner": {
+            "source_version": "3.10",
+            "code": "rawclic-reviewed-0213",
+            "identity": [
+              "mining, concentration, production and refining of gold, alluvial",
+              "gold, refined",
+              "CO",
+              "kilogram"
+            ]
+          },
+          "runtime_code_aliases": [
+            "clic-1db805fcd1be4336a0b3bf918858255d"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s11367-023-02141-5 (Cano-Londoño et al., sections 2.2.2 and 2.3; Table 1, notes h and j)",
+        "https://zenodo.org/records/24278693 (CLIC record 4537, publication 6738, exchange 14)",
+        "https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf (generic tailings impoundment model)"
+      ]
+    },
+    {
+      "archived_identity": [
         "market for refractory spent pot liner from Al electrolysis",
         "refractory spent pot liner from Al electrolysis",
         "RoW",

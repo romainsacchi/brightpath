@@ -21897,6 +21897,26 @@ uses independent manufacturing data for a representative powder.
 `Cano-Londoño, Table 3-5, named inputs <https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=189>`_,
 `BASF Magnafloc 155 supplier sheet <https://www.der.wa.gov.au/images/W6705_SDS.pdf#page=2>`_.
 
+The Colombian gold inventories share a supplier label for two different
+tailings streams. The open-pit record (4535) sends about 1,252 tonnes
+per kilogram of gold to the mine's pond after detoxification. The
+study identifies phosphorus and barium as important contributors
+and keeps the individual release quantities confidential. The alluvial
+record (4537) sends about 1,458 kg of wet sludge to its own pond. At
+98.7% water, that is about 19 kg of dry solids. The paper gives no
+sulfide assay or chemical release inventory for that sludge.
+
+The UVEK sulfidic option includes generic groundwater releases and land
+use. Its non-sulfidic option includes land use alone. Neither adds
+operating electricity. The archived foregrounds already record mine
+electricity and omit separate pond land and groundwater exchanges.
+A replacement needs to model the pond land and releases without
+adding the recorded operating electricity again. Both treatment
+demands stay open at their archived masses.
+`Cano-Londoño et al., sections 2.2, 2.3 and 3.1 and Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
+`Generic sulfidic tailings disposal model <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`_,
+`CLIC archive, records 4535 and 4537 <https://zenodo.org/records/24278693>`_.
+
 The open-pit gold model records an industrial ammonium nitrate
 purchase and a separate fuel purchase. Reuse the European UVEK
 ammonium nitrate storehouse as an upstream supply proxy. It measures
