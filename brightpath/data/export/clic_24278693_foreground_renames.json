@@ -15048,40 +15048,6 @@
     },
     {
       "archived_identity": [
-        "market for refractory spent pot liner from Al electrolysis",
-        "refractory spent pot liner from Al electrolysis",
-        "RoW",
-        "kilogram"
-      ],
-      "archived_amount": -9.271258763700178e-05,
-      "archived_amount_sign": -1,
-      "basis": "The IAI casting inventory reports landfilled refractory explicitly excluding spent pot lining. Keep its mass distinct from the refractory recycling stream and confirm its composition and landfill class.",
-      "links": [
-        {
-          "consumer_id": 4332,
-          "consumer_publication": 6533,
-          "exchange_index": 11,
-          "runtime_code_aliases": ["clic-b6e12fba02484d47870dcfaffe8aa3da"],
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0008",
-            "identity": [
-              "refining of aluminium ingot",
-              "aluminium, ingot",
-              "IAI Area, South America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          }
-        }
-      ],
-      "evidence": [
-        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 IAI regional workbook, South America (product), casting column, row 93)",
-        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR1_Al_SAM, row 143)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for inert waste, for final disposal",
         "inert waste, for final disposal",
         "RoW",

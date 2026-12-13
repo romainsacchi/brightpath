@@ -29859,6 +29859,23 @@ medium confidence and keeps the archived mass. The named facilities
 document the treatment route. The survey gives no actual destination,
 haul distance or composition for the regional waste.
 
+The South American casting inventory (4332) reports 0.0927 g of
+landfilled refractory per kilogram of cast aluminium. The survey
+lists spent pot lining and recycling separately. Companhia Brasileira
+de Alumínio reports that refractory from rebuilding its cast-house
+furnaces went to an on-site inert landfill before the company moved
+to recovery. That route supports using the existing inert mineral waste
+collection and landfill proxy at medium confidence for this exact mass.
+The Swiss landfill and 40 km haul are scenario assumptions. The survey
+gives no facility, haul or waste assay. The separate anode-paste exchange
+(4330) still needs its own landfill evidence. Aluar's older procedure
+also lists refractory among special wastes accepted at its secure
+landfill, without identifying the originating furnace.
+`IAI South America product sheet, cell K93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`__,
+`RAWCLIC aluminium workbook, PR1 row 143 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`__,
+`CBA annual report 2021, p. 93 <https://relatorioanual2021.cba.com.br/storage/CBA_RA_2021.pdf#page=93>`_ and
+`Aluar solid-waste management procedure, p. 2 <https://argentinambiental.com/wp-content/uploads/pdf/AA63-60-Aluar_Gestion_Efluentes_Y_Residuos_Planta.pdf#page=2>`_.
+
 The European casting exchange (4348) still needs evidence on its
 landfill class. Aluminium Dunkerque's 2020 register lists a segregated
 cast-house refractory stream as hazardous waste sent for landfill
