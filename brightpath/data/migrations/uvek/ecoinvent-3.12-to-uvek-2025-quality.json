@@ -207000,20 +207000,222 @@
       }
     },
     "bp-472606338ec4eef6": {
+      "alternatives_only": true,
+      "confidence": "medium",
       "dependency_witnesses": [
-        {"exchange_counts": {"production": 1,"technosphere": 9},"identity": ["market group for electricity, high voltage","electricity, high voltage","GLO","kilowatt hour"],"inventory_sha256": "b1c4d91fe8f7af8926dc7c326a05a74c5aff98801b1cd8c1e2a95a46535bace7","metadata_sha256": "dd6b6682cb12e26bfb6940494731fdb54853bb08c965dd868f800ac1a979bf2c","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "market group for electricity, high voltage",
+            "electricity, high voltage",
+            "GLO",
+            "kilowatt hour"
+          ],
+          "inventory_sha256": "b1c4d91fe8f7af8926dc7c326a05a74c5aff98801b1cd8c1e2a95a46535bace7",
+          "metadata_sha256": "dd6b6682cb12e26bfb6940494731fdb54853bb08c965dd868f800ac1a979bf2c",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         },
-        {"exchange_counts": {"production": 1,"technosphere": 3},"identity": ["market group for heat, district or industrial, other than natural gas","heat, district or industrial, other than natural gas","GLO","megajoule"],"inventory_sha256": "57a69dab4abf52b750c2a5e2576736f918940b790be925fe4f971f217199d193","metadata_sha256": "9f28da614c1c98bf1fe0f2eff5fd3ae28f602f5cefa83a2cd3cb691060d2d409","reference_outputs": [[1.0,true]],"role": "source"
+        {
+          "exchange_counts": {
+            "production": 1,
+            "technosphere": 3
+          },
+          "identity": [
+            "market group for heat, district or industrial, other than natural gas",
+            "heat, district or industrial, other than natural gas",
+            "GLO",
+            "megajoule"
+          ],
+          "inventory_sha256": "57a69dab4abf52b750c2a5e2576736f918940b790be925fe4f971f217199d193",
+          "metadata_sha256": "9f28da614c1c98bf1fe0f2eff5fd3ae28f602f5cefa83a2cd3cb691060d2d409",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ],
+          "role": "source"
         }
       ],
-      "disposition": "reject",
+      "disposition": "keep",
       "family": "active battery residue treatment versus allocated stock",
       "fingerprint": "574df62c4870cc149254754c7bdf449457900c5cae018a93b94fb65887c3a355",
-      "reason": "The source treats a residual non-ferrous metal fraction after battery recycling and uses operating inputs. The native reference has only its own production exchange. It is an allocated coproduct and would erase the active treatment.",
-      "witnesses": {
-        "source": {"exchange_counts": {"biosphere": 9,"production": 1,"technosphere": 9},"identity": ["treatment of non-Fe-Co-metals, from used Li-ion battery, pyrometallurgical processing","non-Fe-Co-metals, from used Li-ion battery, pyrometallurgical processing","GLO","kilogram"],"inventory_sha256": "4d09fdfb7deda667b1d3c7eb52a5de896626101e8645251f5667368285208545","metadata_sha256": "c486f8eebbdbf2b581cb76edc5ade689a12506b5a1ff20b1559e36025d07e954","reference_outputs": [[-1.0,true]]
+      "reason": "The source treats a residual non-ferrous metal fraction after battery recycling and uses operating inputs. The native reference has only its own production exchange. It is an allocated coproduct and would erase the active treatment. Only the four documented motor-magnet treatment exchanges have a separate active recycling scenario.",
+      "recipe_alternative": [
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (exact CLIC motor-magnet exchanges in 4271, 4281, 4307 and 4312; cut-off credit equals zero)",
+            "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0 (four GENESIS Base workbooks, motors and drives EoL LCI rows 55 to 58, 65% recovery and separately treated 35% residue)",
+            "https://doi.org/10.1021/acs.est.7b05442.s003 (Jin et al., Decoating~Sintering unit inventory, base case column D for a kilogram of sintered magnet alloy; the later finishing inventory is downstream)",
+            "https://hypromag.com/wp-content/uploads/2025/06/HyProMag-Technical-Bulletin-2025.06.12.pdf (modern UK and German evidence for active direct recycling to sintered magnet alloy)",
+            "https://backend.orbit.dtu.dk/ws/files/351717451/1-s2.0-S2352550924000137-main.pdf#page=4 (GENESIS flight scenarios are European; site of recycling is unspecified)",
+            "https://doi.org/10.1002/adem.201901206 (Schreiber et al., independent incremental rare-earth metal-refining energy screen, 8–12 kWh per kilogram of neodymium)"
+          ],
+          "exchange_match": {
+            "amount": -45.39,
+            "comment": "Waste treatment associated with permanent magnet treatment. Negative sign follows the waste supplier’s convention, without implying a recycling credit."
+          },
+          "fingerprint": "f0755e051505dc2310238ae9a024016fa9bb611dc8e00d605ddee36104841533",
+          "foregrounds": [
+            {
+              "code": "cd7e7d68027dfb1852a8ede0a7a1f6b5",
+              "identity": [
+                "treatment of used aircraft, regional, gas turbine and battery hybrid, 2040 technology",
+                "used aircraft, regional, gas turbine and battery hybrid, 2040 technology",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Use this direct recycling service for the exact spent motor-magnet treatment in four GENESIS retirement inventories. Each kilogram accepted at the plant has a modelled recovery of 0.65 kg of sintered alloy for onward manufacture. Apply the public industrial unit inventory from decoating through sintering to that output, yielding 11.055 kWh, 3.106 g hydrogen and 0.325 kg process water per kilogram of spent magnets. The archived 0.35 kg residue service already models disposal for the rest of the material. Keep it at the reviewed amount, with no duplicate decoating or machining-sludge treatment. Include the published trace alloy additions. Native neodymium oxide represents the oxide burden for both the neodymium and dysprosium additions, on an equivalent oxide mass basis; the trace metal production model adds 12 kWh/kg of refining electricity. It is an oxide and energy proxy for heavy rare-earth production. Use native European utilities as a regional assumption for this aircraft study. The service begins with removed magnets at receipt and ends with recovered sintered alloy for onward manufacture. It leaves precision grinding, nickel plating, magnetization, and external freight outside the recovery service. The public inventory does not specify water emissions for this stage. No displaced products or recycling credits enter the aircraft inventory.",
+          "recipe_id": "clic-aircraft-permanent-magnet-recovery-to-sintered-alloy",
+          "runtime_foreground_codes": {
+            "clic-c260b5ef537641c7b41077ac56ae7d8e": "cd7e7d68027dfb1852a8ede0a7a1f6b5"
+          }
         },
-        "target": {"exchange_counts": {"production": 1},"identity": ["xx Non-Fe-metals, pyrometallurgical processing Li-ion batteries, at plant","xx Non-Fe-metals, pyrometallurgical processing Li-ion batteries, at plant","GLO","kilogram"],"inventory_sha256": "e2b810cfe761cd3cac6c1816d8867bb92598a48c5698cf029579bcdaf4a7576e","metadata_sha256": "47190d9386fec2d94fdcca8f9d7a5a7c56b0cbde9c5903aec8172baf8ecc8879","reference_outputs": [[1.0,true]]
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (exact CLIC motor-magnet exchanges in 4271, 4281, 4307 and 4312; cut-off credit equals zero)",
+            "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0 (four GENESIS Base workbooks, motors and drives EoL LCI rows 55 to 58, 65% recovery and separately treated 35% residue)",
+            "https://doi.org/10.1021/acs.est.7b05442.s003 (Jin et al., Decoating~Sintering unit inventory, base case column D for a kilogram of sintered magnet alloy; the later finishing inventory is downstream)",
+            "https://hypromag.com/wp-content/uploads/2025/06/HyProMag-Technical-Bulletin-2025.06.12.pdf (modern UK and German evidence for active direct recycling to sintered magnet alloy)",
+            "https://backend.orbit.dtu.dk/ws/files/351717451/1-s2.0-S2352550924000137-main.pdf#page=4 (GENESIS flight scenarios are European; site of recycling is unspecified)",
+            "https://doi.org/10.1002/adem.201901206 (Schreiber et al., independent incremental rare-earth metal-refining energy screen, 8–12 kWh per kilogram of neodymium)"
+          ],
+          "exchange_match": {
+            "amount": -2.9081,
+            "comment": "Waste treatment associated with permanent magnet treatment. Negative sign follows the waste supplier’s convention, without implying a recycling credit."
+          },
+          "fingerprint": "f0755e051505dc2310238ae9a024016fa9bb611dc8e00d605ddee36104841533",
+          "foregrounds": [
+            {
+              "code": "6810485b87bab4fe37e8af60712ddf55",
+              "identity": [
+                "treatment of used aircraft, regional, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+                "used aircraft, regional, proton exchange membrane fuel cell and battery hybrid, 2040 technology",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Use this direct recycling service for the exact spent motor-magnet treatment in four GENESIS retirement inventories. Each kilogram accepted at the plant has a modelled recovery of 0.65 kg of sintered alloy for onward manufacture. Apply the public industrial unit inventory from decoating through sintering to that output, yielding 11.055 kWh, 3.106 g hydrogen and 0.325 kg process water per kilogram of spent magnets. The archived 0.35 kg residue service already models disposal for the rest of the material. Keep it at the reviewed amount, with no duplicate decoating or machining-sludge treatment. Include the published trace alloy additions. Native neodymium oxide represents the oxide burden for both the neodymium and dysprosium additions, on an equivalent oxide mass basis; the trace metal production model adds 12 kWh/kg of refining electricity. It is an oxide and energy proxy for heavy rare-earth production. Use native European utilities as a regional assumption for this aircraft study. The service begins with removed magnets at receipt and ends with recovered sintered alloy for onward manufacture. It leaves precision grinding, nickel plating, magnetization, and external freight outside the recovery service. The public inventory does not specify water emissions for this stage. No displaced products or recycling credits enter the aircraft inventory.",
+          "recipe_id": "clic-aircraft-permanent-magnet-recovery-to-sintered-alloy",
+          "runtime_foreground_codes": {
+            "clic-fd17043f9e304a6a94f75021f0493d9f": "6810485b87bab4fe37e8af60712ddf55"
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (exact CLIC motor-magnet exchanges in 4271, 4281, 4307 and 4312; cut-off credit equals zero)",
+            "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0 (four GENESIS Base workbooks, motors and drives EoL LCI rows 55 to 58, 65% recovery and separately treated 35% residue)",
+            "https://doi.org/10.1021/acs.est.7b05442.s003 (Jin et al., Decoating~Sintering unit inventory, base case column D for a kilogram of sintered magnet alloy; the later finishing inventory is downstream)",
+            "https://hypromag.com/wp-content/uploads/2025/06/HyProMag-Technical-Bulletin-2025.06.12.pdf (modern UK and German evidence for active direct recycling to sintered magnet alloy)",
+            "https://backend.orbit.dtu.dk/ws/files/351717451/1-s2.0-S2352550924000137-main.pdf#page=4 (GENESIS flight scenarios are European; site of recycling is unspecified)",
+            "https://doi.org/10.1002/adem.201901206 (Schreiber et al., independent incremental rare-earth metal-refining energy screen, 8–12 kWh per kilogram of neodymium)"
+          ],
+          "exchange_match": {
+            "amount": -2.36376,
+            "comment": "Waste treatment associated with permanent magnet treatment. Negative sign follows the waste supplier’s convention, without implying a recycling credit."
+          },
+          "fingerprint": "f0755e051505dc2310238ae9a024016fa9bb611dc8e00d605ddee36104841533",
+          "foregrounds": [
+            {
+              "code": "ca92fac8fbe27a730125a2c4da5a65e9",
+              "identity": [
+                "treatment of used aircraft, regional, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "used aircraft, regional, proton exchange membrane fuel cell and battery hybrid, 2050 technology",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Use this direct recycling service for the exact spent motor-magnet treatment in four GENESIS retirement inventories. Each kilogram accepted at the plant has a modelled recovery of 0.65 kg of sintered alloy for onward manufacture. Apply the public industrial unit inventory from decoating through sintering to that output, yielding 11.055 kWh, 3.106 g hydrogen and 0.325 kg process water per kilogram of spent magnets. The archived 0.35 kg residue service already models disposal for the rest of the material. Keep it at the reviewed amount, with no duplicate decoating or machining-sludge treatment. Include the published trace alloy additions. Native neodymium oxide represents the oxide burden for both the neodymium and dysprosium additions, on an equivalent oxide mass basis; the trace metal production model adds 12 kWh/kg of refining electricity. It is an oxide and energy proxy for heavy rare-earth production. Use native European utilities as a regional assumption for this aircraft study. The service begins with removed magnets at receipt and ends with recovered sintered alloy for onward manufacture. It leaves precision grinding, nickel plating, magnetization, and external freight outside the recovery service. The public inventory does not specify water emissions for this stage. No displaced products or recycling credits enter the aircraft inventory.",
+          "recipe_id": "clic-aircraft-permanent-magnet-recovery-to-sintered-alloy",
+          "runtime_foreground_codes": {
+            "clic-fb291ade169d43079df3d1a78cbb0509": "ca92fac8fbe27a730125a2c4da5a65e9"
+          }
+        },
+        {
+          "evidence": [
+            "https://zenodo.org/records/24278693 (exact CLIC motor-magnet exchanges in 4271, 4281, 4307 and 4312; cut-off credit equals zero)",
+            "https://github.com/nilstho/pLCA_RegAC/tree/561c6a0 (four GENESIS Base workbooks, motors and drives EoL LCI rows 55 to 58, 65% recovery and separately treated 35% residue)",
+            "https://doi.org/10.1021/acs.est.7b05442.s003 (Jin et al., Decoating~Sintering unit inventory, base case column D for a kilogram of sintered magnet alloy; the later finishing inventory is downstream)",
+            "https://hypromag.com/wp-content/uploads/2025/06/HyProMag-Technical-Bulletin-2025.06.12.pdf (modern UK and German evidence for active direct recycling to sintered magnet alloy)",
+            "https://backend.orbit.dtu.dk/ws/files/351717451/1-s2.0-S2352550924000137-main.pdf#page=4 (GENESIS flight scenarios are European; site of recycling is unspecified)",
+            "https://doi.org/10.1002/adem.201901206 (Schreiber et al., independent incremental rare-earth metal-refining energy screen, 8–12 kWh per kilogram of neodymium)"
+          ],
+          "exchange_match": {
+            "amount": -2.36376,
+            "comment": "Waste treatment associated with permanent magnet treatment. Negative sign follows the waste supplier’s convention, without implying a recycling credit."
+          },
+          "fingerprint": "f0755e051505dc2310238ae9a024016fa9bb611dc8e00d605ddee36104841533",
+          "foregrounds": [
+            {
+              "code": "20b6d1693d53c96ec11c7637e8f95f0e",
+              "identity": [
+                "treatment of used aircraft, regional, solid oxide fuel cell and battery hybrid, 2050 technology",
+                "used aircraft, regional, solid oxide fuel cell and battery hybrid, 2050 technology",
+                "GLO",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Use this direct recycling service for the exact spent motor-magnet treatment in four GENESIS retirement inventories. Each kilogram accepted at the plant has a modelled recovery of 0.65 kg of sintered alloy for onward manufacture. Apply the public industrial unit inventory from decoating through sintering to that output, yielding 11.055 kWh, 3.106 g hydrogen and 0.325 kg process water per kilogram of spent magnets. The archived 0.35 kg residue service already models disposal for the rest of the material. Keep it at the reviewed amount, with no duplicate decoating or machining-sludge treatment. Include the published trace alloy additions. Native neodymium oxide represents the oxide burden for both the neodymium and dysprosium additions, on an equivalent oxide mass basis; the trace metal production model adds 12 kWh/kg of refining electricity. It is an oxide and energy proxy for heavy rare-earth production. Use native European utilities as a regional assumption for this aircraft study. The service begins with removed magnets at receipt and ends with recovered sintered alloy for onward manufacture. It leaves precision grinding, nickel plating, magnetization, and external freight outside the recovery service. The public inventory does not specify water emissions for this stage. No displaced products or recycling credits enter the aircraft inventory.",
+          "recipe_id": "clic-aircraft-permanent-magnet-recovery-to-sintered-alloy",
+          "runtime_foreground_codes": {
+            "clic-f0b381e9390c4a389e8f72411467cceb": "20b6d1693d53c96ec11c7637e8f95f0e"
+          }
+        }
+      ],
+      "witnesses": {
+        "source": {
+          "exchange_counts": {
+            "biosphere": 9,
+            "production": 1,
+            "technosphere": 9
+          },
+          "identity": [
+            "treatment of non-Fe-Co-metals, from used Li-ion battery, pyrometallurgical processing",
+            "non-Fe-Co-metals, from used Li-ion battery, pyrometallurgical processing",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "4d09fdfb7deda667b1d3c7eb52a5de896626101e8645251f5667368285208545",
+          "metadata_sha256": "c486f8eebbdbf2b581cb76edc5ade689a12506b5a1ff20b1559e36025d07e954",
+          "reference_outputs": [
+            [
+              -1.0,
+              true
+            ]
+          ]
+        },
+        "target": {
+          "exchange_counts": {
+            "production": 1
+          },
+          "identity": [
+            "xx Non-Fe-metals, pyrometallurgical processing Li-ion batteries, at plant",
+            "xx Non-Fe-metals, pyrometallurgical processing Li-ion batteries, at plant",
+            "GLO",
+            "kilogram"
+          ],
+          "inventory_sha256": "e2b810cfe761cd3cac6c1816d8867bb92598a48c5698cf029579bcdaf4a7576e",
+          "metadata_sha256": "47190d9386fec2d94fdcca8f9d7a5a7c56b0cbde9c5903aec8172baf8ecc8879",
+          "reference_outputs": [
+            [
+              1.0,
+              true
+            ]
+          ]
         }
       }
     },

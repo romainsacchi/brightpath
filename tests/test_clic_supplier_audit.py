@@ -5703,6 +5703,7 @@ def test_reviewed_helpers_match_exact_uvek_inputs():
     "recipe_id",
     [
         "clic-capacitor-barium-carbonate",
+        "clic-aircraft-permanent-magnet-recovery-to-sintered-alloy",
         "clic-delivered-european-polycarboxylates-40",
         "clic-chilean-mined-sodium-nitrate",
         "clic-spanish-dry-cooled-20mw-solar-tower",

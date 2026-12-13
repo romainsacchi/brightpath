@@ -2931,27 +2931,32 @@ workbooks. The archived quantities are 45.39, 2.9081, 2.36376 and
 is zero in each published CLIC record, so the aircraft receives no
 avoided-production credit.
 
-Jin's published magnet recycling inventory gives a starting point for
-an active treatment model. At the aircraft's assumed 65% yield, its
-base case corresponds to 19.26 kWh, 5.08 g of hydrogen, and 69.3 g of
-nickel anode material per kilogram of spent magnets. Electricity
-ranges from 13.73 to 31.01 kWh across the workbook's three scenarios.
-The base case also assigns 0.0967 kg of decoating residue and 0.2857 kg
-of other processing sludge to disposal. Adding both to the archived
-0.35 kg residue would count overlapping waste. The workbook's plating
-model inherits a nickel release estimated after wastewater treatment,
-while the original plating study excludes the treatment process and
-describes three separate rinse steps. The 0.464 L plating wastewater
-row alone does not cover the full line. Use these values to screen
-the operating inputs, and reconcile the solids and wastewater before
-approving a treatment helper. BrightPath rejects the battery proxy
-for all four exact exchanges.
+These four exchanges use a medium-confidence European treatment helper.
+It starts with removed magnets at the recycler and ends with sintered
+alloy for onward manufacturing. Jin's public inventory for decoating
+through sintering gives about 11.06 kWh, 3.11 g of hydrogen and 0.325 kg
+of process water per kilogram received, at the aircraft's assumed
+65% recovery. The native grid is a European scenario. The study covers
+European flight routes and gives no specific recycling site.
+
+The aircraft retains its separate 35% residue treatment, including
+the recovered alloy's processing losses in that existing disposal
+scenario. Finishing operations such as precision grinding, plating
+and magnetizing are downstream of the recovered alloy. The helper
+uses neodymium oxide and a separate refining electricity estimate
+to approximate the small rare-earth additions. That proxy does not
+model the distinct burdens of dysprosium extraction. The utility and
+material inputs screen at about 3.55 kg CO2-equivalent per kilogram
+of spent magnets on European power, 4.69 on US power and 6.37 on global
+power. These figures exclude the separately linked residue treatment.
 `Published CLIC archive, records 4271, 4281, 4307 and 4312 <https://zenodo.org/records/24278693>`_,
 `Thonemann et al., GENESIS retirement workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0>`_,
 `Doka, underground hazardous-waste disposal, section 10 <https://www.doka.ch/13_III_Landfills.pdf>`_,
 `Jin et al., magnet-to-magnet recycling <https://doi.org/10.1021/acs.est.7b05442>`_.
-`Jin et al., recycling workbook, Decoating~Sintering and Grinding ~ Magnetization <https://doi.org/10.1021/acs.est.7b05442.s003>`_,
-`Moing et al., nickel electroplating inventory, Tables 1–3 <https://www.researchgate.net/publication/267904265_Life_Cycle_Assessment_-_A_Comparison_of_Various_Thermal_Spray_Processes_and_Electroplating>`_.
+`Jin et al., recycling workbook, Decoating~Sintering, base unit inventory <https://doi.org/10.1021/acs.est.7b05442.s003>`_,
+`HyProMag, industrial direct recycling through sintering <https://hypromag.com/wp-content/uploads/2025/06/HyProMag-Technical-Bulletin-2025.06.12.pdf>`_,
+`Thonemann et al., European flight scenarios <https://backend.orbit.dtu.dk/ws/files/351717451/1-s2.0-S2352550924000137-main.pdf#page=4>`_,
+`Schreiber et al., rare-earth metal refining electricity <https://doi.org/10.1002/adem.201901206>`_.
 
 The potassium bicarbonate inventory passes with native potassium carbonate
 and European liquid carbon dioxide. The archived carbonate, carbon dioxide
