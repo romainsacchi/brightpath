@@ -7242,6 +7242,12 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             -0.04166854175104545,
         ),
         (
+            "bp-fdb0fcdc76e53e4f",
+            "clic-south-america-bauxite-residue-delivery-for-recycling",
+            -0.000254249660460442,
+            -0.000127124830230221,
+        ),
+        (
             "bp-ac872f2cef174e08",
             "clic-roe-aluminium-fresh-cathode-carbon-block",
             0.008939705282313934,

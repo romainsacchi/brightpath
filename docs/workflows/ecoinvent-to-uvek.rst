@@ -21470,12 +21470,23 @@ an Indian delivery route as a regional proxy. It carries cake at 75%
 solids for 450 km by rail and 47 km by road to a cement plant. Those
 distances describe a documented route from Hindalco's Renukoot refinery
 via Bela and do not represent the average for the surveyed plants.
-UVEK European freight represents the rail and road services. The
-global, South American and Australian recycling exchanges still need
-reviewed handoffs.
+UVEK European freight represents the rail and road services.
 `Hindalco FY 2018–19 sustainability report, commercial cement deliveries <https://www.hindalco.com/Upload/PDF/sustainability-report-2018-19.pdf#page=68>`_,
 `Hindalco Renukoot compliance report, residue filter cake <https://www.hindalco.com/upload/pdf/six-monthly-compliance-report-oct2020-march2021-renukoot.pdf#page=5>`_,
 `Indian environmental appraisal minutes, page 77, raw materials and transport <https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/1907202410421553MoM62EAC.pdf#page=77>`_.
+
+For South America (4329), the signed recycling exchange preserves
+0.254 grams of dry residue per kilogram of alumina. The helper uses a
+Brazilian industrial trial in 2023 as a delivery proxy. It assumes
+road freight for the reported 800 km trip from Poços de Caldas to
+Cezarina and uses 30% moisture for the shipped cake. The trial route
+was longer than the operator's indicated 225 km limit for routine
+sales. The 2019 survey does not identify the shipment mode or
+distance. The service ends at the recycler's gate. The global and
+Australian recycling exchanges still need reviewed handoffs.
+`Alcoa Brazil 2023 sustainability report, industrial clinker trial <https://www.alcoa.com/brasil/pt/pdf/relatorios-sustentabilidade/Relatorio-Sustentabilidade-2023.pdf#page=39>`_,
+`Alcoa Poços de Caldas filter press, cake moisture <https://aacom.apps.alcoa.com/brasil/pt/news/releases?id=2022%2F08%2Falcoa-pocos-de-caldas-inicia-testes-com-residuo-do-projeto-filtro-prensa&year=y2022>`_,
+`Reset, trial shipment distance and commercial limit <https://capitalreset.uol.com.br/economia-circular/alcoa-quer-vender-seus-rejeitos-para-descarbonizar-o-cimento/>`_.
 
 The Russia and Other Europe alumina record (4350) also mislabels a
 different recycled by-product as inert waste for final disposal. Its
