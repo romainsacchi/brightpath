@@ -21778,12 +21778,21 @@ concentration. The mine-specific evidence leaves both questions open.
 A 2013 report from Aitik confirms that operators mixed brine into
 haul-road sprinkler water for dust suppression. The later municipal
 assessment also describes brine use during the snow-free season.
-Winter deicing specifications therefore cannot establish the grade or
-concentration of this purchase. Keep the recorded amount pending the
-2015 product specification or purchasing record.
+The Geological Survey of Sweden identifies calcium chloride and
+magnesium chloride as the usual salts for dust control on gravel
+roads. A Swedish road trial reports magnesium chloride solutions at
+25–32% in Table 4. If the archived quantity were a wet solution in
+that range, the active salt would be about 0.048–0.061 g per kg of
+concentrate. The trial is a sensitivity case for the amount, since
+the mine-specific concentration and point of measurement remain
+unknown. UVEK has calcium chloride at plant and regional storage but
+no exact magnesium chloride supply. The 2015 Aitik product
+specification or purchasing record is still needed.
 `Aitik mine permit, 2016, dust-control measures <https://www.domstol.se/globalassets/filer/domstol/markochmiljooverdomstolen/avgoranden/2016/m-10031-14.pdf#page=83>`_,
 `Aitik haul-road operations, 2013 <https://www.entreprenad.com/article/view/391933/grov_plog_drog_till_aitik>`_,
 `Gällivare municipal assessment, section 7.2 <https://gallivare.se/download/18.3110520718f77507d3426b48/1745824669920/Bilaga%205.%20Renn%C3%A4ringsutredning.pdf#page=51>`_,
+`Geological Survey of Sweden, origin of chloride in groundwater <https://www.sgu.se/anvandarstod-for-geologiska-fragor/bedomningsgrunder-for-grundvatten/grundvattnets-kvalitet--oorganiska-amnen/klorid/>`_,
+`Swedish Transport Administration, gravel-road dust-control trial, Table 4 <https://fudinfo.trafikverket.se/fudinfoexternwebb/Publikationer/Publikationer_000801_000900/Publikation_000823/Slutrapport%20Dammbindningsprov090320.pdf#page=13>`_,
 `Boliden dust assessment, sections 2 and 5.2 <https://gallivare.se/download/18.71df302b18ad7104de920669/1696183487360/Bilaga%206.%20Damningssituationen%20i%20Aitik%20idag%20och%20i%20framtiden.PDF#page=17>`_.
 
 The Aitik concentrate inventory (4504) sends 1.754 g of used oil per
