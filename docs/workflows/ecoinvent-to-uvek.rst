@@ -21405,14 +21405,18 @@ The thesis identifies the collector as potassium amyl xanthate.
 The workbook selects sodium ethyl xanthate. The reported annual
 collector masses disagree across the thesis tables, and the
 potassium amyl supply remains open. The thesis separately lists
-991 tonnes of hydrochloric acid per year. The published process
-table groups 991,000 tonnes of inorganic chemicals under elution
-and carbon regeneration. Confirm the contents of the larger quantity
-and the acid concentration before assigning a supplier.
+991 tonnes of hydrochloric acid per year. Both subsequent papers
+report 991,000 tonnes per year of unspecified inorganic chemicals for
+elution and carbon regeneration. The later Gramalote design confirms
+hydrochloric acid for washing the carbon and lists separate reagents
+for elution. BrightPath keeps the archived exchange on hold until the
+units and composition of the larger quantity are confirmed.
 The audit and conversion apply both holds to the published activity code
 as well as the archive audit code.
 `RAWCLIC gold workbook, PR8 rows 18–27 <https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx>`_,
 `Cano-Londoño et al., Table 1 <https://doi.org/10.1007/s11367-023-02141-5>`_,
+`Cano-Londoño et al., exergy study, Table 1 <https://www.mdpi.com/1996-1073/18/13/3247>`_,
+`Gramalote 2025 feasibility study, sections 17.2.11 and 17.5.1 <https://www.sec.gov/Archives/edgar/data/1429937/000106299325014969/exhibit99-1.htm>`_,
 `Martínez-Mendoza et al., Colombian gold-adsorbent tests <https://revistas.unal.edu.co/index.php/ingeinv/article/view/80126>`_.
 
 The Colombian inventory keeps its 16.089 kg of polyacrylamide
@@ -21915,6 +21919,18 @@ that operation, and converting the wet mass to dry mass would not make
 the disposal emissions equivalent.
 `Cano-Londoño et al., on-site storage and water handling <https://repository.tudelft.nl/file/File_d7154064-d8a4-4464-84e4-315e935d1ff1?preview=1#page=6>`_,
 `Table 1, notes g and h <https://repository.tudelft.nl/file/File_d7154064-d8a4-4464-84e4-315e935d1ff1?preview=1#page=8>`_.
+
+The open-pit and alluvial gold inventories also link separate sulfidic
+tailings exchanges to the same Colombian treatment market. The open-pit
+mine detoxifies the cyanide-bearing stream and deposits it underwater.
+The alluvial mine recovers water from its on-site settling system.
+The original life-cycle study used confidential measurements of the
+two sites' sulfidic tailings to estimate releases. The generic UVEK
+impoundment gives a different groundwater release profile. Both links
+stay blocked until there is independent evidence for a compatible
+waste treatment model.
+`Cano-Londoño, sections 1.1–1.2 and assumptions for the tailings model <https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=59>`_,
+`Doka, generic UVEK sulfidic tailings inventory <https://www.doka.ch/SulfidicTailingsDisposalDoka.pdf>`_.
 
 The same alluvial gold inventory buys a separate nonionic frothing agent.
 Its recorded mass matches the study's foaming agent. The native European

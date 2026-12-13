@@ -17033,7 +17033,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 2.354389706263096,
-      "basis": "The mass matches the original paper's organic load carried by domestic wastewater. The archive labels it as purchased organic chemical. Confirm the wastewater volume, treatment and the meaning of the reported organic-load mass before choosing a UVEK link.",
+      "basis": "Both publications report an annual 7.3-tonne organic load carried by domestic wastewater. The archive assigns that load to a purchased organic chemical. The later paper identifies domestic wastewater treatment among the mine's supporting services. Confirm the wastewater volume, receiving treatment and the definition of the organic-load mass before converting the exchange.",
       "links": [
         {
           "consumer_id": 4537,
@@ -17055,6 +17055,7 @@
       ],
       "evidence": [
         "https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)",
+        "https://www.mdpi.com/1996-1073/18/13/3247 (Table 1 and section 2.2, domestic wastewater services)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14–18)",
         "https://zenodo.org/records/24278693 (record 4537, publication 6738)"
       ]
@@ -17068,7 +17069,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 0.145133612029917,
-      "basis": "The mass matches the original paper's wastewater-treatment coagulant. The study gives no chemical name, formulation or concentration. Confirm whether this is an organic or inorganic reagent and what the recorded kilogram measures before choosing a UVEK link.",
+      "basis": "Both publications report 0.45 tonnes per year of wastewater-treatment coagulant at the alluvial mine's tailings treatment plant. The same tables list the flotation reagents and organic load in domestic wastewater separately. Confirm the coagulant's chemical family and delivered form before choosing a UVEK supplier.",
       "links": [
         {
           "consumer_id": 4537,
@@ -17090,6 +17091,7 @@
       ],
       "evidence": [
         "https://doi.org/10.1007/s11367-023-02141-5 (Table 1 and section 2.2, alluvial inventory)",
+        "https://www.mdpi.com/1996-1073/18/13/3247 (Table 1, tailings treatment plant coagulant)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR9_Au_CO_Alluvial, rows 14–18)",
         "https://zenodo.org/records/24278693 (record 4537, publication 6738)"
       ]
@@ -17300,11 +17302,13 @@
         "kilogram"
       ],
       "archived_amount_sign": 1,
-      "basis": "Cano-Londoño's thesis lists 991 tonnes of hydrochloric acid per year, while the published process table groups 991,000 tonnes of unspecified inorganic chemicals under elution and carbon regeneration. The archived purchase follows the larger figure. The later Gramalote design distinguishes acid washing, alkaline elution and thermal regeneration. Confirm what the larger quantity includes and the purchased acid concentration before substituting the specific acid.",
+      "basis": "Cano-Londoño's thesis lists 991 tonnes of hydrochloric acid per year. Both the 2023 life-cycle study and the 2025 exergy study list 991,000 tonnes per year of unspecified inorganic chemicals for elution and carbon regeneration. The archived purchase follows the larger figure. The later Gramalote design confirms hydrochloric acid for carbon washing only, with separate alkaline elution and thermal regeneration. The two reported amounts refer to differently described inputs. Confirm the composition and units of the larger quantity and the purchased acid concentration before changing the archive exchange.",
       "evidence": [
         "https://repositorio.unal.edu.co/bitstream/unal/69523/1/1020407602.2018.pdf#page=189 (Cano-Londoño, Table 3-5)",
         "https://zenodo.org/records/15075067/files/Au_LCIs_BW_Final_v3.xlsx (PR8_Au_CO_OpenPit, rows 27)",
-        "https://doi.org/10.1007/s11367-023-02141-5 (Table 1, elution and regeneration)"
+        "https://doi.org/10.1007/s11367-023-02141-5 (Table 1, elution and regeneration)",
+        "https://www.mdpi.com/1996-1073/18/13/3247 (Table 1, elution and carbon regeneration)",
+        "https://www.sec.gov/Archives/edgar/data/1429937/000106299325014969/exhibit99-1.htm (sections 17.2.11 and 17.5.1, acid wash and elution reagents)"
       ],
       "links": [
         {
