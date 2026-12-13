@@ -8599,7 +8599,9 @@
         "https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g005.png (Renzulli et al., Figure 5, oil and steel output basis)",
         "https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx (PR6_Steel_IT, row 81)",
         "https://archivio.fiom.cgil.it/siderurgia/ilva/11_rapporto_ambiente_sicurezza-ilva.pdf#page=119 (oil sent to third parties for recovery)",
-        "https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_2011.pdf (COOU, Tables 1 and 6–8, national oil routing and utility data)"
+        "https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_2011.pdf (COOU, Tables 1 and 6–8, national oil routing and utility data)",
+        "https://www.itelyum-regeneration.com/wp-content/uploads/2019/04/Viscolube_RP13_x.pdf#page=46 (Ceccano 2011–2013 site data for electricity, gas, on-site hydrogen, CO2 and sewer discharges; representative regeneration stage)",
+        "https://www.ifeu.de/fileadmin/uploads/GEIR-final-report-LCA-21-04-05.pdf#page=32 (section 5.6, public inventories for anonymised refinery operations)"
       ]
     },
     {
@@ -17572,7 +17574,8 @@
       "evidence": [
         "https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx (SM-A rows 6 and 28–32, waste oil and concentrate output)",
         "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR13_Cu_SE_Pyro row 25)",
-        "https://visitgallivare.se/download/18.6c8035df1965c8cd2656b225/1745825031820/Bilaga%208.%20Milj%C3%B6rapport%202022.pdf#page=50 (Aitik environmental report, section 14.2, recovery operation R9)"
+        "https://visitgallivare.se/download/18.6c8035df1965c8cd2656b225/1745825031820/Bilaga%208.%20Milj%C3%B6rapport%202022.pdf#page=50 (Aitik environmental report, section 14.2, recovery operation R9)",
+        "https://www.ragnsells.com/about-us/press-media/articles/a-well-oiled-recycling-machine/ (Swedish collection and preparation followed by rail to Germany or ship to Finland; regional example rather than an Aitik shipment record)"
       ]
     },
     {

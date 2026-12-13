@@ -21688,8 +21688,15 @@ can bound a recovery model. They do not establish the plant's mass balance
 or the portion of treatment to assign to the mine, so the link stays open.
 The runtime applies the existing used-oil and sludge holds to the published
 activity code as well as the code used in the archive audit.
+
+A Swedish collector documents a separate stage for collection, cleaning
+and quality testing before the oil is sent by rail to Germany or in bulk
+by ship to Finland for regeneration. This gives a regional example of the
+handover before refining. The Aitik report identifies neither that
+collector nor the depot, destination or share sent by each route.
 `Sanjuan-Delmás et al., SM-A rows 6 and 28–32 <https://static-content.springer.com/esm/art%3A10.1007%2Fs11367-021-02018-5/MediaObjects/11367_2021_2018_MOESM1_ESM.xlsx>`_,
 `Boliden Aitik environmental report, section 14.2 <https://visitgallivare.se/download/18.6c8035df1965c8cd2656b225/1745825031820/Bilaga%208.%20Milj%C3%B6rapport%202022.pdf#page=50>`_,
+`Ragn-Sells, collection, cleaning and shipments to regeneration <https://www.ragnsells.com/about-us/press-media/articles/a-well-oiled-recycling-machine/>`_,
 `Nordic waste shipment notification NO 502034 <https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?aar=0&companyID=28092&documentID=865341&documentType=T&epslanguage=en#page=1>`_,
 `Danish Industry, Kalundborg regeneration case <https://www.danskindustri.dk/politik-og-analyser/di-mener/miljoenergi/cirkular-okonomi/cirkularitetcases/avista-genraffinering-af-spildolie-til-ny-smoreolie2/>`_,
 `JRC waste oil management, Table A1-1, solvent extraction <https://www.eeuropa.org/uploads/2/9/5/2/29520055/jrc133752_01.pdf#page=87>`_.
@@ -22332,10 +22339,27 @@ The prototype also does not establish the composition or disposal
 of regeneration residues or the full releases from cement-kiln
 recovery. The audit and runtime hold this exact exchange open at the
 original signed mass until the recovery boundary is established.
+
+Viscolube's Ceccano plant provides a measured Italian regeneration
+example close to the Taranto study period. For 2011–2013 it reported
+0.216–0.237 standard cubic metres of natural gas, 0.210–0.216 kWh of
+electricity and 0.465–0.504 kg of direct CO₂ per kilogram of used oil
+received. This includes on-site hydrogen production. A reconstruction
+using those site totals uses a gas supply and the reported CO₂, which
+already includes gas combustion, and has no separate purchased
+hydrogen demand. The same plant sent 5.06–7.21 litres of pretreated
+effluent to the sewer per kilogram of oil. That is a wastewater
+treatment volume, distinct from water consumption. This supports a
+representative Italian regeneration stage. It leaves the historical
+Taranto receiver and the share of refinery burdens to assign to the
+steel inventory open. The five process inventories in the IFEU report
+are anonymous, so their technology numbers cannot supply a plant label.
 `ILVA Environment and Safety Report, used oil sent to third parties, p. 119 <https://archivio.fiom.cgil.it/siderurgia/ilva/11_rapporto_ambiente_sicurezza-ilva.pdf#page=119>`_,
 `Renzulli et al., converter inputs and outputs, Figure 5 <https://mdpi-res.com/sustainability/sustainability-08-00719/article_deploy/html/images/sustainability-08-00719-g005.png>`_,
 `COOU 2011 Sustainability Report, Tables 1 and 6–8 <https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_2011.pdf>`_,
 `COOU 2010 Sustainability Report, pricing and remuneration <https://www.conou.it/app/uploads/2015/12/rapporto_sostenibilita_COOU_2010.pdf#page=71>`_,
+`Viscolube 2013 Sustainability Report, Ceccano operating figures <https://www.itelyum-regeneration.com/wp-content/uploads/2019/04/Viscolube_RP13_x.pdf#page=46>`_,
+`IFEU, anonymised plant inventories, section 5.6 <https://www.ifeu.de/fileadmin/uploads/GEIR-final-report-LCA-21-04-05.pdf#page=32>`_,
 `JRC waste oil management, Annex 1 treatment and residue ranges <https://publications.jrc.ec.europa.eu/repository/handle/JRC133752>`_.
 
 Three generic slag-market defaults are retired, along with four already
