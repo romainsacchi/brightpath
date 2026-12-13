@@ -41424,15 +41424,26 @@ would overlap with the workbook's water accounting. This proxy uses
 Swiss sewer, treatment and sludge assumptions. The workbook does not
 identify the actual receiving works or its share of untreated discharge.
 
-The converter inventory (1406) also uses the pig-iron wastewater
-market. Its output follows steelmaking, where wet gas cleaning and
-casting can have different effluent and reuse routes. The published
-UVEK converter model describes treating and typically reusing wet
-scrubber water. Neither source identifies which stream the converter's
-recorded volume represents. That exchange stays open.
+The converter inventory (1406) uses the same wastewater market
+for combined basic oxygen steelmaking wastewater. Its 1.342 litres
+per kilogram of steel equal the geometric mean of the 0.3–6 m³ per
+tonne reported in Remus et al.'s Table 7.3. That table covers whole
+steelmaking plants, including some with casting. The Pangang plant
+report describes cooling, settling and reuse, with oil removal for
+casting wastewater. BrightPath keeps the study's estimated volume
+and uses the native class 3 pig-iron effluent service as a proxy for
+the recorded treatment demand. The Swiss service has its own sewer,
+sludge and release profile. The separate water withdrawal and air
+release remain as recorded. The air release already exceeds the
+recorded withdrawal, and the mapping adds no water return or reuse
+credit. Across 16 EF 3.1 indicators, this supplier change is at most
+3.1% of the matched positive background inputs. The generic class 2
+sewage proxy reaches 15.1% on the same basis. The screen excludes
+other wastes, foreground links and direct emissions.
 `Zhang et al., inventory_chemical rows 128–136, 162–167 and 183–184 <https://ars.els-cdn.com/content/image/1-s2.0-S0921344923004962-mmc2.xlsx>`_,
 `Swiss iron and steel inventory, sections 5.4.3 and 5.5.2 <https://www.bafu.admin.ch/dam/en/sd-web/jJ0hrb9-EBjK/life-cycle-inventories-of-steel-and-iron-processes.pdf#page=26>`_,
-`European iron and steel reference, section 6.3.6 and Table 6.23 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf>`_,
+`European iron and steel reference, Table 7.3 and section 7.2.2.2 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf#page=397>`_,
+`Pangang steelmaking wastewater controls, Table 2.9-1 <https://www.pzhsteel.com.cn/Uploads/Huanjing/4bc2d9c8e64944edb8a5dcf59757878e.pdf#page=21>`_,
 `Pangang's 2014 environmental acceptance, gas cleaning and water treatment <https://www.mee.gov.cn/gkml/sthjbgw/spwj1/201412/t20141224_293442.htm>`_.
 
 The Shandong blast-furnace and steelmaking records (4582 and 4583)
