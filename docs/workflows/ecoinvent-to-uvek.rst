@@ -38067,6 +38067,23 @@ helper or a basis for approving a blanket as the specified material.
 `Needled aluminosilicate blanket, example 1 <https://patents.google.com/patent/CN105442182B/zh>`_,
 `PNNL aircraft SOFC insulation concepts, p. 60 <https://www.energy.gov/sites/default/files/2014/03/f9/sofc_for_aircraft_pnnl_2012.pdf#page=60>`_.
 
+The workbook assigns 6.2% of its modelled 90.4553 kg stack to the
+insulated enclosure. This reproduces 5.6082 kg per stack and 33.6494 kg
+for six stacks, within rounding of CLIC's 33.648 kg. The workbook cites
+Mehmeti et al.'s stationary fuel-cell case and supplies no technical
+datasheet. In a separate design, Karakoussis et al. specify microporous
+alumina-silica insulation for the pressure vessel. A commercial panel
+declaration shows how this form differs from needled wool. It describes
+pressing fumed oxide and rutile inside a glass-cloth cover, with fumed
+oxide production dominating the declared impacts. The declaration
+does not publish the supplier-specific oxide production quantities.
+The panel remains a candidate product form. The exact exchange stays
+open pending evidence of which form the aircraft model represents.
+`GENESIS 2050 SOFC engineering workbook, Manufacturing rows 42, 46 and 406, and References row 10 <https://zenodo.org/records/8155003>`_,
+`Mehmeti et al., stationary SOFC case <https://doi.org/10.1016/j.energy.2018.06.139>`_,
+`Karakoussis et al., pressure-vessel insulation, Tables 1 and 10 <https://doi.org/10.1016/S0378-7753(01)00482-7>`_,
+`Etex microporous panels, sections 2.5, 2.6, 3.3 and 6 <https://media.promat.com/pd47681/original/296697532/epd-microtherm-flexible-panels-range.pdf#page=3>`_.
+
 For Chinese alumina (4369), the native calcium carbide changes screened
 background ionising radiation by about 69%. That comparison uses the
 wrong starting material in both databases. The original reference is

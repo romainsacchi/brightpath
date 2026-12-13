@@ -15098,7 +15098,7 @@
       ],
       "archived_amount_sign": 1,
       "archived_amount": 33.648,
-      "basis": "The original GENESIS engineering workbook specifies alumina-silica insulation for the pressure vessel. Scaling its material mass to six stacks matches the assembled glass wool proxy within 0.005%. The native Swiss glass wool mat is a conventional building insulation, not a demonstrated equivalent for this specified material. Confirm an alumina-silica insulation inventory with the relevant product form and manufacturing boundary. Do not change the recorded material mass or treat the upstream cullet share as the reason for this foreground block.",
+      "basis": "The GENESIS workbook assigns 6.2% of a modelled 90.4553 kg stack to alumina-silica insulation for the enclosure. Six units give 33.6494 kg, matching the archived 33.648 kg within 0.005%. This is a mass estimate. The workbook cites Mehmeti et al. but gives no product form. Melt-spun aluminosilicate wool and pressed microporous panels have different raw materials and manufacturing steps. The native Swiss building glass wool does not establish either. Keep the quantity and confirm the product form before selecting a supplier.",
       "links": [
         {
           "consumer_id": 4314,
@@ -15122,10 +15122,13 @@
         }
       ],
       "evidence": [
-        "https://zenodo.org/records/8155003 (long-term SOFC engineering workbook, Manufacturing, Table 10 row 406)",
+        "https://zenodo.org/records/8155003 (long-term SOFC engineering workbook, Manufacturing rows 42, 46, 404 and 406; References row 10)",
         "https://zenodo.org/records/8250228 (2050 SOFC-bat assembled workbook, SOFC rows 187 and 195)",
         "https://zenodo.org/records/24278693 (CLIC publication 6515, exchange 7)",
-        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/GLS_Adopted_03_2012_0.pdf#page=181 (aluminium silicate high-temperature wool versus ordinary mineral wool)"
+        "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/GLS_Adopted_03_2012_0.pdf#page=181 (aluminium silicate high-temperature wool versus ordinary mineral wool)",
+        "https://doi.org/10.1016/j.energy.2018.06.139 (Mehmeti et al., stationary SOFC case cited in the engineering workbook)",
+        "https://doi.org/10.1016/S0378-7753(01)00482-7 (Karakoussis et al., Tables 1 and 10, separate example of microporous alumina-silica pressure-vessel insulation)",
+        "https://media.promat.com/pd47681/original/296697532/epd-microtherm-flexible-panels-range.pdf#page=3 (Etex, sections 2.5, 2.6 and 3.3, physical composition and pressed-panel production)"
       ]
     },
     {
