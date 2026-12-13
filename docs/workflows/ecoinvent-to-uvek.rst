@@ -15576,6 +15576,32 @@ ore yield and water and waste handling still need verification.
 `Lompoc diatomite plant operating permit, sections 2.1.3 and 2.3.1 <https://www.ourair.org/wp-content/uploads/Final-Combined-PT-70-PTO-5840-R7.pdf#page=15>`_,
 `Linjiang Imerys, wastewater and solid waste disclosures <https://www.eiacloud.com/gs/detail/10?id=61127CHZQ3>`_.
 
+The Zhangjiagang plant plan confirms a dry diatomite purchase for
+filtration after purification. It lists 500 tonnes of annual use
+against 17,000 tonnes of annual lithium carbonate capacity, equivalent
+to about 29 g/kg at full capacity. The CLIC inventory uses 60 g/kg.
+The plan is a capacity comparison and gives no basis for correcting
+the CLIC dose. China's industrial filter-aid standard covers both
+plain and flux calcination. The plant plan gives no supplier or grade
+that would distinguish them.
+
+A published open-pit design gives a separate quarry benchmark. At
+maximum annual output, assigning the site's shared water by mass
+across diatomite and saleable overburden gives 0.10 L per kg of mined
+material. About 96% comes from produced oil-field water. The cap of
+20 acres exposed at once corresponds to 0.00027 m²·year per kg if
+held for the full operating year. It covers exposed land and does
+not measure total mine occupation or land transformation. Scaling
+these figures to the CLIC dose and the tested ore yields gives about
+6.5–7.7 mL of quarry water per kilogram of lithium carbonate. This
+design supplies raw industrial diatomite, including for cement, and
+cannot establish the Chinese quarry's land, water or fuel use. It
+separates the quarry contribution from the previously screened
+filter-aid processing.
+`Tianqi Zhangjiagang plant plan, Tables 2.2-1 and 2.2-2 and process 4 <https://www.tianqilithium.com/Upload/File/202010/20201014171851_1793.pdf>`__,
+`Chinese industrial diatomite filter-aid standard, scope and definitions <https://www.chinesestandard.net/PDF-EN/GBT24265-2014EN-P09P-H7528H-111428.pdf#page=5>`_ and
+`Kern County, Johe Ranch project assessment, sections 3.4.2 and 3.4.8 and Table 3-4 <https://files.ceqanet.lci.ca.gov/108216-2/attachment/w6LaKtIYOTM5C5-q7yJSMtacvnU2BzRVyYLO1cK8gj_vt8GOmMSD4lmKWOktdnyPKoiCRT91j7tuhGBQ0>`_.
+
 The study gives a hydrogen peroxide mass without specifying the
 concentration. The TianGong reconstruction labels that quantity as
 30% peroxide, but does not give an independent measurement of the
