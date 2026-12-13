@@ -6497,13 +6497,15 @@ counterparts from the same vehicle study. The hybrid lorry components, power
 electronics, and tires and wheels each supply the original one-kilogram
 reference. The native models retain the modeled materials and operation
 stages with documented changes to copper sourcing, freight or gold demand.
-The audit runs the original workbook dependencies through ecoinvent 3.12,
-checks the companion file and the exact UVEK target catalogs, and verifies
-the original signed demand when binding each native counterpart. The engine
-uses one native one-kilogram lorry engine and a single air exchange from the
-public UVEK companion. The helper restores the published direct hydrogen
-chloride release as hydrochloric acid in the target biosphere catalog.
-The other eleven direct emissions and resource flows match the companion.
+BrightPath packages the four verified counterpart decisions for dry runs
+of the pinned CLIC archive. It checks the exact UVEK target catalogs and
+preserves the signed demand when resolving each component. Supplying the
+original workbooks also replays the source migration through ecoinvent
+3.12 and verifies the companion file. The engine uses one native
+one-kilogram lorry engine and a single air exchange from the public UVEK
+companion. The helper restores the published direct hydrogen chloride
+release as hydrochloric acid in the target biosphere catalog. The other
+eleven direct emissions and resource flows match the companion.
 `Original vehicle inventory release <https://zenodo.org/records/7769251>`_,
 `Original heavy-duty vehicle component study <https://doi.org/10.3390/su12135396>`_.
 

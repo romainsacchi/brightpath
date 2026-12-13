@@ -388,6 +388,26 @@ def inventory_fingerprint(exchanges, significant_digits=8):
     return hashlib.sha256(json.dumps(vector, separators=(",", ":")).encode()).hexdigest()
 
 
+def workbook_dependency_record(proof, registration, snapshot):
+    """Describe a dependency traced to a registered workbook inventory."""
+    rid = registration["audit_dependency_id"]
+    return {
+        **proof["workbook_profiles"][registration["workbook"]],
+        "id": rid,
+        "dataset_id": rid,
+        "name": snapshot["name"],
+        "semantic_version": None,
+        "inventory_snapshot": snapshot,
+        "workbook_source": {
+            "publication": proof["source"],
+            "file": registration["workbook"],
+            "sha256": registration["workbook_sha256"],
+            "database": registration["database"],
+            "activity_code": registration["code"],
+        },
+    }
+
+
 def verify_workbook_sources(folder, proof):
     """Verify the recorded evidence and load the registered workbook dependencies."""
     from bw2io.importers.excel import ExcelImporter
@@ -445,21 +465,7 @@ def verify_workbook_sources(folder, proof):
                     raise ValueError(f"Invalid or duplicate workbook dependency ID in {name}.")
                 if "code" not in registration or _identity(supplier) != tuple(registration["identity"]):
                     raise ValueError(f"The workbook dependency {identity} disagrees with its registered reference.")
-                dependencies[rid] = {
-                    **proof["workbook_profiles"][name],
-                    "id": rid,
-                    "dataset_id": rid,
-                    "name": supplier["name"],
-                    "semantic_version": None,
-                    "inventory_snapshot": supplier,
-                    "workbook_source": {
-                        "publication": proof["source"],
-                        "file": name,
-                        "sha256": checksum,
-                        "database": registration["database"],
-                        "activity_code": supplier["code"],
-                    },
-                }
+                dependencies[rid] = workbook_dependency_record(proof, registration, supplier)
     return len(by_workbook), dependencies
 
 
@@ -655,14 +661,42 @@ def normalize_workbook_dependency(row, provider):
     return {**row, "inventory_snapshot": snapshot}
 
 
+def workbook_dependency_references(proof):
+    """Create reference records for the workbook suppliers with reviewed UVEK counterparts."""
+    companion = proof.get("uvek_companion", {})
+    counterparts = companion.get("counterparts", {})
+    dependencies = {}
+    for registration in proof.get("unresolved_suppliers", ()):
+        rid = registration["audit_dependency_id"]
+        if str(rid) not in counterparts:
+            continue
+        reference = dict(zip(FIELDS, registration["identity"], strict=True))
+        dependencies[rid] = workbook_dependency_record(
+            proof,
+            registration,
+            {
+                **reference,
+                "database": registration["database"],
+                "code": registration["code"],
+                "exchanges": [{**reference, "type": "production", "amount": 1}],
+            },
+        )
+    return dependencies
+
+
 def verify_workbook_counterparts(folder, proof, dependencies, provider):
-    """Verify the source route and exact catalog for each reviewed native counterpart."""
+    """Verify native counterparts against the target and optionally replay their source workbooks."""
     companion = proof.get("uvek_companion")
-    if not companion or not (path := folder / companion["file"]).is_file():
+    if not companion:
         return {}
-    contents = path.read_bytes()
-    if hashlib.sha256(contents).hexdigest() != companion["sha256"]:
-        raise ValueError("The original vehicle UVEK companion checksum differs.")
+    contents = None
+    if folder is not None:
+        path = folder / companion["file"]
+        if not path.is_file():
+            return {}
+        contents = path.read_bytes()
+        if hashlib.sha256(contents).hexdigest() != companion["sha256"]:
+            raise ValueError("The original vehicle UVEK companion checksum differs.")
     target_catalog = provider.load_technosphere(TARGET.technosphere)
     target_biosphere = provider.load_biosphere(TARGET.biosphere)
     if (target_catalog.digest, target_biosphere.digest) != (
@@ -680,26 +714,29 @@ def verify_workbook_counterparts(folder, proof, dependencies, provider):
             part.casefold() for part in _identity(snapshot)
         ):
             raise ValueError(f"The reviewed workbook counterpart does not match the exact target for {row['name']}.")
-        source = source_context(row)
-        hub = BackgroundContext(UVEK_IMPORT_SOURCE, source.biosphere)
-        lifted = execute_background_migration(document([snapshot], source), hub, provider, POLICY)
-        if lifted.succeeded:
-            verified[rid] = {
-                **reviewed,
-                "confidence": "medium",
-                "source_technosphere_verified": UVEK_IMPORT_SOURCE.label(),
-                "study": companion["study"],
-                "companion_file": companion["file"],
-                "companion_sha256": companion["sha256"],
-            }
-            if correction := reviewed.get("air_emission_correction"):
+        if contents is not None:
+            source = source_context(row)
+            hub = BackgroundContext(UVEK_IMPORT_SOURCE, source.biosphere)
+            if not execute_background_migration(document([snapshot], source), hub, provider, POLICY).succeeded:
+                continue
+        verified[rid] = {
+            **reviewed,
+            "confidence": "medium",
+            "source_technosphere_verified": UVEK_IMPORT_SOURCE.label(),
+            "source_workbook_replayed": contents is not None,
+            "study": companion["study"],
+            "companion_file": companion["file"],
+            "companion_sha256": companion["sha256"],
+        }
+        if correction := reviewed.get("air_emission_correction"):
+            if contents is None:
+                helper = native_workbook_emission_helper(identity, correction, correction["amount"])
+            else:
                 helper = workbook_emission_helper(contents, snapshot, identity, correction)
-                check = validate_background_links([helper], TARGET, provider)
-                if any(issue.severity.value == "error" for issue in check.issues):
-                    raise ValueError(
-                        f"The workbook emission correction does not match the exact target for {row['name']}."
-                    )
-                verified[rid]["helper_inventory"] = helper
+            check = validate_background_links([helper], TARGET, provider)
+            if any(issue.severity.value == "error" for issue in check.issues):
+                raise ValueError(f"The workbook emission correction does not match the exact target for {row['name']}.")
+            verified[rid]["helper_inventory"] = helper
     return verified
 
 
@@ -731,8 +768,16 @@ def workbook_emission_helper(contents, snapshot, identity, correction):
         or normalize_unit(emission[2]) != "kilogram"
         or not isfinite(amount)
         or amount <= 0
+        or ("amount" in correction and amount != correction["amount"])
     ):
         raise ValueError("The public workbook air emission has a different unit, reference, compartment or sign.")
+    return native_workbook_emission_helper(identity, correction, amount)
+
+
+def native_workbook_emission_helper(identity, correction, amount):
+    """Build the reviewed native component and its documented direct air emission."""
+    if not isfinite(amount) or amount <= 0:
+        raise ValueError("The reviewed workbook air emission must be a positive finite mass.")
     native = dict(zip(FIELDS, identity, strict=True))
     helper = {**native, "name": f"{native['name']}, with published air emission"}
     return {
@@ -1912,6 +1957,8 @@ def main(
             raise ValueError("The vehicle workbook review belongs to a different CLIC archive.")
         count, workbook_dependencies = verify_workbook_sources(vehicle_workbooks, workbook_proof)
         print(f"Verified supplier evidence in {count} original vehicle workbooks.", flush=True)
+    elif workbook_proof is not None and scope == "all" and verify_calls:
+        workbook_dependencies = workbook_dependency_references(workbook_proof)
     provider = PackageCatalogProvider()
     workbook_dependencies = {
         rid: normalize_workbook_dependency(row, provider) for rid, row in workbook_dependencies.items()

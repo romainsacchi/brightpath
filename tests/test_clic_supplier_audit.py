@@ -8214,6 +8214,31 @@ def test_native_workbook_binding_checks_the_migrated_signed_demand():
         audit.validate_workbook_bindings(migrated, links, counterparts, provider)
 
 
+def test_packaged_vehicle_counterparts_validate_without_source_workbooks():
+    proof = json.loads(audit.VEHICLE_ALIASES.read_bytes())
+    provider = audit.PackageCatalogProvider()
+    dependencies = audit.workbook_dependency_references(proof)
+    counterparts = audit.verify_workbook_counterparts(None, proof, dependencies, provider)
+    assert counterparts.keys() == dependencies.keys() == {-1, -2, -3, -4}
+    codes, names = audit.archive_indices({}, (), {**proof, "aliases": []}, dependencies)
+    for rid, dependency in dependencies.items():
+        snapshot = dependency["inventory_snapshot"]
+        (reference,) = snapshot["exchanges"]
+        demand = {**reference, "database": snapshot["database"], "amount": 2.5, "type": "technosphere"}
+        owner = {"inventory_snapshot": {"database": snapshot["database"]}}
+        assert audit.locate_foreground(owner, demand, codes, names, set(), dependencies) == (
+            "foreground_by_workbook_dependency",
+            rid,
+        )
+        other_study = {**demand, "database": "other study"}
+        assert audit.locate_foreground(owner, other_study, codes, names, set(), dependencies) == ("background", None)
+        assert counterparts[rid]["confidence"] == "medium"
+        assert counterparts[rid]["source_workbook_replayed"] is False
+        assert not audit.validate_workbook_bindings([{"exchanges": [demand]}], [(demand, rid)], counterparts, provider)
+    air = counterparts[-1]["helper_inventory"]["exchanges"][-1]
+    assert (air["name"], air["unit"], air["amount"]) == ("Hydrochloric acid", "kilogram", 0.000695)
+
+
 def test_workbook_emission_helper_keeps_native_engine_and_one_public_air_flow():
     label = "internal combustion engine, for lorry"
     title = "Internal combustion engine, for lorry"

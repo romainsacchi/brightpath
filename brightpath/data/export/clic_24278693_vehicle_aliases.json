@@ -205,7 +205,8 @@
         "air_emission_correction": {
           "id": "clic-lorry-engine-published-hydrogen-chloride",
           "source_name": "Hydrogen chloride",
-          "target_name": "Hydrochloric acid"
+          "target_name": "Hydrochloric acid",
+          "amount": 0.000695
         }
       },
       "-2": {
