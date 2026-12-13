@@ -12988,7 +12988,7 @@
       ],
       "archived_amount_sign": -1,
       "archived_amount": -0.05263157894736836,
-      "basis": "The gasket engineering reference models this exchange as clean unfilled PTFE forming and cutting rejects, not mixed plastic. The reported forming retention implies about 0.040 kg of fluorine in the reject per kilogram of gasket. The generic plastic treatment does not represent that fluorine load. Public examples support collection and recycling of clean PTFE trim, but the CLIC foreground does not specify the actual recovery or disposal route. Confirm the receiving service and its fluorine and residue boundary without assigning a new recycling credit.",
+      "basis": "The gasket engineering reference models clean unfilled PTFE forming and cutting rejects. The reported forming retention implies about 0.040 kg of fluorine in the reject per kilogram of gasket. At the recorded trim mass, the direct fluoride and hydrogen fluoride flows total about 0.7 mg of fluorine in the native mixed-plastic incinerator and 17 g in the native polyvinyl fluoride incinerator. Published PTFE combustion experiments measure fluorine before final plant discharge. Confirm the receiving service and, for thermal treatment, the fate of fluorine in treated gas, wastewater and residues. Keep the recorded trim mass.",
       "links": [
         {
           "consumer_id": 3649,
@@ -13011,6 +13011,8 @@
         "https://zenodo.org/records/24278693 (record 3649, publication 5762, forming retention and exchange 4)",
         "https://www.daikinchemicals.com/sustainability/fluoropolymer-recycle.html (documented collection of production cutting debris, not the CLIC receiving route)",
         "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/synthesis-report-on-understanding-fluoropolymers-and-their-life-cycle_2ed189aa/35b035df-en.pdf#page=58 (production scrap and route variation)",
+        "https://www.sciencedirect.com/science/article/pii/S0022113926000771 (pure PTFE bench testing, Tables 4–5, reactor gas and analytical liquid recovery)",
+        "https://doi.org/10.1016/j.chemosphere.2024.143403 (pilot incineration, section 4.2, boiler-outlet hydrogen fluoride measurements)",
         "Exact UVEK 2025 mixed plastics, polyvinyl fluoride and hazardous-waste treatment references."
       ]
     },

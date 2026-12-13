@@ -463,6 +463,27 @@ identify the receiving site or recovery route. Keep the exact reject
 blocked instead of inferring a disposal service or new recycling credit.
 The modelled finished-gasket end of life is a different exchange.
 
+A read-only check of the two native incinerators uses the archived
+52.6 g of trim per kilogram of gasket. The listed direct fluoride and
+hydrogen fluoride flows account for about 0.7 mg of fluorine in the
+mixed-plastic model and 17 g in the polyvinyl fluoride model. About
+15.6 g of the latter is assigned to long-term groundwater releases.
+Complete oxidation of the trim's carbon gives about 46 g of fossil
+carbon dioxide from the polymer, compared with 122 g reported by the
+mixed-plastic incineration inventory at the same mass. This comparison
+covers direct flows only.
+
+In the 2026 pure-PTFE bench tests, the reactor gas measurement
+recovered 95.6–97.4% of the feed fluorine as hydrogen fluoride.
+The analytical liquid traps recovered 79.0–80.4%. These figures
+come from different measurements of the same feed. A separate
+pilot test measured hydrogen fluoride at the boiler outlet, upstream
+of the final gas cleanup. A thermal-treatment helper would need the
+actual receiving route and a supported split of fluorine between
+treated stack gas, discharged water and solid residues.
+`Jappen et al., pure PTFE bench testing, Tables 4–5 <https://doi.org/10.1016/j.jfluchem.2026.110603>`_,
+`Gehrmann et al., pilot incineration, section 4.2 and Figure 3 <https://doi.org/10.1016/j.chemosphere.2024.143403>`_.
+
 The resin purchase in the same inventory is also not an extension of
 the legacy tetrafluoroethylene approval. Jungbluth et al. explicitly
 describe the native proxy as an estimate for PTFE, but warn that it
