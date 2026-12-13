@@ -2905,15 +2905,21 @@ salt-mine operation. The original market adds generic collection freight.
 Both PEM aircraft reuse the native steel-waste landfill proxy. The
 medium-term PEM workbook's hydrogen-storage slag row and the long-term
 SOFC workbook's control-waste row have positive amounts. The archive
-records both as negative treatment demands at the same masses. The SOFC
-powerplant aluminium treatment declares a negative production quantity in
-row 42. The slag total still differs from the archive after reconciling
-waste signs. Confirm the aluminium treatment's reference quantity before
-approving the combined slag link.
-Record 4312 therefore remains outside the existing landfill approval until
-the original retirement workbook reconciles that quantity basis. The UVEK
-helper is already available; no additional helper is justified for this
-unresolved foreground amount.
+records both as negative treatment demands at the same masses.
+
+The long-term SOFC retirement inventory (4312) also reuses the Swiss dry
+steel-waste landfill for exactly 1,518.0537 kg of combined slag. The original
+workbook and the author's Brightway package reproduce this total when
+two entries marked as production are followed as component treatment.
+Steel from hydrogen storage contributes 8.93 kg of residue and aluminium
+from furnishings contributes 101.08713 kg. The powerplant aluminium
+treatment contributes 19.39 kg on the workbook's stated one-kilogram
+basis, which conflicts with the negative production amount in row 42.
+The same component tracing reproduces the published waste steel and
+plastic quantities. The conversion keeps the CLIC total and expresses
+it as positive treatment demand.
+`GENESIS 2050 SOFC retirement sheets and corresponding Brightway package <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0>`_,
+`CLIC 2050 SOFC retirement inventory <https://clic.psi.ch/datasets/treatment-of-used-aircraft-regional-solid-oxide-fuel-cell-and-battery-hybrid-2050-technology/versions/1.0.0/>`_.
 
 All four hybrid aircraft model a 65% magnet recovery scenario. The
 workbooks send the remaining 35% to a nickel-slag treatment proxy.

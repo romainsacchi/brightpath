@@ -444,13 +444,9 @@ def test_araxa_niobium_wastewater_uses_the_reviewed_treatment_for_both_owners():
         ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
 
 
-def test_sofc_aircraft_slag_stays_blocked_until_the_quantity_basis_is_reconciled():
+@pytest.mark.parametrize("code", ("20b6d1693d53c96ec11c7637e8f95f0e", "clic-f0b381e9390c4a389e8f72411467cceb"))
+def test_sofc_aircraft_slag_reuses_landfill_for_the_reconciled_amount(code):
     rule_id = "bp-70c0f1e1bcc8e6a1"
-    owner_id = 4312
-    reason = audit.CLIC_24278693_REUSE_EXCLUSIONS[(rule_id, owner_id)]
-    assert "slag total still differs" in reason
-    assert "aluminium treatment's reference quantity" in reason
-
     resource = audit.load_uvek_technosphere_resource()
     decisions = audit.load_uvek_quality_review()["decisions"]
     mapping = next(row for row in resource["replace"] if row["id"] == rule_id)
@@ -458,19 +454,30 @@ def test_sofc_aircraft_slag_stays_blocked_until_the_quantity_basis_is_reconciled
         tuple(audit._identity(mapping["source"]))
     ]
     owner = {
-        "code": "20b6d1693d53c96ec11c7637e8f95f0e",
+        "code": code,
         "name": "treatment of used aircraft, regional, solid oxide fuel cell and battery hybrid, 2050 technology",
         "reference product": "used aircraft, regional, solid oxide fuel cell and battery hybrid, 2050 technology",
         "location": "GLO",
         "unit": "unit",
     }
-    exchange = {**mapping["source"], "type": "technosphere", "amount": -1}
+    exchange = {
+        **mapping["source"],
+        "type": "technosphere",
+        "amount": -1518.053728857279,
+        "comment": (
+            "Waste treatment associated with fuselage steel treatment, fuselage aluminium treatment, "
+            "fuselage titanium treatment and other components. Negative sign follows the waste supplier’s "
+            "convention, without implying a recycling credit."
+        ),
+    }
     owner["exchanges"] = [exchange]
-
     assert audit.screen_uvek_supplier(resource, candidates, decisions, set(), foreground=owner, exchange=exchange) == (
-        audit.OUTSIDE_FOREGROUND_SCOPE,
+        "keep",
         rule_id,
     )
+    assert audit.screen_uvek_supplier(
+        resource, candidates, decisions, set(), foreground=owner, exchange={**exchange, "amount": -1}
+    ) == (audit.OUTSIDE_FOREGROUND_SCOPE, rule_id)
 
 
 def test_bat4ever_organometallic_proxy_does_not_reuse_the_phenylamine_approval():

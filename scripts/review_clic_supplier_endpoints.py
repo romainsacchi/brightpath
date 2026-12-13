@@ -524,11 +524,6 @@ CLIC_24278693_REUSE_EXCLUSIONS = {
         "Zhang et al.'s sinter inventory lists hard coal and petroleum coke separately. "
         "The hard coal needs a documented use and grade, including whether it is low-volatile fuel in the sinter bed."
     ),
-    ("bp-70c0f1e1bcc8e6a1", 4312): (
-        "The CLIC aircraft record documents the negative waste-service convention, but the combined slag total "
-        "still differs after reconciling signs. Confirm the aluminium treatment's reference quantity in the "
-        "original retirement workbook before extending the existing per-kilogram landfill approval."
-    ),
     ("bp-439a18b149445111", 3913): (
         "The archived workbook uses the p-phenylenediamine supplier as a proxy for lithium- or magnesium-based "
         "organometallic reagents. The medium-confidence aniline substitution is scoped to phenylamine in the "
