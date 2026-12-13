@@ -23085,6 +23085,33 @@ Do not use either mine as the assumed source for these inventories.
 `Buis, Copper Cliff tailings geochemistry <https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/f06edffb-db3d-44cb-adee-7b8310fb4120/content>`_,
 `Doka, public tailings modelling method <https://www.doka.ch/04_TailingsDoka2018.pdf#page=5>`_.
 
+Raglan provides independent measurements for nickel sulfide tailings.
+In column tests using samples from the Québec mine, untreated tailings
+averaged 1.10 mg of dissolved nickel per litre. The two desulfurized
+samples averaged 0.01–0.07 mg/L under the same test programme. The
+untreated sample lost about 0.05% of its initial nickel over the eight
+cycles. These results show how strongly the preparation of the same
+mine's waste can affect leaching. Raglan filters and dry-stacks its
+tailings. The column results describe untreated drainage during the
+experiment. Estimating releases per kilogram at the receiving environment
+would also require field drainage volumes, collection and treatment
+efficiency, and the release pathway over the modelled period.
+`Raglan laboratory study, section 3.2.2 and Table 6 <https://www.mdpi.com/2075-163X/11/3/280>`_,
+`Raglan project assessment, tailings storage <https://minedocs.com/19/RAGLAN-SIVUMUT-PROJECT-DECISION-OF-THE-Kativik%20Environmental%20Quality%20Commission-July-2017.pdf#page=8>`_.
+
+The published Raglan production chain sends mine tailings from the
+concentrator and records slag and wastewater at the smelter. This gives
+a concrete distinction to check with the authors of the Canadian low-case
+and worldwide matte records. Their matte rows request the same mine
+tailings service as the Canadian beneficiation row. A justified mapping
+for the beneficiation row needs the waste treatment and wet or dry
+basis. For the two matte rows, it also needs confirmation of which
+waste stream the records intend to represent. The three uses still
+fail supplier review. The Canadian beneficiation record has only this
+observed background supplier blocker.
+`Raglan production chain, Figure 2 and inventory description <https://www.mdpi.com/2071-1050/18/19/10053>`_,
+`Published CLIC archive, records 3881, 3882 and 4735 <https://zenodo.org/records/24278693>`_.
+
 For the nickel-slag row itself, BAT4EVER records +0.0375 kg against
 a waste-treatment supplier. The corresponding RAWCLIC row records
 −0.03740625 kg, using the same 0.9975 factor as closely matching hard
