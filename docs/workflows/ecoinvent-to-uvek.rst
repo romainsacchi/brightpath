@@ -23244,8 +23244,28 @@ public peroxide-route example gives a product yield and a selenium
 recycle stream, but no measured plant utilities or release inventory.
 The dissertation's modeled utility figures are identical for selenium
 dioxide and potassium dichromate. They are not independent plant data.
+China's electrolytic manganese benchmark compares selenium dioxide
+use at 1.0, 1.2 and 1.5 kg per tonne of manganese. The archived
+1.1 kg per tonne falls in that range on the compound basis.
+
+The Yongren assessment documents production by oxidation of crude
+selenium, followed by condensation. The design sends slag and salts
+for treatment and reuses condensate. At the rated 55 tonnes per year
+and 98% product grade, the product would contain 38.36 tonnes of
+selenium. The element balance assigns 37.205 tonnes, equivalent to
+about 95.1% selenium dioxide. The assessment gives 15.24 tonnes of
+oxygen including oxygen in air and only 0.15 tonnes as a purchase.
+Assigning the whole site's electricity to the oxide would give
+28.4 kWh per kg at rated output, a ceiling under that assumption
+for a site that also makes mercury and refined selenium. The
+balance reports selenium entering the off-gas treatment. The shared
+stack totals do not give a final selenium release by product.
+The data support the process boundary but leave the assay, utilities
+and releases unresolved.
 `US2616791A, example 1 <https://patents.google.com/patent/US2616791A/en>`_,
-`Abdelbaky, Appendix A.3, Tables 1.1 and 1.2 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=247>`_.
+`Abdelbaky, Appendix A.3, Tables 1.1 and 1.2 <https://lirias.kuleuven.be/retrieve/77cb1b95-f516-441f-8271-c17ed8750311#page=247>`_,
+`China's cleaner production indicators for electrolytic manganese, row 19 <https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202302/P020230217326570309290.pdf#page=9>`_,
+`Yongren assessment, selenium dioxide mass and element balances <https://zhengxin-pub.cdn.bcebos.com/tender/702be1dce024bd3ef094ba294ac313ea/%E9%99%84%E4%BB%B61300%E5%90%A8%E5%B9%B4%E7%A1%92%E6%B1%9E%E7%A8%80%E6%95%A3%E5%85%83%E7%B4%A0%E7%B2%BE%E5%8A%A0%E5%B7%A5%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6.pdf#page=91>`_.
 
 There is a separate problem with the native UVEK 2025 sodium dichromate
 plant. It has two direct wastewater rows labelled chromium VI. Both
