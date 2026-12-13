@@ -4890,7 +4890,12 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
         ),
         (4504, 6705, [7, 16, 17], ["no NaCl concentration", "R9 oil recovery", "unspecified waste sludge"]),
         (4507, 6708, [3, 12], ["semifinished copper products", "wet spent sulphite liquor"]),
-        (4576, 6777, [3, 13], ["coal for direct injection", "upstream energy input"]),
+        (
+            4576,
+            6777,
+            [3, 6, 13],
+            ["coal for direct injection", "shared pound-to-kilogram conversion", "upstream energy input"],
+        ),
         (4584, 6785, [2, 3], ["0.3204 cubic metres per kilogram", "liquid water density"]),
         (4597, 6798, [2, 4], ["combined flux and lime charge", "external iron-bearing residues"]),
         (4599, 6800, [2, 9, 11], ["combined flux and lime charge", "off-site for recovery", "fill a quarry"]),
@@ -5022,7 +5027,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
     assert len(by_path) == len(rows)
     assert all(reason in by_path[f"datasets[0].exchanges[{i}]"] for i, reason in enumerate(reasons, 1))
     assert not reviewed_clic_exchange_blockers([{**data[0], "code": "different-owner"}], source)
-    if consumer_id in {4052, 4058, 4194, 4231, 4276, 4504, 4511, 4537, 4591, 4597, 4621, 4625, 4678, 4727, 5003}:
+    if consumer_id in {4052, 4058, 4194, 4231, 4276, 4504, 4511, 4537, 4576, 4591, 4597, 4621, 4625, 4678, 4727, 5003}:
         alias = {
             4052: "clic-235b58f273814b70a1a55aa3d7f780fa",
             4058: "clic-1b570f25042446a0b4ed513bd374ebee",
@@ -5032,6 +5037,7 @@ def test_supplier_intent_blocks_only_exact_reviewed_foregrounds(consumer_id, pub
             4504: "rawclic-reviewed-0180",
             4511: "clic-911e59d47fcc41b6b760acbbc62350d8",
             4537: "clic-1db805fcd1be4336a0b3bf918858255d",
+            4576: "clic-73356017615d45a59bc0be371d7312d4",
             4591: "clic-bd10a48da9344c8980f5d669b72b9411",
             4597: "clic-d5daeb8663774702a594340aaf9d306a",
             4621: "clic-9e72de2ad9594676acb841dd66eb279c",

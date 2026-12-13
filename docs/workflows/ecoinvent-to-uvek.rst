@@ -2329,7 +2329,21 @@ The workbook also records a uranium ore purchase, but the source documentation
 does not establish what it represents in this process. The conversion
 blocks that exact exchange without deleting it or turning it into an
 electricity purchase.
+
+The manganese and uranium amounts share an exact factor of 0.453592
+with the published clay, ilmenite, basalt, sand, scrap and salt quantities.
+Dividing the workbook values by this factor returns 0.0323 for manganese,
+0.00000774 for uranium, 0.0419 for clay and 0.419 for scrap. The factor
+matches the rounded kilogram mass of one pound. The workbook gives
+kilograms and supplies no earlier units or denominator for those rows.
+This narrows the source check to a group of exchanges that may share a
+unit conversion. Confirm the original functional unit before changing
+any mass. A separate Brazilian mill inventory identifies manganese ore
+as a steelmaking input. It concerns a different mill model and leaves
+the form of the RAWCLIC purchase unverified. The exact manganese row
+therefore stays open alongside the uranium row.
 `RAWCLIC iron workbook, PR1_CrudeSteel_BR, rows 54–69 <https://zenodo.org/records/15075067/files/Fe_LCIs_BW_Final_v1.xlsx>`_,
+`Brazilian liquid-steel inventory, manganese ore discussion <https://hrcak.srce.hr/en/file/398387#page=10>`_,
 `Lefebvre et al., São Paulo basalt road distance, sections 2.3 and 2.4 <https://doi.org/10.1016/j.jclepro.2019.06.099>`_,
 `ANFACER, Brazilian ceramic tile inventory, p. 26 <https://assets-global.website-files.com/60c391baead50a6c731a3193/63725f14c22b2539faace93c_ACV%20EN.pdf#page=26>`_,
 `Brazilian construction materials inventories, Sand chapter <https://redeacv.org.br/wp-content/uploads/2025/10/ACV-de-Produtos-Cimenticios-Brasileiros.pdf#page=20>`_,
