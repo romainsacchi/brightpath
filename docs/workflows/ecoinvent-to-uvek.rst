@@ -21676,6 +21676,35 @@ their volumes and treatment basis are confirmed.
 `Furberg et al., supporting inventory, wastewater treatment and aqueous outputs
 <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_.
 
+The same ammonium paratungstate inventory (4987) buys 0.10144 kg of
+generic organic chemical per kilogram of product. Furberg et al.
+identify that solvent-extraction input as Alamine 336 and separately
+list decanol and kerosene. The native generic organic-chemical mix
+does not represent the long-chain tertiary amine. No matching UVEK
+producer was found.
+
+Vahidi and Zhao's published Alamine inventory lists 0.335 kg of fatty
+alcohol per kilogram of product and gives no other carbon-bearing
+input. For a C8–C10 alkyl amine this provides at most 0.255 kg of
+carbon, while the pure product contains about 0.82 kg. The reported
+inputs cannot supply that output. A separate stoichiometric check
+requires 1.08–1.11 kg of fatty alcohol and 0.039–0.048 kg of ammonia
+per kilogram of pure amine, before losses. The C8 route has been
+demonstrated, but the published tests do not give plant utilities or
+the feed mix for the commercial blend.
+
+Using those theoretical feed amounts with native UVEK petrochemical,
+coconut and palm-kernel alcohol proxies gives 1.59–4.72 kg CO₂e per
+kilogram of amine before processing and delivery. The land-use score
+varies by more than two orders of magnitude. These proxies represent
+different upstream feedstocks, and the workbook does not specify
+which the supplier used. Keep the recorded purchase open pending a
+balanced production inventory and a defensible alcohol feedstock.
+`RAWCLIC tungsten workbook, PR2_WC_US rows 38, 41 and 44 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
+`Furberg et al., supporting solvent-extraction inventory <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf>`_,
+`Vahidi and Zhao, supporting Table S4 <https://doi.org/10.1016/j.jenvman.2017.07.076>`_,
+`BASF trialkylamine patent, Example 3 <https://patents.google.com/patent/US4851578A/en>`_.
+
 The native sodium cyanide producer is approved for three further positive purchases:
 the Qinghai gold inventory (4521), the Canadian tungsten concentrate
 inventory (4986), and BAT4EVER sulfide ore beneficiation (3861).
