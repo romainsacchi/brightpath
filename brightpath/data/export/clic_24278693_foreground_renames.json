@@ -7614,6 +7614,234 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.006501777778063539,
+      "archived_amount_sign": 1,
+      "basis": "The IAI 2019 Oceania casting sheet records 6.5017778 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. Confirm the metals or master alloys and their shares before assigning a UVEK supplier.",
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Oceania (product), cells A30, B30 and K30)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR2_Al_OCA, row 135)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4338,
+          "consumer_publication": 6539,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR2_Al_OCA / row 135.",
+          "runtime_code_aliases": [
+            "clic-d295806a516c4488a08a9c6b94cd5c7a"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0014",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.01895825234704712,
+      "archived_amount_sign": 1,
+      "basis": "The IAI 2019 Europe casting sheet records 18.958252 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. Confirm the metals or master alloys and their shares before assigning a UVEK supplier.",
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Europe (product), cells A30, B30 and K30)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR4_Al_EUR, row 130)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4348,
+          "consumer_publication": 6549,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 130.",
+          "runtime_code_aliases": [
+            "clic-1b67396500164022b7d95cfbaa01fbaf"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0024",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.0118271693291364,
+      "archived_amount_sign": 1,
+      "basis": "The IAI 2019 Russia and Other Euro casting sheet records 11.827169 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. Confirm the metals or master alloys and their shares before assigning a UVEK supplier.",
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Russia and Other Euro (product), cells A30, B30 and K30)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR5_Al_ROE, row 94)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4353,
+          "consumer_publication": 6554,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR5_Al_ROE / row 94.",
+          "runtime_code_aliases": [
+            "clic-115f2d7555944f46bbd1213307ea07ab"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0029",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Russia & RER w/o EU27 & EFTA",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.02032488605093807,
+      "archived_amount_sign": 1,
+      "basis": "The IAI 2019 GCC casting sheet records 20.324886 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. Confirm the metals or master alloys and their shares before assigning a UVEK supplier.",
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (GCC (product), cells A30, B30 and K30)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR6_Al_GCC, row 76)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4357,
+          "consumer_publication": 6558,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR6_Al_GCC / row 76.",
+          "runtime_code_aliases": [
+            "clic-2b1f3e4a5ecf4ef1b8f462364a8d60b3"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0033",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Gulf Cooperation Council",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 1.732218940862378e-08,
+      "archived_amount_sign": 1,
+      "basis": "The IAI 2019 Africa casting sheet records 1.7322189e-05 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. Confirm the metals or master alloys and their shares before assigning a UVEK supplier.",
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Africa (product), cells A30, B30 and K30)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR7_Al_AFR, row 71)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4361,
+          "consumer_publication": 6562,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR7_Al_AFR / row 71.",
+          "runtime_code_aliases": [
+            "clic-2f31b79a3152449e9bda8cd85ae639d7"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0037",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Africa",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "market for chemical, inorganic",
+        "chemical, inorganic",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 0.00241533927914796,
+      "archived_amount_sign": 1,
+      "basis": "The IAI 2019 Other Asia casting sheet records 2.4153393 kg of alloy additives per tonne of cast product. The CLIC exchange carries the same mass as a generic inorganic chemical purchase. IAI treats alloy additives as metal inputs to ingot production and reports chlorine and argon separately. Confirm the metals or master alloys and their shares before assigning a UVEK supplier.",
+      "evidence": [
+        "https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx (Other Asia (product), cells A30, B30 and K30)",
+        "https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx (PR8_Al_OAS, row 103)",
+        "https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/ (2019 LCI report, Reference Flow and Allocation)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4366,
+          "consumer_publication": 6567,
+          "exchange_index": 1,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": "B06: source retains a generic chemical label; intended reagent/formulation/concentration is not certified. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR8_Al_OAS / row 103.",
+          "runtime_code_aliases": [
+            "clic-079bbd1425eb4b748e18a2b245a581ea"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0042",
+            "identity": [
+              "refining of aluminium ingot",
+              "aluminium, ingot",
+              "IAI Area, Asia, without China and GCC",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "treatment of waste yarn and waste textile, unsanitary landfill",
         "waste yarn and waste textile",
         "RoW",
