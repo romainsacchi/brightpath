@@ -28260,6 +28260,34 @@ fractions. The 55/45 split and haul are the same modelling assumptions,
 not measurements for any of the regions. Rows for recycling, other
 waste carbon and refractory that is not pot lining remain separate.
 
+The survey's separate row 91 covers waste carbon or mix sent to
+landfill. Fourteen archived anode-paste and liquid-aluminium
+inventories link these quantities to a spent-pot-lining market.
+BrightPath now reports the source issue at those exact exchanges.
+The South American smelter average of 67.62 kg per tonne is that
+row's reported value, so it stays on its original mass basis.
+The Gulf smelter's 0.727 kg per tonne covers 34% of regional
+production in the survey. On that covered production, the rate
+implies about 1,400 tonnes. Alba reported 2,655 tonnes of carbon
+dust generated in 2019, including material sent for external recovery.
+The site total does not identify the Gulf survey respondents or
+quantify their landfilled waste.
+
+Alba's assessment documents contaminated anode-cleaning dust sent
+to Askar, a landfill without a liner or leachate collection at the
+time. The same assessment sends pot-lining fines to a separate
+hazardous-waste site. EGA instead reports sending 28,000 tonnes of
+carbon dust to cement makers in 2019. That is a recycling route
+outside the survey row's landfill boundary. Tomago's historical
+landfill documentation identifies leachable fluoride in comparable
+smelter waste and uses capped cells. Its acceptance limit cannot
+quantify releases from Askar or the other surveyed landfills.
+`IAI regional workbook, row 91 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`Alba, 2019 sustainability report, p. 29 <https://www.albasmelter.com/uploads/kml3waam_ips.pdf#page=29>`_,
+`Alba environmental assessment, sections 4.3.2.3, 4.3.2.5 and 5.5.2 <https://www.albasmelter.com/uploads/ESIA_Report_of_Reduction_Line_6_and_PS5.pdf#page=45>`_,
+`EGA, 2019 carbon-dust recycling <https://www.ega.ae/en/inside-ega/building-a-circular-economy/>`_,
+`Tomago Wallaroo landfill, section 6 <https://www.tomago.com.au/wp-content/uploads/2024/09/Wallaroo-pirmp.pdf#page=5>`_.
+
 The public-input sensitivity for a 45–60% carbon fraction and 0–100 km
 road haul gives 0.30–0.32 kg CO₂ equivalent per kilogram treated,
 compared with 0.35 for the original refractory-only market.
