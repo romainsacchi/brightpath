@@ -2925,14 +2925,33 @@ aircraft model's 35% fraction and recorded masses are retained.
 Jin's 10% decoating residue fraction comes from a different process
 balance. The native Swiss service uses its own containment and
 leachate model and begins at the landfill gate. The separate
-battery-treatment proxy for magnet recycling still needs an active
-supplier. Recovered magnet material leaves the aircraft system
-without a production credit.
+battery-treatment proxy is used for spent motor magnets in all four
+workbooks. The archived quantities are 45.39, 2.9081, 2.36376 and
+2.36376 kg per aircraft, respectively. The recovered magnet exchange
+is zero in each published CLIC record, so the aircraft receives no
+avoided-production credit.
+
+Jin's published magnet recycling inventory gives a starting point for
+an active treatment model. At the aircraft's assumed 65% yield, its
+base case corresponds to 19.26 kWh, 5.08 g of hydrogen, and 69.3 g of
+nickel anode material per kilogram of spent magnets. Electricity
+ranges from 13.73 to 31.01 kWh across the workbook's three scenarios.
+The base case also assigns 0.0967 kg of decoating residue and 0.2857 kg
+of other processing sludge to disposal. Adding both to the archived
+0.35 kg residue would count overlapping waste. The workbook's plating
+model inherits a nickel release estimated after wastewater treatment,
+while the original plating study excludes the treatment process and
+describes three separate rinse steps. The 0.464 L plating wastewater
+row alone does not cover the full line. Use these values to screen
+the operating inputs, and reconcile the solids and wastewater before
+approving a treatment helper. BrightPath rejects the battery proxy
+for all four exact exchanges.
 `Published CLIC archive, records 4271, 4281, 4307 and 4312 <https://zenodo.org/records/24278693>`_,
 `Thonemann et al., GENESIS retirement workbooks <https://github.com/nilstho/pLCA_RegAC/tree/561c6a0>`_,
 `Doka, underground hazardous-waste disposal, section 10 <https://www.doka.ch/13_III_Landfills.pdf>`_,
 `Jin et al., magnet-to-magnet recycling <https://doi.org/10.1021/acs.est.7b05442>`_.
-`Jin et al., recycling workbook, Decoating~Sintering rows 13, 40 and 41 <https://doi.org/10.1021/acs.est.7b05442.s003>`_.
+`Jin et al., recycling workbook, Decoating~Sintering and Grinding ~ Magnetization <https://doi.org/10.1021/acs.est.7b05442.s003>`_,
+`Moing et al., nickel electroplating inventory, Tables 1–3 <https://www.researchgate.net/publication/267904265_Life_Cycle_Assessment_-_A_Comparison_of_Various_Thermal_Spray_Processes_and_Electroplating>`_.
 
 The potassium bicarbonate inventory passes with native potassium carbonate
 and European liquid carbon dioxide. The archived carbonate, carbon dioxide
