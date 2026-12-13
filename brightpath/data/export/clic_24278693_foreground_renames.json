@@ -7614,6 +7614,84 @@
   "open_supplier_intent_reviews": [
     {
       "archived_identity": [
+        "electrorefining of copper, anode",
+        "copper, cathode",
+        "GLO",
+        "kilogram"
+      ],
+      "archived_amount": 1,
+      "archived_amount_sign": 1,
+      "basis": "The source workbook requests electrorefining with the anode supplied by its separate smelting stage. Townsville uses Mount Isa copper anodes and the USGS estimates 0.420 kWh per kilogram of copper for its electrorefining. That electricity figure does not establish separate freight, electrolyte makeup, water management, handling of anode slimes or associated coproduct burdens. Retain a refining-only boundary and confirm those flows, either separately or as part of one combined conversion service.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU, rows 30 and 34–36)",
+        "https://pubs.usgs.gov/of/2004/1395/2004-1395.pdf#page=83 (2002 Mount Isa, Figure 46, per kg contained copper)",
+        "https://pubs.usgs.gov/of/2011/1253/report/OF11-1253.pdf#page=46 (Table 14, Townsville electrorefining)",
+        "https://www.glencore.com.au/operations-and-projects/qld-metals/resourceful/resourceful-september-2020/casting-ahead-for-the-future-mount-isa-copper-smelter-and-townsville-refinery-to-continue (anode transport and conversion route)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4502,
+          "consumer_publication": 6703,
+          "exchange_index": 2,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-db407e1e79164b54b10586e5cace9ca1"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0178",
+            "identity": [
+              "copper cathode production, from australian concentrate",
+              "copper, cathode",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
+        "smelting of copper concentrate, sulfide ore",
+        "copper, anode",
+        "RoW",
+        "kilogram"
+      ],
+      "archived_amount": 1,
+      "archived_amount_sign": 1,
+      "basis": "The source workbook requests smelting with the concentrate supplied by its separate 3.65 kg exchange. The historical Mount Isa balance is on one kilogram of copper contained in cast product. It uses 3.64 kg of concentrate and reports 2.26 kg of slag and 2.09 kg of sulfuric acid product. The close concentrate masses do not identify the site's supply in the source workbook. Confirm appropriate smelter energy, releases, slag fate and allocation to acid before assigning a conversion service. Preserve the existing concentrate link.",
+      "evidence": [
+        "https://zenodo.org/records/15075067/files/Cu_LCIs_BW_Final_v2.xlsx (PR11_Cu_AU, rows 30 and 34–36)",
+        "https://pubs.usgs.gov/of/2004/1395/2004-1395.pdf#page=83 (2002 Mount Isa, Figure 46, per kg contained copper)",
+        "https://pubs.usgs.gov/of/2011/1253/report/OF11-1253.pdf#page=46 (Table 14, Townsville electrorefining)",
+        "https://www.glencore.com.au/operations-and-projects/qld-metals/resourceful/resourceful-september-2020/casting-ahead-for-the-future-mount-isa-copper-smelter-and-townsville-refinery-to-continue (anode transport and conversion route)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4502,
+          "consumer_publication": 6703,
+          "exchange_index": 3,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_comment": null,
+          "runtime_code_aliases": [
+            "clic-db407e1e79164b54b10586e5cace9ca1"
+          ],
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0178",
+            "identity": [
+              "copper cathode production, from australian concentrate",
+              "copper, cathode",
+              "AU",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          }
+        }
+      ]
+    },
+    {
+      "archived_identity": [
         "market for chemical, inorganic",
         "chemical, inorganic",
         "GLO",
