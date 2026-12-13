@@ -42632,7 +42632,55 @@
               ]
             }
           ],
-          "reason": "Reuse the complete native bare surface-mount board for the A100 main card only. The workbook lists 105 square centimetres of bare 12-layer FR4 board and models the components and soldering separately. Preserve the archived 0.0105 square metre purchase. The native process covers bare-board fabrication with a lead-free surface, not mounting. Its underlying glass-reinforced and resin recipe is generic rather than a verified 12-layer FR4 stack-up. It reflects different production geography and vintage and excludes generic board-market delivery. The distinct GPU package substrate at UPR row 472 does not inherit this approval.",
+          "reason": "Reuse the complete native bare surface-mount board for the A100 main card only. The workbook lists 105 square centimetres of bare 12-layer FR4 board and models the components and soldering separately. Preserve the archived 0.0105 square metre purchase. The native process covers bare-board fabrication with a lead-free surface, not mounting. Its underlying glass-reinforced and resin recipe is generic rather than a verified 12-layer FR4 stack-up. It reflects different production geography and vintage and excludes generic board-market delivery.",
+          "target_witness": {
+            "exchange_counts": {
+              "biosphere": 21,
+              "production": 1,
+              "technosphere": 26
+            },
+            "identity": [
+              "Printed wiring board, surface mount, lead-free surface, at plant",
+              "Printed wiring board, surface mount, lead-free surface, at plant",
+              "GLO",
+              "square meter"
+            ],
+            "inventory_sha256": "da037388812cec01790456f65c072ae1f99ea8d1e6f3681ed56e220d1b22c67e",
+            "metadata_sha256": "fdaec977b9c3aa307e8957318eeb82be6cd4bc4eba4c71fea0487454c1f6ccc7",
+            "reference_outputs": [
+              [
+                1.0,
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "evidence": [
+            "https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm (UPR rows 466 and 472 use the identical CODDE-0143 board process and cached areas)",
+            "https://www.actu-environnement.com/media/pdf/news-47749-acv-gpu-ademe.pdf#page=34 (ADEME and UCLouvain, section 4.1.2.1 and Table 9 verify the 55 mm by 55 mm package)",
+            "https://zenodo.org/records/24278693 (CLIC 4242, publication 6443, exchange index 19)",
+            "https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf (section 8.3.3 and Table 8.3-5, UVEK bare-board scope)"
+          ],
+          "exchange_match": {
+            "amount": 0.003025,
+            "comment": "Source UPR row 472; source type MC; source module 'PWB, FR4 preg, 12 layers; RER'; cached amount 0.003025 cm2. Generic Pb-free surface-mount PWB; source area retained."
+          },
+          "foregrounds": [
+            {
+              "code": "194c4d08271d5b5e85a16475c060e4a4",
+              "identity": [
+                "graphics processing unit production, NVIDIA A100, 40 GB, SXM",
+                "graphics processing unit, NVIDIA A100, 40 GB, SXM, at factory gate",
+                "TW",
+                "unit"
+              ]
+            }
+          ],
+          "reason": "Preserve the board proxy the A100 study explicitly chose for the GPU package. UPR rows 466 and 472 reference the same 12-layer FR4 board process, including the same external dataset identifiers. The published teardown measures a 55 by 55 millimetre package, matching the archived 0.003025 square metres. Use the same generic UVEK bare lead-free board fabrication already approved for row 466, keeping the separately represented die, memory and main board. The target represents the workbook's bare-board proxy, with its own layer assumptions and without finished delivery. The approval provides no representation of actual package substrate chemistry, interposer manufacture or package assembly.",
+          "runtime_foreground_codes": {
+            "clic-a2e998e70ce044d2ac6859f948621923": "194c4d08271d5b5e85a16475c060e4a4"
+          },
           "target_witness": {
             "exchange_counts": {
               "biosphere": 21,

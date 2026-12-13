@@ -24139,9 +24139,14 @@ board at the original area of 105 cm². This covers board fabrication,
 not the separately modelled components and soldering. The UVEK board
 does not verify the original 12-layer FR4 specification and excludes
 generic finished-board delivery. The 30.25 cm² entry under the GPU
-package uses the same generic supplier in CLIC but remains outside this
-approval because package substrates need separate evidence.
+package references the same bare-board process in the original workbook.
+The ADEME teardown measures the package at 55 by 55 mm, which matches
+this area. A separate approval preserves the workbook's board proxy for
+this exact exchange. The two board purchases retain their own areas.
+The proxy covers bare-board fabrication. The package's actual substrate
+materials, interposer and assembly are outside that fabrication scope.
 `A100 source workbook, UPR rows 463–472 <https://github.com/sophia-falk/more-than-carbon/blob/37b2cc9c5f959004c693d042150107b099e5d8d5/data/excel_files/A100_LCA_documentation.xlsm>`__,
+`ADEME and UCLouvain, A100 teardown, section 4.1.2.1 and Table 9 <https://www.actu-environnement.com/media/pdf/news-47749-acv-gpu-ademe.pdf#page=34>`_,
 `FOEN electronics inventory, section 8.3.3 <https://www.bafu.admin.ch/dam/de/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf>`_.
 
 The two A100 main-die wafer entries (UPR rows 469 and 471) still need

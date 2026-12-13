@@ -21894,32 +21894,31 @@ def test_ronnskar_liquid_sulfur_dioxide_mapping_preserves_only_the_six_reviewed_
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
 
 
-def test_a100_bare_board_approval_does_not_extend_to_gpu_package_substrate():
+def test_a100_bare_board_approvals_preserve_both_exact_workbook_proxies():
     rid = "bp-0d1fada13a96a314"
     decision = uvek_quality.load_uvek_quality_review()["decisions"][rid]
-    (scope,) = uvek_quality.reviewed_native_alternatives(decision)
-    assert decision["confidence"] == "medium" and scope["exchange_match"]["amount"] == 0.0105
-    (owner,) = scope["foregrounds"]
+    main_scope, package_scope = uvek_quality.reviewed_native_alternatives(decision)
+    assert decision["confidence"] == "medium"
+    assert [scope["exchange_match"]["amount"] for scope in (main_scope, package_scope)] == [0.0105, 0.003025]
+    assert main_scope["foregrounds"] == package_scope["foregrounds"]
+    (owner,) = main_scope["foregrounds"]
     identity = dict(zip(("name", "reference product", "location", "unit"), owner["identity"], strict=True))
-    main_board = {**rule(rid)["source"], "type": "technosphere", **scope["exchange_match"]}
+    main_board = {**rule(rid)["source"], "type": "technosphere", **main_scope["exchange_match"]}
+    package_board = {**rule(rid)["source"], "type": "technosphere", **package_scope["exchange_match"]}
     dataset = {
         **identity,
         "code": owner["code"],
-        "exchanges": [{**identity, "type": "production", "amount": 1}, main_board],
+        "exchanges": [{**identity, "type": "production", "amount": 1}, main_board, package_board],
     }
     doc = InventoryDocument(data=[dataset], context=InventoryContext(FormatProfile("brightway_excel"), SOURCE))
     provider, policy = PackageCatalogProvider(), MigrationPolicy.permissive()
     result = execute_background_migration(doc, TARGET, provider, policy)
     assert result.succeeded, result.report.to_json()
-    converted = result.value.data[0]["exchanges"][1]
-    assert converted["amount"] == 0.0105
-    assert converted["name"] == "Printed wiring board, surface mount, lead-free surface, at plant"
-    package = {
-        **main_board,
-        "amount": 0.003025,
-        "comment": main_board["comment"].replace("UPR row 466", "UPR row 472").replace("0.0105", "0.003025"),
-    }
-    mixed = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"], package]}])
+    converted = result.value.data[0]["exchanges"][1:]
+    assert [edge["amount"] for edge in converted] == [0.0105, 0.003025]
+    assert {edge["name"] for edge in converted} == {"Printed wiring board, surface mount, lead-free surface, at plant"}
+    unreviewed_package = {**package_board, "comment": main_board["comment"]}
+    mixed = doc.replace(data=[{**dataset, "exchanges": [*dataset["exchanges"][:2], unreviewed_package]}])
     rejected = execute_background_migration(mixed, TARGET, provider, policy)
     assert not rejected.succeeded and rejected.value is mixed
     assert any(issue.details.get("disposition") == "outside_foreground_scope" for issue in rejected.report.issues)
