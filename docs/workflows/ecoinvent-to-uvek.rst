@@ -27686,9 +27686,21 @@ carbon cut and serve as a proxy for the refractory cut. The two waste
 masses stay separate. This does not change the third exchange for
 mixed lining sent to landfill.
 
-The twelve external-recycling exchanges in the other six regions still
-need evidence for their own recycling routes. They remain blocked
-instead of using the Australian route or the mixed landfill helper.
+The Russia and Other Europe inventory (4352) has two separate
+medium-confidence helpers based on trials at Krasnoyarsk. They keep
+6.516 g of carbon lining and 0.2484 g of refractory lining per
+kilogram of liquid aluminium. The carbon route uses heat and caustic
+soda to recover cryolite and a carbon concentrate. The refractory
+route uses recycled pond water to extract fluoride, then filters and
+dries the mineral concentrate. The fluoride solution goes to a separate
+recovery line. Both model a 25 km haul to the processor. The helpers
+use UVEK suppliers and public trial data. Haul distance, heating and
+some electrical demands are estimates, and direct releases remain
+unquantified. The other ten external-recycling exchanges still need
+evidence for their own routes.
+`Krasnoyarsk carbon-lining trial, chapter 4 and Annex E <https://www.istu.edu/upload/iblock/224/Dissertatsiya.pdf#page=119>`_,
+`Krasnoyarsk refractory-lining trial, example 1 <https://poleznayamodel.ru/patent/268/2683400.html>`_.
+
 `NSW planning assessment, Appendix B and Table 36 <https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP06_0050-MOD-2%2120190829T061303.872+GMT#page=149>`__,
 `IAI regional product sheets, rows 75, 77 and 78 <https://international-aluminium.org/resources/2019-life-cycle-inventory-lci-data-and-environmental-metrics/>`_,
 `RAWCLIC aluminium workbook, PR1 through PR8 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_.

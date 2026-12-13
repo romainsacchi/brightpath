@@ -2742,8 +2742,8 @@ def test_iai_spent_pot_lining_recycling_finds_only_the_separate_recycled_cuts():
         for row in proof["open_supplier_intent_reviews"]
         if "fraction of spent pot lining for external recycling" in row["basis"]
     ]
-    assert sum(len(row["links"]) for row in groups) == 12
-    assert not any(link["consumer_id"] == 4337 for row in groups for link in row["links"])
+    assert sum(len(row["links"]) for row in groups) == 10
+    assert {link["consumer_id"] for row in groups for link in row["links"]} == {4331, 4342, 4347, 4356, 4365}
     must_flag = [(row, link) for row in groups for link in row["links"] if link["consumer_id"] == 4365]
     assert {link["exchange_index"] for _, link in must_flag} == {8, 9}
     owner = must_flag[0][1]["runtime_owner"]
@@ -4773,7 +4773,7 @@ def test_runtime_refuses_known_recycling_intent_even_when_landfill_supplier_is_a
                 "count the subtotal twice",
             ],
         ),
-        (4352, 6553, [3, 6, 7], ["cathode carbon", "carbon fraction", "refractory fraction"]),
+        (4352, 6553, [3], ["cathode carbon"]),
         (
             4356,
             6557,
@@ -7179,6 +7179,18 @@ def test_clic_nickel_refining_reuses_delivered_hydrogen_for_the_exact_purchase(o
             -0.005536388669917719,
             -0.004838975119156464,
         ),
+        (
+            "bp-67f8423a34757c5d",
+            "clic-roe-carbon-pot-lining-cryolite-recovery",
+            -0.006515947511006691,
+            -0.02275381676899456,
+        ),
+        (
+            "bp-6a25c2f421b746dc",
+            "clic-roe-refractory-pot-lining-fluoride-recovery",
+            -0.0002484014743001706,
+            -0.004838975119156464,
+        ),
     ],
 )
 def test_clic_aluminium_waste_treats_the_exact_discard(rule_id, recipe_id, discard_amount, other_discard_amount):
@@ -7196,6 +7208,8 @@ def test_clic_aluminium_waste_treats_the_exact_discard(rule_id, recipe_id, disca
         "type": "technosphere",
         "amount": discard_amount,
     }
+    if scope["exchange_match"]["comment"] is not None:
+        demand["comment"] = scope["exchange_match"]["comment"]
     activity = {
         **identity,
         "code": alias,
