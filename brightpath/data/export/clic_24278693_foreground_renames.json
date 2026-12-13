@@ -10732,27 +10732,6 @@
       "basis": "The reported mass uniquely matches IAI row 93 for landfilled refractory excluding spent pot lining. The survey reports landfilled pot lining separately in row 89. The regional totals do not identify contaminant concentrations, conditioning or landfill class for this exact refractory. Keep the mass separate from the recycling row and do not use a spent pot lining service.",
       "links": [
         {
-          "consumer_id": 4346,
-          "consumer_publication": 6547,
-          "exchange_index": 15,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.001380318987964864,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR4_Al_EUR / row 55.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0022",
-            "identity": [
-              "anode paste production",
-              "anode paste",
-              "IAI Area, EU27 & EFTA",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-d2bdab066b2745c488393a21144b710a"
-          ]
-        },
-        {
           "consumer_id": 4347,
           "consumer_publication": 6548,
           "exchange_index": 17,
@@ -10894,27 +10873,6 @@
           },
           "runtime_code_aliases": [
             "clic-d295806a516c4488a08a9c6b94cd5c7a"
-          ]
-        },
-        {
-          "consumer_id": 4341,
-          "consumer_publication": 6542,
-          "exchange_index": 14,
-          "archived_database": "ecoinvent-3.10-cutoff",
-          "archived_amount": -0.001194551556387504,
-          "archived_comment": "B09: retained repeated identity; row equality does not establish accidental duplication. Existing component/pedigree distinctions are preserved. Published row candidate(s): Al_LCIs_BW_Final_v2.xlsx / PR3_Al_NAM / row 55.",
-          "runtime_owner": {
-            "code": "rawclic-reviewed-0017",
-            "identity": [
-              "anode paste production",
-              "anode paste",
-              "IAI Area, North America",
-              "kilogram"
-            ],
-            "source_version": "3.10"
-          },
-          "runtime_code_aliases": [
-            "clic-64adac653c824ccfbaabfbe872e76219"
           ]
         },
         {

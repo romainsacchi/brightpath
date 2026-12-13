@@ -29778,6 +29778,25 @@ for the Gulf electrolysis exchange.
 `RAWCLIC aluminium workbook, PR6 rows 19 and 84 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
 `EGA standard aluminium inventory, sections 3.2.6–3.2.7 and Figures 8–10 <https://www.ega.ae/media/lgknmg5d/life-cycle-assessment-of-ega-s-primary-aluminium-ingot-production-0425.pdf#page=27>`_.
 
+The North American and European anode-paste inventories (4341 and 4346)
+report 1.195 and 1.380 g of landfilled refractory per kilogram of paste.
+These quantities also match the survey row that excludes spent pot
+lining. The Alma project in Québec separates non-fluorinated baking-furnace
+bricks from pot lining and records anode-furnace refractory among the
+residues for disposal. The European industry reference confirms disposal
+as a route for anode-baking furnace bricks. Samples from a European
+aluminium anode furnace consist primarily of aluminosilicate minerals.
+BrightPath uses the existing inert mineral waste collection and landfill
+helper for these two exchanges at medium confidence. It preserves their
+recorded masses. The regional survey does not identify the actual landfill,
+haul distances or refractory contaminant concentrations. Other
+refractory flows from electrolysis and casting remain separate.
+`IAI North American and European product sheets, cell G93 <https://international-aluminium.org/wp-content/uploads/2022/11/Appendix-A-2019-Life-Cycle-Inventory_v3-1.xlsx>`_,
+`RAWCLIC aluminium workbook, PR3 and PR4 row 55 <https://zenodo.org/records/15075067/files/Al_LCIs_BW_Final_v2.xlsx>`_,
+`Québec environmental review of the Alma smelter, pp. 71–72 and Table 3.4 <https://archives.bape.gouv.qc.ca/sections/rapports/publications/bape120.pdf#page=93>`_,
+`European primary aluminium reference, management of refractory waste <https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf#page=460>`_,
+`Maravelaki et al., anode furnace refractory samples, Table 1 and section 3.1 <https://refract.mathios.com/wp-content/uploads/2022/07/CRETE-2021_Maravelaki-et-al_updated.pdf#page=2>`_.
+
 The Africa and Other Asia surveys report four more external recycling
 exchanges. South African refractory crushing and road-base recovery,
 and Indian aluminium refractory reuse and third-party recycling, support
