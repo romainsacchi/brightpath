@@ -177,6 +177,17 @@ def _matching_archived_exchanges(dataset, review, link, *, allow_reversed_sign=F
     ]
 
 
+def reviewed_edit_satisfies_supplier_intent(edit, link):
+    """Check that an exact edit is the kind required to clear a supplier hold."""
+    if edit is None:
+        return False
+    if link.get("allow_reviewed_subtotal_correction") is True:
+        return edit[2].get("companion", {}).get("subtract_subtotal") is True
+    if link.get("allow_reviewed_elementary_correction") is True:
+        return isinstance(edit[0], dict) and edit[0].get("type") == "biosphere"
+    return False
+
+
 def reviewed_clic_exchange_blockers(data, source):
     """Refuse exact archived demands whose supplier cannot serve the documented foreground intent."""
     if source.family != "ecoinvent" or source.system_model != "cutoff":
@@ -189,10 +200,10 @@ def reviewed_clic_exchange_blockers(data, source):
         edits = None
         for review, link in blockers.get(owner, ()):
             for position, _ in _matching_archived_exchanges(dataset, review, link, allow_reversed_sign=True):
-                if link.get("allow_reviewed_subtotal_correction") is True:
+                if link.get("allow_reviewed_subtotal_correction") or link.get("allow_reviewed_elementary_correction"):
                     if edits is None:
                         edits = reviewed_exchange_edits(dataset, source)
-                    if position in edits and edits[position][2].get("companion", {}).get("subtract_subtotal") is True:
+                    if reviewed_edit_satisfies_supplier_intent(edits.get(position), link):
                         continue
                 key = position, link["consumer_publication"], review["basis"]
                 if key in seen:
@@ -234,13 +245,16 @@ def _reviewed_elementary_flow(dataset, exchange, review, link):
         ):
             return None
     else:
-        reagent = _matching_archived_exchanges(dataset, review["required_reagent"], link)
+        if required := review.get("required_companion"):
+            companions = _matching_archived_exchanges(dataset, required, required)
+        else:
+            companions = _matching_archived_exchanges(dataset, review["required_reagent"], link)
         if (
             exchange["amount"] >= 0
             or exchange["unit"] != unit
-            or len(reagent) != 1
-            or reagent[0][1].get("formula")
-            or reagent[0][1].get("uncertainty type", 0) not in (0, 1)
+            or len(companions) != 1
+            or companions[0][1].get("formula")
+            or companions[0][1].get("uncertainty type", 0) not in (0, 1)
         ):
             return None
     replacement = {k: v for k, v in exchange.items() if k not in ("reference product", "product", "location")}

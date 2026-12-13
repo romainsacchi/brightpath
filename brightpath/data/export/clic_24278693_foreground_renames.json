@@ -23,6 +23,63 @@
   "background_supplier_corrections": [
     {
       "archived_identity": [
+        "market for wastewater, average",
+        "wastewater, average",
+        "RoW",
+        "cubic meter"
+      ],
+      "archived_amount_sign": -1,
+      "basis": "Medium confidence. Table S18 separates wastewater discharged to the river, sewage water treatment and sewage sludge to landfill. RAWCLIC PR1_WC_CN row 13 scales to about 255 litres per kilogram of powder, close to the reported 250 kg of wastewater to river. The separately archived row 30 reproduces the 96-litre treatment line and must also match. Restore the recorded row 13 volume as a positive surface water release. The archive contains no separate surface water release for this process. Preserve the recorded amount and leave the water balance and unreported pollutant loads unchanged.",
+      "links": [
+        {
+          "consumer_id": 4982,
+          "consumer_publication": 7183,
+          "exchange_index": 4,
+          "archived_database": "ecoinvent-3.10-cutoff",
+          "archived_amount": -0.1355531914893617,
+          "archived_comment": null,
+          "runtime_owner": {
+            "code": "rawclic-reviewed-0658",
+            "identity": [
+              "mining and concentration of tungsten, concentrate",
+              "tungsten concentrate",
+              "CN",
+              "kilogram"
+            ],
+            "source_version": "3.10"
+          },
+          "runtime_code_aliases": [
+            "clic-484dd0215b47427b8fc03cd8fbdb9b28"
+          ],
+          "elementary_flow": [
+            "Water",
+            [
+              "water",
+              "surface water"
+            ],
+            "cubic meter"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28 (Furberg et al., Table S18)",
+        "https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx (PR1_WC_CN row 13)"
+      ],
+      "corrected_amount": 0.1355531914893617,
+      "required_companion": {
+        "archived_identity": [
+          "market for sewage sludge, 97% water, WWT, WW, average",
+          "sewage sludge, 97% water, WWT, WW, average",
+          "RoW",
+          "kilogram"
+        ],
+        "archived_database": "ecoinvent-3.10-cutoff",
+        "archived_comment": null,
+        "archived_amount": -51.0904255319149
+      }
+    },
+    {
+      "archived_identity": [
         "market for sewage sludge, 97% water, WWT, WW, average",
         "sewage sludge, 97% water, WWT, WW, average",
         "RoW",
@@ -30,7 +87,7 @@
       ],
       "archived_amount_sign": -1,
       "corrected_amount": -0.0510904255319149,
-      "basis": "Medium confidence. The original mining inventory reports about 0.096 cubic metres of sewage water treatment per kilogram of carbide, separately from direct wastewater to river and sludge to landfill. Multiplying the archived 51.0904 value by the linked 1.88 kg of concentrate per kilogram of powder reproduces about 96.05 litres. Restore the intended wastewater treatment supplier and its cubic-metre basis by dividing by 1,000, keeping the archived precision and waste sign. Leave the separate landfill sludge and suspected river-discharge exchanges open.",
+      "basis": "Medium confidence. The original mining inventory reports about 0.096 cubic metres of sewage water treatment per kilogram of carbide, separately from direct wastewater to river and sludge to landfill. Multiplying the archived 51.0904 value by the linked 1.88 kg of concentrate per kilogram of powder reproduces about 96.05 litres. Restore the intended wastewater treatment supplier and its cubic-metre basis by dividing by 1,000, keeping the archived precision and waste sign. Keep this treatment load separate from landfill sludge and direct river discharge.",
       "links": [
         {
           "consumer_id": 4982,
@@ -10897,7 +10954,7 @@
         "cubic meter"
       ],
       "archived_amount_sign": -1,
-      "basis": "The Chinese mining source reports a 0.096 cubic metre treatment load and separately lists 250 kg of direct water discharge per kilogram of powder. Scaling the workbook treatment row by its concentrate demand gives about 0.255 cubic metres per kilogram of powder. Its amount is closer to the reported direct discharge on a water-density basis. The workbook does not establish which stream it represents. Confirm the discharge and treatment volumes before choosing a receiving service.",
+      "basis": "The reported direct discharge has an exact correction when the separately recorded sewage treatment row is present. Without that match, the archived generic wastewater market does not establish the receiving route.",
       "links": [
         {
           "consumer_id": 4982,
@@ -10916,6 +10973,7 @@
             ],
             "source_version": "3.10"
           },
+          "allow_reviewed_elementary_correction": true,
           "runtime_code_aliases": [
             "clic-484dd0215b47427b8fc03cd8fbdb9b28"
           ]

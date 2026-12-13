@@ -4911,6 +4911,57 @@ def test_cobalt_acetate_release_checks_the_original_carbonate_demand(consumer):
     assert not reviewed_exchange_edits({**dataset, "exchanges": [changed, credit]}, source)
 
 
+def test_tungsten_river_release_preserves_the_separate_treatment_load():
+    proof = json.loads(audit.FOREGROUND_RENAMES.read_bytes())
+    (review,) = [
+        item
+        for item in proof["background_supplier_corrections"]
+        if any(link["consumer_id"] == 4982 and link["exchange_index"] == 4 for link in item["links"])
+    ]
+    (link,) = review["links"]
+    owner = link["runtime_owner"]
+    identity = dict(zip(audit.FIELDS, owner["identity"], strict=True))
+    source = audit.BackgroundContext(
+        audit.TechnosphereProfile("ecoinvent", owner["source_version"], "cutoff"), audit.OUTPUT_BIOSPHERE
+    )
+    provider = audit.PackageCatalogProvider()
+    discharge, treatment = (
+        {
+            **dict(zip(audit.FIELDS, identity, strict=True)),
+            "type": "technosphere",
+            "database": link["archived_database"],
+            "amount": amount,
+        }
+        for identity, amount in (
+            (review["archived_identity"], link["archived_amount"]),
+            (review["required_companion"]["archived_identity"], review["required_companion"]["archived_amount"]),
+        )
+    )
+    production = {**identity, "type": "production", "amount": 1}
+    for code in (owner["code"], *link["runtime_code_aliases"]):
+        dataset = {**identity, "code": code, "exchanges": [production, discharge, treatment]}
+        document = audit.document([dataset], source)
+        result = audit.execute_background_migration(document, audit.TARGET, provider, audit.POLICY)
+        assert result.succeeded, result.report.to_json()
+        _, water, sewage = result.value.data[0]["exchanges"]
+        assert (water["type"], water["name"], tuple(water["categories"]), water["unit"]) == (
+            "biosphere",
+            "Water",
+            ("water", "surface water"),
+            "cubic meter",
+        )
+        assert water["amount"] == -discharge["amount"]
+        assert sewage["name"] == "Treatment, sewage, to wastewater treatment, class 2"
+        assert sewage["amount"] == -treatment["amount"] / 1000
+        assert document.data[0]["exchanges"] == [production, discharge, treatment]
+
+        for exchanges in ([production, discharge], [production, discharge, treatment, water]):
+            changed = document.replace(data=[{**dataset, "exchanges": exchanges}])
+            blocked = audit.execute_background_migration(changed, audit.TARGET, provider, audit.POLICY)
+            assert not blocked.succeeded and blocked.value is changed
+            assert any(issue.code == "migration.clic_supplier_intent_unresolved" for issue in blocked.report.issues)
+
+
 def test_carma_syngas_landfill_preserves_waste_mass_without_combining_ash():
     provider = audit.PackageCatalogProvider()
     source = audit.BackgroundContext(audit.TechnosphereProfile("ecoinvent", "3.6", "cutoff"), audit.OUTPUT_BIOSPHERE)

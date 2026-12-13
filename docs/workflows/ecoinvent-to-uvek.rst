@@ -41228,12 +41228,14 @@ domestic sewage, mine-water settling and sludge handling. The study
 leaves the receiving plant unspecified.
 
 The mining inventory's other wastewater row scales to about 0.255 m³
-per kilogram of powder, close to the reported 250 kg of direct water
-discharge. That exchange stays open. So does the separate landfill
-row, which the archive labels as about 88 kg of wet sludge per
-kilogram of powder. Its composition, moisture and any overlap with
-the sludge already modelled in the generic sewage service still need
-checking.
+per kilogram of powder, close to the reported 250 kg of wastewater
+discharged to the river. When both archived wastewater rows match,
+BrightPath keeps that volume as a direct release to surface water.
+The inventory has no other direct surface-water release. The reported
+discharge exceeds the reported water input. This correction preserves
+both figures, and the source gives no pollutant concentrations.
+The separate landfill row stays open pending confirmation of the sludge
+composition, moisture and possible overlap with the generic sewage service.
 `Furberg et al., Table S18, Chinese mining and powder production <https://research.chalmers.se/publication/507067/file/507067_AdditionalFile_2aa9acca.pdf#page=28>`_,
 `RAWCLIC tungsten workbook, PR1_WC_CN rows 13, 24, 30, 65–68 and 87 <https://zenodo.org/records/15075067/files/W_LCIs_BW_Final_v2.xlsx>`_,
 `Dajishan tungsten mine assessment, wastewater and sludge routes <https://www.quannan.gov.cn/qnxxxgk/wrfz/202412/d2e191f547a84b98b81c6ef7eae36055/files/e1c5b809f43040d5b197f241d31109ab.pdf#page=136>`_.

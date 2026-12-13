@@ -23,6 +23,7 @@ from brightpath.background.clic_preparation import (
     inactive_zero_demand,
     matches_reviewed_clic_producer,
     matches_reviewed_clic_supplier_amount,
+    reviewed_edit_satisfies_supplier_intent,
     reviewed_exchange_edits,
 )
 from brightpath.background.migration import UVEK_IMPORT_SOURCE, UVEK_IMPORT_TARGET
@@ -1130,11 +1131,13 @@ def verified_foreground_supplier_intent_findings(latest, proof, *, key="open_sup
                 or ("archived_comment" in link and exchange.get("comment") != link["archived_comment"])
             ):
                 raise ValueError(error)
-            if key == "open_supplier_intent_reviews" and link.get("allow_reviewed_subtotal_correction") is True:
+            if key == "open_supplier_intent_reviews" and (
+                link.get("allow_reviewed_subtotal_correction") or link.get("allow_reviewed_elementary_correction")
+            ):
                 edits = reviewed_exchange_edits(
                     migration_snapshot(consumer), source_context(consumer).technosphere, proof=proof
                 )
-                if position in edits and edits[position][2].get("companion", {}).get("subtract_subtotal") is True:
+                if reviewed_edit_satisfies_supplier_intent(edits.get(position), link):
                     continue
             findings.setdefault(link["consumer_id"], []).append(
                 {
