@@ -14572,6 +14572,23 @@ standalone starch without dividing the operations and outputs.
 `Kuczman et al., pilot treatment performance <https://doi.org/10.1590/S0100-69162014000600021>`_,
 `Lin et al., section 2.3 and Appendix A, joint starch and flour output <https://discovery.ucl.ac.uk/id/eprint/10125456/7/Lin%20et%20al%202021%20UCL%20Discovery.pdf#page=20>`_.
 
+Measurements from a Paraná starch mill give 12.1 g/L of chemical
+oxygen demand in a stream reused for root washing. At the published
+model's flow of 6.1 m³ per tonne of roots, 19 normal cubic metres of
+methane would require about 74% of that organic load to become methane.
+This is a plausibility check. The sample was taken from a process
+stream before treatment, so it cannot establish a whole-mill methane
+yield or a leakage rate. A separate study sampled treated water from
+the final lagoon at a mill in Cianorte. If its concentrations are
+applied to the model's 24.4 litres per kilogram of starch, about
+0.70 g of nitrogen, 0.27 g of phosphorus and 7.8 g of potassium reach
+the receiving soil. These are applied loads in a separate screening
+scenario. A helper still needs to account for plant uptake, drainage
+and emissions from the irrigated land before taking a fertilizer
+credit or treating the applied nutrients as releases to water.
+`Tonello, Paraná mill sampling and laboratory characterization, Table 5 <https://tede.unioeste.br/bitstream/tede/6455/5/TAMIRIS_TONELLO.2022.pdf#page=40>`_,
+`Silva et al., Cianorte mill lagoon outlet and soil experiment, Table 4 <https://www.periodicos.uem.br/ojs/index.php/ActaSciAgron/article/download/1801/1258/5834#page=3>`_.
+
 Ferreira's Table 4.7 also resolves four generic reagent descriptions. The
 amine row is a blend of two named or described monoamines and the
 DA-1630 diamine, not amine oxides. Bulab 7099 is the separately
