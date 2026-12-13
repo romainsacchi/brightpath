@@ -18129,6 +18129,22 @@ Together they match the 51.76 kg subtotal labelled composite in the
 earlier engineering workbook, with the same gross-to-net ratio. The
 nacelle composite matches the engineering workbook directly.
 
+The published 2050 conventional turboprop record (4321) explicitly
+models ten electric propellers. Per propeller, its assembly workbook
+uses the same composite, steel, aluminium and scrap masses as the
+two fuel-cell assemblies. Their manufacturing utilities differ and
+remain in the individual foregrounds. The purchase reuses the reviewed
+propeller material supply at medium confidence for the 155.27 kg
+purchase. The scope keeps the 51.76 kg of composite scrap as a
+separate treatment demand. The engineering workbook for the
+conventional design specifies a gas-turbine propeller instead. The
+conversion preserves the published electric propeller inventory.
+The discrepancy between the two aircraft configurations remains a
+foreground modelling question.
+`GENESIS assembled powerplant workbooks, conventional and 2050 hybrid designs <https://doi.org/10.5281/zenodo.8250228>`__,
+`GENESIS engineering workbooks, conventional design, Tables C1 and C2 <https://doi.org/10.5281/zenodo.8155003>`__,
+`Published CLIC archive, record 4321 <https://zenodo.org/records/24278693>`_.
+
 One medium-confidence helper supplies the exact combined purchases.
 It uses carbon-epoxy prepreg for the nacelle share and dry carbon
 reinforcement, epoxy and a rigid foam core for the propeller share.

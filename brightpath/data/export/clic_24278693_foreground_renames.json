@@ -16952,41 +16952,6 @@
     },
     {
       "archived_identity": [
-        "market for carbon fibre reinforced plastic, injection moulded",
-        "carbon fibre reinforced plastic, injection moulded",
-        "GLO",
-        "kilogram"
-      ],
-      "archived_amount_sign": 1,
-      "archived_amount": 155.2662843832869,
-      "basis": "The published conventional powerplant inherits ten electric propeller assemblies from the assembled workbook. The engineering workbook sets the electric assembly quantity to zero and lists a separate gas-turbine propeller assembly with ASC-II composite. Confirm whether the assembled activity is an intended proxy for the conventional propellers or a retained electric assembly before assigning its material and manufacturing supply. Preserve the archived mass and separate scrap pending that decision.",
-      "links": [
-        {
-          "consumer_id": 4321,
-          "consumer_publication": 6522,
-          "exchange_index": 2,
-          "runtime_code_aliases": ["clic-329803cce27247e1a57ebbaed3e41046"],
-          "runtime_owner": {
-            "code": "427b183ad02ffd14725dbf24f9f1bea2",
-            "identity": [
-              "powerplant production, for regional aircraft, conventional turboprop, 2050 technology",
-              "powerplant, for regional aircraft, conventional turboprop, 2050 technology",
-              "RER",
-              "unit"
-            ],
-            "source_version": "3.12"
-          },
-          "archived_database": "ecoinvent-3.12-cutoff"
-        }
-      ],
-      "evidence": [
-        "https://zenodo.org/records/8250228 (long-term conventional assembly, 1. processes rows 14 and 47–64)",
-        "https://zenodo.org/records/8155003 (long-term conventional powerplant, Manufacturing Tables C1 and C2)",
-        "https://zenodo.org/records/24278693 (record 4321, publication 6522)"
-      ]
-    },
-    {
-      "archived_identity": [
         "market for capacitor, film type, for through-hole mounting",
         "capacitor, film type, for through-hole mounting",
         "GLO",
