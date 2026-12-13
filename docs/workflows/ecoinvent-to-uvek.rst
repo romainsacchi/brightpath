@@ -26327,14 +26327,19 @@ coal and hazardous-waste exchanges and retain their original amounts.
 `Chizhou assessment, waste routes <https://sthjj.chizhou.gov.cn/file_cz/57/202009/20200924e1f633daa91e47c39a473bf14a5dcadf.pdf#page=459>`_,
 `RAWCLIC lead workbook, PR3_Pb_CN_Anhui_Recycling rows 22–25 <https://zenodo.org/records/15075067/files/Pb_LCIs_BW_Final_v2.xlsx>`_.
 
-The separate Chinese coal production inventory (4590) has two open background
-links. The iron workbook gives a positive hard-coal purchase and a negative
-wastewater volume per kilogram of coal produced. The coal appears alongside
-gas, diesel and fuel oil, which suggests a fuel use. The workbook leaves its
-role and grade unspecified. The wastewater row leaves the stream origin,
-condition at discharge and receiving treatment unspecified. The existing
-approvals cover steam coal for documented thermal uses and wastewater with a
-documented treatment basis.
+The Chinese coal production inventory (4590) reuses the native delivered
+Chinese hard-coal mix for its purchase of 12.59 g per kilogram of coal
+produced. The workbook lists hard coal alongside separate purchases of
+gas, diesel and fuel oil. China's energy statistics document coal use
+in mining and washing. A mine feasibility study also documents coal
+boilers at several Chinese mines, supporting steam coal as a proxy.
+The actual mine, fuel grade and end use remain unspecified. UVEK includes
+mining, preparation and delivery on its own assumptions. The purchase
+amount and direct foreground emissions stay as published. That exchange
+alone scores 3.63 g CO₂e per kilogram of foreground coal, compared with
+3.97 g using the original market. Its EF 3.1 water-use score falls by
+about 79%. The wastewater link remains open because the stream origin,
+condition and receiving treatment are unspecified.
 The workbook's fossil carbon dioxide emission is about 15.6 g per
 kg of coal produced. Burning the recorded coal purchase alone as
 typical bituminous coal would release about 30.7 g per kg of output,
