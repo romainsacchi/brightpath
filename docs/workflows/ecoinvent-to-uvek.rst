@@ -17891,6 +17891,23 @@ native cobalt supply. The measured concentration does not identify
 a chemical compound, and the native supply does not represent any
 subsequent component manufacture.
 
+The two camera records also use 2.164 micrograms of elemental
+beryllium per camera. The mean of the seven quantified measurements
+and the stated 1.711 g camera mass reproduce that dose. Both exchanges
+reuse the archived CLIC beryllium market at the original mass. It
+supplies metal from the U.S. mining and refining route and ends at
+the plant gate. The original global market uses two regional sources
+and includes finished-metal freight. In a read-only check of that
+market, the freight accounts for less than 0.05% in each of the 16
+EF 3.1 indicators. Replacing the mix with its U.S. producer changes
+the climate score by about 9% and the largest indicator by about 30%.
+The reused supplier needs its
+beryllium hydroxide input to pass conversion before it can serve either
+camera. That input still has unresolved mine waste and resource links.
+`Tantawi and Hua, Table E7, back-camera composition <https://ars.els-cdn.com/content/image/1-s2.0-S092134492100495X-mmc2.xlsx>`_,
+`U.S. beryllium metal inventory <https://clic.psi.ch/datasets/beryllium-metal-production-in-the-united-states/versions/1.0.0/>`_,
+`Published CLIC archive, records 4063, 4064 and 4391–4394 <https://zenodo.org/records/24278693>`__.
+
 The scandium oxide amounts show a similar pattern. The archived amount
 is twice the oxide equivalent of the two quantified concentrations,
 using the same camera mass. The other measurements are below the
@@ -29742,6 +29759,21 @@ product they are intended to displace.
 `BAT4EVER workbook, sheet 0.Ni, rows 194 and 430 <https://zenodo.org/records/12724733>`_,
 `Sherritt zinc sulfide product specification <https://sherritt.com/operations/our-products/>`_,
 `European Commission, zinc sulfide pigment production, Section 6.1.2.7.1 <https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=191>`_.
+
+The same two nickel records credit 0.032 kg and 0.0008 kg of
+platinum-group metal concentrate. The workbook confirms the negative
+amounts in rows 182 and 429 and selects a South African product from
+mining and concentration. Vale's Sudbury report documents several
+separate precious-metal streams downstream of nickel processing, with
+different amounts of other metals in each. This supports the existence
+of a saleable byproduct but gives no grade or destination for these
+two workbook credits. UVEK's native references cover refined metals
+and other refinery outputs. Before modelling a concentrate credit,
+confirm the displaced product and its contained metals. Avoid crediting
+refined metal per kilogram of concentrate.
+`BAT4EVER workbook, sheet 0.Ni, rows 182 and 429 <https://zenodo.org/records/12724733>`_,
+`Vale Ontario Operations technical report, Section 14 <https://valebasemetals.com/wp-content/uploads/2026/06/Exhibit-96.3_Vale_TRS_Sudbury.pdf#page=189>`_,
+`South African production stages and concentrate reference <https://ecoquery.ecoinvent.org/3.12/cutoff/dataset/21961/documentation>`_.
 
 The formaldehyde purchases use the separate active-mass approval
 described above. The class 1 nickel worksheet specifies liquid hydrogen,

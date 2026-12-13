@@ -6524,6 +6524,40 @@
   ],
   "foreground_market_reviews": [
     {
+      "basis": "The SHIFT6m camera files use 2.164 micrograms of beryllium per camera. The seven quantified elemental measurements in Tantawi and Hua Table E7, averaged and multiplied by the stated 1.711 g camera mass, reproduce that amount to the reported precision. The published CLIC market supplies a kilogram of beryllium metal from the U.S. bertrandite-to-hydroxide and refining chain. Both producer models draw on the Materion study, but the published CLIC market uses only the U.S. route and omits finished-metal distribution. Preserve both archived doses and use this market for the published elemental-metal proxy. The beryllium hydroxide inventory still needs a waste and resource review before the entire chain can migrate.",
+      "evidence": [
+        "https://ars.els-cdn.com/content/image/1-s2.0-S092134492100495X-mmc2.xlsx (Tantawi and Hua, Table E7, seven quantified Be measurements)",
+        "https://doi.org/10.17632/w3gyzc4x5s.1 (SHIFT6m camera inventories, stated camera mass and beryllium exchange)",
+        "https://doi.org/10.1371/journal.pone.0101298.s001 (Nuss and Eckelman, Tables S2 and S3)",
+        "https://clic.psi.ch/datasets/beryllium-metal-production-in-the-united-states/versions/1.0.0/ (positive one-kilogram metal reference and two stages)",
+        "https://zenodo.org/records/24278693 (CLIC records 4063, 4064 and 4391–4394; exact ecoinvent 3.12 cut-off market checked read-only)"
+      ],
+      "links": [
+        {
+          "consumer_id": 4063,
+          "consumer_publication": 6264,
+          "exchange_index": 12,
+          "archived_identity": ["market for beryllium", "beryllium", "GLO", "kilogram"],
+          "archived_amount": 2.164e-09,
+          "supplier_id": 4391,
+          "supplier_publication": 6592,
+          "supplier_key": ["clic-28271e41d145", "rawclic-reviewed-0067"],
+          "supplier_identity": ["market for beryllium, 2023 supply mix", "beryllium", "GLO", "kilogram"]
+        },
+        {
+          "consumer_id": 4064,
+          "consumer_publication": 6265,
+          "exchange_index": 19,
+          "archived_identity": ["market for beryllium", "beryllium", "GLO", "kilogram"],
+          "archived_amount": 2.164e-09,
+          "supplier_id": 4391,
+          "supplier_publication": 6592,
+          "supplier_key": ["clic-28271e41d145", "rawclic-reviewed-0067"],
+          "supplier_identity": ["market for beryllium, 2023 supply mix", "beryllium", "GLO", "kilogram"]
+        }
+      ]
+    },
+    {
       "basis": "BAT4EVER 11.EoL uses a negative cobalt sulfate production credit. Applying 98% recovery to the pilot cell cobalt content and the workbook anhydrous CoSO4 molar mass reproduces the archive amount. Use the published Chinese battery-precursor production from Congolese cobalt hydroxide, using the economic-allocation variant already used for the CLIC NMC811 hydroxide inventory. Its one-kilogram reference is dry sulfate equivalent. It includes refining inputs, waste treatment and upstream transport, and ends at the producer gate. It is a representative displaced primary supply. The model does not verify the actual purchaser, grade of the recovered salt or marginal production route. Retain the negative kilograms and the other five recovered-material credits.",
       "evidence": [
         "https://zenodo.org/records/12724733 (BAT4EVER workbook, 9.Cell EU B8, Recycling model B32/B54/B58 and 11.EoL B23)",
